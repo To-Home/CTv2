@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://2ldiy7w5mxa4"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_yu0lk"]
+[ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_dveqp"]
+[ext_resource type="Script" path="res://Shop/shop_item_5.gd" id="2_ujui6"]
+
+[node name="ShopItem5" instance=ExtResource("1_yu0lk")]
+script = ExtResource("2_ujui6")
+shop_id = 5
+original_price = 1000
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("2_dveqp")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+offset_top = 11.0
+offset_right = 411.0
+offset_bottom = 124.0
+text = "[font_size=30][color=GREEN]BUFF EXP GAIN[font_size=15]
+[color=lightgreen](COST DOUBLES EVERY TIME YOU BUFF YOURSELF)
+
+[color=DARKGRAY]EFFECT:
+[color=white]INCREAS EXP GAIN (SCALES WITH MAX HEALTH)"

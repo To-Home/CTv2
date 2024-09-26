@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddgx4swtavv1a"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_auftc"]
+[ext_resource type="Script" path="res://Shop/shop_item_9.gd" id="2_ybk8o"]
+[ext_resource type="Texture2D" uid="uid://dydivrsf6rvit" path="res://Graphics/Portraits/TempPort3.png" id="3_0v7wm"]
+[ext_resource type="Texture2D" uid="uid://b56vxgfcmydig" path="res://Graphics/Portraits/TempPort1.png" id="3_ekpk5"]
+
+[node name="ShopItem9" instance=ExtResource("1_auftc")]
+script = ExtResource("2_ybk8o")
+repay_thumbnail = ExtResource("3_0v7wm")
+shop_id = 9
+original_price = 0
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("3_ekpk5")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+offset_right = 415.0
+text = "[font_size=30][color=LIGHT_]LOAN[font_size=20]
+
+[color=dark_gray]EFFECT:
+[color=white]SEARCH FOR A LOAN OPPORTUNITY"

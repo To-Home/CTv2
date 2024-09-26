@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ck4ek5o1wckti"]
+
+[ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="1_qrsbr"]
+
+[resource]
+shader = ExtResource("1_qrsbr")
+shader_parameter/polar_coordinates = false
+shader_parameter/polar_center = Vector2(0.5, 0.5)
+shader_parameter/polar_zoom = -2.4
+shader_parameter/polar_repeat = 1.0
+shader_parameter/spin_rotation = 1.44
+shader_parameter/spin_speed = 10.0
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/colour_1 = Color(0, 0.0313726, 0, 1)
+shader_parameter/colour_2 = Color(0.133333, 0.0705882, 0.101961, 1)
+shader_parameter/colour_3 = Color(0.117647, 0.188235, 0.215686, 1)
+shader_parameter/contrast = -1.5
+shader_parameter/spin_amount = 0.06
+shader_parameter/pixel_filter = 300.0

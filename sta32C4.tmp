@@ -1,0 +1,484 @@
+[gd_scene load_steps=12 format=3 uid="uid://wur2jyy28q3f"]
+
+[ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
+[ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
+[ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="6_wvhq8"]
+[ext_resource type="Material" uid="uid://cau4y0bwwd6my" path="res://Shaders/BGShader.tres" id="7_2jh44"]
+[ext_resource type="Texture2D" uid="uid://bvdjge0svvy4h" path="res://Graphics/UI/start/frame.png" id="8_4nr4h"]
+[ext_resource type="AudioStream" uid="uid://blb41os4dapv3" path="res://SFX/music/RoccoW - A Bed of Snakes - 04 -Jam Jam Jam- said the Owner of the Shop.mp3" id="9_m1m68"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lfpbm"]
+
+[sub_resource type="Environment" id="Environment_3rke1"]
+background_mode = 3
+tonemap_white = 0.0
+ssao_radius = 6.93
+ssao_intensity = 14.7
+ssil_intensity = 0.0
+glow_enabled = true
+glow_intensity = 8.0
+glow_hdr_threshold = 0.28
+glow_hdr_scale = 0.25
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.2
+
+[node name="StartScreen" type="Node2D"]
+script = ExtResource("1_s2ihr")
+
+[node name="chart" type="Node2D" parent="."]
+
+[node name="ChartScreen" type="TextureRect" parent="chart"]
+offset_left = 141.0
+offset_top = 159.0
+offset_right = 1158.0
+offset_bottom = 465.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = ExtResource("1_4p1h5")
+offset_left = -264.0
+offset_top = -173.0
+offset_right = 1542.0
+offset_bottom = 835.0
+
+[node name="ButtonCoverer" type="ColorRect" parent="."]
+offset_right = 1322.0
+offset_bottom = 788.0
+color = Color(0, 0, 0, 0.313726)
+
+[node name="Title" type="RichTextLabel" parent="."]
+offset_left = 403.0
+offset_top = 234.0
+offset_right = 877.0
+offset_bottom = 456.0
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[center]CHART TRADING SIM"
+
+[node name="MainButtons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 40.0
+offset_bottom = 99.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainButtons"]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 483.0
+offset_right = 882.0
+offset_bottom = 749.0
+theme_override_constants/separation = 10
+
+[node name="PlayButton" type="Button" parent="MainButtons/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 25
+text = "PLAY"
+
+[node name="StatsButton" type="Button" parent="MainButtons/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 25
+text = "STATS"
+
+[node name="ExitButton" type="Button" parent="MainButtons/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 25
+text = "EXIT"
+
+[node name="SelectData" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -13.0
+offset_top = 18.0
+offset_right = 27.0
+offset_bottom = 58.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectData"]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 228.0
+offset_right = 820.0
+offset_bottom = 644.0
+theme_override_constants/separation = 20
+
+[node name="Save1" type="Button" parent="SelectData/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 50
+text = "<SAVE 1>"
+
+[node name="Save2" type="Button" parent="SelectData/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 50
+text = "<SAVE 2>"
+
+[node name="Save3" type="Button" parent="SelectData/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 50
+text = "<SAVE 3>"
+
+[node name="Control" type="Control" parent="SelectData/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="SelectBack" type="Button" parent="SelectData/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 50
+text = "BACK TO TITLE"
+
+[node name="ConfirmScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 177.0
+offset_right = 376.0
+offset_bottom = 217.0
+
+[node name="ConfirmFrame" type="TextureRect" parent="ConfirmScreen"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_ax8rj")
+
+[node name="ConfirmTitle" type="RichTextLabel" parent="ConfirmScreen"]
+layout_mode = 0
+offset_top = 25.0
+offset_right = 600.0
+offset_bottom = 110.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]SAVE SLOT 1"
+
+[node name="ConfirmData" type="Control" parent="ConfirmScreen"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ConfirmTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 215.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[left]BALANCE :
+AGE :
+LEVEL :"
+
+[node name="ConfirmTextData" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 215.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[right] $32,999
+32
+9"
+
+[node name="ConfirmPortrait" type="TextureRect" parent="ConfirmScreen/ConfirmData"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 97.0
+offset_right = 203.0
+offset_bottom = 260.0
+texture = SubResource("PlaceholderTexture2D_lfpbm")
+
+[node name="ConfirmNoData" type="RichTextLabel" parent="ConfirmScreen"]
+visible = false
+layout_mode = 0
+offset_top = 108.0
+offset_right = 600.0
+offset_bottom = 193.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[center]<EMPTY>"
+
+[node name="ConfirmButtons" type="Control" parent="ConfirmScreen"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ConfirmLoad" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+custom_minimum_size = Vector2(93, 0)
+layout_mode = 0
+offset_left = 280.0
+offset_top = 225.0
+offset_right = 360.0
+offset_bottom = 267.0
+theme = ExtResource("2_qlwv4")
+text = "NEW GAME"
+
+[node name="ConfirmDelete" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 225.0
+offset_right = 460.0
+offset_bottom = 267.0
+theme = ExtResource("2_qlwv4")
+text = "DELETE"
+
+[node name="ConfirmBack" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 225.0
+offset_right = 583.0
+offset_bottom = 267.0
+theme = ExtResource("2_qlwv4")
+text = "BACK"
+
+[node name="StatsScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 177.0
+offset_right = 376.0
+offset_bottom = 217.0
+
+[node name="StatsFrame" type="TextureRect" parent="StatsScreen"]
+layout_mode = 0
+offset_left = -157.0
+offset_top = -62.0
+offset_right = 781.0
+offset_bottom = 407.0
+texture = ExtResource("4_ax8rj")
+
+[node name="StatsTitle" type="RichTextLabel" parent="StatsScreen"]
+layout_mode = 0
+offset_left = -144.0
+offset_top = -22.0
+offset_right = 768.0
+offset_bottom = 63.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[center]<LIFETIME STATS>"
+
+[node name="StatsDataLeft" type="Control" parent="StatsScreen"]
+anchors_preset = 0
+offset_left = -339.0
+offset_top = -37.0
+offset_right = -299.0
+offset_bottom = 3.0
+
+[node name="StatsTextLabel" type="RichTextLabel" parent="StatsScreen/StatsDataLeft"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 362.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[left]GAMES :
+TRADED AMOUNT :
+TRADED COUNT :
+PLACEHOLDER :
+PLACEHOLDER :
+PLACEHOLDER :
+PLACEHOLDER :
+PLACEHOLDER :
+PLACEHOLDER :"
+
+[node name="StatsTextData" type="RichTextLabel" parent="StatsScreen/StatsDataLeft"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 215.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[right]0
+0
+0"
+
+[node name="StatsDataRight" type="Control" parent="StatsScreen"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 118.0
+offset_top = -37.0
+offset_right = 158.0
+offset_bottom = 3.0
+
+[node name="ConfirmTextLabel" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 215.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[left]BALANCE :
+AGE :
+LEVEL :"
+
+[node name="ConfirmTextData" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 111.0
+offset_right = 579.0
+offset_bottom = 215.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[right] $32,999
+32
+9"
+
+[node name="StatsButtons" type="Control" parent="StatsScreen"]
+anchors_preset = 0
+offset_left = -113.0
+offset_top = 98.0
+offset_right = -73.0
+offset_bottom = 138.0
+
+[node name="StatsResetButton" type="Button" parent="StatsScreen/StatsButtons"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 225.0
+offset_right = 416.0
+offset_bottom = 267.0
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.890196, 0, 0, 1)
+text = "RESET DATA"
+
+[node name="StatsCloseButton" type="Button" parent="StatsScreen/StatsButtons"]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 225.0
+offset_right = 569.0
+offset_bottom = 267.0
+theme = ExtResource("2_qlwv4")
+text = "CLOSE"
+
+[node name="ProfilePopUpWindow" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SimplePopUpBox" type="TextureRect" parent="ProfilePopUpWindow"]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 208.0
+offset_right = 977.0
+offset_bottom = 424.0
+texture = ExtResource("5_6p7mm")
+
+[node name="PopUpTitle" type="RichTextLabel" parent="ProfilePopUpWindow/SimplePopUpBox"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 21.0
+offset_right = 567.0
+offset_bottom = 70.0
+theme = ExtResource("2_qlwv4")
+theme_override_fonts/normal_font = ExtResource("6_wvhq8")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center] CONFIRM DELETE SAVE"
+
+[node name="PopUpDesc" type="RichTextLabel" parent="ProfilePopUpWindow/SimplePopUpBox"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 74.0
+offset_right = 534.0
+offset_bottom = 173.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA
+IN THE FOLLOWING SLOT
+"
+
+[node name="PopUpClearButton" type="Button" parent="ProfilePopUpWindow/SimplePopUpBox"]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 184.0
+offset_right = 288.0
+offset_bottom = 251.0
+theme = ExtResource("2_qlwv4")
+text = "DELETE"
+
+[node name="PopUpClearButton2" type="Button" parent="ProfilePopUpWindow/SimplePopUpBox"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 184.0
+offset_right = 489.0
+offset_bottom = 251.0
+theme = ExtResource("2_qlwv4")
+text = "BACK"
+
+[node name="Filter2" type="ColorRect" parent="."]
+z_index = 3555
+material = ExtResource("7_2jh44")
+offset_left = -87.0
+offset_top = -69.0
+offset_right = 1401.0
+offset_bottom = 788.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3rke1")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("8_4nr4h")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_m1m68")
+autoplay = true
+
+[connection signal="pressed" from="MainButtons/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainButtons/VBoxContainer/StatsButton" to="." method="_on_stats_button_pressed"]
+[connection signal="pressed" from="MainButtons/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="SelectData/VBoxContainer/Save1" to="." method="_on_save_1_pressed"]
+[connection signal="pressed" from="SelectData/VBoxContainer/Save2" to="." method="_on_save_2_pressed"]
+[connection signal="pressed" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_pressed"]
+[connection signal="pressed" from="SelectData/VBoxContainer/SelectBack" to="." method="_on_select_back_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmButtons/ConfirmLoad" to="." method="_on_confirm_load_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmButtons/ConfirmDelete" to="." method="_on_confirm_delete_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmButtons/ConfirmBack" to="." method="_on_confirm_back_pressed"]
+[connection signal="pressed" from="StatsScreen/StatsButtons/StatsResetButton" to="." method="_on_stats_reset_button_pressed"]
+[connection signal="pressed" from="StatsScreen/StatsButtons/StatsCloseButton" to="." method="_on_stats_close_button_pressed"]
+[connection signal="pressed" from="ProfilePopUpWindow/SimplePopUpBox/PopUpClearButton" to="." method="_on_pop_up_clear_button_pressed"]
+[connection signal="pressed" from="ProfilePopUpWindow/SimplePopUpBox/PopUpClearButton2" to="." method="_on_pop_up_clear_button_2_pressed"]

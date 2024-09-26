@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://dr7ygpd8sbedb"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_32ugo"]
+[ext_resource type="Script" path="res://Skills/skill_0.gd" id="2_oxeqf"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n7o1h"]
+load_path = "res://.godot/imported/bullet_dodger_icon.png-0c101afb90e8a4014449662e663a301a.ctex"
+
+[node name="Skill0" instance=ExtResource("1_32ugo")]
+script = ExtResource("2_oxeqf")
+thumbnail = SubResource("CompressedTexture2D_n7o1h")
+title = "RICH"

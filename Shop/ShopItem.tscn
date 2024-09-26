@@ -1,0 +1,428 @@
+[gd_scene load_steps=18 format=3 uid="uid://c1rwmf1ob307b"]
+
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_iw6sf"]
+[ext_resource type="Texture2D" uid="uid://khpw4nr6rdi1" path="res://Graphics/UI/shop/shopslot1.png" id="2_wvi87"]
+[ext_resource type="Texture2D" uid="uid://c4a0a1na5ix6" path="res://Graphics/UI/shop/shopslot2.png" id="3_hxafc"]
+[ext_resource type="Texture2D" uid="uid://c6wcji25bqtdq" path="res://Graphics/UI/shop/shopslot3.png" id="4_865l8"]
+[ext_resource type="Script" path="res://Shop/ShopItem.gd" id="5_t7ne1"]
+[ext_resource type="Texture2D" uid="uid://bl0njqtrr5uxw" path="res://Graphics/UI/shop/shop_lock.png" id="6_033k2"]
+[ext_resource type="Texture2D" uid="uid://c0qssyitwjxdg" path="res://Graphics/UI/shop/shop_tooltip.png" id="6_nyplf"]
+[ext_resource type="AudioStream" uid="uid://bvnyqs83os0ls" path="res://SFX/shop_buy.wav" id="8_th8w3"]
+[ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="9_0ksf4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vec4h"]
+texture = ExtResource("2_wvi87")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3qw6o"]
+texture = ExtResource("3_hxafc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lbiyf"]
+texture = ExtResource("4_865l8")
+
+[sub_resource type="Animation" id="Animation_ipdqo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShopName:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:mouse_filter")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShopTooltip:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-163, -176)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ShopTooltip:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ShopTooltip:size")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(422, 158)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("LockThumbnail:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_4fhgb"]
+resource_name = "bought"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -21.32), Vector2(0, 7.02), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"deactivate"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:mouse_filter")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShopTooltip:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShopTooltip:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(422, 158)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LockThumbnail:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_yihm7"]
+resource_name = "cant_buy"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-21, 0), Vector2(7, 0), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:mouse_filter")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShopTooltip:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShopTooltip:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(422, 158)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LockThumbnail:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_gpar4"]
+resource_name = "wiggle"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShopName:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.523599, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShopTooltip:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-163, -176)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShopTooltip:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(422, 158)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LockThumbnail:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 16)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ysg83"]
+_data = {
+"RESET": SubResource("Animation_ipdqo"),
+"bought": SubResource("Animation_4fhgb"),
+"cant_buy": SubResource("Animation_yihm7"),
+"wiggle": SubResource("Animation_gpar4")
+}
+
+[node name="ShopItem" type="Button"]
+self_modulate = Color(0.0117647, 1, 0.396078, 1)
+offset_right = 110.0
+offset_bottom = 110.0
+pivot_offset = Vector2(55, 55)
+focus_mode = 0
+theme = ExtResource("1_iw6sf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vec4h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3qw6o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lbiyf")
+script = ExtResource("5_t7ne1")
+original_price = 500
+
+[node name="ShopName" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_top = 117.0
+offset_right = 110.0
+offset_bottom = 141.0
+pivot_offset = Vector2(55, -60.5)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+bbcode_enabled = true
+text = "[center]TITLE"
+
+[node name="ShopThumbnail" type="TextureRect" parent="."]
+z_index = -1
+texture_filter = 1
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 98.0
+offset_bottom = 98.0
+
+[node name="LockThumbnail" type="TextureRect" parent="."]
+texture_filter = 1
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 90.0
+offset_bottom = 90.0
+texture = ExtResource("6_033k2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ysg83")
+}
+
+[node name="ShopTooltip" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -163.0
+offset_top = -176.0
+offset_right = 259.0
+offset_bottom = -18.0
+mouse_filter = 2
+texture = ExtResource("6_nyplf")
+
+[node name="Skill_tooltip_label" type="RichTextLabel" parent="ShopTooltip"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 18.0
+offset_right = 369.0
+offset_bottom = 142.0
+theme = ExtResource("1_iw6sf")
+theme_override_constants/line_separation = 3
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30][color=LIGHT_GREEN]MUNDANE[font_size=20]
+
+[color=dark_gray]EFFECT:
+[color=white]YOU ARE RATHER MUNDANE"
+
+[node name="buy_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_th8w3")
+
+[node name="nobuy_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_0ksf4")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

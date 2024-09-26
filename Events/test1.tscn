@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://con7yamxn04ab"]
+
+[ext_resource type="Script" path="res://Events/test1.gd" id="1_nlxbe"]
+[ext_resource type="Texture2D" uid="uid://bo38dawp17jiv" path="res://icon.svg" id="2_ixfg0"]
+
+[node name="test1" type="Node2D"]
+script = ExtResource("1_nlxbe")
+mytexture = ExtResource("2_ixfg0")
+
+[node name="rect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_ixfg0")

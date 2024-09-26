@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://tw2m3q6iwdl8"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_mqc18"]
+[ext_resource type="Texture2D" uid="uid://c1or1sxxibvd2" path="res://Graphics/UI/shop/shoplegendaryslot1.png" id="2_fk15b"]
+[ext_resource type="Script" path="res://Shop/shop_item_13.gd" id="3_qcyhs"]
+[ext_resource type="Texture2D" uid="uid://ccut7d1ryfqjl" path="res://Graphics/UI/shop/shop13.png" id="3_x3a5c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aek7t"]
+texture = ExtResource("2_fk15b")
+
+[node name="ShopItem13" instance=ExtResource("1_mqc18")]
+self_modulate = Color(1, 1, 0.396078, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_aek7t")
+script = ExtResource("3_qcyhs")
+shop_id = 13
+original_price = 0
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("3_x3a5c")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+theme_override_font_sizes/normal_font_size = 8
+text = "[font_size=30][color=khaki]\"THE MILLIONAIRE\"[font_size=20]
+
+[color=dark_gray]UNLOCK CONDITION:
+[color=Darkgoldenrod]OBTAIN 1,000,000 DOLLARS IN CASH"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dirvkugg7k8am"
+path="res://.godot/imported/RoccoW - Funk Modulator.mp3-781448232a2a749c2739bd9686dab6a5.mp3str"
+
+[deps]
+
+source_file="res://SFX/music/RoccoW - Funk Modulator.mp3"
+dest_files=["res://.godot/imported/RoccoW - Funk Modulator.mp3-781448232a2a749c2739bd9686dab6a5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

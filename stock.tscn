@@ -1,0 +1,122 @@
+[gd_scene load_steps=9 format=3 uid="uid://b47lo7a4jvhxy"]
+
+[ext_resource type="Script" path="res://ChartBox.gd" id="1_nn4ag"]
+[ext_resource type="Script" path="res://Bar.gd" id="2_51bfv"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="3_d1som"]
+[ext_resource type="Texture2D" uid="uid://bk8fblyiacaw2" path="res://Graphics/UI/marker.png" id="4_20glv"]
+[ext_resource type="Script" path="res://Bars.gd" id="5_0xuxe"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v4600"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vmjvc"]
+width = 10
+height = 10
+noise = SubResource("FastNoiseLite_v4600")
+
+[sub_resource type="ImageTexture" id="ImageTexture_lf460"]
+
+[node name="stock" type="Node2D"]
+script = ExtResource("1_nn4ag")
+
+[node name="Bar" type="Node2D" parent="."]
+rotation = 3.14159
+script = ExtResource("2_51bfv")
+
+[node name="MainBar" type="Line2D" parent="Bar"]
+
+[node name="TailBar" type="Line2D" parent="Bar/MainBar"]
+width = 2.0
+
+[node name="IndicatorLine" type="Line2D" parent="Bar/MainBar/TailBar"]
+visible = false
+
+[node name="buy_sell" type="RichTextLabel" parent="Bar/MainBar/TailBar/IndicatorLine"]
+visible = false
+z_index = 1
+offset_right = 100.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_d1som")
+
+[node name="ColorRect" type="ColorRect" parent="Bar/MainBar/TailBar/IndicatorLine"]
+visible = false
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Bar/MainBar/TailBar"]
+visible = false
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="IndicatorMarker" type="TextureRect" parent="Bar/MainBar/TailBar"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="IndicatorTexture" type="TextureRect" parent="Bar/MainBar/TailBar/IndicatorMarker"]
+layout_mode = 0
+offset_left = 3.99991
+offset_top = 37.0
+offset_right = 11.9999
+offset_bottom = 53.0
+rotation = 3.14159
+mouse_filter = 2
+texture = ExtResource("4_20glv")
+
+[node name="VolumeBar" type="Line2D" parent="Bar/MainBar"]
+default_color = Color(1, 1, 1, 0.12549)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Bar"]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="MidPosMarker" type="Node2D" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="MidPosMarker"]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.85098, 0.819608, 0.815686, 1)
+
+[node name="BarsHolder" type="Node2D" parent="."]
+
+[node name="HighPosMarker" type="Node2D" parent="BarsHolder"]
+
+[node name="ColorRect" type="ColorRect" parent="BarsHolder/HighPosMarker"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 1, 0, 1)
+
+[node name="LowPosMarker" type="Node2D" parent="BarsHolder"]
+
+[node name="ColorRect" type="ColorRect" parent="BarsHolder/LowPosMarker"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 1, 0, 1)
+
+[node name="Bars" type="Node2D" parent="BarsHolder"]
+script = ExtResource("5_0xuxe")
+
+[node name="TextureRect" type="TextureRect" parent="BarsHolder/Bars"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("NoiseTexture2D_vmjvc")
+
+[node name="Clipbox" type="TextureRect" parent="."]
+clip_contents = true
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ImageTexture_lf460")

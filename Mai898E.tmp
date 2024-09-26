@@ -1,0 +1,832 @@
+[gd_scene load_steps=39 format=3 uid="uid://bj5jmivo6bg41"]
+
+[ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
+[ext_resource type="Texture2D" uid="uid://0iyly8jwjloj" path="res://Graphics/UI/frame.png" id="2_33dmq"]
+[ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="2_syro0"]
+[ext_resource type="Texture2D" uid="uid://cltaexstrsxnw" path="res://Graphics/UI/ui-Recovered-Recovered.png" id="3_ib3r7"]
+[ext_resource type="Material" uid="uid://cau4y0bwwd6my" path="res://Shaders/BGShader.tres" id="4_aopvp"]
+[ext_resource type="FontFile" uid="uid://b32w2cn8ntth6" path="res://fonts/Kubasta.ttf" id="4_rigkg"]
+[ext_resource type="Texture2D" uid="uid://b30887w70ehle" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="5_42pq1"]
+[ext_resource type="FontFile" uid="uid://bob2xby38vgxl" path="res://fonts/Stepalange-x3BLm.otf" id="5_v261q"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="6_gwig8"]
+[ext_resource type="Texture2D" uid="uid://b3vk6k40qbtye" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="6_khsdc"]
+[ext_resource type="Script" path="res://UIScripts/SelectStockButton.gd" id="8_nkrua"]
+[ext_resource type="Texture2D" uid="uid://cn5yhn3s0al8e" path="res://Graphics/UI/playbutton/playframe.png" id="8_ylt1g"]
+[ext_resource type="Texture2D" uid="uid://b8if4mpedi0xo" path="res://Graphics/UI/playbutton/playbutton1.png" id="9_g7rst"]
+[ext_resource type="Texture2D" uid="uid://dvk42j21vsn6" path="res://Graphics/UI/playbutton/playbutton2.png" id="10_qgoew"]
+[ext_resource type="Texture2D" uid="uid://cneeo43win7y4" path="res://Graphics/UI/playbutton/playbutton3.png" id="11_61623"]
+[ext_resource type="Texture2D" uid="uid://bbn15ifkrejks" path="res://Graphics/UI/playbutton/exitbutton1.png" id="12_508pe"]
+[ext_resource type="Texture2D" uid="uid://bcccoovsdxyg7" path="res://Graphics/UI/playbutton/exitbutton2.png" id="13_d53f4"]
+[ext_resource type="Texture2D" uid="uid://cpefss2055ixi" path="res://Graphics/UI/playbutton/exitbutton3.png" id="14_1rj4f"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="AudioStream" uid="uid://6375bpsqm7w" path="res://SFX/untitled.wav" id="18_7rqft"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_65xvc"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3lhj5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dbyih"]
+texture = ExtResource("9_g7rst")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hgn4r"]
+texture = ExtResource("10_qgoew")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8a44f"]
+texture = ExtResource("11_61623")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nxjiq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_40lpf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vl15m"]
+texture = ExtResource("12_508pe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8b5yo"]
+texture = ExtResource("13_d53f4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8km8"]
+texture = ExtResource("14_1rj4f")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rbjrs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2julc"]
+
+[sub_resource type="Environment" id="Environment_nmgbj"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_hdr_threshold = 0.28
+glow_hdr_scale = 0.25
+
+[sub_resource type="Animation" id="Animation_8csj3"]
+resource_name = "NewBar"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.188235, 0.105882, 0.14902, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainCamera:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5), Vector2(0, 5), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fxsb1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BLACK:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProfileScreen/BLACK/tempText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/static_noise_intensity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MainCamera:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vvfw8"]
+resource_name = "SceneSwap"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BLACK:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProfileScreen/BLACK/tempText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/static_noise_intensity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.06, 1.0, 0.06]
+}
+
+[sub_resource type="Animation" id="Animation_1bs36"]
+resource_name = "ScreenShake"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, 0), Vector2(25, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.462745, 0.129412, 0.180392, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
+_data = {
+"NewBar": SubResource("Animation_8csj3"),
+"RESET": SubResource("Animation_fxsb1"),
+"SceneSwap": SubResource("Animation_vvfw8"),
+"ScreenShake": SubResource("Animation_1bs36")
+}
+
+[node name="MainScreen" type="Node2D"]
+script = ExtResource("1_bdwb2")
+
+[node name="ProfileScreen" type="Node2D" parent="."]
+position = Vector2(1528, -800)
+
+[node name="BG2" type="ColorRect" parent="ProfileScreen"]
+material = ExtResource("2_syro0")
+offset_right = 1286.0
+offset_bottom = 772.0
+
+[node name="FrameBones" type="TextureRect" parent="ProfileScreen"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_ib3r7")
+
+[node name="Profile" type="Control" parent="ProfileScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 107.0
+offset_top = 38.0
+offset_right = 147.0
+offset_bottom = 78.0
+
+[node name="ProfilePicFrame" type="TextureRect" parent="ProfileScreen/Profile"]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 192.0
+offset_bottom = 300.0
+texture = SubResource("PlaceholderTexture2D_65xvc")
+
+[node name="BalanceText" type="RichTextLabel" parent="ProfileScreen/Profile"]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 43.0
+offset_right = 505.0
+offset_bottom = 98.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 40
+text = "CASH: $800"
+
+[node name="AgeText" type="RichTextLabel" parent="ProfileScreen/Profile"]
+offset_left = 472.0
+offset_top = 43.0
+offset_right = 748.0
+offset_bottom = 98.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 40
+text = "AGE: 20"
+
+[node name="StatusInfo" type="Control" parent="ProfileScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 141.0
+offset_top = 62.0
+offset_right = 181.0
+offset_bottom = 102.0
+
+[node name="StatusBars" type="Control" parent="ProfileScreen/StatusInfo"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar1" type="TextureProgressBar" parent="ProfileScreen/StatusInfo/StatusBars"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 94.0
+offset_right = 612.0
+offset_bottom = 126.0
+scale = Vector2(0.9, 0.9)
+value = 80.0
+texture_under = ExtResource("5_42pq1")
+texture_progress = ExtResource("6_khsdc")
+
+[node name="SanityBar2" type="TextureProgressBar" parent="ProfileScreen/StatusInfo/StatusBars"]
+offset_left = 191.0
+offset_top = 145.0
+offset_right = 612.0
+offset_bottom = 177.0
+scale = Vector2(0.9, 0.9)
+value = 30.0
+texture_under = ExtResource("5_42pq1")
+texture_progress = ExtResource("6_khsdc")
+
+[node name="ReputationBar3" type="TextureProgressBar" parent="ProfileScreen/StatusInfo/StatusBars"]
+offset_left = 191.0
+offset_top = 197.0
+offset_right = 612.0
+offset_bottom = 229.0
+scale = Vector2(0.9, 0.9)
+value = 50.0
+texture_under = ExtResource("5_42pq1")
+texture_progress = ExtResource("6_khsdc")
+
+[node name="ExcitementBar4" type="TextureProgressBar" parent="ProfileScreen/StatusInfo/StatusBars"]
+offset_left = 191.0
+offset_top = 248.0
+offset_right = 612.0
+offset_bottom = 280.0
+scale = Vector2(0.9, 0.9)
+value = 10.0
+texture_under = ExtResource("5_42pq1")
+texture_progress = ExtResource("6_khsdc")
+
+[node name="StatusBarTags" type="Control" parent="ProfileScreen/StatusInfo"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthTag" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarTags"]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 78.0
+offset_right = 285.0
+offset_bottom = 118.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "HEALTH"
+
+[node name="SanityTag2" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarTags"]
+offset_left = 197.0
+offset_top = 129.0
+offset_right = 285.0
+offset_bottom = 169.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "SANITY"
+
+[node name="ReputationTag3" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarTags"]
+offset_left = 197.0
+offset_top = 183.0
+offset_right = 310.0
+offset_bottom = 223.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "REPUTATION"
+
+[node name="ExcitementTag4" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarTags"]
+offset_left = 197.0
+offset_top = 234.0
+offset_right = 344.0
+offset_bottom = 274.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "EXCITEMENT"
+
+[node name="StatusBarsModifiers" type="Control" parent="ProfileScreen/StatusInfo"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthModifierText" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarsModifiers"]
+offset_left = 482.0
+offset_top = 78.0
+offset_right = 570.0
+offset_bottom = 118.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "[right](-20)"
+
+[node name="SanityModifierText" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarsModifiers"]
+offset_left = 482.0
+offset_top = 130.0
+offset_right = 570.0
+offset_bottom = 170.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "[right](-20)"
+
+[node name="ReputationModifierText" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarsModifiers"]
+offset_left = 482.0
+offset_top = 181.0
+offset_right = 570.0
+offset_bottom = 221.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "[right](-20)"
+
+[node name="ExcitementModifierText" type="RichTextLabel" parent="ProfileScreen/StatusInfo/StatusBarsModifiers"]
+offset_left = 482.0
+offset_top = 232.0
+offset_right = 570.0
+offset_bottom = 272.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "[right](-20)"
+
+[node name="AgeEffects" type="Control" parent="ProfileScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 809.0
+offset_top = 87.0
+offset_right = 849.0
+offset_bottom = 127.0
+
+[node name="AgeEffectsTitle" type="RichTextLabel" parent="ProfileScreen/AgeEffects"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = -6.0
+offset_right = 220.0
+offset_bottom = 34.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 35
+text = "AGE EFFECTS"
+
+[node name="AgeEffectsAllStats" type="RichTextLabel" parent="ProfileScreen/AgeEffects"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 38.0
+offset_right = 261.0
+offset_bottom = 97.0
+theme = ExtResource("15_n4605")
+text = "ALL STATS (-5) / SEASON"
+
+[node name="AgeEffectsInflation" type="RichTextLabel" parent="ProfileScreen/AgeEffects"]
+offset_left = 6.0
+offset_top = 58.0
+offset_right = 332.0
+offset_bottom = 127.0
+theme = ExtResource("15_n4605")
+text = "INFLATION (+5%) / ALL COSTS UP"
+
+[node name="NextMonthButton" type="Button" parent="ProfileScreen"]
+offset_left = 1013.0
+offset_top = 543.0
+offset_right = 1174.0
+offset_bottom = 604.0
+text = "next month"
+
+[node name="ButtonCoverer" type="Button" parent="ProfileScreen"]
+visible = false
+z_index = 9
+offset_left = -60.0
+offset_top = -57.0
+offset_right = 1399.0
+offset_bottom = 764.0
+
+[node name="SecondaryButtons" type="Control" parent="ProfileScreen"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1528.0
+offset_top = 800.0
+offset_right = -1488.0
+offset_bottom = 840.0
+
+[node name="Filter2" type="ColorRect" parent="ProfileScreen"]
+z_index = 3555
+material = ExtResource("4_aopvp")
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BLACK" type="ColorRect" parent="ProfileScreen"]
+offset_right = 1282.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="tempText" type="RichTextLabel" parent="ProfileScreen/BLACK"]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 240.0
+offset_right = 1288.0
+offset_bottom = 748.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "ANOTHER MONTH OVER..."
+
+[node name="TradeScreen" type="Node2D" parent="."]
+position = Vector2(84, -817)
+
+[node name="BG" type="ColorRect" parent="TradeScreen"]
+material = ExtResource("2_syro0")
+offset_right = 1286.0
+offset_bottom = 772.0
+
+[node name="Frame" type="TextureRect" parent="TradeScreen"]
+offset_left = 2.0
+offset_top = 17.0
+offset_right = 1282.0
+offset_bottom = 737.0
+texture = ExtResource("2_33dmq")
+
+[node name="PositionsDesc" type="RichTextLabel" parent="TradeScreen"]
+offset_left = 698.0
+offset_top = 467.0
+offset_right = 1147.0
+offset_bottom = 609.0
+theme_override_fonts/normal_font = ExtResource("4_rigkg")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+
+[node name="ChartScreen" type="TextureRect" parent="TradeScreen"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 175.0
+offset_top = 141.0
+offset_right = 825.0
+offset_bottom = 291.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_3lhj5")
+metadata/_edit_use_anchors_ = true
+
+[node name="StockList" type="Node2D" parent="TradeScreen"]
+position = Vector2(-89, 808)
+
+[node name="PriceData" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 133.0
+offset_top = 322.0
+offset_right = 173.0
+offset_bottom = 362.0
+
+[node name="PriceDesc" type="RichTextLabel" parent="TradeScreen/PriceData"]
+layout_mode = 0
+offset_top = -46.0
+offset_right = 236.0
+offset_bottom = 59.0
+theme_override_fonts/normal_font = ExtResource("4_rigkg")
+bbcode_enabled = true
+
+[node name="BalanceSheet" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -109.0
+offset_top = 565.0
+offset_right = -69.0
+offset_bottom = 605.0
+
+[node name="BalanceDesc" type="RichTextLabel" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = -91.0
+offset_right = 668.0
+offset_bottom = -62.0
+theme_override_fonts/normal_font = ExtResource("5_v261q")
+theme_override_font_sizes/normal_font_size = 26
+text = "9999999"
+
+[node name="Buy" type="Button" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 229.0
+offset_top = -66.0
+offset_right = 320.0
+offset_bottom = -17.0
+tooltip_text = "ahhhh"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "BUY"
+
+[node name="Sell" type="Button" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 426.0
+offset_top = -66.0
+offset_right = 517.0
+offset_bottom = -21.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "SELL
+"
+
+[node name="TradingShareCount" type="TextEdit" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 235.0
+offset_top = -11.0
+offset_right = 589.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("6_gwig8")
+placeholder_text = "0"
+
+[node name="QuickSetBuy" type="Button" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 324.0
+offset_top = -65.0
+offset_right = 410.0
+offset_bottom = -18.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "BUY 100%"
+
+[node name="QuickSetSell" type="Button" parent="TradeScreen/BalanceSheet"]
+layout_mode = 0
+offset_left = 523.0
+offset_top = -65.0
+offset_right = 612.0
+offset_bottom = -22.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "SELL 100%"
+
+[node name="NewDayTimer" type="Timer" parent="TradeScreen"]
+wait_time = 0.3
+
+[node name="StockLabelList" type="VBoxContainer" parent="TradeScreen"]
+offset_left = 972.0
+offset_top = 427.0
+offset_right = 1172.0
+offset_bottom = 593.0
+
+[node name="SelectStockButton" type="Button" parent="TradeScreen/StockLabelList"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+focus_mode = 0
+script = ExtResource("8_nkrua")
+
+[node name="StockLabel" type="RichTextLabel" parent="TradeScreen/StockLabelList/SelectStockButton"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Lines" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 642.0
+offset_top = 377.0
+offset_right = 682.0
+offset_bottom = 417.0
+
+[node name="lowPrice" type="RichTextLabel" parent="TradeScreen/Lines"]
+layout_mode = 0
+offset_left = -522.0
+offset_top = -95.0
+offset_right = -442.0
+offset_bottom = -55.0
+theme_override_fonts/normal_font = ExtResource("6_gwig8")
+text = "100"
+
+[node name="Line2D" type="Line2D" parent="TradeScreen/Lines"]
+position = Vector2(-467, -86)
+points = PackedVector2Array(0, 0, 700, 0)
+width = 1.0
+
+[node name="avgPrice" type="RichTextLabel" parent="TradeScreen/Lines"]
+layout_mode = 0
+offset_left = -521.0
+offset_top = -169.0
+offset_right = -441.0
+offset_bottom = -129.0
+theme_override_fonts/normal_font = ExtResource("6_gwig8")
+text = "100"
+
+[node name="Line2D2" type="Line2D" parent="TradeScreen/Lines"]
+position = Vector2(-466, -160)
+points = PackedVector2Array(0, 0, 700, 0)
+width = 1.0
+
+[node name="highPrice" type="RichTextLabel" parent="TradeScreen/Lines"]
+layout_mode = 0
+offset_left = -522.0
+offset_top = -243.0
+offset_right = -442.0
+offset_bottom = -203.0
+theme_override_fonts/normal_font = ExtResource("6_gwig8")
+text = "100"
+
+[node name="Line2D3" type="Line2D" parent="TradeScreen/Lines"]
+position = Vector2(-467, -236)
+points = PackedVector2Array(0, 0, 700, 0)
+width = 1.0
+
+[node name="play_stop" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 663.0
+offset_top = 680.0
+offset_right = 703.0
+offset_bottom = 720.0
+
+[node name="TextureRect" type="TextureRect" parent="TradeScreen/play_stop"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_ylt1g")
+
+[node name="PlayButton" type="Button" parent="TradeScreen/play_stop"]
+layout_mode = 0
+offset_right = 74.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_dbyih")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hgn4r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8a44f")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_nxjiq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_40lpf")
+toggle_mode = true
+
+[node name="StopButton" type="Button" parent="TradeScreen/play_stop"]
+layout_mode = 0
+offset_left = 84.0
+offset_right = 158.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_vl15m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8b5yo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y8km8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rbjrs")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2julc")
+toggle_mode = true
+button_pressed = true
+
+[node name="Calendar" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 857.0
+offset_top = 682.0
+offset_right = 897.0
+offset_bottom = 722.0
+
+[node name="DateText" type="RichTextLabel" parent="TradeScreen/Calendar"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -3.0
+offset_right = 305.0
+offset_bottom = 50.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "DAY 0"
+
+[node name="AgeText" type="RichTextLabel" parent="TradeScreen/Calendar"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 3.0
+offset_right = 109.0
+offset_bottom = 39.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "AGE 20"
+
+[node name="MonthText" type="RichTextLabel" parent="TradeScreen/Calendar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 110.0
+offset_bottom = 57.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "MONTH 1"
+
+[node name="Filter" type="ColorRect" parent="TradeScreen"]
+z_index = 3555
+material = ExtResource("4_aopvp")
+offset_left = 2.0
+offset_top = 17.0
+offset_right = 1282.0
+offset_bottom = 737.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_nmgbj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_vv4tf")
+}
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(726, -440)
+
+[node name="new_day_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_7rqft")
+volume_db = 17.333
+
+[connection signal="pressed" from="ProfileScreen/NextMonthButton" to="." method="_on_next_month_button_pressed"]
+[connection signal="pressed" from="ProfileScreen/ButtonCoverer" to="." method="_on_button_coverer_pressed"]
+[connection signal="pressed" from="TradeScreen/BalanceSheet/Buy" to="." method="_on_buy_pressed"]
+[connection signal="pressed" from="TradeScreen/BalanceSheet/Sell" to="." method="_on_sell_pressed"]
+[connection signal="pressed" from="TradeScreen/BalanceSheet/QuickSetBuy" to="." method="_on_quick_set_buy_pressed"]
+[connection signal="pressed" from="TradeScreen/BalanceSheet/QuickSetSell" to="." method="_on_quick_set_sell_pressed"]
+[connection signal="timeout" from="TradeScreen/NewDayTimer" to="." method="_on_new_day_timer_timeout"]
+[connection signal="pressed" from="TradeScreen/StockLabelList/SelectStockButton" to="TradeScreen/StockLabelList/SelectStockButton" method="_on_pressed"]
+[connection signal="toggled" from="TradeScreen/play_stop/PlayButton" to="." method="_on_play_button_toggled"]
+[connection signal="toggled" from="TradeScreen/play_stop/StopButton" to="." method="_on_stop_button_toggled"]

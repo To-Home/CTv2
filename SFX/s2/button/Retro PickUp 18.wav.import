@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cqdrofaauhydy"
+path="res://.godot/imported/Retro PickUp 18.wav-051e681ec3359e22d54680d67b64c1d5.sample"
+
+[deps]
+
+source_file="res://SFX/s2/button/Retro PickUp 18.wav"
+dest_files=["res://.godot/imported/Retro PickUp 18.wav-051e681ec3359e22d54680d67b64c1d5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

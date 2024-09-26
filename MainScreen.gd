@@ -1,0 +1,4037 @@
+extends Node2D
+
+class_name main
+
+#ESSENTIALS
+@onready var main_camera = $MainCamera
+
+@onready var ap = $AnimationPlayer
+@onready var newday_animation = $newdayAnimation
+
+
+@export var real_main = true
+
+var on_load = true
+
+func _ready():
+	on_load = true
+	
+	
+	main_camera.global_position = trade_screen_pos
+	setup_status()
+	level = 1
+	
+	phase = 1
+	
+	sl_script.load_game()
+	sl_script.load_global()
+	
+	
+	
+	balance_desc.text = "10000"
+	cash_text.text = "[right]$" + str(format_number_big(balance))
+	
+
+	
+	
+	update_calendar_label()
+	
+	
+	update_total_value()
+	
+
+	
+	#ASSETS
+	setup_all_assets_ready()
+	
+	#update_price_data()
+	#update_balance_data()
+	
+	#SHOP
+	load_shop()
+	
+	
+	update_ui()
+	
+	#SOUND
+	await get_tree().create_timer(5).timeout
+	trade_bgm.play()
+	if phase == 1:
+		lowpass_bgm(20500)
+	var tween = self.create_tween()
+	tween.tween_property(trade_bgm, "volume_db", 0, 2).from(-5)
+
+	trade_bg_msyncer.start()
+	
+	on_load = false
+	
+	
+	#ANIM
+	#ap.play("RESET")
+	
+	#show_message("TEST", "EXAMPLE DESC IS STERUP DNALE DANOE IPSUM LORENDAS DDFNLA EONFD. \n JOWAEN. DFSFJWONFDFENW.", "FROM: DEV")
+	
+	if playtime_sec < 5 and playtime_min == 0 and playtime_hr == 0:
+		show_message("NEW BEGINNINGS", "THANK YOU FOR JOINING OUR TRADING SERVICES.\n\nYOUR GOAL IS TO GET RICH, BEAT INFLATION, AND SURVIVE.\nWATCH OUT FOR YOUR STAT BARS, AS ANY ONE REACHING BELOW ZERO WILL MEAN DEATH.\n\nWE WISH YOU BEST OF LUCK.", "TRADEBOT")
+	
+#################
+### SAVE LOAD ###
+#################
+
+@onready var sl_script : sl = $SaveLoaderScript
+
+func _on_tree_exiting():
+	if game_over_triggered == false and on_replay == false:
+		sl_script.save_game()
+		sl_script.save_global()
+	elif FileAccess.file_exists("user://savegame" + str(SaveNum.save_number) + ".tres"):
+		DirAccess.remove_absolute("user://savegame" + str(SaveNum.save_number) + ".tres")	
+	
+func _on_auto_save_timer_timeout():
+	sl_script.save_game()
+	sl_script.save_global()
+
+@onready var chart_screen = $TradeScreen/ChartScreen
+
+
+
+
+@onready var stock_list = $TradeScreen/StockList
+
+
+
+@onready var spin_box_buy = $TradeScreen/ChartPanel/Order/SpinBoxBuy
+@onready var spin_box_sell = $TradeScreen/ChartPanel/Order/SpinBoxSell
+
+
+func _input(event):
+	
+	#update_ui()
+	if event is InputEventMouseMotion:
+		
+		var drag_mult = 0.05
+		main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
+		main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
+		#((main_camera.global_position - get_global_mouse_position()) - 640)/ (-640 - 640)
+		#360
+		
+		if mouse_in_chart == true:
+			set_mouse_price()
+	
+	
+	if event.is_action_pressed("left_click"):
+		spin_box_buy.get_line_edit().release_focus()
+		spin_box_sell.get_line_edit().release_focus()
+		
+		set_mouse_price()
+	
+	if event.is_action_pressed("ui_down"):
+		add_new_stock()
+		refresh_visible_stocks()
+		update_ui()
+		
+	if event.is_action_pressed("Play"):
+		if unplayable == false:
+			if is_play_queued == false:
+				if play_button.button_pressed == true:
+					play_button.button_pressed = false
+				elif play_button.button_pressed == false:
+					play_button.button_pressed = true
+	
+	if event.is_action_pressed("ui_right"):
+		show_message("1","1","1")
+		show_message("2","2","2")
+		balance += 1000000
+			#game_over("TEST")
+		
+#	if event.is_action_pressed("left_click"):
+#		game_over()
+	
+@onready var wishlist_title = $TradeScreen/Wishlist/WishlistTag/WishlistTitle
+
+var all_stocks : Array[stock]
+
+
+
+@onready var stock_label_list = $TradeScreen/Wishlist/StockLabelList
+
+
+@onready var select_stock_button = $TradeScreen/Wishlist/SelectStockButton
+
+
+@onready var stock_wl_name = $TradeScreen/Wishlist/SelectStockButton/StockWLName
+@onready var simple_ting_audio = $SFX/simpleTingAudio
+@onready var buy_sfx = $SFX/buy_sfx
+@onready var nobuy_sfx = $SFX/nobuy_sfx
+
+
+#MODIFY THIS TO CHANGE MAX STOCK COUNT IN PLAY
+const max_stock_count = 5
+
+var max_stock_current = 3:
+	set(value):
+		max_stock_current = value
+		wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+
+func _on_wishlist_add_button_pressed():
+	if all_stocks.size() < max_stock_current:
+		simple_ting_audio.play()
+		add_new_stock()
+		refresh_visible_stocks()
+		update_ui()
+	else:
+		nobuy_sfx.play()
+
+var zoom_level = 1
+
+var stock_button_array : Array
+
+
+
+var new_stock : stock
+
+func add_new_stock(stock_id = 0, stock_name = "", stock_color = "", stock_day = 0, price_multiplier = 0):
+	
+	if all_stocks.size() < max_stock_count:
+		
+		var new = load("res://stock.tscn")
+		new_stock = new.instantiate()
+		
+		if stock_id != 0:
+			new_stock.stock_id = stock_id
+		if price_multiplier != 0:
+			new_stock.price_multiplier = price_multiplier
+		if stock_name != "":
+			new_stock.full_name = stock_name
+		if stock_color != "":
+			new_stock.my_color = stock_color
+		
+		stock_list.add_child(new_stock)
+		selected_stock = new_stock
+		
+		new_stock.global_position = stock_list.global_position
+		
+		new_stock.bars_holder.scale *= zoom_level
+		
+		if stock_day == 0:
+			var random_pass_date = randi_range(100,900)
+			new_stock.add_bar(random_pass_date-1)
+		
+		else:
+			new_stock.add_bar(stock_day-1)
+		
+		all_stocks += [new_stock]
+		
+
+		
+
+		
+#		if stock_label.visible == false:
+#			stock_label.visible = true
+#			stock_label.text = str(new_stock.full_name)
+#
+#			select_stock_button.connected_stock = new_stock
+			
+		var new_stock_button : SelectStockButton = select_stock_button.duplicate()
+		var new_stock_label : RichTextLabel = new_stock_button.get_child(0)
+		
+		
+		
+		stock_label_list.add_child(new_stock_button)
+		new_stock_button.visible = true
+		new_stock.my_connected_button = new_stock_button
+		
+		new_stock_button.connected_stock = new_stock
+		
+		#SETUP STOCK INFO
+		new_stock_button.update_labels()
+		#new_stock_label.text = "[color=" + str(new_stock.my_color) + "]" + str(new_stock.full_name)
+		
+		stock_button_array += [new_stock_button]
+
+	
+	wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+	
+func update_wishlist():
+	var numb = 0
+	var current_button : SelectStockButton
+	
+	for x in stock_button_array.size():
+		if stock_button_array[numb] != null:
+			current_button = stock_button_array[numb]
+			current_button.update_labels()
+			if current_button.connected_stock == selected_stock:
+				current_button.button_pressed = true
+			else:
+				current_button.button_pressed = false
+		
+			numb += 1
+		else:
+			print("error: no stock button in index:" + str(numb))
+			print(stock_button_array)
+		
+
+
+func refresh_visible_stocks():
+	var current_stock : stock
+	var current_stock_numb = 0
+	
+	for x in all_stocks.size():
+		current_stock = all_stocks[current_stock_numb]
+		
+		if current_stock == selected_stock:
+			current_stock.visible = true
+		else:
+			current_stock.visible = false
+		
+		current_stock_numb += 1
+		
+		
+	pass
+	
+	
+
+####################################################################
+
+@onready var price_desc = $TradeScreen/PriceData/PriceDesc
+
+
+var current_price = 0 :
+	set(value):
+		current_price = value
+		
+		setup_spinbox_buy()
+		set_mouse_price()
+
+var selected_stock : stock = null:
+	set(value):
+		if on_load == false and selected_stock != null:
+			selected_stock.bars.invisble_lines()
+		
+		selected_stock = value
+		if on_load == false and selected_stock != null:
+			selected_stock.bars.visble_lines()
+		update_wishlist()
+		if selected_stock != null:
+			setup_spinbox_sell()
+
+
+func update_price_data():
+	var open_txt = "open: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Open"], 0.01))
+	var close_txt = "close: " + str(selected_stock.my_data[str(selected_stock.selected_day)]["Close"])
+	
+	var high_txt = "high: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["High"], 0.01))
+	var low_txt = "low: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Low"],0.01))
+	
+	var current_txt = "CURRENT PRICE: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Close"],0.01)) 
+	current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.01)
+	
+	var diff_txt = "-"
+	
+	if selected_stock.day > 1:
+		if selected_stock.my_data[str(selected_stock.selected_day)]["Close"] > selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"]:
+			diff_txt = "[color=red](+" + str(snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01)) + "%)[/color]"
+		else:
+			diff_txt = "[color=blue](" + str(snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01)) + "%)[/color]"
+
+	
+	price_desc.text = str(open_txt) + "\n" + str(close_txt) + "\n" + str(high_txt) + "\n" + str(low_txt) + "\n" + str(current_txt) + "\n" + str(diff_txt)
+
+
+
+###################################################################
+
+#COUNT IN LABEL FOR TWEEN
+
+func count_in_label(target_numb : float, target_label : RichTextLabel):
+	
+	target_label.text = str(snapped(target_numb, 0.01))
+
+
+
+@onready var balance_text = $ProfileScreen/Profile/BalanceText
+
+func count_balance(target_numb):
+	balance_desc.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
+	balance_text.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
+	
+	if target_numb < 1_000_000:
+		cash_text.text = "[right]$" + str(format_number_big(target_numb))
+	else:
+		cash_text.text = "[right]$" + str(format_number_big(target_numb))
+	
+	balance_desc.shake()
+
+@export var balance : float = 10000 :
+	set(value):
+		
+		
+		
+		var balance_tween = self.create_tween()
+		balance_tween.tween_method(self.count_balance, snapped(balance, 0.1), snapped(value, 0.01), 0.5)
+				
+		
+		balance = value
+		balance_text.text = "CASH: $" + str(format_number_big(snapped(balance, 0.01)))
+		balance_desc.text = str(format_number_big(snapped(balance, 0.01)))
+		
+		setup_spinbox_buy()
+		update_total_value()
+		
+			
+		
+#var shares = 0
+#var equity = 0
+#
+#var amount_bought = 0
+#
+#var avg_cost = 0
+#var total_return = 0
+#var return_percentage = 0
+
+
+@onready var balance_desc = $TradeScreen/BalanceSheet/Control/BalanceDesc
+
+
+@onready var trading_share_count = $TradeScreen/BalanceSheet/TradingShareCount
+
+@onready var positions_desc = $TradeScreen/PositionsDesc
+
+
+########UNDO TIL HERE
+
+func update_balance_data():	
+	var shares_txt = "SHARES: " + str(selected_stock.shares)
+	
+	selected_stock.equity = selected_stock.shares * current_price
+	selected_stock.total_return = snapped(selected_stock.equity - selected_stock.amount_bought, 0.01)
+	selected_stock.return_percentage = snapped(((selected_stock.equity - selected_stock.amount_bought)/selected_stock.amount_bought)*100, 0.01)
+	
+	var equity_txt = "EQUITY: " + str(selected_stock.equity)
+	
+	var amount_bought_txt = "AMOUNT BOUGHT: " + str(selected_stock.amount_bought)
+	var avg_cost_txt = "AVERAGE COST: " + str(selected_stock.avg_cost)
+	
+	var total_return_txt
+	if selected_stock.total_return >= 0:
+		total_return_txt = "[color=red]TOTAL RETURN: +" + str(selected_stock.total_return) + "(" + str(selected_stock.return_percentage) + "%)"
+	else:
+		total_return_txt = "[color=blue]TOTAL RETURN: " + str(selected_stock.total_return) + "(" + str(selected_stock.return_percentage) + "%)"
+	
+	#var balance_txt = "BALANCE: " + str(snapped(balance,0.01))
+	
+	positions_desc.text = str(shares_txt) + "\n" + str(equity_txt) + "\n" + str(amount_bought_txt) + "\n" + str(avg_cost_txt) + "\n" + str(total_return_txt) + "\n"
+	#balance_desc.text = str(balance_txt)
+	
+
+func format_number_big(n: int) -> String:
+	if n >= 1_000_000_000_000:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/1_000_000_000_000, .01)
+		return str(i)#.replace(",", ".") + "T"
+	elif n >= 1_000_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 Billion
+		var i:float = snapped(float(n)/1_000_000_000, .01)
+		return str(i).replace(",", ".") + "B"
+	elif n >= 1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	
+	elif n < 1_000_000 and n > -1_000_000:
+		var formatted_number := "-" if sign(n) == -1 else ""
+		var index := 0
+		var number_string := str(abs(n))
+		
+		for digit in number_string:
+			formatted_number += digit
+			
+			var counter := number_string.length() - index
+			
+			# Don't add a comma at the end of the number, but add a comma every 3 digits
+			# (taking into account the number's length).
+			if counter >= 2 and counter % 3 == 1:
+				formatted_number += ","
+
+			index += 1
+		
+		return formatted_number
+	
+	elif n <= -1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	else:
+		# ran otherwise
+		return str(n)
+
+func format_number_big_with_k(n: int) -> String:
+	if n >= 1_000_000_000_000:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/1_000_000_000_000, .01)
+		return str(i)#.replace(",", ".") + "T"
+	elif n >= 1_000_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 Billion
+		var i:float = snapped(float(n)/1_000_000_000, .01)
+		return str(i).replace(",", ".") + "B"
+	elif n >= 1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	
+	elif n >= 1_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000, .01)
+		return str(i).replace(",", ".") + "K"
+	
+	elif n < 1_000 and n > -1_000_000:
+		var formatted_number := "-" if sign(n) == -1 else ""
+		var index := 0
+		var number_string := str(abs(n))
+		
+		for digit in number_string:
+			formatted_number += digit
+			
+			var counter := number_string.length() - index
+			
+			# Don't add a comma at the end of the number, but add a comma every 3 digits
+			# (taking into account the number's length).
+			if counter >= 2 and counter % 3 == 1:
+				formatted_number += ","
+
+			index += 1
+		
+		return formatted_number
+	
+	elif n <= -1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	else:
+		# ran otherwise
+		return str(n)
+		
+func format_number_small(number: int) -> String:
+	# Handle negative numbers by adding the "minus" sign in advance, as we discard it
+	# when looping over the number.
+	var formatted_number := "-" if sign(number) == -1 else ""
+	var index := 0
+	var number_string := str(abs(number))
+	
+	for digit in number_string:
+		formatted_number += digit
+		
+		var counter := number_string.length() - index
+		
+		# Don't add a comma at the end of the number, but add a comma every 3 digits
+		# (taking into account the number's length).
+		if counter >= 2 and counter % 3 == 1:
+			formatted_number += ","
+
+		index += 1
+	
+	return formatted_number
+
+
+
+
+
+@onready var total_value_text = $TradeScreen/TradeAsset/TotalValueTitle2/TotalValueText
+
+
+func count_total_value(target_numb):
+	if target_numb < 1_000_000:
+		total_value_text.text = "[right]$" + str(format_number_big_with_k(target_numb))
+	else:
+		total_value_text.text = "[right]$" + str(format_number_big_with_k(target_numb))
+
+
+
+var phase_start_value =10000
+var prev_total_value = 10000
+var total_value_percent = 0
+
+var total_value = 10000:
+	set(value):
+		total_value_percent = ((value - phase_start_value)/phase_start_value)*100
+
+		today_value_change = value - phase_start_value
+		
+		var balance_tween = self.create_tween()
+		balance_tween.tween_method(self.count_total_value, snapped(prev_total_value, 0.1), snapped(value, 0.01), 0.5)
+		
+		total_value = value
+		prev_total_value = value
+		
+		total_value_text.text = "[right]$" + str(format_number_big_with_k(total_value))
+		
+		
+
+
+
+@onready var today_value_text = $TradeScreen/TradeAsset/TodayValueTitle/TodayValueText
+
+var today_value_change = 0 :
+	set(value):
+		
+		today_value_change = value
+		
+		
+		if value > 0:
+			today_value_text.add_theme_color_override("default_color", Color.GREEN)
+			today_value_text.text = "[right]+$" + str(format_number_big(today_value_change)) + " (" + str(snapped(total_value_percent,0.1)) + "%)"
+		else:
+			today_value_text.add_theme_color_override("default_color", Color.FIREBRICK)
+			today_value_text.text = "[right]-$" + str(format_number_big(today_value_change*-1)) + " (" + str(snapped(total_value_percent,0.1)) + "%)"
+		
+		
+
+func update_total_value():
+	var total_value_modi = balance
+	
+	var current_stock
+	var current_stock_numb = 0
+	
+	for x in all_stocks.size():
+		current_stock = all_stocks[current_stock_numb]
+		
+		current_stock.equity = current_stock.shares * current_stock.my_data[str(current_stock.day)]["Close"] * current_stock.price_multiplier
+		
+		if current_stock.equity != 0:
+			total_value_modi += current_stock.equity
+
+
+		current_stock_numb += 1
+	
+	total_value = total_value_modi
+
+@onready var cash_text = $TradeScreen/TradeAsset/CashTitle/CashText
+
+
+
+
+
+
+
+@onready var my_stock_label_list = $TradeScreen/MyStocks/MyStockLabelList
+@onready var generic_button_low_audio = $SFX/genericButtonLowAudio
+@onready var generic_button_audio = $SFX/genericButtonAudio
+@onready var generic_button_negativ_audio = $SFX/genericButtonNegativAudio
+
+@onready var buy_stock_audio = $SFX/buyStockAudio
+
+
+func _on_buy_button_pressed():
+	if selected_stock != null:
+		buy_stock(selected_stock)
+		buy_stock_audio.play()
+	
+func _on_buy_max_button_pressed():
+	generic_button_audio.play()
+	spin_box_buy.value = spin_box_buy.max_value
+
+
+func setup_spinbox_buy():
+	spin_box_buy.max_value =  floor(balance/current_price)#snapped(balance/current_price,1)
+	if spin_box_buy.max_value < 1:
+		spin_box_buy.max_value = 0
+
+
+var buy_stock_sanity_modifier = 0
+
+func buy_stock(target : stock, buy_amount : int = 0):
+	if target != null:
+		
+		if buy_amount == 0:
+			var order_shares : int = int(str(spin_box_buy.value))
+			
+			if order_shares * current_price <= balance and spin_box_buy.value >= 1:
+				
+				
+				
+				balance -= (order_shares * current_price)
+				target.amount_bought += (order_shares * current_price)
+				
+				
+				
+				target.shares += order_shares
+				
+				target.avg_cost = target.amount_bought/target.shares
+				
+				target.equity = target.shares * current_price
+				
+				target.total_return = target.equity - target.amount_bought
+				
+				update_balance_data()
+				
+				
+				trading_share_count.text = "0"
+				
+				target.new_bar.main_bar.default_color = Color.MEDIUM_SPRING_GREEN
+				target.new_bar.tail_bar.default_color = Color.MEDIUM_SPRING_GREEN
+				
+				target.draw_indicator_line("BUY", Color.GREEN)
+				target.update_bars()
+				
+				sanity -= buy_stock_sanity_modifier
+				excitement += snapped((order_shares * current_price * daily_excitement_modifier)/50, 1)
+				
+				
+				if target.my_stocks_connected_button == null:
+					var new_mystock_button : SelectStockButton = select_stock_button.duplicate()
+					target.my_stocks_connected_button = new_mystock_button
+					my_stock_label_list.add_child(new_mystock_button)
+					
+					new_mystock_button.is_wishlist = false
+					stock_button_array += [new_mystock_button]
+					new_mystock_button.visible = true
+					new_mystock_button.connected_stock = target
+					new_mystock_button.update_labels()
+					
+			else:
+				print("ERROR - NOT ENOUGH BALANCE")
+				
+				
+		#USUALLY TRIGGERED ON SAVE LOAD
+		elif buy_amount > 0:
+			target.amount_bought += buy_amount
+			
+			update_balance_data()
+			print("BUY LOAD")
+			
+			if target.my_stocks_connected_button == null:
+				var new_mystock_button : SelectStockButton = select_stock_button.duplicate()
+				target.my_stocks_connected_button = new_mystock_button
+				my_stock_label_list.add_child(new_mystock_button)
+				
+				new_mystock_button.is_wishlist = false
+				stock_button_array += [new_mystock_button]
+				new_mystock_button.visible = true
+				new_mystock_button.connected_stock = target
+				new_mystock_button.update_labels()
+				
+				print(my_stock_label_list.get_child(0))
+	
+	
+	refresh_visible_stocks()
+	update_ui()
+	setup_spinbox_buy()
+	setup_spinbox_sell()
+	update_wishlist()
+	update_total_value()
+
+
+
+@onready var sell_max_button = $TradeScreen/ChartPanel/Order/SellMaxButton
+@onready var sell_button = $TradeScreen/ChartPanel/Order/SellButton
+
+
+	
+
+func _on_sell_button_pressed():
+	if selected_stock != null:
+		sell_stock(selected_stock)
+
+
+func _on_sell_max_button_pressed():
+	generic_button_audio.play()
+	spin_box_sell.value = spin_box_sell.max_value
+	
+func setup_spinbox_sell():
+	if selected_stock != null:
+		spin_box_sell.max_value = selected_stock.shares
+
+
+@onready var sell_positive = $SFX/sell_positive
+
+@onready var sell_negative = $SFX/sell_negative
+
+
+func sell_stock(target):
+	if target != null:
+
+		var order_shares : int = spin_box_sell.value
+		
+		if order_shares <= target.shares and order_shares >= 1:
+			
+			
+			if target.equity > target.amount_bought:
+				sell_positive.play()
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake_Green")
+				experience += snapped(target.equity - target.amount_bought, 1)
+			else:
+				sell_negative.play()
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake")
+			
+			
+			balance += (order_shares * current_price)
+			
+			target.amount_bought -= (order_shares * target.avg_cost)
+			
+			
+			
+			target.shares -= order_shares
+			
+			if target.shares != 0:
+				target.avg_cost = target.amount_bought/target.shares
+			else:
+				target.avg_cost = 0
+				
+			target.equity = target.shares * current_price
+			
+			target.total_return = target.equity - target.amount_bought
+			
+			if target.shares == 0:
+				target.amount_bought = 0
+				target.avg_cost = 0
+				
+			update_balance_data()
+			
+			trading_share_count.text = "0"
+			
+			target.new_bar.main_bar.default_color = Color.DARK_RED
+			target.new_bar.tail_bar.default_color = Color.DARK_RED
+			target.draw_indicator_line("SELL", Color.RED)
+			
+			if target.my_stocks_connected_button != null:
+				target.my_stocks_connected_button.update_labels()
+				
+				
+			trade_amount += (order_shares * current_price)
+			trade_count
+			
+	setup_spinbox_buy()
+	
+	setup_spinbox_sell()
+	
+	update_total_value()
+
+
+func update_ui():
+	if selected_stock != null:
+		if selected_stock.my_data != null:
+			update_price_data()
+			update_balance_data()
+			update_price_ui()
+
+@onready var low_price = $TradeScreen/Lines/lowPrice
+@onready var avg_price = $TradeScreen/Lines/avgPrice
+@onready var high_price = $TradeScreen/Lines/highPrice
+
+
+
+
+func update_price_ui():
+	low_price.text = str(snapped(selected_stock.lowest_price, 1))
+	high_price.text = str(snapped(selected_stock.highest_price, 1))
+	avg_price.text = str(snapped((selected_stock.lowest_price+selected_stock.highest_price)/2, 1))
+	set_my_price()
+
+@onready var my_price = $TradeScreen/Lines/myPrice
+@onready var my_price_line = $TradeScreen/Lines/myPrice/myPriceTxt/myPriceLine
+
+@onready var low_line = $TradeScreen/Lines/lowLine
+@onready var high_line = $TradeScreen/Lines/highLine
+
+
+func set_my_price():
+	if selected_stock.avg_cost != 0:
+		my_price.visible = true
+		var relative_pos = (selected_stock.avg_cost - selected_stock.lowest_price)/(selected_stock.highest_price - selected_stock.lowest_price)
+
+		
+		var diff_pos = low_line.position.y - high_line.position.y
+		var edit_pos = low_line.position.y - (diff_pos * relative_pos)
+		
+		my_price.position.y = edit_pos
+		
+		if edit_pos > low_line.position.y:
+			my_price.position.y = low_line.global_position.y
+		elif edit_pos < high_line.position.y:
+			my_price.position.y = high_line.global_position.y
+		
+	else:
+		my_price.visible = false
+	
+
+@onready var mouse_price = $TradeScreen/Lines/mousePrice
+
+@onready var mouse_price_line = $TradeScreen/Lines/mousePrice/mousePriceTxt/mousePriceLine
+@onready var mouse_price_txt = $TradeScreen/Lines/mousePrice/mousePriceTxt
+
+
+func set_mouse_price():
+	if selected_stock != null:
+		var edit_pos = get_global_mouse_position().y
+		
+		var relative_pos = (edit_pos - low_line.global_position.y)/(high_line.global_position.y - low_line.global_position.y)
+			
+		var diff_price = selected_stock.highest_price - selected_stock.lowest_price
+		var edit_price = selected_stock.lowest_price + (diff_price * relative_pos)
+		
+
+		mouse_price.global_position.y = edit_pos
+		mouse_price_txt.text = "$" + str(snapped(edit_price, 0.1))
+
+var mouse_in_chart = false
+
+func _on_chart_screen_box_mouse_entered():
+	mouse_price.visible = true
+	mouse_in_chart = true
+
+
+func _on_chart_screen_box_mouse_exited():
+	mouse_price.visible = false
+	mouse_in_chart = false
+
+
+#####################################################
+
+
+
+
+##############
+### PHASES ###
+##############
+
+@onready var trade_bgm = $SFX/TradeBGM
+@onready var trade_bg_msyncer = $SFX/TradeBGM/TradeBGMsyncer
+@onready var profile_bgm = $SFX/ProfileBGM
+@onready var temtxt_2 = $TradeScreen/ColorRect/temtxt2
+
+
+@onready var click_audio = $SFX/clickAudio
+@onready var hover_audio = $SFX/hoverAudio
+
+
+var daily_excitement_modifier = 0
+
+func _on_trade_bg_msyncer_timeout():
+	if is_play_queued == true:
+		is_play_queued = false
+		
+		if phase == 1:
+			if all_stocks.size() > 0:
+				new_day()
+				print("_on_trade_bg_msyncer_timeout")
+				excitement -= daily_excitement_modifier
+		else:
+			new_day_timer.stop()
+			
+		new_day_timer.start()
+
+	if trade_bgm.playing == false and game_over_triggered == false and victory_sequence == false:
+		trade_bgm.play()
+
+
+func lowpass_bgm(hz):
+	var lowpass = AudioServer.get_bus_effect(2,0)
+	var lowpass2 = AudioServer.get_bus_effect(1,0)
+	lowpass.cutoff_hz = hz
+	#lowpass2.cutoff_hz = hz
+
+@onready var dddd_audio = $SFX/ddddAudio
+
+
+var phase = 1 :
+	set(value):
+		
+		
+		if playtime_sec < 20 and playtime_min == 0 and playtime_hr == 0:
+			pass
+		else:
+			temtxt_2.text = "[center]NEW QUARTER"
+		
+		phase = value
+		
+		if phase == 1:
+			
+			bought_array.clear()
+			
+			if on_load == false:
+				prev_total_value = total_value
+				phase_start_value = total_value
+				total_value_percent = 0
+				today_value_change = 0
+				
+			
+			
+			
+			
+			
+			
+			if game_over_triggered == false:
+				ap.play("SceneSwap_2")
+			
+			
+			temtxt_2.visible_ratio = 0
+			
+			
+			var distort_tween = self.create_tween()
+			distort_tween.tween_method(self.lowpass_bgm, 2000, 20500, 0.6)
+
+			
+			
+			
+			var temptext_tween = temtxt_2.create_tween()
+			temptext_tween.tween_property(temtxt_2, "visible_ratio", 0.45, 0.4).from(0.0)
+			
+			await get_tree().create_timer(0.4).timeout
+			
+			var temptext_tween2 = temtxt_2.create_tween()
+			temptext_tween2.tween_property(temtxt_2, "visible_ratio", 1.0, 0.4).from(0.45)
+			
+			#unplayable = false
+			
+			
+			
+		#reset_modifier()
+		if phase == 2:
+			update_income()
+			trigger_all_event_functions()
+			update_age_effects()
+			setup_all_assets()
+			apply_loan()
+			
+			
+			
+			kill_shop()
+			load_shop()
+			kill_shop()
+			
+			if game_over_triggered == false:
+				ap.play("SceneSwap_2")
+			var temptext_tween = temp_text.create_tween()
+			temptext_tween.tween_property(temp_text, "visible_ratio", 1.0, 0.8).from(0.0)
+			
+
+			var distort_tween = self.create_tween()
+			distort_tween.tween_method(self.lowpass_bgm, 20500, 2000, 0.6)
+			
+			#dddd_audio.play(0.5)
+
+			
+var last_mail_month = 0
+
+func newphase_sound():
+	if playtime_sec < 20 and playtime_min == 0 and playtime_hr == 0:
+		pass
+	elif phase == 1:
+		
+		show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month), "FROM: TRADEBOT") 
+
+	elif phase != 1 and last_mail_month != today_month and today_month != 1:
+		if today_age == 20 and today_month == 4 and phase2_tutorial_done == false:
+			trigger_simple_popup("END OF FIRST QUARTER", "CONGRATULATIONS ON SURVIVING YOUR FIRST QUARTER.\n\nAT THE END OF EVERY QUARTER, SHOP PHASE WILL BEGIN.\n\nBEWARE, WHEN SHOP PHASE FINISHES ALL STATS WILL DECAY.\nTHIS DECAY AMOUNT WILL INCREASE EVERY YEAR.")
+			pass
+		
+		else:
+			print("new email")
+			new_email()
+			last_mail_month = today_month
+#PHASE 1 = TRADING
+#PHASE 2 = SHOPPING
+
+@onready var play_button = $TradeScreen/play_stop/PlayButton
+@onready var stop_button = $TradeScreen/play_stop/StopButton
+@onready var play_stop_audio = $SFX/playStopAudio
+@onready var stop_play_audio = $SFX/StopPlayAudio
+
+
+### PLAY/STOP BUTTON
+
+var is_play_queued = false
+var unplayable = false:
+	set(value):
+		unplayable = value
+		if unplayable == true:
+			
+			stop_button.button_pressed = true
+			
+			play_button.disabled = true
+			stop_button.disabled = true
+		else:
+			play_button.disabled = false
+			stop_button.disabled = false
+			
+			
+func _on_play_button_toggled(button_pressed):
+	if button_pressed == true:
+		is_play_queued = true
+		stop_button.button_pressed = false
+		#new_day_timer.start()
+		play_stop_audio.play()
+
+			
+	if button_pressed == false:
+		is_play_queued = false
+		stop_button.button_pressed = true
+		stop_play_audio.play()
+
+
+func _on_stop_button_toggled(button_pressed):
+	if button_pressed == true:
+		is_play_queued = false
+		play_button.button_pressed = false
+		new_day_timer.stop()
+		print("stop toggled")
+		
+	if button_pressed == false:
+		is_play_queued = true
+		play_button.button_pressed = true
+		print("stop untoggled")
+
+
+
+var queued_time = 1.067
+
+@onready var play_speed_1 = $TradeScreen/play_stop/PlaySpeed1
+@onready var play_speed_2 = $TradeScreen/play_stop/PlaySpeed2
+
+
+func _on_play_speed_1_pressed():
+	queued_time = 1.067
+	if play_speed_2.button_pressed == false:
+		play_speed_1.button_pressed = true
+	
+	play_speed_2.button_pressed = false
+	
+	
+
+func _on_play_speed_2_pressed():
+	queued_time = 1.067/1000
+	
+	if play_speed_1.button_pressed == false:
+		play_speed_2.button_pressed = true
+	
+	play_speed_1.button_pressed = false
+
+
+### TIMER FOR NEW DAY
+
+@onready var new_day_timer = $TradeScreen/NewDayTimer
+
+
+func _on_new_day_timer_timeout():
+	
+	if game_over_triggered == false:
+	
+		if phase == 1 and unplayable == false and phase_2_onready == false:
+			if all_stocks.size() > 0:
+				new_day()
+				excitement -= daily_excitement_modifier
+				new_day_timer.wait_time = queued_time
+		else:
+			new_day_timer.stop()
+	
+	
+
+
+
+###DAY SYSTEM
+
+@onready var date_text = $TradeScreen/Calendar/DateText
+@onready var age_text = $TradeScreen/Calendar/AgeText
+@onready var month_text = $TradeScreen/Calendar/MonthText
+
+@onready var date_text_2 = $TradeScreen/Calendar/DateText2
+@onready var age_text_2 = $TradeScreen/Calendar/AgeText2
+@onready var month_text_2 = $TradeScreen/Calendar/MonthText2
+
+
+@onready var new_day_low = $SFX/new_day_low
+@onready var new_day_high = $SFX/new_day_high
+
+
+var today_day = 0
+var today_month = 1
+var today_age = 20
+
+@onready var new_day_sfx = $SFX/new_day_sfx
+
+@onready var volume_line = $TradeScreen/VolumeLine/VolumeLine
+
+	
+
+func new_day(): 
+	var current_stock: stock
+	var current_stock_numb = 0
+	
+	
+	for x in all_stocks.size():
+		current_stock = all_stocks[current_stock_numb]
+		
+		if current_stock.my_data.has(str(current_stock.day + 1)) == true:
+			current_stock.add_bar(1)
+			
+
+			current_stock_numb += 1
+			
+			if selected_stock != null:
+				if 0 > snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+					new_day_low.play()
+
+				elif 0 <= snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+					new_day_high.play()
+			
+			
+			
+		else:
+			stop_button.button_pressed = true
+			#new_day_timer.stop()
+			
+			var message = str(current_stock.full_name) + " HAS BEEN DELISTED. \n ALL STOCKS HELD FOR " + str(current_stock.full_name) + " HAS BEEN AUTOMATICALLY SOLD AT MARKET PRICE. \n$" + str(current_stock.equity) + " HAS BEEN ADDED TO YOUR BALANCE."
+			show_message("NEW NOTIFICATION" , message, "TRADEBOT")
+			current_stock.delist_warning = true
+			
+			if current_stock.equity > current_stock.amount_bought:
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake_Green")
+				experience += snapped(current_stock.equity - current_stock.amount_bought, 1)
+			elif current_stock.amount_bought != 0:
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake")
+			
+			balance += current_stock.equity
+			current_stock.equity = 0
+			
+			if current_stock.my_stocks_connected_button != null:
+				current_stock.my_stocks_connected_button.update_labels()
+			
+			stock_button_array.erase(current_stock.my_connected_button)
+
+			
+			all_stocks.remove_at(current_stock_numb)
+			
+			
+		
+			
+			
+			
+			
+			update_ui()
+			
+			if current_stock == selected_stock:
+				selected_stock = null
+			
+
+
+			current_stock.death()
+			wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+			
+			
+			
+			
+		
+		if current_stock.my_data.has(str(current_stock.day + 10)) == false and current_stock.delist_warning == false:
+			var message = str(current_stock.full_name) + "WILL BE DELISTED IN 10 DAYS \n ALL " + str(current_stock.full_name) + " STOCKS NOT SOLD UNTIL DELISTING WILL BE AUTOMATICALLY SOLD." 
+			show_message("NEW NOTIFICATION" , message, "FROM: TRADEBOT")
+			current_stock.delist_warning = true
+	
+	if game_over_triggered == false and newday_animation.is_playing() == false and ap.is_playing() == false:
+		newday_animation.play("NewBar")
+	update_calendar()
+	update_wishlist()
+	update_total_value()
+	
+	
+	extra_new_day_checker()
+
+	
+
+	
+	if selected_stock != null:
+		update_ui()
+		update_wishlist()
+	pass
+
+
+func update_calendar_label():
+	date_text.text = "DAY " + str(today_day)
+	month_text.text = "MONTH " + str(today_month)
+	age_text.text = "AGE " + str(today_age)
+	
+	date_text_2.text = "DAY " + str(today_day)
+	month_text_2.text = "MONTH " + str(today_month)
+	age_text_2.text = "AGE " + str(today_age)
+
+func update_calendar():
+	if today_day < 30:
+		today_day += 1
+		date_text.text = "DAY " + str(today_day)
+		month_text.text = "MONTH " + str(today_month)
+		
+		date_text_2.text = "DAY " + str(today_day)
+		month_text_2.text = "MONTH " + str(today_month)
+		
+	else:
+		today_day = 1
+		date_text.text = "DAY " + str(today_day)
+		date_text_2.text = "DAY " + str(today_day)
+		
+		
+		if today_month < 12:
+			today_month += 1
+			month_text.text = "MONTH " + str(today_month)
+			month_text_2.text = "MONTH " + str(today_month)
+			
+			new_month()
+			
+		else:
+			today_month = 1
+			month_text.text = "MONTH " + str(today_month)
+			
+			today_age += 1
+			age_text.text = "AGE " + str(today_age)
+			
+			new_month()
+			#new_year()
+	
+	update_calendar_label()
+
+
+
+var trade_screen_pos = Vector2(726, -440)
+
+var profile_screen_pos = Vector2(2150, -440)
+
+@onready var temp_text = $ProfileScreen/BLACK/tempText
+@onready var next_phase_button = $TradeScreen/play_stop/NextPhaseButton
+
+@onready var play_stop_frame = $TradeScreen/play_stop/PlayStopFrame
+
+
+func new_month():
+	if today_month == 4 or today_month == 7 or today_month == 10 or today_month == 1:
+		show_message("QUARTER ENDING SOON", "CURRENT QUARTER IS COMING TOWARDS THE END.\nPREPARE SOME CASH TO DO SOME SHOPPING AND MANAGE POSSIBLE EVENTS.", "FROM: TRADEBOT")
+		play_button.visible = false
+		stop_button.visible = false
+		play_stop_frame.visible = false
+		next_phase_button.visible = true
+		phase_2_onready = true
+		
+		unplayable = true
+
+var phase_2_onready = false
+
+func _on_next_phase_button_pressed():
+	play_button.visible = true
+	stop_button.visible = true
+	play_stop_frame.visible = true
+	next_phase_button.visible = false
+	
+	var tween = self.create_tween()
+	tween.tween_property(trade_bgm, "volume_db", 0, 3).from(-10)
+	
+	next_month_good.play()
+	newday_animation.play("NewPhase")
+	await get_tree().create_timer(0.5).timeout
+	
+	
+	
+	if today_month == 4:
+		temp_text.text = "[center]END OF QUARTER 1"
+		stop_button.button_pressed = true
+	
+		phase = 2
+	
+
+		
+		main_camera.global_position = profile_screen_pos
+		
+		stop_button.button_pressed = true
+		
+	if today_month == 7:
+		temp_text.text = "[center]END OF QUARTER 2"
+		stop_button.button_pressed = true
+	
+		phase = 2
+	
+
+		
+		main_camera.global_position = profile_screen_pos
+		
+		stop_button.button_pressed = true
+	
+	if today_month == 10:
+		temp_text.text = "[center]END OF QUARTER 3"
+		stop_button.button_pressed = true
+	
+		phase = 2
+	
+
+		
+		main_camera.global_position = profile_screen_pos
+		
+		stop_button.button_pressed = true
+		
+	if today_month == 1:
+		new_year()
+
+func new_year():
+	print("new year")
+	
+	temp_text.text = "[center]END OF AN YEAR"
+	stop_button.button_pressed = true
+	
+	phase = 2
+	
+	main_camera.global_position
+	if game_over_triggered == false:
+		ap.play("SceneSwap_2")
+	main_camera.global_position = profile_screen_pos
+	
+
+var new_year_event = false
+
+func new_year_message():
+	if today_month == 1 and phase == 2:
+		var popup_desc_1 = "YOU ARE NOW " + str(today_age) + " YEARS OLD"
+		var popup_desc_2 = "-INFLATION GONE UP TO " + str(inflation) + "%"
+		var popup_desc_3 = "-ALL PRICES INCREASED BY " + str(inflation) + "%"
+		var popup_desc_4 = "-ALL STATS DECAY A LITTLE FASTER"
+		
+		var popup_desc_AIO = popup_desc_1 + "\n\n" + popup_desc_2 + "\n" + popup_desc_3 + "\n" + popup_desc_4
+		
+		
+		new_year_event = true
+		trigger_simple_popup("NEW YEAR HAS BEGUN", popup_desc_AIO)
+		
+
+
+#SKILLS
+
+
+var experience = 0:
+	set(value):
+		experience = value
+		
+		
+		exp_progress.value = experience
+		exp_progress.max_value = required_exp
+		
+		setup_lvl_up()
+		
+		if exp_progress.value == exp_progress.max_value:
+			level_up_button.visible = true
+		else:
+			level_up_button.visible = false
+		
+		
+
+var required_exp = 100:
+	set(value):
+		required_exp = value
+		
+		exp_progress.value = experience
+		exp_progress.max_value = required_exp
+		
+		
+		level_up.tooltip_label.text = "LEVEL: " + str(level)+ "[color=gray][font_size=20](EXP: " + str(experience) + "/" + str(required_exp) + ")\n\n" + "[font_size=18][color=darkgray]YOU CAN EARN EXPERIENCE THROUGH MAKING PROFIT IN TRADES."
+		setup_lvl_up()
+
+
+
+@onready var level_title = $ProfileScreen/Skills/LevelTitle
+
+
+
+var level = 1:
+	set(value):
+		level = value
+		skill_reroll_count = max_skill_reroll_count
+		#required_exp = level * level * level * 2000
+		required_exp = level
+		level_title.text = "[right]LV: " + str(level)
+		
+func setup_lvl_up():
+	
+	level_up.tooltip_label.text = "LEVEL: " + str(level)+ "[color=gray][font_size=20](EXP: " + str(experience) + "/" + str(required_exp) + ")\n\n" + "[font_size=15][color=darkgray]YOU CAN EARN EXPERIENCE THROUGH MAKING PROFIT IN TRADES."
+	
+		
+@onready var exp_progress = $TradeScreen/LevelUp/EXPProgress
+@onready var level_up_button = $TradeScreen/LevelUp/LevelUpButton
+@onready var level_up = $TradeScreen/LevelUp
+
+
+@onready var skillup_audio = $SFX/skillupAudio
+@onready var skill_sel_audio = $SFX/skillSelAudio
+
+
+func _on_level_up_button_pressed():
+	
+	if slot1_skill == null:
+		
+		level += 1
+
+		if experience < required_exp:
+			level_up_button.visible = false
+		else:
+			level_up_button.visible = true
+	
+	skillup_audio.play()
+	
+	stop_button.button_pressed = true
+	unplayable = true
+	
+	load_new_skill()
+	
+	
+var active_skills : Array[int]
+
+@onready var choose_skill = $TradeScreen/ChooseSkill
+
+
+@onready var skills_folder = $TradeScreen/ChooseSkill/SkillsFolder
+@onready var skill_holder = $ProfileScreen/Skills/SkillThumbnails/SkillHolder
+
+@onready var skill_thumbnails = $ProfileScreen/Skills/SkillThumbnails
+
+
+@onready var skill_thumbnail_1 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect1/SkillThumbnail1
+@onready var skill_name_1 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect1/SkillName1
+@onready var skill_thumbnail_2 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect2/SkillThumbnail2
+@onready var skill_name_2 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect2/SkillName2
+@onready var skill_thumbnail_3 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect3/SkillThumbnail3
+@onready var skill_name_3 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect3/SkillName3
+
+@onready var skill_desc_1 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect1/SkillDesc1
+@onready var skill_desc_2 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect2/SkillDesc2
+@onready var skill_desc_3 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect3/SkillDesc3
+
+
+var new_skill : Skill = null
+
+
+var slot1_skill : Skill
+var slot2_skill : Skill
+var slot3_skill : Skill
+
+@onready var skillpop_audio = $SFX/skillpopAudio
+
+
+func load_new_skill():
+	
+	#choose_skill.visible = true
+	newday_animation.stop()
+	ap.play("RESET")
+	ap.play("skill_show")
+	skillpop_audio.play()
+	if slot1_skill == null:
+	
+		new_skill = null
+		
+		var whilechecker = 0
+		var possible_skills : Array
+		
+		var skill_count = 9
+		
+		while skill_count != 0:
+			
+			if new_skill != null:
+				new_skill.queue_free()
+		
+		
+			var new_skill_location = "res://Skills/skill_" + str(skill_count) + ".tscn"
+			var new_skill_load = load(new_skill_location)
+			
+			new_skill = new_skill_load.instantiate()
+			
+			new_skill.main_screen = self
+			
+			if new_skill.check() == true:
+				
+				possible_skills += [skill_count]
+				
+				
+			skill_count -= 1
+			
+		if new_skill != null:
+			new_skill.queue_free()
+				
+		
+		var slot_count = 0
+		for x in 3:
+			slot_count += 1
+			if possible_skills.size() >= 1:
+				var picked_numb = possible_skills.pick_random()
+				
+				var new_skill_location = "res://Skills/skill_" + str(picked_numb) + ".tscn"
+				var new_skill_load = load(new_skill_location)
+				new_skill = new_skill_load.instantiate()
+				
+				new_skill.main_screen = self
+				possible_skills.erase(picked_numb)
+			
+			else:
+				var new_skill_load = load("res://Skills/skill_0.tscn")
+				new_skill = new_skill_load.instantiate()
+				new_skill.main_screen = self
+				
+			if slot_count == 1:
+				
+				new_skill.setup_desc()
+				
+				skill_thumbnail_1.texture = new_skill.thumbnail
+				skill_name_1.text = "[center]" + new_skill.title
+				skill_desc_1.text = "[center]" + new_skill.description
+				slot1_skill = new_skill
+			if slot_count == 2:
+				
+				new_skill.setup_desc()
+				
+				skill_thumbnail_2.texture = new_skill.thumbnail
+				skill_name_2.text = "[center]" + new_skill.title
+				skill_desc_2.text = "[center][color=grey]" + new_skill.description
+				slot2_skill = new_skill
+			if slot_count == 3:
+				
+				new_skill.setup_desc()
+			
+				skill_thumbnail_3.texture = new_skill.thumbnail
+				skill_name_3.text = "[center]" + new_skill.title
+				skill_desc_3.text = "[center][color=grey]" + new_skill.description
+				slot3_skill = new_skill
+
+@onready var skill_select_1 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect1
+@onready var skill_select_2 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect2
+@onready var skill_select_3 = $TradeScreen/ChooseSkill/TextureRect/SkillSelect3
+
+
+func skill_selected():
+	
+	choose_skill.visible = false
+	#skill_select_1.set_mouse_filter(2)
+	#skill_select_2.set_mouse_filter(2)
+	#skill_select_3.set_mouse_filter(2)
+	unplayable = false
+	slot1_skill = null
+	slot2_skill = null
+	slot3_skill = null
+
+func _on_skill_select_1_pressed():
+	
+	skill_sel_audio.play()
+	
+	slot1_skill.skill_effect()
+
+	#ap.play("skill_sel")
+	ap.play("skill_sel")
+	
+	active_skills += [slot1_skill.skill_id]
+	
+
+	
+	
+	if active_skills.size() > 1:
+		var sel_skill : skill_holder_class = skill_holder.duplicate()
+		skill_holder.add_sibling(sel_skill)
+		sel_skill.texture = slot1_skill.thumbnail
+		
+		slot1_skill.setup_desc_for_load()
+		sel_skill.skill_tooltip_label.text = "[font_size=30]" + slot1_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot1_skill.description
+	
+	else:
+		skill_holder.texture = slot1_skill.thumbnail
+		
+		slot1_skill.setup_desc_for_load()
+		skill_holder.skill_tooltip_label.text = "[font_size=30]" + slot1_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot1_skill.description
+	
+	print(active_skills)
+	
+	
+	
+
+func _on_skill_select_2_pressed():
+	skill_sel_audio.play()
+	
+	slot2_skill.skill_effect()
+
+	ap.play("skill_sel")
+	active_skills += [slot2_skill.skill_id]
+	
+
+	
+	if active_skills.size() > 1:
+		var sel_skill = skill_holder.duplicate()
+		skill_holder.add_sibling(sel_skill)
+		sel_skill.texture = slot2_skill.thumbnail
+		
+		slot2_skill.setup_desc_for_load()
+		sel_skill.skill_tooltip_label.text = "[font_size=30]" + slot2_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot2_skill.description
+	
+	else:
+		skill_holder.texture = slot2_skill.thumbnail
+		
+		slot2_skill.setup_desc_for_load()
+		skill_holder.skill_tooltip_label.text = "[font_size=30]" + slot2_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot2_skill.description
+		
+	print(active_skills)
+	
+
+	
+
+func _on_skill_select_3_pressed():
+	skill_sel_audio.play()
+	
+	slot3_skill.skill_effect()
+
+	ap.play("skill_sel")
+	active_skills += [slot3_skill.skill_id]
+
+	
+	if active_skills.size() > 1:
+		var sel_skill = skill_holder.duplicate()
+		skill_holder.add_sibling(sel_skill)
+		sel_skill.texture = slot3_skill.thumbnail
+		
+		slot3_skill.setup_desc_for_load()
+		sel_skill.skill_tooltip_label.text = "[font_size=30]" + slot3_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot3_skill.description
+		
+	
+	else:
+		skill_holder.texture = slot3_skill.thumbnail
+		
+		slot3_skill.setup_desc_for_load()
+		skill_holder.skill_tooltip_label.text = "[font_size=30]" + slot3_skill.title + "\n\n" + "[font_size=20][color=gray]" + slot3_skill.description
+	
+	print(active_skills)
+
+	
+
+
+func loadup_skill(skill_index : int):
+	var new_skill_location = "res://Skills/skill_" + str(skill_index) + ".tscn"
+	var new_skill_load = load(new_skill_location)
+	var load_skill = new_skill_load.instantiate()
+		
+	if active_skills.size() > 0:
+		
+		var load_skill_holder = skill_holder.duplicate()
+		skill_holder.add_sibling(load_skill_holder)
+		load_skill_holder.texture = load_skill.thumbnail
+		load_skill.setup_desc_for_load()
+		load_skill_holder.skill_tooltip_label.text = "[font_size=30]" + load_skill.title + "\n\n" + "[font_size=20][color=gray]" + load_skill.description
+		
+	else:
+		load_skill.setup_desc_for_load()
+		skill_holder.texture = load_skill.thumbnail
+		skill_holder.skill_tooltip_label.text = "[font_size=30]" + load_skill.title + "\n\n" + "[font_size=20][color=gray]" + load_skill.description
+	
+	active_skills += [skill_index]
+@onready var skill_reroll_button = $TradeScreen/ChooseSkill/SkillRerollButton
+
+@onready var skill_reroll_count_label = $TradeScreen/ChooseSkill/SkillRerollButton/SkillRerollCountLabel
+
+@onready var skill_reroll_audio = $SFX/skillRerollAudio
+
+var max_skill_reroll_count = 1:
+	set(value):
+		max_skill_reroll_count = value
+		skill_reroll_count_label.text = "[center]" + str(skill_reroll_count) + "/" + str(max_skill_reroll_count)
+		if skill_reroll_count < 1:
+			skill_reroll_button.disabled = true
+		else:
+			skill_reroll_button.disabled = false
+		
+		
+var skill_reroll_count = 1:
+	set(value):
+		skill_reroll_count = value
+		skill_reroll_count_label.text = "[center]" + str(skill_reroll_count) + "/" + str(max_skill_reroll_count)
+		if skill_reroll_count < 1:
+			skill_reroll_button.disabled = true
+		else:
+			skill_reroll_button.disabled = false
+
+
+
+func _on_skill_reroll_button_pressed():
+	
+	skill_reroll_count -= 1
+	if skill_reroll_count == 0:
+		skill_reroll_button.disabled = true
+	
+	slot1_skill = null
+	slot2_skill = null
+	slot3_skill = null
+	
+	await get_tree().create_timer(0.2).timeout
+	
+	skill_reroll_audio.play()
+	load_new_skill()
+
+
+
+func _on_skill_coverer_pressed():
+	choose_skill.visible = false
+	
+	unplayable = false
+
+
+###########################################################################
+###########################################################################
+###########################################################################
+###########################################################################
+###########################################################################
+
+
+#PROFILE SCREEN
+
+
+
+#POPUP ALERT
+
+@onready var profile_pop_up_window = $ProfileScreen/SecondaryButtons/ProfilePopUpWindow
+@onready var simple_pop_up_box = $ProfileScreen/SecondaryButtons/ProfilePopUpWindow/SimplePopUpBox
+
+@onready var pop_up_title = $ProfileScreen/SecondaryButtons/ProfilePopUpWindow/SimplePopUpBox/PopUpTitle
+@onready var pop_up_desc = $ProfileScreen/SecondaryButtons/ProfilePopUpWindow/SimplePopUpBox/PopUpDesc
+@onready var noti_sender = $TradeScreen/TradeNotification/NotificationBox/NotiSender
+
+
+@onready var message = $TradeScreen/Message
+
+@onready var message_icon : message_class = $TradeScreen/Message/MessageIcon
+
+@onready var new_message = $SFX/new_message
+
+@onready var new_message_arrival = $SFX/new_message_arrival
+
+
+var queued_messages = 0 :
+	set(value):
+		queued_messages = value
+		if queued_messages == 1:
+			message_icon.texture = load("res://Graphics/UI/mail/message.png")
+		elif queued_messages > 1 and queued_messages < 10:
+			message_icon.texture = load("res://Graphics/UI/mail/message" + str(queued_messages) + ".png")
+		elif  queued_messages > 9:
+			message_icon.texture = load("res://Graphics/UI/mail/message9+.png")
+		
+var queued_message_info : Dictionary
+
+func show_message(title_text:String, desc_text:String, sender_text:String):
+	new_message_arrival.play()
+	stop_button.button_pressed = true
+	unplayable = true
+	queued_messages += 1
+	
+	queued_message_info[queued_messages] = {
+		"title_text": title_text,
+		"desc_text": desc_text,
+		"sender_text": sender_text,
+		"queued_messages": queued_messages,
+	}
+		
+	message.visible = true
+
+
+func trigger_simple_popup(title_text:String, desc_text:String):
+	
+	pop_up_title.text = "[center]" + title_text
+	pop_up_desc.text = "[center]" + desc_text
+	
+	var popup_desc_tween = pop_up_desc.create_tween()
+	popup_desc_tween.tween_property(pop_up_desc, "visible_ratio", 1.0, 0.8).from(0.0)
+	
+	profile_pop_up_window.visible = true
+	button_coverer.visible = true
+	if new_year_event == true:
+		button_coverer.visible = false
+	
+	
+	
+
+func _on_pop_up_clear_button_pressed():
+	clear_open_buttons()
+	
+	if new_year_event == true:
+		new_email()
+		new_year_event = false
+	
+	
+@onready var warning_pop_up_window_2 = $ProfileScreen/SecondaryButtons/WarningPopUpWindow2
+	
+@onready var warning_pop_up_title = $ProfileScreen/SecondaryButtons/WarningPopUpWindow2/WarningPopUpBox/WarningPopUpTitle
+@onready var warning_pop_up_desc = $ProfileScreen/SecondaryButtons/WarningPopUpWindow2/WarningPopUpBox/WarningPopUpDesc
+
+func _on_warning_pop_up_clear_button_2_pressed():
+	clear_open_buttons()
+	next_month_stat_change()
+
+
+func trigger_warning_popup(title_text:String, desc_text:String):
+	
+	
+	
+	warning_pop_up_title.text = "[center]" + title_text
+	warning_pop_up_desc.text = "[center]" + desc_text
+	
+	var popup_desc_tween = warning_pop_up_desc.create_tween()
+	popup_desc_tween.tween_property(warning_pop_up_desc, "visible_ratio", 1.0, 0.8).from(0.0)
+	
+	warning_pop_up_window_2.visible = true
+	button_coverer.visible = true
+	
+	dddd_audio.play()
+	await get_tree().create_timer(0.8).timeout
+	dddd_audio.stop()
+
+#######################
+##### STATUS BARS #####
+#######################
+
+func setup_status():
+	health = preset_health
+	max_health = preset_max_health
+	health_modifier = -20
+	
+	sanity = preset_sanity
+	max_sanity = preset_max_sanity
+	sanity_modifier = -20
+	
+	reputation = preset_reputation
+	max_reputation = preset_max_reputation
+	reputation_modifier = -20
+	
+	excitement = preset_excitement
+	max_excitement = preset_max_excitement
+	excitement_modifier = -20
+
+func reset_modifier():
+	health_modifier = 0
+	sanity_modifier = 0
+	reputation_modifier = 0
+	excitement_modifier = 0
+
+#HEALTH
+@onready var health_bar_1 = $ProfileScreen/StatusInfo/StatusBars/HealthBar1
+@onready var health_tag = $ProfileScreen/StatusInfo/StatusBarTags/HealthTag
+@onready var health_modifier_text = $ProfileScreen/StatusInfo/StatusBarsModifiers/HealthModifierText
+@onready var health_current = $ProfileScreen/StatusInfo/StatusBarCurrent/HealthCurrent
+
+
+@onready var trade_health_bar = $TradeScreen/BarsOnTrade/TradeHealthBar
+
+
+var preset_health = 100
+var preset_max_health = 100
+
+var health_warned_date = 0
+var health_warned_month = 0
+
+var health = 100 : 
+	set(value):
+		
+		if value > max_health:
+			value = max_health
+		if value < 0:
+			value = 0	
+			print("ZERO")
+			game_over("MALADY TOOK YOUR FATE")
+		
+		
+		health = value
+		
+		if health <= snapped(max_health/20 , 1) and phase == 1:
+			if health_warned_date < today_day - 10 or health_warned_month != today_month:
+				show_message("CRITICAL HEALTH WARNING", "YOUR HEALTH IS UNDER 5%.\nTHIS MAY CAUSE UNDESIRABLE EFFECTS.", "FROM: STAT TRACKER")
+				health_warned_date = today_day
+				health_warned_month = today_month
+				
+		var tween = health_bar_1.create_tween()
+		tween.tween_property(health_bar_1, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		
+		var tween2 = trade_health_bar.create_tween()
+		tween.tween_property(trade_health_bar, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		health_current.text = "[right]" + str(health) + " / " + str(max_health)
+	
+var max_health = 100 :
+	set(value):
+		max_health = value
+		health_bar_1.max_value = max_health
+		
+		health_current.text = "[right]" + str(health) + " / " + str(max_health)
+
+var health_modifier = 0 :
+	set(value):
+		health_modifier = value
+		if health_modifier >= 0:
+			health_modifier_text.text = "[right][color=green](" + str(snapped(health_modifier,1)) + ")"
+		else:
+			health_modifier_text.text = "[right][color=crimson](" + str(snapped(health_modifier,1)) + ")"
+
+#SANITY
+@onready var sanity_bar_2 = $ProfileScreen/StatusInfo/StatusBars/SanityBar2
+@onready var sanity_tag_2 = $ProfileScreen/StatusInfo/StatusBarTags/SanityTag2
+@onready var sanity_modifier_text = $ProfileScreen/StatusInfo/StatusBarsModifiers/SanityModifierText
+@onready var sanity_current = $ProfileScreen/StatusInfo/StatusBarCurrent/SanityCurrent
+
+
+@onready var trade_sanity_bar = $TradeScreen/BarsOnTrade/TradeSanityBar
+
+
+var preset_sanity = 100
+var preset_max_sanity = 100
+
+var sanity_warned_date = 0
+var sanity_warned_month = 0
+
+
+var sanity = 100 : 
+	set(value):
+		
+		if value > max_sanity:
+			value = max_sanity
+		if value < 0:
+			value = 0	
+			game_over("YOU DROVE YOURSELF INSANE")
+			
+		sanity = value
+		
+		if sanity <= snapped(max_sanity/20 , 1) and phase == 1:
+			if sanity_warned_date < today_day - 10 or sanity_warned_month != today_month:
+				show_message("CRITICAL SANITY WARNING", "YOUR SANITY IS UNDER 5%.\nTHIS MAY CAUSE UNDESIRABLE EFFECTS.", "FROM: STAT TRACKER")
+				sanity_warned_date = today_day
+				sanity_warned_month = today_month
+				
+		var tween = sanity_bar_2.create_tween()
+		tween.tween_property(sanity_bar_2, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		var tween2 = trade_sanity_bar.create_tween()
+		tween.tween_property(trade_sanity_bar, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		sanity_current.text = "[right]" + str(sanity) + " / " + str(max_sanity)
+		
+	
+var max_sanity = 100 :
+	set(value):
+		max_sanity = value
+		sanity_bar_2.max_value = max_sanity
+		trade_sanity_bar.max_value = max_sanity
+		
+		sanity_current.text = "[right]" + str(sanity) + " / " + str(max_sanity)
+		
+var sanity_modifier = 0 :
+	set(value):
+		sanity_modifier = value
+		if sanity_modifier >= 0:
+			sanity_modifier_text.text = "[right][color=green](" + str(sanity_modifier) + ")"
+		else:
+			sanity_modifier_text.text = "[right][color=crimson](" + str(sanity_modifier) + ")"
+
+#REPUTATION
+@onready var reputation_bar_3 = $ProfileScreen/StatusInfo/StatusBars/ReputationBar3
+@onready var reputation_tag_3 = $ProfileScreen/StatusInfo/StatusBarTags/ReputationTag3
+@onready var reputation_modifier_text = $ProfileScreen/StatusInfo/StatusBarsModifiers/ReputationModifierText
+@onready var reputation_current = $ProfileScreen/StatusInfo/StatusBarCurrent/ReputationCurrent
+
+
+@onready var trade_reputation_bar = $TradeScreen/BarsOnTrade/TradeReputationBar
+
+
+var preset_reputation = 100
+var preset_max_reputation = 100
+
+
+var reputation_warned_date = 0
+var reputation_warned_month = 0
+
+
+var reputation = 100 : 
+	set(value):
+		
+		if value > max_reputation:
+			value = max_reputation
+		if value < 0:
+			value = 0	
+			game_over("YOU WERE FORGOTTEN BY ALL MEN")
+			
+		reputation = value
+		
+		
+		if reputation <= snapped(max_reputation/20 , 1) and phase == 1:
+			if reputation_warned_date < today_day - 10 or reputation_warned_month != today_month:
+				show_message("CRITICAL REPUTATION WARNING", "YOUR REPUTATION IS UNDER 5%.\nTHIS MAY CAUSE UNDESIRABLE EFFECTS.", "FROM: STAT TRACKER")
+				reputation_warned_date = today_day
+				reputation_warned_month = today_month
+		
+		var tween = reputation_bar_3.create_tween()
+		tween.tween_property(reputation_bar_3, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		
+		var tween2 = trade_reputation_bar.create_tween()
+		tween.tween_property(trade_reputation_bar, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		reputation_current.text = "[right]" + str(reputation) + " / " + str(max_reputation)
+	
+var max_reputation = 100 :
+	set(value):
+		max_reputation = value
+		reputation_bar_3.max_value = max_reputation
+		
+		reputation_current.text = "[right]" + str(reputation) + " / " + str(max_reputation)
+
+var reputation_modifier = 0 :
+	set(value):
+		reputation_modifier = value
+		if reputation_modifier >= 0:
+			reputation_modifier_text.text = "[right][color=green](" + str(reputation_modifier) + ")"
+		else:
+			reputation_modifier_text.text = "[right][color=crimson](" + str(reputation_modifier) + ")"
+
+
+
+#EXCITEMENT
+@onready var excitement_bar_4 = $ProfileScreen/StatusInfo/StatusBars/ExcitementBar4
+@onready var excitement_tag_4 = $ProfileScreen/StatusInfo/StatusBarTags/ExcitementTag4
+@onready var excitement_modifier_text = $ProfileScreen/StatusInfo/StatusBarsModifiers/ExcitementModifierText
+@onready var excitement_current = $ProfileScreen/StatusInfo/StatusBarCurrent/ExcitementCurrent
+
+
+@onready var trade_excitement_bar = $TradeScreen/BarsOnTrade/TradeExcitementBar
+
+
+var preset_excitement = 100
+var preset_max_excitement = 100
+
+
+var excitement_warned_date = 0
+var excitement_warned_month = 0
+
+
+var excitement = 100 : 
+	set(value):
+		
+		if value > max_excitement:
+			value = max_excitement
+		if value < 0:
+			value = 0	
+			game_over("YOU WERE BORED OUT OF YOUR MIND")
+		
+		excitement = value
+		
+		if excitement <= snapped(max_excitement/20 , 1) and phase == 1:
+			if excitement_warned_date < today_day - 10 or excitement_warned_month != today_month:
+				show_message("CRITICAL EXCITEMENT WARNING", "YOUR EXCITEMENT IS UNDER 5%.\nTHIS MAY CAUSE UNDESIRABLE EFFECTS.", "FROM: STAT TRACKER")
+				excitement_warned_date = today_day
+				excitement_warned_month = today_month
+		
+		
+		var tween = excitement_bar_4.create_tween()
+		tween.tween_property(excitement_bar_4, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		var tween2 = trade_excitement_bar.create_tween()
+		tween2.tween_property(trade_excitement_bar, "value", value, 0.2).set_trans(Tween.TRANS_LINEAR)
+		
+		excitement_current.text = "[right]" + str(excitement) + " / " + str(max_excitement)
+		
+		#excitement = value
+	
+	
+var max_excitement = 100 :
+	set(value):
+		max_excitement = value
+		excitement_bar_4.max_value = max_excitement
+		trade_excitement_bar.max_value = max_excitement
+		
+		excitement_current.text = "[right]" + str(excitement) + " / " + str(max_excitement)
+
+var excitement_modifier = 0 :
+	set(value):
+		excitement_modifier = value
+		if excitement_modifier >= 0:
+			excitement_modifier_text.text = "[right][color=green](" + str(excitement_modifier) + ")"
+		else:
+			excitement_modifier_text.text = "[right][color=crimson](" + str(excitement_modifier) + ")"
+
+
+
+var game_over_triggered = false
+
+#@onready var game_over_screen = $ProfileScreen/GameOverScreen
+@onready var game_over_screen = $GameOverScreen
+
+@onready var game_over_sfx = $SFX/game_over_sfx
+@onready var game_over_sfx_2 = $SFX/game_over_sfx2
+
+@onready var game_over_desc = $GameOverScreen/GameOverFrame/GameOverDesc
+@onready var game_over_desc_2 = $GameOverScreen/GameOverFrame/GameOverDesc2
+
+
+@onready var game_over_text = $GameOverScreen/GameOverText
+
+
+func game_over_text_tween():
+	var temptext_tween = game_over_text.create_tween()
+	temptext_tween.tween_property(game_over_text, "visible_ratio", 1.0, 0.8).from(0.0)
+
+func game_over(reason_of_death:String):
+	
+	if game_over_triggered == false:
+		game_over_triggered = true
+		
+		
+		if phase == 2:
+			game_over_screen.position = Vector2(1528,-748)
+		elif phase == 1:
+			game_over_screen.position = Vector2(111,-748)
+		
+		stop_button.button_pressed = true
+		
+		
+		var global_save_data: global_save = load("user://savegame0.tres") as global_save
+		global_save_data.lose_count += 1	
+		
+		
+		
+		#GAMEOVER DESC
+		
+		game_over_desc.text = "[center]" + reason_of_death
+		
+		var desc2_text : String
+		
+		var desc2_line1 = "[center]PLAY TIME: " + str(playtime_total)
+		var desc2_line2 = "AGE: " + str(today_age)
+		var desc2_line3 = "TOTAL VALUE: " + "$" + str(format_number_big(total_value))
+		var desc2_line4 = "LEVEL:" + str(level)
+		
+		
+		desc2_text = desc2_line1 + "\n" + desc2_line2 + "\n" + desc2_line3 + "\n" + desc2_line4
+		
+		game_over_desc_2.text = desc2_text
+		
+		
+		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		ap.play("game_over")
+		
+		
+		
+		trade_bgm.stream_paused = true
+		
+		await get_tree().create_timer(0.1).timeout
+		
+		game_over_sfx_2.play()
+		await get_tree().create_timer(1.4).timeout
+		
+		game_over_sfx.play()
+		
+		#game_over_sfx.finished
+		await get_tree().create_timer(5).timeout
+		trade_bgm.stream_paused = false
+		
+#		var tween = self.create_tween()
+#		tween.tween_property(trade_bgm, "volume_db", -20, 2).from(-5)
+#		#trade_bgm.stop()
+#		await get_tree().create_timer(0.2).timeout
+		AudioServer.playback_speed_scale *= 0.8
+		
+		#game_over_sfx.play()
+#		await get_tree().create_timer(2.5).timeout
+		
+		
+		
+		var tween2 = self.create_tween()
+		tween2.tween_property(trade_bgm, "volume_db", 0, 2).from(-20)
+		
+#	
+#
+#
+#		for x in 10:
+#			await get_tree().create_timer(0.2).timeout
+#
+#			AudioServer.playback_speed_scale *= 0.95
+
+
+
+###############
+### VICTORY ###
+###############
+
+@onready var victory_sfx = $SFX/victory_sfx
+@onready var victory_screen = $VictoryScreen
+
+var has_won = false
+var victory_sequence = false
+
+func victory(vic_cond : String):
+
+	has_won = true
+	victory_sequence = true
+	
+	stop_button.button_pressed = true
+	
+	
+	
+	var global_save_data: global_save = load("user://savegame0.tres") as global_save
+	global_save_data.win_count += 1
+	
+	game_over_desc.text = "[center]" + vic_cond
+	
+	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+	
+	trade_bgm.stream_paused = true
+	
+	await get_tree().create_timer(0.5).timeout
+	ap.play("victory")
+	
+	
+	
+	
+	
+	
+	
+	victory_sfx.play()
+	
+	
+	await get_tree().create_timer(7.5).timeout
+	
+	
+	AudioServer.playback_speed_scale *= 1.2
+	
+	#game_over_sfx.play()
+#		await get_tree().create_timer(2.5).timeout
+	
+	trade_bgm.stream_paused = false
+	victory_sequence = false
+	
+	var tween2 = self.create_tween()
+	tween2.tween_property(trade_bgm, "volume_db", 0, 2).from(-20)
+
+var on_replay = false
+
+func _on_replay_button_pressed():
+	
+	on_replay = true
+	
+	var global_save_data: global_save = load("user://savegame0.tres") as global_save
+	global_save_data.game_count += 1
+	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+	AudioServer.playback_speed_scale = 1
+	
+	get_tree().reload_current_scene()
+	#get_tree().change_scene_to_file("res://scene_reloader.tscn")
+
+func _on_mainmenu_button_pressed():
+	AudioServer.playback_speed_scale = 1
+	get_tree().change_scene_to_file("res://start_screen.tscn")
+
+
+func _on_continue_button_pressed():
+	
+	AudioServer.playback_speed_scale = 1
+	victory_screen.visible = false
+	#get_tree().reload_current_scene()
+
+######SECONDARY BUTTON EXAMPLE#########
+
+#func _on_test_button_1_pressed():
+#	button_coverer.visible = true
+#	test_button_2.visible = true
+#
+#
+#
+#func _on_test_button_2_pressed():
+#
+#	test_button_22.visible = true
+#
+#
+#
+#func _on_test_button_22_pressed():
+#	clear_open_buttons()
+
+#############################
+#SECONDARY BUTTON MANAGEMENT#
+#############################
+
+@onready var button_coverer = $ProfileScreen/ButtonCoverer
+
+@onready var secondary_buttons = $ProfileScreen/SecondaryButtons
+
+
+func _on_button_coverer_pressed():
+	clear_open_buttons()
+
+
+
+func clear_open_buttons():
+	var repeat_count = secondary_buttons.get_child_count()
+	var child_index = 0
+	
+	for x in repeat_count:
+			
+		var sel_child = secondary_buttons.get_child(child_index)
+		
+		sel_child.visible = false
+		
+		child_index += 1
+	
+	button_coverer.visible = false
+
+
+@onready var next_month_button = $ProfileScreen/NextMonthButton
+@onready var full_coverer = $ProfileScreen/FullCoverer
+
+#NEXT TURN BUTTON
+
+
+var fatal_stat_count = 0
+
+
+func _on_next_month_button_pressed():
+	full_coverer.visible = true
+	
+	fatal_stat_count = 0
+	
+	if health + health_modifier <= 0:
+		fatal_stat_count += 1
+		
+	if sanity + sanity_modifier <= 0:
+		fatal_stat_count += 1
+	if reputation + reputation_modifier <= 0:
+		fatal_stat_count += 1
+	if excitement + excitement_modifier <= 0:
+		fatal_stat_count += 1
+	
+	print(fatal_stat_count)
+	
+	if fatal_stat_count > 0:
+		full_coverer.visible = false
+		trigger_warning_popup("VITAL STATS CRITICAL", "YOU HAVE" + str(fatal_stat_count) + "VITAL STATS THAT ARE DANGEROUSLY LOW.\n" +"PROCEEDING WITH CURRENT VITAL STATS WILL RESULT IN UNDESIRABLE RESULTS.\nFILL IT UP WITH SHOP ITEMS.")
+
+	else:
+		next_month_stat_change()
+	
+	
+	age_effects_updated = false
+
+@onready var next_month_bad = $SFX/nextMonthBad
+@onready var next_month_good = $SFX/nextMonthGood
+
+
+func next_month_stat_change():
+	
+	health += health_modifier
+	sanity += sanity_modifier
+	reputation += reputation_modifier
+	excitement += excitement_modifier
+	
+	if health > 0 and sanity > 0 and reputation > 0 and excitement > 0:
+	
+		apply_income()
+		
+		if game_over_triggered == false:
+			if health_modifier + sanity_modifier + reputation_modifier + excitement_modifier <= 0:
+				newday_animation.play("NewPhase")
+				var tween = self.create_tween()
+				tween.tween_property(trade_bgm, "volume_db", 0, 3).from(-10)
+				next_month_bad.play()
+			else:
+				newday_animation.play("NewPhase")
+				var tween = self.create_tween()
+				tween.tween_property(trade_bgm, "volume_db", 0, 3).from(-10)
+				next_month_good.play()
+		await get_tree().create_timer(1).timeout
+		
+		main_camera.global_position = trade_screen_pos
+		phase = 1
+		phase_2_onready = false
+		full_coverer.visible = false
+
+
+#################
+###AGE EFFECTS###
+#################
+
+#INFLATION
+
+var inflation = 5
+var inflation_rate = 1.5
+
+var prev_inflation = 5
+
+#ALL STAT MODIFIER
+
+var all_stat_modifier = -20
+var all_stat_modifier_add = 3
+
+var prev_all_stat_modifier = -5
+
+#AGE EFFECT UPDATE
+
+@onready var age_effects_all_stats = $ProfileScreen/AgeEffects/AgeEffectsAllStats
+@onready var age_effects_inflation = $ProfileScreen/AgeEffects/AgeEffectsInflation
+@onready var age_text_profile = $ProfileScreen/Profile/AgeTextProfile
+
+
+var age_effects_updated = false
+
+func update_age_effects():
+	
+	
+	
+	if today_month == 1 and age_effects_updated == false:
+		
+		
+		age_effects_updated = true
+		
+		
+		inflation *= inflation_rate
+		all_stat_modifier -= all_stat_modifier_add
+		health_modifier -= all_stat_modifier_add
+		sanity_modifier -= all_stat_modifier_add
+		reputation_modifier -= all_stat_modifier_add
+		excitement_modifier -= all_stat_modifier_add
+	
+
+	
+
+	inflation = snapped(inflation, 0.1)
+		
+	
+		
+	age_text_profile.text = "AGE: " + str(today_age)
+	age_effects_all_stats.text = "ALL STATS (" + str(all_stat_modifier) + ") / SEASON"
+	age_effects_inflation.text = "INFLATION (+" + str(inflation) + "%) / ALL COSTS UP"
+
+@onready var net_income_text = $ProfileScreen/Profile/NetIncomeText
+@onready var income_text = $ProfileScreen/Profile/IncomeText
+
+var net_income = 50:
+	set(value):
+		net_income = value
+		#update_income()
+		
+var income = 1000:
+	set(value):
+		income = value
+		update_income()
+		
+var expense = 1000:
+	set(value):
+		expense = value
+		update_income()
+		
+func update_income():
+	
+	net_income = income - expense
+	net_income_text.text = "NET INCOME: $" + str(net_income)
+	income_text.text = "[right] INCOME:(" + str(income) + ") \n- EXPENSE: (" + str(expense) + ")" 
+
+func count_income(target_numb):
+	net_income_text.text = "NET INCOME: $" + str(snapped(target_numb, 0.01))
+
+func apply_income():
+	balance += net_income
+	var balance_tween = self.create_tween()
+	balance_tween.tween_method(self.count_income, snapped(net_income, 0.1), snapped(0, 0.01), 0.5)
+	
+
+
+
+
+#####################
+##### PROF MAIL #####
+#####################
+
+@onready var profile_mail = $ProfileScreen/ProfileMail
+@onready var mail_closed : mail = $ProfileScreen/ProfileMail/MailClosed
+
+@onready var new_mail_arrival = $SFX/new_mail_arrival
+@onready var new_mail = $SFX/new_mail
+
+
+func new_email():
+	print("new email func")
+	#new_mail_arrival.play()
+	profile_mail.visible = true
+	mail_closed.new_mail()
+
+
+@onready var select_event_window = $ProfileScreen/SecondaryButtons/SelectEventWindow
+@onready var simple_tick = $SFX/simple_tick
+@onready var select_event_desc = $ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventDesc
+
+@onready var select_event_choice_1 = $ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice1
+@onready var select_event_choice_4 = $ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice4
+
+
+func open_event_selection():
+	select_event_window.visible = true
+	
+	if today_value_change >= 0:
+		select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
+	else:
+		select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
+	
+	
+	
+	if today_month == 1:
+		select_event_choice_1.visible = false
+		select_event_choice_4.visible = true
+		
+		if today_value_change >= 0:
+			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
+		else:
+			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
+	
+		
+	else:
+		select_event_choice_1.visible = true
+		select_event_choice_4.visible = false
+
+
+func _on_select_event_choice_1_pressed():
+	#TRAINING
+	#WILL NEED 4 EVENTS FOR THIS, 11,12,13,14
+	
+	#1,2  1,4, 2,3  3,4  
+	#FOUR EVENTS GROUPED LIKE SUCH.
+	# 1=HEALTH 2=SANITY 3=REP 4=EXCIT
+	
+	load_new_event(11,11,0,0)
+	select_event_window.visible = false
+	simple_tick.play()
+
+
+func _on_select_event_choice_2_pressed():
+	pass
+	#NULL FOR NOW
+
+
+func _on_select_event_choice_3_pressed():
+	pass
+	#NULL FOR NOW
+
+
+func _on_select_event_choice_4_pressed():
+	#NEW TRAIT
+	#SLOTS 100 AND BEYOND
+	#TRIGGERED ON YEAR START
+	load_new_event(0,0,0,0)
+	select_event_window.visible = false
+	simple_tick.play()
+
+
+##################
+##### EVENTS #####
+##################
+
+var active_events : Array[Event]
+
+var new_event : Event = null
+
+
+@onready var event_holder = $ProfileScreen/Events/EventHolder
+
+@onready var events_folder = $ProfileScreen/Events/EventsFolder
+@onready var events_thumbnail_container = $ProfileScreen/Events/EventsThumbnailContainer
+
+
+func load_new_event(event_id_from : int = 0, event_id_to : int = 0, choose: int = 0, duration: int = 0, has_triggered = false, personal_var = 0):
+	var check_event = false
+	new_event = null
+	
+	var whilechecker = 0
+	
+	while check_event == false and whilechecker != 10:
+		
+		whilechecker += 1
+		
+		if new_event != null:
+			new_event.queue_free()
+		
+		var event_index
+		if event_id_from == 0:
+			event_index = randi_range(4,5)
+		else:
+			event_index = randi_range(event_id_from,event_id_to)
+		
+		var new_event_location = "res://Events/event_" + str(event_index) + ".tscn"
+		var new_event_load = load(new_event_location)
+		
+		new_event = new_event_load.instantiate()
+		
+		new_event.main_screen = self
+		
+		if new_event.check() == true:
+			check_event = true
+		
+	
+	
+	
+
+	if whilechecker != 10:
+		
+		if personal_var != 0:
+			new_event.personal_var = personal_var
+
+		events_folder.add_child(new_event)
+		
+		var new_event_holder : EventHolder = event_holder.duplicate()
+		events_thumbnail_container.add_child(new_event_holder)
+		events_thumbnail_container.move_child(new_event_holder, 0)
+		new_event_holder.visible = true
+		
+		
+		if events_thumbnail_container.get_child_count() > 20:
+			events_thumbnail_container.columns = 12
+			events_thumbnail_container.scale.x = 0.20
+			events_thumbnail_container.scale.y = 0.20
+			
+			var child_index = 0
+			
+			for x in events_thumbnail_container.get_child_count():
+				if events_thumbnail_container.get_child(child_index) is EventHolder:
+					events_thumbnail_container.get_child(child_index).tooltip.scale.x = 2.4*2.5
+					events_thumbnail_container.get_child(child_index).tooltip.scale.y = 2.4*2.5
+					
+					child_index += 1
+					
+		elif events_thumbnail_container.get_child_count() > 7:
+			events_thumbnail_container.columns = 10
+			events_thumbnail_container.scale.x = 0.28
+			events_thumbnail_container.scale.y = 0.28
+			
+			var child_index = 0
+			
+			for x in events_thumbnail_container.get_child_count():
+				if events_thumbnail_container.get_child(child_index) is EventHolder:
+					events_thumbnail_container.get_child(child_index).tooltip.scale.x = 1.56*2.5
+					events_thumbnail_container.get_child(child_index).tooltip.scale.y = 1.56*2.5
+					
+					child_index += 1
+						
+		else:
+			events_thumbnail_container.columns = 7
+			events_thumbnail_container.scale.x = 0.4
+			events_thumbnail_container.scale.y = 0.4
+			
+			var child_index = 0
+			
+			for x in events_thumbnail_container.get_child_count():
+				if events_thumbnail_container.get_child(child_index) is EventHolder:
+					events_thumbnail_container.get_child(child_index).tooltip.scale.x = 1.2*2.5
+					events_thumbnail_container.get_child(child_index).tooltip.scale.y = 1.2*2.5
+					
+					child_index += 1
+					
+		new_event_holder.texture = new_event.thumbnail
+		#new_event_holder.tooltip_text = str(new_event.description) + "\n [color=red]TURNS REMAINING:" + str(new_event.duration_turns)
+		
+		new_event.connected_thumbnail = new_event_holder
+		
+		new_event.event_setup()
+		
+		active_events += [new_event]
+		
+		if has_triggered == true:
+			new_event.already_triggered = true
+		
+		if duration != 0:
+			new_event.duration_turns = duration
+		
+		
+		
+		if choose != 0:
+			new_event.choice_numb = choose
+			new_event.choice_panel.queue_free()
+			new_event.event_basic_function()
+		
+			
+		
+	
+	else:
+		print("no valid event")
+
+	
+	#button_coverer.visible = true
+	
+func trigger_all_event_functions():
+	
+	var current_event = null
+	var event_index = 0
+	
+	for x in active_events.size():
+		
+		current_event = active_events[event_index]
+		
+		if current_event.duration_turns > 1:
+			print(current_event)
+			current_event.event_basic_function()
+			print(current_event)
+			event_index += 1
+		
+		else :
+			active_events.remove_at(event_index)
+			current_event.death()
+		
+		
+
+func _on_new_event_button_pressed():
+	new_email()
+	#load_new_event(0,0)
+
+
+
+
+############################
+########## ASSETS ##########
+############################
+
+
+
+#VARIABLE SETUP SOMEWHAT SAME FOR ALL 4 ASSETS
+
+############
+####LOVE####
+############
+
+#THUMBNAIL IMAGE
+@onready var love_thumbnail_small = $ProfileScreen/Assets/HBoxContainer/LoveFrame/LoveThumbnail
+
+@export var love_thumbnail: Texture2D
+#WHETHER HAVE OR NOT HAVE (ALSO FOR EVENT TRIGGERS)
+var in_love = false
+var love_tier : String = "-"
+var love_level : int = 0
+#HOW MUCH STAT EACH MODIFIES
+var love_health_modifier = 0
+var love_sanity_modifier = 0
+var love_reputation_modifier = 0
+var love_excitement_modifier = 0
+var love_cash_modifier = 0
+#AND THE NAME FOR IT... WHETHER IT MATTERS OR NOT
+var lover_name = "JOE"
+#COST TO FIND NEW LOVER.. AT LEAST THE BASE MULTIPLE
+var love_cost = 500
+var max_love_cost = 500
+
+#LOVE STAT DESCRIPTION
+var love_desc
+
+
+@onready var love_button = $ProfileScreen/Assets/HBoxContainer/LoveFrame/LoveButton
+
+func setup_love_desc():
+	var health_desc = ""
+	var sanity_desc = ""
+	var reputation_desc = ""
+	var excitement_desc = ""
+	var cash_desc = ""
+
+	health_desc = "LEVEL: " + str(love_level) + "\n +" + str(love_health_modifier) + " HEALTH / TURN"
+	
+	
+	
+	love_desc = str(health_desc)
+	love_button.tooltip_text = love_desc
+	
+	
+
+############
+####JOB####
+############
+
+#THUMBNAIL IMAGE
+@onready var job_thumbnail_small = $ProfileScreen/Assets/HBoxContainer/JobFrame/JobThumbnail
+
+
+
+@export var job_thumbnail: Texture2D
+#WHETHER HAVE OR NOT HAVE (ALSO FOR EVENT TRIGGERS)
+var in_job = false
+var job_tier : String = "-"
+var job_level : int = 0
+#HOW MUCH STAT EACH MODIFIES
+var job_health_modifier = 0
+var job_sanity_modifier = 0
+var job_reputation_modifier = 0
+var job_excitement_modifier = 0
+var job_cash_modifier = 0
+#AND THE NAME FOR IT... WHETHER IT MATTERS OR NOT
+var job_name = "CLERK"
+#COST TO FIND NEW JOB.. AT LEAST THE BASE MULTIPLE
+var job_cost = 500
+var max_job_cost = 500
+
+#LOVE STAT DESCRIPTION
+var job_desc
+
+@onready var job_button = $ProfileScreen/Assets/HBoxContainer/JobFrame/JobButton
+
+
+func setup_job_desc():
+	var health_desc = ""
+	var sanity_desc = ""
+	var reputation_desc = ""
+	var excitement_desc = ""
+	var cash_desc = ""
+	
+
+	sanity_desc = "LEVEL: " + str(job_level) + "\n +" + str(job_sanity_modifier) + " SANITY / TURN"
+
+	
+	
+	
+	job_desc = str(sanity_desc)
+	job_button.tooltip_text = job_desc
+
+
+
+############
+####HOME####
+############
+
+#THUMBNAIL IMAGE
+
+@onready var home_thumbnail_small = $ProfileScreen/Assets/HBoxContainer/HouseFrame/HomeThumbnail
+
+
+
+@export var home_thumbnail: Texture2D
+#WHETHER HAVE OR NOT HAVE (ALSO FOR EVENT TRIGGERS)
+var in_home = false
+var home_tier : String = "-"
+var home_level : int = 0
+#HOW MUCH STAT EACH MODIFIES
+var home_health_modifier = 0
+var home_sanity_modifier = 0
+var home_reputation_modifier = 0
+var home_excitement_modifier = 0
+var home_cash_modifier = 0
+#AND THE NAME FOR IT... WHETHER IT MATTERS OR NOT
+var home_name = "CONDO"
+#COST TO FIND NEW JOB.. AT LEAST THE BASE MULTIPLE
+var home_cost = 1000
+var max_home_cost = 1000
+
+#LOVE STAT DESCRIPTION
+var home_desc
+
+@onready var home_button = $ProfileScreen/Assets/HBoxContainer/HouseFrame/HomeButton
+
+
+func setup_home_desc():
+	var health_desc = ""
+	var sanity_desc = ""
+	var reputation_desc = ""
+	var excitement_desc = ""
+	var cash_desc = ""
+
+
+	reputation_desc = "LEVEL: " + str(home_level) + "\n +" + str(home_reputation_modifier) + " REPUTATION / TURN"
+
+	
+	
+	home_desc = str(reputation_desc)
+	home_button.tooltip_text = home_desc
+
+
+
+############
+####CAR####
+############
+
+#THUMBNAIL IMAGE
+
+@onready var car_thumbnail_small = $ProfileScreen/Assets/HBoxContainer/CarFrame/CarThumbnail
+
+
+
+@export var car_thumbnail: Texture2D
+#WHETHER HAVE OR NOT HAVE (ALSO FOR EVENT TRIGGERS)
+var in_car = false
+var car_tier : String = "-"
+var car_level : int = 1
+#HOW MUCH STAT EACH MODIFIES
+var car_health_modifier = 0
+var car_sanity_modifier = 0
+var car_reputation_modifier = 0
+var car_excitement_modifier = 0
+var car_cash_modifier = 0
+#AND THE NAME FOR IT... WHETHER IT MATTERS OR NOT
+var car_name = "SUV"
+#COST TO FIND NEW JOB.. AT LEAST THE BASE MULTIPLE
+var car_cost = 1000
+var max_car_cost = 1000
+
+#LOVE STAT DESCRIPTION
+var car_desc
+
+@onready var car_button = $ProfileScreen/Assets/HBoxContainer/CarFrame/CarButton
+
+
+func setup_car_desc():
+	var health_desc = ""
+	var sanity_desc = ""
+	var reputation_desc = ""
+	var excitement_desc = ""
+	var cash_desc = ""
+
+	
+	excitement_desc = "LEVEL: " + str(car_level) + "\n +" + str(car_excitement_modifier) + " EXCITEMENT / TURN"
+
+
+	car_desc = str(excitement_desc)
+	car_button.tooltip_text = car_desc
+
+
+
+func setup_all_assets():
+	#LOVE
+	love_thumbnail_small.texture = love_thumbnail
+	setup_love_desc()
+	love_cost = max_love_cost
+	
+#	health_modifier += love_health_modifier
+#	sanity_modifier += love_sanity_modifier
+#	reputation_modifier += love_reputation_modifier
+#	excitement_modifier += love_excitement_modifier
+	
+	#JOB
+	job_thumbnail_small.texture = job_thumbnail
+	setup_job_desc()
+	job_cost = max_job_cost
+	
+#	health_modifier += job_health_modifier
+#	sanity_modifier += job_sanity_modifier
+#	reputation_modifier += job_reputation_modifier
+#	excitement_modifier += job_excitement_modifier
+
+
+	#HOME
+	home_thumbnail_small.texture = home_thumbnail
+	setup_home_desc()
+	home_cost = max_home_cost
+	
+#	health_modifier += home_health_modifier
+#	sanity_modifier += home_sanity_modifier
+#	reputation_modifier += home_reputation_modifier
+#	excitement_modifier += home_excitement_modifier
+	
+	#CAR
+	car_thumbnail_small.texture = car_thumbnail
+	setup_car_desc()
+	car_cost = max_car_cost
+	
+#	health_modifier += car_health_modifier
+#	sanity_modifier += car_sanity_modifier
+#	reputation_modifier += car_reputation_modifier
+#	excitement_modifier += car_excitement_modifier
+	
+
+func setup_all_assets_ready():
+	#LOVE
+	love_thumbnail_small.texture = love_thumbnail
+	setup_love_desc()
+	love_cost = max_love_cost
+	
+	
+	#JOB
+	job_thumbnail_small.texture = job_thumbnail
+	setup_job_desc()
+	job_cost = max_job_cost
+	
+
+
+	#HOME
+	home_thumbnail_small.texture = home_thumbnail
+	setup_home_desc()
+	home_cost = max_home_cost
+	
+	
+	#CAR
+	car_thumbnail_small.texture = car_thumbnail
+	setup_car_desc()
+	car_cost = max_car_cost
+	
+	
+
+func update_all_assets():
+	health_modifier += love_health_modifier
+	sanity_modifier += love_sanity_modifier
+	reputation_modifier += love_reputation_modifier
+	excitement_modifier += love_excitement_modifier
+
+	health_modifier += job_health_modifier
+	sanity_modifier += job_sanity_modifier
+	reputation_modifier += job_reputation_modifier
+	excitement_modifier += job_excitement_modifier
+	
+	health_modifier += home_health_modifier
+	sanity_modifier += home_sanity_modifier
+	reputation_modifier += home_reputation_modifier
+	excitement_modifier += home_excitement_modifier
+	
+	health_modifier += car_health_modifier
+	sanity_modifier += car_sanity_modifier
+	reputation_modifier += car_reputation_modifier
+	excitement_modifier += car_excitement_modifier
+
+#THIS WILL POP UP ASSET WINDOW 1.
+
+func _on_love_button_pressed():
+	setup_asset_window_1("love")
+	asset_window_1.visible = true
+	button_coverer.visible = true
+	
+#	if asset_tutorial_done == false:
+#		trigger_simple_popup("STAT UPGRADES","IN THIS SCREEN, YOU CAN UPGRADE YOU FOUR ESSENTIAL STATS.\n\nUPGRADES WILL INCREASE THE MAXIMUM STAT AMOUNT AND STAT GAINED PER QUARTER.\nBEWARE AS UPGRADE COST AND CHANCE WILL DECREASE AS WELL.")
+#		asset_tutorial_done = true
+
+func _on_job_button_pressed():
+	setup_asset_window_1("job")
+	asset_window_1.visible = true
+	button_coverer.visible = true
+	
+func _on_home_button_pressed():
+	setup_asset_window_1("home")
+	asset_window_1.visible = true
+	button_coverer.visible = true
+	
+func _on_car_button_pressed():
+	setup_asset_window_1("car")
+	asset_window_1.visible = true
+	button_coverer.visible = true
+	
+#SETUP FOR ASSET WINDOW 1
+#EASY SETUPS ON TEXT AND IMAGE, WITH ARGUMENTS
+@onready var asset_window_1 = $ProfileScreen/SecondaryButtons/AssetWindow1
+
+@onready var asset_popup_thumbnail = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupBox/AssetPopupThumbnail
+@onready var asset_popup_title = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupText/AssetPopupTitle
+@onready var asset_popup_status = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupText/AssetPopupStatus
+
+@onready var asset_popup_desc = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupText/AssetPopupDesc
+@onready var asset_popup_tier_1 = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupText/AssetPopupTier1
+@onready var asset_popup_level = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupText/AssetPopupLevel
+
+
+var global_asset_type = "love"
+
+func setup_asset_window_1(asset_type: String):
+	
+	
+	#LOVE
+	
+	if asset_type == "love":
+		global_asset_type = "love"
+		asset_popup_thumbnail.texture = love_thumbnail
+		asset_popup_title.text = "PASSIVE HEALTH"
+		asset_popup_level.text =  "[right]LV: " + str(love_level)
+		asset_popup_status.text = "+" + str(love_health_modifier) + " HEALTH / TURN"
+
+	#JOB
+	
+	if asset_type == "job":
+		global_asset_type = "job"
+		asset_popup_thumbnail.texture = job_thumbnail
+		asset_popup_title.text = "PASSIVE SANITY"
+		asset_popup_level.text =  "[right]LV: " + str(job_level)
+		asset_popup_status.text = "+" + str(job_sanity_modifier) + " SANITY / TURN"
+			
+			
+	#HOME
+	
+	if asset_type == "home":
+		global_asset_type = "home"
+		asset_popup_thumbnail.texture = home_thumbnail
+		asset_popup_title.text = "PASSIVE REPUTATION"
+		asset_popup_level.text =  "[right]LV: " + str(home_level)
+		asset_popup_status.text = "+" + str(home_reputation_modifier) + " REPUTATION / TURN"
+	
+	#CAR
+	
+	if asset_type == "car":
+		global_asset_type = "car"
+		asset_popup_thumbnail.texture = car_thumbnail
+		asset_popup_title.text = "PASSIVE EXCITEMENT"
+		asset_popup_level.text =  "[right]LV: " + str(car_level)
+		asset_popup_status.text = "+" + str(car_excitement_modifier) + " EXCITEMENT / TURN"
+	
+	
+	setup_popup_options()
+	
+@onready var asset_popup_option_1 = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption1
+@onready var asset_popup_option_2 = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption2
+@onready var asset_popup_option_3 = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption3
+
+@onready var asset_choice_tooltip = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption2/AssetChoiceTooltip
+
+@onready var asset_choice_tooltip_label = $ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption2/AssetChoiceTooltip/AssetChoice_tooltip_label
+
+
+var asset_option_1_cost
+var asset_option_2_cost
+var asset_option_3_cost
+
+
+
+func _on_asset_popup_option_2_mouse_entered():
+	asset_choice_tooltip.visible = true
+
+
+func _on_asset_popup_option_2_mouse_exited():
+	asset_choice_tooltip.visible = false
+
+var improve_chance : int = 100
+var improve_chance_addition : int = 1
+
+func setup_popup_options():
+	
+	#LOVE
+	if global_asset_type == "love":
+		asset_popup_option_1.visible = false
+		improve_chance = snapped((80 - (80*love_level*0.05)) + luck, 0.1)
+		asset_popup_option_2.text = "UPGRADE HEALTH"
+		asset_choice_tooltip_label.text = "[font_size=35]LV." + str(love_level) + " > LV." + str(love_level+1) + "[font_size=20][color=darkgray](" + str(improve_chance) + "%)\n\n[font_size=25]COST: $" + str(format_number_big(snapped(love_cost+(love_level*100)+((love_level*100+love_cost)*inflation*0.01),10)*2))
+		asset_popup_option_3.text = "BACK"	
+		
+	#JOB
+	if global_asset_type == "job":
+		asset_popup_option_1.visible = false
+		improve_chance = snapped((80 - (80*job_level*0.05)) + luck, 0.1)
+		asset_popup_option_2.text = "UPGRADE SANITY"
+		asset_choice_tooltip_label.text = "[font_size=35]LV." + str(job_level) + " > LV." + str(job_level+1) + "[font_size=20][color=darkgray](" + str(improve_chance) + "%)\n\n[font_size=25]COST: $" + str(format_number_big(snapped(job_cost+(job_level*100)+((job_level*100+job_cost)*inflation*0.01),10)*2))
+		asset_popup_option_3.text = "BACK"	
+	
+	#HOME
+	if global_asset_type == "home":
+		asset_popup_option_1.visible = false
+		improve_chance = snapped((80 - (80*home_level*0.05)) + luck, 0.1)
+		asset_popup_option_2.text = "UPGRADE REPUTATION"
+		asset_choice_tooltip_label.text = "[font_size=35]LV." + str(home_level) + " > LV." + str(home_level+1) + "[font_size=20][color=darkgray](" + str(improve_chance) + "%)\n\n[font_size=25]COST: $" + str(format_number_big(snapped(home_cost+(home_level*100)+((home_level*100+home_cost)*inflation*0.01),10)*2))
+		asset_popup_option_3.text = "BACK"	
+		
+	#CAR
+	if global_asset_type == "car":
+		asset_popup_option_1.visible = false
+		improve_chance = snapped((80 - (80*car_level*0.05)) + luck, 0.1)
+		asset_popup_option_2.text = "UPGRADE EXCITEMENT"
+		asset_choice_tooltip_label.text = "[font_size=35]LV." + str(car_level) + " > LV." + str(car_level+1) + "[font_size=20][color=darkgray](" + str(improve_chance) + "%)\n\n[font_size=25]COST: $" + str(format_number_big(snapped(car_cost+(car_level*100)+((car_level*100+car_cost)*inflation*0.01),10)*2))
+		asset_popup_option_3.text = "BACK"	
+	
+@onready var asset_window_2 = $ProfileScreen/SecondaryButtons/AssetWindow2
+@onready var asset_popup_thumbnail_2 = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupBox2/AssetPopupThumbnail2
+@onready var asset_popup_title_2 = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupTitle2
+@onready var asset_popup_status_2 = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupStatus2
+@onready var asset_popup_desc_2 = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupDesc2
+
+@onready var asset_popup_confirm_text = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupConfirmText
+
+@onready var asset_popup_tier = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupTier
+@onready var asset_popup_level_2 = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupText2/AssetPopupLevel2
+
+
+@onready var asset_popup_check = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupCheck
+@onready var asset_popup_cross = $ProfileScreen/SecondaryButtons/AssetWindow2/AssetPopupCross
+
+
+
+var random_names : Array[String] = ["JOE", "SEAN", "RACHEL", "MAX", "DOGG"]
+var random_job : Array[String] = ["CLERK", "TOUR GUIDE", "YOUTUBER", "SECRETARY", "POLICE OFFICER"]
+var random_home : Array[String] = ["APARTMENT", "CONDO", "DUPLEX", "PENTHOUSE", "BASEMENT"]
+var random_car : Array[String] = ["SUV", "BUGGY", "SPORTS CAR", "TRUCK", "LIMO"]
+
+@onready var levelup_success = $SFX/levelup_success
+@onready var levelup_fail = $SFX/levelup_fail
+
+
+
+var upgrade_stat_gain = 1
+
+func _on_asset_popup_option_2_pressed():
+	button_coverer.disabled = true
+	#THIS IS BUTTON 2
+	#THIS IS THE 'MEDIUM' OPTION WHEN 'HAVE ASSET' STATUS IS FALSE
+	#THIS IS THE 'IMPROVE' OPTION WHEN 'HAVE ASSET' STATUS IS TRUE
+	
+	clear_open_buttons()
+	var skip = false
+	
+
+	var selected_modifier = null
+	
+	
+	
+	
+	#LOVE
+	#IMPROVE LOVE
+	if global_asset_type == "love":
+		if balance > snapped(love_cost+(love_level*100)+((love_level*100+love_cost)*inflation*0.01),10)*2:
+			balance -= snapped(love_cost+(love_level*100)+((love_level*100+love_cost)*inflation*0.01),10)*2
+			love_cost *= 2
+			#LOAD THUMBNAIL IMAGE FROM A RANDOM POOL
+			new_asset_thumbnail = love_thumbnail
+			asset_popup_thumbnail_2.texture = love_thumbnail
+			
+			if randi_range(0,99) < improve_chance:
+				
+				
+				newday_animation.play("ScreenShake_Green")
+				asset_popup_title_2.text = "UPGRADE SUCCESSFUL!"
+				levelup_success.play()
+				new_asset_name = lover_name
+				asset_popup_status_2.text = "MAX HEALTH +" + str(upgrade_stat_gain) + "\nHEALTH PER QUARTER +" + str(upgrade_stat_gain)
+				
+				
+				
+				new_health_modifier = love_health_modifier
+				new_sanity_modifier = love_sanity_modifier
+				new_reputation_modifier = love_reputation_modifier
+				new_excitement_modifier = love_excitement_modifier
+				new_cash_modifier = love_cash_modifier
+				
+				love_level += 1
+				new_health_modifier += upgrade_stat_gain
+				health_modifier += upgrade_stat_gain
+				max_health += upgrade_stat_gain
+
+			else:
+				
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake")
+					levelup_fail.play()
+				new_asset_name = lover_name
+				asset_popup_title_2.text = "UPGRADE FAILED..."
+				asset_popup_status_2.text = "MAX HEALTH REMAINS UNCHANGED.\nHEALTH PER QUARTER REMAINS UNCHANGED"
+
+			
+			
+				new_health_modifier = love_health_modifier
+				new_sanity_modifier = love_sanity_modifier
+				new_reputation_modifier = love_reputation_modifier
+				new_excitement_modifier = love_excitement_modifier
+				new_cash_modifier = love_cash_modifier
+				
+
+			asset_popup_level.text = "[right]" + str(love_level)
+			asset_popup_level_2.text = "[right]LV:" + str(love_level)
+			
+		else:
+			skip = true
+			
+			
+	
+
+
+	
+	#JOB
+
+	#IMPROVE JOB
+	if global_asset_type == "job":
+		if balance > snapped(job_cost+(job_level*100)+((job_level*100+job_cost)*inflation*0.01),10)*2:
+			balance -= snapped(job_cost+(job_level*100)+((job_level*100+job_cost)*inflation*0.01),10)*2
+			job_cost *= 2
+			#LOAD THUMBNAIL IMAGE FROM A RANDOM POOL
+			new_asset_thumbnail = job_thumbnail
+			asset_popup_thumbnail_2.texture = job_thumbnail
+			
+			if randi_range(0,99) < improve_chance:
+				pass
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake_Green")
+				asset_popup_title_2.text = "UPGRADE SUCCESSFUL!"
+				levelup_success.play()
+				new_asset_name = job_name
+				asset_popup_status_2.text = "MAX SANITY +" + str(upgrade_stat_gain) + "\nSANITY PER QUARTER +" + str(upgrade_stat_gain)
+				
+				
+				
+				new_health_modifier = job_health_modifier
+				new_sanity_modifier = job_sanity_modifier
+				new_reputation_modifier = job_reputation_modifier
+				new_excitement_modifier = job_excitement_modifier
+				new_cash_modifier = job_cash_modifier
+								
+				job_level += 1
+				new_sanity_modifier += upgrade_stat_gain
+				sanity_modifier += upgrade_stat_gain
+				max_sanity += upgrade_stat_gain
+					
+			else:
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake")
+					levelup_fail.play()
+				new_asset_name = job_name
+				asset_popup_title_2.text = "UPGRADE FAILED..."
+				asset_popup_status_2.text = "MAX SANITY REMAINS UNCHANGED.\nSANITY PER QUARTER REMAINS UNCHANGED"
+				
+				
+				new_health_modifier = job_health_modifier
+				new_sanity_modifier = job_sanity_modifier
+				new_reputation_modifier = job_reputation_modifier
+				new_excitement_modifier = job_excitement_modifier
+				new_cash_modifier = job_cash_modifier
+				
+
+			
+			new_asset_tier = job_tier
+			
+			asset_popup_tier.text = "[right]" + str(new_asset_tier)
+			asset_popup_level.text = "[right]" + str(job_level)
+			
+			asset_popup_level_2.text = "[right]LV:" + str(job_level)
+			
+			
+			
+		else:
+			skip = true
+		
+		
+			
+	#HOME
+
+	#IMPROVE HOME
+	if global_asset_type == "home":
+		if balance > snapped(home_cost+(home_level*100)+((home_level*100+home_cost)*inflation*0.01),10)*2:
+			balance -= snapped(home_cost+(home_level*100)+((home_level*100+home_cost)*inflation*0.01),10)*2
+			home_cost *= 2
+			#LOAD THUMBNAIL IMAGE FROM A RANDOM POOL
+			new_asset_thumbnail = home_thumbnail
+			asset_popup_thumbnail_2.texture = home_thumbnail
+			
+			if randi_range(0,99) < improve_chance:
+				pass
+				if game_over_triggered == false:
+					newday_animation.play("ScreenShake_Green")
+				asset_popup_title_2.text = "UPGRADE SUCCESSFUL!"
+				levelup_success.play()
+				new_asset_name = home_name
+				asset_popup_status_2.text = "MAX REPUTATION +" + str(upgrade_stat_gain) + "\nREPUTATION PER QUARTER +" + str(upgrade_stat_gain)
+				
+
+				
+				new_health_modifier = home_health_modifier
+				new_sanity_modifier = home_sanity_modifier
+				new_reputation_modifier = home_reputation_modifier
+				new_excitement_modifier = home_excitement_modifier
+				new_cash_modifier = home_cash_modifier
+
+				home_level += 1
+				new_reputation_modifier += upgrade_stat_gain
+				reputation_modifier += upgrade_stat_gain
+				max_reputation += upgrade_stat_gain
+					
+			else:
+				newday_animation.play("ScreenShake")
+				levelup_fail.play()
+				new_asset_name = home_name
+
+				asset_popup_title_2.text = "UPGRADE FAILED..."
+				asset_popup_status_2.text = "MAX REPUTATION REMAINS UNCHANGED.\nREPUTATION PER QUARTER REMAINS UNCHANGED"
+			
+			
+				new_health_modifier = home_health_modifier
+				new_sanity_modifier = home_sanity_modifier
+				new_reputation_modifier = home_reputation_modifier
+				new_excitement_modifier = home_excitement_modifier
+				new_cash_modifier = home_cash_modifier
+				
+				
+			new_asset_tier = home_tier
+			
+			asset_popup_tier.text = "[right]" + str(new_asset_tier)
+			asset_popup_level.text = "[right]" + str(home_level)
+			
+			asset_popup_level_2.text = "[right]LV:" + str(home_level)
+
+			
+			
+		else:
+			skip = true
+			
+			
+			
+	#car
+
+	#IMPROVE car
+	if global_asset_type == "car":
+		if balance > snapped(car_cost+(car_level*100)+((car_level*100+car_cost)*inflation*0.01),10)*2:
+			balance -= snapped(car_cost+(car_level*100)+((car_level*100+car_cost)*inflation*0.01),10)*2
+			car_cost *= 2
+			#LOAD THUMBNAIL IMAGE FROM A RANDOM POOL
+			new_asset_thumbnail = car_thumbnail
+			asset_popup_thumbnail_2.texture = car_thumbnail
+			
+			if randi_range(0,99) < improve_chance:
+				pass
+				newday_animation.play("ScreenShake_Green")
+				asset_popup_title_2.text = "UPGRADE SUCCESSFUL!"
+				levelup_success.play()
+				new_asset_name = car_name
+				asset_popup_status_2.text = "MAX EXCITEMENT +" + str(upgrade_stat_gain) + "\nEXCITEMENT PER QUARTER +" + str(upgrade_stat_gain)
+				
+				
+				
+				
+				new_health_modifier = car_health_modifier
+				new_sanity_modifier = car_sanity_modifier
+				new_reputation_modifier = car_reputation_modifier
+				new_excitement_modifier = car_excitement_modifier
+				new_cash_modifier = car_cash_modifier
+								
+				car_level += 1
+				new_excitement_modifier += upgrade_stat_gain
+				excitement_modifier += upgrade_stat_gain
+				max_excitement += upgrade_stat_gain
+
+
+			else:
+				newday_animation.play("ScreenShake")
+				levelup_fail.play() 
+				asset_popup_title_2.text = "FAILED..."
+				new_asset_name = home_name
+				asset_popup_status_2.text = "MAX REPUTATION REMAINS UNCHANGED.\nREPUTATION PER QUARTER REMAINS UNCHANGED"
+				
+				new_health_modifier = car_health_modifier
+				new_sanity_modifier = car_sanity_modifier
+				new_reputation_modifier = car_reputation_modifier
+				new_excitement_modifier = car_excitement_modifier
+				new_cash_modifier = car_cash_modifier
+			
+			
+			new_asset_tier = car_tier
+			
+			asset_popup_tier.text = "[right]" + str(new_asset_tier)
+			asset_popup_level.text = "[right]" + str(car_level)
+			
+			asset_popup_level_2.text = "[right]LV:" + str(car_level)
+
+			
+			
+		else:
+			skip = true
+	
+		
+	if skip == false:
+		asset_window_2.visible = true
+		button_coverer.visible = true
+		asset_popup_check.visible = true
+
+	else:
+		trigger_simple_popup("NOT ENOUGH BALANCE", "YOU NEED MORE CASH.")
+			
+
+
+func _on_asset_popup_option_3_pressed():
+	
+	button_coverer.disabled = true
+	
+	clear_open_buttons()
+
+
+
+
+
+#NEW THUMBNAIL FOR THE ASSET
+var new_asset_thumbnail
+#STATS THAT MAY OVERWRITE GLOBAL_ASSET_TYPE'S STATS
+var new_health_modifier = 0
+var new_sanity_modifier = 0
+var new_reputation_modifier = 0
+var new_excitement_modifier = 0
+var new_cash_modifier = 0
+#AND THE NAME FOR IT... WHETHER IT MATTERS OR NOT
+var new_asset_name = "JOE"
+#OTHERS
+var new_in_asset = false
+var new_asset_tier = "NONE"
+
+
+
+
+
+#OVERWRITE NEW MODIFIERS AND NAMES WITH OLD ONES
+func _on_asset_popup_check_pressed():
+	
+#	#love
+#	health_modifier -= love_health_modifier
+#	sanity_modifier -= love_sanity_modifier
+#	reputation_modifier -= love_reputation_modifier
+#	excitement_modifier -= love_excitement_modifier
+#	#cash_modifier -= love_cash_modifier
+#	#job
+#	health_modifier -= job_health_modifier
+#	sanity_modifier -= job_sanity_modifier
+#	reputation_modifier -= job_reputation_modifier
+#	excitement_modifier -= job_excitement_modifier
+#	#cash_modifier -= job_cash_modifier
+#	#home
+#	health_modifier -= home_health_modifier
+#	sanity_modifier -= home_sanity_modifier
+#	reputation_modifier -= home_reputation_modifier
+#	excitement_modifier -= home_excitement_modifier
+#	#cash_modifier -= home_cash_modifier
+#	#CAR
+#	health_modifier -= car_health_modifier
+#	sanity_modifier -= car_sanity_modifier
+#	reputation_modifier -= car_reputation_modifier
+#	excitement_modifier -= car_excitement_modifier
+#	#cash_modifier -= car_cash_modifier
+	
+	
+	
+	#LOVE
+	if global_asset_type == "love":
+		love_thumbnail = new_asset_thumbnail
+		love_thumbnail_small.texture = love_thumbnail
+		
+		
+		
+		love_health_modifier = new_health_modifier
+		love_sanity_modifier = new_sanity_modifier
+		love_reputation_modifier = new_reputation_modifier
+		love_excitement_modifier = new_excitement_modifier
+		love_cash_modifier = new_cash_modifier
+		
+		
+		setup_love_desc()
+		
+		
+	#JOB
+	if global_asset_type == "job":
+		job_thumbnail = new_asset_thumbnail
+		job_thumbnail_small.texture = job_thumbnail
+		
+		
+		
+		job_health_modifier = new_health_modifier
+		job_sanity_modifier = new_sanity_modifier
+		job_reputation_modifier = new_reputation_modifier
+		job_excitement_modifier = new_excitement_modifier
+		job_cash_modifier = new_cash_modifier
+		
+	
+		
+		setup_job_desc()
+	
+	
+	#HOME
+	if global_asset_type == "home":
+		home_thumbnail = new_asset_thumbnail
+		home_thumbnail_small.texture = home_thumbnail
+		
+		
+		
+		home_health_modifier = new_health_modifier
+		home_sanity_modifier = new_sanity_modifier
+		home_reputation_modifier = new_reputation_modifier
+		home_excitement_modifier = new_excitement_modifier
+		home_cash_modifier = new_cash_modifier
+		
+
+		
+		setup_home_desc()
+	
+	
+	#CAR
+	if global_asset_type == "car":
+		car_thumbnail = new_asset_thumbnail
+		car_thumbnail_small.texture = car_thumbnail
+		
+		
+		
+		car_health_modifier = new_health_modifier
+		car_sanity_modifier = new_sanity_modifier
+		car_reputation_modifier = new_reputation_modifier
+		car_excitement_modifier = new_excitement_modifier
+		car_cash_modifier = new_cash_modifier
+		
+
+		
+		setup_car_desc()
+	
+	
+	#ALL
+	
+	
+	#rest
+	clear_open_buttons()
+	setup_all_assets()
+	
+	button_coverer.disabled = false
+
+
+func _on_asset_popup_cross_pressed():
+	clear_open_buttons()
+	button_coverer.disabled = false
+
+
+
+
+
+
+
+
+#######################################
+
+############
+### SHOP ###
+############
+
+
+@onready var shop_slot_1 = $ProfileScreen/Shop/ShopSlot1
+@onready var shop_slot_2 = $ProfileScreen/Shop/ShopSlot2
+@onready var shop_slot_3 = $ProfileScreen/Shop/ShopSlot3
+@onready var shop_slot_4 = $ProfileScreen/Shop/ShopSlot4
+
+
+var bought_array : Array[int]
+
+func kill_shop():
+	if shop_slot_1.get_child(0) != null:
+		shop_slot_1.get_child(0).queue_free()
+	if shop_slot_2.get_child(0) != null:
+		shop_slot_2.get_child(0).queue_free()
+	if shop_slot_3.get_child(0) != null:
+		shop_slot_3.get_child(0).queue_free()
+	if shop_slot_4.get_child(0) != null:
+		shop_slot_4.get_child(0).queue_free()
+
+func load_shop(slot1_index = 1,slot2_index = 2,slot3_index = 3,slot4_index = 4):
+	
+	var new1 = load("res://Shop/shop_item_" + str(slot1_index) + ".tscn")
+	var new_shop_item1 : shop_item = new1.instantiate()
+	new_shop_item1.main_screen = self
+	shop_slot_1.add_child(new_shop_item1)
+	
+	if new_shop_item1.original_price > 0:
+		new_shop_item1.apply_inflation()
+	
+	var new2 = load("res://Shop/shop_item_" + str(slot2_index) + ".tscn")
+	var new_shop_item2 : shop_item = new2.instantiate()
+	new_shop_item2.main_screen = self
+	shop_slot_2.add_child(new_shop_item2)
+	
+	if new_shop_item2.original_price > 0:
+		new_shop_item2.apply_inflation()
+	
+	
+	
+	var new3 = load("res://Shop/shop_item_" + str(slot3_index) + ".tscn")
+	var new_shop_item3 : shop_item = new3.instantiate()
+	new_shop_item3.main_screen = self
+	shop_slot_3.add_child(new_shop_item3)
+	
+	if new_shop_item3.original_price > 0:
+		new_shop_item3.apply_inflation()
+	
+	
+	
+	var new4 = load("res://Shop/shop_item_" + str(slot4_index) + ".tscn")
+	var new_shop_item4 : shop_item = new4.instantiate()
+	new_shop_item4.main_screen = self
+	shop_slot_4.add_child(new_shop_item4)
+	
+	if new_shop_item4.original_price > 0:
+		new_shop_item4.apply_inflation()
+
+
+func _on_shop_menu_1_pressed():
+	kill_shop()
+	load_shop()
+
+
+
+
+func _on_shop_menu_2_pressed():
+	kill_shop()
+	load_shop(5,6,7,8)
+
+
+
+
+func _on_shop_menu_3_pressed():
+	kill_shop()
+	load_shop(9)
+
+
+
+func _on_shop_menu_4_pressed():
+	kill_shop()
+	load_shop(13,14,15,16)
+
+
+
+
+
+
+################
+### PROF PIC ###
+################
+
+@onready var profile_pic = $ProfileScreen/Profile/ProfilePic
+
+var portrait_id = 0
+
+
+
+
+
+
+
+
+
+
+
+#################
+##### STATS #####
+#################
+
+var trade_count : int = 0
+var trade_amount : int = 0
+
+
+func _on_back_to_home_button_pressed():
+	get_tree().change_scene_to_file("res://start_screen.tscn")
+
+
+func _on_settings_button_pressed():
+	pass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var playtime_sec : int = 0 :
+	set(value):
+		playtime_sec = value
+		if playtime_sec == 60:
+			playtime_sec = 0
+			playtime_min += 1
+			
+		playtime_format()
+		
+		
+var playtime_min : int = 0:
+	set(value):
+		playtime_min = value
+		if playtime_min == 60:
+			playtime_min = 0
+			playtime_hr += 1
+
+var playtime_hr : int = 0
+
+func _on_play_time_timeout():
+	playtime_sec += 1
+	
+
+var playtime_total : String = "0:00"
+
+func playtime_format():
+
+	if playtime_min < 10:
+		playtime_total = str(playtime_hr) + ":0" + str(playtime_min)
+	else:
+		playtime_total = str(playtime_hr) + ":" + str(playtime_min)
+
+
+
+################
+### TUTORIAL ###
+################
+
+#dont know if ill even make one
+#too lazy
+#well see
+
+
+#i dont know if this is even a good way to approach
+#problablasnsly not
+
+var tutorial_abled = true
+
+var buy_sell_tutorial_done = false
+var skill_tutorial_done = false
+var wishlist_tutorial_done = false
+var phase2_tutorial_done = false
+var event_tutorial_done = false
+var victory_tutorial_done = false
+var asset_tutorial_done = false
+
+
+#######################
+
+
+
+###################
+###### LOANS ######
+###################
+
+var loan_limit = 10000
+var loan_limit_mult = 1
+
+var loaned_amount = 0
+
+signal loan_repaid
+
+var on_loan = false
+
+var loan_dur = 0
+var loan_interest: float = 1.05
+var applied_loan_interest : float = 1.0
+
+
+#APPLIED AT THE START OF PHASE 2
+func apply_loan():
+	if on_loan == true:
+		loan_dur += 1
+		loaned_amount *= applied_loan_interest
+		loaned_amount = snapped(loaned_amount,1)
+
+
+
+
+
+###########################
+### EXTRA SKILLS EVENTS ###
+###########################
+
+
+
+var skill_bullet_dodge_1_enabled = false
+var insider_1_enabled = false
+
+var luck = 1
+
+
+
+var buffed_count = 0
+
+
+func extra_new_day_checker():
+	
+	
+	#GENERAL NOTIFICATION
+	if phase == 1:
+		var current_stock
+		var index = 0
+			
+		for x in all_stocks.size():
+				
+				current_stock = all_stocks[index] 
+				
+				print(current_stock)
+				
+				if current_stock.delist_warning == false:
+					
+					
+					var day_checker = 1
+					var beat_count = 0
+					var loss_count = 0
+					
+					for y in 100:
+						
+						if current_stock.my_data[str(current_stock.day)]["High"] >= current_stock.my_data[str(current_stock.day - day_checker)]["High"] : #and current_stock.bullet_dodge_1_warning == false:
+							beat_count += 1
+							
+						if beat_count == 100:
+							var message = str(current_stock.full_name) + " HAS REACHED THE HIGHEST PRICE IN RECENT 100 DAYS.\n\nINVESTORS WHO FAVOR STRONG STOCKS MUST KEEP AN EYE OUT FOR THIS ONE!"
+							show_message("BULLISH STOCK NOTIFICATION" , message, "FROM: NEWSBOT")
+						
+						day_checker += 1
+						
+					day_checker = 1
+					
+					
+					for y in 100:
+						
+						if current_stock.my_data[str(current_stock.day)]["Low"] <= current_stock.my_data[str(current_stock.day - day_checker)]["Low"] : #and current_stock.bullet_dodge_1_warning == false:
+							loss_count += 1
+							
+						if loss_count == 100:
+							var message = str(current_stock.full_name) + " HAS REACHED THE LOWEST PRICE IN RECENT 100 DAYS.\n\nIF YOU ARE INTERESTED IN THE FOLLOWING STOCK, NOW MAY BE THE CHANCE TO BUY THE DIP."
+							show_message("BEARISH STOCK NOTIFICATION" , message, "FROM: NEWSBOT")
+						
+						day_checker += 1
+						
+				index += 1
+		
+	
+	
+	if skill_bullet_dodge_1_enabled == true:
+		
+		var current_stock
+		var index = 0
+		
+		for x in all_stocks.size():
+			
+			current_stock = all_stocks[index] 
+			
+			print(current_stock)
+			
+			if current_stock.delist_warning == false:
+				if current_stock.my_data[str(current_stock.day)]["Close"] * 0.8 >= current_stock.my_data[str(current_stock.day + 1)]["Close"] : #and current_stock.bullet_dodge_1_warning == false:
+					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'BULLET DODGED I' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED TO DROP HEAVLY TOMORROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "." 
+					show_message("INSIDER WARNING" , message, "FROM: NAMELESS INSIDER")
+
+			index += 1
+	
+	if insider_1_enabled == true:
+		
+		var current_stock
+		var index = 0
+		
+		for x in all_stocks.size():
+			
+			current_stock = all_stocks[index] 
+			
+			print(current_stock)
+			
+			if current_stock.delist_warning == false:
+				if current_stock.my_data[str(current_stock.day)]["Close"] * 0.8 >= current_stock.my_data[str(current_stock.day + 1)]["Close"] or current_stock.my_data[str(current_stock.day)]["Close"] * 1.2 <= current_stock.my_data[str(current_stock.day + 1)]["Close"]: #and current_stock.bullet_dodge_1_warning == false:
+					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'INSIDER I' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED FLUCTUATE HEAVILY TOMMOROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "." 
+					show_message("INSIDER WARNING" , message, "FROM: NAMELESS INSIDER")
+
+			index += 1
+			
+	pass
+
+
+

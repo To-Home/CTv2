@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbj6dilh6fmi"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_duoxv"]
+[ext_resource type="Texture2D" uid="uid://b1pwqycgudync" path="res://Graphics/UI/assets/Skillicon14_31.png" id="2_2blwe"]
+[ext_resource type="Script" path="res://Shop/shop_item_6.gd" id="3_73cqj"]
+
+[node name="ShopItem6" instance=ExtResource("1_duoxv")]
+script = ExtResource("3_73cqj")
+shop_id = 6
+original_price = 1000
+is_infinite = false
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("2_2blwe")

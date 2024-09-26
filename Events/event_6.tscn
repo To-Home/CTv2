@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://brtjg505e0his"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_5ddwm"]
+
+[node name="Event_6" instance=ExtResource("1_5ddwm")]
+event_id = 6

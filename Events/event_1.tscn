@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0vv43nsjl1hr"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_folpv"]
+[ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="2_qtxl8"]
+
+[node name="Event1" instance=ExtResource("1_folpv")]
+
+[node name="ChoicePanel" parent="." index="0"]
+z_index = 10
+
+[node name="TextureRect" parent="ChoicePanel" index="1"]
+texture = ExtResource("2_qtxl8")
+
+[node name="ChoiceTitle" parent="ChoicePanel/TextureRect" index="0"]
+offset_left = 26.0
+offset_right = 576.0
+text = "[center]TEST EVENT"
+
+[node name="ChoiceDesc" parent="ChoicePanel/TextureRect" index="1"]
+offset_left = 45.0
+offset_top = 84.0
+offset_right = 563.0
+offset_bottom = 170.0
+text = "[center]Choose effect to trigger."
+
+[node name="ChoiceLeft" parent="ChoicePanel/TextureRect" index="2"]
+offset_left = 73.0
+offset_top = 168.0
+offset_right = 195.0
+offset_bottom = 213.0
+text = "-10 health/
+turn"
+
+[node name="text1" parent="ChoicePanel/TextureRect/ChoiceLeft" index="0"]
+offset_top = 0.0
+offset_bottom = 21.0
+
+[node name="SkillTooltip1" parent="ChoicePanel/TextureRect/ChoiceLeft" index="1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 448.0
+offset_bottom = 192.0
+
+[node name="ChoiceMiddle" parent="ChoicePanel/TextureRect" index="3"]
+offset_left = 234.0
+offset_top = 166.0
+offset_right = 356.0
+offset_bottom = 211.0
+text = "+10000% inf
+rate"
+
+[node name="text1" parent="ChoicePanel/TextureRect/ChoiceMiddle" index="0"]
+offset_top = 0.0
+offset_bottom = 21.0
+
+[node name="SkillTooltip2" parent="ChoicePanel/TextureRect/ChoiceMiddle" index="1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 448.0
+offset_bottom = 192.0
+
+[node name="ChoiceRight" parent="ChoicePanel/TextureRect" index="4"]
+offset_left = 392.0
+offset_top = 169.0
+offset_right = 514.0
+offset_bottom = 214.0
+text = "-10 repu/
+turn"
+
+[node name="text1" parent="ChoicePanel/TextureRect/ChoiceRight" index="0"]
+offset_top = 0.0
+offset_bottom = 21.0
+
+[node name="SkillTooltip3" parent="ChoicePanel/TextureRect/ChoiceRight" index="1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 448.0
+offset_bottom = 192.0
+
+[node name="TitleText" parent="ChoicePanel/TextureRect" index="6"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 201.0
+offset_bottom = 44.0

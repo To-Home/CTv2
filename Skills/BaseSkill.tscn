@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://chrrqqid0n1ik"]
+
+[ext_resource type="Script" path="res://Skills/BaseSkill.gd" id="1_ym0ut"]
+
+[node name="BaseSkill" type="Node2D"]
+script = ExtResource("1_ym0ut")
+skill_id = 0

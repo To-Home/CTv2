@@ -1,0 +1,35 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxb5ymld4bf6c"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_7noyj"]
+[ext_resource type="Script" path="res://Shop/shop_item_15.gd" id="2_73xc6"]
+[ext_resource type="Texture2D" uid="uid://c1or1sxxibvd2" path="res://Graphics/UI/shop/shoplegendaryslot1.png" id="2_x2yvr"]
+[ext_resource type="Texture2D" uid="uid://don8yy2grflsb" path="res://Graphics/UI/shop/shoplegendaryslot2.png" id="3_svose"]
+[ext_resource type="Texture2D" uid="uid://c1xga0u7g2rn4" path="res://Graphics/UI/shop/shop15.png" id="3_y24y5"]
+[ext_resource type="Texture2D" uid="uid://dhdpe1umsi11h" path="res://Graphics/UI/shop/shoplegendaryslot3.png" id="4_onf7q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ccldw"]
+texture = ExtResource("2_x2yvr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v5wvv"]
+texture = ExtResource("3_svose")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1e1xw"]
+texture = ExtResource("4_onf7q")
+
+[node name="ShopItem15" instance=ExtResource("1_7noyj")]
+self_modulate = Color(1, 1, 0.396078, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ccldw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5wvv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1e1xw")
+script = ExtResource("2_73xc6")
+shop_id = 15
+original_price = 0
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("3_y24y5")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+text = "[font_size=30][color=khaki]\"THE UBERMENSCH\"[font_size=20]
+
+[color=dark_gray]UNLOCK CONDITION:
+[color=Darkgoldenrod]ALL STATS LEVEL 20"

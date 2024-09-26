@@ -1,0 +1,35 @@
+[gd_scene load_steps=10 format=3 uid="uid://efvg1n4hshtu"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_jyq7k"]
+[ext_resource type="Texture2D" uid="uid://c1or1sxxibvd2" path="res://Graphics/UI/shop/shoplegendaryslot1.png" id="2_kwqxt"]
+[ext_resource type="Texture2D" uid="uid://don8yy2grflsb" path="res://Graphics/UI/shop/shoplegendaryslot2.png" id="3_0eaai"]
+[ext_resource type="Texture2D" uid="uid://dhdpe1umsi11h" path="res://Graphics/UI/shop/shoplegendaryslot3.png" id="4_cmu3l"]
+[ext_resource type="Script" path="res://Shop/shop_item_17.gd" id="5_8mhfs"]
+[ext_resource type="Texture2D" uid="uid://6yjof15v4gk5" path="res://Graphics/UI/shop/shop16.png" id="6_0gys7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mx8f"]
+texture = ExtResource("2_kwqxt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_decl1"]
+texture = ExtResource("3_0eaai")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x7bjp"]
+texture = ExtResource("4_cmu3l")
+
+[node name="ShopItem17" instance=ExtResource("1_jyq7k")]
+self_modulate = Color(1, 1, 0.396078, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_1mx8f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_decl1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_x7bjp")
+script = ExtResource("5_8mhfs")
+shop_id = 17
+original_price = 0
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("6_0gys7")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+text = "[font_size=30][color=khaki]\"THE ELDER\"[font_size=20]
+
+[color=dark_gray]UNLOCK CONDITION:
+[color=Darkgoldenrod]SURVIVE UNTIL AGE 60"

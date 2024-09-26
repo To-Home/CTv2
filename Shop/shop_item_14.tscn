@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxvmwqffgdbt0"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_etmom"]
+[ext_resource type="Texture2D" uid="uid://c1or1sxxibvd2" path="res://Graphics/UI/shop/shoplegendaryslot1.png" id="2_dp348"]
+[ext_resource type="Texture2D" uid="uid://bbfofcrrw0vxk" path="res://Graphics/UI/shop/shop14.png" id="3_iysnw"]
+[ext_resource type="Script" path="res://Shop/shop_item_14.gd" id="3_t3v1d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3okfu"]
+texture = ExtResource("2_dp348")
+
+[node name="ShopItem14" instance=ExtResource("1_etmom")]
+self_modulate = Color(1, 1, 0.396078, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3okfu")
+script = ExtResource("3_t3v1d")
+shop_id = 14
+original_price = 0
+
+[node name="ShopThumbnail" parent="." index="1"]
+texture = ExtResource("3_iysnw")
+
+[node name="LockThumbnail" parent="." index="2"]
+visible = false
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+text = "[font_size=30][color=khaki]\"THE GURU\"[font_size=20]
+
+[color=dark_gray]UNLOCK CONDITION:
+[color=Darkgoldenrod]REACH LEVEL 10"

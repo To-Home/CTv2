@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bqyek2r2vgnow"
+path="res://.godot/imported/Retro PickUp Coin 04.wav-b57ddf3ca5f00851e20c1686e64b17d0.sample"
+
+[deps]
+
+source_file="res://SFX/s2/button/Retro PickUp Coin 04.wav"
+dest_files=["res://.godot/imported/Retro PickUp Coin 04.wav-b57ddf3ca5f00851e20c1686e64b17d0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

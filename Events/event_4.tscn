@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bipshavvkdya5"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_6d6hs"]
+[ext_resource type="Script" path="res://Events/event_4.gd" id="2_n84f1"]
+[ext_resource type="Texture2D" uid="uid://dyeqdi81iyhs6" path="res://Graphics/UI/skills/Skillicon14_25.png" id="3_g3ehv"]
+
+[node name="event_4" instance=ExtResource("1_6d6hs")]
+script = ExtResource("2_n84f1")
+event_id = 4
+event_title = "NEW TRAIT"
+event_desc = "YOU DEVELOPED A NEW TRAIT"
+title1 = "DOPAMINE ADDICT"
+title2 = "STRESSFUL"
+title3 = "ANTISOCIAL"
+thumbnail = ExtResource("3_g3ehv")
+duration_turns = 5
+duration_turns1 = 2
+duration_turns3 = 2

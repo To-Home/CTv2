@@ -1,0 +1,436 @@
+extends Node
+
+class_name  sl
+
+@export var main_screen: main
+
+var current_save_num = SaveNum.save_number
+
+
+func save_game():
+	var save_data : SaveLoader = SaveLoader.new()
+	
+	
+	
+	#VARIABLES TO SAVE
+	
+	#BALANCE RELATED
+	save_data.balance = main_screen.balance
+	
+	save_data.total_value = main_screen.total_value
+	save_data.prev_total_value = main_screen.prev_total_value
+	save_data.phase_start_value = main_screen.phase_start_value
+	save_data.today_value_change = main_screen.today_value_change
+	
+	
+	
+	#PLAYER RELATED
+	save_data.health = main_screen.health
+	save_data.sanity = main_screen.sanity
+	save_data.reputation = main_screen.reputation
+	save_data.excitement = main_screen.excitement
+	
+	save_data.max_health = main_screen.max_health
+	save_data.max_sanity = main_screen.max_sanity
+	save_data.max_reputation = main_screen.max_reputation
+	save_data.max_excitement = main_screen.max_excitement
+	
+	save_data.level = main_screen.level
+	save_data.experience = main_screen.experience
+	save_data.required_exp = main_screen.required_exp
+	
+	save_data.active_skills = main_screen.active_skills
+	
+	save_data.love_level = main_screen.love_level
+	save_data.car_level = main_screen.car_level
+	save_data.job_level = main_screen.job_level
+	save_data.home_level = main_screen.home_level
+	
+	save_data.health_modifier = main_screen.health_modifier
+	save_data.excitement_modifier = main_screen.excitement_modifier
+	save_data.sanity_modifier = main_screen.sanity_modifier
+	save_data.reputation_modifier = main_screen.reputation_modifier
+	
+	#SETTING RELATED
+	
+	save_data.age = main_screen.today_age
+	save_data.day = main_screen.today_day
+	save_data.month = main_screen.today_month
+	
+	save_data.phase = main_screen.phase
+	
+	save_data.phase_2_onready = main_screen.phase_2_onready
+	
+	save_data.camera_pos = main_screen.main_camera.global_position
+	
+	
+	#INFLATION RELATED
+	
+	save_data.age_effects_updated = main_screen.age_effects_updated
+	save_data.inflation = main_screen.inflation
+	save_data.all_stat_modifier = main_screen.all_stat_modifier
+	
+	
+	#STOCKS RELATED
+	var current_stock : stock
+	var current_stock_numb = 0
+	var dictionary_numb = 0
+	
+	for x in main_screen.all_stocks.size():
+		print(current_stock_numb)
+		current_stock = main_screen.all_stocks[current_stock_numb]
+		
+		save_data.stock_data[dictionary_numb] = {
+		  "stock_id": current_stock.stock_id,
+		  "stock_day": current_stock.day,
+		  "price_multiplier": current_stock.price_multiplier,
+		  "stock_name": str(current_stock.full_name),
+		  "symbol": str(current_stock.symbol),
+		  "stock_color": str(current_stock.my_color),
+		  "amount_bought": current_stock.amount_bought,
+		  "shares": current_stock.shares,
+		  "avg_cost": current_stock.avg_cost,
+		  "equity": current_stock.equity,
+		  "total_return": current_stock.total_return,
+		  #"stock_data": 188.767502,
+   		}
+		
+		dictionary_numb += 1
+		current_stock_numb += 1
+	
+	#SHOP RELATED
+	
+	save_data.bought_array = main_screen.bought_array
+	
+	
+	#EVENTS RELATED
+	
+	save_data.last_mail_month = main_screen.last_mail_month
+	
+	var current_event = null
+	var event_index = 0
+	var dict_numb_event = 0
+	
+	save_data.events_data.clear()
+	
+	for x in main_screen.active_events.size():
+		
+		current_event = main_screen.active_events[event_index]
+		
+		save_data.events_data[dict_numb_event] = {
+		  "event_id": current_event.event_id,
+		  "duration": current_event.duration_turns+2,
+		  "choice_numb": current_event.choice_numb,
+		  "already_triggered": current_event.already_triggered,
+		  "personal_var": current_event.personal_var
+		#"stock_data": 188.767502,
+   		}
+		
+		dict_numb_event += 1
+		event_index += 1
+		
+	save_data.new_year_event = main_screen.new_year_event
+	
+	
+	#STATS
+	save_data.trade_amount = main_screen.trade_amount
+	save_data.trade_count = main_screen.trade_count
+	
+	#PROFILE PIC
+	
+	save_data.portrait_id = main_screen.portrait_id
+	
+	
+	#TIME
+	save_data.playtime_sec = main_screen.playtime_sec
+	save_data.playtime_min = main_screen.playtime_min
+	save_data.playtime_hr = main_screen.playtime_hr
+	
+	save_data.playtime_total = main_screen.playtime_total
+	
+		
+	#LOAN
+	
+
+	save_data.loan_limit = main_screen.loan_limit
+	save_data.loan_limit_mult = main_screen.loan_limit_mult
+	
+	save_data.loaned_amount = main_screen.loaned_amount
+		
+	save_data.on_loan = main_screen.on_loan
+	
+	save_data.loan_dur = main_screen.loan_dur
+	save_data.loan_interest = main_screen.loan_interest
+	save_data.applied_loan_interest = main_screen.applied_loan_interest
+
+	
+	#EXTRA SKILL EVENT RELATED VARS
+	
+	
+	save_data.max_stock_current = main_screen.max_stock_current
+	save_data.expense = main_screen.expense
+	save_data.income = main_screen.income
+	save_data.daily_excitement_modifier = main_screen.daily_excitement_modifier
+	save_data.buy_stock_sanity_modifier = main_screen.buy_stock_sanity_modifier
+	save_data.buffed_count = main_screen.buffed_count
+	
+
+	
+	save_data.insider_1_enabled = main_screen.insider_1_enabled
+	save_data.skill_bullet_dodge_1_enabled = main_screen.skill_bullet_dodge_1_enabled
+	
+	
+	ResourceSaver.save(save_data, "user://savegame" + str(current_save_num) + ".tres")	
+
+
+
+
+
+func load_game():
+	if FileAccess.file_exists("user://savegame" + str(current_save_num) + ".tres"):
+		var save_data : SaveLoader = load("user://savegame" + str(current_save_num) + ".tres") as SaveLoader
+		
+		#VARIABLES TO LOAD
+		
+		#BALANCE RELATED
+		if save_data.balance != null:
+			main_screen.balance = save_data.balance
+			
+		if save_data.total_value != null:
+			main_screen.total_value = save_data.total_value
+			main_screen.prev_total_value = save_data.prev_total_value
+			main_screen.phase_start_value = save_data.phase_start_value
+			main_screen.today_value_change = save_data.today_value_change
+			
+		
+		#PLAYER RELATED
+		if save_data.health != null:
+			main_screen.health = save_data.health
+			main_screen.sanity = save_data.sanity
+			main_screen.reputation = save_data.reputation
+			main_screen.excitement = save_data.excitement
+			
+			main_screen.max_health = save_data.max_health
+			main_screen.max_sanity = save_data.max_sanity
+			main_screen.max_reputation = save_data.max_reputation
+			main_screen.max_excitement = save_data.max_excitement	
+			
+			
+		if save_data.level != null:
+			main_screen.level = save_data.level
+			main_screen.experience = save_data.experience
+			main_screen.required_exp = save_data.required_exp	
+			
+		if save_data.active_skills != null:
+			if save_data.active_skills.size() > 0:
+				var array_index = 0
+				for x in save_data.active_skills.size():
+					main_screen.loadup_skill(save_data.active_skills[array_index])
+					array_index += 1
+		
+		
+		if save_data.love_level != null:
+			main_screen.love_level = save_data.love_level
+			main_screen.car_level = save_data.car_level
+			main_screen.job_level = save_data.job_level
+			main_screen.home_level = save_data.home_level
+			
+			main_screen.health_modifier = save_data.health_modifier
+			main_screen.excitement_modifier = save_data.excitement_modifier
+			main_screen.sanity_modifier = save_data.sanity_modifier
+			main_screen.reputation_modifier = save_data.reputation_modifier
+		
+		
+		#SETTINGS RELATED
+		
+		if save_data.age != null:
+			main_screen.today_age = save_data.age
+		if save_data.day != null:
+			main_screen.today_day = save_data.day
+		if save_data.month != null:
+			main_screen.today_month = save_data.month	
+		
+		if save_data.camera_pos != null:
+			main_screen.main_camera.global_position = save_data.camera_pos
+		
+		
+		main_screen.age_effects_updated = save_data.age_effects_updated
+		
+		
+		if save_data.phase != null:
+			main_screen.phase = save_data.phase
+		
+		main_screen.phase_2_onready = save_data.phase_2_onready
+		
+		if main_screen.phase == 1 and main_screen.phase_2_onready == true:
+			main_screen.play_button.visible = false
+			main_screen.stop_button.visible = false
+			main_screen.play_stop_frame.visible = false
+			main_screen.next_phase_button.visible = true
+			main_screen.phase_2_onready = true
+		
+		
+		#INFLATION RELATED
+		
+		
+		main_screen.inflation = save_data.inflation
+		main_screen.all_stat_modifier = save_data.all_stat_modifier
+	
+		
+		
+		#STOCKS RELATED
+		var current_stock : stock
+		var current_stock_numb = 0
+		var dictionary_numb = 0
+		
+		if save_data.stock_data.size() != 0:
+			
+			for x in save_data.stock_data.size():
+		
+				
+				print(save_data.stock_data[dictionary_numb]["stock_name"])
+				
+				main_screen.add_new_stock(save_data.stock_data[dictionary_numb]["stock_id"], save_data.stock_data[dictionary_numb]["stock_name"], save_data.stock_data[dictionary_numb]["stock_color"], (save_data.stock_data[dictionary_numb]["stock_day"])-1, save_data.stock_data[dictionary_numb]["price_multiplier"])
+				main_screen.new_stock.symbol = save_data.stock_data[dictionary_numb]["symbol"]
+				
+				#main_screen.new_stock.price_multiplier = save_data.stock_data[dictionary_numb]["price_multiplier"]
+				
+				main_screen.new_stock.shares = save_data.stock_data[dictionary_numb]["shares"]
+				main_screen.new_stock.equity = save_data.stock_data[dictionary_numb]["equity"]
+				print("EQUITY" + str(save_data.stock_data[dictionary_numb]["equity"]))
+				main_screen.new_stock.avg_cost = save_data.stock_data[dictionary_numb]["avg_cost"]
+				main_screen.new_stock.total_return = save_data.stock_data[dictionary_numb]["total_return"]
+				
+				
+				
+				
+				if save_data.stock_data[dictionary_numb]["amount_bought"] != 0:
+					main_screen.buy_stock(main_screen.new_stock, save_data.stock_data[dictionary_numb]["amount_bought"])
+					print(main_screen.new_stock.amount_bought)
+				
+				
+				
+				
+				
+				print(main_screen.new_stock.day)
+				
+				
+				dictionary_numb += 1
+				
+				main_screen.refresh_visible_stocks()
+			
+			
+		#SHOP RELATED
+	
+		main_screen.bought_array = save_data.bought_array
+		
+		#EVENTS RELATED
+		main_screen.last_mail_month = save_data.last_mail_month
+		main_screen.new_year_event = save_data.new_year_event
+		if save_data.events_data.size() != 0:
+			var event_index = 0
+			var events_dict_numb = 0
+			
+			for x in save_data.events_data.size():
+				
+				main_screen.load_new_event(save_data.events_data[events_dict_numb]["event_id"], save_data.events_data[events_dict_numb]["event_id"], save_data.events_data[events_dict_numb]["choice_numb"], save_data.events_data[events_dict_numb]["duration"],save_data.events_data[events_dict_numb]["already_triggered"],save_data.events_data[events_dict_numb]["personal_var"])
+
+				
+				
+				events_dict_numb += 1
+				event_index += 1
+		
+		#STATS RELATED
+		main_screen.trade_amount = save_data.trade_amount
+		main_screen.trade_count = save_data.trade_count
+			
+		
+		#PORTRAIT RELATED
+		
+		main_screen.portrait_id = save_data.portrait_id
+		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
+		
+		
+		#TIME RELATED
+		
+		main_screen.playtime_sec = save_data.playtime_sec
+		main_screen.playtime_min = save_data.playtime_min
+		main_screen.playtime_hr = save_data.playtime_hr
+		
+		main_screen.playtime_total = save_data.playtime_total
+		
+		
+		#LOAN
+	
+
+		main_screen.loan_limit = save_data.loan_limit
+		main_screen.loan_limit_mult = save_data.loan_limit_mult
+		
+		
+		
+		main_screen.on_loan = save_data.on_loan
+		
+		if main_screen.phase == 2:
+			main_screen.loaned_amount = save_data.loaned_amount / save_data.applied_loan_interest
+			main_screen.loan_dur = save_data.loan_dur - 1
+
+		
+		
+		main_screen.loan_interest = save_data.loan_interest
+		main_screen.applied_loan_interest = save_data.applied_loan_interest
+		
+		
+		#EXTRA SKILL EVENT RELATED VARS
+		main_screen.max_stock_current = save_data.max_stock_current
+		main_screen.expense = save_data.expense
+		main_screen.income = save_data.income
+		main_screen.daily_excitement_modifier = save_data.daily_excitement_modifier
+		main_screen.buy_stock_sanity_modifier = save_data.buy_stock_sanity_modifier
+		main_screen.buffed_count = save_data.buffed_count
+	
+		main_screen.insider_1_enabled = save_data.insider_1_enabled
+		main_screen.skill_bullet_dodge_1_enabled = save_data.skill_bullet_dodge_1_enabled
+		
+	
+	else:
+		
+		main_screen.portrait_id = SaveNum.new_prof_pic
+		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.new_prof_pic) + ".png")
+		
+		main_screen.add_new_stock()
+		main_screen.refresh_visible_stocks()
+	
+
+#RAN ON GAME LOAD
+#DEDUCT IN-GAME VARIABLES, AND ADD THEM WHEN LEAVING
+
+func load_global():
+	var global_save_data : global_save
+	
+	if FileAccess.file_exists("user://savegame0.tres") == false:
+		global_save_data = global_save.new()
+	else:
+		global_save_data = load("user://savegame0.tres") as global_save
+	
+	global_save_data.trade_count -= main_screen.trade_count
+	global_save_data.trade_amount -= main_screen.trade_amount
+	
+	ResourceSaver.save(global_save_data, "user://savegame0.tres")	
+
+
+
+func save_global():
+	
+	var global_save_data : global_save
+	
+	if FileAccess.file_exists("user://savegame0.tres") == false:
+		global_save_data = global_save.new()
+	else:
+		global_save_data = load("user://savegame0.tres") as global_save
+	
+	
+	#VARIABLES TO SAVE
+	global_save_data.trade_count = main_screen.trade_count
+	global_save_data.trade_amount = main_screen.trade_amount
+	
+	ResourceSaver.save(global_save_data, "user://savegame0.tres")

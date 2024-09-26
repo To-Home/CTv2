@@ -1,0 +1,161 @@
+[gd_scene load_steps=7 format=3 uid="uid://bj5jmivo6bg41"]
+
+[ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
+[ext_resource type="Script" path="res://Bar.gd" id="2_diq1j"]
+[ext_resource type="Texture2D" uid="uid://bo38dawp17jiv" path="res://icon.svg" id="3_nrp6f"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6q38u"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v4600"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vmjvc"]
+width = 10
+height = 10
+noise = SubResource("FastNoiseLite_v4600")
+
+[node name="MainScreen" type="Node2D"]
+script = ExtResource("1_bdwb2")
+day = null
+balance = null
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(594, -335)
+
+[node name="ChartBox" type="Node2D" parent="."]
+
+[node name="ChartScreen" type="TextureRect" parent="ChartBox"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 58.0
+offset_top = -610.0
+offset_right = 758.0
+offset_bottom = -222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_6q38u")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bar" type="Node2D" parent="ChartBox"]
+rotation = 3.14159
+script = ExtResource("2_diq1j")
+
+[node name="MainBar" type="Line2D" parent="ChartBox/Bar"]
+
+[node name="TailBar" type="Line2D" parent="ChartBox/Bar/MainBar"]
+width = 2.0
+
+[node name="ColorRect" type="ColorRect" parent="ChartBox/Bar/MainBar/TailBar"]
+visible = false
+offset_right = 1.0
+offset_bottom = 1.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ChartBox/Bar"]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ChartBox"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MidPosMarker" type="Node2D" parent="ChartBox"]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="ChartBox/MidPosMarker"]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.85098, 0.819608, 0.815686, 1)
+
+[node name="BarsHolder" type="Node2D" parent="ChartBox"]
+
+[node name="HighPosMarker" type="Node2D" parent="ChartBox/BarsHolder"]
+
+[node name="ColorRect" type="ColorRect" parent="ChartBox/BarsHolder/HighPosMarker"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 1, 0, 1)
+
+[node name="LowPosMarker" type="Node2D" parent="ChartBox/BarsHolder"]
+
+[node name="ColorRect" type="ColorRect" parent="ChartBox/BarsHolder/LowPosMarker"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 1, 0, 1)
+
+[node name="Bars" type="Node2D" parent="ChartBox/BarsHolder"]
+
+[node name="TextureRect" type="TextureRect" parent="ChartBox/BarsHolder/Bars"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("NoiseTexture2D_vmjvc")
+
+[node name="TextureRect" type="TextureRect" parent="ChartBox/BarsHolder"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_nrp6f")
+
+[node name="PriceData" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 795.0
+offset_top = -600.0
+offset_right = 835.0
+offset_bottom = -560.0
+
+[node name="PriceDesc" type="RichTextLabel" parent="PriceData"]
+layout_mode = 0
+offset_right = 339.0
+offset_bottom = 324.0
+bbcode_enabled = true
+
+[node name="BalanceSheet" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 62.0
+offset_top = -187.0
+offset_right = 102.0
+offset_bottom = -147.0
+
+[node name="Balance" type="RichTextLabel" parent="BalanceSheet"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -28.0
+offset_right = 345.0
+offset_bottom = 12.0
+text = "9999999"
+
+[node name="Buy" type="Button" parent="BalanceSheet"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "BUY"
+
+[node name="Sell" type="Button" parent="BalanceSheet"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 215.0
+offset_right = 415.0
+offset_bottom = 100.0
+text = "SELL
+"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="BalanceSheet"]
+offset_left = 428.0
+offset_top = -5.0
+offset_right = 693.0
+offset_bottom = 35.0
+bbcode_enabled = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="BalanceSheet"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

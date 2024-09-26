@@ -1,0 +1,285 @@
+[gd_scene load_steps=12 format=3 uid="uid://pjoa4t43bg68"]
+
+[ext_resource type="Script" path="res://Events/BaseEvent.gd" id="1_e65fs"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_7en4d"]
+[ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="3_2tqq5"]
+[ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_7r3mf"]
+[ext_resource type="Texture2D" uid="uid://dagl46jewj6el" path="res://Graphics/UI/events/event_tooltip.png" id="5_yn2b7"]
+[ext_resource type="Texture2D" uid="uid://ce4uwvp75kad3" path="res://Graphics/UI/shop/shop2.png" id="6_0c17b"]
+[ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="7_8cwi8"]
+[ext_resource type="AudioStream" uid="uid://dxfjghv5tn6i2" path="res://SFX/new_message.wav" id="8_5n3dy"]
+
+[sub_resource type="Animation" id="Animation_5xbu8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChoicePanel/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xg45j"]
+resource_name = "spawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChoicePanel/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 937), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ibcp"]
+_data = {
+"RESET": SubResource("Animation_5xbu8"),
+"spawn": SubResource("Animation_xg45j")
+}
+
+[node name="BaseEvent" type="Node2D"]
+script = ExtResource("1_e65fs")
+title1 = "TITLE CHOICE 1"
+title2 = "TITLE CHOICE 2"
+title3 = "TITLE CHOICE 3"
+thumbnail = ExtResource("6_0c17b")
+duration_turns1 = 1
+duration_turns3 = 3
+
+[node name="ChoicePanel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="ChoicePanel"]
+layout_mode = 0
+offset_left = -918.0
+offset_top = -712.0
+offset_right = 1877.0
+offset_bottom = 1161.0
+color = Color(0, 0, 0, 0.690196)
+
+[node name="TextureRect" type="TextureRect" parent="ChoicePanel"]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 300.0
+texture = ExtResource("3_2tqq5")
+
+[node name="ChoiceTitle" type="RichTextLabel" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 50.0
+offset_right = 562.0
+offset_bottom = 94.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[right]NEW HOBBY"
+
+[node name="ChoiceDesc" type="RichTextLabel" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 93.0
+offset_right = 562.0
+offset_bottom = 179.0
+theme = ExtResource("2_7en4d")
+bbcode_enabled = true
+text = "[right]YOU DISCOVERED AN EXPANSIVE PASSION"
+
+[node name="ChoiceLeft" type="Button" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 183.0
+offset_right = 564.0
+offset_bottom = 208.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/font_size = 15
+
+[node name="text1" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceLeft"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 525.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]TRY TO NEGLECT IT DFKDF"
+
+[node name="SkillTooltip1" type="TextureRect" parent="ChoicePanel/TextureRect/ChoiceLeft"]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 34.0
+offset_top = -198.0
+offset_right = 482.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("5_yn2b7")
+
+[node name="Skill_tooltip_label1" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceLeft/SkillTooltip1"]
+layout_mode = 0
+offset_left = 42.4998
+offset_top = 19.9999
+offset_right = 392.5
+offset_bottom = 144.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30]\"MUNDANE\"
+
+[font_size=20][color=gray]YOU ARE RATHER MUNDANE"
+
+[node name="ChoiceMiddle" type="Button" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 216.0
+offset_right = 564.0
+offset_bottom = 241.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/font_size = 15
+
+[node name="text2" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceMiddle"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 525.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]TRY TO NEGLECT IT DFKDF"
+
+[node name="SkillTooltip2" type="TextureRect" parent="ChoicePanel/TextureRect/ChoiceMiddle"]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 34.0
+offset_top = -198.0
+offset_right = 482.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("5_yn2b7")
+
+[node name="Skill_tooltip_label2" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceMiddle/SkillTooltip2"]
+layout_mode = 0
+offset_left = 42.4998
+offset_top = 19.9999
+offset_right = 392.5
+offset_bottom = 144.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30]\"MUNDANE\"
+
+[font_size=20][color=gray]YOU ARE RATHER MUNDANE"
+
+[node name="ChoiceRight" type="Button" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 251.0
+offset_right = 565.0
+offset_bottom = 276.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/font_size = 15
+
+[node name="text3" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceRight"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 525.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]TRY TO NEGLECT IT DFKDF"
+
+[node name="SkillTooltip3" type="TextureRect" parent="ChoicePanel/TextureRect/ChoiceRight"]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 33.0
+offset_top = -194.0
+offset_right = 481.0
+offset_bottom = -2.0
+mouse_filter = 2
+texture = ExtResource("5_yn2b7")
+
+[node name="Skill_tooltip_label3" type="RichTextLabel" parent="ChoicePanel/TextureRect/ChoiceRight/SkillTooltip3"]
+layout_mode = 0
+offset_left = 42.4998
+offset_top = 19.9999
+offset_right = 392.5
+offset_bottom = 144.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30]\"MUNDANE\"
+
+[font_size=20][color=gray]YOU ARE RATHER MUNDANE"
+
+[node name="Title" type="TextureRect" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = -22.0
+offset_right = 791.0
+offset_bottom = 178.0
+scale = Vector2(0.35, 0.27)
+texture = ExtResource("5_7r3mf")
+
+[node name="TitleText" type="RichTextLabel" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = -11.0
+offset_right = 397.0
+offset_bottom = 33.0
+theme = ExtResource("2_7en4d")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]NEW EVENT"
+
+[node name="TextureRect" type="TextureRect" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 50.0
+offset_right = 155.0
+offset_bottom = 160.0
+texture = ExtResource("6_0c17b")
+
+[node name="Picture" type="TextureRect" parent="ChoicePanel/TextureRect"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 190.0
+offset_bottom = 195.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_8cwi8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "spawn"
+libraries = {
+"": SubResource("AnimationLibrary_3ibcp")
+}
+
+[node name="SelectEventAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_5n3dy")
+volume_db = 2.5
+
+[connection signal="mouse_entered" from="ChoicePanel/TextureRect/ChoiceLeft" to="." method="_on_choice_left_mouse_entered"]
+[connection signal="mouse_exited" from="ChoicePanel/TextureRect/ChoiceLeft" to="." method="_on_choice_left_mouse_exited"]
+[connection signal="pressed" from="ChoicePanel/TextureRect/ChoiceLeft" to="." method="_on_choice_left_pressed"]
+[connection signal="mouse_entered" from="ChoicePanel/TextureRect/ChoiceMiddle" to="." method="_on_choice_middle_mouse_entered"]
+[connection signal="mouse_exited" from="ChoicePanel/TextureRect/ChoiceMiddle" to="." method="_on_choice_middle_mouse_exited"]
+[connection signal="pressed" from="ChoicePanel/TextureRect/ChoiceMiddle" to="." method="_on_choice_middle_pressed"]
+[connection signal="mouse_entered" from="ChoicePanel/TextureRect/ChoiceRight" to="." method="_on_choice_right_mouse_entered"]
+[connection signal="mouse_exited" from="ChoicePanel/TextureRect/ChoiceRight" to="." method="_on_choice_right_mouse_exited"]
+[connection signal="pressed" from="ChoicePanel/TextureRect/ChoiceRight" to="." method="_on_choice_right_pressed"]
