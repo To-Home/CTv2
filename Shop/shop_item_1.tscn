@@ -7,13 +7,13 @@
 [node name="ShopItem1" instance=ExtResource("1_x7aa5")]
 script = ExtResource("2_vukjs")
 shop_id = 1
-is_infinite = false
+original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_j02na")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=LIGHT_GREEN]INTAKE VITAMINS[font_size=20]
+text = "[font_size=30][color=LIGHT_GREEN]BOOST HEALTH[font_size=20]
 
 [color=dark_gray]EFFECT:
 [color=GREEN]HEALTH +10"

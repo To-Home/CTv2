@@ -528,7 +528,7 @@ TRADE COUNT :
 TRADE AMOUNT :
 BIGGEST PROFIT:
 HIGHEST RETURN %:
-HIGHEST BALANCE:
+HIGHEST TOTAL VALUE:
 HIGHEST LEVEL:
 HIGHEST AGE:"
 
@@ -559,7 +559,7 @@ offset_top = -37.0
 offset_right = 158.0
 offset_bottom = 3.0
 
-[node name="ConfirmTextLabel" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
+[node name="WinsTextLable" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
 layout_mode = 0
 offset_left = 262.0
 offset_top = 111.0
@@ -578,7 +578,7 @@ ELDER VICTORY:
 ??? VICTORY:
 ??? VICTORY:"
 
-[node name="ConfirmTextData" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
+[node name="WinsTextData" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
 layout_mode = 0
 offset_left = 279.0
 offset_top = 111.0

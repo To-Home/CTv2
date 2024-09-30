@@ -24,12 +24,13 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_1e1xw")
 script = ExtResource("2_73xc6")
 shop_id = 15
 original_price = 0
+is_infinite = false
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_y24y5")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=khaki]\"THE UBERMENSCH\"[font_size=20]
+text = "[font_size=30][color=khaki]\"THE SUPERHUMAN\"[font_size=20]
 
 [color=dark_gray]UNLOCK CONDITION:
 [color=Darkgoldenrod]ALL STATS LEVEL 20"

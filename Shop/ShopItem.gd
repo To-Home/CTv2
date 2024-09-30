@@ -20,9 +20,8 @@ var price : int  = 9999:
 	set(value):
 		price = value
 		if price == 0:
-			get_child(0).visible = false
+			shop_name.text = "[center]-"
 		else:
-			get_child(0).visible = true
 			shop_name.text = "[center]$" + str(main_screen.format_number_big(price))
 
 
@@ -45,8 +44,10 @@ func _ready():
 		lock_thumbnail.visible = false
 	
 
+
+
 func apply_inflation():
-	price = original_price * (1+(main_screen.inflation/100))
+	price = (original_price * (1+(main_screen.inflation/100))) * main_screen.discount_rate
 
 func trigger():
 	main_screen.balance -= price

@@ -37,9 +37,13 @@ func save_game():
 	
 	save_data.level = main_screen.level
 	save_data.experience = main_screen.experience
+	save_data.experience_mult = main_screen.experience_mult
 	save_data.required_exp = main_screen.required_exp
 	
 	save_data.active_skills = main_screen.active_skills
+	save_data.max_skill_reroll_count = main_screen.max_skill_reroll_count
+	save_data.skill_reroll_count = main_screen.skill_reroll_count
+
 	
 	save_data.love_level = main_screen.love_level
 	save_data.car_level = main_screen.car_level
@@ -164,16 +168,39 @@ func save_game():
 	save_data.applied_loan_interest = main_screen.applied_loan_interest
 
 	
+	#OBJ RELATED
+	
+	save_data.on_bonus = main_screen.on_bonus
+	save_data.bonus_goal = main_screen.bonus_goal
+	save_data.bonus_reward = main_screen.bonus_reward
+	save_data.bonus_reward_mult = main_screen.bonus_reward_mult
+	save_data.goal_reached = main_screen.goal_reached
+	
+	
 	#EXTRA SKILL EVENT RELATED VARS
+
+	save_data.shorts_enabled = main_screen.shorts_enabled
+	save_data.sixth_sense_enabled = main_screen.sixth_sense_enabled
+	save_data.sixth_sense_value = main_screen.sixth_sense_value
+	
+	save_data.second_wind_enabled = main_screen.second_wind_enabled
+	save_data.second_wind_month = main_screen.second_wind_month
+	save_data.second_wind_year = main_screen.second_wind_year
+	save_data.second_wind_distance = main_screen.second_wind_distance
 	
 	
+	save_data.skill_bullet_dodge_rate = main_screen.skill_bullet_dodge_rate
+	save_data.insider_rate = main_screen.insider_rate
+	
+	save_data.luck = main_screen.luck
+	save_data.discount_rate = main_screen.discount_rate
 	save_data.max_stock_current = main_screen.max_stock_current
 	save_data.expense = main_screen.expense
 	save_data.income = main_screen.income
 	save_data.daily_excitement_modifier = main_screen.daily_excitement_modifier
 	save_data.buy_stock_sanity_modifier = main_screen.buy_stock_sanity_modifier
 	save_data.buffed_count = main_screen.buffed_count
-	
+	save_data.remaining_full_charge_count = main_screen.remaining_full_charge_count
 
 	
 	save_data.insider_1_enabled = main_screen.insider_1_enabled
@@ -219,6 +246,7 @@ func load_game():
 		if save_data.level != null:
 			main_screen.level = save_data.level
 			main_screen.experience = save_data.experience
+			main_screen.experience_mult = save_data.experience_mult
 			main_screen.required_exp = save_data.required_exp	
 			
 		if save_data.active_skills != null:
@@ -227,6 +255,9 @@ func load_game():
 				for x in save_data.active_skills.size():
 					main_screen.loadup_skill(save_data.active_skills[array_index])
 					array_index += 1
+		
+		main_screen.max_skill_reroll_count = save_data.max_skill_reroll_count
+		main_screen.skill_reroll_count = save_data.skill_reroll_count
 		
 		
 		if save_data.love_level != null:
@@ -371,7 +402,7 @@ func load_game():
 		main_screen.on_loan = save_data.on_loan
 		
 		if main_screen.phase == 2:
-			main_screen.loaned_amount = save_data.loaned_amount / save_data.applied_loan_interest
+			main_screen.loaned_amount = save_data.loaned_amount - (save_data.applied_loan_interest)
 			main_screen.loan_dur = save_data.loan_dur - 1
 
 		
@@ -380,7 +411,33 @@ func load_game():
 		main_screen.applied_loan_interest = save_data.applied_loan_interest
 		
 		
+		#OBJ RELATED
+		
+		main_screen.on_bonus = save_data.on_bonus
+		main_screen.bonus_goal = save_data.bonus_goal
+		main_screen.bonus_reward = save_data.bonus_reward
+		main_screen.bonus_reward_mult = save_data.bonus_reward_mult
+		main_screen.goal_reached = save_data.goal_reached
+		
+		
 		#EXTRA SKILL EVENT RELATED VARS
+		
+		main_screen.shorts_enabled = save_data.shorts_enabled
+		main_screen.sixth_sense_enabled = save_data.sixth_sense_enabled
+		main_screen.sixth_sense_value = save_data.sixth_sense_value
+		
+		main_screen.second_wind_enabled = save_data.second_wind_enabled
+		main_screen.second_wind_month = save_data.second_wind_month
+		main_screen.second_wind_year = save_data.second_wind_year
+		main_screen.second_wind_distance = save_data.second_wind_distance
+		
+
+		main_screen.skill_bullet_dodge_rate = save_data.skill_bullet_dodge_rate
+		main_screen.insider_rate = save_data.insider_rate
+		
+		main_screen.luck = save_data.luck
+		main_screen.discount_rate = save_data.discount_rate
+	
 		main_screen.max_stock_current = save_data.max_stock_current
 		main_screen.expense = save_data.expense
 		main_screen.income = save_data.income
@@ -391,6 +448,7 @@ func load_game():
 		main_screen.insider_1_enabled = save_data.insider_1_enabled
 		main_screen.skill_bullet_dodge_1_enabled = save_data.skill_bullet_dodge_1_enabled
 		
+		main_screen.remaining_full_charge_count = save_data.remaining_full_charge_count
 	
 	else:
 		

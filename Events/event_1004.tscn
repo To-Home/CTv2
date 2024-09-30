@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b15nisyalgohu"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_wgtai"]
+[ext_resource type="Script" path="res://Events/event_1004.gd" id="2_vs46h"]
+
+[node name="event1004" instance=ExtResource("1_wgtai")]
+script = ExtResource("2_vs46h")
+title1 = ""
+title2 = ""
+title3 = ""
+thumbnail = null
+duration_turns1 = 2
+duration_turns3 = 2

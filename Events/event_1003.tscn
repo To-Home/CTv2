@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://hujksa4ey1a2"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_g3x7s"]
+[ext_resource type="Script" path="res://Events/event_1003.gd" id="2_qumx0"]
+[ext_resource type="Texture2D" uid="uid://dl4yjb0ql800o" path="res://Graphics/UI/shop/Skillicon14_07.png" id="3_pagrm"]
+
+[node name="event1003" instance=ExtResource("1_g3x7s")]
+script = ExtResource("2_qumx0")
+event_id = 1003
+event_title = "SET UP OBJECTIVE"
+event_desc = "DECIDE WHEN TO RECIEVE YOUR BONUS"
+title1 = "SET A SMALL OBJECTIVE"
+title2 = "SET A BIG OBJECTIVE"
+title3 = "BACK"
+thumbnail = ExtResource("3_pagrm")
+show_duration_1 = false
+show_duration_2 = false
+show_duration_3 = false
+duration_turns = 999
+duration_turns1 = 999
+duration_turns2 = 999
+duration_turns3 = 0

@@ -1,11 +1,14 @@
 extends Skill
 
 
+func setup_desc():
+	description = "EVERY MONTH, ANALYST WILL FORECAST THE BIGGEST LOSER IN YOUR WISHLIST"
+
+
 func check() -> bool:
 
-		return false
+		return true
 		
 func skill_effect():
-	main_screen.love_level += 20
-	main_screen.love_health_modifier += 20
+	main_screen.shorts_enabled = true
 	pass

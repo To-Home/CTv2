@@ -7,12 +7,13 @@
 [node name="ShopItem3" instance=ExtResource("1_ubtwx")]
 script = ExtResource("2_4xi2i")
 shop_id = 3
+original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_a5w62")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=LIGHT_GREEN]SOCIALIZE[font_size=20]
+text = "[font_size=30][color=LIGHT_GREEN]BOOST REPUTATION[font_size=20]
 
 [color=dark_gray]EFFECT:
 [color=DARK_ORANGE]REPUTATION +10"

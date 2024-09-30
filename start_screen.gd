@@ -248,7 +248,7 @@ func _on_confirm_delete_pressed():
 	back_audio.play()
 	selected_file = "user://savegame" + str(SaveNum.save_number) + ".tres"
 	confirm_screen.visible = false
-	trigger_simple_popup("DELETE SAVE "  + str(SaveNum.save_number), "DO YOU REALLY WISH TO DELETE SAVE AND PERMANENTLY ERASE ALL ITS DATA?")
+	trigger_simple_popup("DELETE SAVE "  + str(SaveNum.save_number), "DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS.")
 
 func _on_confirm_back_pressed():
 	back_audio.play()
@@ -264,6 +264,59 @@ func _on_confirm_back_pressed():
 @onready var stats_text_data = $StatsScreen/StatsDataLeft/StatsTextData
 @onready var stats_reset_button = $StatsScreen/StatsButtons/StatsResetButton
 
+@onready var wins_text_lable = $StatsScreen/StatsDataRight/WinsTextLable
+@onready var wins_text_data = $StatsScreen/StatsDataRight/WinsTextData
+
+func format_number_big_with_k(n: int) -> String:
+	if n >= 1_000_000_000_000:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/1_000_000_000_000, .01)
+		return str(i)#.replace(",", ".") + "T"
+	elif n >= 1_000_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 Billion
+		var i:float = snapped(float(n)/1_000_000_000, .01)
+		return str(i).replace(",", ".") + "B"
+	elif n >= 1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	
+	elif n >= 1_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000, .01)
+		return str(i).replace(",", ".") + "K"
+	
+	elif n < 1_000 and n > -1_000_000:
+		var formatted_number := "-" if sign(n) == -1 else ""
+		var index := 0
+		var number_string := str(abs(n))
+		
+		for digit in number_string:
+			formatted_number += digit
+			
+			var counter := number_string.length() - index
+			
+			# Don't add a comma at the end of the number, but add a comma every 3 digits
+			# (taking into account the number's length).
+			if counter >= 2 and counter % 3 == 1:
+				formatted_number += ","
+
+			index += 1
+		
+		return formatted_number
+	
+	elif n <= -1_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000, .01)
+		return str(i).replace(",", ".") + "M"
+	else:
+		# ran otherwise
+		return str(n)
+
 func update_stats():
 	var global_save_data : global_save
 	
@@ -273,16 +326,45 @@ func update_stats():
 	else:
 		global_save_data = load("user://savegame0.tres") as global_save
 		stats_reset_button.disabled = false
-
 	
-		stats_text_data.text = "[right]" + str(global_save_data.game_count) + "\n$" + str(global_save_data.trade_amount) + "\n" + str(global_save_data.trade_count) + "\n"
+		global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
+		global_save_data.win_rate = snapped(global_save_data.win_rate, 0.01)
+		
+		var desc1 = "[right]" + str(global_save_data.game_count) + "\n" + str(global_save_data.win_rate) + "%\n" + str(format_number_big_with_k(global_save_data.trade_count)) + "\n$" + str(format_number_big_with_k(global_save_data.trade_amount))
+		var desc2 = "$" + str(format_number_big_with_k(global_save_data.biggest_profit)) + "\n" + str(global_save_data.highest_return) + "%\n$" + str(format_number_big_with_k(global_save_data.highest_total_value)) + "\n" + str(global_save_data.highest_level) + "\n" + str(global_save_data.highest_age)
+		stats_text_data.text = desc1 + "\n" + desc2
+		
+		var win_label_1 = "[left]TOTAL WIN COUNT:\nMILLIONAIRE VICTORY:\nGURU VICTORY:\nSUPERHUMAN VICTORY:\nSURVIVOR VICTORY:"
+		
+		var win_label_2 = "?????"
+		var win_label_3 = "?????"
+		var win_label_4 = "?????"
+		var win_label_5 = "?????"
+		
+		if global_save_data.trusted_win > 0:
+			win_label_2 = "TRUSTED VICTORY:"
+		if global_save_data.hypergrowth_win > 0:
+			win_label_3 = "HYPERGROWN VICTORY:"
+		if global_save_data.alien_win > 0:
+			win_label_4 = "ALIEN VICTORY:"
+		if global_save_data.history_win > 0:
+			win_label_5 = "HISTORIC VITORY:"
+			
+		wins_text_lable.text = win_label_1 + "\n" + win_label_2 + "\n" + win_label_3 + "\n" + win_label_4 + "\n" + win_label_5
 	
-
+	
+		var win_data_1 = "[right]" + str(global_save_data.win_count) + "\n" + str(global_save_data.mill_win) + "\n" + str(global_save_data.guru_win) + "\n" + str(global_save_data.superhuman_win) + "\n" + str(global_save_data.survivor_win)
+		var win_data_2 = str(global_save_data.trusted_win)  + "\n" + str(global_save_data.hypergrowth_win)  + "\n" + str(global_save_data.alien_win)  + "\n" + str(global_save_data.history_win)
+		
+		wins_text_data.text = win_data_1 + "\n" + win_data_2
+		
+		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
 func _on_stats_reset_button_pressed():
 	click_audio.play()
 	selected_file = "user://savegame0.tres"
 	stats_screen.visible = false
-	trigger_simple_popup("DELETE LIFETIME STATISTICS", "DO YOU REALLY WISH TO DELETE AND PERMANENTLY ERASE ALL YOUR LIFETIME DATA?")
+	trigger_simple_popup("DELETE ALL STATS", "DO YOU REALLY WISH TO DELETE AND PERMANENTLY ERASE ALL YOUR LIFETIME DATA?\nTHIS IS IRREVERSIBLE!")
 
 
 func _on_stats_close_button_pressed():
@@ -295,8 +377,19 @@ func _on_stats_close_button_pressed():
 
 func delete_save(delete_link : String):
 	if FileAccess.file_exists(delete_link):
-		DirAccess.remove_absolute(delete_link)		
-
+		if delete_link != "user://savegame0.tres":
+		
+			DirAccess.remove_absolute(delete_link)		
+			
+			var global_save_data: global_save = load("user://savegame0.tres") as global_save
+			
+			global_save_data.lose_count += 1
+			
+			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+		else:
+			DirAccess.remove_absolute(delete_link)	
+		
 	var global_save_data : global_save
 	
 	if FileAccess.file_exists("user://savegame0.tres") == false:

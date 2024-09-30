@@ -2124,7 +2124,7 @@ layout_mode = 0
 offset_left = 28.0
 offset_top = 19.0
 offset_right = 394.0
-offset_bottom = 161.0
+offset_bottom = 182.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -2375,7 +2375,7 @@ text = "AGE EFFECTS"
 layout_mode = 0
 offset_left = 8.0
 offset_top = 38.0
-offset_right = 261.0
+offset_right = 336.0
 offset_bottom = 97.0
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
@@ -2385,7 +2385,7 @@ text = "STAT DECAY (-5) / SEASON"
 layout_mode = 0
 offset_left = 6.0
 offset_top = 58.0
-offset_right = 332.0
+offset_right = 388.0
 offset_bottom = 127.0
 theme = ExtResource("15_n4605")
 text = "INFLATION (+5%) / ALL COSTS UP"
@@ -2474,24 +2474,48 @@ theme_override_constants/separation = 10
 
 [node name="ShopMenu1" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("15_n4605")
 text = "QUICK CHARGE"
 
 [node name="ShopMenu2" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("15_n4605")
-text = "ACTION"
+text = "SACRIFICE"
 
 [node name="ShopMenu3" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("15_n4605")
 text = "SPECIAL"
 
 [node name="ShopMenu4" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
-text = "RETIRE"
+text = "VICTORY"
+
+[node name="ShopLock" type="ColorRect" parent="ProfileScreen/Shop"]
+visible = false
+layout_mode = 0
+offset_left = 256.0
+offset_top = 40.0
+offset_right = 1096.0
+offset_bottom = 224.0
+color = Color(0, 0, 0, 0.772549)
+
+[node name="ShopLockLabel" type="RichTextLabel" parent="ProfileScreen/Shop/ShopLock"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 840.0
+offset_bottom = 165.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[center]SHOP UNLOCKED AT
+LEVEL: 3"
 
 [node name="Assets" type="Control" parent="ProfileScreen"]
 layout_mode = 3
@@ -2704,10 +2728,10 @@ texture = ExtResource("64_s0wt4")
 
 [node name="tooltip_label" type="RichTextLabel" parent="ProfileScreen/Events/EventHolder/tooltip"]
 layout_mode = 0
-offset_left = 22.2219
-offset_top = 16.6667
-offset_right = 402.222
-offset_bottom = 136.667
+offset_left = 14.0
+offset_top = 11.0
+offset_right = 428.0
+offset_bottom = 153.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
@@ -3393,10 +3417,10 @@ color = Color(0, 0, 0, 1)
 [node name="tempText" type="RichTextLabel" parent="ProfileScreen/BLACK"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -45.0
-offset_top = 346.0
-offset_right = 1419.0
-offset_bottom = 486.0
+offset_left = -6.0
+offset_top = 358.0
+offset_right = 1458.0
+offset_bottom = 687.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 100
@@ -4056,9 +4080,9 @@ texture = ExtResource("44_8u8b2")
 
 [node name="DrawLine" type="Control" parent="TradeScreen/ChartPanel" node_paths=PackedStringArray("main_screen")]
 anchors_preset = 0
-offset_left = -179.0
+offset_left = -653.0
 offset_top = 178.0
-offset_right = -139.0
+offset_right = -613.0
 offset_bottom = 218.0
 script = ExtResource("69_cghdp")
 main_screen = NodePath("../../..")
@@ -4975,7 +4999,7 @@ layout_mode = 0
 offset_left = 35.0
 offset_top = 99.0
 offset_right = 563.0
-offset_bottom = 245.0
+offset_bottom = 286.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.607843, 0.780392, 0.780392, 1)
 theme_override_font_sizes/normal_font_size = 18
@@ -5306,10 +5330,10 @@ LEVEL: 5"
 
 [node name="GameOverDesc3" type="RichTextLabel" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
-offset_left = 31.0
+offset_left = 26.0
 offset_top = 293.0
-offset_right = 271.0
-offset_bottom = 372.0
+offset_right = 275.0
+offset_bottom = 395.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -5406,8 +5430,22 @@ bbcode_enabled = true
 text = "[center]PLAY TIME: 30:29
 AGE: 23
 BALANCE: $20,392
+LEVEL: 10
+"
 
-[color=white]CLEAR RATE: 0.0%
+[node name="VictoryDesc3" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 287.0
+offset_right = 279.0
+offset_bottom = 384.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 5
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "[center]CLEAR RATE: 0.0%
 (O WINS 10 LOSSES)"
 
 [node name="ContinueButton" type="Button" parent="VictoryScreen/VictoryFrame"]
@@ -5466,6 +5504,59 @@ metadata/_edit_use_anchors_ = true
 [node name="DrawLine" type="Line2D" parent="ChartScreenBox"]
 width = 2.0
 default_color = Color(0.521569, 1, 0.698039, 0.619608)
+
+[node name="Leverage" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 31.0
+offset_top = -855.0
+offset_right = 71.0
+offset_bottom = -815.0
+
+[node name="LeverageButton" type="Button" parent="Leverage"]
+offset_left = 767.0
+offset_top = 163.0
+offset_right = 927.0
+offset_bottom = 191.0
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 1x"
+
+[node name="LeverageDropdown" type="VBoxContainer" parent="Leverage"]
+visible = false
+offset_left = 767.0
+offset_top = 163.0
+offset_right = 927.0
+offset_bottom = 319.0
+
+[node name="LeverageButton1x" type="Button" parent="Leverage/LeverageDropdown"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 1x"
+
+[node name="LeverageButton2x" type="Button" parent="Leverage/LeverageDropdown"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 2x"
+
+[node name="LeverageButton5x" type="Button" parent="Leverage/LeverageDropdown"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 5x"
+
+[node name="LeverageButton10x" type="Button" parent="Leverage/LeverageDropdown"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 10x"
+
+[node name="LeverageButton20x" type="Button" parent="Leverage/LeverageDropdown"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme = ExtResource("15_n4605")
+text = "LEVERAGE : 20x"
 
 [node name="AnimationPlayerFullLoop" type="AnimationPlayer" parent="."]
 autoplay = "loop_glow"
@@ -5616,4 +5707,10 @@ autostart = true
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="mouse_entered" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_entered"]
 [connection signal="mouse_exited" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_exited"]
+[connection signal="pressed" from="Leverage/LeverageButton" to="." method="_on_leverage_button_pressed"]
+[connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton1x" to="." method="_on_leverage_button_1x_pressed"]
+[connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton2x" to="." method="_on_leverage_button_2x_pressed"]
+[connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton5x" to="." method="_on_leverage_button_5x_pressed"]
+[connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton10x" to="." method="_on_leverage_button_10x_pressed"]
+[connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton20x" to="." method="_on_leverage_button_20x_pressed"]
 [connection signal="timeout" from="PlayTime" to="." method="_on_play_time_timeout"]

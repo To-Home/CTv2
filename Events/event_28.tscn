@@ -1,0 +1,115 @@
+[gd_scene load_steps=8 format=3 uid="uid://cspup6qfjt363"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_jlqvv"]
+[ext_resource type="Script" path="res://Events/event_28.gd" id="2_t24l4"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="3_xjy2n"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="4_7db32"]
+[ext_resource type="Texture2D" uid="uid://bk0msspdwflm1" path="res://Graphics/UI/Buttons/MaxTintRed.png" id="5_cnpjs"]
+[ext_resource type="Texture2D" uid="uid://cvfh675u8xcr2" path="res://Graphics/UI/Buttons/spinbox_red.png" id="6_j2rjd"]
+[ext_resource type="Texture2D" uid="uid://ca0vptxqbimmd" path="res://Graphics/UI/Buttons/SpinTintRed.png" id="7_powjn"]
+
+[node name="event28" instance=ExtResource("1_jlqvv")]
+script = ExtResource("2_t24l4")
+event_id = 28
+event_title = "SACRIFICE MAX EXCITEMENT"
+event_desc = "GRIND YOUR EXC. FOR GREATER CAUSE"
+title1 = "BUFF LUCK"
+title2 = "BUFF OBJECTIVE REWARDS"
+title3 = "BACK"
+thumbnail = null
+show_duration_3 = false
+duration_turns = 3
+duration_turns1 = 3
+duration_turns2 = 3
+duration_turns3 = 0
+
+[node name="ChoiceDesc" parent="ChoicePanel/TextureRect" index="1"]
+offset_left = 107.0
+
+[node name="Skill_tooltip_label1" parent="ChoicePanel/TextureRect/ChoiceLeft/SkillTooltip1" index="0"]
+offset_left = 26.0
+offset_top = 16.0
+offset_right = 429.0
+offset_bottom = 168.0
+
+[node name="Skill_tooltip_label2" parent="ChoicePanel/TextureRect/ChoiceMiddle/SkillTooltip2" index="0"]
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 415.0
+offset_bottom = 148.0
+
+[node name="spinbox" type="Control" parent="ChoicePanel/TextureRect" index="9"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SacMaxButton" type="Button" parent="ChoicePanel/TextureRect/spinbox" index="0"]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 142.0
+offset_right = 466.0
+offset_bottom = 166.0
+focus_mode = 0
+theme = ExtResource("3_xjy2n")
+theme_override_fonts/font = ExtResource("4_7db32")
+theme_override_font_sizes/font_size = 15
+text = "MAX"
+
+[node name="SacMaxFrame" type="TextureRect" parent="ChoicePanel/TextureRect/spinbox" index="1"]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 142.0
+offset_right = 466.0
+offset_bottom = 172.0
+scale = Vector2(1, 0.815)
+mouse_filter = 2
+texture = ExtResource("5_cnpjs")
+
+[node name="SacSpinBox" type="SpinBox" parent="ChoicePanel/TextureRect/spinbox" index="2"]
+layout_mode = 0
+offset_left = 473.0
+offset_top = 145.0
+offset_right = 558.0
+offset_bottom = 165.0
+theme = ExtResource("3_xjy2n")
+theme_override_icons/updown = ExtResource("6_j2rjd")
+select_all_on_focus = true
+
+[node name="SacSpinBox2" type="TextureRect" parent="ChoicePanel/TextureRect/spinbox" index="3"]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 142.0
+offset_right = 561.0
+offset_bottom = 172.0
+scale = Vector2(1, 0.815)
+mouse_filter = 2
+texture = ExtResource("7_powjn")
+
+[node name="SacLabel" type="RichTextLabel" parent="ChoicePanel/TextureRect/spinbox" index="4"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 146.0
+offset_right = 407.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme = ExtResource("3_xjy2n")
+theme_override_colors/default_color = Color(0.86996, 0.0563521, 0.0533817, 1)
+bbcode_enabled = true
+text = "SACRIFICE AMOUNT:"
+
+[node name="CurrentStatLabel" type="RichTextLabel" parent="ChoicePanel/TextureRect/spinbox" index="5"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 118.0
+offset_right = 562.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme = ExtResource("3_xjy2n")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 0.780392)
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[right]CURRENT HEALTH: 92/100 [color=firebrick](-10)"
+
+[connection signal="pressed" from="ChoicePanel/TextureRect/spinbox/SacMaxButton" to="." method="_on_sac_max_button_pressed"]
+[connection signal="value_changed" from="ChoicePanel/TextureRect/spinbox/SacSpinBox" to="." method="_on_sac_spin_box_value_changed"]

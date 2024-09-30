@@ -1,9 +1,14 @@
 extends Skill
 
 
+
+func setup_desc():
+	description = "AFTER LOSING [color=firebrick]10%+[/color] IN TRADE, FORECAST RANDOM STOCK PRICE."
+
+
 func check() -> bool:
 
-		return false
+		return true
 		
 func skill_effect():
-	main_screen.max_stock_current += 1
+	main_screen.second_wind_enabled = true

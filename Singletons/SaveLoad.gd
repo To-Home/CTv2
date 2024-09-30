@@ -27,9 +27,12 @@ class_name SaveLoader
 
 @export var level: int
 @export var experience: int
+@export var experience_mult : float
 @export var required_exp: int
 
 @export var active_skills: Array
+@export var max_skill_reroll_count : int
+@export var skill_reroll_count : int
 
 
 @export var love_level: int
@@ -91,6 +94,7 @@ class_name SaveLoader
 
 
 
+
 #LOAN RELATED
 
 
@@ -105,7 +109,33 @@ class_name SaveLoader
 @export var loan_interest: float = 1.0
 @export var applied_loan_interest: float = 1.0
 
+
+#OBJ RELATED
+
+@export var on_bonus : bool
+@export var bonus_goal : int
+@export var bonus_reward : int
+@export var bonus_reward_mult : float
+@export var goal_reached : bool
+
+
+
 #EXTRA VARIABLES FOR SKILL AND EVENT
+
+@export var shorts_enabled = false
+@export var sixth_sense_enabled = false
+@export var sixth_sense_value = 5 #LOWER THE BETTER
+
+@export var second_wind_enabled = false
+@export var second_wind_month = 0
+@export var second_wind_year = 0
+@export var second_wind_distance = 3
+
+@export var skill_bullet_dodge_rate = 0.2
+@export var insider_rate = 0.2
+
+@export var luck : float = 0
+@export var discount_rate : float = 1.0
 
 @export var max_stock_current : int = 0
 
@@ -121,3 +151,5 @@ class_name SaveLoader
 @export var skill_bullet_dodge_1_enabled : bool = false
 @export var insider_1_enabled: bool = false
 
+
+@export var remaining_full_charge_count : int = 3

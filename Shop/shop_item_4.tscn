@@ -7,12 +7,13 @@
 [node name="ShopItem4" instance=ExtResource("1_1vm8b")]
 script = ExtResource("2_gosgb")
 shop_id = 4
+original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_6jnh6")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=LIGHT_GREEN]ADVENTURE OUT[font_size=20]
+text = "[font_size=30][color=LIGHT_GREEN]BOOST EXCITEMENT[font_size=20]
 
 [color=dark_gray]EFFECT:
 [color=MAGENTA]EXCITEMENT +10"

@@ -36,7 +36,7 @@ var description1 : String = "SAMPLE DESC 1"
 var description2 : String = "SAMPLE DESC 2"
 var description3 : String = "SAMPLE DESC 3"
 
-@export var personal_var : int = 0
+@export var personal_var : float = 0
 
 @export var show_duration_1 = true
 @export var show_duration_2 = true
@@ -222,14 +222,14 @@ func _on_choice_right_pressed():
 
 func _on_choice_left_mouse_entered():
 	if show_duration_1 == true:
-		skill_tooltip_label_1.text = str(title1) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns) + " TURN(S) REMAINING)\n\n" + str(description1)
+		skill_tooltip_label_1.text = str(title1) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns1) + " TURN(S) REMAINING)\n\n" + str(description1)
 	else:
 		skill_tooltip_label_1.text = str(title1) + "[color=gray][font_size=20]" + "\n\n" + str(description1)
 	skill_tooltip_1.visible = true
 
 func _on_choice_middle_mouse_entered():
 	if show_duration_2 == true:
-		skill_tooltip_label_2.text = str(title2) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns) + " TURN(S) REMAINING)\n\n" + str(description2)
+		skill_tooltip_label_2.text = str(title2) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns2) + " TURN(S) REMAINING)\n\n" + str(description2)
 	else:
 		skill_tooltip_label_2.text = str(title2) + "[color=gray][font_size=20]" + "\n\n" + str(description2)
 		
@@ -237,7 +237,7 @@ func _on_choice_middle_mouse_entered():
 
 func _on_choice_right_mouse_entered():
 	if show_duration_3 == true:
-		skill_tooltip_label_3.text = str(title3) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns) + " TURN(S) REMAINING)\n\n" + str(description3)
+		skill_tooltip_label_3.text = str(title3) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns3) + " TURN(S) REMAINING)\n\n" + str(description3)
 	else:
 		skill_tooltip_label_3.text = str(title3) + "[color=gray][font_size=20]" + "\n\n" + str(description3)
 	skill_tooltip_3.visible = true

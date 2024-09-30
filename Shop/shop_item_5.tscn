@@ -16,8 +16,7 @@ texture = ExtResource("2_dveqp")
 offset_top = 11.0
 offset_right = 411.0
 offset_bottom = 124.0
-text = "[font_size=30][color=GREEN]BUFF EXP GAIN[font_size=15]
-[color=lightgreen](COST DOUBLES EVERY TIME YOU BUFF YOURSELF)
-
+text = "[font_size=30][color=GREEN]SACRIFICE MAX HEALTH[font_size=20]
+[color=lightgreen]
 [color=DARKGRAY]EFFECT:
-[color=white]INCREAS EXP GAIN (SCALES WITH MAX HEALTH)"
+[color=white]GET RELATED BUFFS"

@@ -8,7 +8,13 @@
 script = ExtResource("2_mneq5")
 shop_id = 8
 original_price = 1000
-is_infinite = false
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("2_ac6ma")
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+offset_right = 427.0
+text = "[font_size=30][color=magenta]SACRIFICE MAX EXCITEMENT[font_size=20]
+[color=lightgreen]
+[color=DARKGRAY]EFFECT:
+[color=white]GET RELATED BUFFS"

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7j1fevpe7ed1"]
+
+[ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_ojsji"]
+[ext_resource type="Script" path="res://Shop/shop_item_12.gd" id="2_ancht"]
+
+[node name="ShopItem12" instance=ExtResource("1_ojsji")]
+script = ExtResource("2_ancht")
+shop_id = 12
+original_price = 0
+is_infinite = false
+
+[node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
+text = "[font_size=30]FULL CHARGE[font_size=20]
+
+[color=white]RECHARGE ALL STATS TO MAX
+[color=dark_gray]USES LEFT: 3"

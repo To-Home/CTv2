@@ -11,9 +11,22 @@ event_title = "TRAINING"
 event_desc = "YOU MAY UPGRADE MAX STATS, OR DO NOTHING"
 title1 = "UPGRADE MAX HEALTH"
 title2 = "UPGRADE MAX SANITY"
-title3 = "PONDER"
+title3 = "SKIP"
 thumbnail = ExtResource("3_mj0kq")
+show_duration_3 = false
 duration_turns = 3
 duration_turns1 = 3
 duration_turns2 = 3
 duration_turns3 = 1
+
+[node name="Skill_tooltip_label1" parent="ChoicePanel/TextureRect/ChoiceLeft/SkillTooltip1" index="0"]
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 417.0
+offset_bottom = 148.0
+
+[node name="Skill_tooltip_label2" parent="ChoicePanel/TextureRect/ChoiceMiddle/SkillTooltip2" index="0"]
+offset_left = 24.0
+offset_top = 13.0
+offset_right = 414.0
+offset_bottom = 149.0

@@ -7,12 +7,13 @@
 [node name="ShopItem2" instance=ExtResource("1_rsyuc")]
 script = ExtResource("2_e5b0b")
 shop_id = 2
+original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_ojr3p")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=LIGHT_GREEN]CHILL OUT[font_size=20]
+text = "[font_size=30][color=LIGHT_GREEN]BOOST SANITY[font_size=20]
 
 [color=dark_gray]EFFECT: 
 [color=OLIVE]SANITY +10"

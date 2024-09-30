@@ -28,11 +28,15 @@ func _ready():
 		var desc2 = "[color=dark_gray]EFFECT:\n[color=white]REPAY CURRENT LOAN: $" + str(main_screen.format_number_big(main_screen.loaned_amount))
 		skill_tooltip_label.text = desc1 + "\n\n" + desc2
 		
+		original_price = main_screen.loaned_amount
 		price = main_screen.loaned_amount
 	
 	else:
 		price = 0
-   
+  
+func apply_inflation():
+	pass
+
 func trigger():
 	
 	

@@ -5,10 +5,11 @@ extends Event
 func _ready():
 	
 	if personal_var == 1:
-		personal_var = snapped((main_screen.total_value + main_screen.loan_limit)*main_screen.loan_limit_mult,1)
+		choice_numb = 3
+		personal_var = snapped((main_screen.total_value/10 + main_screen.loan_limit)*main_screen.loan_limit_mult,1)
 	
-	description1 = "[color=green]ADD $" + str(main_screen.format_number_big(snapped(personal_var/3, 1))) + " TO YOUR BALANCE\n\n[color=firebrick]-5 SANITY UNTIL LOAN IS REPAID.\n" + str(snapped(((main_screen.loan_interest*100)-100)/1.5 , 0.1)) + "% INTEREST COMPOUNDED / QUARTER"
-	description2 = "[color=green]ADD $" + str(main_screen.format_number_big(snapped(personal_var,1))) + " TO YOUR BALANCE\n\n[color=firebrick]-10 SANITY UNTIL LOAN IS REPAID.\n" + str(snapped((main_screen.loan_interest*100)-100, 0.1)) + "% INTEREST COMPOUNDED / QUARTER"
+	description1 = "[color=green]ADD $" + str(main_screen.format_number_big(snapped(personal_var/3, 1))) + " TO YOUR BALANCE\n\n[color=firebrick]-5 SANITY UNTIL LOAN IS REPAID.\n +" + str(snapped(((main_screen.loan_interest*100))/1.5 , 0.1)) + "% ($" + str(main_screen.format_number_big_with_k(snapped((main_screen.loan_interest/1.5) * personal_var/3 ,1))) + ") INTEREST "   + "/ QUARTER"
+	description2 = "[color=green]ADD $" + str(main_screen.format_number_big(snapped(personal_var,1))) + " TO YOUR BALANCE\n\n[color=firebrick]-10 SANITY UNTIL LOAN IS REPAID.\n +" + str(snapped(((main_screen.loan_interest*100)) , 0.1)) + "% ($" + str(main_screen.format_number_big_with_k(snapped((main_screen.loan_interest) * personal_var,1))) + ") INTEREST "   + "/ QUARTER"
 	
 	description3 = "RETHINK ABOUT GETTING A LOAN"
 	
@@ -68,11 +69,11 @@ func event_unique_function1():
 	if choice_numb == 1 and already_triggered == false:
 		
 		#CHOICE 1 FUNCTION
-		main_screen.loaned_amount += snapped(((main_screen.total_value + main_screen.loan_limit)*main_screen.loan_limit_mult)/3, 1)
-		main_screen.balance +=snapped(((main_screen.total_value + main_screen.loan_limit)*main_screen.loan_limit_mult)/3, 1)
+		main_screen.loaned_amount += snapped(((main_screen.total_value/10 + main_screen.loan_limit)*main_screen.loan_limit_mult)/3, 1)
+		main_screen.balance +=snapped(((main_screen.total_value/10 + main_screen.loan_limit)*main_screen.loan_limit_mult)/3, 1)
 		main_screen.on_loan = true
 		main_screen.sanity_modifier -= 5
-		main_screen.applied_loan_interest = snapped(((main_screen.loan_interest-1)/3)+1,0.01)
+		main_screen.applied_loan_interest = snapped((main_screen.loan_interest/1.5) * personal_var/3 ,1)
 		
 		
 		connected_thumbnail.tooltip_label.text = str(title1) + "\n\n[color=gray][font_size=20]" + str(description1)
@@ -85,11 +86,11 @@ func event_unique_function2():
 	if choice_numb == 2 and already_triggered == false:
 		
 		#CHOICE 2 FUNCTION
-		main_screen.loaned_amount += snapped(((main_screen.total_value + main_screen.loan_limit)*main_screen.loan_limit_mult), 1)
-		main_screen.balance += snapped(((main_screen.total_value + main_screen.loan_limit)*main_screen.loan_limit_mult), 1)
+		main_screen.loaned_amount += snapped(((main_screen.total_value/10 + main_screen.loan_limit)*main_screen.loan_limit_mult), 1)
+		main_screen.balance += snapped(((main_screen.total_value/10 + main_screen.loan_limit)*main_screen.loan_limit_mult), 1)
 		main_screen.on_loan = true
 		main_screen.sanity_modifier -= 10
-		main_screen.applied_loan_interest = snapped(main_screen.loan_interest,0.01)
+		main_screen.applied_loan_interest = snapped((main_screen.loan_interest) * personal_var ,1)
 		
 		
 		connected_thumbnail.tooltip_label.text = str(title2) + "\n\n[color=gray][font_size=20]" + str(description2)
@@ -102,7 +103,7 @@ func event_unique_function3():
 	if choice_numb == 3 and already_triggered == false:
 		
 		#CHOICE 3 FUNCTION
-
+		triggered_death()
 		connected_thumbnail.tooltip_label.text = str(title3) + "\n\n[color=gray][font_size=20]" + str(description3)
 	
 	already_triggered = true
