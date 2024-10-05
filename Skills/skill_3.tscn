@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_mgr7t"]
 [ext_resource type="Script" path="res://Skills/skill_3.gd" id="2_6ckej"]
-[ext_resource type="Texture2D" uid="uid://bbo0hkx4r50gw" path="res://Graphics/UI/skills/Skillicon14_28.png" id="3_j5mnj"]
+[ext_resource type="Texture2D" uid="uid://b8wi4t1vxlwl" path="res://Graphics/UI/skills/bear.png" id="3_gtn7y"]
 
 [node name="Skill3" instance=ExtResource("1_mgr7t")]
 script = ExtResource("2_6ckej")
 skill_id = 3
-thumbnail = ExtResource("3_j5mnj")
-title = "SHORTS"
+thumbnail = ExtResource("3_gtn7y")
+title = "PATH OF THE BEARS"

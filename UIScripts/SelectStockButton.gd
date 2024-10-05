@@ -56,10 +56,11 @@ func update_labels():
 				my_stock_return.visible = true
 				if 0 < snapped(100*((connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier) - connected_stock.avg_cost)/connected_stock.avg_cost,0.1):
 					my_stock_return.add_theme_color_override("default_color", Color.GREEN)
-					my_stock_return.text = "$" + str(main_screen.format_number_big(snapped(connected_stock.equity - connected_stock.amount_bought, 1)) + "(" + str(snapped(100*((connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier) - connected_stock.avg_cost)/connected_stock.avg_cost,0.1))) + "%)"
+				
 				else:
 					my_stock_return.add_theme_color_override("default_color", Color.FIREBRICK)
-					my_stock_return.text = "$" + str(main_screen.format_number_big(snapped((connected_stock.equity - connected_stock.amount_bought), 1)) + "(" + str(snapped(100*((connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier) - connected_stock.avg_cost)/connected_stock.avg_cost,0.1))) + "%)"
+					
+				my_stock_return.text = "$" + str(main_screen.format_number_big(snapped((connected_stock.equity - connected_stock.amount_bought)* main_screen.leverage_rate, 1)) + "(" + str(snapped((100*((connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier) - connected_stock.avg_cost)/connected_stock.avg_cost)* main_screen.leverage_rate,0.1))) + "%)"
 			
 				my_stock_price.visible = true
 				my_stock_price.text = "$" + str((snapped(connected_stock.avg_cost, 0.01))) + "(" + str(main_screen.format_number_big(connected_stock.shares)) + ")"
@@ -69,7 +70,7 @@ func update_labels():
 #					my_stock_return.add_theme_font_size_override("normal_font_size", 20)
 
 				my_stock_equity.visible = true
-				my_stock_equity.text = "$" + str(main_screen.format_number_big(snapped(connected_stock.equity,1)))
+				my_stock_equity.text = "$" + str(main_screen.format_number_big(snapped(connected_stock.amount_bought + ((connected_stock.equity - connected_stock.amount_bought)*main_screen.leverage_rate),1)))
 				
 			elif main_screen.on_load == false:
 				main_screen.stock_button_array.erase(self)
@@ -78,3 +79,75 @@ func update_labels():
 				self.queue_free()
 			
 			pass
+
+
+var stocktooltip_dic : Dictionary
+var can_open_tooltip = false
+
+
+@onready var stock_button_tooltip = $StockButtonTooltip
+@onready var stock_button_tooltip_text = $StockButtonTooltip/StockButtonTooltipText
+
+
+
+func update_tooltip(forced = false):
+	var index = 0
+	
+	if forced == false:
+		
+		for x in stocktooltip_dic.size():
+			stocktooltip_dic[index]["duration"] -= 1
+			
+			if stocktooltip_dic[index]["duration"] < 1:
+				stocktooltip_dic.erase(index)
+			
+			index += 1
+			
+	stock_button_tooltip_text.text = "[color=" + str(connected_stock.my_color) + "]" + str(connected_stock.full_name) + "[/color]\n[font_size=15]"
+	
+	index = 0
+	
+	if stocktooltip_dic.size() > 0:
+		
+		for x in stocktooltip_dic.size():
+			stock_button_tooltip_text.text += "\n" + str(stocktooltip_dic[index]["title"]) + ":\n[color=white]" + str(stocktooltip_dic[index]["desc"]) + "[/color]\n"
+			
+			index += 1
+			
+		can_open_tooltip = true
+		
+		if stocktooltip_dic.size() == 1:
+			stock_button_tooltip.size.x = 416
+			stock_button_tooltip.size.y = 185
+			stock_button_tooltip.position = Vector2(42,-196)
+			
+			stock_button_tooltip_text.size.y = 250
+		elif stocktooltip_dic.size() > 1:
+			stock_button_tooltip.size.x = 416
+			stock_button_tooltip.size.y = 232
+			stock_button_tooltip.position = Vector2(42,-243)
+			stock_button_tooltip_text.size.y = 450
+	else:
+		can_open_tooltip = false
+	
+	
+	
+func add_tooltip_text(title:String, desc:String, duration = 30):
+	var index = stocktooltip_dic.size()
+	print(str(index) + title)
+	stocktooltip_dic[index] = {
+		"title": title,
+		"desc": desc,
+		"duration": duration,
+		}
+	
+	update_tooltip(true)
+
+
+func _on_mouse_entered():
+	if can_open_tooltip == true:
+		stock_button_tooltip.visible = true
+
+
+func _on_mouse_exited():
+	stock_button_tooltip.visible = false

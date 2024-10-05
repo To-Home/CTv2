@@ -18,6 +18,7 @@ extends Node2D
 @onready var hover_audio = $Audio/hoverAudio
 
 
+var debug = false
 
 var bgstock : stock
 
@@ -26,13 +27,22 @@ var real_main = false
 
 var zoom_level = 1
 func _ready():
+	
+	
 	var global_save_data : global_save
+	var global_setting_data : global_settings
 	
 	if FileAccess.file_exists("user://savegame0.tres") == false:
 		global_save_data = global_save.new()
 		ResourceSaver.save(global_save_data, "user://savegame0.tres")
 	
+	if FileAccess.file_exists("user://settings.tres") == false:
+		global_setting_data = global_settings.new()
+		ResourceSaver.save(global_setting_data, "user://settings.tres")
 	
+	setup_settings()
+	
+	save_info_refresh()
 	
 	var new = load("res://stock.tscn")
 	bgstock = new.instantiate()
@@ -60,14 +70,14 @@ func _input(event):
 		main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
 		main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
 	
-
-	if event.is_action_pressed("ui_text_indent"):
-		print("indent")
-		TranslationServer.set_locale("en")
-		
-	if event.is_action_pressed("ui_redo"):
-		print("redo")
-		TranslationServer.set_locale("ko")
+	
+#	if event.is_action_pressed("ui_text_indent"):
+#		print("indent")
+#		TranslationServer.set_locale("en")
+#
+#	if event.is_action_pressed("ui_redo"):
+#		print("redo")
+#		TranslationServer.set_locale("ko")
 	
 	
 #MAIN
@@ -103,6 +113,48 @@ func _on_stats_button_pressed():
 @onready var profile_pic = $ConfirmScreen/ConfirmData/ProfilePic
 
 
+@onready var save_number_1 = $SelectData/VBoxContainer/Save1/Save1Info/SaveNumber1
+@onready var save_info_1 = $SelectData/VBoxContainer/Save1/Save1Info/SaveInfo1
+@onready var save_number_2 = $SelectData/VBoxContainer/Save2/Save2Info/SaveNumber2
+@onready var save_info_2 = $SelectData/VBoxContainer/Save2/Save2Info/SaveInfo2
+@onready var save_number_3 = $SelectData/VBoxContainer/Save3/Save3Info/SaveNumber3
+@onready var save_info_3 = $SelectData/VBoxContainer/Save3/Save3Info/SaveInfo3
+
+
+func save_info_refresh():
+	if FileAccess.file_exists("user://savegame1.tres"):
+		var save_data : SaveLoader = load("user://savegame1.tres") as SaveLoader
+		
+		if save_data.playtime_min > 9:
+			save_info_1.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+		else:
+			save_info_1.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+	else:
+		save_info_1.text = "[right][EMPTY]"
+		
+		
+	if FileAccess.file_exists("user://savegame2.tres"):
+		var save_data : SaveLoader = load("user://savegame2.tres") as SaveLoader
+		
+		if save_data.playtime_min > 9:
+			save_info_2.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+		else:
+			save_info_2.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+	else:
+		save_info_2.text = "[right][EMPTY]"
+		
+		
+	if FileAccess.file_exists("user://savegame3.tres"):
+		var save_data : SaveLoader = load("user://savegame3.tres") as SaveLoader
+		
+		if save_data.playtime_min > 9:
+			save_info_3.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+		else:
+			save_info_3.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+	else:
+		save_info_3.text = "[right][EMPTY]"
+	
+			
 func _on_save_1_pressed():
 	click_audio.play()
 	SaveNum.save_number = 1
@@ -116,7 +168,7 @@ func _on_save_1_pressed():
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)
+		confirm_text_data.text = "[right]$" + str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level))
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
@@ -141,7 +193,7 @@ func _on_save_2_pressed():
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)
+		confirm_text_data.text = "[right]$" + str(str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)))
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
@@ -167,7 +219,7 @@ func _on_save_3_pressed():
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)
+		confirm_text_data.text = "[right]$" + str(str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)))
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
@@ -326,10 +378,17 @@ func update_stats():
 	else:
 		global_save_data = load("user://savegame0.tres") as global_save
 		stats_reset_button.disabled = false
-	
+		
+		
+		
 		global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
 		global_save_data.win_rate = snapped(global_save_data.win_rate, 0.01)
 		
+		
+		if global_save_data.lose_count + global_save_data.win_count == 0:
+			global_save_data.win_rate = 0
+			
+			
 		var desc1 = "[right]" + str(global_save_data.game_count) + "\n" + str(global_save_data.win_rate) + "%\n" + str(format_number_big_with_k(global_save_data.trade_count)) + "\n$" + str(format_number_big_with_k(global_save_data.trade_amount))
 		var desc2 = "$" + str(format_number_big_with_k(global_save_data.biggest_profit)) + "\n" + str(global_save_data.highest_return) + "%\n$" + str(format_number_big_with_k(global_save_data.highest_total_value)) + "\n" + str(global_save_data.highest_level) + "\n" + str(global_save_data.highest_age)
 		stats_text_data.text = desc1 + "\n" + desc2
@@ -397,7 +456,8 @@ func delete_save(delete_link : String):
 		ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
 		
-		
+	
+	save_info_refresh()
 		
 		
 @onready var pop_up_title = $ProfilePopUpWindow/SimplePopUpBox/PopUpTitle
@@ -516,4 +576,104 @@ func _on_pop_up_clear_button_mouse_entered():
 
 
 func _on_pop_up_clear_button_2_mouse_entered():
+	hover_audio.play()
+	
+	
+@onready var setting_holder = $SettingHolder
+
+var settings_scene
+
+func _on_settings_button_pressed():
+	var new = load("res://settings.tscn")
+	settings_scene = new.instantiate()
+	setting_holder.add_child(settings_scene)
+	settings_scene.mainscreen = self
+	setting_coverer.visible = true
+
+
+@onready var filter_2 = $Filter2
+@onready var world_environment = $WorldEnvironment
+
+func setup_settings():
+	var global_settings_data : global_settings = load("user://settings.tres")
+	
+	if global_settings_data.fullscreen == true:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		#DisplayServer.window_set_size(global_settings_data.screen_res)
+		
+	if global_settings_data.filter == true:
+		filter_2.visible = true
+	else:
+		filter_2.visible = false
+	
+	if global_settings_data.fov == true:
+		pass
+		
+	if global_settings_data.glow == true:
+		world_environment.environment.glow_enabled = true
+	else:
+		world_environment.environment.glow_enabled = false	
+
+	
+	
+	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data.master_vol))
+	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data.sfx_vol)) 
+	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data.bgm_vol))
+
+	print(AudioServer.get_bus_volume_db(0))
+
+func db_convert(value : float) -> float:
+	var min_db = -80.0
+	var max_db = 6.0
+	if value <= 50:
+		# Map the first half of the slider to -80 dB to 0 dB
+		return lerp(min_db, 0.0, value / 50.0)
+	else:
+		# Map the second half of the slider to 0 dB to 6 dB
+		return lerp(0.0, max_db, (value - 50) / 50.0)
+	
+	#var db_value = lerp(min_db, max_db, value / 100.0)
+	
+	#return db_value
+
+@onready var setting_coverer = $SettingHolder/SettingCoverer
+
+func _on_setting_coverer_pressed():
+	if settings_scene != null:
+		settings_scene.queue_free()
+	
+	setting_coverer.visible = false
+
+
+func save_settings():
+	var global_settings_data : global_settings = load("user://settings.tres")
+	
+	if global_settings_data.fullscreen == false:
+		global_settings_data.screen_res = DisplayServer.window_get_size()
+		
+	ResourceSaver.save(global_settings_data, "user://settings.tres")
+
+
+func _on_tree_exiting():
+	save_settings()
+
+
+#######################
+##CREDITS##
+######################
+@onready var credits = $Credits
+
+func _on_credits_button_pressed():
+	credits.visible = true
+	click_audio.play()
+	
+
+
+func _on_credits_coverer_pressed():
+	credits.visible = false
+	
+
+func _on_credits_button_mouse_entered():
 	hover_audio.play()

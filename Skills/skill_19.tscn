@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://rtglv16lxld0"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_kyb6p"]
+[ext_resource type="Script" path="res://Skills/skill_19.gd" id="2_rynot"]
+[ext_resource type="Texture2D" uid="uid://bmaicjsyp5a5a" path="res://Graphics/UI/skills/exciteup.png" id="3_e0wqv"]
+
+[node name="Skill19" instance=ExtResource("1_kyb6p")]
+script = ExtResource("2_rynot")
+skill_id = 19
+thumbnail = ExtResource("3_e0wqv")
+title = "SNOWBALLER (EXCITE. II)"

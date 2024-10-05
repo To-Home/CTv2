@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccb3iwie06u46"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_t3qtp"]
+[ext_resource type="Texture2D" uid="uid://dddid2iwkg86w" path="res://Graphics/UI/skills/excite+.png" id="2_ewrbx"]
+[ext_resource type="Script" path="res://Skills/skill_31.gd" id="2_oodr3"]
+
+[node name="SKILL31" instance=ExtResource("1_t3qtp")]
+script = ExtResource("2_oodr3")
+skill_id = 31
+thumbnail = ExtResource("2_ewrbx")
+title = "THE EXCITED III"

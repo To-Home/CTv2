@@ -1,8 +1,19 @@
-[gd_resource type="Theme" load_steps=10 format=3 uid="uid://6nrakxvjqsqb"]
+[gd_resource type="Theme" load_steps=16 format=3 uid="uid://6nrakxvjqsqb"]
 
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="1_k1ygw"]
+[ext_resource type="Texture2D" uid="uid://c25yx1qexmobt" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="1_pyhb0"]
 [ext_resource type="Texture2D" uid="uid://b30887w70ehle" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="1_x6tll"]
 [ext_resource type="Texture2D" uid="uid://b3vk6k40qbtye" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="2_18wyk"]
+[ext_resource type="Texture2D" uid="uid://b0yrc3qqgssdp" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="2_so5ph"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_0mtq5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71wji"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5s2l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_heeyo"]
+texture = ExtResource("1_pyhb0")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sj8c0"]
 
@@ -45,6 +56,13 @@ content_margin_bottom = 0.0
 [resource]
 default_font = ExtResource("1_k1ygw")
 default_font_size = 20
+HSlider/icons/grabber = SubResource("ImageTexture_0mtq5")
+HSlider/icons/grabber_disabled = ExtResource("1_pyhb0")
+HSlider/icons/grabber_highlight = ExtResource("1_pyhb0")
+HSlider/icons/tick = ExtResource("2_so5ph")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_71wji")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_e5s2l")
+HSlider/styles/slider = SubResource("StyleBoxTexture_heeyo")
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_sj8c0")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_gynib")
 LineEdit/styles/read_only = null

@@ -96,6 +96,7 @@ func save_game():
 		  "avg_cost": current_stock.avg_cost,
 		  "equity": current_stock.equity,
 		  "total_return": current_stock.total_return,
+		  "owned_dur": current_stock.owned_dur,
 		  #"stock_data": 188.767502,
    		}
 		
@@ -166,7 +167,12 @@ func save_game():
 	save_data.loan_dur = main_screen.loan_dur
 	save_data.loan_interest = main_screen.loan_interest
 	save_data.applied_loan_interest = main_screen.applied_loan_interest
+	
+	
+	#LEVERAGE RELATED
 
+	save_data.leverage_rate = main_screen.leverage_rate
+	save_data.leverage_level = main_screen.leverage_level
 	
 	#OBJ RELATED
 	
@@ -205,6 +211,77 @@ func save_game():
 	
 	save_data.insider_1_enabled = main_screen.insider_1_enabled
 	save_data.skill_bullet_dodge_1_enabled = main_screen.skill_bullet_dodge_1_enabled
+	
+	
+	
+	
+	save_data.track_ownership_dur = main_screen.track_ownership_dur
+	save_data.specialist_enabled = main_screen.specialist_enabled
+	save_data.stability_enabled = main_screen.stability_enabled
+	
+	save_data.dividend_mult = main_screen.dividend_mult
+	save_data.income_mult = main_screen.income_mult
+	
+	save_data.add_income = main_screen.add_income
+	
+	save_data.skill_volatile = main_screen.skill_volatile
+	save_data.skill_volatile_rate = main_screen.skill_volatile_rate
+
+	save_data.consilience = main_screen.consilience
+	
+	save_data.time_slip_mult = main_screen.time_slip_mult
+	
+	save_data.objective_mult = main_screen.objective_mult
+	
+	
+	save_data.profit_health_boost = main_screen.profit_health_boost
+	save_data.profit_health_boost_month = main_screen.profit_health_boost_month
+	save_data.profit_health_boost_year = main_screen.profit_health_boost_year
+	
+	save_data.profit_sanity_boost = main_screen.profit_sanity_boost
+	save_data.profit_sanity_boost_month = main_screen.profit_sanity_boost_month
+	save_data.profit_sanity_boost_year = main_screen.profit_sanity_boost_year
+	
+	save_data.profit_reputation_boost = main_screen.profit_reputation_boost
+	save_data.profit_reputation_boost_month = main_screen.profit_reputation_boost_month
+	save_data.profit_reputation_boost_year = main_screen.profit_reputation_boost_year
+	
+	save_data.profit_excitement_boost = main_screen.profit_excitement_boost
+	save_data.profit_excitement_boost_month = main_screen.profit_excitement_boost_month
+	save_data.profit_excitement_boost_year = main_screen.profit_excitement_boost_year
+
+	save_data.profit_income_boost = main_screen.profit_income_boost
+	save_data.profit_income_boost_month = main_screen.profit_income_boost_month
+	save_data.profit_income_boost_year = main_screen.profit_income_boost_year
+
+
+	
+	
+	#UPGRADES
+	
+	
+	save_data.sp = main_screen.sp
+	
+	save_data.loanlimit_lv = main_screen.loanlimit_lv
+	save_data.loanlimit_lv = main_screen.loanlimit_lv
+	
+	save_data.reroll_lv = main_screen.reroll_lv
+	save_data.reroll_lv_max = main_screen.reroll_lv_max
+	
+	
+	save_data.health_lv = main_screen.health_lv
+	save_data.health_lv_max = main_screen.health_lv_max
+	
+	save_data.sanity_lv = main_screen.sanity_lv
+	save_data.sanity_lv_max = main_screen.sanity_lv_max
+	
+	save_data.reputation_lv = main_screen.reputation_lv
+	save_data.reputation_lv_max = main_screen.reputation_lv_max
+	
+	save_data.excitement_lv = main_screen.excitement_lv
+	save_data.excitement_lv_max = main_screen.excitement_lv_max
+
+
 	
 	
 	ResourceSaver.save(save_data, "user://savegame" + str(current_save_num) + ".tres")	
@@ -331,7 +408,7 @@ func load_game():
 				print("EQUITY" + str(save_data.stock_data[dictionary_numb]["equity"]))
 				main_screen.new_stock.avg_cost = save_data.stock_data[dictionary_numb]["avg_cost"]
 				main_screen.new_stock.total_return = save_data.stock_data[dictionary_numb]["total_return"]
-				
+				main_screen.new_stock.owned_dur = save_data.stock_data[dictionary_numb]["owned_dur"]
 				
 				
 				
@@ -411,6 +488,12 @@ func load_game():
 		main_screen.applied_loan_interest = save_data.applied_loan_interest
 		
 		
+		#LEVERAGE RELATED
+
+		main_screen.leverage_rate = save_data.leverage_rate
+		main_screen.leverage_level = save_data.leverage_level
+	
+		
 		#OBJ RELATED
 		
 		main_screen.on_bonus = save_data.on_bonus
@@ -449,7 +532,72 @@ func load_game():
 		main_screen.skill_bullet_dodge_1_enabled = save_data.skill_bullet_dodge_1_enabled
 		
 		main_screen.remaining_full_charge_count = save_data.remaining_full_charge_count
-	
+		
+		main_screen.track_ownership_dur = save_data.track_ownership_dur
+		main_screen.specialist_enabled = save_data.specialist_enabled
+		main_screen.stability_enabled = save_data.stability_enabled
+		
+		main_screen.dividend_mult = save_data.dividend_mult
+		main_screen.income_mult = save_data.income_mult
+		
+		main_screen.add_income = save_data.add_income
+		
+		main_screen.skill_volatile = save_data.skill_volatile
+		main_screen.skill_volatile_rate = save_data.skill_volatile_rate
+
+		main_screen.consilience = save_data.consilience
+		
+		main_screen.time_slip_mult = save_data.time_slip_mult
+		
+		main_screen.objective_mult = save_data.objective_mult
+		
+		
+		main_screen.profit_health_boost = save_data.profit_health_boost
+		main_screen.profit_health_boost_month = save_data.profit_health_boost_month
+		main_screen.profit_health_boost_year = save_data.profit_health_boost_year
+		
+		main_screen.profit_sanity_boost = save_data.profit_sanity_boost
+		main_screen.profit_sanity_boost_month = save_data.profit_sanity_boost_month
+		main_screen.profit_sanity_boost_year = save_data.profit_sanity_boost_year
+		
+		main_screen.profit_reputation_boost = save_data.profit_reputation_boost
+		main_screen.profit_reputation_boost_month = save_data.profit_reputation_boost_month
+		main_screen.profit_reputation_boost_year = save_data.profit_reputation_boost_year
+		
+		main_screen.profit_excitement_boost = save_data.profit_excitement_boost
+		main_screen.profit_excitement_boost_month = save_data.profit_excitement_boost_month
+		main_screen.profit_excitement_boost_year = save_data.profit_excitement_boost_year
+
+		main_screen.profit_income_boost = save_data.profit_income_boost
+		main_screen.profit_income_boost_month = save_data.profit_income_boost_month
+		main_screen.profit_income_boost_year = save_data.profit_income_boost_year
+
+
+		
+		#UPGRADES
+		
+		main_screen.sp = save_data.sp
+		
+		main_screen.loanlimit_lv = save_data.loanlimit_lv
+		main_screen.loanlimit_lv = save_data.loanlimit_lv
+		
+		main_screen.reroll_lv = save_data.reroll_lv
+		main_screen.reroll_lv_max = save_data.reroll_lv_max
+		
+		main_screen.health_lv = save_data.health_lv
+		main_screen.health_lv_max = save_data.health_lv_max
+		
+		main_screen.sanity_lv = save_data.sanity_lv
+		main_screen.sanity_lv_max = save_data.sanity_lv_max
+		
+		main_screen.reputation_lv = save_data.reputation_lv
+		main_screen.reputation_lv_max = save_data.reputation_lv_max
+		
+		main_screen.excitement_lv = save_data.excitement_lv
+		main_screen.excitement_lv_max = save_data.excitement_lv_max
+
+
+		
 	else:
 		
 		main_screen.portrait_id = SaveNum.new_prof_pic

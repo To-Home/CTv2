@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://owlyaphlfqvx"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_mry5k"]
+[ext_resource type="Script" path="res://Skills/skill_25.gd" id="2_vtcqr"]
+[ext_resource type="Texture2D" uid="uid://dsdgsla02eqwd" path="res://Graphics/UI/skills/sanity+.png" id="3_1nrmk"]
+
+[node name="Skill25" instance=ExtResource("1_mry5k")]
+script = ExtResource("2_vtcqr")
+skill_id = 25
+thumbnail = ExtResource("3_1nrmk")
+title = "THE SANE III"

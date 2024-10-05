@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://b31sh5iwyrtq3"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_s7at0"]
+[ext_resource type="Script" path="res://Skills/skill_40.gd" id="2_tpwcg"]
+[ext_resource type="Texture2D" uid="uid://cfxj8dsfy5q1b" path="res://Graphics/UI/skills/sidejob.png" id="3_2wuuy"]
+
+[node name="Skill40" instance=ExtResource("1_s7at0")]
+script = ExtResource("2_tpwcg")
+skill_id = 39
+thumbnail = ExtResource("3_2wuuy")
+title = "PART TIMER III"

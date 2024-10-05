@@ -55,8 +55,10 @@ func is_unlocked() -> bool:
 		else:
 			return true
 	else:
-		return true
-	
+		if main_screen.on_loan == false:
+			return true
+		else:
+			return false
 	
 
 

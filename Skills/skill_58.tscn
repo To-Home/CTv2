@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjptsi06upn5b"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_wh5nm"]
+[ext_resource type="Script" path="res://Skills/skill_58.gd" id="2_tgt55"]
+[ext_resource type="Texture2D" uid="uid://cygnrhqqtenrk" path="res://Graphics/UI/skills/snail.png" id="3_418aj"]
+
+[node name="skill58" instance=ExtResource("1_wh5nm")]
+script = ExtResource("2_tgt55")
+skill_id = 58
+thumbnail = ExtResource("3_418aj")
+title = "SNAIL III"

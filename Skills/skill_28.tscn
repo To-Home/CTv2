@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://fosmesy2gk6r"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_hmsyl"]
+[ext_resource type="Script" path="res://Skills/skill_28.gd" id="2_c2jlf"]
+[ext_resource type="Texture2D" uid="uid://b724nllt1x1dt" path="res://Graphics/UI/skills/health+.png" id="3_u5v8k"]
+
+[node name="Skill28" instance=ExtResource("1_hmsyl")]
+script = ExtResource("2_c2jlf")
+skill_id = 28
+thumbnail = ExtResource("3_u5v8k")
+title = "THE HEALTHY III"

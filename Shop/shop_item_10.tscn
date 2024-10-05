@@ -2,16 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_skvbl"]
 [ext_resource type="Script" path="res://Shop/shop_item_10.gd" id="2_bscnw"]
-[ext_resource type="Texture2D" uid="uid://ccut7d1ryfqjl" path="res://Graphics/UI/shop/shop13.png" id="3_2x4di"]
+[ext_resource type="Texture2D" uid="uid://cj1106cgshq2s" path="res://Graphics/UI/shop/shop10.png" id="3_4u3tw"]
 
 [node name="ShopItem10" instance=ExtResource("1_skvbl")]
 script = ExtResource("2_bscnw")
 shop_id = 10
 original_price = 0
-is_infinite = false
 
 [node name="ShopThumbnail" parent="." index="1"]
-texture = ExtResource("3_2x4di")
+texture = ExtResource("3_4u3tw")
+
+[node name="LockThumbnail" parent="." index="2"]
+visible = false
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
 text = "[font_size=30]GAMBLE[font_size=20]

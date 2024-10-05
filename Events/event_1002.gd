@@ -99,7 +99,11 @@ func event_unique_function1():
 			
 			main_screen.balance += personal_var * rate
 			
-			description1 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate) - personal_var, 1)))
+			if main_screen.consilience == true:
+				main_screen.experience += personal_var * rate
+				description1 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate) - personal_var, 1)) + "\nYOU ALSO GAINED EQUAL AMOUNT OF EXP")
+			else:
+				description1 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate) - personal_var, 1)))
 	
 		else:
 			main_screen.sell_negative.play()
@@ -130,7 +134,11 @@ func event_unique_function2():
 			
 			main_screen.balance += personal_var * rate * 2
 			
-			description2 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate * 2) - personal_var, 1)))
+			if main_screen.consilience == true:
+				main_screen.experience += personal_var * rate
+				description2 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate * 2) - personal_var, 1))) + str("YOU ALSO GAINED EQUAL AMOUNT OF EXP.")
+			else:
+				description2 = "[color=green]YOU WON!\nYOU GAINED $" + str(main_screen.format_number_big(snapped((personal_var * rate * 2) - personal_var, 1)))
 	
 		else:
 			main_screen.sell_negative.play()

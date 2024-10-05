@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_syq0u"]
 [ext_resource type="Script" path="res://Events/event_25.gd" id="2_iwvcp"]
-[ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="3_re4ws"]
+[ext_resource type="Texture2D" uid="uid://ctb5spsk1oc83" path="res://Graphics/UI/shop/shop5.png" id="3_l7sxc"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_vpbtp"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="5_uhsuy"]
 [ext_resource type="Texture2D" uid="uid://bk0msspdwflm1" path="res://Graphics/UI/Buttons/MaxTintRed.png" id="6_7fa1c"]
@@ -17,7 +17,7 @@ event_desc = "GRIND YOUR HEALTH FOR GREATER CAUSE"
 title1 = "BUFF EXP GAIN"
 title2 = "RECHARGE ALL STATS"
 title3 = "BACK"
-thumbnail = ExtResource("3_re4ws")
+thumbnail = ExtResource("3_l7sxc")
 show_duration_2 = false
 show_duration_3 = false
 duration_turns = 4

@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://85i2gwcb4leo"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_1bbtb"]
+[ext_resource type="Texture2D" uid="uid://jkck2ovqxxwt" path="res://Graphics/UI/skills/focused.png" id="2_4cc8t"]
+[ext_resource type="Script" path="res://Skills/skill_54.gd" id="2_6iyht"]
+
+[node name="SKILL54" instance=ExtResource("1_1bbtb")]
+script = ExtResource("2_6iyht")
+skill_id = 54
+thumbnail = ExtResource("2_4cc8t")
+title = "FOCUSED II"

@@ -23,7 +23,10 @@ func _ready():
 
 
 
-
+func _input(event):
+	if sac_spin_box != null:
+		if event.is_action_pressed("left_click"):
+			sac_spin_box.get_line_edit().release_focus()
 func _on_sac_max_button_pressed():
 	sac_spin_box.value = sac_spin_box.max_value
 	

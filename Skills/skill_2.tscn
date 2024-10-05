@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_wr33b"]
 [ext_resource type="Script" path="res://Skills/skill_2.gd" id="2_lh8qg"]
-[ext_resource type="Texture2D" uid="uid://cgjeibv8yc33w" path="res://Graphics/UI/skills/Skillicon14_27.png" id="3_2osmo"]
+[ext_resource type="Texture2D" uid="uid://64b7aurqod50" path="res://Graphics/UI/skills/wind.png" id="3_b20c7"]
 
 [node name="Skill2" instance=ExtResource("1_wr33b")]
 script = ExtResource("2_lh8qg")
 skill_id = 2
-thumbnail = ExtResource("3_2osmo")
+thumbnail = ExtResource("3_b20c7")
 title = "SECOND WIND I"

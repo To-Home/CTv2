@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckw5h8a5ngpot"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_xq0a0"]
+[ext_resource type="Script" path="res://Skills/skill_36.gd" id="2_abd5n"]
+[ext_resource type="Texture2D" uid="uid://dst6aspvt4317" path="res://Graphics/UI/skills/dividend.png" id="3_5u37x"]
+
+[node name="skill36" instance=ExtResource("1_xq0a0")]
+script = ExtResource("2_abd5n")
+skill_id = 36
+thumbnail = ExtResource("3_5u37x")
+title = "PASSIVE INCOME II"

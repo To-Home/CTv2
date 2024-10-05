@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://djd5dqd2g85o0"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_ik6g4"]
+[ext_resource type="Script" path="res://Skills/skill_48.gd" id="2_kg6a5"]
+[ext_resource type="Texture2D" uid="uid://dwfpql6x4du2o" path="res://Graphics/UI/skills/volatile.png" id="3_62ibg"]
+
+[node name="skill48" instance=ExtResource("1_ik6g4")]
+script = ExtResource("2_kg6a5")
+skill_id = 48
+thumbnail = ExtResource("3_62ibg")
+title = "VOLATILE I"

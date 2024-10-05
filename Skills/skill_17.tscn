@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://p18avqgbtj76"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_xqy0d"]
+[ext_resource type="Script" path="res://Skills/skill_17.gd" id="2_a042h"]
+[ext_resource type="Texture2D" uid="uid://wbpktwiyppjw" path="res://Graphics/UI/skills/meditate1.png" id="3_u8mby"]
+
+[node name="skill17" instance=ExtResource("1_xqy0d")]
+script = ExtResource("2_a042h")
+skill_id = 17
+thumbnail = ExtResource("3_u8mby")
+title = "SNOWBALLER (SANITY III)"

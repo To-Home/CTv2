@@ -6,7 +6,7 @@ extends Event
 func _ready():
 	
 	sac_spin_box.max_value = main_screen.max_sanity-1
-	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(floor(personal_var/5)) + " QUARTERS\nTHIS WILL NOT TRIGGER AGE EFFECTS."
+	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(personal_var*2*main_screen.time_slip_mult) + " DAYS\nTHIS WILL NOT INCREASE INFLATION NOR STAT DECAY."
 	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]INCREASE QUARTERLY INCOME BY +" + str(main_screen.format_number_big_with_k(snapped((main_screen.total_value/100) * personal_var/10,100))) + "\n(SCALES WITH YOUR TOTAL VALUE)"
 	
 	description3 = "CHOOSE TO DO NOTHING\n(COST WILL BE REFUNDED)"
@@ -22,7 +22,10 @@ func _ready():
 @onready var sac_spin_box = $ChoicePanel/TextureRect/spinbox/SacSpinBox
 
 
-
+func _input(event):
+	if sac_spin_box != null:
+		if event.is_action_pressed("left_click"):
+			sac_spin_box.get_line_edit().release_focus()
 
 func _on_sac_max_button_pressed():
 	sac_spin_box.value = sac_spin_box.max_value
@@ -40,7 +43,7 @@ func _on_sac_spin_box_value_changed(value):
 func update_personal_var():
 	personal_var = sac_spin_box.value
 	
-	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(floor(personal_var/5)) + " QUARTERS\nTHIS WILL NOT TRIGGER AGE EFFECTS."
+	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(personal_var*2*main_screen.time_slip_mult) + " DAYS\nTHIS WILL NOT INCREASE INFLATION NOR STAT DECAY."
 	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]INCREASE QUARTERLY INCOME BY +" + str(main_screen.format_number_big_with_k(snapped((main_screen.total_value/100) * personal_var/10,100)))
 	
 	
@@ -96,16 +99,18 @@ func event_unique_function1():
 			var temptext_tween = main_screen.temp_text.create_tween()
 			temptext_tween.tween_property(main_screen.temp_text, "visible_ratio", 1.0, 0.8).from(0.0)
 			
-			
-			main_screen.today_age += floor(personal_var/20)
-			main_screen.today_month += (floor(personal_var/5) - floor(personal_var/20))*3
+			for x in personal_var * 2 * main_screen.time_slip_mult:
+				main_screen.new_day(false)
+				
+			#main_screen.today_age += floor(personal_var/20)
+			#main_screen.today_month += (floor(personal_var/5) - floor(personal_var/20))*3
 		
 		
-			AudioServer.playback_speed_scale *= 1.2
+			#AudioServer.playback_speed_scale *= 1.2
 			
-			await get_tree().create_timer(4).timeout
+			#await get_tree().create_timer(4).timeout
 			
-			AudioServer.playback_speed_scale /= 1.2
+			#AudioServer.playback_speed_scale /= 1.2
 			
 			
 			connected_thumbnail.tooltip_label.text = str(title1) + "\n\n[color=gray][font_size=20]" + str(description1)

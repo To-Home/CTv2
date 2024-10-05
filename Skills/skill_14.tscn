@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpc6t6c37xnud"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_bsout"]
+[ext_resource type="Script" path="res://Skills/skill_14.gd" id="2_kqchu"]
+[ext_resource type="Texture2D" uid="uid://bjweo7jfq2afg" path="res://Graphics/UI/skills/healthup.png" id="3_qjh6c"]
+
+[node name="skill14" instance=ExtResource("1_bsout")]
+script = ExtResource("2_kqchu")
+skill_id = 14
+thumbnail = ExtResource("3_qjh6c")
+title = "SNOWBALLER (HEALTH III)"

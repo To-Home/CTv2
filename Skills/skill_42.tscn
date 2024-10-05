@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://btwdlvofcsjy0"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_oa1yj"]
+[ext_resource type="Script" path="res://Skills/skill_42.gd" id="2_6b1hj"]
+[ext_resource type="Texture2D" uid="uid://d2ai1tmn7dqfk" path="res://Graphics/UI/skills/influencer.png" id="3_uts25"]
+
+[node name="skill42" instance=ExtResource("1_oa1yj")]
+script = ExtResource("2_6b1hj")
+skill_id = 42
+thumbnail = ExtResource("3_uts25")
+title = "INFLUENCER II"

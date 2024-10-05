@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://hn32xc5xijju"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_okqm4"]
+[ext_resource type="Script" path="res://Skills/skill_51.gd" id="2_wm2u5"]
+[ext_resource type="Texture2D" uid="uid://cadxovucf178f" path="res://Graphics/UI/skills/luckup.png" id="3_8bc3p"]
+
+[node name="SKILL51" instance=ExtResource("1_okqm4")]
+script = ExtResource("2_wm2u5")
+skill_id = 51
+thumbnail = ExtResource("3_8bc3p")
+title = "I'M FEELING LUCKY"

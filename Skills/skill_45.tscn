@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://byx1jmw1tga5s"]
+
+[ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_ma47p"]
+[ext_resource type="Script" path="res://Skills/skill_45.gd" id="2_fdx3v"]
+[ext_resource type="Texture2D" uid="uid://bab8xhxw630xp" path="res://Graphics/UI/skills/bulletdodge.png" id="3_14ysy"]
+
+[node name="Skill45" instance=ExtResource("1_ma47p")]
+script = ExtResource("2_fdx3v")
+skill_id = 45
+thumbnail = ExtResource("3_14ysy")
+title = "BULLET DODGED III"

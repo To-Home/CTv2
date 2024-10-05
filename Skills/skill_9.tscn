@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_lgpgm"]
 [ext_resource type="Script" path="res://Skills/skill_9.gd" id="2_ojuww"]
-[ext_resource type="Texture2D" uid="uid://wbpktwiyppjw" path="res://Graphics/UI/skills/meditate1.png" id="3_wt5pt"]
+[ext_resource type="Texture2D" uid="uid://dsdgsla02eqwd" path="res://Graphics/UI/skills/sanity+.png" id="3_eaqwt"]
 
 [node name="Skill_9" instance=ExtResource("1_lgpgm")]
 script = ExtResource("2_ojuww")
 skill_id = 9
-thumbnail = ExtResource("3_wt5pt")
-title = "MEDITATOR I"
+thumbnail = ExtResource("3_eaqwt")
+title = "THE SANE I"

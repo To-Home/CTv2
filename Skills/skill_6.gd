@@ -4,7 +4,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "LOAN LIMITS WILL ALWAYS BE DOUBLED"
+	description = "LOAN LIMITS WILL ALWAYS BE INCREASED BY 20%"
 
 func setup_desc_for_load():
 	setup_desc()
@@ -13,7 +13,7 @@ func check() -> bool:
 	
 	
 	
-	if main_screen.active_skills.has(self.skill_id) == false:
+	if main_screen.active_skills.has(self.skill_id) == false and main_screen.level > 0:
 		return true
 	else:
 		return false
@@ -22,4 +22,4 @@ func check() -> bool:
 		
 		
 func skill_effect():
-	main_screen.loan_limit_mult += 1
+	main_screen.loan_limit_mult += 0.2

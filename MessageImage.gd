@@ -31,23 +31,24 @@ func _input(event):
 		#mail_open_shader.set("shader_parameter/x_rot" , (self_pos.y - mouse_pos.y)/20)
 		
 	if event.is_action_pressed("left_click"):
-		if trade_message.visible == true:
-			#new_message.play()
-			trade_message.visible = false
-			show_message()
-		
-		elif trade_notification.visible == true and message_done == true:
-			trade_notification.visible = false
-			simple_tick.play()
-			if main_screen.queued_messages != 0:
-				await get_tree().create_timer(0.2).timeout
-				trade_message.visible = true
-				#show_message()
-			else:
-				if main_screen.next_phase_button.visible == false:
-					if main_screen.queued_messages == 0:
-						main_screen.unplayable = false
-				
+		if main_screen.phase == 1:
+			if trade_message.visible == true:
+				#new_message.play()
+				trade_message.visible = false
+				show_message()
+			
+			elif trade_notification.visible == true and message_done == true:
+				trade_notification.visible = false
+				simple_tick.play()
+				if main_screen.queued_messages != 0:
+					await get_tree().create_timer(0.2).timeout
+					trade_message.visible = true
+					#show_message()
+				else:
+					if main_screen.next_phase_button.visible == false:
+						if main_screen.queued_messages == 0:
+							main_screen.unplayable = false
+					
 var recieved_title : String = ""
 var recieved_desc : String = ""
 var recieved_sender : String = ""

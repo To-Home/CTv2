@@ -74,7 +74,7 @@ func choose_stock():
 			
 			stock_id = random_numb
 	
-	selected_data = "res://ChartData/DATA" + str(stock_id) + ".json"
+	selected_data = "res://ChartData/data" + str(stock_id) + ".json"
 
 	
 	
@@ -132,22 +132,24 @@ func _input(event):
 #
 #
 #		main_screen.update_ui()
-		
-	if event.is_action_pressed("ui_copy"):
-				
-		#bars.global_position.x -= 20
-		
-		change_bar_zoom(1.05)
-		update_bars()
-		
-	if event.is_action_pressed("ui_cut"):
-		
+	
+	if main_screen.debug == true:
+	
+		if event.is_action_pressed("ui_copy"):
+					
+			#bars.global_position.x -= 20
+			
+			change_bar_zoom(1.05)
+			update_bars()
+			
+		if event.is_action_pressed("ui_cut"):
+			
 
-		#bars.global_position.x += 20
-		
-		change_bar_zoom(0.95)
-		update_bars()
-		
+			#bars.global_position.x += 20
+			
+			change_bar_zoom(0.95)
+			update_bars()
+			
 
 
 
@@ -551,6 +553,9 @@ var amount_bought = 0
 var avg_cost = 0
 var total_return = 0
 var return_percentage = 0
+
+
+var owned_dur : float = 0
 
 
 ######################

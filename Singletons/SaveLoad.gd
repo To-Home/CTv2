@@ -119,6 +119,11 @@ class_name SaveLoader
 @export var goal_reached : bool
 
 
+#LEVERAGE RELATED
+
+@export var leverage_rate : float
+@export var leverage_level : int
+
 
 #EXTRA VARIABLES FOR SKILL AND EVENT
 
@@ -153,3 +158,66 @@ class_name SaveLoader
 
 
 @export var remaining_full_charge_count : int = 3
+
+
+@export var track_ownership_dur = false
+@export var specialist_enabled = false
+@export var stability_enabled = false
+
+@export var dividend_mult = 1
+@export var income_mult = 1
+
+@export var add_income = 0
+
+@export var skill_volatile = false
+@export var skill_volatile_rate = 0.2
+
+@export var consilience = false
+
+@export var time_slip_mult = 1
+
+@export var objective_mult = 1
+
+
+@export var profit_health_boost = 0
+@export var profit_health_boost_month = 0
+@export var profit_health_boost_year = 0
+
+@export var profit_sanity_boost = 0
+@export var profit_sanity_boost_month = 0
+@export var profit_sanity_boost_year = 0
+
+@export var profit_reputation_boost = 0
+@export var profit_reputation_boost_month = 0
+@export var profit_reputation_boost_year = 0
+
+@export var profit_excitement_boost = 0
+@export var profit_excitement_boost_month = 0
+@export var profit_excitement_boost_year = 0
+
+@export var profit_income_boost = 0
+@export var profit_income_boost_month = 0
+@export var profit_income_boost_year = 0
+
+#UPGRADES
+
+@export var sp = 0
+
+
+@export var loanlimit_lv = 1
+@export var loanlimit_lv_max = 10
+
+@export var reroll_lv = 0
+@export var reroll_lv_max = 3
+
+@export var health_lv = 1
+@export var health_lv_max = 20
+
+@export var sanity_lv = 1
+@export var sanity_lv_max = 20
+
+@export var reputation_lv = 1
+@export var reputation_lv_max = 20
+
+@export var excitement_lv = 1
+@export var excitement_lv_max = 20

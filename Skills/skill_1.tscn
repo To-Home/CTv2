@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://chrrqqid0n1ik" path="res://Skills/BaseSkill.tscn" id="1_6f7q7"]
 [ext_resource type="Script" path="res://Skills/skill_1.gd" id="2_hxvah"]
-[ext_resource type="Texture2D" uid="uid://dyeqdi81iyhs6" path="res://Graphics/UI/skills/Skillicon14_25.png" id="3_d1d15"]
+[ext_resource type="Texture2D" uid="uid://cw5nvqq1vlmfd" path="res://Graphics/UI/skills/orcale.png" id="3_f2ixj"]
 
 [node name="Skill1" instance=ExtResource("1_6f7q7")]
 script = ExtResource("2_hxvah")
 skill_id = 1
-thumbnail = ExtResource("3_d1d15")
-title = "SIXTH SENSE I"
+thumbnail = ExtResource("3_f2ixj")
+title = "PATH OF THE ORACLE"

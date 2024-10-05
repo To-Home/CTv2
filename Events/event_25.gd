@@ -22,7 +22,10 @@ func _ready():
 @onready var sac_spin_box = $ChoicePanel/TextureRect/spinbox/SacSpinBox
 
 
-
+func _input(event):
+	if sac_spin_box != null:
+		if event.is_action_pressed("left_click"):
+			sac_spin_box.get_line_edit().release_focus()
 
 func _on_sac_max_button_pressed():
 	sac_spin_box.value = sac_spin_box.max_value
@@ -138,9 +141,10 @@ func triggered_death():
 	death()
 	
 
-
+var alive = true
 
 func death():
+	alive = false
 	if choice_numb == 1:
 		main_screen.experience_mult -= (personal_var*3)/100
 		

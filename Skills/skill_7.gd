@@ -13,12 +13,12 @@ func check() -> bool:
 	
 	
 	
-	if main_screen.active_skills.has(self.skill_id) == false:
-		return true
-	else:
-		return false
+#	if main_screen.active_skills.has(self.skill_id) == false and main_screen.level > 0:
+#		return true
+#	else:
+#		return false
 	
-	
+	return false
 		
 		
 func skill_effect():

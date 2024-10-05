@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dbcy18tjdlt5o"]
+[gd_scene load_steps=9 format=3 uid="uid://dbcy18tjdlt5o"]
 
 [ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_ym21t"]
 [ext_resource type="Script" path="res://Events/event_26.gd" id="2_y7b88"]
+[ext_resource type="Texture2D" uid="uid://3olj4cbdaoju" path="res://Graphics/UI/shop/shop6.png" id="3_0wors"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="3_trbyw"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="4_slubf"]
 [ext_resource type="Texture2D" uid="uid://bk0msspdwflm1" path="res://Graphics/UI/Buttons/MaxTintRed.png" id="5_fb70j"]
@@ -16,6 +17,7 @@ event_desc = "GRIND YOUR HEALTH FOR GREATER CAUSE"
 title1 = "SKIP TIME"
 title2 = "INCREASE INCOME"
 title3 = "BACK"
+thumbnail = ExtResource("3_0wors")
 show_duration_1 = false
 show_duration_3 = false
 duration_turns = 3
@@ -27,7 +29,7 @@ duration_turns3 = 0
 offset_left = 22.0
 offset_top = 12.0
 offset_right = 412.0
-offset_bottom = 146.0
+offset_bottom = 166.0
 
 [node name="Skill_tooltip_label2" parent="ChoicePanel/TextureRect/ChoiceMiddle/SkillTooltip2" index="0"]
 offset_left = 23.0
