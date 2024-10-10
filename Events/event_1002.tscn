@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_b0gle"]
 [ext_resource type="Script" path="res://Events/event_1002.gd" id="2_6ulof"]
-[ext_resource type="Texture2D" uid="uid://cpvnmg412yyar" path="res://Graphics/UI/shop/shop1.png" id="3_hole7"]
+[ext_resource type="Texture2D" uid="uid://cj1106cgshq2s" path="res://Graphics/UI/shop/shop10.png" id="3_hwguc"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_c6jsr"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="5_wj8t8"]
 [ext_resource type="Texture2D" uid="uid://bk0msspdwflm1" path="res://Graphics/UI/Buttons/MaxTintRed.png" id="6_tfpqr"]
@@ -17,7 +17,7 @@ event_desc = "RATES AND CHANCES CHANGE EVERY TIME"
 title1 = "LOW-RISK BET"
 title2 = "HIGH-RISK BET"
 title3 = "PASS"
-thumbnail = ExtResource("3_hole7")
+thumbnail = ExtResource("3_hwguc")
 show_duration_1 = false
 show_duration_2 = false
 show_duration_3 = false

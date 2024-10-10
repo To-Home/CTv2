@@ -5,8 +5,8 @@ extends Event
 func _ready():
 	
 
-	description1 = "REACH TOTAL VALUE OF: $" + str(main_screen.format_number_big(snapped(main_screen.total_value*1.5, 100))) + "\n[color=green]REWARD +$" + str(main_screen.format_number_big(snapped(main_screen.total_value*0.1*main_screen.bonus_reward_mult, 100)))
-	description2 = "REACH TOTAL VALUE OF: $" + str(main_screen.format_number_big(snapped(main_screen.total_value*3, 100))) + "\n[color=green]REWARD +$" + str(main_screen.format_number_big(snapped(main_screen.total_value*0.3*main_screen.bonus_reward_mult, 100)))
+	description1 = "DOUBLE THIS YEAR'S TARGET NET WORTH, OBJECTIVE REWARD, AND OBJECT PENALTY"
+	description2 = "HALF THIS YEAR'S TARGET NET WORTH AND OBJECTIVE REWARD."
 	
 	description3 = "DECIDE AGAINST DOING ANYTHING AT THIS TIME.\n(COST WILL BE REFUNDED)"
 	
@@ -67,9 +67,10 @@ func event_unique_function1():
 		
 		#CHOICE 1 FUNCTION
 
-		main_screen.on_bonus = true
-		main_screen.bonus_goal = snapped(main_screen.total_value*1.5, 100)
-		main_screen.bonus_reward = main_screen.total_value*0.1*main_screen.bonus_reward_mult
+		main_screen.year_objective_amount *= 2
+		main_screen.year_objective_percent *= 2
+		main_screen.year_objective_reward *= 2
+		main_screen.year_objective_penalty *= 2
 		
 		connected_thumbnail.tooltip_label.text = str(title1) + "\n\n[color=gray][font_size=20]" + str(description1)
 	
@@ -81,9 +82,9 @@ func event_unique_function2():
 	if choice_numb == 2 and already_triggered == false:
 		
 		#CHOICE 2 FUNCTION
-		main_screen.on_bonus = true
-		main_screen.bonus_goal = snapped(main_screen.total_value*3, 100)
-		main_screen.bonus_reward = main_screen.total_value*0.3*main_screen.bonus_reward_mult
+		main_screen.year_objective_amount /= 2
+		main_screen.year_objective_percent /= 2
+		main_screen.year_objective_reward /= 2
 		
 		connected_thumbnail.tooltip_label.text = str(title2) + "\n\n[color=gray][font_size=20]" + str(description2)
 	
@@ -109,17 +110,6 @@ func triggered_death():
 	death()
 
 func death():
-	if choice_numb == 1:
-		main_screen.sanity_modifier += 5
-		
-		
-	if choice_numb == 2:
-		main_screen.sanity_modifier += 10
-
-	
-	if choice_numb == 3:
-		main_screen.balance += 1000 * (1+(main_screen.inflation/100))
-		pass
 	
 	
 	connected_thumbnail.queue_free()

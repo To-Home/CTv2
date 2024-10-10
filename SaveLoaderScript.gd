@@ -11,7 +11,6 @@ func save_game():
 	var save_data : SaveLoader = SaveLoader.new()
 	
 	
-	
 	#VARIABLES TO SAVE
 	
 	#BALANCE RELATED
@@ -122,14 +121,24 @@ func save_game():
 		
 		current_event = main_screen.active_events[event_index]
 		
-		save_data.events_data[dict_numb_event] = {
-		  "event_id": current_event.event_id,
-		  "duration": current_event.duration_turns+2,
-		  "choice_numb": current_event.choice_numb,
-		  "already_triggered": current_event.already_triggered,
-		  "personal_var": current_event.personal_var
-		#"stock_data": 188.767502,
-   		}
+		if main_screen.phase == 2:
+			save_data.events_data[dict_numb_event] = {
+			  "event_id": current_event.event_id,
+			  "duration": current_event.duration_turns+2,
+			  "choice_numb": current_event.choice_numb,
+			  "already_triggered": current_event.already_triggered,
+			  "personal_var": current_event.personal_var
+			#"stock_data": 188.767502,
+	   		}
+		else:
+			save_data.events_data[dict_numb_event] = {
+			  "event_id": current_event.event_id,
+			  "duration": current_event.duration_turns+1,
+			  "choice_numb": current_event.choice_numb,
+			  "already_triggered": current_event.already_triggered,
+			  "personal_var": current_event.personal_var
+			#"stock_data": 188.767502,
+	   		}
 		
 		dict_numb_event += 1
 		event_index += 1
@@ -254,7 +263,15 @@ func save_game():
 	save_data.profit_income_boost_month = main_screen.profit_income_boost_month
 	save_data.profit_income_boost_year = main_screen.profit_income_boost_year
 
-
+	
+	
+	#UPGRADES
+	
+	
+	save_data.year_objective_amount = main_screen.year_objective_amount
+	save_data.year_objective_percent = main_screen.year_objective_percent
+	save_data.year_objective_reward = main_screen.year_objective_reward
+	save_data.year_objective_penalty = main_screen.year_objective_penalty
 	
 	
 	#UPGRADES
@@ -280,19 +297,31 @@ func save_game():
 	
 	save_data.excitement_lv = main_screen.excitement_lv
 	save_data.excitement_lv_max = main_screen.excitement_lv_max
+	
+	save_data.luck_lv = main_screen.luck_lv
+	save_data.luck_lv_max = main_screen.luck_lv_max
+	
+	save_data.income_lv = main_screen.income_lv
+	save_data.income_lv_max = main_screen.income_lv_max
+	
+	save_data.deflation_lv = main_screen.deflation_lv
+	save_data.deflation_lv_max = main_screen.deflation_lv_max
 
-
+	save_data.charge_lv = main_screen.charge_lv
+	save_data.charge_lv_max = main_screen.charge_lv_max
 	
 	
 	ResourceSaver.save(save_data, "user://savegame" + str(current_save_num) + ".tres")	
-
-
-
+	
 
 
 func load_game():
 	if FileAccess.file_exists("user://savegame" + str(current_save_num) + ".tres"):
-		var save_data : SaveLoader = load("user://savegame" + str(current_save_num) + ".tres") as SaveLoader
+		var save_data : SaveLoader = SafeResourceLoader.load("user://savegame" + str(current_save_num) + ".tres") as SaveLoader
+		
+		
+		if save_data == null:
+			print("error")
 		
 		#VARIABLES TO LOAD
 		
@@ -573,6 +602,12 @@ func load_game():
 		main_screen.profit_income_boost_year = save_data.profit_income_boost_year
 
 
+		#OBJECTIVE
+		main_screen.year_objective_amount = save_data.year_objective_amount
+		main_screen.year_objective_percent = save_data.year_objective_percent
+		main_screen.year_objective_reward = save_data.year_objective_reward
+		main_screen.year_objective_penalty = save_data.year_objective_penalty
+	
 		
 		#UPGRADES
 		
@@ -595,7 +630,19 @@ func load_game():
 		
 		main_screen.excitement_lv = save_data.excitement_lv
 		main_screen.excitement_lv_max = save_data.excitement_lv_max
+		
+		main_screen.luck_lv = save_data.luck_lv
+		main_screen.luck_lv_max = save_data.luck_lv_max
+		
+		main_screen.income_lv = save_data.income_lv
+		main_screen.income_lv_max = save_data.income_lv_max
+		
+		main_screen.deflation_lv = save_data.deflation_lv
+		main_screen.deflation_lv_max = save_data.deflation_lv_max
 
+		main_screen.charge_lv = save_data.charge_lv
+		main_screen.charge_lv_max = save_data.charge_lv_max
+		
 
 		
 	else:
@@ -633,7 +680,6 @@ func save_global():
 		global_save_data = global_save.new()
 	else:
 		global_save_data = load("user://savegame0.tres") as global_save
-	
 	
 	#VARIABLES TO SAVE
 	global_save_data.trade_count = main_screen.trade_count

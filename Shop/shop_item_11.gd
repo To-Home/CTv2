@@ -49,16 +49,11 @@ func _ready():
 func is_unlocked() -> bool:
 	
 
-	if main_screen.on_bonus == true:
-		if main_screen.goal_reached == false or main_screen.on_loan == true:
-			return false
-		else:
-			return true
+	if main_screen.year_objective_amount == 0:
+		skill_tooltip_label.text = "[font_size=30]ADJUST OBJECTIVE[font_size=20]\n\n[color=white]YOU CURRENTLY DON'T HAVE ANY OBJECTIVE."
+		return false
 	else:
-		if main_screen.on_loan == false:
-			return true
-		else:
-			return false
+		return true
 	
 
 

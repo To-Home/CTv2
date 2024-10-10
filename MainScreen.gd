@@ -45,7 +45,7 @@ func _ready():
 	
 	
 	update_total_value()
-	
+	set_objective_text()
 
 	
 	#ASSETS
@@ -157,10 +157,10 @@ func _input(event):
 		
 		
 		if event.is_action_pressed("ui_down"):
-	#		max_health += 100
-	#		max_sanity += 100
-	#		max_reputation += 100
-	#		max_excitement += 100
+			max_health += 100
+			max_sanity += 100
+			max_reputation += 100
+			max_excitement += 100
 			experience += 10000
 			skill_reroll_count += 5
 			max_skill_reroll_count += 5
@@ -200,7 +200,7 @@ var all_stocks : Array[stock]
 #MODIFY THIS TO CHANGE MAX STOCK COUNT IN PLAY
 const max_stock_count = 5
 
-var max_stock_current = 1:
+var max_stock_current = 2:
 	set(value):
 		max_stock_current = value
 		wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
@@ -446,7 +446,7 @@ func count_balance(target_numb):
 	
 	balance_desc.shake()
 
-@export var balance : float = 10000 :
+@export var balance : float = 5000 :
 	set(value):
 		
 		
@@ -638,11 +638,11 @@ func count_total_value(target_numb):
 
 
 
-var phase_start_value =10000
-var prev_total_value = 10000
+var phase_start_value =5000
+var prev_total_value = 5000
 var total_value_percent = 0
 
-var total_value = 10000:
+var total_value = 5000:
 	set(value):
 		total_value_percent = ((value - phase_start_value)/phase_start_value)*100
 
@@ -661,7 +661,8 @@ var total_value = 10000:
 				goal_reached = true
 			else:
 				goal_reached = false
-
+		
+		set_objective_text()
 
 
 @onready var today_value_text = $TradeScreen/TradeAsset/TodayValueTitle/TodayValueText
@@ -857,7 +858,7 @@ func setup_spinbox_sell():
 func sell_stock(target: stock):
 	if target != null:
 
-		var order_shares : int = spin_box_sell.value
+		var order_shares : float = spin_box_sell.value
 		
 		if order_shares <= target.shares and order_shares >= 1:
 			
@@ -876,8 +877,9 @@ func sell_stock(target: stock):
 						profit_boost_income()
 					if ((target.equity - target.amount_bought)/ target.amount_bought)*leverage_rate >= 0.1:
 						profit_boost()
-						
-				experience += snapped((target.equity - target.amount_bought)* leverage_rate *experience_mult, 1)
+				
+				var gain_exp : float = snapped((target.equity - target.amount_bought)* leverage_rate * target.return_percentage * leverage_rate * experience_mult, 1)
+				experience += snapped(gain_exp * (order_shares / target.shares) * 1/20, 1)
 			else:
 				sell_negative.play()
 				if game_over_triggered == false:
@@ -1145,21 +1147,26 @@ var phase = 1 :
 var last_mail_month = 0
 
 func newphase_sound():
-	if playtime_sec < 20 and playtime_min == 0 and playtime_hr == 0:
-		pass
-	elif phase == 1:
-		
-		show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month), "TRADEBOT") 
-
-	elif phase != 1 and last_mail_month != today_month and today_month != 1:
-		if today_age == 20 and today_month == 4 and phase2_tutorial_done == false:
-			trigger_simple_popup("END OF FIRST QUARTER", "CONGRATULATIONS ON SURVIVING YOUR FIRST QUARTER.\n\nAT THE END OF EVERY QUARTER, SHOP PHASE WILL BEGIN.\n\nBEWARE, WHEN SHOP PHASE FINISHES ALL STATS WILL DECAY.\nTHIS DECAY AMOUNT WILL INCREASE EVERY YEAR.")
+	if just_time_slipped == false:
+		if playtime_sec < 20 and playtime_min == 0 and playtime_hr == 0:
 			pass
+		elif phase == 1:
+			
+			show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month), "TRADEBOT") 
 		
-		else:
-			print("new email")
-			new_email()
-			last_mail_month = today_month
+		
+		elif phase != 1 and last_mail_month != today_month and today_month != 1:
+			if today_age == 20 and today_month == 10 and phase2_tutorial_done == false:
+				trigger_simple_popup("END OF FIRST QUARTER", "CONGRATULATIONS ON SURVIVING YOUR FIRST QUARTER.\n\nAT THE END OF EVERY QUARTER, SHOP PHASE WILL BEGIN.\n\nBEWARE, WHEN SHOP PHASE FINISHES ALL STATS WILL DECAY.\nTHIS DECAY AMOUNT WILL INCREASE EVERY YEAR.")
+				pass
+			
+			else:
+				print("new email")
+				new_email()
+				last_mail_month = today_month
+	else:
+		new_email()
+		last_mail_month = today_month
 #PHASE 1 = TRADING
 #PHASE 2 = SHOPPING
 
@@ -1230,7 +1237,7 @@ func _on_play_speed_1_pressed():
 	
 
 func _on_play_speed_2_pressed():
-	queued_time = 1.067/1000
+	queued_time = 1.067/10000
 	
 	if play_speed_1.button_pressed == false:
 		play_speed_2.button_pressed = true
@@ -1274,8 +1281,8 @@ func _on_new_day_timer_timeout():
 @onready var new_day_high = $SFX/new_day_high
 
 
-var today_day = 0
-var today_month = 1
+var today_day = 1
+var today_month = 7
 var today_age = 20:
 	set(value):
 		today_age = value
@@ -1322,7 +1329,8 @@ func new_day(play_sound = true):
 				if current_stock.equity > current_stock.amount_bought:
 					if game_over_triggered == false:
 						newday_animation.play("ScreenShake_Green")
-					experience += snapped((current_stock.equity - current_stock.amount_bought)* leverage_rate * experience_mult, 1)
+					var gain_exp : float = snapped((current_stock.equity - current_stock.amount_bought)* leverage_rate * current_stock.return_percentage * leverage_rate * experience_mult, 1)
+					experience += snapped(gain_exp * 1/20, 1)
 				elif current_stock.amount_bought != 0:
 					if game_over_triggered == false:
 						newday_animation.play("ScreenShake")
@@ -1337,6 +1345,17 @@ func new_day(play_sound = true):
 
 				
 				all_stocks.remove_at(current_stock_numb)
+				
+				
+				update_ui()
+				
+				if current_stock == selected_stock:
+					selected_stock = null
+				
+
+
+				current_stock.death()
+				wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
 				
 				
 		elif play_sound == false:
@@ -1358,22 +1377,14 @@ func new_day(play_sound = true):
 				
 				
 				
-				update_ui()
 				
-				if current_stock == selected_stock:
-					selected_stock = null
-				
-
-
-				current_stock.death()
-				wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
 				
 				
 				
 				
 		
 		if current_stock.my_data.has(str(current_stock.day + 10)) == false and current_stock.delist_warning == false:
-			var message = str(current_stock.full_name) + " WILL BE DELISTED IN 10 DAYS \n ALL " + str(current_stock.full_name) + " STOCKS NOT SOLD UNTIL DELISTING WILL BE AUTOMATICALLY SOLD." 
+			var message = str(current_stock.full_name) + " WILL BE DELISTED IN 10 DAYS \nALL " + str(current_stock.full_name) + "STOCKS NOT SOLD UNTIL DELISTING WILL BE AUTOMATICALLY SOLD." 
 			show_message("NEW NOTIFICATION" , message, "TRADEBOT")
 			current_stock.delist_warning = true
 	
@@ -1455,8 +1466,11 @@ var profile_screen_pos = Vector2(2150, -440)
 
 
 func new_month():
+	
 	if today_month == 4 or today_month == 7 or today_month == 10 or today_month == 1:
 		show_message("QUARTER ENDING SOON", "CURRENT QUARTER IS COMING TOWARDS THE END.\nPREPARE SOME CASH TO DO SOME SHOPPING AND MANAGE POSSIBLE EVENTS.", "TRADEBOT")
+		if today_month == 1:
+			check_objective()
 		play_button.visible = false
 		stop_button.visible = false
 		play_stop_frame.visible = false
@@ -1554,6 +1568,7 @@ func new_year_message():
 
 #SKILLS
 
+@onready var levelup_dummy = $TradeScreen/LevelUp/LevelupDummy
 
 var experience = 0:
 	set(value):
@@ -1567,9 +1582,10 @@ var experience = 0:
 		
 		if exp_progress.value == exp_progress.max_value:
 			level_up_button.visible = true
+			levelup_dummy.visible = true
 		else:
 			level_up_button.visible = false
-		
+			levelup_dummy.visible = false
 
 var experience_mult : float = 1.0
 
@@ -1790,7 +1806,7 @@ func _on_skill_select_1_pressed():
 	active_skills += [slot1_skill.skill_id]
 	
 	level += 1
-	sp += snapped(level*2.5, 1)
+	sp += level + 2
 
 	var message = "YOU ARE NOW LEVEL " + str(level) + ".\n\n"
 	
@@ -1806,8 +1822,10 @@ func _on_skill_select_1_pressed():
 
 	if experience < required_exp:
 		level_up_button.visible = false
+		levelup_dummy.visible = false
 	else:
 		level_up_button.visible = true
+		levelup_dummy.visible = true
 	
 
 	
@@ -1843,7 +1861,7 @@ func _on_skill_select_2_pressed():
 	active_skills += [slot2_skill.skill_id]
 	
 	level += 1
-	sp += level*3
+	sp += level + 2
 
 	var message = "YOU ARE NOW LEVEL " + str(level) + ".\n\n"
 	
@@ -1860,8 +1878,10 @@ func _on_skill_select_2_pressed():
 
 	if experience < required_exp:
 		level_up_button.visible = false
+		levelup_dummy.visible = false
 	else:
 		level_up_button.visible = true
+		levelup_dummy.visible = true
 	
 
 	
@@ -1896,7 +1916,7 @@ func _on_skill_select_3_pressed():
 
 
 	level += 1
-	sp += level*3
+	sp += level + 2
 
 	var message = "YOU ARE NOW LEVEL " + str(level) + ".\n\n"
 	
@@ -1912,8 +1932,10 @@ func _on_skill_select_3_pressed():
 
 	if experience < required_exp:
 		level_up_button.visible = false
+		levelup_dummy.visible = false
 	else:
 		level_up_button.visible = true
+		levelup_dummy.visible = true
 	
 	if active_skills.size() > 1:
 		var sel_skill = skill_holder.duplicate()
@@ -2761,7 +2783,10 @@ func next_month_stat_change():
 
 #INFLATION
 
-var inflation = 5
+var inflation : float = 5:
+	set(value):
+		inflation = value
+		age_effects_inflation.text = "INFLATION (+" + str(inflation) + "%) / ALL COSTS UP"
 var inflation_rate = 2
 
 var prev_inflation = 5
@@ -2792,7 +2817,11 @@ func update_age_effects():
 		age_effects_updated = true
 		
 		
-		inflation *= inflation_rate
+		if inflation != 0:
+			inflation *= inflation_rate
+		else:
+			inflation = 5
+			
 		all_stat_modifier -= all_stat_modifier_add
 		health_modifier -= all_stat_modifier_add
 		sanity_modifier -= all_stat_modifier_add
@@ -2833,11 +2862,11 @@ var expense = 0:
 func update_income():
 	
 	net_income = (income * income_mult) - expense
-	net_income_text.text = "NET INCOME: $" + str(net_income)
+	net_income_text.text = "INCOME: $" + str(format_number_big_with_k(net_income))
 	income_text.text = "[right] INCOME:(" + str(income*income_mult) + ") \n- EXPENSE: (" + str(expense) + ")" 
 
 func count_income(target_numb):
-	net_income_text.text = "NET INCOME: $" + str(snapped(target_numb, 0.01))
+	net_income_text.text = "INCOME: $" + str(snapped(target_numb, 0.01))
 
 func apply_income():
 	balance += net_income
@@ -2874,30 +2903,76 @@ func new_email():
 @onready var select_event_choice_4 = $ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice4
 
 
+var just_time_slipped = false
+var pre_timeslip_bal = 0
+var after_timeslip_bal = 0
+var objective_ended = false
+var objective_succeeded = false
+var objective_lost = 0
+var objective_gained_sp = 0
+
 func open_event_selection():
-	select_event_window.visible = true
-	
-	if today_value_change >= 0:
-		select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
-	else:
-		select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
-	
-	
-	
-	if today_month == 1:
-		select_event_choice_1.visible = false
-		select_event_choice_4.visible = true
+	if just_time_slipped == false:
+		select_event_window.visible = true
 		
 		if today_value_change >= 0:
-			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
+			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
 		else:
-			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
-	
+			select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
 		
-	else:
-		select_event_choice_1.visible = true
-		select_event_choice_4.visible = false
+		
+		
+		if today_month == 1:
+			select_event_choice_1.visible = false
+			select_event_choice_4.visible = true
+			
+			if today_value_change >= 0:
+				select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU EARNED\n[color=green]$" + str(format_number_big(today_value_change)) + "(+" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
+			else:
+				select_event_desc.text = "[center] FOR THE PAST QUARTER, YOU LOST\n[color=firebrick]$" + str(format_number_big(today_value_change)) + "(" + str(snapped(total_value_percent, 0.1)) + "%)[/color] THROUGH TRADING STOCKS.\n\nAS THE NEW YEAR BEGINS, YOU DEVELOPED A NEW TRAIT."
+		
+			
+		else:
+			select_event_choice_1.visible = true
+			select_event_choice_2.visible = false
+			select_event_choice_4.visible = false
+			
+			
+			
+	elif just_time_slipped == true:
+		select_event_window.visible = true
+		
+		var message : String
+		select_event_desc.text
+		if after_timeslip_bal >= pre_timeslip_bal:
+			message = "[center] WHILE YOU WERE AWAY, YOU GAINED\n[color=green]$" + str(format_number_big((after_timeslip_bal - pre_timeslip_bal))) + "(+" + str(snapped(((after_timeslip_bal - pre_timeslip_bal) / pre_timeslip_bal)*100, 0.1)) + "%)[/color] OF VALUE.\n\n"
+		else:
+			message = "[center] WHILE YOU WERE AWAY, YOU LOST\n[color=firebrick]$" + str(format_number_big((after_timeslip_bal - pre_timeslip_bal))) + "(" + str(snapped(((after_timeslip_bal - pre_timeslip_bal) / pre_timeslip_bal)*100, 0.1)) + "%)[/color] OF VALUE.\n\n"
+		print(after_timeslip_bal)
+		print(pre_timeslip_bal)
+		
+		if objective_ended == true:
+			if objective_succeeded == false:
+				message += "YOU FAILED ON YOUR YEARLY OBJECTIVE.\nALL MAX STATS DECREASED BY " + str(objective_lost) + "."
+			if objective_succeeded == true:
+				message += "YOU ALSO COMPLETED YOUR YEARLY OBJECTIVE.\nYOU GAINED +" + str(objective_gained_sp) + "SP."
+			
+		select_event_desc.text = message
+		
 
+		just_time_slipped = false
+		pre_timeslip_bal = 0
+		after_timeslip_bal = 0
+		objective_ended = false
+		objective_succeeded = false
+		objective_lost = 0
+		objective_gained_sp = 0
+		
+		select_event_choice_1.visible = false
+		select_event_choice_2.visible = true
+		select_event_choice_4.visible = false
+		
+		
 
 func _on_select_event_choice_1_pressed():
 	#TRAINING
@@ -2906,15 +2981,16 @@ func _on_select_event_choice_1_pressed():
 	#1,2  1,4, 2,3  3,4  
 	#FOUR EVENTS GROUPED LIKE SUCH.
 	# 1=HEALTH 2=SANITY 3=REP 4=EXCIT
-	
+	#11
 	load_new_event(11,11,0,0)
 	select_event_window.visible = false
 	simple_tick.play()
+@onready var select_event_choice_2 = $ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice2
 
 
 func _on_select_event_choice_2_pressed():
-	pass
-	#NULL FOR NOW
+	select_event_window.visible = false
+	simple_tick.play()
 
 
 func _on_select_event_choice_3_pressed():
@@ -2926,7 +3002,7 @@ func _on_select_event_choice_4_pressed():
 	#NEW TRAIT
 	#SLOTS 100 AND BEYOND
 	#TRIGGERED ON YEAR START
-	load_new_event(0,0,0,0)
+	load_new_event(7,7,0,0)
 	select_event_window.visible = false
 	simple_tick.play()
 
@@ -2946,6 +3022,14 @@ var new_event : Event = null
 @onready var events_thumbnail_container = $ProfileScreen/Events/EventsThumbnailContainer
 
 
+#func duration_turns_setup()
+#	if phase == 1:
+#		var current_event = null
+#		var event_index = 0
+#		for x in active_events.size():
+#			current_event = active_events[event_index]
+#			current_event.duration_turns-1
+	
 func load_new_event(event_id_from : int = 0, event_id_to : int = 0, choose: int = 0, duration: int = 0, has_triggered = false, personal_var = 0):
 	var check_event = false
 	new_event = null
@@ -3394,7 +3478,7 @@ func _on_love_button_pressed():
 #	asset_window_1.visible = true
 #	button_coverer.visible = true
 	click_audio.play()
-	show_upgrade_page()
+	show_upgrade_page(1)
 	
 #	if asset_tutorial_done == false:
 #		trigger_simple_popup("STAT UPGRADES","IN THIS SCREEN, YOU CAN UPGRADE YOU FOUR ESSENTIAL STATS.\n\nUPGRADES WILL INCREASE THE MAXIMUM STAT AMOUNT AND STAT GAINED PER QUARTER.\nBEWARE AS UPGRADE COST AND CHANCE WILL DECREASE AS WELL.")
@@ -3405,21 +3489,21 @@ func _on_job_button_pressed():
 #	asset_window_1.visible = true
 #	button_coverer.visible = true
 	click_audio.play()
-	show_upgrade_page()
+	show_upgrade_page(2)
 	
 func _on_home_button_pressed():
 #	setup_asset_window_1("home")
 #	asset_window_1.visible = true
 #	button_coverer.visible = true
 	click_audio.play()
-	show_upgrade_page()
+	show_upgrade_page(3)
 	
 func _on_car_button_pressed():
 #	setup_asset_window_1("car")
 #	asset_window_1.visible = true
 #	button_coverer.visible = true
 	click_audio.play()
-	show_upgrade_page()
+	show_upgrade_page(1)
 	
 #SETUP FOR ASSET WINDOW 1
 #EASY SETUPS ON TEXT AND IMAGE, WITH ARGUMENTS
@@ -4142,7 +4226,10 @@ func _on_back_to_home_button_pressed():
 @onready var settings_holder_trade = $TradeScreen/SettingsHolderTrade
 
 @onready var settings_button = $TradeScreen/DownBar/SettingsButton
-@onready var settings_button_2 = $TradeScreen/DownBar/SettingsButton2
+
+@onready var back_to_home_button_2 = $ProfileScreen/DownBar/BackToHomeButton2
+@onready var settings_button_2 = $ProfileScreen/DownBar/SettingsButton2
+
 
 var settings_scene : settings
 func _on_settings_button_pressed():
@@ -4552,6 +4639,16 @@ func forced_liquidation(target_stock : stock):
 	var message = "YOUR POSITION ON [color=" + str(target_stock.my_color) + "]" + str(target_stock.full_name) + " [/color]HAS BEEN FORCIBLY LIQUIDATED, AFTER LOSING -100%, ON " + str(leverage_rate) + "x LEVERAGE.\n\n*LIQUIDATION: FORCED SALE OF ASSETS DUE TO HEAVY LOSS"
 	show_message("LIQUIDATED" , message, "LENDER")
 
+@onready var leverage_tooltip = $Leverage/LeverageTooltip
+
+
+func _on_leverage_button_mouse_entered():
+	leverage_tooltip.visible = true
+
+
+func _on_leverage_button_mouse_exited():
+	leverage_tooltip.visible = false
+
 ################
 ### UPGRADES ###
 ################
@@ -4561,15 +4658,41 @@ func forced_liquidation(target_stock : stock):
 
 @onready var upgrade_page_1 = $ProfileScreen/ExpUpgrades/UpgradePage1
 @onready var upgrade_page_2 = $ProfileScreen/ExpUpgrades/UpgradePage2
+@onready var upgrade_page_3 = $ProfileScreen/ExpUpgrades/UpgradePage3
+
+@onready var sp_current_text = $ProfileScreen/Assets/SPCurrentText
+
 
 var sp : int = 0:
 	set(value):
 		sp = value
-		
+		if sp == 0:
+			sp_current_text.text = "[right][color=firebrick]SP: " + str(sp)
+		else:
+			sp_current_text.text = "[right][color=green]SP: " + str(sp)
 		update_upgrade_page()
 
-func show_upgrade_page():
+var current_upgrade_page = 1:
+	set(value):
+		current_upgrade_page = value
+		
+		upgrade_page_1.visible = false
+		upgrade_page_2.visible = false
+		upgrade_page_3.visible = false
+		
+		if current_upgrade_page == 1:
+			upgrade_page_2.visible = true
+		elif current_upgrade_page == 2:
+			upgrade_page_1.visible = true
+		elif current_upgrade_page == 3: 
+			upgrade_page_3.visible = true
+			
+var max_upgrade_page = 3
+		
+func show_upgrade_page(pagenumb):
 	update_upgrade_page()
+	current_upgrade_page = pagenumb
+	
 	exp_upgrades.visible = true
 
 func _on_upgrades_clear_button_pressed():
@@ -4581,22 +4704,18 @@ func _on_exp_upgrades_visibility_changed():
 	update_upgrade_page()
 
 func _on_exp_page_button_next_pressed():
-	if upgrade_page_1.visible == false:
-		upgrade_page_1.visible = true
-		upgrade_page_2.visible = false
-	elif upgrade_page_1.visible == true:
-		upgrade_page_1.visible = false
-		upgrade_page_2.visible = true
+	if current_upgrade_page < max_upgrade_page:
+		current_upgrade_page += 1
+	else:
+		current_upgrade_page = 1
 	
 	update_upgrade_page()
 
 func _on_exp_page_button_prev_pressed():
-	if upgrade_page_1.visible == false:
-		upgrade_page_1.visible = true
-		upgrade_page_2.visible = false
-	elif upgrade_page_1.visible == true:
-		upgrade_page_1.visible = false
-		upgrade_page_2.visible = true
+	if current_upgrade_page > 1:
+		current_upgrade_page -= 1
+	else:
+		current_upgrade_page = max_upgrade_page
 		
 	update_upgrade_page()
 		
@@ -4619,7 +4738,12 @@ func update_upgrade_page():
 	update_sanity_upgrades()
 	update_reputation_upgrades()
 	update_excitement_upgrades()
-
+	
+	update_luck_upgrades()
+	update_income_upgrades()
+	update_deflation_upgrades()
+	update_charge_upgrades()
+	
 #LEV UPGRADES
 @onready var leverage_upgrade_title = $ProfileScreen/ExpUpgrades/UpgradePage1/LeverageUpgrade/LeverageUpgradeTitle
 @onready var leverage_upgrade_desc = $ProfileScreen/ExpUpgrades/UpgradePage1/LeverageUpgrade/LeverageUpgradeDesc
@@ -4644,9 +4768,9 @@ func update_leverage_upgrades():
 	if leverage_level == 0:
 		leverage_upgrade_required_sp = 1
 	elif leverage_level == 1:
-		leverage_upgrade_required_sp = 2
+		leverage_upgrade_required_sp = 3
 	else:
-		leverage_upgrade_required_sp = leverage_level * (leverage_level)
+		leverage_upgrade_required_sp = leverage_level * (leverage_level) * 2
 	
 	if leverage_level >= 5:
 		leverage_upgrade_button.disabled = true
@@ -4681,7 +4805,7 @@ func update_wishlist_upgrades():
 
 	wishlist_upgrade_desc.text = "CURRENT MAX WISHLISTS: " + str(max_stock_current)
 	
-	wishlist_upgrade_required_sp = 1 + (max_stock_current * 0.2)
+	wishlist_upgrade_required_sp = 1 + (max_stock_current)
 	
 	if max_stock_current >= max_stock_count:
 		wishlist_upgrade_button.disabled = true
@@ -4718,7 +4842,7 @@ func update_loanlimit_upgrades():
 
 	loan_upgrade_desc.text = "CURRENT LIMIT $" + str(format_number_big_with_k(loan_limit*loan_limit_mult))
 	
-	loan_upgrade_required_sp = loanlimit_lv * 2
+	loan_upgrade_required_sp = loanlimit_lv * 3
 	
 	if max_stock_current >= loanlimit_lv_max:
 		wishlist_upgrade_button.disabled = true
@@ -4948,6 +5072,240 @@ func _on_excitement_upgrade_button_pressed():
 
 
 
+
+@onready var luck_upgrade_button = $ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade/LuckUpgradeButton
+@onready var luck_upgrade_title = $ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade/LuckUpgradeTitle
+@onready var luck_upgrade_desc = $ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade/LuckUpgradeDesc
+@onready var luck_upgrade_cost = $ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade/LuckUpgradeCost
+var luck_upgrade_required_sp : int = 1
+
+var luck_lv = 1
+var luck_lv_max = 5
+
+func update_luck_upgrades():
+	luck_upgrade_title.text = "LUCK+ " + str(luck_lv) + "/" + str(luck_lv_max)
+
+	luck_upgrade_desc.text = "CURRENT LUCK: " + str(luck)
+	
+	luck_upgrade_required_sp = luck_lv * 3
+
+
+	if luck_lv >= luck_lv_max:
+		luck_upgrade_button.disabled = true
+		luck_upgrade_cost.text = "MAX"
+	else:
+		luck_upgrade_cost.text = "COST: " + str(luck_upgrade_required_sp) + " SP"
+
+
+func _on_luck_upgrade_button_pressed():
+	if luck_upgrade_required_sp <= sp:
+		luck += 3
+		luck_lv += 1
+		sp -= luck_upgrade_required_sp
+		buy_sfx.play()
+	
+	else:
+		nobuy_sfx.play()
+
+	update_upgrade_page()
+	
+	
+	
+	
+@onready var income_upgrade_button = $ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade/IncomeUpgradeButton
+@onready var income_upgrade_title = $ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade/IncomeUpgradeTitle
+@onready var income_upgrade_desc = $ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade/IncomeUpgradeDesc
+@onready var income_upgrade_cost = $ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade/IncomeUpgradeCost
+var income_upgrade_required_sp : int = 1
+
+var income_lv = 1
+var income_lv_max = 10
+
+func update_income_upgrades():
+	income_upgrade_title.text = "INCOME+ " + str(income_lv) + "/" + str(income_lv_max)
+
+	income_upgrade_desc.text = "CURRENT INCOME: $" + str(format_number_big_with_k(income))
+	
+	income_upgrade_required_sp = income_lv * 2
+
+
+	if income_lv >= income_lv_max:
+		income_upgrade_button.disabled = true
+		income_upgrade_cost.text = "MAX"
+	else:
+		income_upgrade_cost.text = "COST: " + str(income_upgrade_required_sp) + " SP"
+
+
+func _on_income_upgrade_button_pressed():
+	if income_upgrade_required_sp <= sp:
+		income += 100
+		income_lv += 1
+		sp -= income_upgrade_required_sp
+		buy_sfx.play()
+	
+	else:
+		nobuy_sfx.play()
+
+	update_upgrade_page()
+
+
+
+
+
+@onready var deflation_upgrade_button = $ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade/DeflationUpgradeButton
+@onready var deflation_upgrade_title = $ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade/DeflationUpgradeTitle
+@onready var deflation_upgrade_desc = $ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade/DeflationUpgradeDesc
+@onready var deflation_upgrade_cost = $ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade/DeflationUpgradeCost
+var deflation_upgrade_required_sp : int = 1
+
+var deflation_lv = 1
+var deflation_lv_max = 10000
+
+func update_deflation_upgrades():
+	deflation_upgrade_title.text = "DEFLATE MARKET"
+
+	deflation_upgrade_desc.text = "LOWER INFLATION RATE BY 30%"
+	
+	deflation_upgrade_required_sp = 10
+
+
+	if deflation_lv >= deflation_lv_max:
+		deflation_upgrade_button.disabled = true
+		deflation_upgrade_cost.text = "MAX"
+	else:
+		deflation_upgrade_cost.text = "COST: " + str(deflation_upgrade_required_sp) + " SP"
+
+
+func _on_deflation_upgrade_button_pressed():
+	if deflation_upgrade_required_sp <= sp:
+		inflation *= 0.7
+		sp -= deflation_upgrade_required_sp
+		buy_sfx.play()
+	
+	else:
+		nobuy_sfx.play()
+
+	update_upgrade_page()
+	
+	
+
+@onready var charge_upgrade_button = $ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade/ChargeUpgradeButton
+@onready var charge_upgrade_title = $ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade/ChargeUpgradeTitle
+@onready var charge_upgrade_desc = $ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade/ChargeUpgradeDesc
+@onready var charge_upgrade_cost = $ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade/ChargeUpgradeCost
+var charge_upgrade_required_sp : int = 1
+
+var charge_lv = 1
+var charge_lv_max = 100000
+
+func update_charge_upgrades():
+	charge_upgrade_title.text = "FULL CHARGE COUNT+1"
+
+	charge_upgrade_desc.text = "REMAINING FULL CHARGE: " + str(remaining_full_charge_count)
+	
+	charge_upgrade_required_sp = charge_lv * 5
+
+
+	if charge_lv >= charge_lv_max:
+		charge_upgrade_button.disabled = true
+		charge_upgrade_cost.text = "MAX"
+	else:
+		charge_upgrade_cost.text = "COST: " + str(charge_upgrade_required_sp) + " SP"
+
+
+func _on_charge_upgrade_button_pressed():
+	if charge_upgrade_required_sp <= sp:
+		remaining_full_charge_count += 1
+		sp -= charge_upgrade_required_sp
+		buy_sfx.play()
+	
+	else:
+		nobuy_sfx.play()
+
+	update_upgrade_page()
+
+########################
+### YEARLY OBJECTIVE ###
+########################
+
+@onready var objective_title = $TradeScreen/TradeAsset/ObjectiveTitle
+@onready var objective_text = $TradeScreen/TradeAsset/ObjectiveTitle/ObjectiveText
+
+var year_objective_amount = 0 :
+	set(value):
+		year_objective_amount = value
+		set_objective_text()
+		
+var year_objective_percent = 0
+var year_objective_reward = 0
+var year_objective_penalty = 0
+
+@onready var objective_text_profile = $ProfileScreen/Profile/ObjectiveTextProfile
+
+func set_objective_text():
+	if year_objective_amount == 0:
+		objective_text.text = "[right]NO OBJECTIVE"
+		objective_text_profile.text = "YEARLY OBJECTIVE: NO OBJECTIVE"
+	else:
+		if total_value - loaned_amount >= year_objective_amount:
+			
+			objective_text.text = "[right][color=green]$" + str(format_number_big_with_k(total_value - loaned_amount))+ " / $" + str(format_number_big_with_k(year_objective_amount))
+			objective_text_profile.text = "YEARLY OBJECTIVE: [color=green]$" + str(format_number_big_with_k(total_value - loaned_amount))+ " / $" + str(format_number_big_with_k(year_objective_amount))
+		else:
+			objective_text.text = "[right][color=firebrick]$" + str(format_number_big_with_k(total_value - loaned_amount))+ " / $" + str(format_number_big_with_k(year_objective_amount))
+			objective_text_profile.text ="YEARLY OBJECTIVE: [color=firebrick]$" + str(format_number_big_with_k(total_value - loaned_amount))+ " / $" + str(format_number_big_with_k(year_objective_amount))
+			
+func check_objective():
+	if year_objective_amount != 0:
+		if total_value - loaned_amount >= year_objective_amount:
+			sp += year_objective_reward + bonus_reward_mult
+			var message = "YOU HAVE SUCCESSFULLY REACHED THIS YEAR'S OBJECTIVE.\n\nYOU RECIEVED +" + str(year_objective_reward) + " SP AS A REWARD."
+			show_message("OBJECTIVE COMPLETE!", message, "TRADEBOT")
+			year_objective_amount  = 0
+			year_objective_percent = 0
+			year_objective_reward = 0
+			year_objective_penalty = 0
+			newday_animation.play("ScreenShake_Green")
+			levelup_success.play()
+		else:
+			if max_health >= year_objective_penalty:
+				max_health -= year_objective_penalty
+			else:
+				max_health = 1
+				
+			if max_sanity >= year_objective_penalty:
+				max_sanity -= year_objective_penalty
+			else:
+				max_sanity = 1
+			
+			if max_reputation >= year_objective_penalty:
+				max_reputation -= year_objective_penalty
+			else:
+				max_reputation = 1
+					
+			if max_excitement >= year_objective_penalty:
+				max_excitement -= year_objective_penalty
+			else:
+				max_excitement = 1
+				
+				
+			var message = "YOU HAVE FAILED ON REACHING THIS YEAR'S OBJECTIVE.\n\nALL MAX STATS ARE REDUCED BY [color=firebrick]" + str(year_objective_penalty) + "."
+			show_message("OBJECTIVE FAILED!", message, "TRADEBOT")
+			year_objective_amount  = 0
+			year_objective_percent = 0
+			year_objective_reward = 0
+			year_objective_penalty = 0
+			
+			newday_animation.play("ScreenShake")
+			levelup_fail.play()
+
+
+
+
+
+
+
+
 ###########################
 ### EXTRA SKILLS EVENTS ###
 ###########################
@@ -4984,6 +5342,13 @@ var consilience = false
 var time_slip_mult = 1
 
 var objective_mult = 1
+
+
+
+
+
+
+
 
 #####
 var profit_health_boost = 0
@@ -5144,8 +5509,16 @@ func extra_new_day_checker():
 	
 	
 	#GENERAL NOTIFICATION
+	
+	
+	
+	if just_time_slipped == true:
+		if today_month == 1 or today_month == 4 or today_month == 7 or today_month == 11:
+			if today_day == 1:
+				trigger_all_event_functions()
+				balance += net_income
 
-		#OWNED DUR UPDATE
+	#OWNED DUR UPDATE
 	if today_day == 30:
 		var index = 0
 		var current_stock : stock
@@ -5249,11 +5622,14 @@ func extra_new_day_checker():
 	if sixth_sense_enabled == true:
 		if today_day == 30:
 			
-			var chance = snapped((sanity / max_sanity) * 100, 1)
-			
+			#var chance = snapped((sanity / max_sanity) * 100, 1)
+			var chance = randi_range(50,70)
 			var current_stock : stock = all_stocks.pick_random()
 			if current_stock.my_data.has(str(current_stock.day + 30)) == true:
 				var gain = snapped(((current_stock.my_data[str(current_stock.day + 30)]["Close"] - current_stock.my_data[str(current_stock.day)]["Close"])/current_stock.my_data[str(current_stock.day + 30)]["Close"]) * 100, 5)
+				
+				if gain >= 20 or gain <= -20:
+					chance -20
 				
 				print("chance" + str(chance))
 				if chance > 75:
@@ -5270,19 +5646,19 @@ func extra_new_day_checker():
 				
 				var message
 				if gain >= 0:
-					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nYOU SENSE THAT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO GAIN AROUND [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM A VOICE IN YOUR HEAD, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH HOW FULL YOUR SANITY IS." 
-					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "THIS STOCK IS PREDICTED TO GAIN AROUND +" + str(gain) + "% THIS MONTH.\nPREDICTION ACCURACY IS AT " + str(chance) + "%.")
+					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO GAIN AROUND [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS." 
+					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "ORACLE PREDICTS THIS STOCK TO GAIN AROUND +" + str(gain) + "% THIS MONTH.\nNOTE THAT ORACLE CANNOT BE FULLY TRUSTED.")
 					
 				
 				else:
-					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nYOU SENSE THAT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO LOSE AROUND [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM A VOICE IN YOUR HEAD, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH HOW FULL YOUR SANITY IS." 
-					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "THIS STOCK IS PREDICTED TO LOSE AROUND " + str(gain) + "% THIS MONTH.\nPREDICTION ACCURACY IS AT " + str(chance) + "%.")
-				show_message("PATH OF THE ORACLE" , message, "A VOICE")
+					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO LOSE AROUND [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS." 
+					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "ORACLE PREDICTS THIS STOCK TO GAIN AROUND " + str(gain) + "% THIS MONTH.\nNOTE THAT ORACLE CANNOT BE FULLY TRUSTED.")
+				show_message("PATH OF THE ORACLE" , message, "THE ORACLE")
 
 				
 			else:
-				var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nYOU FEEL A LITTLE DULL THIS MONTH.\nYOU FAILED TO SENSE ANYTHING."
-				show_message("PATH OF THE ORACLE" , message, "A VOICE")
+				var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE SEEMS TO BE QUIET THIS MONTH.\nYOU FAILED TO RECIEVE ANY USEFUL INFORMATION."
+				show_message("PATH OF THE ORACLE" , message, "THE ORACLE")
 			
 			
 	#SPECIALIST
@@ -5358,13 +5734,15 @@ func extra_new_day_checker():
 					
 					var message
 					
-
-					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU EARNED [color=green] $" + str(format_number_big(gain)) + "[/color] AS DIVIDENDS FROM " + str(current_stock.full_name) + ". \nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "% A MONTH.\nDIVIDEND YIELD WILL SCALE WITH YOUR HOLDING PERIOD(" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK." 
-					current_stock.my_connected_button.add_tooltip_text("PATH OF STABILITY", "YOU HAVE GAINED +$" + str(format_number_big(gain)) + " AS DIVIDENDS THIS MONTH.\nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "%.")
-					
+					if current_stock.owned_dur > 0:
+						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU EARNED[color=green] $" + str(format_number_big(gain)) + "[/color] AS DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color]. \nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "% A MONTH.\nDIVIDEND YIELD SCALED WITH YOUR HOLDING PERIOD\n(" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK." 
+						current_stock.my_connected_button.add_tooltip_text("PATH OF STABILITY", "YOU HAVE GAINED +$" + str(format_number_big(gain)) + " AS DIVIDENDS THIS MONTH.\nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "%.")
+					else:
+						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU FAILED TO EARN DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color] DUE TO INSIGNIFICANT OWNERSHIP. \nAT LEAST A QUARTER OF YOUR TOTAL VALUE MUST BE INVESTED IN THE FOLLOWING STOCK TO RECIEVE DIVIDENDS." 
+						current_stock.my_connected_button.add_tooltip_text("PATH OF STABILITY", "YOU FAILED TO GAIN DIVIDENDS DUE TO INSIGNIFICANT OWNERSHIP.\nAT LEAST A QUARTER OF YOUR TOTAL VALUE MUST BE INVESTED IN THE FOLLOWING STOCK.")
 					balance += gain
 					
-					show_message("PATH OF STABILITY" , message, "ANALYSIS")
+					show_message("PATH OF STABILITY" , message, "TRADEBOT")
 
 				
 		
@@ -5373,8 +5751,8 @@ func extra_new_day_checker():
 				
 			
 			if message_counter < 1:
-				var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE SPECIALIST' SKILL EFFECT)\n\nYOU FAILED TO FORECAST STOCK PRICES, AS YOU ARE NOT OWNING ANY."
-				show_message("PATH OF THE SPECIALIST" , message, "ANALYSIS")
+				var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE STABILITY' SKILL EFFECT)\n\nYOU FAILED TO EARN ANY DIVIDENDS, DUE TO NOT OWNING ANY STOCKS."
+				show_message("PATH OF THE STABILITY" , message, "TRADEBOT")
 							
 				
 				
@@ -5503,6 +5881,11 @@ func _process(delta):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			trade_bg_msyncer.start(0.533)
+
+
+
+
+
 
 
 

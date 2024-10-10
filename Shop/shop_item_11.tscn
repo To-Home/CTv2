@@ -15,7 +15,7 @@ is_infinite = false
 texture = ExtResource("3_c8ip7")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30]SET UP OBJECTIVES[font_size=20]
+offset_right = 394.0
+text = "[font_size=30]ADJUST OBJECTIVE[font_size=20]
 
-[color=white]GAIN BONUSES FOR COMPLETING THEM
-[color=dark_gray](YOU MUST BE WITHOUT LOANS)"
+[color=white]DOUBLE OR HALF THIS YEARS TARGET NET WORTH."

@@ -199,6 +199,14 @@ class_name SaveLoader
 @export var profit_income_boost_month = 0
 @export var profit_income_boost_year = 0
 
+
+#OBJECTIVE
+
+@export var year_objective_amount = 0
+@export var year_objective_percent = 0
+@export var year_objective_reward = 0
+@export var year_objective_penalty = 0
+
 #UPGRADES
 
 @export var sp = 0
@@ -221,3 +229,17 @@ class_name SaveLoader
 
 @export var excitement_lv = 1
 @export var excitement_lv_max = 20
+
+
+
+@export var luck_lv = 1
+@export var luck_lv_max = 5
+
+@export var income_lv = 1
+@export var income_lv_max = 10
+
+@export var deflation_lv = 1
+@export var deflation_lv_max = 10000
+
+@export var charge_lv = 1
+@export var charge_lv_max = 100000

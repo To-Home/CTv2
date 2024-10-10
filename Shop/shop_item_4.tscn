@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_1vm8b"]
 [ext_resource type="Script" path="res://Shop/shop_item_4.gd" id="2_gosgb"]
-[ext_resource type="Texture2D" uid="uid://cwgwtf60ai0wo" path="res://Graphics/UI/shop/shop4.png" id="3_6jnh6"]
+[ext_resource type="Texture2D" uid="uid://630ehr0ybp7h" path="res://Graphics/UI/assets/Skillicon14_10.png" id="3_l0tv2"]
 
 [node name="ShopItem4" instance=ExtResource("1_1vm8b")]
 script = ExtResource("2_gosgb")
@@ -10,7 +10,7 @@ shop_id = 4
 original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
-texture = ExtResource("3_6jnh6")
+texture = ExtResource("3_l0tv2")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
 text = "[font_size=30][color=LIGHT_GREEN]BOOST EXCITEMENT[font_size=20]

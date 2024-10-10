@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c1rwmf1ob307b" path="res://Shop/ShopItem.tscn" id="1_x7aa5"]
 [ext_resource type="Script" path="res://Shop/shop_item_1.gd" id="2_vukjs"]
-[ext_resource type="Texture2D" uid="uid://cpvnmg412yyar" path="res://Graphics/UI/shop/shop1.png" id="3_j02na"]
+[ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="3_0fqs8"]
 
 [node name="ShopItem1" instance=ExtResource("1_x7aa5")]
 script = ExtResource("2_vukjs")
@@ -10,7 +10,7 @@ shop_id = 1
 original_price = 100
 
 [node name="ShopThumbnail" parent="." index="1"]
-texture = ExtResource("3_j02na")
+texture = ExtResource("3_0fqs8")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
 text = "[font_size=30][color=LIGHT_GREEN]BOOST HEALTH[font_size=20]

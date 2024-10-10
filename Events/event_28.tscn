@@ -37,7 +37,12 @@ offset_bottom = 168.0
 offset_left = 25.0
 offset_top = 16.0
 offset_right = 415.0
-offset_bottom = 148.0
+offset_bottom = 191.0
+
+[node name="Skill_tooltip_label3" parent="ChoicePanel/TextureRect/ChoiceRight/SkillTooltip3" index="0"]
+offset_left = 42.0
+offset_right = 392.0
+offset_bottom = 172.0
 
 [node name="spinbox" type="Control" parent="ChoicePanel/TextureRect" index="9"]
 layout_mode = 3

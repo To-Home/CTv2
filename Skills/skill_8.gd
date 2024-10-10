@@ -4,7 +4,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "IMMEDIATELY GAIN [color=green]+$" + str(main_screen.today_age*main_screen.today_age*main_screen.today_age) + "\n\n[/color](AMOUNT SCALED WITH AGE)"
+	description = "IMMEDIATELY GAIN [color=green]+$" + str(main_screen.today_age*main_screen.today_age*main_screen.today_age/2) + "\n\n[/color](AMOUNT SCALED WITH AGE)"
 
 func setup_desc_for_load():
 	description = "IMMEDIATELY GAIN CASH BASED ON AGE. \n\n(AMOUNT HAS SCALED WITH AGE)"
@@ -22,4 +22,4 @@ func check() -> bool:
 		
 		
 func skill_effect():
-	main_screen.balance += (main_screen.today_age*main_screen.today_age*main_screen.today_age)
+	main_screen.balance += (main_screen.today_age*main_screen.today_age*main_screen.today_age)/2

@@ -4,7 +4,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "RANDOMLY FORECAST STOCK PRICES. ACCURACY SCALES WITH SANITY."
+	description = "GET PRICE PREDICTIONS FROM THE ORACLE. ITS TIPS ARE `MOSTLY' CORRECT."
 
 
 

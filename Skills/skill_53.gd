@@ -4,7 +4,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "OBJECTIVE REWARDS ARE DOUBLED"
+	description = "GAIN ONE MORE SP AS OBJECTIVE REWARDS"
 
 func setup_desc_for_load():
 	setup_desc()

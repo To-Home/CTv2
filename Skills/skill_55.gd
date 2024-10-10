@@ -4,7 +4,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "OBJECTIVE REWARDS ARE QUADRUPLED"
+	description = "GAIN TEN EXTRA SP FOR OBJECTIVE REWARDS"
 
 func setup_desc_for_load():
 	setup_desc()
@@ -22,5 +22,5 @@ func check() -> bool:
 		
 		
 func skill_effect():
-	main_screen.bonus_reward_mult += 1
+	main_screen.bonus_reward_mult += 10
 

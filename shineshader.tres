@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dclokirki2r81"]
+
+[ext_resource type="Shader" path="res://shine.gdshader" id="1_aq1du"]
+
+[resource]
+shader = ExtResource("1_aq1du")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.2
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 36.0
+shader_parameter/Distortion = 2.0
+shader_parameter/Speed = 0.8
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 1.0

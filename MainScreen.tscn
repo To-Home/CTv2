@@ -1,4 +1,4 @@
-[gd_scene load_steps=261 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=289 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -46,8 +46,12 @@
 [ext_resource type="Texture2D" uid="uid://n8tw0lyetlfa" path="res://Graphics/UI/popup/popCross3.png" id="25_qbwgx"]
 [ext_resource type="Texture2D" uid="uid://bdhetfhrgwipd" path="res://Graphics/UI/FRAMES/Sprite-0007.png" id="25_xpcad"]
 [ext_resource type="Texture2D" uid="uid://c5eryerl8tuss" path="res://Graphics/UI/FRAMES/Sprite-0009.png" id="26_c0egn"]
+[ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="28_nrjhp"]
 [ext_resource type="PackedScene" uid="uid://cs4jrd4avipx7" path="res://animated_text_label.tscn" id="29_kjsqc"]
+[ext_resource type="Texture2D" uid="uid://bokn20dumt08d" path="res://Graphics/UI/assets/asset3.png" id="32_3oa7e"]
 [ext_resource type="Texture2D" uid="uid://bd2fb1omu0rys" path="res://Graphics/UI/FRAMES/tooltip.png" id="32_qfs8a"]
+[ext_resource type="Texture2D" uid="uid://5o0yym6uflio" path="res://Graphics/UI/assets/asset2.png" id="33_nmvsn"]
+[ext_resource type="Texture2D" uid="uid://barba4bgdbgbp" path="res://Graphics/UI/assets/asset4.png" id="34_6mrm6"]
 [ext_resource type="AudioStream" uid="uid://dirvkugg7k8am" path="res://SFX/music/RoccoW - Funk Modulator.mp3" id="35_fmfaw"]
 [ext_resource type="Texture2D" uid="uid://b0yrc3qqgssdp" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="36_r8no7"]
 [ext_resource type="Texture2D" uid="uid://ddx7ur3qls4wr" path="res://Graphics/UI/Buttons/SellTint.png" id="37_0flji"]
@@ -55,24 +59,37 @@
 [ext_resource type="Texture2D" uid="uid://dfmjulgn6ys3a" path="res://Graphics/UI/Buttons/spinbox.png" id="37_c3sns"]
 [ext_resource type="Texture2D" uid="uid://clidhdds2d3ke" path="res://Graphics/UI/Buttons/BuyTint.png" id="37_kd1uq"]
 [ext_resource type="Texture2D" uid="uid://ddp70t3neqyir" path="res://Graphics/UI/FRAMES/asset_frame.png" id="37_rbono"]
+[ext_resource type="Texture2D" uid="uid://yrkpcgii3smf" path="res://Graphics/UI/Buttons/nextpage.png" id="38_52nnf"]
 [ext_resource type="Material" uid="uid://x76k2xhh15df" path="res://Shaders/mail_shader.tres" id="38_e5h2u"]
 [ext_resource type="Texture2D" uid="uid://cp4ikkds2qbn6" path="res://Graphics/UI/FRAMES/wishlist_frame.png" id="38_jhm82"]
 [ext_resource type="Texture2D" uid="uid://c8mm15ii541xr" path="res://Graphics/UI/FRAMES/Sprite-0008.png" id="38_jt0aj"]
 [ext_resource type="Texture2D" uid="uid://clfeqw1f72qi7" path="res://Graphics/UI/FRAMES/mystocks_frame.png" id="39_8vhmd"]
 [ext_resource type="Texture2D" uid="uid://c8cpea648oyd8" path="res://Graphics/UI/mail/mailcount1.png" id="39_fmyxu"]
+[ext_resource type="Texture2D" uid="uid://cgww4xf2a4qdx" path="res://Graphics/UI/Buttons/nextpage2.png" id="39_h0c06"]
 [ext_resource type="Texture2D" uid="uid://cvb2xhip2ibps" path="res://Graphics/UI/Buttons/SpinTint.png" id="40_7j70e"]
 [ext_resource type="Texture2D" uid="uid://cvfh675u8xcr2" path="res://Graphics/UI/Buttons/spinbox_red.png" id="40_lt0dv"]
+[ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="40_v0eht"]
 [ext_resource type="Script" path="res://MailClosed.gd" id="40_vbx6u"]
 [ext_resource type="Texture2D" uid="uid://cadkjj63nce8u" path="res://Graphics/UI/mail/Mail2.png" id="41_204b3"]
+[ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="41_l1plv"]
+[ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="42_33bcl"]
 [ext_resource type="Texture2D" uid="uid://ca0vptxqbimmd" path="res://Graphics/UI/Buttons/SpinTintRed.png" id="42_y4ori"]
 [ext_resource type="Texture2D" uid="uid://ckxnqi66k4ymo" path="res://Graphics/UI/gameover/gameover.png" id="43_7ifh6"]
 [ext_resource type="Texture2D" uid="uid://is5kr64bhcb3" path="res://Graphics/UI/Buttons/MaxTint.png" id="43_8avw7"]
+[ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="43_iancr"]
 [ext_resource type="Texture2D" uid="uid://bk0msspdwflm1" path="res://Graphics/UI/Buttons/MaxTintRed.png" id="44_8u8b2"]
+[ext_resource type="Texture2D" uid="uid://conf58xbgyvt4" path="res://Graphics/UI/upgrade/lev.png" id="44_mvi51"]
 [ext_resource type="Texture2D" uid="uid://dvt1lmrd86nqf" path="res://Graphics/UI/Buttons/gameover_buttons.png" id="44_saaua"]
+[ext_resource type="Texture2D" uid="uid://cxbvqyi1ygofo" path="res://Graphics/UI/upgrade/wishlist.png" id="47_1byud"]
+[ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="48_j0dsm"]
+[ext_resource type="Texture2D" uid="uid://d1wn6cnv6jsds" path="res://Graphics/UI/upgrade/reroll.png" id="49_su0r0"]
+[ext_resource type="Texture2D" uid="uid://13w7apyxkges" path="res://Graphics/UI/upgrade/luckup.png" id="50_1wfns"]
 [ext_resource type="Texture2D" uid="uid://cmpy02std7x54" path="res://Graphics/UI/Buttons/x1button1.png" id="50_7evp7"]
 [ext_resource type="Texture2D" uid="uid://mtmdt0i2tsmn" path="res://Graphics/UI/Buttons/x1button2.png" id="51_6un3i"]
 [ext_resource type="Texture2D" uid="uid://tswkxrxbqqwe" path="res://Graphics/UI/skills/levelupBar1.png" id="51_sp3to"]
+[ext_resource type="Texture2D" uid="uid://6i3bt5j06mpc" path="res://Graphics/UI/upgrade/income.png" id="51_uxyj6"]
 [ext_resource type="Texture2D" uid="uid://c3ri7hvnymhg3" path="res://Graphics/UI/skills/levelupBar3.png" id="52_ay4u1"]
+[ext_resource type="Texture2D" uid="uid://clehqaptn17a3" path="res://Graphics/UI/upgrade/deflate.png" id="52_c0y6n"]
 [ext_resource type="Texture2D" uid="uid://brcs5o0jslkyv" path="res://Graphics/UI/Buttons/x1button3.png" id="52_ujygi"]
 [ext_resource type="Texture2D" uid="uid://dp532qxipknl3" path="res://Graphics/UI/skills/levelupButton1.png" id="53_3cyat"]
 [ext_resource type="Texture2D" uid="uid://caktwkqp03nnp" path="res://Graphics/UI/skills/Sprite-0003.png" id="53_i7dov"]
@@ -115,6 +132,7 @@
 [ext_resource type="Texture2D" uid="uid://bsksghy2o4lne" path="res://Graphics/UI/Buttons/zoomout2.png" id="86_5r38i"]
 [ext_resource type="Texture2D" uid="uid://bpqc42a3ucx4t" path="res://Graphics/UI/Buttons/REROLL3.png" id="86_u52dy"]
 [ext_resource type="Texture2D" uid="uid://dawf5ej2ggjdw" path="res://Graphics/UI/Buttons/zoomout3.png" id="87_tbd5g"]
+[ext_resource type="Shader" path="res://shine.gdshader" id="94_7l6ec"]
 [ext_resource type="Texture2D" uid="uid://b2bdnvxqyv53d" path="res://Graphics/UI/popup/tootip_base.png" id="98_j6cyx"]
 [ext_resource type="Texture2D" uid="uid://dyy0ox5ntb7rt" path="res://Graphics/UI/mail/message.png" id="100_1p6n6"]
 [ext_resource type="Script" path="res://MessageImage.gd" id="101_b8bcf"]
@@ -150,6 +168,25 @@
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="135_emq4l"]
 [ext_resource type="AudioStream" uid="uid://d3uagh84s66p5" path="res://SFX/s2/blip7.wav" id="137_4c02n"]
 [ext_resource type="Texture2D" uid="uid://djm0sdaywm6il" path="res://Graphics/UI/Buttons/leverage_button.png" id="140_47qh3"]
+[ext_resource type="Texture2D" uid="uid://d3d85la5x5hrk" path="res://Graphics/UI/popup/tootip_small.png" id="150_lu17b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
+texture = ExtResource("60_wwkoa")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpdld"]
+texture = ExtResource("61_bxumg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ollm5"]
+texture = ExtResource("62_kfg80")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hehfn"]
+texture = ExtResource("63_an17j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pat6"]
+texture = ExtResource("64_eu4rg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knx6x"]
+texture = ExtResource("65_0egg1")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wdk6"]
 texture = ExtResource("15_1u7dg")
@@ -160,6 +197,19 @@ texture = ExtResource("16_6mjwv")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5vn0"]
 texture = ExtResource("17_cja4d")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3agw"]
+shader = ExtResource("94_7l6ec")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.2
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 36.0
+shader_parameter/Distortion = 2.0
+shader_parameter/Speed = 0.8
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 1.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4w5kq"]
 texture = ExtResource("9_sihxs")
 
@@ -168,6 +218,37 @@ texture = ExtResource("9_vm81u")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kkkt6"]
 texture = ExtResource("10_cfq30")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x2stt"]
+shader = ExtResource("94_7l6ec")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.2
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 36.0
+shader_parameter/Distortion = 2.0
+shader_parameter/Speed = 0.8
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w8vtq"]
+texture = ExtResource("38_52nnf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yy18s"]
+texture = ExtResource("39_h0c06")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4tfh8"]
+texture = ExtResource("40_v0eht")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pjg7"]
+texture = ExtResource("41_l1plv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2dmf2"]
+texture = ExtResource("42_33bcl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r4eoo"]
+texture = ExtResource("43_iancr")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fmtg3"]
 texture = ExtResource("105_p3rsk")
@@ -497,24 +578,6 @@ texture = ExtResource("16_6mjwv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kop8n"]
 texture = ExtResource("17_cja4d")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
-texture = ExtResource("60_wwkoa")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpdld"]
-texture = ExtResource("61_bxumg")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ollm5"]
-texture = ExtResource("62_kfg80")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hehfn"]
-texture = ExtResource("63_an17j")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pat6"]
-texture = ExtResource("64_eu4rg")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knx6x"]
-texture = ExtResource("65_0egg1")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1c151"]
 texture = ExtResource("70_0kdhi")
@@ -1678,11 +1741,78 @@ tracks/2/keys = {
 "values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
 }
 
+[sub_resource type="Animation" id="Animation_k6q0c"]
+resource_name = "SceneSwap_timeslip"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BLACK:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3.6, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProfileScreen/BLACK/tempText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 3.3, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.3, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/ColorRect:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.6, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"newphase_sound"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
 _data = {
 "NewBar": SubResource("Animation_8csj3"),
 "RESET": SubResource("Animation_fxsb1"),
 "SceneSwap_2": SubResource("Animation_vw0wv"),
+"SceneSwap_timeslip": SubResource("Animation_k6q0c"),
 "ScreenShake": SubResource("Animation_1bs36"),
 "ScreenShake_Green": SubResource("Animation_x2atw"),
 "ScreenShake_Green_2": SubResource("Animation_vs2ii"),
@@ -1973,9 +2103,9 @@ _data = {
 [node name="MainScreen" type="Node2D"]
 script = ExtResource("1_bdwb2")
 love_thumbnail = ExtResource("2_18aan")
-job_thumbnail = ExtResource("3_0wesh")
-home_thumbnail = ExtResource("4_gmt2m")
-car_thumbnail = ExtResource("18_3y77q")
+job_thumbnail = ExtResource("32_3oa7e")
+home_thumbnail = ExtResource("33_nmvsn")
+car_thumbnail = ExtResource("34_6mrm6")
 
 [node name="hoverScript" type="Node2D" parent="."]
 
@@ -2004,6 +2134,37 @@ offset_top = 80.0
 offset_right = 769.0
 offset_bottom = 364.0
 texture = ExtResource("26_c0egn")
+
+[node name="DownBar" type="Control" parent="ProfileScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackToHomeButton2" type="Button" parent="ProfileScreen/DownBar"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 120.0
+offset_top = 667.0
+offset_right = 168.0
+offset_bottom = 715.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_jn7d8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qpdld")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ollm5")
+
+[node name="SettingsButton2" type="Button" parent="ProfileScreen/DownBar"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 178.0
+offset_top = 668.0
+offset_right = 226.0
+offset_bottom = 716.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
 
 [node name="Profile" type="Control" parent="ProfileScreen"]
 layout_mode = 3
@@ -2042,7 +2203,7 @@ offset_bottom = 81.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 40
-text = "CASH: $10000"
+text = "BALANCE: $10000"
 fit_content = true
 autowrap_mode = 0
 script = ExtResource("59_0kbjv")
@@ -2051,16 +2212,28 @@ max_font_size = 40
 [node name="NetIncomeText" type="RichTextLabel" parent="ProfileScreen/Profile"]
 layout_mode = 0
 offset_left = 229.0
-offset_top = 83.0
+offset_top = 85.0
 offset_right = 503.0
-offset_bottom = 137.0
+offset_bottom = 139.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
-theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "NET INCOME: $1000"
+text = "INCOME: $1000"
+
+[node name="ObjectiveTextProfile" type="RichTextLabel" parent="ProfileScreen/Profile"]
+offset_left = 229.0
+offset_top = 106.0
+offset_right = 633.0
+offset_bottom = 160.0
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "YEARLY OBJECTIVE: $929.3K / $290.3K"
 
 [node name="IncomeText" type="RichTextLabel" parent="ProfileScreen/Profile"]
+visible = false
 layout_mode = 0
 offset_left = 359.0
 offset_top = 84.0
@@ -2588,7 +2761,7 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "[center]HEALTH"
+text = "[center]STATS"
 
 [node name="LoveThumbnail" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
 z_index = -1
@@ -2596,6 +2769,15 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
+texture = ExtResource("2_18aan")
+
+[node name="LoveThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
+z_index = -1
+texture_filter = 1
+material = SubResource("ShaderMaterial_x3agw")
+offset_left = 1.0
+offset_right = 143.0
+offset_bottom = 145.0
 texture = ExtResource("2_18aan")
 
 [node name="LoveButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
@@ -2621,7 +2803,7 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.545623, 0.821538, 3.85046e-07, 1)
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "[center]SANITY"
+text = "[center]TRADING"
 
 [node name="JobThumbnail" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
 z_index = -1
@@ -2629,7 +2811,15 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
-texture = ExtResource("3_0wesh")
+texture = ExtResource("32_3oa7e")
+
+[node name="JobThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
+z_index = -1
+texture_filter = 1
+material = SubResource("ShaderMaterial_x2stt")
+offset_right = 144.0
+offset_bottom = 144.0
+texture = ExtResource("32_3oa7e")
 
 [node name="JobButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
 modulate = Color(0.545623, 0.821538, 3.85046e-07, 1)
@@ -2654,7 +2844,7 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(1, 0.356863, 0.231373, 1)
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "[center]REPUT."
+text = "[center]MISC."
 
 [node name="HomeThumbnail" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
 z_index = -1
@@ -2662,7 +2852,15 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
-texture = ExtResource("4_gmt2m")
+texture = ExtResource("33_nmvsn")
+
+[node name="HomeThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
+z_index = -1
+texture_filter = 1
+material = ExtResource("28_nrjhp")
+offset_right = 144.0
+offset_bottom = 144.0
+texture = ExtResource("33_nmvsn")
 
 [node name="HomeButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
 modulate = Color(1, 0.356863, 0.231373, 1)
@@ -2682,12 +2880,13 @@ layout_mode = 2
 layout_mode = 0
 offset_top = 155.0
 offset_right = 160.0
-offset_bottom = 213.0
+offset_bottom = 259.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.741176, 0.207843, 0.615686, 1)
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "[center]EXCITE."
+text = "[center]LOCKED
+IN DEMO"
 
 [node name="CarThumbnail" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/CarFrame"]
 z_index = -1
@@ -2695,7 +2894,7 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
-texture = ExtResource("18_3y77q")
+texture = ExtResource("34_6mrm6")
 
 [node name="CarButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/CarFrame"]
 modulate = Color(0.741176, 0.207843, 0.615686, 1)
@@ -2703,20 +2902,21 @@ layout_mode = 0
 offset_right = 160.0
 offset_bottom = 145.0
 focus_mode = 0
+mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_4w5kq")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3m86f")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kkkt6")
 
-[node name="AssetsTitle2" type="RichTextLabel" parent="ProfileScreen/Assets"]
+[node name="SPCurrentText" type="RichTextLabel" parent="ProfileScreen/Assets"]
 layout_mode = 0
-offset_left = 75.5557
+offset_left = 71.1111
 offset_top = -2.22223
-offset_right = 365.556
+offset_right = 361.111
 offset_bottom = 38.7778
 theme = ExtResource("15_n4605")
-theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
-text = "[right]SP : 100"
+text = "[right][color=firebrick]SP : 0"
 
 [node name="Events" type="Control" parent="ProfileScreen"]
 layout_mode = 3
@@ -2745,6 +2945,7 @@ offset_right = 39.0
 offset_bottom = 81.0
 
 [node name="EventHolder" type="TextureRect" parent="ProfileScreen/Events"]
+visible = false
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 offset_left = 342.222
@@ -2800,6 +3001,7 @@ theme_override_constants/v_separation = 10
 columns = 7
 
 [node name="NewEventButton" type="Button" parent="ProfileScreen/Events/EventsThumbnailContainer"]
+visible = false
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 tooltip_text = "Hope for something interesting to happen..."
@@ -2901,23 +3103,28 @@ offset_bottom = 289.0
 [node name="ExpPageButtonNext" type="Button" parent="ProfileScreen/ExpUpgrades/ExpPageButton"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 167.0
-offset_right = 199.0
+offset_left = 175.0
+offset_right = 207.0
 offset_bottom = 32.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
-text = ">"
+theme_override_styles/normal = SubResource("StyleBoxTexture_w8vtq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yy18s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4tfh8")
 
 [node name="ExpPageButtonPrev" type="Button" parent="ProfileScreen/ExpUpgrades/ExpPageButton"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 128.0
-offset_right = 160.0
+offset_left = 127.0
+offset_right = 159.0
 offset_bottom = 32.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
-text = "<"
+theme_override_styles/normal = SubResource("StyleBoxTexture_8pjg7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2dmf2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_r4eoo")
 
 [node name="UpgradePage1" type="Control" parent="ProfileScreen/ExpUpgrades"]
-visible = false
 anchors_preset = 0
 offset_left = 129.0
 offset_top = 254.0
@@ -2937,7 +3144,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 58.0
 offset_bottom = 58.0
-texture = ExtResource("104_rvf03")
+texture = ExtResource("44_mvi51")
 
 [node name="LeverageUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage1/LeverageUpgrade"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -2994,7 +3201,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 58.0
 offset_bottom = 58.0
-texture = ExtResource("104_rvf03")
+texture = ExtResource("47_1byud")
 
 [node name="WishlistUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage1/WishlistUpgrade"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -3051,7 +3258,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 58.0
 offset_bottom = 58.0
-texture = ExtResource("104_rvf03")
+texture = ExtResource("48_j0dsm")
 
 [node name="LoanUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage1/LoanUpgrade"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -3108,7 +3315,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 58.0
 offset_bottom = 58.0
-texture = ExtResource("104_rvf03")
+texture = ExtResource("49_su0r0")
 
 [node name="RerollUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage1/RerollUpgrade"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -3152,6 +3359,7 @@ theme_override_font_sizes/normal_font_size = 15
 text = "COST: 1 SP"
 
 [node name="UpgradePage2" type="Control" parent="ProfileScreen/ExpUpgrades"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 129.0
@@ -3385,6 +3593,242 @@ offset_bottom = 90.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 15
 text = "COST: 1 SP"
+
+[node name="UpgradePage3" type="Control" parent="ProfileScreen/ExpUpgrades"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 254.0
+offset_right = 169.0
+offset_bottom = 294.0
+
+[node name="LuckUpgrade" type="Control" parent="ProfileScreen/ExpUpgrades/UpgradePage3"]
+anchors_preset = 0
+offset_left = -96.0
+offset_top = -167.0
+offset_right = -56.0
+offset_bottom = -127.0
+
+[node name="UpgradeIcon" type="TextureRect" parent="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 58.0
+texture = ExtResource("50_1wfns")
+
+[node name="LuckUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 136.0
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fmtg3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4ehay")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4su8r")
+
+[node name="LuckUpgradeTitle" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 5.0
+offset_right = 286.0
+offset_bottom = 65.0
+theme = ExtResource("15_n4605")
+text = "LUCK+ 1/5"
+
+[node name="LuckUpgradeDesc" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade"]
+modulate = Color(1, 1, 1, 0.482353)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 32.0
+offset_right = 288.0
+offset_bottom = 73.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "CURRENT LUCK: 10"
+
+[node name="LuckUpgradeCost" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 49.0
+offset_right = 288.0
+offset_bottom = 90.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "COST: 1 SP"
+
+[node name="IncomeUpgrade" type="Control" parent="ProfileScreen/ExpUpgrades/UpgradePage3"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -96.0
+offset_top = -80.0
+offset_right = -56.0
+offset_bottom = -40.0
+
+[node name="UpgradeIcon" type="TextureRect" parent="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 58.0
+texture = ExtResource("51_uxyj6")
+
+[node name="IncomeUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 136.0
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fmtg3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4ehay")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4su8r")
+
+[node name="IncomeUpgradeTitle" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 5.0
+offset_right = 286.0
+offset_bottom = 65.0
+theme = ExtResource("15_n4605")
+text = "INCOME+ 1/5"
+
+[node name="IncomeUpgradeDesc" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade"]
+modulate = Color(1, 1, 1, 0.482353)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 32.0
+offset_right = 288.0
+offset_bottom = 73.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "QUARTERLY INCOME: $329"
+
+[node name="IncomeUpgradeCost" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 49.0
+offset_right = 288.0
+offset_bottom = 90.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "COST: 1 SP"
+
+[node name="DeflationUpgrade" type="Control" parent="ProfileScreen/ExpUpgrades/UpgradePage3"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 179.0
+offset_top = -167.0
+offset_right = 219.0
+offset_bottom = -127.0
+
+[node name="UpgradeIcon" type="TextureRect" parent="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 58.0
+texture = ExtResource("52_c0y6n")
+
+[node name="DeflationUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 136.0
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fmtg3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4ehay")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4su8r")
+
+[node name="DeflationUpgradeTitle" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 5.0
+offset_right = 286.0
+offset_bottom = 65.0
+theme = ExtResource("15_n4605")
+text = "DEFLATE MARKET"
+
+[node name="DeflationUpgradeDesc" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade"]
+modulate = Color(1, 1, 1, 0.482353)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 32.0
+offset_right = 288.0
+offset_bottom = 73.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "LOWER INFLATION RATE BY 30%"
+
+[node name="DeflationUpgradeCost" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 49.0
+offset_right = 288.0
+offset_bottom = 90.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "COST: 5 SP"
+
+[node name="ChargeUpgrade" type="Control" parent="ProfileScreen/ExpUpgrades/UpgradePage3"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 179.0
+offset_top = -80.0
+offset_right = 219.0
+offset_bottom = -40.0
+
+[node name="UpgradeIcon" type="TextureRect" parent="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 58.0
+texture = ExtResource("104_rvf03")
+
+[node name="ChargeUpgradeButton" type="Button" parent="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 136.0
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fmtg3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4ehay")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4su8r")
+
+[node name="ChargeUpgradeTitle" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 5.0
+offset_right = 286.0
+offset_bottom = 65.0
+theme = ExtResource("15_n4605")
+text = "FULL CHARGE COUNT+1"
+
+[node name="ChargeUpgradeDesc" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade"]
+modulate = Color(1, 1, 1, 0.482353)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 32.0
+offset_right = 288.0
+offset_bottom = 73.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "REMAINING FULL CHARGE: 1"
+
+[node name="ChargeUpgradeCost" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 49.0
+offset_right = 288.0
+offset_bottom = 90.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 15
+text = "COST: 10 SP"
 
 [node name="ButtonCoverer" type="Button" parent="ProfileScreen"]
 visible = false
@@ -3895,6 +4339,7 @@ text = "[center] FOR THE PAST QUARTER, YOU EARNED
 ASIDE FROM STOCKS, YOU SPENT TIME TRAINING YOUR STATS."
 
 [node name="SelectEventChoice1" type="Button" parent="ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox"]
+visible = false
 layout_mode = 0
 offset_left = 183.0
 offset_top = 222.0
@@ -3905,15 +4350,14 @@ theme = ExtResource("15_n4605")
 text = "OK"
 
 [node name="SelectEventChoice2" type="Button" parent="ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox"]
-visible = false
 layout_mode = 0
-offset_left = 54.0
-offset_top = 209.0
-offset_right = 548.0
-offset_bottom = 237.0
+offset_left = 183.0
+offset_top = 223.0
+offset_right = 417.0
+offset_bottom = 262.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
-text = "IMPROVING INCOME"
+text = "OK"
 
 [node name="SelectEventChoice3" type="Button" parent="ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox"]
 visible = false
@@ -4100,6 +4544,39 @@ offset_bottom = -78.0
 theme_override_fonts/normal_font = ExtResource("4_rigkg")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
+
+[node name="DownBar" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 375.0
+offset_top = 963.0
+offset_right = 415.0
+offset_bottom = 1003.0
+
+[node name="BackToHomeButton" type="Button" parent="TradeScreen/DownBar"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = -239.0
+offset_top = -279.0
+offset_right = -191.0
+offset_bottom = -231.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_jn7d8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qpdld")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ollm5")
+
+[node name="SettingsButton" type="Button" parent="TradeScreen/DownBar"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = -181.0
+offset_top = -278.0
+offset_right = -133.0
+offset_bottom = -230.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
 
 [node name="ChartScreen" type="TextureRect" parent="TradeScreen"]
 visible = false
@@ -4428,68 +4905,11 @@ visible = false
 layout_mode = 0
 offset_right = 168.0
 offset_bottom = 50.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_w5qps")
 theme_override_styles/hover = SubResource("StyleBoxTexture_x4o8c")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kop8n")
-
-[node name="DownBar" type="Control" parent="TradeScreen"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 375.0
-offset_top = 963.0
-offset_right = 415.0
-offset_bottom = 1003.0
-
-[node name="BackToHomeButton" type="Button" parent="TradeScreen/DownBar"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 0
-offset_left = -239.0
-offset_top = -279.0
-offset_right = -191.0
-offset_bottom = -231.0
-focus_mode = 0
-theme = ExtResource("15_n4605")
-theme_override_styles/normal = SubResource("StyleBoxTexture_jn7d8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_qpdld")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ollm5")
-
-[node name="SettingsButton" type="Button" parent="TradeScreen/DownBar"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 0
-offset_left = -181.0
-offset_top = -278.0
-offset_right = -133.0
-offset_bottom = -230.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
-theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
-
-[node name="BackToHomeButton2" type="Button" parent="TradeScreen/DownBar"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 0
-offset_left = 1189.0
-offset_top = -279.0
-offset_right = 1237.0
-offset_bottom = -231.0
-focus_mode = 0
-theme = ExtResource("15_n4605")
-theme_override_styles/normal = SubResource("StyleBoxTexture_jn7d8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_qpdld")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ollm5")
-
-[node name="SettingsButton2" type="Button" parent="TradeScreen/DownBar"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 0
-offset_left = 1247.0
-offset_top = -278.0
-offset_right = 1295.0
-offset_bottom = -230.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
-theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
 
 [node name="Calendar" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -4788,13 +5208,24 @@ fill_mode = 3
 texture_under = ExtResource("52_ay4u1")
 texture_progress = ExtResource("51_sp3to")
 
-[node name="LevelUpButton" type="Button" parent="TradeScreen/LevelUp"]
+[node name="LevelupDummy" type="TextureRect" parent="TradeScreen/LevelUp"]
 visible = false
 layout_mode = 0
 offset_left = 202.0
 offset_top = -498.0
 offset_right = 308.0
 offset_bottom = -432.0
+mouse_filter = 2
+texture = ExtResource("53_3cyat")
+
+[node name="LevelUpButton" type="Button" parent="TradeScreen/LevelUp"]
+visible = false
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_left = 199.0
+offset_top = -500.0
+offset_right = 310.0
+offset_bottom = -431.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_uey7b")
@@ -4815,14 +5246,14 @@ layout_mode = 0
 offset_left = 14.0
 offset_top = 16.0
 offset_right = 307.0
-offset_bottom = 123.0
+offset_bottom = 136.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "LEVEL 5 [color=gray][font_size=20](EXP 32/1000)
 
-
-[font_size=15][color=darkgray]-YOU CAN EARN EXPERIENCE THROUGH MAKING PROFIT IN TRADES."
+[font_size=15][color=darkgray]YOU CAN EARN EXP THROUGH MAKING PROFIT IN TRADES.
+GAINED EXP SCALES WITH RETURN AMOUNT AND PERCENTAGE."
 
 [node name="BarsOnTrade" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -4970,9 +5401,9 @@ texture = ExtResource("37_rbono")
 clip_contents = false
 layout_mode = 0
 offset_left = 971.0
-offset_top = 314.0
+offset_top = 274.0
 offset_right = 1160.0
-offset_bottom = 369.0
+offset_bottom = 329.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.580392, 0.580392, 0.580392, 1)
 theme_override_font_sizes/normal_font_size = 18
@@ -5020,9 +5451,9 @@ text = "[right]$908,234,000,000"
 clip_contents = false
 layout_mode = 0
 offset_left = 1034.0
-offset_top = 258.0
+offset_top = 227.0
 offset_right = 1160.0
-offset_bottom = 301.0
+offset_bottom = 270.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.580392, 0.580392, 0.580392, 1)
 theme_override_font_sizes/normal_font_size = 18
@@ -5039,6 +5470,30 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "[right]$32,555"
+
+[node name="ObjectiveTitle" type="RichTextLabel" parent="TradeScreen/TradeAsset"]
+clip_contents = false
+layout_mode = 0
+offset_left = 971.0
+offset_top = 319.0
+offset_right = 1160.0
+offset_bottom = 374.0
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.580392, 0.580392, 0.580392, 1)
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[right]YEARLY OBJECTIVE"
+
+[node name="ObjectiveText" type="RichTextLabel" parent="TradeScreen/TradeAsset/ObjectiveTitle"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 22.0
+offset_right = 189.0
+offset_bottom = 52.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+text = "[right] $190.32K / $293.31K"
 
 [node name="Wishlist" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -5400,6 +5855,7 @@ custom_minimum_size = Vector2(192, 400)
 layout_mode = 0
 offset_right = 192.0
 offset_bottom = 400.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_y7v8o")
 theme_override_styles/hover = SubResource("StyleBoxTexture_s0ft7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_biyf7")
@@ -5410,6 +5866,7 @@ offset_left = 52.0
 offset_top = 36.0
 offset_right = 140.0
 offset_bottom = 124.0
+mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_b3pcq")
 
 [node name="SkillName1" type="RichTextLabel" parent="TradeScreen/ChooseSkill/TextureRect/SkillSelect1"]
@@ -5445,6 +5902,7 @@ layout_mode = 0
 offset_left = 255.0
 offset_right = 447.0
 offset_bottom = 400.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4jpl1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2hsw6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_h6vsw")
@@ -5455,6 +5913,7 @@ offset_left = 52.0
 offset_top = 36.0
 offset_right = 140.0
 offset_bottom = 124.0
+mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_b3pcq")
 
 [node name="SkillName2" type="RichTextLabel" parent="TradeScreen/ChooseSkill/TextureRect/SkillSelect2"]
@@ -5489,6 +5948,7 @@ layout_mode = 0
 offset_left = 508.0
 offset_right = 700.0
 offset_bottom = 400.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_wbla6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_itvf8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kl5hc")
@@ -5499,6 +5959,7 @@ offset_left = 52.0
 offset_top = 36.0
 offset_right = 140.0
 offset_bottom = 124.0
+mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_b3pcq")
 
 [node name="SkillName3" type="RichTextLabel" parent="TradeScreen/ChooseSkill/TextureRect/SkillSelect3"]
@@ -6206,9 +6667,6 @@ offset_left = 767.0
 offset_top = 163.0
 offset_right = 927.0
 offset_bottom = 191.0
-tooltip_text = "LEVERAGES WILL MULTIPLY YOUR RETURNS, BOTH POSITIVE AND NEGATIVE.
-
-LEVERAGES CANNOT BE CHANGED WHILE OWNING STOCKS."
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_colors/font_color = Color(0.862637, 0.862637, 0, 1)
@@ -6267,6 +6725,34 @@ focus_mode = 0
 theme = ExtResource("15_n4605")
 text = "LEVERAGE : 10x"
 
+[node name="LeverageTooltip" type="Control" parent="Leverage"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Leverage/LeverageTooltip"]
+layout_mode = 0
+offset_left = 682.0
+offset_top = 61.0
+offset_right = 1098.0
+offset_bottom = 182.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("150_lu17b")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Leverage/LeverageTooltip"]
+layout_mode = 0
+offset_left = 689.0
+offset_top = 67.0
+offset_right = 1007.0
+offset_bottom = 141.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "LEVERAGE MULTIPLIES YOUR RETURNS.
+
+LEVERAGE RATE CANNOT BE CHANGED WHILE ANY STOCKS ARE OWNED."
+
 [node name="AnimationPlayerFullLoop" type="AnimationPlayer" parent="."]
 autoplay = "loop_glow"
 libraries = {
@@ -6290,6 +6776,10 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [node name="SkillEffects" type="Node2D" parent="."]
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="mouse_entered" from="ProfileScreen/DownBar/BackToHomeButton2" to="hoverScript" method="_on_back_to_home_button_2_mouse_entered"]
+[connection signal="pressed" from="ProfileScreen/DownBar/BackToHomeButton2" to="." method="_on_back_to_home_button_pressed"]
+[connection signal="mouse_entered" from="ProfileScreen/DownBar/SettingsButton2" to="hoverScript" method="_on_settings_button_2_mouse_entered"]
+[connection signal="pressed" from="ProfileScreen/DownBar/SettingsButton2" to="." method="_on_settings_button_2_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/Skills/SkillThumbnails/SkillHolder" to="ProfileScreen/Skills/SkillThumbnails/SkillHolder" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="ProfileScreen/Skills/SkillThumbnails/SkillHolder" to="ProfileScreen/Skills/SkillThumbnails/SkillHolder" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="ProfileScreen/NextMonthButton" to="hoverScript" method="_on_next_month_button_mouse_entered"]
@@ -6325,6 +6815,10 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage2/SanityUpgrade/SanityUpgradeButton" to="." method="_on_sanity_upgrade_button_pressed"]
 [connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage2/ReputationUpgrade/ReputationUpgradeButton" to="." method="_on_reputation_upgrade_button_pressed"]
 [connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage2/ExcitementUpgrade/ExcitementUpgradeButton" to="." method="_on_excitement_upgrade_button_pressed"]
+[connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage3/LuckUpgrade/LuckUpgradeButton" to="." method="_on_luck_upgrade_button_pressed"]
+[connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage3/IncomeUpgrade/IncomeUpgradeButton" to="." method="_on_income_upgrade_button_pressed"]
+[connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage3/DeflationUpgrade/DeflationUpgradeButton" to="." method="_on_deflation_upgrade_button_pressed"]
+[connection signal="pressed" from="ProfileScreen/ExpUpgrades/UpgradePage3/ChargeUpgrade/ChargeUpgradeButton" to="." method="_on_charge_upgrade_button_pressed"]
 [connection signal="pressed" from="ProfileScreen/ButtonCoverer" to="." method="_on_button_coverer_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption1" to="hoverScript" method="_on_asset_popup_option_1_mouse_entered"]
 [connection signal="mouse_entered" from="ProfileScreen/SecondaryButtons/AssetWindow1/AssetPopupOption2" to="." method="_on_asset_popup_option_2_mouse_entered"]
@@ -6348,6 +6842,10 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice3" to="." method="_on_select_event_choice_3_pressed"]
 [connection signal="pressed" from="ProfileScreen/SecondaryButtons/SelectEventWindow/SelectEventBox/SelectEventChoice4" to="." method="_on_select_event_choice_4_pressed"]
 [connection signal="pressed" from="ProfileScreen/SettingsHolderShop/setting_coverer_shop" to="." method="_on_setting_coverer_shop_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/DownBar/BackToHomeButton" to="hoverScript" method="_on_back_to_home_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/DownBar/BackToHomeButton" to="." method="_on_back_to_home_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/DownBar/SettingsButton" to="hoverScript" method="_on_settings_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/DownBar/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartScreen" to="." method="_on_chart_screen_mouse_entered"]
 [connection signal="mouse_exited" from="TradeScreen/ChartScreen" to="." method="_on_chart_screen_mouse_exited"]
 [connection signal="mouse_entered" from="TradeScreen/BalanceSheet/Buy" to="hoverScript" method="_on_buy_mouse_entered"]
@@ -6368,14 +6866,6 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="mouse_entered" from="TradeScreen/play_stop/PlaySpeed2" to="hoverScript" method="_on_play_speed_2_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/play_stop/PlaySpeed2" to="." method="_on_play_speed_2_pressed"]
 [connection signal="pressed" from="TradeScreen/play_stop/NextPhaseButton" to="." method="_on_next_phase_button_pressed"]
-[connection signal="mouse_entered" from="TradeScreen/DownBar/BackToHomeButton" to="hoverScript" method="_on_back_to_home_button_mouse_entered"]
-[connection signal="pressed" from="TradeScreen/DownBar/BackToHomeButton" to="." method="_on_back_to_home_button_pressed"]
-[connection signal="mouse_entered" from="TradeScreen/DownBar/SettingsButton" to="hoverScript" method="_on_settings_button_mouse_entered"]
-[connection signal="pressed" from="TradeScreen/DownBar/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="mouse_entered" from="TradeScreen/DownBar/BackToHomeButton2" to="hoverScript" method="_on_back_to_home_button_2_mouse_entered"]
-[connection signal="pressed" from="TradeScreen/DownBar/BackToHomeButton2" to="." method="_on_back_to_home_button_pressed"]
-[connection signal="mouse_entered" from="TradeScreen/DownBar/SettingsButton2" to="hoverScript" method="_on_settings_button_2_mouse_entered"]
-[connection signal="pressed" from="TradeScreen/DownBar/SettingsButton2" to="." method="_on_settings_button_2_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/BuyButton" to="hoverScript" method="_on_buy_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellButton" to="hoverScript" method="_on_sell_button_mouse_entered"]
@@ -6430,6 +6920,10 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="mouse_entered" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_entered"]
 [connection signal="mouse_exited" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_exited"]
+[connection signal="mouse_entered" from="Leverage" to="." method="_on_leverage_mouse_entered"]
+[connection signal="mouse_exited" from="Leverage" to="." method="_on_leverage_mouse_exited"]
+[connection signal="mouse_entered" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_entered"]
+[connection signal="mouse_exited" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_exited"]
 [connection signal="pressed" from="Leverage/LeverageButton" to="." method="_on_leverage_button_pressed"]
 [connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton1x" to="." method="_on_leverage_button_1x_pressed"]
 [connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton2x" to="." method="_on_leverage_button_2x_pressed"]

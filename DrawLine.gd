@@ -114,10 +114,12 @@ func _on_zoomin_button_pressed():
 	if main_screen.selected_stock != null:
 		main_screen.selected_stock.change_bar_zoom(1.1)
 		main_screen.selected_stock.update_bars()
+		main_screen.update_ui()
 		#generic_button_audio.play()
 
 func _on_zoomout_button_pressed():
 	if main_screen.selected_stock != null:
 		main_screen.selected_stock.change_bar_zoom(0.9)
 		main_screen.selected_stock.update_bars()
+		main_screen.update_ui()
 		#generic_button_low_audio.play()

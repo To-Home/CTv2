@@ -236,7 +236,7 @@ func _on_save_3_pressed():
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
 
 var portrait_id : int = 0
-var max_portrait_id = 3
+var max_portrait_id = 1
 
 func _on_next_profile_image_pressed():
 	#click_audio.play()
@@ -260,6 +260,11 @@ func _on_prev_profile_image_pressed():
 func update_portrait():
 	select_profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(portrait_id) + ".png")
 	SaveNum.new_prof_pic = portrait_id
+	
+	if portrait_id == 1:
+		confirm_load.disabled = true
+	elif portrait_id == 0:
+		confirm_load.disabled = false
 
 func _on_select_back_pressed():
 	back_audio.play()
@@ -268,6 +273,22 @@ func _on_select_back_pressed():
 	main_buttons.visible = true
 
 
+
+func _on_profile_pic_frame_mouse_entered():
+	if portrait_id == 0:
+		confirm_tooltip_0.visible = true
+	elif portrait_id == 1:
+		confirm_tooltip_1.visible = true
+
+
+func _on_profile_pic_frame_mouse_exited():
+	if portrait_id == 0:
+		confirm_tooltip_0.visible = false
+	elif portrait_id == 1:
+		confirm_tooltip_1.visible = false
+
+@onready var confirm_tooltip_0 = $ConfirmScreen/ConfirmTooltip0
+@onready var confirm_tooltip_1 = $ConfirmScreen/ConfirmTooltip1
 
 
 #CONFIRM SAVE
@@ -677,3 +698,8 @@ func _on_credits_coverer_pressed():
 
 func _on_credits_button_mouse_entered():
 	hover_audio.play()
+
+
+
+
+

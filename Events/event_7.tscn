@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://cy3g1px62el37"]
+
+[ext_resource type="PackedScene" uid="uid://pjoa4t43bg68" path="res://Events/BaseEvent.tscn" id="1_el7it"]
+[ext_resource type="Script" path="res://Events/event_7.gd" id="2_auatq"]
+[ext_resource type="Texture2D" uid="uid://m3i864044ltx" path="res://Graphics/UI/events/events1.png" id="3_eif64"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_35r18"]
+
+[node name="event7" instance=ExtResource("1_el7it")]
+script = ExtResource("2_auatq")
+event_id = 7
+event_title = "NEW YEARS OBJECTIVE"
+event_desc = "WARNING: `NET WORTH' DOES NOT COUNT LOANS."
+title1 = "CHALLENGING OBJECTIVE"
+title2 = "DIFFICULT OBJECTIVE"
+title3 = "IMPOSSIBLE OBJECTIVE"
+thumbnail = ExtResource("3_eif64")
+duration_turns = 4
+duration_turns1 = 4
+duration_turns2 = 4
+duration_turns3 = 4
+
+[node name="ChoiceDesc2" type="RichTextLabel" parent="ChoicePanel/TextureRect" index="1"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 86.0
+offset_right = 562.0
+offset_bottom = 172.0
+theme = ExtResource("4_35r18")
+bbcode_enabled = true
+text = "[right]SET TARGET NET WORTH FOR THIS YEAR."
+
+[node name="ChoiceDesc" parent="ChoicePanel/TextureRect" index="2"]
+offset_top = 111.0
+offset_bottom = 197.0
+text = "[right]YOU DECIDE TO SET NEW YEAR'S PLANS."
+
+[node name="Skill_tooltip_label1" parent="ChoicePanel/TextureRect/ChoiceLeft/SkillTooltip1" index="0"]
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 419.0
+offset_bottom = 169.0
+text = "[font_size=30]\"CHALLENGING OBJECITVE\"
+
+[font_size=20][color=gray]YOU ARE RATHER MUNDANE"
+
+[node name="Skill_tooltip_label2" parent="ChoicePanel/TextureRect/ChoiceMiddle/SkillTooltip2" index="0"]
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 413.0
+offset_bottom = 158.0
+
+[node name="Skill_tooltip_label3" parent="ChoicePanel/TextureRect/ChoiceRight/SkillTooltip3" index="0"]
+offset_left = 22.0
+offset_top = 13.0
+offset_right = 417.0
+offset_bottom = 163.0

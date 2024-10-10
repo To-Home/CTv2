@@ -25,8 +25,11 @@ func _ready():
 	skill_tooltip_label.text = desc1 + "\n\n" + desc2
 
 		
-  
-
+func is_unlocked() -> bool:
+	if main_screen.remaining_full_charge_count > 0:
+		return true
+	else:
+		return false
 func trigger():
 	
 	

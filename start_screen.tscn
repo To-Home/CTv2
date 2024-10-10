@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=36 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
@@ -8,17 +8,42 @@
 [ext_resource type="Texture2D" uid="uid://bh2pibdxf7ugv" path="res://Graphics/UI/FRAMES/portrait_frame.png" id="5_gp1nd"]
 [ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort0.png" id="6_j0r72"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="6_wvhq8"]
+[ext_resource type="Texture2D" uid="uid://b2bdnvxqyv53d" path="res://Graphics/UI/popup/tootip_base.png" id="7_0y5id"]
 [ext_resource type="Material" uid="uid://cau4y0bwwd6my" path="res://Shaders/BGShader.tres" id="7_2jh44"]
+[ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="7_5ekwx"]
 [ext_resource type="Texture2D" uid="uid://bvdjge0svvy4h" path="res://Graphics/UI/start/frame.png" id="8_4nr4h"]
+[ext_resource type="Texture2D" uid="uid://cgww4xf2a4qdx" path="res://Graphics/UI/Buttons/nextpage2.png" id="8_ryp1j"]
+[ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="9_1tll2"]
 [ext_resource type="Texture2D" uid="uid://caufw37s4f65e" path="res://Graphics/UI/start/Sprite-0003.png" id="9_ua1mo"]
+[ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="10_0nd2q"]
 [ext_resource type="AudioStream" uid="uid://dirvkugg7k8am" path="res://SFX/music/RoccoW - Funk Modulator.mp3" id="10_1eg1k"]
 [ext_resource type="Texture2D" uid="uid://dubj2opoev7wk" path="res://Graphics/UI/start/Sprite-0004.png" id="10_3dft3"]
 [ext_resource type="Texture2D" uid="uid://bhh1tqx1jkp4y" path="res://Graphics/UI/start/Skillicon5_32.png" id="10_ssxgv"]
+[ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="11_au034"]
+[ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="12_fgdo2"]
 [ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="15_dxkhb"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="16_joe8k"]
 [ext_resource type="AudioStream" uid="uid://ben3pte6acaxv" path="res://SFX/s2/blip4.wav" id="17_rnkm2"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lfpbm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ljtr"]
+texture = ExtResource("7_5ekwx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l78hq"]
+texture = ExtResource("8_ryp1j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w38x1"]
+texture = ExtResource("9_1tll2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53na2"]
+texture = ExtResource("10_0nd2q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0r1go"]
+texture = ExtResource("11_au034")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afl56"]
+texture = ExtResource("12_fgdo2")
 
 [sub_resource type="Animation" id="Animation_wyokg"]
 length = 0.001
@@ -537,20 +562,92 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_gp1nd")
 
 [node name="NextProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -131.0
-offset_top = 124.0
-offset_right = -113.0
+offset_left = -138.0
+offset_top = 120.0
+offset_right = -106.0
 offset_bottom = 152.0
-text = ">"
+scale = Vector2(1, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_1ljtr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l78hq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w38x1")
 
 [node name="PrevProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -169.0
-offset_top = 124.0
-offset_right = -151.0
+offset_left = -176.0
+offset_top = 120.0
+offset_right = -144.0
 offset_bottom = 152.0
-text = "<"
+scale = Vector2(1, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_53na2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0r1go")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_afl56")
+
+[node name="ConfirmTooltip0" type="Control" parent="ConfirmScreen"]
+visible = false
+anchors_preset = 0
+offset_left = -85.0
+offset_top = -110.0
+offset_right = -45.0
+offset_bottom = -70.0
+
+[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmTooltip0"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_0y5id")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmTooltip0"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 406.0
+offset_bottom = 172.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "SCENARIO: DEMO [color=gray]
+[font_size=18]
+*THIS IS A LIMITED DEMO SCENARIO
+
+[color=darkgray]STARTING BALANCE: $5,000
+STARTING STATS: 100
+STARTING DATE: AGE 20, JULY 1ST
+
+"
+
+[node name="ConfirmTooltip1" type="Control" parent="ConfirmScreen"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -85.0
+offset_top = -110.0
+offset_right = -45.0
+offset_bottom = -70.0
+
+[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmTooltip1"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_0y5id")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmTooltip1"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 406.0
+offset_bottom = 172.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "SCENARIO: LOCKED [color=gray]
+[font_size=18]
+[color=darkgray]
+MORE SCENARIOS TO BE UNLOCKED ON FULL RELEASE."
 
 [node name="ConfirmButtons" type="Control" parent="ConfirmScreen"]
 anchors_preset = 0
@@ -622,9 +719,9 @@ offset_bottom = 3.0
 
 [node name="StatsTextLabel" type="RichTextLabel" parent="StatsScreen/StatsDataLeft"]
 layout_mode = 0
-offset_left = 271.0
+offset_left = 256.0
 offset_top = 111.0
-offset_right = 571.0
+offset_right = 556.0
 offset_bottom = 362.0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 25
@@ -687,9 +784,9 @@ ELDER VICTORY:
 
 [node name="WinsTextData" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
 layout_mode = 0
-offset_left = 279.0
+offset_left = 289.0
 offset_top = 111.0
-offset_right = 579.0
+offset_right = 589.0
 offset_bottom = 353.0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 25
@@ -863,7 +960,7 @@ offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
 bbcode_enabled = true
-text = "[center]DESIGNED AND SOLO-DEVELOPED BY"
+text = "[center]DESIGNED AND DEVELOPED BY"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/DevBy"]
 layout_mode = 0
@@ -876,11 +973,12 @@ bbcode_enabled = true
 text = "[center]HYUNJUNE JOO"
 
 [node name="HelpBy" type="Control" parent="Credits"]
+modulate = Color(1, 1, 1, 0.588235)
 layout_mode = 3
 anchors_preset = 0
-offset_top = 5.0
+offset_top = 12.0
 offset_right = 40.0
-offset_bottom = 45.0
+offset_bottom = 52.0
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="Credits/HelpBy"]
 layout_mode = 0
@@ -890,6 +988,11 @@ offset_right = 141.0
 offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[center]MADE WITH GREAT HELP OF"
 
@@ -900,6 +1003,11 @@ offset_top = -133.0
 offset_right = 94.0
 offset_bottom = -93.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[center]JUNHO KIM (MCPCSEAL)"
 
@@ -921,8 +1029,13 @@ offset_right = 141.0
 offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
-text = "[left]THEME MUSIC - FUNK MODULATOR BY"
+text = "[left]THEME MUSIC -     FUNK MODULATOR BY"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/MusicBy"]
 layout_mode = 0
@@ -931,6 +1044,11 @@ offset_top = -133.0
 offset_right = 39.0
 offset_bottom = -93.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[left]ROCCOW"
 
@@ -941,6 +1059,7 @@ offset_top = -134.0
 offset_right = 115.0
 offset_bottom = -94.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 18
 text = "SOUNDCLOUD"
 uri = "https://soundcloud.com/roccow/funk-modulator"
 
@@ -962,8 +1081,13 @@ offset_right = 141.0
 offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
-text = "[left]FONT -                    BiosFontII BY"
+text = "[left]FONT -                         BiosFontII BY"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/FontBy"]
 layout_mode = 0
@@ -972,6 +1096,11 @@ offset_top = -133.0
 offset_right = 39.0
 offset_bottom = -93.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[left]Nb PIXEL FONT BUNDLE"
 
@@ -982,6 +1111,7 @@ offset_top = -134.0
 offset_right = 159.0
 offset_bottom = -94.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 18
 text = "ITCH.IO"
 uri = "https://nimblebeastscollective.itch.io/nb-pixel-font-bundle-2"
 
@@ -1003,8 +1133,13 @@ offset_right = 141.0
 offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
-text = "[left]ICONS -   CYBERPUNK ICON BACK BY"
+text = "[left]ICONS -       CYBERPUNK ICON BACK BY"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/IconsBy"]
 layout_mode = 0
@@ -1013,16 +1148,22 @@ offset_top = -133.0
 offset_right = 39.0
 offset_bottom = -93.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[left]CRAFTPIX.NEXT"
 
 [node name="LinkButton" type="LinkButton" parent="Credits/IconsBy"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = 34.4444
 offset_top = -134.0
-offset_right = 151.0
+offset_right = 147.444
 offset_bottom = -94.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 18
 text = "WEBSITE"
 uri = "https://craftpix.net/freebies/free-skill-32x32-icons-for-cyberpunk-game/"
 
@@ -1044,8 +1185,13 @@ offset_right = 141.0
 offset_bottom = -114.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
-text = "[left]SFX -               ...OF ALL SORTS BY"
+text = "[left]SFX -                   SELECTED FEW FROM"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/SfxBy"]
 layout_mode = 0
@@ -1054,16 +1200,22 @@ offset_top = -133.0
 offset_right = 39.0
 offset_bottom = -93.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
 bbcode_enabled = true
 text = "[left]CYMATICS"
 
 [node name="LinkButton" type="LinkButton" parent="Credits/SfxBy"]
 layout_mode = 0
-offset_left = 39.0
+offset_left = 42.2222
 offset_top = -134.0
-offset_right = 152.0
+offset_right = 155.222
 offset_bottom = -94.0
 theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 18
 text = "WEBSITE"
 uri = "https://cymatics.fm/"
 
@@ -1209,6 +1361,8 @@ offset_bottom = 553.0
 [connection signal="pressed" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_pressed"]
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/SelectBack" to="." method="_on_select_back_mouse_entered"]
 [connection signal="pressed" from="SelectData/VBoxContainer/SelectBack" to="." method="_on_select_back_pressed"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_exited"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/NextProfileImage" to="." method="_on_next_profile_image_mouse_entered"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/NextProfileImage" to="." method="_on_next_profile_image_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PrevProfileImage" to="." method="_on_prev_profile_image_mouse_entered"]

@@ -6,7 +6,7 @@ extends Event
 func _ready():
 	
 	sac_spin_box.max_value = main_screen.max_sanity-1
-	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(personal_var*2*main_screen.time_slip_mult) + " DAYS\nTHIS WILL NOT INCREASE INFLATION NOR STAT DECAY."
+	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]SKIP FORWARD " + str(personal_var*2*main_screen.time_slip_mult) + " DAYS\nTHIS WILL NOT INCREASE INFLATION NOR TRIGGER STAT DECAY.\n"
 	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX SANITY\n[color=green]INCREASE QUARTERLY INCOME BY +" + str(main_screen.format_number_big_with_k(snapped((main_screen.total_value/100) * personal_var/10,100))) + "\n(SCALES WITH YOUR TOTAL VALUE)"
 	
 	description3 = "CHOOSE TO DO NOTHING\n(COST WILL BE REFUNDED)"
@@ -92,16 +92,47 @@ func event_unique_function1():
 		
 		main_screen.max_sanity -= personal_var
 		
-		if floor(personal_var/5) >= 1:
-		
-			main_screen.ap.play("SceneSwap_2")
+		if personal_var*2*main_screen.time_slip_mult >= 1:
+			
+			main_screen.just_time_slipped = true
+			main_screen.pre_timeslip_bal = main_screen.total_value
+			
+			if main_screen.year_objective_amount != 0:
+				main_screen.objective_ended = true
+			
+			if main_screen.total_value - main_screen.loaned_amount >= main_screen.year_objective_amount:
+				main_screen.objective_succeeded = true
+			else:
+				main_screen.objective_succeeded = false
+			
+			
+			main_screen.objective_lost = main_screen.year_objective_penalty
+			main_screen.objective_gained_sp = main_screen.year_objective_reward
+			
+			
+			main_screen.ap.play("SceneSwap_timeslip")
 			main_screen.temp_text.text = "[center]YOU SENSE TIME\nFLOWING THROUGH YOU..."
 			var temptext_tween = main_screen.temp_text.create_tween()
 			temptext_tween.tween_property(main_screen.temp_text, "visible_ratio", 1.0, 0.8).from(0.0)
 			
 			for x in personal_var * 2 * main_screen.time_slip_mult:
 				main_screen.new_day(false)
-				
+			
+			
+			
+			main_screen.after_timeslip_bal = main_screen.total_value
+			
+			if main_screen.year_objective_amount != 0:
+				main_screen.objective_ended = false
+			else:
+				main_screen.objective_ended = true
+		
+					
+					
+			main_screen.play_button.visible = true
+			main_screen.stop_button.visible = true
+			main_screen.play_stop_frame.visible = true
+			main_screen.next_phase_button.visible = false
 			#main_screen.today_age += floor(personal_var/20)
 			#main_screen.today_month += (floor(personal_var/5) - floor(personal_var/20))*3
 		
@@ -128,6 +159,7 @@ func event_unique_function2():
 		#CHOICE 2 FUNCTION
 		main_screen.max_sanity -= personal_var
 		main_screen.income += snapped((main_screen.total_value/100) * personal_var/10,100)
+		personal_var = snapped((main_screen.total_value/100) * personal_var/10,100)
 		
 		connected_thumbnail.tooltip_label.text = str(title2) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns2) + " TURN(S) REMAINING)\n\n" + str(description2)
 	
@@ -159,7 +191,7 @@ func death():
 		pass
 		
 	if choice_numb == 2:
-		main_screen.income -= snapped((main_screen.total_value/100) * personal_var/10,100)
+		main_screen.income -= personal_var
 
 	
 	if choice_numb == 3:

@@ -3,7 +3,7 @@ extends Skill
 
 
 func setup_desc():
-	description = "AFTER LOSING [color=firebrick]10%+[/color] IN TRADE, FORECAST RANDOM STOCK PRICE."
+	description = "AFTER LOSING MORE THAN [color=firebrick]-10%[/color] IN TRADE, FORECAST RANDOM STOCK PRICE."
 
 
 func setup_desc_for_load():

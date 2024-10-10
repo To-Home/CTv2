@@ -13,7 +13,7 @@ func check() -> bool:
 	
 	
 	
-	if main_screen.active_skills.has(56) == true and main_screen.active_skills.has(self.skill_id) == false and main_screen.level > 3:
+	if main_screen.active_skills.has(57) == true and main_screen.active_skills.has(self.skill_id) == false and main_screen.level > 3:
 		return true
 	else:
 		return false
