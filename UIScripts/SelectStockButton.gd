@@ -20,6 +20,9 @@ func _on_pressed():
 	else:
 		print("Select Stock Button not connected")
 
+
+@onready var stock_wl_logo = $StockWLLogo
+
 @onready var stock_wl_name = $StockWLName
 @onready var stock_wl_price = $StockWLPrice
 @onready var stock_wl_change = $StockWLChange
@@ -36,6 +39,13 @@ var is_wishlist = true
 func update_labels():
 	if main_screen != null and connected_stock != null:
 		if is_wishlist == true:
+			
+			if connected_stock.my_sector == "SMALLCAP":
+				stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/1.png")
+			if connected_stock.my_sector == "LARGECAP":
+					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/2.png")
+	
+			stock_wl_logo.visible = true
 			stock_wl_name.text = "[color=" + str(connected_stock.my_color) + "]" + str(connected_stock.full_name) + " (" + str(connected_stock.symbol) + ")"
 			stock_wl_name.visible = true
 			stock_wl_price.text = "$" + str((snapped(connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier, 0.01)))
@@ -49,7 +59,15 @@ func update_labels():
 		else:
 			
 			if connected_stock.equity > 0:
-			
+				
+				if connected_stock.my_sector == "INDUSTRIAL":
+					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/1.png")
+				
+				if connected_stock.my_sector == "TECHNOLOGY":
+					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/2.png")
+				
+				stock_wl_logo.visible = true
+				
 				stock_wl_name.text = "[color=" + str(connected_stock.my_color) + "]" + str(connected_stock.symbol)
 				stock_wl_name.visible = true
 				

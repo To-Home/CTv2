@@ -286,13 +286,49 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "FULLSCREEN"
 
+[node name="MouseMovement" type="Control" parent="Display"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 298.0
+offset_top = 10.0
+offset_right = 338.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="MouseButton" type="Button" parent="Display/MouseMovement"]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 142.0
+offset_right = 249.0
+offset_bottom = 158.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("1_mnliy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/MouseMovement"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 144.0
+offset_right = 209.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "MOUSE MOVEMENT"
+
 [node name="CrtEffect" type="Control" parent="Display"]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 298.0
-offset_top = 53.0
+offset_top = 71.0
 offset_right = 338.0
-offset_bottom = 93.0
+offset_bottom = 111.0
 mouse_filter = 2
 
 [node name="CrtButton" type="Button" parent="Display/CrtEffect"]
@@ -326,9 +362,9 @@ text = "SCREEN FILTER"
 layout_mode = 3
 anchors_preset = 0
 offset_left = 298.0
-offset_top = 14.0
+offset_top = 41.0
 offset_right = 338.0
-offset_bottom = 54.0
+offset_bottom = 81.0
 mouse_filter = 2
 
 [node name="FovButton" type="Button" parent="Display/FovEffect"]
@@ -362,9 +398,9 @@ text = "SCREENSHAKE"
 layout_mode = 3
 anchors_preset = 0
 offset_left = 298.0
-offset_top = 93.0
+offset_top = 101.0
 offset_right = 338.0
-offset_bottom = 133.0
+offset_bottom = 141.0
 mouse_filter = 2
 
 [node name="GlowButton" type="Button" parent="Display/GlowEffect"]
@@ -440,6 +476,7 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_uxl2p"
 value = 22.0
 
 [connection signal="pressed" from="Display/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_pressed"]
+[connection signal="pressed" from="Display/MouseMovement/MouseButton" to="." method="_on_mouse_button_pressed"]
 [connection signal="pressed" from="Display/CrtEffect/CrtButton" to="." method="_on_crt_button_pressed"]
 [connection signal="pressed" from="Display/FovEffect/FovButton" to="." method="_on_fov_button_pressed"]
 [connection signal="pressed" from="Display/GlowEffect/GlowButton" to="." method="_on_glow_button_pressed"]

@@ -28,7 +28,7 @@ func _input(event):
 		
 		
 
-	if profile_mail.visible == true and event.is_action_pressed("left_click"):
+	if profile_mail.visible == true and event.is_action_released("left_click"):
 		mail_anim.play("mail_open")
 		new_mail_audio.play()
 

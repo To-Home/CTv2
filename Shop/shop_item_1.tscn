@@ -13,7 +13,7 @@ original_price = 100
 texture = ExtResource("3_0fqs8")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=LIGHT_GREEN]BOOST HEALTH[font_size=20]
+text = "[font_size=30][color=LIGHT_GREEN]RECHARGE HEALTH[font_size=20]
 
 [color=dark_gray]EFFECT:
 [color=GREEN]HEALTH +10"

@@ -16,4 +16,6 @@ class_name global_settings
 @export var resizable_window : bool = true
 @export var glow : bool = true
 
+@export var mouse_move : bool = true
+
 @export var screenshake : bool = true

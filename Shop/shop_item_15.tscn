@@ -30,7 +30,7 @@ is_infinite = false
 texture = ExtResource("3_y24y5")
 
 [node name="Skill_tooltip_label" parent="ShopTooltip" index="0"]
-text = "[font_size=30][color=khaki]\"THE SUPERHUMAN\"[font_size=20]
+text = "[font_size=30][color=khaki]\"THE BILLIONAIRE\"[font_size=20]
 
 [color=dark_gray]UNLOCK CONDITION:
-[color=Darkgoldenrod]ALL STATS LEVEL 20"
+[color=Darkgoldenrod]HOLD 1 BILLION DOLLARS IN CASH"

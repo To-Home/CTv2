@@ -25,6 +25,8 @@ config/windows_native_icon="res://iconfin2.ico"
 
 DataLoader="*res://Singletons/DataLoader.gd"
 SaveNum="*res://Singletons/SaveNum.gd"
+StockData="*res://Singletons/stock_data.gd"
+ItemDic="*res://items/ItemDic.gd"
 
 [display]
 

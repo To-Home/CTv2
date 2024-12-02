@@ -1,6 +1,7 @@
-[gd_scene load_steps=36 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=37 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
+[ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
@@ -16,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="9_1tll2"]
 [ext_resource type="Texture2D" uid="uid://caufw37s4f65e" path="res://Graphics/UI/start/Sprite-0003.png" id="9_ua1mo"]
 [ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="10_0nd2q"]
-[ext_resource type="AudioStream" uid="uid://dirvkugg7k8am" path="res://SFX/music/RoccoW - Funk Modulator.mp3" id="10_1eg1k"]
 [ext_resource type="Texture2D" uid="uid://dubj2opoev7wk" path="res://Graphics/UI/start/Sprite-0004.png" id="10_3dft3"]
 [ext_resource type="Texture2D" uid="uid://bhh1tqx1jkp4y" path="res://Graphics/UI/start/Skillicon5_32.png" id="10_ssxgv"]
 [ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="11_au034"]
@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="15_dxkhb"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="16_joe8k"]
 [ext_resource type="AudioStream" uid="uid://ben3pte6acaxv" path="res://SFX/s2/blip4.wav" id="17_rnkm2"]
+[ext_resource type="AudioStream" uid="uid://t6gayq6cuhhp" path="res://SFX/music/loop_bgm.wav" id="21_kdgxk"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lfpbm"]
 
@@ -183,6 +184,7 @@ adjustment_contrast = 1.1
 adjustment_saturation = 1.2
 
 [node name="StartScreen" type="Node2D"]
+material = ExtResource("1_mrmq5")
 script = ExtResource("1_s2ihr")
 
 [node name="MainCamera" type="Camera2D" parent="."]
@@ -244,6 +246,7 @@ theme_override_constants/separation = 10
 
 [node name="PlayButton" type="Button" parent="MainButtons/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 25
@@ -251,6 +254,7 @@ text = "PLAY"
 
 [node name="StatsButton" type="Button" parent="MainButtons/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 25
@@ -258,6 +262,7 @@ text = "STATS"
 
 [node name="ExitButton" type="Button" parent="MainButtons/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 25
@@ -298,6 +303,7 @@ theme_override_constants/separation = 20
 [node name="Save1" type="Button" parent="SelectData/VBoxContainer"]
 custom_minimum_size = Vector2(342, 59)
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/font_size = 50
 
@@ -334,6 +340,7 @@ text = "[right][EMPTY]"
 [node name="Save2" type="Button" parent="SelectData/VBoxContainer"]
 custom_minimum_size = Vector2(342, 59)
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/font_size = 50
 
@@ -371,6 +378,7 @@ text = "[right][EMPTY]"
 [node name="Save3" type="Button" parent="SelectData/VBoxContainer"]
 custom_minimum_size = Vector2(342, 59)
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/font_size = 50
 
@@ -411,6 +419,7 @@ layout_mode = 2
 
 [node name="SelectBack" type="Button" parent="SelectData/VBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/font_size = 30
 text = "BACK TO TITLE"
@@ -611,12 +620,12 @@ theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "SCENARIO: DEMO [color=gray]
-[font_size=18]
-*THIS IS A LIMITED DEMO SCENARIO
+[font_size=18]*THIS IS A LIMITED DEMO SCENARIO
+GAME WILL END AFTER TWO YEARS
 
 [color=darkgray]STARTING BALANCE: $5,000
-STARTING STATS: 100
-STARTING DATE: AGE 20, JULY 1ST
+STARTING STATS: 50
+STARTING DATE: AGE 20, SEPTEMBER 1ST
 
 "
 
@@ -661,6 +670,7 @@ offset_left = 280.0
 offset_top = 225.0
 offset_right = 360.0
 offset_bottom = 267.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "NEW GAME"
 
@@ -670,6 +680,7 @@ offset_left = 380.0
 offset_top = 225.0
 offset_right = 460.0
 offset_bottom = 267.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "DELETE"
 
@@ -679,6 +690,7 @@ offset_left = 503.0
 offset_top = 225.0
 offset_right = 583.0
 offset_bottom = 267.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "BACK"
 
@@ -702,20 +714,34 @@ texture = ExtResource("4_ax8rj")
 [node name="StatsTitle" type="RichTextLabel" parent="StatsScreen"]
 layout_mode = 0
 offset_left = -144.0
-offset_top = -22.0
+offset_top = -37.0
 offset_right = 768.0
-offset_bottom = 63.0
+offset_bottom = 48.0
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 60
 bbcode_enabled = true
 text = "[center]<LIFETIME STATS>"
 
+[node name="HighscoreText" type="RichTextLabel" parent="StatsScreen"]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 23.0
+offset_right = 535.0
+offset_bottom = 87.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]HIGHSCORE(BEST TOTAL VALUE): 
+$292,292,191
+"
+
 [node name="StatsDataLeft" type="Control" parent="StatsScreen"]
+modulate = Color(1, 1, 1, 0.662745)
 anchors_preset = 0
 offset_left = -339.0
-offset_top = -37.0
+offset_top = -20.0
 offset_right = -299.0
-offset_bottom = 3.0
+offset_bottom = 20.0
 
 [node name="StatsTextLabel" type="RichTextLabel" parent="StatsScreen/StatsDataLeft"]
 layout_mode = 0
@@ -756,12 +782,13 @@ $320.1K
 108"
 
 [node name="StatsDataRight" type="Control" parent="StatsScreen"]
+modulate = Color(1, 1, 1, 0.662745)
 layout_mode = 3
 anchors_preset = 0
 offset_left = 118.0
-offset_top = -37.0
+offset_top = -20.0
 offset_right = 158.0
-offset_bottom = 3.0
+offset_bottom = 20.0
 
 [node name="WinsTextLable" type="RichTextLabel" parent="StatsScreen/StatsDataRight"]
 layout_mode = 0
@@ -804,9 +831,9 @@ text = "[right] 5
 [node name="StatsButtons" type="Control" parent="StatsScreen"]
 anchors_preset = 0
 offset_left = -113.0
-offset_top = 98.0
+offset_top = 115.0
 offset_right = -73.0
-offset_bottom = 138.0
+offset_bottom = 155.0
 
 [node name="StatsResetButton" type="Button" parent="StatsScreen/StatsButtons"]
 layout_mode = 0
@@ -814,6 +841,7 @@ offset_left = 280.0
 offset_top = 225.0
 offset_right = 416.0
 offset_bottom = 267.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.890196, 0, 0, 1)
 text = "RESET DATA"
@@ -824,6 +852,7 @@ offset_left = 433.0
 offset_top = 225.0
 offset_right = 569.0
 offset_bottom = 267.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "CLOSE"
 
@@ -873,6 +902,7 @@ offset_left = 111.0
 offset_top = 162.0
 offset_right = 288.0
 offset_bottom = 192.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "DELETE"
 
@@ -882,6 +912,7 @@ offset_left = 312.0
 offset_top = 162.0
 offset_right = 489.0
 offset_bottom = 192.0
+focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "BACK"
 
@@ -900,6 +931,7 @@ offset_left = -742.0
 offset_top = -544.0
 offset_right = 699.0
 offset_bottom = 314.0
+focus_mode = 0
 
 [node name="TextureRect" type="TextureRect" parent="Credits"]
 layout_mode = 0
@@ -1227,6 +1259,8 @@ offset_bottom = 40.0
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Control"]
+texture_filter = 2
+material = ExtResource("1_mrmq5")
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -1274,7 +1308,7 @@ offset_bottom = 169.0
 texture = ExtResource("10_3dft3")
 
 [node name="BGM" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("10_1eg1k")
+stream = ExtResource("21_kdgxk")
 volume_db = -3.0
 autoplay = true
 bus = &"bgm"
@@ -1383,4 +1417,5 @@ offset_bottom = 553.0
 [connection signal="pressed" from="ProfilePopUpWindow/SimplePopUpBox/PopUpClearButton2" to="." method="_on_pop_up_clear_button_2_pressed"]
 [connection signal="pressed" from="Credits/CreditsCoverer" to="." method="_on_credits_coverer_pressed"]
 [connection signal="pressed" from="Control/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="finished" from="BGM" to="." method="_on_bgm_finished"]
 [connection signal="pressed" from="SettingHolder/SettingCoverer" to="." method="_on_setting_coverer_pressed"]

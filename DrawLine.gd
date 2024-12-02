@@ -2,11 +2,11 @@ extends Control
 
 
 @export var main_screen : main
-@onready var draw_line = $"../../../ChartScreenBox/DrawLine"
+
+@onready var draw_line = $"../../ChartScreenBox/DrawLine"
 
 
-@onready var chart_screen_box = $"../../../ChartScreenBox"
-
+@onready var chart_screen_box = $"../../ChartScreenBox"
 
 
 var drawmode = false
@@ -106,20 +106,22 @@ func clear_lines():
 	
 
 func _on_clear_button_pressed():
-	clear_audio.play()
+	#clear_audio.play()
 	clear_lines()
 
 
 func _on_zoomin_button_pressed():
 	if main_screen.selected_stock != null:
-		main_screen.selected_stock.change_bar_zoom(1.1)
-		main_screen.selected_stock.update_bars()
-		main_screen.update_ui()
-		#generic_button_audio.play()
+		if main_screen.selected_stock.bars_holder.scale.x <= 2.5:
+			main_screen.selected_stock.change_bar_zoom(1.1)
+			main_screen.selected_stock.update_bars()
+			main_screen.update_ui()
+			#generic_button_audio.play()
 
 func _on_zoomout_button_pressed():
 	if main_screen.selected_stock != null:
-		main_screen.selected_stock.change_bar_zoom(0.9)
-		main_screen.selected_stock.update_bars()
-		main_screen.update_ui()
-		#generic_button_low_audio.play()
+		if main_screen.selected_stock.bars_holder.scale.x >= 0.3:
+			main_screen.selected_stock.change_bar_zoom(0.9)
+			main_screen.selected_stock.update_bars()
+			main_screen.update_ui()
+			#generic_button_low_audio.play()

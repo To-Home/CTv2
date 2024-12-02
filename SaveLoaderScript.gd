@@ -85,6 +85,7 @@ func save_game():
 		
 		save_data.stock_data[dictionary_numb] = {
 		  "stock_id": current_stock.stock_id,
+		  "rand_id": current_stock.rand_id,
 		  "stock_day": current_stock.day,
 		  "price_multiplier": current_stock.price_multiplier,
 		  "stock_name": str(current_stock.full_name),
@@ -105,7 +106,7 @@ func save_game():
 	#SHOP RELATED
 	
 	save_data.bought_array = main_screen.bought_array
-	
+	save_data.has_won = main_screen.has_won
 	
 	#EVENTS RELATED
 	
@@ -197,7 +198,7 @@ func save_game():
 	save_data.shorts_enabled = main_screen.shorts_enabled
 	save_data.sixth_sense_enabled = main_screen.sixth_sense_enabled
 	save_data.sixth_sense_value = main_screen.sixth_sense_value
-	
+	save_data.rush_skill_enabled = main_screen.rush_skill_enabled
 	save_data.second_wind_enabled = main_screen.second_wind_enabled
 	save_data.second_wind_month = main_screen.second_wind_month
 	save_data.second_wind_year = main_screen.second_wind_year
@@ -206,7 +207,7 @@ func save_game():
 	
 	save_data.skill_bullet_dodge_rate = main_screen.skill_bullet_dodge_rate
 	save_data.insider_rate = main_screen.insider_rate
-	
+	save_data.crit_counter = main_screen.crit_counter
 	save_data.luck = main_screen.luck
 	save_data.discount_rate = main_screen.discount_rate
 	save_data.max_stock_current = main_screen.max_stock_current
@@ -311,13 +312,21 @@ func save_game():
 	save_data.charge_lv_max = main_screen.charge_lv_max
 	
 	
-	ResourceSaver.save(save_data, "user://savegame" + str(current_save_num) + ".tres")	
+	#TUTORIAL
+
+	save_data.buy_sell_tutorial_done = main_screen.buy_sell_tutorial_done
+	save_data.tips_seen = main_screen.tips_seen
+	
+	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
+		DirAccess.make_dir_absolute("user://save" + str(current_save_num))
+	
+	ResourceSaver.save(save_data, "user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres")	
 	
 
 
 func load_game():
-	if FileAccess.file_exists("user://savegame" + str(current_save_num) + ".tres"):
-		var save_data : SaveLoader = SafeResourceLoader.load("user://savegame" + str(current_save_num) + ".tres") as SaveLoader
+	if FileAccess.file_exists("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres"):
+		var save_data : SaveLoader = SafeResourceLoader.load("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres") as SaveLoader
 		
 		
 		if save_data == null:
@@ -427,7 +436,7 @@ func load_game():
 				
 				print(save_data.stock_data[dictionary_numb]["stock_name"])
 				
-				main_screen.add_new_stock(save_data.stock_data[dictionary_numb]["stock_id"], save_data.stock_data[dictionary_numb]["stock_name"], save_data.stock_data[dictionary_numb]["stock_color"], (save_data.stock_data[dictionary_numb]["stock_day"])-1, save_data.stock_data[dictionary_numb]["price_multiplier"])
+				main_screen.add_new_stock(save_data.stock_data[dictionary_numb]["rand_id"], save_data.stock_data[dictionary_numb]["stock_name"], save_data.stock_data[dictionary_numb]["stock_color"], (save_data.stock_data[dictionary_numb]["stock_day"])-1, save_data.stock_data[dictionary_numb]["price_multiplier"])
 				main_screen.new_stock.symbol = save_data.stock_data[dictionary_numb]["symbol"]
 				
 				#main_screen.new_stock.price_multiplier = save_data.stock_data[dictionary_numb]["price_multiplier"]
@@ -460,6 +469,7 @@ func load_game():
 		#SHOP RELATED
 	
 		main_screen.bought_array = save_data.bought_array
+		save_data.has_won = main_screen.has_won
 		
 		#EVENTS RELATED
 		main_screen.last_mail_month = save_data.last_mail_month
@@ -537,7 +547,7 @@ func load_game():
 		main_screen.shorts_enabled = save_data.shorts_enabled
 		main_screen.sixth_sense_enabled = save_data.sixth_sense_enabled
 		main_screen.sixth_sense_value = save_data.sixth_sense_value
-		
+		main_screen.rush_skill_enabled = save_data.rush_skill_enabled
 		main_screen.second_wind_enabled = save_data.second_wind_enabled
 		main_screen.second_wind_month = save_data.second_wind_month
 		main_screen.second_wind_year = save_data.second_wind_year
@@ -556,7 +566,7 @@ func load_game():
 		main_screen.daily_excitement_modifier = save_data.daily_excitement_modifier
 		main_screen.buy_stock_sanity_modifier = save_data.buy_stock_sanity_modifier
 		main_screen.buffed_count = save_data.buffed_count
-	
+		main_screen.crit_counter = save_data.crit_counter
 		main_screen.insider_1_enabled = save_data.insider_1_enabled
 		main_screen.skill_bullet_dodge_1_enabled = save_data.skill_bullet_dodge_1_enabled
 		
@@ -643,7 +653,10 @@ func load_game():
 		main_screen.charge_lv = save_data.charge_lv
 		main_screen.charge_lv_max = save_data.charge_lv_max
 		
-
+		
+		#TUTORIAL
+		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done
+		main_screen.tips_seen = save_data.tips_seen
 		
 	else:
 		

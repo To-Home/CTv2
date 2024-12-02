@@ -8,7 +8,7 @@ func _ready():
 	sac_spin_box.max_value = main_screen.max_excitement-1
 	
 	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]BUFF LUCK BY " + str((personal_var+(personal_var/2))/5) + "\n(SCALES WITH BIGGER SACRIFICES)"
-	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]INCREASE THIS YEAR'S OBJECTIVE REWARD BY " + str((personal_var/20)) + " SP"
+	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]INCREASE THIS YEAR'S OBJECTIVE REWARD BY " + str(snapped(personal_var/20, 1)) + " SP"
 	
 	description3 = "CHOOSE TO DO NOTHING\n(COST WILL BE REFUNDED)"
 	texture_rect.texture = thumbnail
@@ -45,7 +45,7 @@ func update_personal_var():
 	personal_var = sac_spin_box.value
 	
 	description1 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]BUFF LUCK BY " + str((personal_var+(personal_var/2))/5) + "\n(SCALES WITH BIGGER SACRIFICES)"
-	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]MULTIPLY OBJECTIVE REWARDS BY " + str((personal_var/50) * 100) + "%"
+	description2 = "[color=firebrick]LOSE " + str(personal_var) + " MAX EXCITEMENT\n[color=green]INCREASE THIS YEAR'S OBJECTIVE REWARD BY " + str(snapped(personal_var/20, 1)) + " SP"
 	
 	
 	
@@ -107,7 +107,7 @@ func event_unique_function2():
 		#CHOICE 2 FUNCTION
 		main_screen.max_excitement -= personal_var
 		
-		main_screen.year_objective_reward += snapped((personal_var/20), 0.01)
+		main_screen.year_objective_reward += snapped((personal_var/20), 1)
 		
 		connected_thumbnail.tooltip_label.text = str(title2) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns2) + " TURN(S) REMAINING)\n\n" + str(description2)
 	

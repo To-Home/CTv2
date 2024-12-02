@@ -1,0 +1,377 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2irml8o7gohp"]
+
+[ext_resource type="Script" path="res://channel/post_article.gd" id="1_pyrol"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_8cncj"]
+[ext_resource type="Script" path="res://channel/select_stock_button_choice1.gd" id="3_y5aqe"]
+
+[sub_resource type="Gradient" id="Gradient_2jr8q"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.0633667, 0.0607576, 0.0504877, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mqs2t"]
+gradient = SubResource("Gradient_2jr8q")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lcaos"]
+
+[node name="PostArticle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pyrol")
+
+[node name="BGImage" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 874.0
+offset_bottom = 399.0
+texture = SubResource("GradientTexture1D_mqs2t")
+
+[node name="UiBase" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UiTitle" type="RichTextLabel" parent="UiBase"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 15.0
+offset_right = 863.0
+offset_bottom = 63.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[left]MAKE NEW POST: 1/3 POSTS REMAINING"
+
+[node name="DecidePostYButton" type="Button" parent="UiBase"]
+layout_mode = 0
+offset_left = 694.0
+offset_top = 325.0
+offset_right = 747.0
+offset_bottom = 353.0
+theme = ExtResource("2_8cncj")
+text = "POST"
+
+[node name="DecidePostNButton" type="Button" parent="UiBase"]
+layout_mode = 0
+offset_left = 764.0
+offset_top = 325.0
+offset_right = 840.0
+offset_bottom = 353.0
+theme = ExtResource("2_8cncj")
+text = "CANCLE"
+
+[node name="PostThumbnail" type="TextureRect" parent="UiBase"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 74.0
+offset_right = 300.0
+offset_bottom = 224.0
+texture = SubResource("PlaceholderTexture2D_lcaos")
+
+[node name="ExpectedOutcome" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = -29.0
+offset_right = 60.0
+offset_bottom = 11.0
+
+[node name="UiTitle" type="RichTextLabel" parent="ExpectedOutcome"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 271.0
+offset_right = 223.0
+offset_bottom = 319.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]EXPECTED OUTCOME"
+
+[node name="UiTitle2" type="RichTextLabel" parent="ExpectedOutcome"]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 304.0
+offset_right = 391.0
+offset_bottom = 352.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]SUBSCRIBER INCREASE: SMALL"
+
+[node name="UiTitle3" type="RichTextLabel" parent="ExpectedOutcome"]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 322.0
+offset_right = 401.0
+offset_bottom = 370.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]VIEWS: LOW"
+
+[node name="UiTitle4" type="RichTextLabel" parent="ExpectedOutcome"]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 342.0
+offset_right = 401.0
+offset_bottom = 390.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]REPORTS INCREASE: HIGH"
+
+[node name="UiTitle5" type="RichTextLabel" parent="ExpectedOutcome"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 313.0
+offset_right = 497.0
+offset_bottom = 428.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]*GAIN SUBSCRIBERS AT THE END OF TODAY, BASED ON HOW CLOSE YOUR PREDICTION WAS
+
+*BIGGER COMPANIES(LARGE CAP) WILL GIVE BIGGER REWARDS"
+
+[node name="CustomizeArticle" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 549.0
+offset_top = 155.0
+offset_right = 589.0
+offset_bottom = 195.0
+
+[node name="ChangePostType" type="Control" parent="CustomizeArticle"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ChangePostTypeText" type="RichTextLabel" parent="CustomizeArticle/ChangePostType"]
+layout_mode = 0
+offset_left = -227.0
+offset_top = -81.0
+offset_right = -10.0
+offset_bottom = -43.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]POST TYPE:"
+
+[node name="ChangePostTypeButton" type="Button" parent="CustomizeArticle/ChangePostType"]
+layout_mode = 0
+offset_left = -227.0
+offset_top = -57.0
+offset_right = 303.0
+offset_bottom = -17.0
+theme = ExtResource("2_8cncj")
+text = "FAKE NEWS"
+
+[node name="ChangePostTypeVBox" type="VBoxContainer" parent="CustomizeArticle/ChangePostType"]
+visible = false
+modulate = Color(1, 1, 1, 0.780392)
+custom_minimum_size = Vector2(530, 0)
+layout_mode = 0
+offset_left = -226.0
+offset_top = -12.0
+offset_right = 304.0
+offset_bottom = 116.0
+
+[node name="ChangePostTypeFakeNews" type="Button" parent="CustomizeArticle/ChangePostType/ChangePostTypeVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "FAKE NEWS"
+
+[node name="ChangePostTypeRegularNews" type="Button" parent="CustomizeArticle/ChangePostType/ChangePostTypeVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "REGULAR NEWS"
+
+[node name="ChangePostTypePrediction" type="Button" parent="CustomizeArticle/ChangePostType/ChangePostTypeVBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "MARKET PREDICTION"
+
+[node name="SelectStock" type="Control" parent="CustomizeArticle"]
+anchors_preset = 0
+offset_left = -269.0
+offset_top = -45.0
+offset_right = -229.0
+offset_bottom = -5.0
+
+[node name="SelectStockText" type="RichTextLabel" parent="CustomizeArticle/SelectStock"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 59.0
+offset_right = 259.0
+offset_bottom = 97.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]TARGET STOCK:"
+
+[node name="SelectStockButton" type="Button" parent="CustomizeArticle/SelectStock"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 86.0
+offset_right = 210.0
+offset_bottom = 114.0
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+
+[node name="SelectStockVboxContainer" type="VBoxContainer" parent="CustomizeArticle/SelectStock"]
+visible = false
+modulate = Color(1, 1, 1, 0.901961)
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 210.0
+offset_bottom = 274.0
+
+[node name="select_stock_button_choice1" type="Button" parent="CustomizeArticle/SelectStock/SelectStockVboxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+script = ExtResource("3_y5aqe")
+
+[node name="select_stock_button_choice2" type="Button" parent="CustomizeArticle/SelectStock/SelectStockVboxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+script = ExtResource("3_y5aqe")
+
+[node name="select_stock_button_choice3" type="Button" parent="CustomizeArticle/SelectStock/SelectStockVboxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+script = ExtResource("3_y5aqe")
+
+[node name="select_stock_button_choice4" type="Button" parent="CustomizeArticle/SelectStock/SelectStockVboxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+script = ExtResource("3_y5aqe")
+
+[node name="select_stock_button_choice5" type="Button" parent="CustomizeArticle/SelectStock/SelectStockVboxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "BLOOD LUX(BLLX)"
+script = ExtResource("3_y5aqe")
+
+[node name="SelectBias" type="Control" parent="CustomizeArticle"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -62.0
+offset_top = -45.0
+offset_right = -22.0
+offset_bottom = -5.0
+
+[node name="SelectStockText" type="RichTextLabel" parent="CustomizeArticle/SelectBias"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 59.0
+offset_right = 259.0
+offset_bottom = 97.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]BIAS:"
+
+[node name="Button" type="Button" parent="CustomizeArticle/SelectBias"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 86.0
+offset_right = 122.0
+offset_bottom = 114.0
+theme = ExtResource("2_8cncj")
+text = "POSITIVE"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CustomizeArticle/SelectBias"]
+visible = false
+modulate = Color(1, 1, 1, 0.901961)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 118.0
+offset_right = 138.0
+offset_bottom = 278.0
+
+[node name="Button" type="Button" parent="CustomizeArticle/SelectBias/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "POSITIVE"
+
+[node name="Button2" type="Button" parent="CustomizeArticle/SelectBias/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "NEGATIVE"
+
+[node name="Button3" type="Button" parent="CustomizeArticle/SelectBias/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_8cncj")
+text = "RANDOM"
+
+[node name="SelectPrediction" type="Control" parent="CustomizeArticle"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -79.0
+offset_top = -45.0
+offset_right = -39.0
+offset_bottom = -5.0
+
+[node name="SelectPredictionTitle" type="RichTextLabel" parent="CustomizeArticle/SelectPrediction"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 59.0
+offset_right = 389.0
+offset_bottom = 97.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]CLOSING PRICE PREDICTION:"
+
+[node name="SelectPredictionSpinbox" type="SpinBox" parent="CustomizeArticle/SelectPrediction"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 85.0
+offset_right = 150.0
+offset_bottom = 116.0
+
+[node name="SelectPredictionPercentText" type="RichTextLabel" parent="CustomizeArticle/SelectPrediction"]
+offset_left = 158.0
+offset_top = 91.0
+offset_right = 293.0
+offset_bottom = 122.0
+theme = ExtResource("2_8cncj")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left](+39%)"
+
+[node name="DropboxCoverer" type="ColorRect" parent="CustomizeArticle"]
+visible = false
+layout_mode = 2
+offset_left = -549.0
+offset_top = -155.0
+offset_right = 325.0
+offset_bottom = 244.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.741176)
+
+[connection signal="pressed" from="UiBase/DecidePostYButton" to="." method="_on_decide_post_y_button_pressed"]
+[connection signal="pressed" from="UiBase/DecidePostNButton" to="." method="_on_decide_post_n_button_pressed"]
+[connection signal="pressed" from="CustomizeArticle/ChangePostType/ChangePostTypeButton" to="." method="_on_change_post_type_button_pressed"]
+[connection signal="pressed" from="CustomizeArticle/ChangePostType/ChangePostTypeVBox/ChangePostTypeFakeNews" to="." method="_on_change_post_type_fake_news_pressed"]
+[connection signal="pressed" from="CustomizeArticle/ChangePostType/ChangePostTypeVBox/ChangePostTypeRegularNews" to="." method="_on_change_post_type_regular_news_pressed"]
+[connection signal="pressed" from="CustomizeArticle/ChangePostType/ChangePostTypeVBox/ChangePostTypePrediction" to="." method="_on_change_post_type_prediction_pressed"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockButton" to="." method="_on_select_stock_button_pressed"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockVboxContainer/select_stock_button_choice1" to="." method="_on_selected_stock_button_changed"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockVboxContainer/select_stock_button_choice2" to="." method="_on_selected_stock_button_changed2"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockVboxContainer/select_stock_button_choice3" to="." method="_on_selected_stock_button_changed3"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockVboxContainer/select_stock_button_choice4" to="." method="_on_selected_stock_button_changed4"]
+[connection signal="pressed" from="CustomizeArticle/SelectStock/SelectStockVboxContainer/select_stock_button_choice5" to="." method="_on_selected_stock_button_changed5"]
+[connection signal="value_changed" from="CustomizeArticle/SelectPrediction/SelectPredictionSpinbox" to="." method="_on_select_prediction_spinbox_value_changed"]

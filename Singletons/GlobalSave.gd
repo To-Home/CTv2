@@ -7,6 +7,8 @@ class_name global_save
 @export var game_count: int = 0
 @export var win_rate: float = 0.0
 
+@export var spawned_stock_count : int = 0
+
 func update_win_rate():
 	win_rate = win_count/ game_count
 

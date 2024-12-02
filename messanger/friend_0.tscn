@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3ye4y232rbk4"]
+
+[ext_resource type="Script" path="res://messanger/friend_0.gd" id="1_6gbfg"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_b31jj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dk3mu"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hq3sm"]
+
+[node name="Friend_0" type="Button"]
+custom_minimum_size = Vector2(200, 80)
+offset_right = 312.0
+offset_bottom = 80.0
+script = ExtResource("1_6gbfg")
+
+[node name="FriendProfPic" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 19.0
+offset_right = 51.0
+offset_bottom = 59.0
+texture = SubResource("PlaceholderTexture2D_dk3mu")
+
+[node name="FriendName" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 9.0
+offset_right = 228.0
+offset_bottom = 35.0
+theme = ExtResource("1_b31jj")
+text = "Kleenex"
+
+[node name="FriendDesc" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 33.0
+offset_right = 295.0
+offset_bottom = 79.0
+theme = ExtResource("1_b31jj")
+theme_override_font_sizes/normal_font_size = 18
+text = "MANAGER OF MANUFACTURING ETF"
+
+[node name="UnseenMessageCount" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 27.0
+offset_right = 290.0
+offset_bottom = 59.0
+texture = SubResource("PlaceholderTexture2D_hq3sm")

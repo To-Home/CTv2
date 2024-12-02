@@ -16,7 +16,7 @@ func trigger():
 	
 
 func is_unlocked() -> bool:
-	if main_screen.level >= 10 and main_screen.has_won == false:
+	if main_screen.level >= 30 and main_screen.has_won == false:
 		return true
 	else:
 		return false

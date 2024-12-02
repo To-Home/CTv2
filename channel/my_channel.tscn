@@ -1,0 +1,125 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhgkkipaxn8er"]
+
+[ext_resource type="Script" path="res://channel/my_channel.gd" id="1_xkrf1"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_sk4js"]
+
+[sub_resource type="Gradient" id="Gradient_e3d6o"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.0142753, 0.0142752, 0.0142752, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c2s7x"]
+gradient = SubResource("Gradient_e3d6o")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0uiuq"]
+
+[node name="MyChannel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xkrf1")
+
+[node name="BGImage" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 280.0
+texture = SubResource("GradientTexture1D_c2s7x")
+
+[node name="ChannelButtons" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NewPostButton" type="Button" parent="ChannelButtons"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 212.0
+offset_right = 675.0
+offset_bottom = 263.0
+theme = ExtResource("2_sk4js")
+text = "NEW POST"
+
+[node name="MyChannelButton" type="Button" parent="ChannelButtons"]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 212.0
+offset_right = 526.0
+offset_bottom = 263.0
+theme = ExtResource("2_sk4js")
+text = "MY POSTS"
+
+[node name="PostHolder" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UserProf" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UserProfPic" type="TextureRect" parent="UserProf"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_left = 49.0
+offset_top = 36.0
+offset_right = 169.0
+offset_bottom = 156.0
+texture = SubResource("PlaceholderTexture2D_0uiuq")
+
+[node name="UserBio" type="RichTextLabel" parent="UserProf"]
+offset_left = 48.0
+offset_top = 172.0
+offset_right = 273.0
+offset_bottom = 265.0
+theme = ExtResource("2_sk4js")
+bbcode_enabled = true
+text = "[left]BIO
+EX-EFT MANAGER AT BLUEROCK INVESTMENTS."
+
+[node name="SubscriberCount" type="RichTextLabel" parent="UserProf"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 35.0
+offset_right = 686.0
+offset_bottom = 93.0
+theme = ExtResource("2_sk4js")
+bbcode_enabled = true
+text = "[right]SUBSCRIBER: 39,999"
+
+[node name="PaidSubCount" type="RichTextLabel" parent="UserProf"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 58.0
+offset_right = 686.0
+offset_bottom = 116.0
+theme = ExtResource("2_sk4js")
+bbcode_enabled = true
+text = "[right]PAID SUBSCRIBERS: 939"
+
+[node name="ReportCount" type="RichTextLabel" parent="UserProf"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 99.0
+offset_right = 686.0
+offset_bottom = 157.0
+theme = ExtResource("2_sk4js")
+theme_override_colors/default_color = Color(0.670588, 0, 0, 1)
+bbcode_enabled = true
+text = "[right]TIMES REPORTED: 309"
+
+[node name="NextPenaltyCount" type="RichTextLabel" parent="UserProf"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 127.0
+offset_right = 686.0
+offset_bottom = 185.0
+theme = ExtResource("2_sk4js")
+theme_override_colors/default_color = Color(0.670588, 0, 0, 1)
+bbcode_enabled = true
+text = "[right]NEXT PENALTY IN: 1,000 REPORTS"
+
+[connection signal="pressed" from="ChannelButtons/NewPostButton" to="." method="_on_new_post_button_pressed"]
+[connection signal="pressed" from="ChannelButtons/MyChannelButton" to="." method="_on_my_channel_button_pressed"]

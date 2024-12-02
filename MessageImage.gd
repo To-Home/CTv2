@@ -30,7 +30,7 @@ func _input(event):
 		#mail_open_shader.set("shader_parameter/y_rot" , (mouse_pos.x - self_pos.x)/20)
 		#mail_open_shader.set("shader_parameter/x_rot" , (self_pos.y - mouse_pos.y)/20)
 		
-	if event.is_action_pressed("left_click"):
+	if event.is_action_released("left_click"):
 		if main_screen.phase == 1:
 			if trade_message.visible == true:
 				#new_message.play()

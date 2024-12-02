@@ -96,6 +96,7 @@ func event_unique_function3():
 	if choice_numb == 3 and already_triggered == false:
 		
 		#CHOICE 3 FUNCTION
+		main_screen.balance += 1000 * ((main_screen.inflation + 100) /100)
 		triggered_death()
 		connected_thumbnail.tooltip_label.text = str(title3) + "\n\n[color=gray][font_size=20]" + str(description3)
 	

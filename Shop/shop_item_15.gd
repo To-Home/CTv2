@@ -11,12 +11,12 @@ func trigger():
 	
 	ResourceSaver.save(global_save_data, "user://savegame0.tres")
 	
-	main_screen.victory(" 'THE SUPERHUMAN' ")
+	main_screen.victory(" 'THE BILLIONAIRE' ")
 	
 	animation_player.play("bought")
 
 func is_unlocked() -> bool:
-	if main_screen.love_level >= 20 and main_screen.car_level >= 20 and main_screen.home_level >= 20 and main_screen.job_level >= 20 and main_screen.has_won == false:
+	if main_screen.balance >= 1_000_000_000 and main_screen.has_won == false:
 		return true
 	else:
 		return false

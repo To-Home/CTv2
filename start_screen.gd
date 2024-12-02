@@ -64,11 +64,14 @@ func _on_timer_timeout():
 
 @onready var main_camera = $MainCamera
 
+var mouse_move = true
+
 func _input(event):
-	if event is InputEventMouseMotion:
-		var drag_mult = 0.05
-		main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
-		main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
+	if mouse_move == true:
+		if event is InputEventMouseMotion:
+			var drag_mult = 0.05
+			main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
+			main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
 	
 	
 #	if event.is_action_pressed("ui_text_indent"):
@@ -122,8 +125,16 @@ func _on_stats_button_pressed():
 
 
 func save_info_refresh():
-	if FileAccess.file_exists("user://savegame1.tres"):
-		var save_data : SaveLoader = load("user://savegame1.tres") as SaveLoader
+	if DirAccess.dir_exists_absolute("user://save1") == false:
+		DirAccess.make_dir_absolute("user://save1")
+	if DirAccess.dir_exists_absolute("user://save2") == false:
+		DirAccess.make_dir_absolute("user://save2")
+	if DirAccess.dir_exists_absolute("user://save3") == false:
+		DirAccess.make_dir_absolute("user://save3")
+	
+	
+	if FileAccess.file_exists("user://save1/savegame1.tres"):
+		var save_data : SaveLoader = load("user://save1/savegame1.tres") as SaveLoader
 		
 		if save_data.playtime_min > 9:
 			save_info_1.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
@@ -133,8 +144,8 @@ func save_info_refresh():
 		save_info_1.text = "[right][EMPTY]"
 		
 		
-	if FileAccess.file_exists("user://savegame2.tres"):
-		var save_data : SaveLoader = load("user://savegame2.tres") as SaveLoader
+	if FileAccess.file_exists("user://save2/savegame2.tres"):
+		var save_data : SaveLoader = load("user://save2/savegame2.tres") as SaveLoader
 		
 		if save_data.playtime_min > 9:
 			save_info_2.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
@@ -144,8 +155,8 @@ func save_info_refresh():
 		save_info_2.text = "[right][EMPTY]"
 		
 		
-	if FileAccess.file_exists("user://savegame3.tres"):
-		var save_data : SaveLoader = load("user://savegame3.tres") as SaveLoader
+	if FileAccess.file_exists("user://save3/savegame3.tres"):
+		var save_data : SaveLoader = load("user://save3/savegame3.tres") as SaveLoader
 		
 		if save_data.playtime_min > 9:
 			save_info_3.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
@@ -161,8 +172,8 @@ func _on_save_1_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
-	if FileAccess.file_exists("user://savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
+		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
 		
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
@@ -188,8 +199,8 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
-	if FileAccess.file_exists("user://savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
+		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
@@ -213,8 +224,8 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
-	if FileAccess.file_exists("user://savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
+		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
 		
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
@@ -308,7 +319,7 @@ func _on_confirm_load_pressed():
 	
 func load_game():
 	
-	if FileAccess.file_exists("user://savegame" + str(SaveNum.save_number) + ".tres") == false:
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
 		var global_save_data: global_save = load("user://savegame0.tres") as global_save
 		global_save_data.game_count += 1
 		
@@ -319,7 +330,7 @@ func load_game():
 
 func _on_confirm_delete_pressed():
 	back_audio.play()
-	selected_file = "user://savegame" + str(SaveNum.save_number) + ".tres"
+	selected_file = "user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"
 	confirm_screen.visible = false
 	trigger_simple_popup("DELETE SAVE "  + str(SaveNum.save_number), "DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS.")
 
@@ -336,6 +347,7 @@ func _on_confirm_back_pressed():
 
 @onready var stats_text_data = $StatsScreen/StatsDataLeft/StatsTextData
 @onready var stats_reset_button = $StatsScreen/StatsButtons/StatsResetButton
+@onready var highscore_text = $StatsScreen/HighscoreText
 
 @onready var wins_text_lable = $StatsScreen/StatsDataRight/WinsTextLable
 @onready var wins_text_data = $StatsScreen/StatsDataRight/WinsTextData
@@ -414,7 +426,9 @@ func update_stats():
 		var desc2 = "$" + str(format_number_big_with_k(global_save_data.biggest_profit)) + "\n" + str(global_save_data.highest_return) + "%\n$" + str(format_number_big_with_k(global_save_data.highest_total_value)) + "\n" + str(global_save_data.highest_level) + "\n" + str(global_save_data.highest_age)
 		stats_text_data.text = desc1 + "\n" + desc2
 		
-		var win_label_1 = "[left]TOTAL WIN COUNT:\nMILLIONAIRE VICTORY:\nGURU VICTORY:\nSUPERHUMAN VICTORY:\nSURVIVOR VICTORY:"
+		highscore_text.text = "[center]HIGHSCORE(BEST TOTAL VALUE): \n$" + str(format_number_big_with_k(global_save_data.highest_total_value))
+		
+		var win_label_1 = "[left]TOTAL WIN COUNT:\nMILLIONAIRE VICTORY:\nBILLIONAIRE VICTORY:\nGURU VICTORY:\nSURVIVOR VICTORY:"
 		
 		var win_label_2 = "?????"
 		var win_label_3 = "?????"
@@ -433,7 +447,7 @@ func update_stats():
 		wins_text_lable.text = win_label_1 + "\n" + win_label_2 + "\n" + win_label_3 + "\n" + win_label_4 + "\n" + win_label_5
 	
 	
-		var win_data_1 = "[right]" + str(global_save_data.win_count) + "\n" + str(global_save_data.mill_win) + "\n" + str(global_save_data.guru_win) + "\n" + str(global_save_data.superhuman_win) + "\n" + str(global_save_data.survivor_win)
+		var win_data_1 = "[right]" + str(global_save_data.win_count) + "\n" + str(global_save_data.mill_win) + "\n" + str(global_save_data.superhuman_win) + "\n" + str(global_save_data.guru_win) + "\n" + str(global_save_data.survivor_win)
 		var win_data_2 = str(global_save_data.trusted_win)  + "\n" + str(global_save_data.hypergrowth_win)  + "\n" + str(global_save_data.alien_win)  + "\n" + str(global_save_data.history_win)
 		
 		wins_text_data.text = win_data_1 + "\n" + win_data_2
@@ -495,7 +509,7 @@ func trigger_simple_popup(title_text:String, desc_text:String):
 	pop_up_desc.text = "[center]" + desc_text
 	
 	var popup_desc_tween = pop_up_desc.create_tween()
-	popup_desc_tween.tween_property(pop_up_desc, "visible_ratio", 1.0, 0.8).from(0.0)
+	popup_desc_tween.tween_property(pop_up_desc, "visible_ratio", 1.0, 0.3).from(0.0)
 	
 	profile_pop_up_window.visible = true
 	button_coverer.visible = true
@@ -629,6 +643,11 @@ func setup_settings():
 	else:
 		filter_2.visible = false
 	
+	if global_settings_data.mouse_move == true:
+		mouse_move = true
+	else:
+		mouse_move = false
+	
 	if global_settings_data.fov == true:
 		pass
 		
@@ -703,3 +722,7 @@ func _on_credits_button_mouse_entered():
 
 
 
+
+
+func _on_bgm_finished():
+	bgm.play()

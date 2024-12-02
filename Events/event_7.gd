@@ -3,8 +3,8 @@ extends Event
 @onready var texture_rect = $ChoicePanel/TextureRect/TextureRect
 
 func _ready():
-	description1 = "REACH NET WORTH OF: $" + str(main_screen.format_number_big(snapped((main_screen.total_value-main_screen.loaned_amount)*1.5, 100))) + "(+50%)\n[color=green]REWARD ON SUCCESS: +1 SP\n[color=firebrick]PENALTY ON FAILURE: -10 ALL MAX STATS"
-	description2 = "REACH NET WORTH OF: $" + str(main_screen.format_number_big(	snapped((main_screen.total_value-main_screen.loaned_amount)*2, 100))) + "(+100%)\n[color=green]REWARD ON SUCCESS: +3 SP\n[color=firebrick]PENALTY ON FAILURE: -30 ALL MAX STATS"
+	description1 = "REACH NET WORTH OF: $" + str(main_screen.format_number_big(snapped((main_screen.total_value-main_screen.loaned_amount)*1.5, 100))) + "(+30%)\n[color=green]REWARD ON SUCCESS: +1 SP\n[color=firebrick]PENALTY ON FAILURE: -10 ALL MAX STATS"
+	description2 = "REACH NET WORTH OF: $" + str(main_screen.format_number_big(	snapped((main_screen.total_value-main_screen.loaned_amount)*2, 100))) + "(+100%)\n[color=green]REWARD ON SUCCESS: +3 SP\n[color=firebrick]PENALTY ON FAILURE: -20 ALL MAX STATS"
 	description3 = "REACH NET WORTH OF: $" + str(main_screen.format_number_big(	snapped((main_screen.total_value-main_screen.loaned_amount)*5, 100))) + "(+400%)\n[color=green]REWARD ON SUCCESS: +15 SP\n[color=firebrick]PENALTY ON FAILURE: -80 ALL MAX STATS"
 	
 		
@@ -76,8 +76,8 @@ func event_unique_function1():
 	if choice_numb == 1 and already_triggered == false:
 		
 		#CHOICE 1 FUNCTION
-		main_screen.year_objective_amount += (main_screen.total_value - main_screen.loaned_amount) * 1.5
-		main_screen.year_objective_percent = 50
+		main_screen.year_objective_amount += (main_screen.total_value - main_screen.loaned_amount) * 1.3
+		main_screen.year_objective_percent = 30
 		main_screen.year_objective_reward = 1
 		main_screen.year_objective_penalty = 10
 		
@@ -94,7 +94,7 @@ func event_unique_function2():
 		main_screen.year_objective_amount += (main_screen.total_value - main_screen.loaned_amount) * 2
 		main_screen.year_objective_percent = 100
 		main_screen.year_objective_reward = 3
-		main_screen.year_objective_penalty = 30
+		main_screen.year_objective_penalty = 20
 		
 		connected_thumbnail.tooltip_label.text = str(title2) + "\n[color=gray][font_size=20]" + "(" + str(duration_turns2) + " TURN(S) REMAINING)\n\n" + str(description2)
 	

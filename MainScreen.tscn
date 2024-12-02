@@ -1,4 +1,4 @@
-[gd_scene load_steps=289 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=317 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -118,12 +118,19 @@
 [ext_resource type="Texture2D" uid="uid://bq0cmoqrwafe6" path="res://Graphics/UI/Buttons/add_wishlist3.png" id="72_7nlho"]
 [ext_resource type="Texture2D" uid="uid://dn3kseab5h4tp" path="res://Graphics/UI/skills/skill_select_button1.png" id="72_8l33g"]
 [ext_resource type="Texture2D" uid="uid://jlh4135rqio2" path="res://Graphics/UI/Buttons/add_line3.png" id="72_8vxi6"]
+[ext_resource type="Texture2D" uid="uid://bqomma07va3ce" path="res://Graphics/UI/Buttons/surrender_flag1.png" id="72_uu1vv"]
+[ext_resource type="Texture2D" uid="uid://n3b5g8p1ebvs" path="res://Graphics/UI/Buttons/surrender_flag2.png" id="73_bj5un"]
 [ext_resource type="Texture2D" uid="uid://bip6po7ufa2um" path="res://Graphics/UI/skills/skill_select_button2.png" id="73_n1tuc"]
 [ext_resource type="Texture2D" uid="uid://cr7a36pnlmpg2" path="res://Graphics/UI/Buttons/clear_line1.png" id="73_s30hj"]
 [ext_resource type="Texture2D" uid="uid://iy5alhvsfb61" path="res://Graphics/UI/skills/skill_select_button3.png" id="74_00hnp"]
 [ext_resource type="Texture2D" uid="uid://d1tcv4ohs68tn" path="res://Graphics/UI/Buttons/clear_line2.png" id="74_rahhy"]
+[ext_resource type="Texture2D" uid="uid://cljc4tbjlmj6x" path="res://Graphics/UI/Buttons/surrender_flag3.png" id="74_uhur4"]
+[ext_resource type="Texture2D" uid="uid://bbon7c0k1ixkq" path="res://Graphics/UI/Buttons/TIPS1.PNG" id="75_78wyg"]
+[ext_resource type="Texture2D" uid="uid://bx6skh4kt7qw3" path="res://Graphics/UI/Buttons/TIPS.PNG" id="75_jkveb"]
 [ext_resource type="Texture2D" uid="uid://c6ojx4rwoxb2y" path="res://Graphics/UI/Buttons/clear_line3.png" id="75_jxsqt"]
+[ext_resource type="Texture2D" uid="uid://2w7c6c1rf6sv" path="res://Graphics/UI/Buttons/TIPS2.PNG" id="76_bk347"]
 [ext_resource type="Texture2D" uid="uid://b8grereahe0o7" path="res://Graphics/UI/Buttons/zoomin.png" id="76_sm67e"]
+[ext_resource type="Texture2D" uid="uid://urj3rmh3060h" path="res://Graphics/UI/Buttons/TIPS3.PNG" id="77_hcg3s"]
 [ext_resource type="Texture2D" uid="uid://b0dvtsc4ybxip" path="res://Graphics/UI/Buttons/zoomout.png" id="77_kqqy2"]
 [ext_resource type="Texture2D" uid="uid://ivjsxhm45vju" path="res://Graphics/UI/Buttons/zoomin2.png" id="83_2gdvy"]
 [ext_resource type="Texture2D" uid="uid://37laqeik34p" path="res://Graphics/UI/Buttons/REROLL1.png" id="84_2r54d"]
@@ -142,7 +149,6 @@
 [ext_resource type="Texture2D" uid="uid://dhdpe1umsi11h" path="res://Graphics/UI/shop/shoplegendaryslot3.png" id="106_6pbrd"]
 [ext_resource type="Texture2D" uid="uid://d0d471mpcuo1n" path="res://Graphics/UI/mail/messanger.png" id="108_mkpab"]
 [ext_resource type="AudioStream" uid="uid://5hva3nk8285f" path="res://SFX/gameover2.wav" id="109_131vq"]
-[ext_resource type="AudioStream" uid="uid://bgg1ivy0dbus7" path="res://SFX/music/roccow_funk_modulator_loop_cut.wav" id="110_c2w1u"]
 [ext_resource type="AudioStream" uid="uid://biahx0v208v07" path="res://SFX/gameover_crack.wav" id="110_hq44b"]
 [ext_resource type="Script" path="res://Translation.gd" id="110_slt0h"]
 [ext_resource type="AudioStream" uid="uid://cbjfx4p4y0o3w" path="res://SFX/bong/minus.wav" id="112_te5kx"]
@@ -155,6 +161,7 @@
 [ext_resource type="AudioStream" uid="uid://brpf2qiffi3v8" path="res://SFX/Retro5.wav" id="123_jevtj"]
 [ext_resource type="AudioStream" uid="uid://b3rrnxhkb4m4o" path="res://SFX/s2/button/4.wav" id="126_dwj6c"]
 [ext_resource type="AudioStream" uid="uid://b5rraoqd13tcx" path="res://SFX/s2/snareshot2.wav" id="126_ihd1l"]
+[ext_resource type="Texture2D" uid="uid://bcy7c6qakuy3e" path="res://Graphics/UI/sector_icon/1.png" id="126_x1jlu"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="127_5xnig"]
 [ext_resource type="AudioStream" uid="uid://dy206dcltmed2" path="res://SFX/dddd/dd3.wav" id="127_vvr4l"]
 [ext_resource type="AudioStream" uid="uid://bvnyqs83os0ls" path="res://SFX/shop_buy.wav" id="127_ycgaq"]
@@ -169,6 +176,14 @@
 [ext_resource type="AudioStream" uid="uid://d3uagh84s66p5" path="res://SFX/s2/blip7.wav" id="137_4c02n"]
 [ext_resource type="Texture2D" uid="uid://djm0sdaywm6il" path="res://Graphics/UI/Buttons/leverage_button.png" id="140_47qh3"]
 [ext_resource type="Texture2D" uid="uid://d3d85la5x5hrk" path="res://Graphics/UI/popup/tootip_small.png" id="150_lu17b"]
+[ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="168_0xdrv"]
+[ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="169_f4j4f"]
+[ext_resource type="Texture2D" uid="uid://hcnifvyfaqg" path="res://Graphics/UI/FRAMES/Sprite-0006.png" id="174_f5qmr"]
+[ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="175_uhw2m"]
+[ext_resource type="Texture2D" uid="uid://b2utfa4p1tpvw" path="res://Graphics/UI/tipsPic/trend.png" id="178_mak3r"]
+[ext_resource type="Texture2D" uid="uid://bp8m1russ3wgq" path="res://Graphics/UI/tipsPic/candle.png" id="178_wkras"]
+[ext_resource type="Texture2D" uid="uid://dloqc4gd0w5bd" path="res://Graphics/UI/tipsPic/reversal.png" id="180_ltn7s"]
+[ext_resource type="Texture2D" uid="uid://cn1haqpdh5hxq" path="res://Graphics/UI/tipsPic/breakthrough.png" id="181_d6ush"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
 texture = ExtResource("60_wwkoa")
@@ -188,6 +203,15 @@ texture = ExtResource("64_eu4rg")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knx6x"]
 texture = ExtResource("65_0egg1")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nyxyw"]
+texture = ExtResource("72_uu1vv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rbtg6"]
+texture = ExtResource("73_bj5un")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2pj86"]
+texture = ExtResource("74_uhur4")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wdk6"]
 texture = ExtResource("15_1u7dg")
 
@@ -204,7 +228,7 @@ shader_parameter/Line_Width = 0.2
 shader_parameter/Brightness = 3.0
 shader_parameter/Rotation_deg = 36.0
 shader_parameter/Distortion = 2.0
-shader_parameter/Speed = 0.8
+shader_parameter/Speed = 1.5
 shader_parameter/Position = 0.0
 shader_parameter/Position_Min = 0.25
 shader_parameter/Position_Max = 0.5
@@ -226,7 +250,7 @@ shader_parameter/Line_Width = 0.2
 shader_parameter/Brightness = 3.0
 shader_parameter/Rotation_deg = 36.0
 shader_parameter/Distortion = 2.0
-shader_parameter/Speed = 0.8
+shader_parameter/Speed = 1.5
 shader_parameter/Position = 0.0
 shader_parameter/Position_Min = 0.25
 shader_parameter/Position_Max = 0.5
@@ -523,6 +547,15 @@ _data = {
 "mail_open": SubResource("Animation_k7566"),
 "new_mail": SubResource("Animation_rq6os")
 }
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ifww"]
+texture = ExtResource("75_78wyg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vey16"]
+texture = ExtResource("76_bk347")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cv1ta"]
+texture = ExtResource("77_hcg3s")
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3lhj5"]
 
@@ -1193,6 +1226,72 @@ tracks/4/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_k6q0c"]
+resource_name = "SceneSwap_timeslip"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BLACK:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3.6, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ProfileScreen/BLACK/tempText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 3.3, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.3, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/ColorRect:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.6, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"newphase_sound"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_1bs36"]
 resource_name = "ScreenShake"
 tracks/0/type = "value"
@@ -1741,72 +1840,6 @@ tracks/2/keys = {
 "values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
 }
 
-[sub_resource type="Animation" id="Animation_k6q0c"]
-resource_name = "SceneSwap_timeslip"
-length = 5.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ProfileScreen/BLACK:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(3.6, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("ProfileScreen/BLACK/tempText:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 3.3, 3.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 3.3, 3.6),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(3.6, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/4/type = "method"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath(".")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(3.7),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"newphase_sound"
-}]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
 _data = {
 "NewBar": SubResource("Animation_8csj3"),
@@ -2036,6 +2069,37 @@ texture = ExtResource("44_saaua")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ku2b"]
 texture = ExtResource("44_saaua")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qj0s2"]
+shader = ExtResource("94_7l6ec")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.077
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 25.5
+shader_parameter/Distortion = 2.0
+shader_parameter/Speed = 0.8
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n0cm3"]
+texture = ExtResource("175_uhw2m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dvrhv"]
+texture = ExtResource("39_h0c06")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qdntt"]
+texture = ExtResource("40_v0eht")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4glc"]
+texture = ExtResource("41_l1plv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yeaoj"]
+texture = ExtResource("42_33bcl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rslvd"]
+texture = ExtResource("43_iancr")
+
 [sub_resource type="Animation" id="Animation_e8n0r"]
 length = 0.001
 tracks/0/type = "value"
@@ -2166,6 +2230,91 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
 
+[node name="SurrenderButtonShop" type="Button" parent="ProfileScreen/DownBar"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 252.0
+offset_top = 671.0
+offset_right = 292.0
+offset_bottom = 711.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nyxyw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rbtg6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2pj86")
+
+[node name="Calendar" type="Control" parent="ProfileScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 863.0
+offset_top = 665.0
+offset_right = 903.0
+offset_bottom = 705.0
+
+[node name="DateTextShop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -3.0
+offset_right = 305.0
+offset_bottom = 50.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "DAY 0"
+
+[node name="AgeTextShop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 3.0
+offset_right = 109.0
+offset_bottom = 39.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "AGE 20"
+
+[node name="MonthTextShop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 110.0
+offset_bottom = 57.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "MONTH 1"
+
+[node name="DateText2Shop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+visible = false
+layout_mode = 0
+offset_left = 1365.0
+offset_top = -3.0
+offset_right = 1538.0
+offset_bottom = 50.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "DAY 0"
+
+[node name="AgeText2Shop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+visible = false
+layout_mode = 0
+offset_left = 1251.0
+offset_top = 3.0
+offset_right = 1342.0
+offset_bottom = 39.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "AGE 20"
+
+[node name="MonthText2Shop" type="RichTextLabel" parent="ProfileScreen/Calendar"]
+visible = false
+layout_mode = 0
+offset_left = 1252.0
+offset_top = 21.0
+offset_right = 1343.0
+offset_bottom = 57.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "MONTH 1"
+
 [node name="Profile" type="Control" parent="ProfileScreen"]
 layout_mode = 3
 anchors_preset = 0
@@ -2203,7 +2352,7 @@ offset_bottom = 81.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 40
-text = "BALANCE: $10000"
+text = "BALANCE: $5,000"
 fit_content = true
 autowrap_mode = 0
 script = ExtResource("59_0kbjv")
@@ -2222,6 +2371,7 @@ bbcode_enabled = true
 text = "INCOME: $1000"
 
 [node name="ObjectiveTextProfile" type="RichTextLabel" parent="ProfileScreen/Profile"]
+layout_mode = 0
 offset_left = 229.0
 offset_top = 106.0
 offset_right = 633.0
@@ -2594,9 +2744,9 @@ theme = ExtResource("15_n4605")
 text = "INFLATION (+5%) / ALL COSTS UP"
 
 [node name="NextMonthButton" type="Button" parent="ProfileScreen"]
-offset_left = 956.0
+offset_left = 689.0
 offset_top = 663.0
-offset_right = 1124.0
+offset_right = 857.0
 offset_bottom = 713.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
@@ -2677,25 +2827,25 @@ theme_override_constants/separation = 10
 
 [node name="ShopMenu1" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
-focus_mode = 0
+focus_mode = 1
 theme = ExtResource("15_n4605")
 text = "QUICK CHARGE"
 
 [node name="ShopMenu2" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
-focus_mode = 0
+focus_mode = 1
 theme = ExtResource("15_n4605")
 text = "SACRIFICE"
 
 [node name="ShopMenu3" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
-focus_mode = 0
+focus_mode = 1
 theme = ExtResource("15_n4605")
 text = "SPECIAL"
 
-[node name="ShopMenu5" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
+[node name="ShopMenu4" type="Button" parent="ProfileScreen/Shop/VBoxContainer"]
 layout_mode = 2
-focus_mode = 0
+focus_mode = 1
 theme = ExtResource("15_n4605")
 theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
 text = "VICTORY"
@@ -2771,14 +2921,15 @@ offset_right = 144.0
 offset_bottom = 144.0
 texture = ExtResource("2_18aan")
 
-[node name="LoveThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
+[node name="upgradeShine1" type="ColorRect" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
 z_index = -1
 texture_filter = 1
 material = SubResource("ShaderMaterial_x3agw")
+layout_mode = 0
 offset_left = 1.0
 offset_right = 143.0
 offset_bottom = 145.0
-texture = ExtResource("2_18aan")
+color = Color(4.81308e-08, 0.865719, 0.33891, 1)
 
 [node name="LoveButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/LoveFrame"]
 modulate = Color(0, 0.623529, 0.235294, 1)
@@ -2813,13 +2964,14 @@ offset_right = 144.0
 offset_bottom = 144.0
 texture = ExtResource("32_3oa7e")
 
-[node name="JobThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
+[node name="upgradeShine2" type="ColorRect" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
 z_index = -1
 texture_filter = 1
 material = SubResource("ShaderMaterial_x2stt")
+layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
-texture = ExtResource("32_3oa7e")
+color = Color(0.717647, 1, 0.262745, 1)
 
 [node name="JobButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/JobFrame"]
 modulate = Color(0.545623, 0.821538, 3.85046e-07, 1)
@@ -2854,13 +3006,14 @@ offset_right = 144.0
 offset_bottom = 144.0
 texture = ExtResource("33_nmvsn")
 
-[node name="HomeThumbnail2" type="TextureRect" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
+[node name="upgradeShine3" type="ColorRect" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
 z_index = -1
 texture_filter = 1
 material = ExtResource("28_nrjhp")
+layout_mode = 0
 offset_right = 144.0
 offset_bottom = 144.0
-texture = ExtResource("33_nmvsn")
+color = Color(1, 0.616809, 0.533557, 1)
 
 [node name="HomeButton" type="Button" parent="ProfileScreen/Assets/HBoxContainer/HouseFrame"]
 modulate = Color(1, 0.356863, 0.231373, 1)
@@ -3123,6 +3276,18 @@ theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_8pjg7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2dmf2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_r4eoo")
+
+[node name="ExpPageNumb" type="RichTextLabel" parent="ProfileScreen/ExpUpgrades/ExpPageButton"]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 5.0
+offset_right = 187.0
+offset_bottom = 45.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]1"
 
 [node name="UpgradePage1" type="Control" parent="ProfileScreen/ExpUpgrades"]
 anchors_preset = 0
@@ -4189,6 +4354,14 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="ColorRect" type="ColorRect" parent="ProfileScreen/SecondaryButtons/ProfilePopUpWindow"]
+layout_mode = 0
+offset_left = 1430.0
+offset_top = -979.0
+offset_right = 2975.0
+offset_bottom = 62.0
+color = Color(0, 0, 0, 0.341176)
+
 [node name="SimplePopUpBox" type="TextureRect" parent="ProfileScreen/SecondaryButtons/ProfilePopUpWindow"]
 layout_mode = 0
 offset_left = 1876.0
@@ -4302,6 +4475,14 @@ offset_left = 20.0
 offset_top = -2.0
 offset_right = 60.0
 offset_bottom = 38.0
+
+[node name="ColorRect" type="ColorRect" parent="ProfileScreen/SecondaryButtons/SelectEventWindow"]
+layout_mode = 0
+offset_left = 1388.0
+offset_top = -1014.0
+offset_right = 2967.0
+offset_bottom = 29.0
+color = Color(0, 0, 0, 0.341176)
 
 [node name="SelectEventBox" type="TextureRect" parent="ProfileScreen/SecondaryButtons/SelectEventWindow"]
 layout_mode = 0
@@ -4578,6 +4759,68 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
 
+[node name="SurrenderButton" type="Button" parent="TradeScreen/DownBar"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = -106.0
+offset_top = -275.0
+offset_right = -66.0
+offset_bottom = -235.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nyxyw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rbtg6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2pj86")
+
+[node name="NewsButton" type="Button" parent="TradeScreen/DownBar"]
+self_modulate = Color(1, 0.627451, 0, 1)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = -37.0
+offset_top = -276.0
+offset_right = 3.0
+offset_bottom = -236.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nyxyw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rbtg6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2pj86")
+
+[node name="ForumButton" type="Button" parent="TradeScreen/DownBar"]
+visible = false
+modulate = Color(1, 0.462745, 1, 1)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = -36.0
+offset_top = -275.0
+offset_right = 4.0
+offset_bottom = -235.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nyxyw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rbtg6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2pj86")
+
+[node name="TipsButton" type="Button" parent="TradeScreen/DownBar"]
+visible = false
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 0
+offset_left = -42.0
+offset_top = -276.0
+offset_right = 54.0
+offset_bottom = -244.0
+scale = Vector2(1.3, 1.3)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ifww")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vey16")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cv1ta")
+
+[node name="TipsShine" type="TextureRect" parent="TradeScreen/DownBar/TipsButton"]
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_top = 2.28882e-05
+offset_right = 96.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("75_jkveb")
+
 [node name="ChartScreen" type="TextureRect" parent="TradeScreen"]
 visible = false
 anchors_preset = 8
@@ -4838,12 +5081,14 @@ offset_right = 703.0
 offset_bottom = 720.0
 
 [node name="PlayStopFrame" type="TextureRect" parent="TradeScreen/play_stop"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("8_ylt1g")
 
 [node name="PlayButton" type="Button" parent="TradeScreen/play_stop"]
+visible = false
 layout_mode = 0
 offset_right = 74.0
 offset_bottom = 50.0
@@ -4856,6 +5101,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_40lpf")
 toggle_mode = true
 
 [node name="StopButton" type="Button" parent="TradeScreen/play_stop"]
+visible = false
 layout_mode = 0
 offset_left = 84.0
 offset_right = 158.0
@@ -4870,6 +5116,7 @@ toggle_mode = true
 button_pressed = true
 
 [node name="PlaySpeed1" type="Button" parent="TradeScreen/play_stop"]
+visible = false
 custom_minimum_size = Vector2(46, 16)
 layout_mode = 0
 offset_left = -74.0
@@ -4886,6 +5133,7 @@ toggle_mode = true
 button_pressed = true
 
 [node name="PlaySpeed2" type="Button" parent="TradeScreen/play_stop"]
+visible = false
 custom_minimum_size = Vector2(46, 16)
 layout_mode = 0
 offset_left = -74.0
@@ -4911,6 +5159,38 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_w5qps")
 theme_override_styles/hover = SubResource("StyleBoxTexture_x4o8c")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kop8n")
 
+[node name="StartDayButton" type="Button" parent="TradeScreen/play_stop"]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 30
+text = "START DAY"
+
+[node name="EndDayButton" type="Button" parent="TradeScreen/play_stop"]
+visible = false
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 30
+text = "END DAY"
+
+[node name="PayDebt" type="Button" parent="TradeScreen/play_stop"]
+visible = false
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/font_size = 30
+text = "END WEEK"
+
 [node name="Calendar" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
@@ -4932,7 +5212,7 @@ text = "DAY 0"
 
 [node name="AgeText" type="RichTextLabel" parent="TradeScreen/Calendar"]
 layout_mode = 0
-offset_left = 18.0
+offset_left = -5.0
 offset_top = 3.0
 offset_right = 109.0
 offset_bottom = 39.0
@@ -4942,9 +5222,9 @@ text = "AGE 20"
 
 [node name="MonthText" type="RichTextLabel" parent="TradeScreen/Calendar"]
 layout_mode = 0
-offset_left = 19.0
+offset_left = -5.0
 offset_top = 21.0
-offset_right = 110.0
+offset_right = 109.0
 offset_bottom = 57.0
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
@@ -5131,6 +5411,94 @@ offset_bottom = 402.0
 mouse_filter = 2
 texture = ExtResource("44_8u8b2")
 
+[node name="BuyMaxButton2" type="Button" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.662745)
+layout_mode = 0
+offset_left = 684.445
+offset_top = 336.0
+offset_right = 746.445
+offset_bottom = 366.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "50%"
+
+[node name="BuyMaxFrame2" type="TextureRect" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.662745)
+layout_mode = 0
+offset_left = 684.445
+offset_top = 336.0
+offset_right = 746.445
+offset_bottom = 366.0
+mouse_filter = 2
+texture = ExtResource("43_8avw7")
+
+[node name="SellMaxButton2" type="Button" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.662745)
+layout_mode = 0
+offset_left = 684.445
+offset_top = 372.0
+offset_right = 746.445
+offset_bottom = 402.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "50%"
+
+[node name="SellMaxFrame2" type="TextureRect" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.662745)
+layout_mode = 0
+offset_left = 684.445
+offset_top = 372.0
+offset_right = 746.445
+offset_bottom = 402.0
+mouse_filter = 2
+texture = ExtResource("44_8u8b2")
+
+[node name="BuyMaxButton3" type="Button" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.490196)
+layout_mode = 0
+offset_left = 618.889
+offset_top = 336.0
+offset_right = 680.889
+offset_bottom = 366.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "25%"
+
+[node name="BuyMaxFrame3" type="TextureRect" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.490196)
+layout_mode = 0
+offset_left = 618.889
+offset_top = 336.0
+offset_right = 680.889
+offset_bottom = 366.0
+mouse_filter = 2
+texture = ExtResource("43_8avw7")
+
+[node name="SellMaxButton3" type="Button" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.490196)
+layout_mode = 0
+offset_left = 618.889
+offset_top = 372.0
+offset_right = 680.889
+offset_bottom = 402.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_fonts/font = ExtResource("6_gwig8")
+text = "25%"
+
+[node name="SellMaxFrame3" type="TextureRect" parent="TradeScreen/ChartPanel/Order"]
+modulate = Color(1, 1, 1, 0.490196)
+layout_mode = 0
+offset_left = 618.889
+offset_top = 372.0
+offset_right = 680.889
+offset_bottom = 402.0
+mouse_filter = 2
+texture = ExtResource("44_8u8b2")
+
 [node name="DrawLine" type="Control" parent="TradeScreen/ChartPanel" node_paths=PackedStringArray("main_screen")]
 anchors_preset = 0
 offset_left = -653.0
@@ -5186,7 +5554,19 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_segbf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_s3xfy")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qwisw")
 
+[node name="DueAmountLabel" type="RichTextLabel" parent="TradeScreen/ChartPanel"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 358.0
+offset_right = 527.0
+offset_bottom = 419.0
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "[color=pink]DEBT DUE THIS WEEK: [/color]
+[font_size=40][color=firebrick]$10,000"
+
 [node name="LevelUp" type="Control" parent="TradeScreen"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -84.0
@@ -5232,11 +5612,20 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_uey7b")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ky8oe")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_at6py")
 
+[node name="LevelUpFlash" type="ColorRect" parent="TradeScreen/LevelUp"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 199.0
+offset_top = -500.0
+offset_right = 310.0
+offset_bottom = -431.0
+mouse_filter = 2
+
 [node name="tooltip" type="TextureRect" parent="TradeScreen/LevelUp"]
 visible = false
 layout_mode = 0
 offset_left = 93.0
-offset_top = -674.0
+offset_top = -696.0
 offset_right = 419.0
 offset_bottom = -503.0
 texture = ExtResource("64_s0wt4")
@@ -5246,7 +5635,7 @@ layout_mode = 0
 offset_left = 14.0
 offset_top = 16.0
 offset_right = 307.0
-offset_bottom = 136.0
+offset_bottom = 157.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -5256,6 +5645,7 @@ text = "LEVEL 5 [color=gray][font_size=20](EXP 32/1000)
 GAINED EXP SCALES WITH RETURN AMOUNT AND PERCENTAGE."
 
 [node name="BarsOnTrade" type="Control" parent="TradeScreen"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 149.0
@@ -5401,14 +5791,14 @@ texture = ExtResource("37_rbono")
 clip_contents = false
 layout_mode = 0
 offset_left = 971.0
-offset_top = 274.0
+offset_top = 320.0
 offset_right = 1160.0
-offset_bottom = 329.0
+offset_bottom = 375.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.580392, 0.580392, 0.580392, 1)
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "[right]QUARTERLY CHANGE"
+text = "[right]WEEKLY CHANGE"
 
 [node name="TodayValueText" type="RichTextLabel" parent="TradeScreen/TradeAsset/TodayValueTitle"]
 layout_mode = 0
@@ -5451,9 +5841,9 @@ text = "[right]$908,234,000,000"
 clip_contents = false
 layout_mode = 0
 offset_left = 1034.0
-offset_top = 227.0
+offset_top = 273.0
 offset_right = 1160.0
-offset_bottom = 270.0
+offset_bottom = 316.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.580392, 0.580392, 0.580392, 1)
 theme_override_font_sizes/normal_font_size = 18
@@ -5472,6 +5862,7 @@ bbcode_enabled = true
 text = "[right]$32,555"
 
 [node name="ObjectiveTitle" type="RichTextLabel" parent="TradeScreen/TradeAsset"]
+visible = false
 clip_contents = false
 layout_mode = 0
 offset_left = 971.0
@@ -5520,9 +5911,9 @@ script = ExtResource("8_nkrua")
 visible = false
 custom_minimum_size = Vector2(200, 30)
 layout_mode = 0
-offset_left = 19.0
+offset_left = 43.0
 offset_top = 4.0
-offset_right = 317.0
+offset_right = 341.0
 offset_bottom = 34.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
@@ -5552,6 +5943,15 @@ mouse_filter = 2
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
 text = "(9.9%)"
+
+[node name="StockWLLogo" type="TextureRect" parent="TradeScreen/Wishlist/SelectStockButton"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 3.0
+offset_right = 36.0
+offset_bottom = 23.0
+texture = ExtResource("126_x1jlu")
 
 [node name="MyStockReturn" type="RichTextLabel" parent="TradeScreen/Wishlist/SelectStockButton"]
 visible = false
@@ -5702,14 +6102,26 @@ text = "WISHLISTS 1/5"
 [node name="WishlistAddButton" type="Button" parent="TradeScreen/Wishlist/WishlistTag"]
 layout_mode = 0
 offset_left = 263.0
-offset_right = 287.0
-offset_bottom = 24.0
+offset_right = 295.0
+offset_bottom = 32.0
+scale = Vector2(0.75, 0.75)
 focus_mode = 0
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_vt8xj")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4fwq5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p3n45")
 text = "+"
+
+[node name="WishlistShine" type="ColorRect" parent="TradeScreen/Wishlist/WishlistTag"]
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_left = 264.0
+offset_top = 1.0
+offset_right = 293.0
+offset_bottom = 30.0
+scale = Vector2(0.75, 0.75)
+mouse_filter = 2
+color = Color(0.356863, 1, 0.627451, 1)
 
 [node name="MyStocks" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -5822,6 +6234,83 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.45098, 1, 0.513726, 1)
 bbcode_enabled = true
 text = "▼ RETURN"
+
+[node name="DayEndHolder" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_top = 20.0
+offset_right = 38.0
+offset_bottom = 60.0
+
+[node name="InvenInfoHolder" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -4.0
+offset_top = 40.0
+offset_right = 36.0
+offset_bottom = 80.0
+
+[node name="DebtScreen" type="Control" parent="TradeScreen"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -4.0
+offset_top = 40.0
+offset_right = 36.0
+offset_bottom = 80.0
+
+[node name="TextureRect" type="TextureRect" parent="TradeScreen/DebtScreen"]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 192.0
+offset_right = 948.0
+offset_bottom = 492.0
+texture = ExtResource("13_uedpd")
+
+[node name="DebtTitle" type="RichTextLabel" parent="TradeScreen/DebtScreen"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 220.0
+offset_right = 890.0
+offset_bottom = 279.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]WARNING"
+
+[node name="DebtDesc" type="RichTextLabel" parent="TradeScreen/DebtScreen"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 272.0
+offset_right = 890.0
+offset_bottom = 478.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]CURRENT WEEK IS ABOUT TO END.
+YOUR OUTSTANDING LOAN IS AT $10,000
+
+PROCEED TO PAYMENT?"
+
+[node name="DebtProceed" type="Button" parent="TradeScreen/DebtScreen"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 422.0
+offset_right = 631.0
+offset_bottom = 464.0
+theme = ExtResource("15_n4605")
+text = "PROCEED"
+
+[node name="DebtCancel" type="Button" parent="TradeScreen/DebtScreen"]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 422.0
+offset_right = 780.0
+offset_bottom = 463.0
+theme = ExtResource("15_n4605")
+text = "BACK"
 
 [node name="ChooseSkill" type="Control" parent="TradeScreen"]
 visible = false
@@ -6160,10 +6649,10 @@ color = Color(0, 0, 0, 1)
 [node name="temtxt2" type="RichTextLabel" parent="TradeScreen/ColorRect"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 84.0
-offset_top = 379.0
-offset_right = 1409.0
-offset_bottom = 650.0
+offset_left = 129.0
+offset_top = 395.0
+offset_right = 1454.0
+offset_bottom = 666.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 120
@@ -6172,6 +6661,44 @@ text = "[center]BOOTING..."
 visible_characters = 0
 visible_ratio = 0.0
 
+[node name="ChartScreenBox" type="TextureRect" parent="TradeScreen"]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 175.0
+offset_top = 161.0
+offset_right = 875.0
+offset_bottom = 291.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_3lhj5")
+metadata/_edit_use_anchors_ = true
+
+[node name="DrawLine" type="Line2D" parent="TradeScreen/ChartScreenBox"]
+width = 2.0
+default_color = Color(0.521569, 1, 0.698039, 0.619608)
+
+[node name="NewsHolder" type="Control" parent="TradeScreen"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 264.0
+offset_top = 123.0
+offset_right = 304.0
+offset_bottom = 163.0
+mouse_filter = 2
+
+[node name="NewsCoverer" type="Button" parent="TradeScreen/NewsHolder"]
+layout_mode = 0
+offset_left = -316.0
+offset_top = -162.0
+offset_right = 1135.0
+offset_bottom = 690.0
+
 [node name="SettingsHolderTrade" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
@@ -6179,6 +6706,7 @@ offset_left = 339.0
 offset_top = 232.0
 offset_right = 379.0
 offset_bottom = 272.0
+mouse_filter = 2
 
 [node name="setting_coverer_trade" type="Button" parent="TradeScreen/SettingsHolderTrade"]
 visible = false
@@ -6199,7 +6727,7 @@ bus = &"bgm"
 wait_time = 0.533
 
 [node name="TradeBGM2" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("110_c2w1u")
+stream = ExtResource("35_fmfaw")
 volume_db = -5.0
 bus = &"bgm"
 
@@ -6396,6 +6924,62 @@ main_screen = NodePath("..")
 wait_time = 30.0
 autostart = true
 
+[node name="giveupScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 431.0
+offset_top = -551.0
+offset_right = 471.0
+offset_bottom = -511.0
+
+[node name="giveupCoverer" type="Button" parent="giveupScreen"]
+layout_mode = 0
+offset_left = -397.0
+offset_top = -321.0
+offset_right = 1017.0
+offset_bottom = 566.0
+focus_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="giveupScreen"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("19_3fbjs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="giveupScreen"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 23.0
+offset_right = 536.0
+offset_bottom = 200.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]GIVE UP?
+[font_size=20]
+THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
+
+[node name="giveupConfirm" type="Button" parent="giveupScreen"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 136.0
+offset_right = 282.0
+offset_bottom = 178.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+text = "CONFIRM"
+
+[node name="giveupBack" type="Button" parent="giveupScreen"]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 136.0
+offset_right = 424.0
+offset_bottom = 178.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+text = "BACK"
+
 [node name="GameOverScreen" type="Control" parent="."]
 visible = false
 z_index = 1
@@ -6490,6 +7074,38 @@ bbcode_enabled = true
 text = "[center]CLEAR RATE: 0.0%
 (O WINS 10 LOSSES)"
 
+[node name="SteamIcon" type="TextureRect" parent="GameOverScreen/GameOverFrame"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 355.0
+offset_right = 139.0
+offset_bottom = 395.0
+texture = ExtResource("168_0xdrv")
+
+[node name="SteamLink" type="LinkButton" parent="GameOverScreen/GameOverFrame"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 355.0
+offset_right = 139.0
+offset_bottom = 395.0
+uri = "https://store.steampowered.com/app/3271420/Chart_Trading_Simulator_Demo/"
+
+[node name="DiscordIcon" type="TextureRect" parent="GameOverScreen/GameOverFrame"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 355.0
+offset_right = 201.0
+offset_bottom = 395.0
+texture = ExtResource("169_f4j4f")
+
+[node name="DiscordLink" type="LinkButton" parent="GameOverScreen/GameOverFrame"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 355.0
+offset_right = 201.0
+offset_bottom = 395.0
+uri = "https://discord.com/invite/AxcWFHCDn5"
+
 [node name="ReplayButton" type="Button" parent="GameOverScreen/GameOverFrame"]
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
@@ -6518,9 +7134,9 @@ text = "MAIN MENU"
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 1536.0
+offset_left = 1525.0
 offset_top = -748.0
-offset_right = 1576.0
+offset_right = 1565.0
 offset_bottom = -708.0
 
 [node name="VictoryCoverer" type="ColorRect" parent="VictoryScreen"]
@@ -6596,6 +7212,7 @@ text = "[center]CLEAR RATE: 0.0%
 (O WINS 10 LOSSES)"
 
 [node name="ContinueButton" type="Button" parent="VictoryScreen/VictoryFrame"]
+visible = false
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
 offset_left = 38.0
@@ -6605,6 +7222,7 @@ offset_bottom = 418.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
+disabled = true
 text = "ENDLESS"
 
 [node name="ReplayButton" type="Button" parent="VictoryScreen/VictoryFrame"]
@@ -6631,28 +7249,40 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_8ku2b")
 text = "MAIN MENU"
 
-[node name="ChartScreenBox" type="TextureRect" parent="."]
-self_modulate = Color(1, 1, 1, 0)
-clip_contents = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 259.0
-offset_top = -656.0
-offset_right = 959.0
-offset_bottom = -526.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_3lhj5")
-metadata/_edit_use_anchors_ = true
+[node name="SteamIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 355.0
+offset_right = 139.0
+offset_bottom = 395.0
+texture = ExtResource("168_0xdrv")
 
-[node name="DrawLine" type="Line2D" parent="ChartScreenBox"]
-width = 2.0
-default_color = Color(0.521569, 1, 0.698039, 0.619608)
+[node name="SteamLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 355.0
+offset_right = 139.0
+offset_bottom = 395.0
+uri = "https://store.steampowered.com/app/3271420/Chart_Trading_Simulator_Demo/"
+
+[node name="DiscordIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 355.0
+offset_right = 201.0
+offset_bottom = 395.0
+texture = ExtResource("169_f4j4f")
+
+[node name="DiscordLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 355.0
+offset_right = 201.0
+offset_bottom = 395.0
+uri = "https://discord.com/invite/AxcWFHCDn5"
 
 [node name="Leverage" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 31.0
@@ -6679,6 +7309,16 @@ offset_top = -1.0
 offset_right = 159.0
 offset_bottom = 27.0
 texture = ExtResource("140_47qh3")
+
+[node name="LeverageShiner" type="ColorRect" parent="Leverage"]
+material = SubResource("ShaderMaterial_qj0s2")
+layout_mode = 0
+offset_left = 769.0
+offset_top = 165.0
+offset_right = 923.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(1, 1, 0, 1)
 
 [node name="LeverageDropdown" type="VBoxContainer" parent="Leverage"]
 visible = false
@@ -6749,9 +7389,399 @@ offset_bottom = 141.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "LEVERAGE MULTIPLIES YOUR RETURNS.
+text = "LEVERAGE [color=darkgray]MULTIPLIES YOUR RETURNS.
 
 LEVERAGE RATE CANNOT BE CHANGED WHILE ANY STOCKS ARE OWNED."
+
+[node name="Tips" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsClose" type="Button" parent="Tips"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = -834.0
+offset_right = 1385.0
+offset_bottom = -48.0
+focus_mode = 0
+
+[node name="TipsFrame" type="ColorRect" parent="Tips"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = -631.0
+offset_right = 975.0
+offset_bottom = -350.0
+scale = Vector2(1.39, 1.39)
+color = Color(0, 0, 0, 0.709804)
+
+[node name="TextureRect" type="TextureRect" parent="Tips/TipsFrame"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -48.0
+offset_right = 810.0
+offset_bottom = 282.0
+texture = ExtResource("174_f5qmr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tips/TipsFrame"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -50.0
+offset_right = 138.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 40
+text = "TIPS"
+
+[node name="TipsImageFrame" type="TextureRect" parent="Tips"]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -608.0
+offset_right = 804.0
+offset_bottom = -308.0
+texture = ExtResource("13_uedpd")
+
+[node name="TipsText" type="Control" parent="Tips"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextPage-1" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle0" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage-1"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1278.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=50]CHART GENERATION"
+
+[node name="TipsTextDesc0" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage-1"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -264.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "ALL CHARTS IN `CHART TRADING SIMULATOR' IS GENERATED BASED ON REAL HISTORIC STOCK DATA, PULLED FROM US STOCK MARKET.
+
+THEREFORE, REAL TRADING TECHNIQUES COULD BE APPLIED IN GAME.
+
+TIPS HERE, WILL EXPLAIN BASIC TRADING METHODS.
+IT MAY HELP YOU, IF YOU ARE NOT FAMILIAR WITH STOCKS."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage-1"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+
+[node name="TipsTextPage0" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle0" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage0"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1262.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=50]CANDLES"
+
+[node name="TipsTextDesc0" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage0"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -262.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "THESE `BARS' THAT MAKE UP CHARTS ARE CALLED CANDLES, OR CANDLE BARS.
+
+EACH CANDLE REPRESENTS PRICE CHANGE IN A CERTAIN TIME FRAME.
+IN CHART TRADING SIMULATOR, EVERY CANDLE REPRESENTS A `DAY'.
+
+IF THE PRICE ROSE DURING THE DAY, BAR BECOMES GREEN. IF IT FELL, IT IS RED."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage0"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("178_wkras")
+
+[node name="TipsTextPage1" type="Control" parent="Tips/TipsText"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle1" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage1"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1262.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=50]READ THE TREND"
+
+[node name="TipsTextDesc1" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage1"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -288.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "TREND IS YOUR FRIEND.
+
+`TREND' OCCURS WHEN STOCK PRICES MOVE CONSISTENTLY TOWARDS ONE DIRECTION.
+
+JUST FOLLOWING THE TREND - BUYING WHEN UPWARD TREND IS SEEN - IS AN EASY METHOD THAT CAN OFTEN REWARD YOU AS WELL."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage1"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("178_mak3r")
+
+[node name="TipsTextPage2" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle4" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage2"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1271.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=38]DON'T TRUST THE TREND"
+
+[node name="TipsTextDesc4" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage2"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -270.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "TRENDS EVENTUALLY FLOP.
+
+SPOTTING WHEN A REVERSAL WILL ARISE MAY BE DIFFICULT, BUT CAN REWARD YOU WITH HEAVY RETURNS IF SUCCEEDED.
+
+"
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage2"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("180_ltn7s")
+
+[node name="TipsTextPage3" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle2" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage3"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1271.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=40]SUPPORT / RESISTANCE"
+
+[node name="TipsTextDesc2" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage3"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -270.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "SUPPORT AND RESISTANCE ARE LEVELS WHERE PRICE TRENDS OFTEN STOP.
+
+SUPPORT IS A PRICE THAT STOCKS STOP FALLING. THIS IS TYPICALLY WHERE YOU WANT TO BUY.
+
+RESISTANCE IS A PRICE LEVEL STOCKS STOP RISING. THIS IS TYPICALLY WHERE YOU WANT TO SELL."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage3"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("178_mak3r")
+
+[node name="TipsTextPage4" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle2" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage4"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1271.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=40]BREAKTHROUGH"
+
+[node name="TipsTextDesc2" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage4"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -259.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "SUPPORT AND RESISTANCE LEVELS WILL EVENTUALLY BREAK - THIS IS CALLED `BREAKTHROUGHS'.
+
+WHEN BREAKTHROUGH HAPPENS, SIGNIFICANT PRICE CHANGES MAY POTENTIALLY ARISE.
+
+STRONGER THE BREAKTHROUGH IS, AND STRONGER THE RESISTANCE WAS, GREATER ITS EFFECTS MAY BE."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage4"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("181_d6ush")
+
+[node name="TipsTextPage5" type="Control" parent="Tips/TipsText"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TipsTextTitle3" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage5"]
+layout_mode = 0
+offset_left = 831.0
+offset_top = -598.0
+offset_right = 1271.0
+offset_bottom = -511.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "TRADING BASICS - 
+[font_size=40]VOLUME"
+
+[node name="TipsTextDesc3" type="RichTextLabel" parent="Tips/TipsText/TipsTextPage5"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = -500.0
+offset_right = 1253.0
+offset_bottom = -251.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+bbcode_enabled = true
+text = "GRAY BARS BEHIND THE CHART SHOWS VOLUME. THIS IS HOW MUCH THE STOCK HAS BEEN TRADED DURING THAT CANDLE.
+
+HIGHER VOLUMES CAN OFTEN MEAN HIGHER CREDIBILITY.
+
+IF PRICE FELL WITH LOW VOLUME, IT COULD BE CONSIDERED LESS CREDIBLE, OR SIGN THAT IT HAS HIGHER CHANCE TO BE RECOVERED SOON."
+
+[node name="TipsImage1" type="TextureRect" parent="Tips/TipsText/TipsTextPage5"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -600.0
+offset_right = 796.0
+offset_bottom = -316.0
+texture = ExtResource("24_oj2r2")
+
+[node name="TipPage" type="Control" parent="Tips"]
+anchors_preset = 0
+offset_left = -12.0
+offset_top = 1.0
+offset_right = 28.0
+offset_bottom = 41.0
+
+[node name="TipNextPage" type="Button" parent="Tips/TipPage"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 553.0
+offset_top = -305.0
+offset_right = 601.0
+offset_bottom = -257.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_n0cm3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dvrhv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qdntt")
+
+[node name="TipPrevPage" type="Button" parent="Tips/TipPage"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 429.0
+offset_top = -305.0
+offset_right = 477.0
+offset_bottom = -257.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_g4glc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yeaoj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rslvd")
+
+[node name="TipsPagesText" type="RichTextLabel" parent="Tips/TipPage"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = -297.0
+offset_right = 553.0
+offset_bottom = -257.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "[center]1/7"
 
 [node name="AnimationPlayerFullLoop" type="AnimationPlayer" parent="."]
 autoplay = "loop_glow"
@@ -6780,6 +7810,7 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="ProfileScreen/DownBar/BackToHomeButton2" to="." method="_on_back_to_home_button_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/DownBar/SettingsButton2" to="hoverScript" method="_on_settings_button_2_mouse_entered"]
 [connection signal="pressed" from="ProfileScreen/DownBar/SettingsButton2" to="." method="_on_settings_button_2_pressed"]
+[connection signal="pressed" from="ProfileScreen/DownBar/SurrenderButtonShop" to="." method="_on_surrender_button_shop_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/Skills/SkillThumbnails/SkillHolder" to="ProfileScreen/Skills/SkillThumbnails/SkillHolder" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="ProfileScreen/Skills/SkillThumbnails/SkillHolder" to="ProfileScreen/Skills/SkillThumbnails/SkillHolder" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="ProfileScreen/NextMonthButton" to="hoverScript" method="_on_next_month_button_mouse_entered"]
@@ -6790,8 +7821,8 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="ProfileScreen/Shop/VBoxContainer/ShopMenu2" to="." method="_on_shop_menu_2_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/Shop/VBoxContainer/ShopMenu3" to="hoverScript" method="_on_shop_menu_3_mouse_entered"]
 [connection signal="pressed" from="ProfileScreen/Shop/VBoxContainer/ShopMenu3" to="." method="_on_shop_menu_3_pressed"]
-[connection signal="mouse_entered" from="ProfileScreen/Shop/VBoxContainer/ShopMenu5" to="hoverScript" method="_on_shop_menu_4_mouse_entered"]
-[connection signal="pressed" from="ProfileScreen/Shop/VBoxContainer/ShopMenu5" to="." method="_on_shop_menu_4_pressed"]
+[connection signal="mouse_entered" from="ProfileScreen/Shop/VBoxContainer/ShopMenu4" to="hoverScript" method="_on_shop_menu_4_mouse_entered"]
+[connection signal="pressed" from="ProfileScreen/Shop/VBoxContainer/ShopMenu4" to="." method="_on_shop_menu_4_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/Assets/HBoxContainer/LoveFrame/LoveButton" to="hoverScript" method="_on_love_button_mouse_entered"]
 [connection signal="pressed" from="ProfileScreen/Assets/HBoxContainer/LoveFrame/LoveButton" to="." method="_on_love_button_pressed"]
 [connection signal="mouse_entered" from="ProfileScreen/Assets/HBoxContainer/JobFrame/JobButton" to="hoverScript" method="_on_job_button_mouse_entered"]
@@ -6846,6 +7877,10 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="TradeScreen/DownBar/BackToHomeButton" to="." method="_on_back_to_home_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/DownBar/SettingsButton" to="hoverScript" method="_on_settings_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/DownBar/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="TradeScreen/DownBar/SurrenderButton" to="." method="_on_surrender_button_pressed"]
+[connection signal="pressed" from="TradeScreen/DownBar/NewsButton" to="." method="_on_news_button_pressed"]
+[connection signal="pressed" from="TradeScreen/DownBar/ForumButton" to="." method="_on_forum_button_pressed"]
+[connection signal="pressed" from="TradeScreen/DownBar/TipsButton" to="." method="_on_tips_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartScreen" to="." method="_on_chart_screen_mouse_entered"]
 [connection signal="mouse_exited" from="TradeScreen/ChartScreen" to="." method="_on_chart_screen_mouse_exited"]
 [connection signal="mouse_entered" from="TradeScreen/BalanceSheet/Buy" to="hoverScript" method="_on_buy_mouse_entered"]
@@ -6866,6 +7901,9 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="mouse_entered" from="TradeScreen/play_stop/PlaySpeed2" to="hoverScript" method="_on_play_speed_2_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/play_stop/PlaySpeed2" to="." method="_on_play_speed_2_pressed"]
 [connection signal="pressed" from="TradeScreen/play_stop/NextPhaseButton" to="." method="_on_next_phase_button_pressed"]
+[connection signal="pressed" from="TradeScreen/play_stop/StartDayButton" to="." method="_on_start_day_button_pressed"]
+[connection signal="pressed" from="TradeScreen/play_stop/EndDayButton" to="." method="_on_end_day_button_pressed"]
+[connection signal="pressed" from="TradeScreen/play_stop/PayDebt" to="." method="_on_pay_debt_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/BuyButton" to="hoverScript" method="_on_buy_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellButton" to="hoverScript" method="_on_sell_button_mouse_entered"]
@@ -6875,6 +7913,14 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyMaxButton" to="." method="_on_buy_max_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellMaxButton" to="hoverScript" method="_on_sell_max_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChartPanel/Order/SellMaxButton" to="." method="_on_sell_max_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/BuyMaxButton2" to="hoverScript" method="_on_buy_max_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyMaxButton2" to="." method="_on_buy_max_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellMaxButton2" to="hoverScript" method="_on_sell_max_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/ChartPanel/Order/SellMaxButton2" to="." method="_on_sell_max_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/BuyMaxButton3" to="hoverScript" method="_on_buy_max_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyMaxButton3" to="." method="_on_buy_max_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellMaxButton3" to="hoverScript" method="_on_sell_max_button_mouse_entered"]
+[connection signal="pressed" from="TradeScreen/ChartPanel/Order/SellMaxButton3" to="." method="_on_sell_max_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/DrawLine/DrawButton" to="hoverScript" method="_on_draw_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChartPanel/DrawLine/DrawButton" to="TradeScreen/ChartPanel/DrawLine" method="_on_draw_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/DrawLine/ClearButton" to="hoverScript" method="_on_clear_button_mouse_entered"]
@@ -6895,6 +7941,8 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="TradeScreen/Wishlist/SelectStockButton" to="TradeScreen/Wishlist/SelectStockButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/Wishlist/WishlistTag/WishlistAddButton" to="hoverScript" method="_on_wishlist_add_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/Wishlist/WishlistTag/WishlistAddButton" to="." method="_on_wishlist_add_button_pressed"]
+[connection signal="pressed" from="TradeScreen/DebtScreen/DebtProceed" to="." method="_on_debt_proceed_pressed"]
+[connection signal="pressed" from="TradeScreen/DebtScreen/DebtCancel" to="." method="_on_debt_cancel_pressed"]
 [connection signal="pressed" from="TradeScreen/ChooseSkill/SkillCoverer" to="." method="_on_skill_coverer_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChooseSkill/TextureRect/SkillSelect1" to="hoverScript" method="_on_skill_select_1_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChooseSkill/TextureRect/SkillSelect1" to="." method="_on_skill_select_1_pressed"]
@@ -6904,10 +7952,16 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="TradeScreen/ChooseSkill/TextureRect/SkillSelect3" to="." method="_on_skill_select_3_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChooseSkill/SkillRerollButton" to="hoverScript" method="_on_skill_reroll_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChooseSkill/SkillRerollButton" to="." method="_on_skill_reroll_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/ChartScreenBox" to="." method="_on_chart_screen_box_mouse_entered"]
+[connection signal="mouse_exited" from="TradeScreen/ChartScreenBox" to="." method="_on_chart_screen_box_mouse_exited"]
+[connection signal="pressed" from="TradeScreen/NewsHolder/NewsCoverer" to="." method="_on_news_coverer_pressed"]
 [connection signal="pressed" from="TradeScreen/SettingsHolderTrade/setting_coverer_trade" to="." method="_on_setting_coverer_trade_pressed"]
 [connection signal="timeout" from="SFX/TradeBGM/TradeBGMsyncer" to="." method="_on_trade_bg_msyncer_timeout"]
 [connection signal="finished" from="SFX/TradeBGM2" to="." method="_on_trade_bgm_2_finished"]
 [connection signal="timeout" from="SaveLoaderScript/AutoSaveTimer" to="." method="_on_auto_save_timer_timeout"]
+[connection signal="pressed" from="giveupScreen/giveupCoverer" to="." method="_on_giveup_coverer_pressed"]
+[connection signal="pressed" from="giveupScreen/giveupConfirm" to="." method="_on_giveup_confirm_pressed"]
+[connection signal="pressed" from="giveupScreen/giveupBack" to="." method="_on_giveup_back_pressed"]
 [connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/ReplayButton" to="hoverScript" method="_on_replay_button_mouse_entered"]
 [connection signal="pressed" from="GameOverScreen/GameOverFrame/ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
@@ -6918,8 +7972,6 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
-[connection signal="mouse_entered" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_entered"]
-[connection signal="mouse_exited" from="ChartScreenBox" to="." method="_on_chart_screen_box_mouse_exited"]
 [connection signal="mouse_entered" from="Leverage" to="." method="_on_leverage_mouse_entered"]
 [connection signal="mouse_exited" from="Leverage" to="." method="_on_leverage_mouse_exited"]
 [connection signal="mouse_entered" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_entered"]
@@ -6930,4 +7982,7 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 [connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton5x" to="." method="_on_leverage_button_5x_pressed"]
 [connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton10x" to="." method="_on_leverage_button_10x_pressed"]
 [connection signal="pressed" from="Leverage/LeverageDropdown/LeverageButton20x" to="." method="_on_leverage_button_20x_pressed"]
+[connection signal="pressed" from="Tips/TipsClose" to="." method="_on_tips_close_pressed"]
+[connection signal="pressed" from="Tips/TipPage/TipNextPage" to="." method="_on_tip_next_page_pressed"]
+[connection signal="pressed" from="Tips/TipPage/TipPrevPage" to="." method="_on_tip_prev_page_pressed"]
 [connection signal="timeout" from="PlayTime" to="." method="_on_play_time_timeout"]

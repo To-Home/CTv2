@@ -17,7 +17,7 @@ class_name stock
 
 @export var day : int = 1
 
-var my_data : Dictionary
+var my_data = null
 
 var main_screen = null
 var chart_screen
@@ -70,10 +70,11 @@ func choose_stock():
 	var random_numb
 	if stock_id == null:
 		while random_numb == null:
-			random_numb = randi_range(3,48)
+			random_numb = randi_range(3,95)
 			
-			stock_id = random_numb
-	
+
+			stock_id = random_numb	
+			
 	selected_data = "res://ChartData/data" + str(stock_id) + ".json"
 
 	
@@ -84,8 +85,8 @@ func choose_stock():
 
 func setup_chartscreen():
 	
-	
-	my_data = DataLoader.load_chart_data(selected_data)
+	if my_data == null:
+		my_data = DataLoader.load_chart_data(selected_data)
 	if main_screen == null:
 		main_screen = self.get_parent().get_parent().get_parent()
 
@@ -489,10 +490,23 @@ func update_bars():
 ##################################
 
 
+var sector_list : Array = ["UTILITY", "FINANCE", "GAMES", "ENERGY", "BIOTECH"]
+var my_sector : String
+
+#EVENT FOR FORUM POSTS
+var current_event : String
+var current_event_positive : bool
+#MAJOR BRAND OR A RESOURCE THAT THE COMPANY IS TIED WITH
+#UTILITY > WATER, OIL. GAMES > 'AGE OF WAR' FRANCHISE. ETC.
+var major_product : String
 
 var full_name = null
 var my_color = null
-var rand_color : Array = ["aqua", "chartreuse", "dark_orange", "cyan", "cornsilk", "hot_pink", "light_coral", "light_salmon", "gold", "dark_turquoise", "sky_blue", "aquamarine", "pink", "wheat", "pale_turquoise"]
+
+
+var smallcap_color : Array = ["Cornflowerblue", "Lightcyan", "Lightblue"]
+var largecap_color : Array = ["gold", "Palegoldenrod", "khaki"]
+
 
 var rand_name_1 : Array = ["NEXUS", "QUANT", "VYRON", "BLITZ", "ZEPHYR", "CIRCA", "VORTEX", "PLUTO", "RADAR", "ZONIC", "LYRIC", "BLAZE", "MORPH", "CRISP", "OPTIX", "NYXON", "STRAT", "TITAN", "AXION", "PIXEL", "FLEXO", "QUARK", "NOVUS", "ORBIT", "SYNC", "CUBIX", "INOVA", "FLARE", "PIVOT", "IONIC", "LUMEN", "GRAVY", "ASTRO", "PRISM", "RHYTH", "SOLID", "KORUS", "ECLIP", "TERRA", "LOKUS", "MAVEN", "NEXON", "HELIX", "RAPID", "WAVIX", "PROXY", "CLYDE", "FINIX", "STRIX", "VISTA", "LEVOX", "DELTA", "QUARK", "VIRAL", "CRUX", "GLOBE", "NIMIX", "STELL", "MAGNA", "ULTRA", "PULSE", "APEX", "VORTX", "ENVOY", "FIERO", "BYTE", "TORRE", "NOMAD", "VERTX", "NEXUS", "LYNX", "VIGOR", "BLEND", "TEMPO", "PIVOT", "SOLAR", "RIVET", "FORTE", "QUOTA", "HYPER", "TYPHO", "FOCUS", "ZENIX", "MORPH", "VIGIL", "NYTRO", "TRIAD", "RADIX", "FEROX", "IONIX", "ZYLON", "SOLIX", "VORTA", "AMPEX", "DYNAM", "SYNTH", "PAXON"]
 
@@ -500,16 +514,20 @@ var rand_name_2 : Array = ["TECH", "INC", "SYS", "CO", "LABS", "WORKS", "GROUP",
 
 var symbol: String
 
+var rand_id : int = 0
+
+
 func setup_id():
 	if full_name == null:
 		
 		var current_stock : stock
 		var current_stock_numb = 0
-	
+		
 		var all_names: Array[String]
 		var all_symbols: Array[String]
 		var all_colors: Array[String]
 		
+
 		
 		if main_screen.real_main == true:
 			for x in main_screen.all_stocks.size():
@@ -524,25 +542,72 @@ func setup_id():
 				print("MAIN")
 		
 		
+		
+		#SETUP SECTOR
+		if main_screen.real_main == true:
+			my_sector = main_screen.possible_sectors.pick_random()
+			
+		
+		#SETUP UNIQUENESS > NAME, COLOR ETC.
 		var roll_til_solo_name = true
-		
-		
 		while roll_til_solo_name == true:
 			
-			var name_front = rand_name_1.pick_random()
-			var name_back = rand_name_2.pick_random()
+			var name_front = StockData.rand_name_1.pick_random()
+			var name_back = StockData.rand_name_2.pick_random()
 			
 			full_name = str(name_front) + " " + str(name_back)
 
 			symbol = full_name.left(2) + name_back.left(2)
 			
-			my_color = 	rand_color.pick_random()
+			#my_color = 	rand_color.pick_random()
+			
+			if my_sector == "SMALLCAP":
+				my_color = smallcap_color.pick_random()
+			elif my_sector == "LARGECAP":
+				my_color = largecap_color.pick_random()
 			
 			if all_names.has(full_name) == false and all_symbols.has(symbol) == false and all_colors.has(my_color) == false:
 				roll_til_solo_name = false
 			
 		
+		if rand_id == 0:
+			rand_id = randi_range(10000,99999)
+			while FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres") == true:
+				rand_id = randi_range(10000,99999)
+				
+			print("gen done")
+			
+			var new_stock_save : SaveStockData = SaveStockData.new()
+					
+					
+			var save_day_index = 1
+					
+			for x in my_data.size():
+				if save_day_index > 1:
+					new_stock_save.stock_data_dic[str(save_day_index)] = {
+						 "Close": my_data[str(save_day_index)]["Close"],
+						 "Volume": my_data[str(save_day_index)]["Volume"],
+						 "Open": my_data[str(save_day_index-1)]["Close"],
+						 "High": my_data[str(save_day_index)]["High"],
+						 "Low": my_data[str(save_day_index)]["Low"]
+					}
+				else:
+					new_stock_save.stock_data_dic[str(save_day_index)] = {
+						 "Close": my_data[str(save_day_index)]["Close"],
+						 "Volume": my_data[str(save_day_index)]["Volume"],
+						 "Open": my_data[str(save_day_index)]["Open"],
+						 "High": my_data[str(save_day_index)]["High"],
+						 "Low": my_data[str(save_day_index)]["Low"]
+					}
+				save_day_index += 1
+			
+			if main_screen.real_main == true:
+				ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
+				
+			my_data = new_stock_save.stock_data_dic
 
+
+		
 #############################
 
 var shares = 0

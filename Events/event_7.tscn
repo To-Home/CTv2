@@ -9,7 +9,7 @@
 script = ExtResource("2_auatq")
 event_id = 7
 event_title = "NEW YEARS OBJECTIVE"
-event_desc = "WARNING: `NET WORTH' DOES NOT COUNT LOANS."
+event_desc = "NOTE, `NET WORTH' DOES NOT COUNT LOANS."
 title1 = "CHALLENGING OBJECTIVE"
 title2 = "DIFFICULT OBJECTIVE"
 title3 = "IMPOSSIBLE OBJECTIVE"

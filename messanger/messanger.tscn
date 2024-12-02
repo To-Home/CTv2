@@ -1,0 +1,238 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8blrednfbn0q"]
+
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_ih1ho"]
+[ext_resource type="Script" path="res://messanger/messanger.gd" id="1_mt3fo"]
+
+[sub_resource type="Gradient" id="Gradient_jwb4v"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.501407, 0.501406, 0.501406, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wj1fk"]
+gradient = SubResource("Gradient_jwb4v")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dk3mu"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_svkl8"]
+
+[node name="Messanger" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mt3fo")
+
+[node name="BGImage" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 820.0
+offset_bottom = 500.0
+texture = SubResource("GradientTexture1D_wj1fk")
+
+[node name="FriendList" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="FriendList"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 500.0
+
+[node name="FriendScrollContainer" type="ScrollContainer" parent="FriendList"]
+layout_mode = 0
+offset_top = 49.0
+offset_right = 300.0
+offset_bottom = 499.0
+
+[node name="FriendVBoxContainer" type="VBoxContainer" parent="FriendList/FriendScrollContainer"]
+custom_minimum_size = Vector2(300, 450)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Messaging" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Messaging"]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 820.0
+offset_bottom = 500.0
+color = Color(0.239216, 0.239216, 0.239216, 1)
+
+[node name="FriendStats" type="Control" parent="Messaging"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Messaging/FriendStats"]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 820.0
+offset_bottom = 74.0
+color = Color(0.501961, 0.501961, 0.501961, 1)
+
+[node name="FriendProfPic" type="TextureRect" parent="Messaging/FriendStats"]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 14.0
+offset_right = 359.0
+offset_bottom = 54.0
+texture = SubResource("PlaceholderTexture2D_dk3mu")
+
+[node name="FriendName" type="RichTextLabel" parent="Messaging/FriendStats"]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 22.0
+offset_right = 536.0
+offset_bottom = 48.0
+theme = ExtResource("1_ih1ho")
+text = "Kleenex"
+
+[node name="FriendPower" type="RichTextLabel" parent="Messaging/FriendStats"]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 13.0
+offset_right = 809.0
+offset_bottom = 39.0
+theme = ExtResource("1_ih1ho")
+bbcode_enabled = true
+text = "[right]POWER: 90/100"
+
+[node name="FriendGoodwill" type="RichTextLabel" parent="Messaging/FriendStats"]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 41.0
+offset_right = 809.0
+offset_bottom = 67.0
+theme = ExtResource("1_ih1ho")
+bbcode_enabled = true
+text = "[right]GOODWILL: 32"
+
+[node name="MyMessages" type="Control" parent="Messaging"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Messaging/MyMessages"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 349.0
+offset_right = 820.0
+offset_bottom = 500.0
+color = Color(0.603922, 0.603922, 0.603922, 1)
+
+[node name="MessageChoiceVbox" type="VBoxContainer" parent="Messaging/MyMessages"]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 359.0
+offset_right = 802.0
+offset_bottom = 491.0
+alignment = 1
+
+[node name="MessageChoice1" type="Button" parent="Messaging/MyMessages/MessageChoiceVbox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme = ExtResource("1_ih1ho")
+text = "GIVE ME MONEY!"
+
+[node name="MessageChoice2" type="Button" parent="Messaging/MyMessages/MessageChoiceVbox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme = ExtResource("1_ih1ho")
+text = "GIVE ME MONEY!"
+
+[node name="MessageChoice3" type="Button" parent="Messaging/MyMessages/MessageChoiceVbox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme = ExtResource("1_ih1ho")
+text = "GIVE ME MONEY!"
+
+[node name="MessageChoice4" type="Button" parent="Messaging/MyMessages/MessageChoiceVbox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme = ExtResource("1_ih1ho")
+text = "GIVE ME MONEY!"
+
+[node name="MessageLogs" type="Control" parent="Messaging"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="GridContainer" parent="Messaging/MessageLogs"]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 130.0
+offset_right = 808.0
+offset_bottom = 334.0
+theme_override_constants/h_separation = 90
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="MassageBox" type="TextureRect" parent="Messaging/MessageLogs/VBoxContainer"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_svkl8")
+
+[node name="MessageText" type="RichTextLabel" parent="Messaging/MessageLogs/VBoxContainer/MassageBox"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 191.0
+offset_bottom = 90.0
+theme = ExtResource("1_ih1ho")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "I can do that for you."
+
+[node name="MassageBox2" type="TextureRect" parent="Messaging/MessageLogs/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_svkl8")
+
+[node name="MessageText" type="RichTextLabel" parent="Messaging/MessageLogs/VBoxContainer/MassageBox2"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 191.0
+offset_bottom = 90.0
+theme = ExtResource("1_ih1ho")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "I can do that for you."
+
+[node name="MassageBox3" type="TextureRect" parent="Messaging/MessageLogs/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_svkl8")
+
+[node name="MessageText" type="RichTextLabel" parent="Messaging/MessageLogs/VBoxContainer/MassageBox3"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 191.0
+offset_bottom = 90.0
+theme = ExtResource("1_ih1ho")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "I can do that for you."
+
+[node name="MassageBox4" type="TextureRect" parent="Messaging/MessageLogs/VBoxContainer"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_svkl8")
+
+[node name="MessageText" type="RichTextLabel" parent="Messaging/MessageLogs/VBoxContainer/MassageBox4"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 191.0
+offset_bottom = 90.0
+theme = ExtResource("1_ih1ho")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Thank You."

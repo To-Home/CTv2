@@ -1,0 +1,198 @@
+[gd_scene load_steps=6 format=3 uid="uid://bdm0u3a610ijo"]
+
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_eqqvn"]
+[ext_resource type="Script" path="res://forum/forum.gd" id="1_n2w72"]
+
+[sub_resource type="Gradient" id="Gradient_yd4dp"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.501407, 0.501406, 0.501406, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ko2bf"]
+gradient = SubResource("Gradient_yd4dp")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2htoe"]
+
+[node name="Forum" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n2w72")
+
+[node name="BGImage" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 820.0
+offset_bottom = 500.0
+texture = SubResource("GradientTexture1D_ko2bf")
+
+[node name="Posts" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 58.0
+offset_bottom = 44.0
+
+[node name="PostScrollContainer" type="ScrollContainer" parent="Posts"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 41.0
+offset_right = 735.0
+offset_bottom = 449.0
+
+[node name="PostVBoxContainer" type="VBoxContainer" parent="Posts/PostScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CurrentPost" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_top = 27.0
+offset_right = 40.0
+offset_bottom = 67.0
+
+[node name="CurrentPostFrame" type="ColorRect" parent="CurrentPost"]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 41.0
+offset_right = 880.0
+offset_bottom = 441.0
+color = Color(0, 0, 0, 1)
+
+[node name="CurrentPostTitle" type="RichTextLabel" parent="CurrentPost"]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 60.0
+offset_right = 870.0
+offset_bottom = 151.0
+theme = ExtResource("1_eqqvn")
+theme_override_font_sizes/normal_font_size = 40
+text = "RUMORS ON GTFO'S CEO"
+
+[node name="CurrentPostWriter" type="RichTextLabel" parent="CurrentPost"]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 111.0
+offset_right = 870.0
+offset_bottom = 202.0
+theme = ExtResource("1_eqqvn")
+text = "by UnsortedMan"
+
+[node name="CurrentPostWriter2" type="RichTextLabel" parent="CurrentPost"]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 180.0
+offset_right = 870.0
+offset_bottom = 363.0
+theme = ExtResource("1_eqqvn")
+bbcode_enabled = true
+text = "Rumor has it GTFO's CEO might step down soon.
+
+If confirmed, expect [color=green]positive[/color] movement within the next 5-10 minutes or [color=firebrick]negative[/color] if no clear successor is named.
+
+Watch closely!"
+
+[node name="CurrentPostWriter3" type="RichTextLabel" parent="CurrentPost"]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 145.0
+offset_right = 870.0
+offset_bottom = 188.0
+theme = ExtResource("1_eqqvn")
+bbcode_enabled = true
+text = "GTFO $32.02 (+0.4% SINCE POST)"
+
+[node name="UserInfo" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UserInfoHideButton" type="Button" parent="UserInfo"]
+layout_mode = 0
+offset_right = 820.0
+offset_bottom = 500.0
+
+[node name="UserInfoPannel" type="Control" parent="UserInfo"]
+anchors_preset = 0
+offset_left = -50.0
+offset_top = 26.0
+offset_right = -10.0
+offset_bottom = 66.0
+
+[node name="UserInfoFrame" type="ColorRect" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 138.0
+offset_right = 747.0
+offset_bottom = 303.0
+color = Color(0, 0, 0, 1)
+
+[node name="UserProfPic" type="TextureRect" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 167.0
+offset_right = 288.0
+offset_bottom = 272.0
+texture = SubResource("PlaceholderTexture2D_2htoe")
+
+[node name="UserName" type="RichTextLabel" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 167.0
+offset_right = 484.0
+offset_bottom = 194.0
+theme = ExtResource("1_eqqvn")
+text = "UnsortedMan"
+
+[node name="UserAge" type="RichTextLabel" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 167.0
+offset_right = 721.0
+offset_bottom = 194.0
+theme = ExtResource("1_eqqvn")
+bbcode_enabled = true
+text = "[right]USER SINCE: 4 YEARS AGO"
+
+[node name="UserDesc" type="RichTextLabel" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 204.0
+offset_right = 721.0
+offset_bottom = 273.0
+theme = ExtResource("1_eqqvn")
+bbcode_enabled = true
+text = "Portfolio Manager in eShares Video Games & eSports ETF"
+
+[node name="UserBlockButton" type="Button" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 543.0
+offset_top = 256.0
+offset_right = 608.0
+offset_bottom = 284.0
+theme = ExtResource("1_eqqvn")
+text = "BLOCK"
+
+[node name="UserAddFriendButton" type="Button" parent="UserInfo/UserInfoPannel"]
+layout_mode = 0
+offset_left = 612.0
+offset_top = 256.0
+offset_right = 725.0
+offset_bottom = 284.0
+theme = ExtResource("1_eqqvn")
+text = "ADD FRIEND"
+
+[node name="UnblockAll" type="Button" parent="."]
+layout_mode = 0
+offset_left = 682.0
+offset_top = 451.0
+offset_right = 799.0
+offset_bottom = 482.0
+text = "UNBLOCK ALL"
+
+[connection signal="pressed" from="UserInfo/UserInfoHideButton" to="." method="_on_user_info_hide_button_pressed"]
+[connection signal="pressed" from="UserInfo/UserInfoPannel/UserBlockButton" to="." method="_on_user_block_button_pressed"]
+[connection signal="pressed" from="UserInfo/UserInfoPannel/UserAddFriendButton" to="." method="_on_user_add_friend_button_pressed"]
+[connection signal="pressed" from="UnblockAll" to="." method="_on_unblock_all_pressed"]

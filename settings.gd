@@ -31,6 +31,7 @@ func _ready():
 @onready var crt_button = $Display/CrtEffect/CrtButton
 @onready var fov_button = $Display/FovEffect/FovButton
 @onready var glow_button = $Display/GlowEffect/GlowButton
+@onready var mouse_button = $Display/MouseMovement/MouseButton
 
 
 func update_settings_load():
@@ -50,6 +51,9 @@ func update_settings_load():
 		
 	if global_settings_data.glow == true:
 		glow_button.button_pressed = true
+		
+	if global_settings_data.mouse_move == true:
+		mouse_button.button_pressed = true
 		
 
 	master_volume_bar.value = global_settings_data.master_vol
@@ -92,7 +96,11 @@ func update_settings_save():
 		global_settings_data.glow = true
 	else:
 		global_settings_data.glow = false
-		
+	
+	if mouse_button.button_pressed == true:
+		global_settings_data.mouse_move = true
+	else:
+		global_settings_data.mouse_move = false
 
 	global_settings_data.master_vol = master_volume_bar.value
 	global_settings_data.sfx_vol = sfx_volume_bar.value
@@ -158,3 +166,7 @@ func _on_sfx_slider_drag_ended(value_changed):
 func _on_music_slider_drag_ended(value_changed):
 	if value_changed == true:
 		update_settings_save()
+
+
+func _on_mouse_button_pressed():
+	update_settings_save()

@@ -52,6 +52,7 @@ class_name SaveLoader
 @export var month: int
 @export var age: int
 
+
 #INFLATION RELATED
 @export var age_effects_updated : bool
 @export var inflation = 0
@@ -69,6 +70,7 @@ class_name SaveLoader
 
 #SHOP RELATED
 @export var bought_array: Array[int]
+@export var has_won : bool
 
 #STATS RELATED
 
@@ -130,7 +132,8 @@ class_name SaveLoader
 @export var shorts_enabled = false
 @export var sixth_sense_enabled = false
 @export var sixth_sense_value = 5 #LOWER THE BETTER
-
+@export var rush_skill_enabled = false
+@export var crit_counter : int
 @export var second_wind_enabled = false
 @export var second_wind_month = 0
 @export var second_wind_year = 0
@@ -243,3 +246,9 @@ class_name SaveLoader
 
 @export var charge_lv = 1
 @export var charge_lv_max = 100000
+
+
+#TUTORIAL
+
+@export var buy_sell_tutorial_done = false
+@export var tips_seen = false

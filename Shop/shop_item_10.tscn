@@ -8,6 +8,7 @@
 script = ExtResource("2_bscnw")
 shop_id = 10
 original_price = 0
+is_infinite = false
 
 [node name="ShopThumbnail" parent="." index="1"]
 texture = ExtResource("3_4u3tw")
