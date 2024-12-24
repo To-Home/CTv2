@@ -1,0 +1,117 @@
+[gd_scene load_steps=5 format=3 uid="uid://1g6tiy2aloyd"]
+
+[ext_resource type="Script" path="res://EndReports/passive_info_popup.gd" id="1_bu514"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_mdjuh"]
+[ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="3_jxm01"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_72a1r"]
+
+[node name="PassiveInfoPopup" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 94.0
+offset_top = 58.0
+offset_right = 134.0
+offset_bottom = 98.0
+script = ExtResource("1_bu514")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 39.0
+offset_right = 810.0
+offset_bottom = 323.0
+color = Color(0, 0, 0, 1)
+
+[node name="Thumbnail" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 56.0
+offset_top = 81.0
+offset_right = 156.0
+offset_bottom = 181.0
+texture = SubResource("PlaceholderTexture2D_72a1r")
+
+[node name="Desc" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 109.0
+offset_right = 725.0
+offset_bottom = 244.0
+theme = ExtResource("2_mdjuh")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "THIS IS A BOOK THE REVELATES ALL TRUTHS OF THE UNIVERSE.
+
+INTELLIGENCE +100"
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 62.0
+offset_right = 774.0
+offset_bottom = 229.0
+theme = ExtResource("2_mdjuh")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "BOOK OF REVELATIONS"
+
+[node name="Price" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 210.0
+offset_right = 194.0
+offset_bottom = 258.0
+theme = ExtResource("2_mdjuh")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]$38,999"
+
+[node name="SellPriceTag" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 250.0
+offset_right = 194.0
+offset_bottom = 298.0
+theme = ExtResource("2_mdjuh")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center]$38,999"
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 256.0
+offset_right = 398.0
+offset_bottom = 306.0
+theme = ExtResource("2_mdjuh")
+text = "BUY"
+
+[node name="CancelButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 256.0
+offset_right = 570.0
+offset_bottom = 306.0
+theme = ExtResource("2_mdjuh")
+text = "CLOSE"
+
+[node name="SellButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 256.0
+offset_right = 398.0
+offset_bottom = 306.0
+theme = ExtResource("2_mdjuh")
+text = "SELL"
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("3_jxm01")
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="SellButton" to="." method="_on_sell_button_pressed"]

@@ -343,6 +343,7 @@ offset_right = 150.0
 offset_bottom = 116.0
 
 [node name="SelectPredictionPercentText" type="RichTextLabel" parent="CustomizeArticle/SelectPrediction"]
+layout_mode = 0
 offset_left = 158.0
 offset_top = 91.0
 offset_right = 293.0

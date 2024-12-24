@@ -52,6 +52,12 @@ class_name SaveLoader
 @export var month: int
 @export var age: int
 
+@export var today_rework_day : int
+@export var victory_day : int
+@export var today_rework_week : int
+@export var today_hour : int
+@export var today_minute : int
+@export var day_end_hour : int
 
 #INFLATION RELATED
 @export var age_effects_updated : bool
@@ -62,6 +68,7 @@ class_name SaveLoader
 
 #STOCK RELATED
 @export var stock_data : Dictionary
+@export var stocktooltip_dic : Dictionary
 
 #EVENTS RELATED
 @export var events_data : Dictionary
@@ -247,6 +254,43 @@ class_name SaveLoader
 @export var charge_lv = 1
 @export var charge_lv_max = 100000
 
+
+#DAY END SHOP
+@export var shop_loaded: bool
+@export var shopindex1 : int
+@export var shopindex2 : int
+@export var shopindex3 : int
+@export var shopindex4 : int
+@export var shopindex5 : int
+@export var shopindex6 : int
+
+#TARGET
+@export var week_due_debt: int
+
+#ACTIVE SKILLS
+@export var character_skill_id : int
+
+@export var all_skill_buttons : Array[MySkillButton]
+@export var all_skill_indexes : Array
+@export var skill_slot : int
+@export var active_skills_data : Dictionary
+
+#PASSIVE SKILLS
+@export var all_passive_buttons : Array[MyPassiveButton]
+@export var all_passive_indexes : Array
+@export var passive_slot : int
+@export var passive_data : Dictionary
+
+#STOCK CHOICE
+@export var div_min : int
+@export var div_max : int
+@export var color1 : String
+@export var color2 : String
+@export var color3 : String
+@export var stock_choice_dic : Dictionary
+
+#ETC
+@export var bonus: int
 
 #TUTORIAL
 

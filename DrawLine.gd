@@ -120,7 +120,7 @@ func _on_zoomin_button_pressed():
 
 func _on_zoomout_button_pressed():
 	if main_screen.selected_stock != null:
-		if main_screen.selected_stock.bars_holder.scale.x >= 0.3:
+		if main_screen.selected_stock.bars_holder.scale.x >= 0.1:
 			main_screen.selected_stock.change_bar_zoom(0.9)
 			main_screen.selected_stock.update_bars()
 			main_screen.update_ui()

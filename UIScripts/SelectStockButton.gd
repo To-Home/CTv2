@@ -4,6 +4,7 @@ class_name SelectStockButton
 
 
 
+
 @onready var main_screen = $"../../../.."
 
 
@@ -43,27 +44,32 @@ func update_labels():
 			if connected_stock.my_sector == "SMALLCAP":
 				stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/1.png")
 			if connected_stock.my_sector == "LARGECAP":
-					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/2.png")
+				stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/2.png")
 	
-			stock_wl_logo.visible = true
+			
 			stock_wl_name.text = "[color=" + str(connected_stock.my_color) + "]" + str(connected_stock.full_name) + " (" + str(connected_stock.symbol) + ")"
-			stock_wl_name.visible = true
+			
 			stock_wl_price.text = "$" + str((snapped(connected_stock.my_data[str(connected_stock.day)]["Close"]*connected_stock.price_multiplier, 0.01)))
-			stock_wl_price.visible = true
+			
 			if snapped(((connected_stock.my_data[str(connected_stock.day)]["Close"] - connected_stock.my_data[str(connected_stock.day - 1)]["Close"])/connected_stock.my_data[str(connected_stock.day-1)]["Close"])*100, 0.01) > 0:
 				stock_wl_change.text = "[color=green](" + str(snapped(((connected_stock.my_data[str(connected_stock.day)]["Close"] - connected_stock.my_data[str(connected_stock.day - 1)]["Close"])/connected_stock.my_data[str(connected_stock.day-1)]["Close"])*100, 0.01)) + ")%"
 			else:
 				stock_wl_change.text = "[color=red](" + str(snapped(((connected_stock.my_data[str(connected_stock.day)]["Close"] - connected_stock.my_data[str(connected_stock.day - 1)]["Close"])/connected_stock.my_data[str(connected_stock.day-1)]["Close"])*100, 0.01)) + ")%"
-			stock_wl_change.visible = true
+			
+			if main_screen.current_page == 1:
+				stock_wl_price.visible = true
+				stock_wl_change.visible = true
+			
+			stock_wl_logo.visible = true
+			stock_wl_name.visible = true
 		
 		else:
 			
 			if connected_stock.equity > 0:
 				
-				if connected_stock.my_sector == "INDUSTRIAL":
+				if connected_stock.my_sector == "SMALLCAP":
 					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/1.png")
-				
-				if connected_stock.my_sector == "TECHNOLOGY":
+				if connected_stock.my_sector == "LARGECAP":
 					stock_wl_logo.texture = load("res://Graphics/UI/sector_icon/2.png")
 				
 				stock_wl_logo.visible = true
@@ -114,6 +120,9 @@ func update_tooltip(forced = false):
 	if forced == false:
 		
 		for x in stocktooltip_dic.size():
+			while stocktooltip_dic.has(index) == false:
+				index += 1
+				
 			stocktooltip_dic[index]["duration"] -= 1
 			
 			if stocktooltip_dic[index]["duration"] < 1:
@@ -128,38 +137,58 @@ func update_tooltip(forced = false):
 	if stocktooltip_dic.size() > 0:
 		
 		for x in stocktooltip_dic.size():
+			while stocktooltip_dic.has(index) == false:
+				index += 1
 			stock_button_tooltip_text.text += "\n" + str(stocktooltip_dic[index]["title"]) + ":\n[color=white]" + str(stocktooltip_dic[index]["desc"]) + "[/color]\n"
 			
 			index += 1
 			
 		can_open_tooltip = true
 		
-		if stocktooltip_dic.size() == 1:
-			stock_button_tooltip.size.x = 416
-			stock_button_tooltip.size.y = 185
-			stock_button_tooltip.position = Vector2(42,-196)
-			
-			stock_button_tooltip_text.size.y = 250
-		elif stocktooltip_dic.size() > 1:
-			stock_button_tooltip.size.x = 416
-			stock_button_tooltip.size.y = 232
-			stock_button_tooltip.position = Vector2(42,-243)
-			stock_button_tooltip_text.size.y = 450
+		stock_button_tooltip.size.y = stock_button_tooltip_text.get_content_height() + 40
+		stock_button_tooltip.global_position.y = self.global_position.y - stock_button_tooltip.size.y - 10
+		print("content height = " + str(stock_button_tooltip_text.get_content_height()))
+		
+#		if stocktooltip_dic.size() == 1:
+#			stock_button_tooltip.size.x = 416
+#			stock_button_tooltip.size.y = 185
+#			stock_button_tooltip.position = Vector2(42,-196)
+#
+#			stock_button_tooltip_text.size.y = 250
+#		elif stocktooltip_dic.size() > 1:
+#			stock_button_tooltip.size.x = 416
+#			stock_button_tooltip.size.y = 232
+#			stock_button_tooltip.position = Vector2(42,-243)
+#			stock_button_tooltip_text.size.y = 450
 	else:
 		can_open_tooltip = false
 	
 	
 	
 func add_tooltip_text(title:String, desc:String, duration = 30):
-	var index = stocktooltip_dic.size()
-	print(str(index) + title)
-	stocktooltip_dic[index] = {
-		"title": title,
-		"desc": desc,
-		"duration": duration,
-		}
 	
-	update_tooltip(true)
+	var tempcounter = 0
+	var isduplicate = false
+	
+	for x in stocktooltip_dic.size():
+		var temp = stocktooltip_dic.keys()[tempcounter]
+		if title == stocktooltip_dic[temp]["title"]:
+			isduplicate = true
+		
+		tempcounter += 1
+	
+	if isduplicate == false:
+		var index = stocktooltip_dic.size()
+		while stocktooltip_dic.has(index) == true:
+			index += 1
+		print(str(index) + title)
+		stocktooltip_dic[index] = {
+			"title": title,
+			"desc": desc,
+			"duration": duration,
+			}
+		
+		update_tooltip(true)
 
 
 func _on_mouse_entered():
@@ -169,3 +198,5 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	stock_button_tooltip.visible = false
+
+

@@ -60,6 +60,14 @@ func save_game():
 	save_data.day = main_screen.today_day
 	save_data.month = main_screen.today_month
 	
+	save_data.today_rework_day = main_screen.today_rework_day
+	save_data.victory_day = main_screen.victory_day
+	save_data.today_rework_week = main_screen.today_rework_week
+	save_data.today_hour = main_screen.today_hour
+	save_data.today_minute = main_screen.today_minute
+	save_data.day_end_hour = main_screen.day_end_hour
+		
+	
 	save_data.phase = main_screen.phase
 	
 	save_data.phase_2_onready = main_screen.phase_2_onready
@@ -97,11 +105,24 @@ func save_game():
 		  "equity": current_stock.equity,
 		  "total_return": current_stock.total_return,
 		  "owned_dur": current_stock.owned_dur,
+		  "prev_close": current_stock.prev_close,
+		  "last_save_day_index": current_stock.last_save_day_index,
+		  "last_stock_data_dic_index": current_stock.last_stock_data_dic_index,
+		  "sector": current_stock.my_sector,
+		  "dividend": current_stock.dividend,
+		  "mytrait": current_stock.mytrait,
+		  "next_close": current_stock.next_close,
+		  "paststandardclose": current_stock.paststandardclose,
+		  "standardclose": current_stock.standardclose,
+		  "base_volatility": current_stock.base_volatility
+		
 		  #"stock_data": 188.767502,
    		}
 		
 		dictionary_numb += 1
 		current_stock_numb += 1
+	
+	save_data.stocktooltip_dic = main_screen.all_stocks[0].my_connected_button.stocktooltip_dic
 	
 	#SHOP RELATED
 	
@@ -311,6 +332,75 @@ func save_game():
 	save_data.charge_lv = main_screen.charge_lv
 	save_data.charge_lv_max = main_screen.charge_lv_max
 	
+	#DAY END SHOP
+	
+	if main_screen.shop_loaded == true:
+		save_data.shop_loaded = main_screen.shop_loaded
+		if main_screen.end_day_shop != null:
+			save_data.shopindex1 = main_screen.end_day_shop.index1
+			save_data.shopindex2 = main_screen.end_day_shop.index2
+			save_data.shopindex3 = main_screen.end_day_shop.index3
+			save_data.shopindex4 = main_screen.end_day_shop.index4
+			save_data.shopindex5 = main_screen.end_day_shop.index5
+			save_data.shopindex6 = main_screen.end_day_shop.index6
+		
+	#TARGET
+	
+	save_data.week_due_debt = main_screen.week_due_debt
+	
+
+	#ACTIVE SKILLS
+	save_data.character_skill_id = main_screen.character_skill_id
+	#save_data.all_skill_buttons = main_screen.all_skill_buttons
+	save_data.all_skill_indexes = main_screen.all_skill_indexes
+	save_data.skill_slot = main_screen.skill_slot
+
+	var index = 0
+	var current_skill_button : MySkillButton
+	
+	save_data.active_skills_data.clear()
+	print("POST CLEAR")
+	for x in main_screen.all_skill_buttons.size():
+		current_skill_button = main_screen.all_skill_buttons[index]
+		print("save " + str(current_skill_button))
+		
+		save_data.active_skills_data[index] = {
+			  "remaining_cd": current_skill_button.cooldown_progress_bar.value,
+			  "remaining_trigger_time": current_skill_button.remaining_trigger_time,
+			  "stack": current_skill_button.stack,
+	   		}
+			
+		index += 1
+		
+	#PASSIVE SKILLS	
+	save_data.all_passive_indexes = main_screen.all_passive_indexes
+	save_data.passive_slot = main_screen.passive_slot
+	save_data.passive_data.clear()
+	
+	index = 0
+	var current_passive_button : MyPassiveButton
+	
+	for x in main_screen.all_passive_buttons.size():
+		current_passive_button = main_screen.all_passive_buttons[index]
+
+		save_data.passive_data[index] = {
+			  "stack": current_passive_button.stack,
+			  "sellprice": current_passive_button.sellprice
+	   		}
+			
+		index += 1
+	
+	#STOCK CHOICE
+	save_data.div_min = main_screen.div_min
+	save_data.div_max = main_screen.div_max
+	save_data.color1 = main_screen.color1
+	save_data.color2 = main_screen.color2
+	save_data.color3 = main_screen.color3
+	save_data.stock_choice_dic = main_screen.stock_choice_dic
+	
+	#ETC
+	
+	save_data.bonus = main_screen.bonus
 	
 	#TUTORIAL
 
@@ -333,6 +423,8 @@ func load_game():
 			print("error")
 		
 		#VARIABLES TO LOAD
+		main_screen.saveload_finished = false
+		
 		
 		#BALANCE RELATED
 		if save_data.balance != null:
@@ -396,6 +488,17 @@ func load_game():
 		if save_data.month != null:
 			main_screen.today_month = save_data.month	
 		
+		main_screen.today_rework_day = save_data.today_rework_day
+		main_screen.victory_day = save_data.victory_day
+		main_screen.today_rework_week = save_data.today_rework_week
+		main_screen.today_hour = save_data.today_hour
+		main_screen.today_minute = save_data.today_minute
+		main_screen.day_end_hour = save_data.day_end_hour
+		
+		if main_screen.day_end_hour == main_screen.today_hour and save_data.shop_loaded == false:
+			main_screen.start_day_button.visible = false
+			main_screen.end_day_button.visible = true
+		
 		if save_data.camera_pos != null:
 			main_screen.main_camera.global_position = save_data.camera_pos
 		
@@ -437,9 +540,16 @@ func load_game():
 				print(save_data.stock_data[dictionary_numb]["stock_name"])
 				
 				main_screen.add_new_stock(save_data.stock_data[dictionary_numb]["rand_id"], save_data.stock_data[dictionary_numb]["stock_name"], save_data.stock_data[dictionary_numb]["stock_color"], (save_data.stock_data[dictionary_numb]["stock_day"])-1, save_data.stock_data[dictionary_numb]["price_multiplier"])
+				
+				main_screen.new_stock.gen_finished = true
+				
 				main_screen.new_stock.symbol = save_data.stock_data[dictionary_numb]["symbol"]
 				
 				#main_screen.new_stock.price_multiplier = save_data.stock_data[dictionary_numb]["price_multiplier"]
+				main_screen.new_stock.prev_close = save_data.stock_data[dictionary_numb]["prev_close"]
+				main_screen.new_stock.last_save_day_index = save_data.stock_data[dictionary_numb]["last_save_day_index"]
+				main_screen.new_stock.last_stock_data_dic_index = save_data.stock_data[dictionary_numb]["last_stock_data_dic_index"]
+				#main_screen.new_stock.chart_gen_rand_mult = save_data.stock_data[dictionary_numb]["chart_gen_rand_mult"]
 				
 				main_screen.new_stock.shares = save_data.stock_data[dictionary_numb]["shares"]
 				main_screen.new_stock.equity = save_data.stock_data[dictionary_numb]["equity"]
@@ -448,7 +558,18 @@ func load_game():
 				main_screen.new_stock.total_return = save_data.stock_data[dictionary_numb]["total_return"]
 				main_screen.new_stock.owned_dur = save_data.stock_data[dictionary_numb]["owned_dur"]
 				
+				main_screen.new_stock.my_sector = save_data.stock_data[dictionary_numb]["sector"]
+				main_screen.new_stock.dividend = save_data.stock_data[dictionary_numb]["dividend"]
 				
+				main_screen.new_stock.mytrait = save_data.stock_data[dictionary_numb]["mytrait"]
+
+				main_screen.new_stock.next_close = save_data.stock_data[dictionary_numb]["next_close"]
+				main_screen.new_stock.paststandardclose = save_data.stock_data[dictionary_numb]["paststandardclose"]
+				main_screen.new_stock.standardclose = save_data.stock_data[dictionary_numb]["standardclose"]
+				main_screen.new_stock.base_volatility = save_data.stock_data[dictionary_numb]["base_volatility"]
+				
+				
+				main_screen.new_stock.gen_next_price_data()
 				
 				if save_data.stock_data[dictionary_numb]["amount_bought"] != 0:
 					main_screen.buy_stock(main_screen.new_stock, save_data.stock_data[dictionary_numb]["amount_bought"])
@@ -464,7 +585,13 @@ func load_game():
 				dictionary_numb += 1
 				
 				main_screen.refresh_visible_stocks()
-			
+		
+		var tooltipindex = 0
+		for x in save_data.stocktooltip_dic.size():
+			while save_data.stocktooltip_dic.has(tooltipindex) == false:
+				tooltipindex += 1
+			main_screen.all_stocks[0].my_connected_button.add_tooltip_text(save_data.stocktooltip_dic[tooltipindex]["title"], save_data.stocktooltip_dic[tooltipindex]["desc"], save_data.stocktooltip_dic[tooltipindex]["duration"])	
+			tooltipindex += 1
 			
 		#SHOP RELATED
 	
@@ -654,6 +781,87 @@ func load_game():
 		main_screen.charge_lv_max = save_data.charge_lv_max
 		
 		
+		#DAY END SHOP
+		main_screen.shop_loaded = save_data.shop_loaded
+		if save_data.shop_loaded == true:
+			#item 0 to be deleted
+			if save_data.shopindex1 != 0:
+				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex5, save_data.shopindex6)
+			else:
+				main_screen.load_day_end_shop()
+				
+		#TARGET
+		main_screen.week_due_debt = save_data.week_due_debt
+		
+		
+		#ACTIVE SKILLS
+		main_screen.character_skill_id = save_data.character_skill_id
+		main_screen.skill_slot = save_data.skill_slot
+		
+		var xx = 1
+		var current_skill_button : MySkillButton
+
+		#CHARACTER SKILL
+		main_screen.add_character_skill_button()
+		
+		current_skill_button = main_screen.all_skill_buttons[0]
+			
+		if save_data.active_skills_data[0]["remaining_cd"] > 0:
+			current_skill_button.cooldown_progress_bar.value = save_data.active_skills_data[0]["remaining_cd"]
+			current_skill_button.cooldown_display.text = "[center]" + str(current_skill_button.cooldown_progress_bar.value)
+			current_skill_button.cooldown_progress_bar.visible = true
+			
+		if save_data.active_skills_data[0]["remaining_trigger_time"] > 0:
+			current_skill_button.button_pressed = true
+			current_skill_button.remaining_trigger_time = save_data.active_skills_data[0]["remaining_trigger_time"]
+			current_skill_button.cooldown_progress_bar.visible = false
+			current_skill_button.skill_shine.visible = true
+		current_skill_button.stack = save_data.active_skills_data[0]["stack"]
+		
+		
+		#ALL ACTIVE SKILLS
+		for x in save_data.all_skill_indexes.size() - 1:
+			main_screen.add_new_skill_button(save_data.all_skill_indexes[xx])
+			current_skill_button = main_screen.all_skill_buttons[xx]
+			
+			if save_data.active_skills_data[xx]["remaining_cd"] > 0:
+				current_skill_button.cooldown_progress_bar.value = save_data.active_skills_data[xx]["remaining_cd"]
+				current_skill_button.cooldown_display.text = "[center]" + str(current_skill_button.cooldown_progress_bar.value)
+				current_skill_button.cooldown_progress_bar.visible = true
+				
+			if save_data.active_skills_data[xx]["remaining_trigger_time"] > 0:
+				current_skill_button.button_pressed = true
+				current_skill_button.remaining_trigger_time = save_data.active_skills_data[xx]["remaining_trigger_time"]
+				current_skill_button.cooldown_progress_bar.visible = false
+				current_skill_button.skill_shine.visible = true
+			current_skill_button.stack = save_data.active_skills_data[xx]["stack"]
+			
+			xx += 1
+		
+		
+		#PASSIVE SKILLS	
+		main_screen.passive_slot = save_data.passive_slot
+		xx = 0
+		var current_passive_button : MyPassiveButton
+		for x in save_data.all_passive_indexes.size():
+			main_screen.add_new_passive_button(save_data.all_passive_indexes[xx])
+			current_passive_button = main_screen.all_passive_buttons[xx]
+			
+			current_passive_button.stack = save_data.passive_data[xx]["stack"]
+			current_passive_button.stack = save_data.passive_data[xx]["sellprice"]
+			
+			xx += 1
+
+		
+		#STOCK CHOICE
+		main_screen.div_min = save_data.div_min
+		main_screen.div_max = save_data.div_max
+		main_screen.color1 = save_data.color1
+		main_screen.color2 = save_data.color2
+		main_screen.color3 = save_data.color3
+		main_screen.stock_choice_dic = save_data.stock_choice_dic
+
+		
 		#TUTORIAL
 		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done
 		main_screen.tips_seen = save_data.tips_seen
@@ -666,7 +874,10 @@ func load_game():
 		main_screen.add_new_stock()
 		main_screen.refresh_visible_stocks()
 	
-
+	
+	
+	main_screen.saveload_finished = true
+	
 #RAN ON GAME LOAD
 #DEDUCT IN-GAME VARIABLES, AND ADD THEM WHEN LEAVING
 

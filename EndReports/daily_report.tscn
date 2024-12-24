@@ -1,0 +1,986 @@
+[gd_scene load_steps=14 format=3 uid="uid://dwh6cihk7v03d"]
+
+[ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
+[ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
+[ext_resource type="AudioStream" uid="uid://xursr12en5vm" path="res://SFX/button_hover.wav" id="3_fn617"]
+[ext_resource type="AudioStream" uid="uid://b7104gbq7ssa3" path="res://SFX/button_press.wav" id="4_chl6g"]
+[ext_resource type="AudioStream" uid="uid://c7fpf5vql4xgq" path="res://SFX/ddddddddd.wav" id="6_jckbw"]
+[ext_resource type="AudioStream" uid="uid://yfbmucjkaetp" path="res://SFX/levelup_fail.wav" id="7_up3oi"]
+[ext_resource type="AudioStream" uid="uid://c46s0mjbpdy3k" path="res://SFX/levelup_success.wav" id="8_ox6fd"]
+
+[sub_resource type="Animation" id="Animation_rxddu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Report/ReportTexts/TotalValueText:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Report/ReportTexts/TotalValueText/TotalValue:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Report/ReportTexts/TodayTargetText:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Report/ReportTexts/TodayTargetText/TodayTarget:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Report/ReportTexts/DayText:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Report/ReportTexts/DayText/DayTag:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Report/Line2D:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Report/ReportTexts/DueFee:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Report/PayOffButton:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Report/ReportTexts/PassFail:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Report/ReportTexts/BonusText:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Report/ReportTexts/BonusText/BonusTag:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dcbhg"]
+resource_name = "ready"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Report/ReportTexts/TotalValueText:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Report/ReportTexts/TotalValueText/TotalValue:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Report/ReportTexts/TodayTargetText:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Report/ReportTexts/TodayTargetText/TodayTarget:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Report/ReportTexts/DayText:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Report/ReportTexts/DayText/DayTag:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Report/Line2D:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.1, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Report/ReportTexts/DueFee:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.1, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Audio")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.20857,
+"start_offset": 0.0,
+"stream": ExtResource("4_chl6g")
+}],
+"times": PackedFloat32Array(0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.4)
+}
+tracks/8/use_blend = true
+tracks/9/type = "audio"
+tracks/9/imported = false
+tracks/9/enabled = false
+tracks/9/path = NodePath("Audio")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"clips": [{
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}, {
+"end_offset": 1.61916,
+"start_offset": 0.0,
+"stream": ExtResource("6_jckbw")
+}],
+"times": PackedFloat32Array(0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1)
+}
+tracks/9/use_blend = false
+
+[sub_resource type="Animation" id="Animation_8cvt2"]
+resource_name = "ready5"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Report/ReportTexts/DayText:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Report/ReportTexts/DayText/DayTag:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Report/ReportTexts/TotalValueText:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Report/ReportTexts/TotalValueText/TotalValue:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Report/ReportTexts/TodayTargetText:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Report/ReportTexts/TodayTargetText/TodayTarget:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Report/ReportTexts/PassFail:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Report/ReportTexts/DueFee:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Report/Line2D:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "audio"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Audio")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"clips": [{
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.22691,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.01,
+"start_offset": 0.0,
+"stream": ExtResource("4_chl6g")
+}],
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.4)
+}
+tracks/9/use_blend = true
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.4, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"add_bonus"
+}, {
+"args": [],
+"method": &"target_check"
+}]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Report/ReportTexts/BonusText:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Report/ReportTexts/BonusText/BonusTag:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_c2ik3"]
+resource_name = "ready_bill"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Report/ReportTexts/TotalValueText:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.00466507, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Report/ReportTexts/TotalValueText/TotalValue:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Report/ReportTexts/TodayTargetText:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Report/ReportTexts/TodayTargetText/TodayTarget:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Report/ReportTexts/DayText:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Report/ReportTexts/DayText/DayTag:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Report/Line2D:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "audio"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Audio")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": [{
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.21292,
+"start_offset": 0.0,
+"stream": ExtResource("3_fn617")
+}, {
+"end_offset": 1.20857,
+"start_offset": 0.0,
+"stream": ExtResource("4_chl6g")
+}],
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.4)
+}
+tracks/7/use_blend = true
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Report/PayOffButton:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hkuon"]
+_data = {
+"RESET": SubResource("Animation_rxddu"),
+"ready": SubResource("Animation_dcbhg"),
+"ready5": SubResource("Animation_8cvt2"),
+"ready_bill": SubResource("Animation_c2ik3")
+}
+
+[node name="DailyReport" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_epd1w")
+
+[node name="Report" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -131.0
+offset_top = -313.0
+offset_right = -91.0
+offset_bottom = -273.0
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="Report"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 450.0
+offset_right = 986.0
+offset_bottom = 733.0
+color = Color(0, 0, 0, 0.803922)
+
+[node name="ColorRect" type="TextureRect" parent="Report"]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 411.0
+offset_right = 999.0
+offset_bottom = 739.0
+mouse_filter = 2
+texture = ExtResource("1_eoqfj")
+
+[node name="PayOffButton" type="Button" parent="Report"]
+visible = false
+layout_mode = 0
+offset_left = 792.0
+offset_top = 667.0
+offset_right = 965.0
+offset_bottom = 708.0
+theme = ExtResource("2_igiru")
+text = "PAY BILL"
+
+[node name="PayOffButton2" type="Button" parent="Report"]
+visible = false
+layout_mode = 0
+offset_left = 792.0
+offset_top = 667.0
+offset_right = 965.0
+offset_bottom = 708.0
+theme = ExtResource("2_igiru")
+text = "PAY BILL"
+
+[node name="ReportTexts" type="Control" parent="Report"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DayText" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 205.0
+offset_top = 485.0
+offset_right = 967.0
+offset_bottom = 574.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "DAY:"
+
+[node name="DayTag" type="RichTextLabel" parent="Report/ReportTexts/DayText"]
+visible = false
+layout_mode = 0
+offset_left = 422.0
+offset_right = 739.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]1/30"
+
+[node name="BonusText" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 205.0
+offset_top = 515.0
+offset_right = 967.0
+offset_bottom = 604.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "DAY END BONUS (DIVIDENDS, ETC):"
+
+[node name="BonusTag" type="RichTextLabel" parent="Report/ReportTexts/BonusText"]
+visible = false
+layout_mode = 0
+offset_left = 422.0
+offset_right = 739.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]$92,493"
+
+[node name="TotalValueText" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 205.0
+offset_top = 548.0
+offset_right = 979.0
+offset_bottom = 637.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "TOTAL VALUE:"
+
+[node name="TotalValue" type="RichTextLabel" parent="Report/ReportTexts/TotalValueText"]
+visible = false
+layout_mode = 0
+offset_left = 422.0
+offset_right = 739.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]$10,000"
+
+[node name="TodayTargetText" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 205.0
+offset_top = 579.0
+offset_right = 968.0
+offset_bottom = 668.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.603922, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "DAILY TARGET:"
+
+[node name="TodayTarget" type="RichTextLabel" parent="Report/ReportTexts/TodayTargetText"]
+visible = false
+layout_mode = 0
+offset_left = 422.0
+offset_right = 739.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.894118, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0.827451, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]$5,000"
+
+[node name="PassFail" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 627.0
+offset_top = 619.0
+offset_right = 944.0
+offset_bottom = 708.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[right]PASS"
+
+[node name="DueFee" type="RichTextLabel" parent="Report/ReportTexts"]
+visible = false
+layout_mode = 0
+offset_left = 205.0
+offset_top = 678.0
+offset_right = 993.0
+offset_bottom = 767.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.733333, 0, 0.0352941, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "NEW TARGET:"
+
+[node name="NewDueFee" type="RichTextLabel" parent="Report/ReportTexts/DueFee"]
+layout_mode = 0
+offset_left = 132.0
+offset_right = 742.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.904155, 0.0634392, 0.0591556, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[right]$10,000"
+
+[node name="UI" type="Control" parent="Report"]
+anchors_preset = 0
+offset_top = 175.0
+offset_right = 40.0
+offset_bottom = 215.0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Report/UI"]
+visible = false
+layout_mode = 0
+offset_left = 209.0
+offset_top = 184.0
+offset_right = 431.0
+offset_bottom = 243.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Report/UI"]
+visible = false
+layout_mode = 0
+offset_left = 188.0
+offset_top = 227.0
+offset_right = 339.0
+offset_bottom = 267.0
+mouse_filter = 2
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center]SHOP"
+
+[node name="ChartTitle" type="RichTextLabel" parent="Report/UI"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 231.0
+offset_right = 508.0
+offset_bottom = 274.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "REPORT"
+
+[node name="Line2D" type="Line2D" parent="Report"]
+visible = false
+position = Vector2(98, 251)
+points = PackedVector2Array(109, 360, 850, 360)
+width = 1.0
+default_color = Color(0.0117647, 1, 0.396078, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "ready5"
+speed_scale = 0.25
+libraries = {
+"": SubResource("AnimationLibrary_hkuon")
+}
+
+[node name="FailAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_up3oi")
+bus = &"sfx"
+
+[node name="PassSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_ox6fd")
+bus = &"sfx"
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]
+bus = &"sfx"

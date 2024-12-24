@@ -12,8 +12,21 @@ class_name main
 @export var real_main = true
 
 var on_load = true
+var saveload_finished = false
+
+@export var myseed: String
+var seedtouse
 
 func _ready():
+#	if myseed != null:
+#		seedtouse = hash(myseed)	
+#	else:
+#		seedtouse = randi()
+#
+#	seed(seedtouse)
+	
+	
+	
 	setup_settings()
 	
 	on_load = true
@@ -38,7 +51,7 @@ func _ready():
 	
 	balance_desc.text = "10000"
 	cash_text.text = "[right]$" + str(format_number_big(balance))
-	
+	due_amount_label.text = "[right][color=red]$" + str(format_number_big(week_due_debt))
 	
 	
 	
@@ -73,6 +86,11 @@ func _ready():
 	update_tips_page()
 	
 	
+	#SKILL
+	add_character_skill_button()
+	
+	
+	all_stocks[0].my_connected_button.update_labels()
 	
 	#FORUM
 	#load_forum()
@@ -113,7 +131,7 @@ func _on_tree_exiting():
 	if game_over_triggered == false and on_replay == false and demo_end == false:
 		sl_script.save_game()
 		#sl_script.save_global()
-	elif DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
+	elif DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
 		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
 			DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")	
 		
@@ -169,20 +187,23 @@ func _input(event):
 			spin_box_sell.get_line_edit().release_focus()
 			
 			set_mouse_price()
-			
+	
+	if event.is_action_pressed("REPLAY"):
+		_on_replay_button_pressed()
+	
 	if debug == true:
 		
 		if event.is_action_pressed("ui_up"):
-			week_due_debt += 10000
+			#week_due_debt += 10000
+			balance *= 2
+			today_week += 1
 		
 		if event.is_action_pressed("ui_down"):
-			if selected_stock != null:
-				kill_stock(selected_stock)
-			
-		
+			#print("MY SEED IS " + str(seedtouse))
+			pass
 		
 		if event.is_action_pressed("ui_right"):
-			queued_time = 0.001
+			queued_time = 0.05
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
@@ -213,12 +234,12 @@ const max_stock_count = 5
 var max_stock_current = 5:
 	set(value):
 		max_stock_current = value
-		wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+		#wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
 		
-		if all_stocks.size() < max_stock_current:
-			wishlist_shine.visible = true
-		else:
-			wishlist_shine.visible = false
+#		if all_stocks.size() < max_stock_current:
+#			wishlist_shine.visible = true
+#		else:
+#			wishlist_shine.visible = false
 			
 			
 func _on_wishlist_add_button_pressed():
@@ -227,6 +248,7 @@ func _on_wishlist_add_button_pressed():
 
 		simple_ting_audio.play()
 		add_new_stock()
+		
 		for x in 4:
 			if unplayable == false:
 				if is_play_queued == false:
@@ -266,7 +288,7 @@ func add_new_stock(rand_id = 0, stock_name = "", stock_color = "", stock_day = 0
 		
 		var new = load("res://stock.tscn")
 		new_stock = new.instantiate()
-		
+		new_stock.main_screen = self
 		if rand_id == 0:
 			var global_save_data: global_save = load("user://savegame0.tres") as global_save
 		
@@ -301,10 +323,12 @@ func add_new_stock(rand_id = 0, stock_name = "", stock_color = "", stock_day = 0
 		
 		new_stock.bars_holder.scale *= zoom_level
 		
+		
+		new_stock.gen_finished = true
 		var random_pass_date
 		
 		if stock_day == 0:
-			random_pass_date = randi_range(300,500)
+			random_pass_date = randi_range(79,79)
 			new_stock.add_bar(random_pass_date-1)
 		
 			
@@ -314,11 +338,11 @@ func add_new_stock(rand_id = 0, stock_name = "", stock_color = "", stock_day = 0
 		
 		all_stocks += [new_stock]
 		
-		if all_stocks.size() < max_stock_current:
-			wishlist_shine.visible = true
-		else:
-			wishlist_shine.visible = false
-		
+#		if all_stocks.size() < max_stock_current:
+#			wishlist_shine.visible = true
+#		else:
+#			wishlist_shine.visible = false
+#
 
 		
 #		if stock_label.visible == false:
@@ -344,42 +368,47 @@ func add_new_stock(rand_id = 0, stock_name = "", stock_color = "", stock_day = 0
 		
 		stock_button_array += [new_stock_button]
 		
+		new_stock_button.button_pressed = true
+		
 		if playtime_sec < 1 and playtime_min == 0 and playtime_hr == 0:
 			pass
+		
+
+		
+		#print("end day percent change is ", snapped(((new_stock.my_data[str(new_stock.day + bars_until_day_end)]["Close"] - new_stock.my_data[str(new_stock.day)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1))
+#		else:
+#			if rand_id == 0:
+#
+#				var gain = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - 30)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
+#				var gain2 = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - 100)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
+#				var gain3 = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - random_pass_date)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
+#				var message = ""
+#				var desc1 = ""
+#				var desc2 = ""
+#				var desc3 = ""
+#
+#				if gain >= 0: 
+#					desc1 = "[color=" + str(new_stock.my_color) + "]" + str(new_stock.full_name) + "[/color] HAS BEEN ADDED TO YOUR WISHLIST.\n\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain) + "%[/color] OVER THE PAST 30 DAYS." 
+#				else:
+#					desc1 = "[color=" + str(new_stock.my_color) + "]" + str(new_stock.full_name) + "[/color] HAS BEEN ADDED TO YOUR WISHLIST.\n\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain) + "%[/color] OVER THE PAST 30 DAYS." 
+#
+#				if gain2 >= 0: 
+#					desc2 = "\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain2) + "%[/color] OVER THE PAST 100 DAYS." 
+#				else:
+#					desc2 = "\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain2) + "%[/color] OVER THE PAST 100 DAYS." 
+#				if gain3 >= 0: 
+#					desc3 = "\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain3) + "%[/color] OVER THE PAST " + str(random_pass_date) + " DAYS." 
+#				else:
+#					desc3 = "\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain3) + "%[/color] OVER THE PAST " + str(random_pass_date) + " DAYS." 
+#
+#				message += desc1
+#				message += desc2
+#				message += desc3
+#
+#				show_message("NEW WISHLIST", message, "TRADEBOT")
 			
-		else:
-			if rand_id == 0:
-				
-				var gain = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - 30)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
-				var gain2 = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - 100)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
-				var gain3 = snapped(((new_stock.my_data[str(new_stock.day)]["Close"] - new_stock.my_data[str(new_stock.day - random_pass_date)]["Close"])/new_stock.my_data[str(new_stock.day)]["Close"]) * 100, 1)
-				var message = ""
-				var desc1 = ""
-				var desc2 = ""
-				var desc3 = ""
-				
-				if gain >= 0: 
-					desc1 = "[color=" + str(new_stock.my_color) + "]" + str(new_stock.full_name) + "[/color] HAS BEEN ADDED TO YOUR WISHLIST.\n\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain) + "%[/color] OVER THE PAST 30 DAYS." 
-				else:
-					desc1 = "[color=" + str(new_stock.my_color) + "]" + str(new_stock.full_name) + "[/color] HAS BEEN ADDED TO YOUR WISHLIST.\n\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain) + "%[/color] OVER THE PAST 30 DAYS." 
-				
-				if gain2 >= 0: 
-					desc2 = "\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain2) + "%[/color] OVER THE PAST 100 DAYS." 
-				else:
-					desc2 = "\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain2) + "%[/color] OVER THE PAST 100 DAYS." 
-				if gain3 >= 0: 
-					desc3 = "\n" + str(new_stock.full_name) + " HAS GAINED [color=green]+" + str(gain3) + "%[/color] OVER THE PAST " + str(random_pass_date) + " DAYS." 
-				else:
-					desc3 = "\n" + str(new_stock.full_name) + " HAS LOST [color=firebrick]" + str(gain3) + "%[/color] OVER THE PAST " + str(random_pass_date) + " DAYS." 
-				
-				message += desc1
-				message += desc2
-				message += desc3
-				
-				show_message("NEW WISHLIST", message, "TRADEBOT")
 			
-			
-	wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+	#wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
 	
 func update_wishlist():
 	var numb = 0
@@ -453,6 +482,7 @@ var selected_stock : stock = null:
 		update_wishlist()
 		if selected_stock != null:
 			setup_spinbox_sell()
+			
 
 
 func update_price_data():
@@ -494,14 +524,14 @@ func count_balance(target_numb):
 	balance_desc.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
 	balance_text.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
 	
-	if target_numb < 1_000_000:
-		cash_text.text = "[right]$" + str(format_number_big(target_numb))
-	else:
-		cash_text.text = "[right]$" + str(format_number_big(target_numb))
+#	if target_numb < 1_000_000:
+#		cash_text.text = "[right]$" + str(format_number_big(target_numb))
+#	else:
+	cash_text.text = "[right]$" + str(format_number_big(target_numb))
 	
 	balance_desc.shake()
 
-@export var balance : float = 5000 :
+@export var balance : float = 1000 :
 	set(value):
 		
 		
@@ -567,7 +597,7 @@ func format_number_big(n: int) -> String:
 	if n >= 1_000_000_000_000:
 		# ran for every number <n> greater or equal to a trillion
 		var i:float = snapped(float(n)/1_000_000_000_000, .01)
-		return str(i)#.replace(",", ".") + "T"
+		return str(i).replace(",", ".") + "T"
 	elif n >= 1_000_000_000:
 		# ran for every number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 Billion
@@ -686,12 +716,17 @@ func format_number_small(number: int) -> String:
 
 
 func count_total_value(target_numb):
-	if target_numb < 1_000_000:
-		total_value_text.text = "[right]$" + str(format_number_big_with_k(target_numb))
+	if target_numb > week_due_debt:
+		if target_numb < 1_000_000:
+			total_value_text.text = "[right][color=green]$" + str(format_number_big_with_k(target_numb))
+		else:
+			total_value_text.text = "[right][color=green]$" + str(format_number_big_with_k(target_numb))
 	else:
-		total_value_text.text = "[right]$" + str(format_number_big_with_k(target_numb))
-
-
+		if target_numb < 1_000_000:
+			total_value_text.text = "[right][color=red]$" + str(format_number_big_with_k(target_numb))
+		else:
+			total_value_text.text = "[right][color=red]$" + str(format_number_big_with_k(target_numb))
+	
 
 var phase_start_value =5000
 var prev_total_value = 5000
@@ -778,8 +813,14 @@ func update_total_value():
 
 
 func _on_buy_button_pressed():
+	selected_stock = all_stocks[0]
 	if selected_stock != null:
 		buy_stock(selected_stock)
+		if selected_stock.shares != 0:
+			new_stock_button.disabled = true
+		else:
+			new_stock_button.disabled = false
+		
 		buy_stock_audio.play()
 	
 func _on_buy_max_button_pressed():
@@ -873,7 +914,7 @@ func buy_stock(target : stock, buy_amount : int = 0):
 				new_mystock_button.connected_stock = target
 				new_mystock_button.update_labels()
 				
-				print(my_stock_label_list.get_child(0))
+				#print(my_stock_label_list.get_child(0))
 	
 	
 	refresh_visible_stocks()
@@ -894,7 +935,11 @@ func buy_stock(target : stock, buy_amount : int = 0):
 func _on_sell_button_pressed():
 	if selected_stock != null:
 		sell_stock(selected_stock)
-
+		
+		if selected_stock.shares != 0:
+			new_stock_button.disabled = true
+		else:
+			new_stock_button.disabled = false
 
 func _on_sell_max_button_pressed():
 	generic_button_audio.play()
@@ -909,6 +954,8 @@ func setup_spinbox_sell():
 
 @onready var sell_negative = $SFX/sell_negative
 
+
+signal sell_signal
 
 func sell_stock(target: stock):
 	if target != null:
@@ -953,7 +1000,7 @@ func sell_stock(target: stock):
 			
 			target.amount_bought -= (order_shares * target.avg_cost)
 			
-			
+			sell_signal.emit()
 			
 			target.shares -= order_shares
 			
@@ -984,7 +1031,7 @@ func sell_stock(target: stock):
 			
 			if target.owned_dur >= 1:
 				if target.amount_bought + ((target.equity - target.amount_bought)*leverage_rate) < total_value/4:
-					print(target.amount_bought + ((target.equity - target.amount_bought)*leverage_rate))
+					#print(target.amount_bought + ((target.equity - target.amount_bought)*leverage_rate))
 					target.owned_dur = 0
 					if track_ownership_dur == true:
 						show_message("INSIGNIFICANT OWNERSHIP", str(target.full_name) + " IS NOW AN INSIGNIFICANT PART OF YOUR PORTFOLIO. (LESS THAN QUARTER OF YOUR TOTAL VALUE)\nYOUR HOLDING PERIOD OF THIS STOCK HAS BEEN RESETTED TO ZERO.\nYOU WILL FAIL TO BENEFIT FROM RELATED SKILL EFFECTS UNTIL MORE IS BOUGHT.", "TRADEBOT")
@@ -1112,7 +1159,7 @@ func _on_trade_bg_msyncer_timeout():
 				if today_minute%5 == 0:
 					new_day()
 				#new_day()
-				print("_on_trade_bg_msyncer_timeout")
+				#print("_on_trade_bg_msyncer_timeout")
 				#excitement -= daily_excitement_modifier
 		else:
 			new_day_timer.stop()
@@ -1240,10 +1287,11 @@ func newphase_sound():
 #PHASE 1 = TRADING
 #PHASE 2 = SHOPPING
 
-@onready var play_button = $TradeScreen/play_stop/PlayButton
-@onready var stop_button = $TradeScreen/play_stop/StopButton
+
 @onready var play_stop_audio = $SFX/playStopAudio
 @onready var stop_play_audio = $SFX/StopPlayAudio
+@onready var play_button = $TradeScreen/play_stop/PlayStop/PlayButton
+@onready var stop_button = $TradeScreen/play_stop/PlayStop/StopButton
 
 
 ### PLAY/STOP BUTTON
@@ -1291,14 +1339,14 @@ func _on_stop_button_toggled(button_pressed):
 
 
 
-var queued_time = 1.067/2 # * 3
+var queued_time = 1.067
 
-@onready var play_speed_1 = $TradeScreen/play_stop/PlaySpeed1
-@onready var play_speed_2 = $TradeScreen/play_stop/PlaySpeed2
 
+@onready var play_speed_1 = $TradeScreen/play_stop/PlayStop/PlaySpeed1
+@onready var play_speed_2 = $TradeScreen/play_stop/PlayStop/PlaySpeed2
 
 func _on_play_speed_1_pressed():
-	queued_time = 1.067/2
+	queued_time = 1.067/1
 	if play_speed_2.button_pressed == false:
 		play_speed_1.button_pressed = true
 	
@@ -1308,7 +1356,7 @@ func _on_play_speed_1_pressed():
 
 func _on_play_speed_2_pressed():
 	if debug == true:
-		queued_time = 1.067/10000
+		queued_time = 1.067/2
 	else:
 		queued_time = 1.067/2
 	if play_speed_1.button_pressed == false:
@@ -1394,17 +1442,38 @@ var today_weekday_numb = 1:
 			today_weekday = "FRIDAY"
 		if today_weekday_numb == 6:
 			today_weekday = "WEEKENDS"
+
+var today_rework_day = 1:
+	set(value):
+		today_rework_day = value
+		age_text.text = "DAY    " + str(today_rework_day) + "/" + str(victory_day)
+		
+		if value != 1 and (value-1)%5 == 0:
+			today_rework_week += 1
+		
+var victory_day = 10:
+	set(value):
+		victory_day = value
+		age_text.text = "DAY " + str(today_rework_day) + "/" + str(victory_day)
+
+var today_rework_week = 1:
+	set(value):
+		today_rework_week = value
+		month_text.text = "WEEK " + str(today_rework_week)
+		
+		
 		
 var today_weekday = "MONDAY"
 var today_hour = 9:
 	set(value):
 		today_hour = value
 		update_time_label()
-var today_minute = 29:
+var today_minute = 25:
 	set(value):
 		today_minute = value
 		update_time_label()
-
+		update_skill_button_cooldown()
+		
 @onready var new_day_sfx = $SFX/new_day_sfx
 
 @onready var volume_line = $TradeScreen/VolumeLine/VolumeLine
@@ -1416,7 +1485,7 @@ func kill_stock(current_stock : stock):
 	var current_stock_numb = all_stocks.find(current_stock)
 	
 	var message = str(current_stock.full_name) + " HAS BEEN DELISTED. \n ALL STOCKS HELD FOR " + str(current_stock.full_name) + " HAS BEEN AUTOMATICALLY SOLD AT MARKET PRICE. \n$" + str(current_stock.equity) + " HAS BEEN ADDED TO YOUR BALANCE."
-	show_message("NEW NOTIFICATION" , message, "TRADEBOT")
+	#show_message("NEW NOTIFICATION" , message, "TRADEBOT")
 	current_stock.delist_warning = true
 	
 	if current_stock.equity > current_stock.amount_bought:
@@ -1450,7 +1519,7 @@ func kill_stock(current_stock : stock):
 	
 	
 	current_stock.death()
-	wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
+	#wishlist_title.text = tr("WISHLISTS ") + str(all_stocks.size()) + "/" + str(max_stock_current)
 	
 
 func new_day(play_sound = true): 
@@ -1461,25 +1530,37 @@ func new_day(play_sound = true):
 	for x in all_stocks.size():
 		current_stock = all_stocks[current_stock_numb]
 		if play_sound == true:
-			if current_stock.my_data.has(str(current_stock.day + 29)) == true:
-				current_stock.add_bar(1)
+			current_stock.add_bar(1)
 				
 
-				current_stock_numb += 1
-				
-				if play_sound == true:
-					if selected_stock != null:
-						if 0 > snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
-							new_day_low.play()
+			current_stock_numb += 1
+			
+			if play_sound == true:
+				if selected_stock != null:
+					if 0 > snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+						new_day_low.play()
 
-						elif 0 <= snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
-							new_day_high.play()
-				
-				
-				
-			else:
-				add_stock_data(current_stock, 200)
-				#kill_stock(current_stock)
+					elif 0 <= snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+						new_day_high.play()
+#			if current_stock.my_data.has(str(current_stock.day + 29)) == true:
+#				current_stock.add_bar(1)
+#
+#
+#				current_stock_numb += 1
+#
+#				if play_sound == true:
+#					if selected_stock != null:
+#						if 0 > snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+#							new_day_low.play()
+#
+#						elif 0 <= snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+#							new_day_high.play()
+#
+#
+#
+#			else:
+#				add_stock_data(current_stock, 200)
+#				#kill_stock(current_stock)
 				
 		elif play_sound == false:
 			if current_stock.my_data.has(str(current_stock.day + 20)) == true:
@@ -1508,7 +1589,7 @@ func new_day(play_sound = true):
 		
 		if current_stock.my_data.has(str(current_stock.day + 30)) == false and current_stock.delist_warning == false:
 			var message = str(current_stock.full_name) + " WILL BE DELISTED IN 30 DAYS \nALL " + str(current_stock.full_name) + "STOCKS NOT SOLD UNTIL DELISTING WILL BE AUTOMATICALLY SOLD." 
-			show_message("NEW NOTIFICATION" , message, "TRADEBOT")
+			#show_message("NEW NOTIFICATION" , message, "TRADEBOT")
 			current_stock.delist_warning = true
 	
 	if game_over_triggered == false and newday_animation.is_playing() == false and ap.is_playing() == false:
@@ -1551,8 +1632,8 @@ func update_time_label():
 	else:
 		date_text.text = str(today_hour) + ":0" + str(today_minute)
 	
-	month_text.text = str(today_weekday)
-	age_text.text = "WEEK " + str(today_week)
+#	month_text.text = str(today_weekday)
+#	age_text.text = "WEEK " + str(today_week)
 	
 	
 	if today_minute >= 10:
@@ -1560,8 +1641,8 @@ func update_time_label():
 	else:
 		date_text_shop.text = str(today_hour) + ":0" + str(today_minute)
 		
-	month_text_shop.text = str(today_weekday)
-	age_text_shop.text = "WEEK " + str(today_week)
+#	month_text_shop.text = str(today_weekday)
+#	age_text_shop.text = "WEEK " + str(today_week)
 	
 	
 	if today_minute >= 10:
@@ -1569,8 +1650,8 @@ func update_time_label():
 	else:
 		date_text_2.text = str(today_hour) + ":0" + str(today_minute)
 		
-	month_text_2.text = str(today_weekday)
-	age_text_2.text = "WEEK " + str(today_week)
+#	month_text_2.text = str(today_weekday)
+#	age_text_2.text = "WEEK " + str(today_week)
 
 
 func update_calendar_label():
@@ -1593,42 +1674,37 @@ var crit_counter = 0
 @onready var start_day_button = $TradeScreen/play_stop/StartDayButton
 @onready var end_day_button = $TradeScreen/play_stop/EndDayButton
 @onready var pay_debt = $TradeScreen/play_stop/PayDebt
+@onready var play_stop = $TradeScreen/play_stop/PlayStop
+@onready var next_button = $TradeScreen/play_stop/NextButton
 
-func _on_start_day_button_pressed():
 
-	play_button.button_pressed = true
+@onready var target_text = $TradeScreen/TradeAsset/targetText
+
 	
-	start_day_button.visible = false
-
-func _on_end_day_button_pressed():
-
-	#play_button.button_pressed = true
-	
-	today_weekday_numb += 1
-	today_hour = 9
-	today_minute = 29
-	
-	#THIS MAY BE EXECUTED ON DAY START/END EVENTS
-	end_day_button.visible = false
-
-	start_day_button.visible = true
-
-
+var day_end_hour = 16:
+	set(value):
+		day_end_hour = value
+		target_text.text = "[right]OWN MORE THAN[font_size=10]\n\n\n\n[/font_size]BY DAY END (" + str(day_end_hour) + ":00)"
 
 func update_game_time():
 	
-	if today_minute < 59:
-		today_minute += 1
+	if today_minute < 54:
+		today_minute += 5
 	else:
 		today_minute = 0
 		today_hour += 1
 	
 	
-	if today_minute == 0 and today_hour == 16:
-		if today_weekday == "FRIDAY":
-			pay_debt.visible = true
-		else:
-			end_day_button.visible = true
+	if today_minute == 0 and today_hour >= day_end_hour:
+#		if today_weekday == "FRIDAY":
+#			#pay_debt.visible = true
+#			unplayable = true
+#		else:
+		unplayable = true
+		end_day_button.visible = true
+			
+			
+		play_stop.visible = false	
 		play_button.button_pressed = false
 					
 					
@@ -1687,7 +1763,8 @@ var profile_screen_pos = Vector2(2150, -440)
 @onready var temp_text = $ProfileScreen/BLACK/tempText
 @onready var next_phase_button = $TradeScreen/play_stop/NextPhaseButton
 
-@onready var play_stop_frame = $TradeScreen/play_stop/PlayStopFrame
+
+@onready var play_stop_frame = $TradeScreen/play_stop/PlayStop/PlayStopFrame
 
 
 func new_month():
@@ -1727,7 +1804,7 @@ func _on_next_phase_button_pressed():
 		
 		next_month_good.play()
 		newday_animation.play("NewPhase")
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1).timeout
 		
 		
 		
@@ -2343,12 +2420,14 @@ var queued_messages = 0 :
 		
 var queued_message_info : Dictionary
 
-func show_message(title_text:String, desc_text:String, sender_text:String):
+@onready var noti_thumbnail = $TradeScreen/TradeNotification/NotificationBox/NotiThumbnail
+
+func show_message(title_text:String, desc_text:String, sender_text:String = "null", thumbnail:Resource = load("res://Graphics/UI/skills/bear.png")):
 	if phase == 1:
 		leverage_dropdown.visible = false
 		new_message_arrival.play()
-		#stop_button.button_pressed = true
-		#unplayable = true
+		stop_button.button_pressed = true
+		unplayable = true
 		queued_messages += 1
 		
 		queued_message_info[queued_messages] = {
@@ -2357,7 +2436,7 @@ func show_message(title_text:String, desc_text:String, sender_text:String):
 			"sender_text": sender_text,
 			"queued_messages": queued_messages,
 		}
-			
+		noti_thumbnail.texture = thumbnail
 		message.visible = true
 
 
@@ -6285,7 +6364,7 @@ func global_save_onsave():
 func _process(delta):
 	if trade_bgm.playing == true:
 		if snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-			print("0.533 synced")
+			#print("0.533 synced")
 			trade_bg_msyncer.stop()
 			trade_bg_msyncer.start(0.533)
 
@@ -6489,7 +6568,7 @@ func price_change_checker(check_cutline = 3, days_checked_for_percent_change : f
 		
 		current_stock = all_stocks[current_stock_numb]
 		
-		var bars_until_day_end = ((16*60) - ((today_hour * 60) + today_minute))/5
+		var bars_until_day_end = ((day_end_hour*60) - ((today_hour * 60) + today_minute))/5
 		
 		print("time left til day end is:" + str(bars_until_day_end*5))
 		
@@ -6511,7 +6590,7 @@ func price_change_checker(check_cutline = 3, days_checked_for_percent_change : f
 				var gain = snapped(((current_stock.my_data[str(current_stock.day + (loopcheck))]["Close"] - current_stock.my_data[str(current_stock.day + (loopcheck - days_checked_for_percent_change))]["Close"])/current_stock.my_data[str(current_stock.day + (loopcheck - days_checked_for_percent_change))]["Close"]) * 100, 1)
 				
 				#IF TO MAKE SURE CHECK DOESN'T PASS TODAY
-				if ((today_hour * 60) + today_minute) + (loopcheck*5) < 16*60 :
+				if ((today_hour * 60) + today_minute) + (loopcheck*5) < day_end_hour*60 :
 					
 					#IF TO MAKE SURE ALL PAST PRICE CHANGES ARE NOT CAUGHT
 					if (loopcheck - days_checked_for_percent_change)*5 >= 120 :
@@ -6574,7 +6653,7 @@ var modify_stock_price_cooldown = 0
 
 
 
-func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_dur: int):
+func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_dur: int, save_day_index = target_stock.day + 1):
 	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".tres" 
 	
 	if modify_stock_price_cooldown == 0 and FileAccess.file_exists(file_name) == true:
@@ -6583,7 +6662,7 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 		var current_day = target_stock.day
 		
 		
-		var save_day_index = target_stock.day + 1
+		#var save_day_index = target_stock.day + 1
 		var modifier_fixed = modify_multiplier
 		var loop_count = modify_dur
 		
@@ -6592,7 +6671,7 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 				
 				target_data[str(save_day_index)] = {
 					 "Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
-					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 4.0),
+					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
 					 "Open": target_data[str(save_day_index-1)]["Close"],
 					 "High": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
 					 "Low": target_data[str(save_day_index-1)]["Close"] * randf_range(0.93,1.0)
@@ -6601,7 +6680,7 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 			else:
 				target_data[str(save_day_index)] = {
 					 "Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
-					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 4.0),
+					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
 					 "Open": target_data[str(save_day_index-1)]["Close"],
 					 "High": target_data[str(save_day_index-1)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
 					 "Low": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(0.93,1.0)
@@ -6749,38 +6828,174 @@ var myposts : Dictionary = {
 ###################
 ##### DAY END #####
 ###################
+@onready var chart_panel = $TradeScreen/ChartPanel
+@onready var lines = $TradeScreen/Lines
+
 
 @onready var day_end_holder = $TradeScreen/DayEndHolder
-var end_day_report : dayend_report
+var end_day_shop : dayend_shop
 
-func on_day_end():
-	if end_day_report == null:
-		var new = load("res://EndReports/day_end.tscn")
-		end_day_report = new.instantiate()
-		
-		end_day_report.mainscreen = self
-		
-		day_end_holder.add_child(end_day_report)
+var daily_report : dayend_report
 
-
-
-#TRIGGER CODES ON DAY END / DAY START
-func day_ended():
-	show_message("NEW DAY", "INSERT NEW DAY SCENE HERE.", "TEST")
-
-	on_day_end()
-	
-	day_start()
-	
-func day_start():
+func on_day_start():
 	phase_start_value = total_value
+	
+	if refresh_stock_count != refresh_stock_max:
+		refresh_stock_count += 1
+	
+	if end_day_shop != null:
+		end_day_shop.queue_free()
+	
+	chart_panel.visible = true
+	lines.visible = true
+	stock_list.visible = true
+	
+	ap.play("shop_trigger_off")
+
+	var distort_tween = self.create_tween()
+	distort_tween.tween_method(self.lowpass_bgm, 2000, 20500, 0.6)
+	stop_button.button_pressed = true
+	
+	unplayable = false
+	
+	
+#TRIGGER CODES ON DAY END / DAY START
+signal new_day_signal
+
+func _on_start_day_button_pressed():
+	
+	if shop_loaded == true:
+		shop_loaded = false
+		today_rework_day += 1
+		today_hour = 9
+		today_minute = 25
+		new_day_signal.emit()
+		
+	var bars_until_day_end = ((day_end_hour*60) - ((today_hour * 60) + today_minute))/5
+	new_stock.check_data(bars_until_day_end)
+		
+		
+	play_button.button_pressed = true
+	
+	start_day_button.visible = false
+	play_stop.visible = true
+	
+	selected_stock.gen_finished = true
+	
+	on_day_start()
+
+func _on_end_day_button_pressed():
+
+	#play_button.button_pressed = true
+	trade_bgm.volume_db -= 10
+	#today_weekday_numb += 1
+	
+	#THIS MAY BE EXECUTED ON DAY START/END EVENTS
+	end_day_button.visible = false
+	
+	day_ended()
+	await get_tree().create_timer(1).timeout
+	
+#	if today_weekday_numb == 1:
+#		pay_debt.visible = true
+#	else:
+	
+	#next_button.visible = true
+	
+	
+	#start_day_button.visible = true
+	
+var shop_loaded = false
+
+func _on_next_button_pressed():
+	shop_loaded = true
+	load_day_end_shop()
+	
+func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = null, index5 = null, index6 = null):
+	next_button.visible = false
+	chart_panel.visible = false
+	lines.visible = false
+	stock_list.visible = false
+	trade_bgm.volume_db = -5
+	
+	
+	
+	
+	if daily_report != null:
+		daily_report.queue_free()
+	
+	ap.play("shop_trigger_on")
+	if end_day_shop == null:
+		var new = load("res://EndReports/day_end_shop.tscn")
+		end_day_shop = new.instantiate()
+		if index1 != null:
+			end_day_shop.index1 = index1
+		if index2 != null:
+			end_day_shop.index2 = index2
+		if index3 != null:
+			end_day_shop.index3 = index3
+		if index4 != null:
+			end_day_shop.index4 = index4
+		if index5 != null:
+			end_day_shop.index5 = index5
+		if index6 != null:
+			end_day_shop.index6 = index6
+		
+		end_day_shop.mainscreen = self
+
+		day_end_holder.add_child(end_day_shop)
+	
+	ap.play("shop_trigger_on")
+	
+	
+	await get_tree().create_timer(1).timeout
+	
+	start_day_button.visible = true
+
+
+
+
+func day_ended():
+	#show_message("NEW DAY", "INSERT NEW DAY SCENE HERE.", "TEST")
+	unplayable = true
+
+
+	if daily_report == null:
+		
+		var newx = load("res://EndReports/daily_report.tscn")
+		daily_report = newx.instantiate()
+		
+		daily_report.mainscreen = self
+		
+		day_end_holder.add_child(daily_report)
+		
+#		var new = load("res://EndReports/day_end_shop.tscn")
+#		end_day_shop = new.instantiate()
+#
+#		end_day_shop.mainscreen = self
+#
+#		day_end_holder.add_child(end_day_shop)
+		
+		chart_panel.visible = false
+		lines.visible = false
+		stock_list.visible = false
+		
+		ap.play("shop_trigger_on")
+		
+		var distort_tween = self.create_tween()
+		distort_tween.tween_method(self.lowpass_bgm, 20500, 2000, 0.6)
+	
+	#day_start()
+	
+
 
 func week_ended():
-	show_message("WEEK ENDED", "INSERT WEEK END EVENT HERE.", "TEST")
+	#show_message("WEEK ENDED", "INSERT WEEK END EVENT HERE.", "TEST")
 	
-	on_day_end()
+	unplayable = true
 	
-	day_start()
+	#on_day_end()
+	
 	#week_start()
 	
 func week_start():
@@ -6796,39 +7011,152 @@ func week_start():
 @onready var debt_screen = $TradeScreen/DebtScreen
 @onready var debt_desc = $TradeScreen/DebtScreen/DebtDesc
 
+
+var debt_just_paid = false
+
 func _on_pay_debt_pressed():
 	debt_screen.visible = true
+#
+	if balance >= week_due_debt:
+#		balance -= week_due_debt
+#		debt_just_paid = true
+#		debt_proceed.visible = false
+#		debt_cancel.visible = false
+#		debt_proceed_center.visible = true
+#		pay_debt.visible = false
+#
+#		newday_animation.play("ScreenShake_Green")
+		
+		
+		debt_proceed.visible = true
+		debt_cancel.visible = true
+		debt_proceed_center.visible = false
+		
+		debt_desc.text = "[center]YOUR WEEKLY BILL OF $" + str(format_number_big(week_due_debt)) + " IS DUE FOR PAYMENT.\n\n PAY NOW?"
+
 	
-	if balance < week_due_debt:
-		debt_desc.text = "[center]YOUR CURRENT BALANCE IS LOWER THAN THE OUTSTANDING LOAN OF $" + str(format_number_big(week_due_debt)) + "\n\nDO YOU REALLY WISH TO PROCEED?"
+	
 	else:
-		debt_desc.text = "[center]CURRENT WEEK IS ABOUT TO END.\nYOUR OUTSTANDING LOAN IS AT $" + str(format_number_big(week_due_debt)) + "\n\nPROCEED?"
-	
-	pay_debt.visible = false
-	
-@onready var due_amount_label = $TradeScreen/ChartPanel/DueAmountLabel
+		debt_desc.text = "[center]YOUR BALANCE IS LOWER THAN THE OUTSTANDING BILL.\n DO YOU WISH TO GIVE UP?"
+		debt_proceed.visible = true
+		debt_cancel.visible = true
+		debt_proceed_center.visible = false
 
-var week_due_debt = 10000:
+	
+	#pay_debt.visible = false
+	
+
+
+@onready var due_amount_label = $TradeScreen/TradeAsset/targetText/Control/due_amount_label
+
+func count_debt(target_numb):
+	due_amount_label.text = "[right][color=red]$" + str(format_number_big(week_due_debt))
+
+	
+	due_amount_label.shake()
+
+
+var week_due_debt = 1050:
 	set(value):
+		
+		var balance_tween = self.create_tween()
+		balance_tween.tween_method(self.count_debt, snapped(week_due_debt, 0.1), snapped(value, 0.01), 0.5)
+		
 		week_due_debt = value
-		if total_value < week_due_debt:
-			due_amount_label.text = "[color=pink]DEBT DUE THIS WEEK: [/color]\n[font_size=40][color=firebrick]$" + str(format_number_big(week_due_debt))
-		else:
-			due_amount_label.text = "[color=lightgreen]DEBT DUE THIS WEEK: [/color]\n[font_size=40][color=green]$" + str(format_number_big(week_due_debt))
+		
+		
+		
+@onready var debt_proceed_center = $TradeScreen/DebtScreen/DebtProceedCenter
 
-
-
+@onready var debt_proceed = $TradeScreen/DebtScreen/DebtProceed
+@onready var debt_cancel = $TradeScreen/DebtScreen/DebtCancel
 
 func _on_debt_proceed_pressed():
-	today_weekday_numb += 1
-	today_hour = 9
-	today_minute = 29
+#	today_weekday_numb += 1
+#	today_hour = 9
+#	today_minute = 25
 	
 	#THIS MAY BE EXECUTED ON DAY START/END EVENTS
 
-	start_day_button.visible = true
-	
 	debt_screen.visible = false
+	
+	if week_due_debt <= balance and debt_just_paid == false:
+		balance -= week_due_debt
+		debt_just_paid = true
+		debt_proceed.visible = false
+		debt_cancel.visible = false
+		debt_proceed_center.visible = true
+		pay_debt.visible = false
+		
+		newday_animation.play("ScreenShake_Green")
+		
+		debt_screen.visible = true
+		
+		if today_week < 8:
+			week_due_debt *= (today_week+1) * today_week
+			debt_desc.text = "[center]BILL " + str(today_week) + "/8 SUCCESSFULLY PAID.\n\nYOUR BILL DUE NEXT WEEK IS: $" + str(format_number_big(week_due_debt))
+		else:
+			week_due_debt *= today_week * today_week * (today_week/2)
+			debt_desc.text = "[center]BILL " + str(today_week) + "/8 SUCCESSFULLY PAID.\n\nCONGRATULATIONS, YOU HAVE PAID YOUR FINAL BILL."
+
+	
+	elif debt_just_paid == true:
+		debt_just_paid = false
+		
+		chart_panel.visible = false
+		lines.visible = false
+		stock_list.visible = false
+		
+		if today_week != 8:
+			if daily_report != null:
+				daily_report.queue_free()
+			
+			ap.play("shop_trigger_on")
+			if end_day_shop == null:
+				var new = load("res://EndReports/day_end_shop.tscn")
+				end_day_shop = new.instantiate()
+
+				end_day_shop.mainscreen = self
+
+				day_end_holder.add_child(end_day_shop)
+			
+			ap.play("shop_trigger_on")
+			
+			today_weekday_numb += 1
+			today_hour = 9
+			today_minute = 25
+			
+			await get_tree().create_timer(1).timeout
+			
+			start_day_button.visible = true
+			
+		else:
+			victory("`THE MANIPULATOR'")
+			if daily_report != null:
+				daily_report.queue_free()
+			
+			ap.play("shop_trigger_on")
+			if end_day_shop == null:
+				var new = load("res://EndReports/day_end_shop.tscn")
+				end_day_shop = new.instantiate()
+
+				end_day_shop.mainscreen = self
+
+				day_end_holder.add_child(end_day_shop)
+			
+			ap.play("shop_trigger_on")
+			
+			today_weekday_numb += 1
+			today_hour = 9
+			today_minute = 25
+			
+			await get_tree().create_timer(1).timeout
+			
+			start_day_button.visible = true
+			
+	else:
+		game_over("FAILED TO PAY BILL ON WEEK" + str(today_week))	
+	
 
 func _on_debt_cancel_pressed():
 	debt_screen.visible = false
@@ -6853,5 +7181,627 @@ var inven_node :
 			inven_node.refresh_inventory()
 
 
-############
-##### CHANNEL #####
+var shop_price_mult : float = 1.0
+var sell_price_mult : float = 1.0
+
+####################
+##### MY SKILL #####
+####################
+
+var all_skill_buttons : Array[MySkillButton]:
+	set(value):
+		all_skill_buttons = value
+		active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
+
+var all_skill_indexes : Array
+
+var all_passive_buttons : Array[MyPassiveButton]:
+	set(value):
+		all_passive_buttons = value
+		passive_module_count.text = "[right]PASSIVE MODULES:  " + str(all_passive_buttons.size()) + "/" + str(passive_slot)
+
+var all_passive_indexes : Array
+
+@onready var my_skill_0 = $TradeScreen/MySkills/MySkill0
+@onready var active_my_skills = $TradeScreen/MySkills/ActiveMySkills
+@onready var my_skill_1 = $TradeScreen/MySkills/ActiveMySkills/MySkill1
+@onready var my_skill_2 = $TradeScreen/MySkills/ActiveMySkills/MySkill2
+@onready var my_skill_3 = $TradeScreen/MySkills/ActiveMySkills/MySkill3
+
+@onready var active_module_count = $TradeScreen/MySkills/ActiveModuleCount
+
+@onready var passive_my_skills = $TradeScreen/MySkills/PassiveMySkills
+@onready var my_passive_0 = $TradeScreen/MySkills/PassiveMySkills/MyPassive0
+@onready var my_passive_1 = $TradeScreen/MySkills/PassiveMySkills/MyPassive1
+@onready var my_passive_2 = $TradeScreen/MySkills/PassiveMySkills/MyPassive2
+@onready var passive_module_count = $TradeScreen/MySkills/PassiveModuleCount
+
+
+var skill_slot = 3:
+	set(value):
+		var repeatcount = value - skill_slot
+		skill_slot = value
+		var target: MySkillButton = get("my_skill_" + str(skill_slot))
+		if target == null:
+			for dd in repeatcount:
+				var x = load("res://MySkills/my_skill_0.tscn")
+				target = x.instantiate()
+				active_my_skills.add_child(target)
+				active_my_skills.move_child(target, active_my_skills.get_child_count())
+				target.name = "my_skill_" + str(skill_slot)
+				active_my_skills.add_theme_constant_override("separation", 0)
+				print(active_my_skills.size.x)
+				
+				var seperation = 4
+				
+				while active_my_skills.size.x >= 418:
+					print("updating seperation")
+					active_my_skills.add_theme_constant_override("separation", seperation)
+					seperation -= 1
+					active_my_skills.size.x = 415
+	
+		active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
+
+var passive_slot = 5:
+	set(value):
+		var repeatcount = value - passive_slot
+		passive_slot = value
+		var target: MyPassiveButton = get("my_passive_" + str(passive_slot))
+		if target == null:
+			for dd in repeatcount:
+				var x = load("res://MySkills/my_passive_0.tscn")
+				target = x.instantiate()
+				passive_my_skills.add_child(target)
+				passive_my_skills.move_child(target, passive_my_skills.get_child_count())
+				target.name = "my_passive_" + str(passive_slot)
+				passive_my_skills.add_theme_constant_override("separation", 0)
+				print(passive_my_skills.size.x)
+				
+				var seperation = 4
+				
+				while passive_my_skills.size.x > 514:
+					print("updating seperation")
+					passive_my_skills.add_theme_constant_override("separation", seperation)
+					seperation -= 1
+					passive_my_skills.size.x = 513
+			
+		
+		#passive_my_skills.pivot_offset.x = passive_my_skills.size.x
+		#passive_my_skills.pivot_offset.y = passive_my_skills.size.y
+		
+		passive_module_count.text = "[right]MODULES:  " + str(all_passive_buttons.size()) + "/" + str(passive_slot)
+
+
+
+var character_skill_id : int = 6
+var char_skill : MySkillButton
+
+func add_character_skill_button():
+	
+#	if index == 0:
+#		target = my_skill_0
+#	else:
+#		target = active_my_skills.get_child(index-1)
+	
+	if my_skill_0.myindex == null:
+		char_skill = my_skill_0
+
+
+		if char_skill != null:
+			char_skill.myindex = character_skill_id
+			all_skill_buttons += [char_skill]
+			all_skill_indexes += [character_skill_id]
+			char_skill.setup_button()
+			char_skill.mainscreen = self
+		else:
+			print("NO NEW SKILL BUTTON TARGET")
+
+
+func add_new_skill_button(skill_index):
+	var index = all_skill_buttons.size() - 1
+	var target: MySkillButton
+	
+#	if index == 0:
+#		target = my_skill_0
+#	else:
+#		target = active_my_skills.get_child(index-1)
+
+	target = active_my_skills.get_child(index)
+	
+	print(target)
+	
+	if target != null:
+		target.myindex = skill_index
+		all_skill_indexes += [skill_index]
+		all_skill_buttons += [target]
+		target.setup_button()
+		target.mainscreen = self
+	else:
+		print("NO NEW SKILL BUTTON TARGET")
+		
+func add_new_passive_button(skill_index):
+	var index = all_passive_buttons.size()
+	var target: MyPassiveButton
+	
+#	if index == 0:
+#		target = my_skill_0
+#	else:
+#		target = active_my_skills.get_child(index-1)
+
+	target = passive_my_skills.get_child(index)
+	
+	print(target)
+	
+	if target != null:
+		target.myindex = skill_index
+		all_passive_indexes += [skill_index]
+		all_passive_buttons += [target]
+		target.setup_button()
+		target.mainscreen = self
+		
+		target.connect_signal()
+	else:
+		print("NO NEW PASSIVE BUTTON TARGET")
+
+
+func remove_skill(target: MySkillButton):
+	if target.remaining_trigger_time > 0:
+		target.remaining_trigger_time = 1
+		target.update_cooldown()
+	
+	
+	all_skill_indexes.erase(target.myindex)
+	
+	target.myindex = null
+	target.skill_thumbnail.texture = load("res://Graphics/UI/Buttons/surrender_flag1.png")
+	target.cooldown_progress_bar.visible = false
+	target.skill_shine.visible = false
+	target.cooldown_progress_bar.value = 2
+	
+	#TRIGGER ONE LAST TIME FOR TRIGGER ITEMS TO REMOVE THE CURRENT ONGOING EFFECT.
+	
+	
+	all_skill_buttons.erase(target)
+	active_my_skills.move_child(target, active_my_skills.get_child_count() - 1)
+	
+	active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
+
+
+func remove_passive(target: MyPassiveButton):
+	
+	
+	all_passive_indexes.erase(target.myindex)
+	
+	target.disconnect_signal()
+	
+	target.myindex = null
+	target.skill_thumbnail.texture = load("res://Graphics/UI/Buttons/surrender_flag1.png")
+	#target.cooldown_progress_bar.visible = false
+	target.skill_shine.visible = false
+	#target.cooldown_progress_bar.value = 2
+	
+	#TRIGGER ONE LAST TIME FOR TRIGGER ITEMS TO REMOVE THE CURRENT ONGOING EFFECT.
+	
+	
+	all_passive_buttons.erase(target)
+	passive_my_skills.move_child(target, passive_my_skills.get_child_count() - 1)
+	
+	passive_module_count.text = "[right]PASSIVE MODULES:  " + str(all_passive_buttons.size()) + "/" + str(passive_slot)
+	
+
+	
+func update_skill_button_cooldown():
+	var index = 0
+	var current_button : MySkillButton
+	
+	for x in all_skill_buttons.size():
+		current_button = all_skill_buttons[index]
+		
+		current_button.update_cooldown()
+		
+		index += 1
+
+
+
+
+
+#NEW TARGET
+
+var refresh_stock_max = 50:
+	set(value):
+		refresh_stock_max = value
+		
+		if refresh_stock_count <= 0 and selected_stock.shares == 0:
+			new_stock_button.disabled = true
+		else:
+			new_stock_button.disabled = false
+		new_stock_button.text = "FIND NEW TARGET " + str(refresh_stock_count) + "/" + str(refresh_stock_max)
+
+
+var refresh_stock_count = 50:
+	set(value):
+		refresh_stock_count = value
+		
+		if refresh_stock_count <= 0:
+			new_stock_button.disabled = true
+		else:
+			new_stock_button.disabled = false
+		new_stock_button.text = "FIND NEW TARGET " + str(refresh_stock_count) + "/" + str(refresh_stock_max)
+	
+
+@onready var new_stock_button = $TradeScreen/ChartPanel/NewStockButton
+
+
+signal found_new_stock
+
+
+
+
+
+var div_min = 1
+var div_max = 5
+@onready var stock_thumbnail_1 = $TradeScreen/ChooseStock/StockSelect1/StockThumbnail1
+@onready var stock_name_1 = $TradeScreen/ChooseStock/StockSelect1/StockName1
+@onready var stock_cap_1 = $TradeScreen/ChooseStock/StockSelect1/StockCap1
+@onready var stock_div_1 = $TradeScreen/ChooseStock/StockSelect1/StockDiv1
+@onready var stock_trait_1 = $TradeScreen/ChooseStock/StockSelect1/StockTrait1
+
+@onready var stock_thumbnail_2 = $TradeScreen/ChooseStock/StockSelect2/StockThumbnail2
+@onready var stock_name_2 = $TradeScreen/ChooseStock/StockSelect2/StockName2
+@onready var stock_cap_2 = $TradeScreen/ChooseStock/StockSelect2/StockCap2
+@onready var stock_div_2 = $TradeScreen/ChooseStock/StockSelect2/StockDiv2
+@onready var stock_trait_2 = $TradeScreen/ChooseStock/StockSelect2/StockTrait2
+
+@onready var stock_thumbnail_3 = $TradeScreen/ChooseStock/StockSelect3/StockThumbnail3
+@onready var stock_name_3 = $TradeScreen/ChooseStock/StockSelect3/StockName3
+@onready var stock_cap_3 = $TradeScreen/ChooseStock/StockSelect3/StockCap3
+@onready var stock_div_3 = $TradeScreen/ChooseStock/StockSelect3/StockDiv3
+@onready var stock_trait_3 = $TradeScreen/ChooseStock/StockSelect3/StockTrait3
+
+
+var color1 : String
+var color2 : String
+var color3 : String
+
+var stocktrait_chance = 5
+
+func _on_new_stock_button_pressed():
+	choose_stock.visible = true
+	stop_button.button_pressed = true
+	unplayable = true
+	
+	stock_trait_tip_1.visible = false
+	stock_trait_tip_2.visible = false
+	stock_trait_tip_3.visible = false
+	
+	if stock_choice_dic.size() > 0:
+		pass
+	else:
+		if randi_range(today_rework_day,stocktrait_chance+today_rework_day - 1) >= stocktrait_chance:
+			stock_choice_dic[0] = {
+				  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+				  "cap": possible_sectors.pick_random(),
+				  "div": randi_range(div_min, div_max),
+				  "trait": StockTraits.traits.keys().pick_random(),
+				#"stock_data": 188.767502,
+		   		}
+		else:
+			stock_choice_dic[0] = {
+				  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+				  "cap": possible_sectors.pick_random(),
+				  "div": randi_range(div_min, div_max),
+				  "trait": "NONE",
+				#"stock_data": 188.767502,
+		   		}
+		if randi_range(today_rework_day,stocktrait_chance+today_rework_day - 1) >= stocktrait_chance:
+			stock_choice_dic[1] = {
+				  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+				  "cap": possible_sectors.pick_random(),
+				  "div": randi_range(div_min, div_max),
+				  "trait": StockTraits.traits.keys().pick_random(),
+				#"stock_data": 188.767502,
+		   		}
+		else:
+			stock_choice_dic[1] = {
+			  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+			  "cap": possible_sectors.pick_random(),
+			  "div": randi_range(div_min, div_max),
+			  "trait": "NONE",
+			#"stock_data": 188.767502,
+	   		}
+		
+		if randi_range(today_rework_day,stocktrait_chance+today_rework_day - 1) >= stocktrait_chance:
+			stock_choice_dic[2] = {
+				  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+				  "cap": possible_sectors.pick_random(),
+				  "div": randi_range(div_min, div_max),
+				  "trait": StockTraits.traits.keys().pick_random(),
+				#"stock_data": 188.767502,
+		   		}
+		else:
+			stock_choice_dic[2] = {
+				  "name": StockTraits.rand_name_1.pick_random() + " " + StockTraits.rand_name_2.pick_random(),
+				  "cap": possible_sectors.pick_random(),
+				  "div": randi_range(div_min, div_max),
+				  "trait": "NONE",
+				#"stock_data": 188.767502,
+		   		}
+				
+		if stock_choice_dic[0]["cap"] == "SMALLCAP":
+			color1 = StockTraits.smallcap_color.pick_random()
+		elif stock_choice_dic[0]["cap"] == "LARGECAP":
+			color1 = StockTraits.largecap_color.pick_random()
+		if stock_choice_dic[1]["cap"] == "SMALLCAP":
+			color2 = StockTraits.smallcap_color.pick_random()
+		elif stock_choice_dic[1]["cap"] == "LARGECAP":
+			color2 = StockTraits.largecap_color.pick_random()
+		if stock_choice_dic[2]["cap"] == "SMALLCAP":
+			color3 = StockTraits.smallcap_color.pick_random()
+		elif stock_choice_dic[2]["cap"] == "LARGECAP":
+			color3 = StockTraits.largecap_color.pick_random()
+		
+
+	#1
+	if stock_choice_dic[0]["cap"] == "SMALLCAP":
+		#color1 = smallcap_color.pick_random()
+		stock_thumbnail_1.texture = load("res://Graphics/UI/sector_icon/1.png")
+		stock_cap_1.text = "[color=lightblue]SMALL CAP"
+	elif stock_choice_dic[0]["cap"] == "LARGECAP":
+		#color1 = largecap_color.pick_random()
+		stock_thumbnail_1.texture = load("res://Graphics/UI/sector_icon/2.png")
+		stock_cap_1.text = "[color=lightyellow]LARGE CAP"
+	
+	stock_name_1.text = "[color=" + color1 + "]" + stock_choice_dic[0]["name"]
+	stock_div_1.text = str(stock_choice_dic[0]["div"]) + "%/DAY"
+	stock_trait_1.text = "[color=" + StockTraits.traits[stock_choice_dic[0]["trait"]]["color"] + "]" + stock_choice_dic[0]["trait"]
+	
+	#2	
+	
+	if stock_choice_dic[1]["cap"] == "SMALLCAP":
+		#color2 = smallcap_color.pick_random()
+		stock_thumbnail_2.texture = load("res://Graphics/UI/sector_icon/1.png")
+		stock_cap_2.text = "[color=lightblue]SMALL CAP"
+	elif stock_choice_dic[1]["cap"] == "LARGECAP":
+		#color2 = largecap_color.pick_random()
+		stock_thumbnail_2.texture = load("res://Graphics/UI/sector_icon/2.png")
+		stock_cap_2.text = "[color=lightyellow]LARGE CAP"
+		
+	stock_name_2.text = "[color=" + color2 + "]" + stock_choice_dic[1]["name"]
+	stock_div_2.text = str(stock_choice_dic[1]["div"]) + "%/DAY"
+	stock_trait_2.text = "[color=" + StockTraits.traits[stock_choice_dic[1]["trait"]]["color"] + "]" + stock_choice_dic[1]["trait"]
+	
+	#3	
+	
+	if stock_choice_dic[2]["cap"] == "SMALLCAP":
+		#color3 = smallcap_color.pick_random()
+		stock_thumbnail_3.texture = load("res://Graphics/UI/sector_icon/1.png")
+		stock_cap_3.text = "[color=lightblue]SMALL CAP"
+	elif stock_choice_dic[2]["cap"] == "LARGECAP":
+		#color3 = largecap_color.pick_random()
+		stock_thumbnail_3.texture = load("res://Graphics/UI/sector_icon/2.png")
+		stock_cap_3.text = "[color=lightyellow]LARGE CAP"
+		
+	stock_name_3.text = "[color=" + color3 + "]" + stock_choice_dic[2]["name"]
+	stock_div_3.text = str(stock_choice_dic[2]["div"]) + "%/DAY"
+	stock_trait_3.text = "[color=" + StockTraits.traits[stock_choice_dic[2]["trait"]]["color"] + "]" + stock_choice_dic[2]["trait"]
+	
+	
+@onready var choose_stock = $TradeScreen/ChooseStock
+
+func _on_stock_coverer_pressed():
+	choose_stock.visible = false
+	unplayable = false
+#	kill_stock(selected_stock)
+#	add_new_stock()
+#	update_ui()
+#	setup_spinbox_buy()
+#
+#
+#	refresh_stock_count -= 1
+#	found_new_stock.emit()
+
+	
+var stock_choice_dic : Dictionary
+
+func _on_stock_select_1_pressed():
+	kill_stock(selected_stock)
+	
+	add_new_stock(0, stock_choice_dic[0]["name"], color1, 0, 0)
+
+	
+	update_ui()
+	setup_spinbox_buy()
+	
+	var target : stock = all_stocks[0]
+	target.symbol = target.full_name.left(2) + target.full_name.right(2)
+	target.dividend = stock_choice_dic[0]["div"]
+	target.my_sector = stock_choice_dic[0]["cap"]
+	target.mytrait = stock_choice_dic[0]["trait"]
+	
+	target.my_connected_button.add_tooltip_text("TRAIT - [color=" + StockTraits.traits[stock_choice_dic[0]["trait"]]["color"] + "]" + stock_choice_dic[0]["trait"], StockTraits.traits[stock_choice_dic[0]["trait"]]["desc"], 999999)
+	
+	
+	target.my_connected_button.update_labels()
+	
+	
+	
+	stock_choice_dic.clear()
+	choose_stock.visible = false
+	
+	if current_page == 2:
+		stock_wl_more_info.visible = false
+		wishlist_tag_page_2.visible = false
+		wishlist_percent_change.visible = true
+		wishlist_price.visible = true
+		selected_stock.my_connected_button.stock_wl_price.visible = true
+		selected_stock.my_connected_button.stock_wl_change.visible = true
+		current_page = 1
+		
+	
+	refresh_stock_count -= 1
+	found_new_stock.emit()
+	unplayable = false
+
+func _on_stock_select_2_pressed():
+	kill_stock(selected_stock)
+	add_new_stock(0, stock_choice_dic[1]["name"], color2, 0, 0)
+
+		
+	update_ui()
+	setup_spinbox_buy()
+	
+	var target : stock = all_stocks[0]
+	target.symbol = target.full_name.left(2) + target.full_name.right(2)
+	target.dividend = stock_choice_dic[1]["div"]
+	target.my_sector = stock_choice_dic[1]["cap"]
+	target.mytrait = stock_choice_dic[1]["trait"]
+	
+	target.my_connected_button.add_tooltip_text("TRAIT - [color=" + StockTraits.traits[stock_choice_dic[1]["trait"]]["color"] + "]" + stock_choice_dic[1]["trait"], StockTraits.traits[stock_choice_dic[1]["trait"]]["desc"], 999999)
+	
+	target.my_connected_button.update_labels()
+	
+	stock_choice_dic.clear()
+	choose_stock.visible = false
+	
+	if current_page == 2:
+		stock_wl_more_info.visible = false
+		wishlist_tag_page_2.visible = false
+		wishlist_percent_change.visible = true
+		wishlist_price.visible = true
+		selected_stock.my_connected_button.stock_wl_price.visible = true
+		selected_stock.my_connected_button.stock_wl_change.visible = true
+		current_page = 1
+		
+	
+	refresh_stock_count -= 1
+	found_new_stock.emit()
+	unplayable = false
+
+func _on_stock_select_3_pressed():
+	kill_stock(selected_stock)
+	
+	add_new_stock(0, stock_choice_dic[2]["name"], color3, 0, 0)
+	
+
+	
+	update_ui()
+	setup_spinbox_buy()
+	
+	var target : stock = all_stocks[0]
+	target.symbol = target.full_name.left(2) + target.full_name.right(2)
+	target.dividend = stock_choice_dic[2]["div"]
+	target.my_sector = stock_choice_dic[2]["cap"]
+	target.mytrait = stock_choice_dic[2]["trait"]
+	
+	target.my_connected_button.add_tooltip_text("TRAIT - [color=" + StockTraits.traits[stock_choice_dic[2]["trait"]]["color"] + "]" + stock_choice_dic[2]["trait"], StockTraits.traits[stock_choice_dic[2]["trait"]]["desc"], 999999)
+	
+	target.my_connected_button.update_labels()
+
+	stock_choice_dic.clear()
+	choose_stock.visible = false
+	
+	if current_page == 2:
+		stock_wl_more_info.visible = false
+		wishlist_tag_page_2.visible = false
+		wishlist_percent_change.visible = true
+		wishlist_price.visible = true
+		selected_stock.my_connected_button.stock_wl_price.visible = true
+		selected_stock.my_connected_button.stock_wl_change.visible = true
+		current_page = 1
+	
+	refresh_stock_count -= 1
+	found_new_stock.emit()
+	unplayable = false
+
+
+var bonus = 0
+
+@onready var stock_trait_tip_1 = $TradeScreen/ChooseStock/StockSelect1/StockTraitTip1
+@onready var stock_trait_tip_text_1 = $TradeScreen/ChooseStock/StockSelect1/StockTraitTip1/StockTraitTipText1
+@onready var stock_trait_tip_2 = $TradeScreen/ChooseStock/StockSelect2/StockTraitTip2
+@onready var stock_trait_tip_text_2 = $TradeScreen/ChooseStock/StockSelect2/StockTraitTip2/StockTraitTipText2
+@onready var stock_trait_tip_3 = $TradeScreen/ChooseStock/StockSelect3/StockTraitTip3
+@onready var stock_trait_tip_text_3 = $TradeScreen/ChooseStock/StockSelect3/StockTraitTip3/StockTraitTipText3
+@onready var stock_select_1 = $TradeScreen/ChooseStock/StockSelect1
+@onready var stock_select_2 = $TradeScreen/ChooseStock/StockSelect2
+@onready var stock_select_3 = $TradeScreen/ChooseStock/StockSelect3
+
+func _on_stock_select_1_mouse_entered():
+	stock_trait_tip_text_1.text = "TRAIT - [color=" + StockTraits.traits[stock_choice_dic[0]["trait"]]["color"] + "]" + stock_choice_dic[0]["trait"] + ":\n[color=white]" + StockTraits.traits[stock_choice_dic[0]["trait"]]["desc"]
+	stock_trait_tip_1.size.y = stock_trait_tip_text_1.get_content_height() + 40
+	stock_trait_tip_1.global_position.y = stock_select_1.global_position.y - stock_trait_tip_1.size.y - 5
+	stock_trait_tip_1.visible = true
+	
+func _on_stock_select_1_mouse_exited():
+	stock_trait_tip_1.visible = false
+
+
+func _on_stock_select_2_mouse_entered():
+	stock_trait_tip_text_2.text = "TRAIT - [color=" + StockTraits.traits[stock_choice_dic[1]["trait"]]["color"] + "]" + stock_choice_dic[1]["trait"] + ":\n[color=white]" + StockTraits.traits[stock_choice_dic[1]["trait"]]["desc"]
+	stock_trait_tip_2.size.y = stock_trait_tip_text_2.get_content_height() + 40
+	stock_trait_tip_2.global_position.y = stock_select_2.global_position.y - stock_trait_tip_2.size.y - 5
+	stock_trait_tip_2.visible = true
+
+
+func _on_stock_select_2_mouse_exited():
+	stock_trait_tip_2.visible = false
+
+
+func _on_stock_select_3_mouse_entered():
+	stock_trait_tip_text_3.text = "TRAIT - [color=" + StockTraits.traits[stock_choice_dic[2]["trait"]]["color"] + "]" + stock_choice_dic[2]["trait"] + ":\n[color=white]" + StockTraits.traits[stock_choice_dic[2]["trait"]]["desc"]
+	stock_trait_tip_3.size.y = stock_trait_tip_text_3.get_content_height() + 40
+	stock_trait_tip_3.global_position.y = stock_select_3.global_position.y - stock_trait_tip_3.size.y - 5
+	stock_trait_tip_3.visible = true
+
+
+func _on_stock_select_3_mouse_exited():
+	stock_trait_tip_3.visible = false
+
+
+
+var current_page = 1
+
+
+
+@onready var stock_wl_price = $TradeScreen/Wishlist/SelectStockButton/StockWLPrice
+@onready var stock_wl_change = $TradeScreen/Wishlist/SelectStockButton/StockWLChange
+@onready var wishlist_tag_page_2 = $TradeScreen/Wishlist/WishlistTag/WishlistTagPage2
+@onready var wishlist_percent_change = $TradeScreen/Wishlist/WishlistTag/WishlistPercentChange
+@onready var wishlist_price = $TradeScreen/Wishlist/WishlistTag/WishlistPrice
+
+@onready var stock_wl_more_info = $TradeScreen/Wishlist/StockWLMoreInfo
+@onready var stock_wl_cap = $TradeScreen/Wishlist/StockWLMoreInfo/StockWLCap
+@onready var stock_wl_dividend = $TradeScreen/Wishlist/StockWLMoreInfo/StockWLDividend
+@onready var stock_wl_trait = $TradeScreen/Wishlist/StockWLMoreInfo/StockWLTrait
+
+
+func _on_wishlist_show_info_button_pressed():
+	var target_button : SelectStockButton = selected_stock.my_connected_button
+	
+	if current_page == 1:
+		stock_wl_more_info.visible = true
+		wishlist_tag_page_2.visible = true
+		wishlist_percent_change.visible = false
+		wishlist_price.visible = false
+		target_button.stock_wl_price.visible = false
+		target_button.stock_wl_change.visible = false
+		
+
+		if selected_stock.my_sector == "SMALLCAP":
+			stock_wl_cap.text =  "[color=lightblue]SMALL"
+		if selected_stock.my_sector == "LARGECAP":
+			stock_wl_cap.text =  "[color=lightyellow]LARGE"
+			
+		stock_wl_dividend.text = str(selected_stock.dividend) + "%"
+		stock_wl_trait.text = "[color=" + str(StockTraits.traits[selected_stock.mytrait]["color"]) + "]" + str(selected_stock.mytrait)
+			
+		current_page += 1
+		
+	elif current_page == 2:
+		stock_wl_more_info.visible = false
+		wishlist_tag_page_2.visible = false
+		wishlist_percent_change.visible = true
+		wishlist_price.visible = true
+		target_button.stock_wl_price.visible = true
+		target_button.stock_wl_change.visible = true
+		current_page = 1

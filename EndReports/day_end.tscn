@@ -52,6 +52,7 @@ text = "WEDNESDAY'S RECAP"
 
 [node name="CurrentBalance2" type="RichTextLabel" parent="RecapMainTexts"]
 modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
 offset_left = 495.0
 offset_top = 68.0
 offset_right = 1072.0
@@ -63,6 +64,7 @@ text = "[right]SUBSCRIBER: 21,871 (+19,999)"
 
 [node name="CurrentBalance3" type="RichTextLabel" parent="RecapMainTexts"]
 modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
 offset_left = 417.0
 offset_top = 109.0
 offset_right = 1072.0
@@ -74,6 +76,7 @@ text = "[right]MEMBERSHIP: 134 [color=firebrick](-191)"
 
 [node name="DueAmount2" type="RichTextLabel" parent="RecapMainTexts"]
 modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
 offset_left = 303.0
 offset_top = 154.0
 offset_right = 1073.0
@@ -85,6 +88,7 @@ bbcode_enabled = true
 text = "[right]REPORTS RECIEVED: 321 (+29)"
 
 [node name="CurrentBalance" type="RichTextLabel" parent="RecapMainTexts"]
+layout_mode = 0
 offset_left = 494.0
 offset_top = 238.0
 offset_right = 1071.0
@@ -96,6 +100,7 @@ text = "[right]BALANCE: $10,987"
 
 [node name="CurrentTotalValue" type="RichTextLabel" parent="RecapMainTexts"]
 modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
 offset_left = 301.0
 offset_top = 296.0
 offset_right = 1071.0
@@ -107,6 +112,7 @@ text = "[right]TOTAL VALUE: $39,199"
 
 [node name="DueAmount" type="RichTextLabel" parent="RecapMainTexts"]
 modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
 offset_left = 301.0
 offset_top = 362.0
 offset_right = 1071.0
@@ -179,6 +185,7 @@ width = 5.0
 default_color = Color(0.0117647, 1, 0.396078, 1)
 
 [node name="CurrentBalanceTag" type="RichTextLabel" parent="ProfitTags"]
+layout_mode = 0
 offset_left = 53.0
 offset_top = 519.0
 offset_right = 551.0
@@ -245,6 +252,7 @@ bbcode_enabled = true
 text = "[right]+$39,239"
 
 [node name="CurrentBalanceNo" type="RichTextLabel" parent="ProfitNumbers"]
+layout_mode = 0
 offset_left = -123.0
 offset_top = 519.0
 offset_right = 551.0

@@ -1,7 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=17 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
+[ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="2_q6l78"]
 [ext_resource type="Texture2D" uid="uid://khpw4nr6rdi1" path="res://Graphics/UI/shop/shopslot1.png" id="3_brjgk"]
 [ext_resource type="Texture2D" uid="uid://c4a0a1na5ix6" path="res://Graphics/UI/shop/shopslot2.png" id="4_etpti"]
 [ext_resource type="Texture2D" uid="uid://c6wcji25bqtdq" path="res://Graphics/UI/shop/shopslot3.png" id="5_3s06o"]
@@ -38,6 +39,7 @@ grow_vertical = 2
 script = ExtResource("1_xvgp4")
 
 [node name="ColorRectAll" type="ColorRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = -103.0
 offset_top = -62.0
@@ -47,30 +49,45 @@ color = Color(0, 0, 0, 0.803922)
 
 [node name="Shop" type="Control" parent="."]
 anchors_preset = 0
-offset_left = -122.0
-offset_top = 5.0
-offset_right = -82.0
-offset_bottom = 45.0
+offset_left = -131.0
+offset_top = -313.0
+offset_right = -91.0
+offset_bottom = -273.0
+mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="Shop"]
+[node name="ColorRect2" type="ColorRect" parent="Shop"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 450.0
+offset_right = 986.0
+offset_bottom = 733.0
+color = Color(0, 0, 0, 0.388235)
+
+[node name="ColorRect" type="TextureRect" parent="Shop"]
 layout_mode = 0
 offset_left = 177.0
 offset_top = 411.0
-offset_right = 1086.0
-offset_bottom = 681.0
-color = Color(0, 0, 0, 1)
+offset_right = 999.0
+offset_bottom = 739.0
+mouse_filter = 2
+texture = ExtResource("2_q6l78")
 
 [node name="ShopSlots" type="Control" parent="Shop"]
 anchors_preset = 0
-offset_left = 345.0
-offset_top = 448.0
-offset_right = 385.0
-offset_bottom = 488.0
+offset_left = 268.0
+offset_top = 475.0
+offset_right = 308.0
+offset_bottom = 515.0
+mouse_filter = 2
 
 [node name="Slot1" type="Control" parent="Shop/ShopSlots"]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 97.0
+offset_top = -11.0
+offset_right = 137.0
+offset_bottom = 29.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 
 [node name="Slot1Texture" type="TextureRect" parent="Shop/ShopSlots/Slot1"]
 layout_mode = 0
@@ -78,6 +95,7 @@ offset_left = 26.0
 offset_top = 20.0
 offset_right = 136.0
 offset_bottom = 130.0
+mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot1Button" type="Button" parent="Shop/ShopSlots/Slot1"]
@@ -97,6 +115,7 @@ offset_left = 5.0
 offset_top = 161.0
 offset_right = 156.0
 offset_bottom = 201.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 bbcode_enabled = true
 text = "[center]$29,919"
@@ -104,8 +123,12 @@ text = "[center]$29,919"
 [node name="Slot2" type="Control" parent="Shop/ShopSlots"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -28.0
+offset_top = 126.0
+offset_right = 12.0
+offset_bottom = 166.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 
 [node name="Slot2Texture" type="TextureRect" parent="Shop/ShopSlots/Slot2"]
 layout_mode = 0
@@ -113,6 +136,7 @@ offset_left = 204.0
 offset_top = 20.0
 offset_right = 314.0
 offset_bottom = 130.0
+mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot2Button" type="Button" parent="Shop/ShopSlots/Slot2"]
@@ -132,6 +156,7 @@ offset_left = 184.0
 offset_top = 161.0
 offset_right = 335.0
 offset_bottom = 201.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 bbcode_enabled = true
 text = "[center]$29,919"
@@ -139,23 +164,28 @@ text = "[center]$29,919"
 [node name="Slot3" type="Control" parent="Shop/ShopSlots"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 185.0
+offset_top = -11.0
+offset_right = 225.0
+offset_bottom = 29.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 
 [node name="Slot3Texture" type="TextureRect" parent="Shop/ShopSlots/Slot3"]
 layout_mode = 0
-offset_left = 383.0
+offset_left = 381.0
 offset_top = 20.0
-offset_right = 493.0
+offset_right = 491.0
 offset_bottom = 130.0
+mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot3Button" type="Button" parent="Shop/ShopSlots/Slot3"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 0
-offset_left = 364.0
-offset_right = 514.0
+offset_left = 362.0
+offset_right = 512.0
 offset_bottom = 150.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
@@ -163,10 +193,11 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
 
 [node name="Slot3Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot3"]
 layout_mode = 0
-offset_left = 362.0
+offset_left = 360.0
 offset_top = 161.0
-offset_right = 513.0
+offset_right = 511.0
 offset_bottom = 201.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 bbcode_enabled = true
 text = "[center]$29,919"
@@ -174,8 +205,12 @@ text = "[center]$29,919"
 [node name="Slot4" type="Control" parent="Shop/ShopSlots"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 56.0
+offset_top = 126.0
+offset_right = 96.0
+offset_bottom = 166.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 
 [node name="Slot4Texture" type="TextureRect" parent="Shop/ShopSlots/Slot4"]
 layout_mode = 0
@@ -183,6 +218,7 @@ offset_left = 567.0
 offset_top = 20.0
 offset_right = 677.0
 offset_bottom = 130.0
+mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot4Button" type="Button" parent="Shop/ShopSlots/Slot4"]
@@ -202,6 +238,90 @@ offset_left = 545.0
 offset_top = 161.0
 offset_right = 696.0
 offset_bottom = 201.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+bbcode_enabled = true
+text = "[center]$29,919"
+
+[node name="Slot5" type="Control" parent="Shop/ShopSlots"]
+modulate = Color(0.0862745, 1, 1, 1)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 190.0
+offset_top = -11.0
+offset_right = 230.0
+offset_bottom = 29.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+
+[node name="Slot5Texture" type="TextureRect" parent="Shop/ShopSlots/Slot5"]
+layout_mode = 0
+offset_left = 567.0
+offset_top = 20.0
+offset_right = 677.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="Slot5Button" type="Button" parent="Shop/ShopSlots/Slot5"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 0
+offset_left = 546.0
+offset_right = 696.0
+offset_bottom = 150.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="Slot5Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot5"]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 161.0
+offset_right = 696.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+bbcode_enabled = true
+text = "[center]$29,919"
+
+[node name="Slot6" type="Control" parent="Shop/ShopSlots"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 190.0
+offset_top = 126.0
+offset_right = 230.0
+offset_bottom = 166.0
+scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+
+[node name="Slot6Texture" type="TextureRect" parent="Shop/ShopSlots/Slot6"]
+layout_mode = 0
+offset_left = 567.0
+offset_top = 20.0
+offset_right = 677.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="Slot6Button" type="Button" parent="Shop/ShopSlots/Slot6"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 0
+offset_left = 546.0
+offset_right = 696.0
+offset_bottom = 150.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="Slot6Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot6"]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 161.0
+offset_right = 696.0
+offset_bottom = 201.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 bbcode_enabled = true
 text = "[center]$29,919"
@@ -209,10 +329,10 @@ text = "[center]$29,919"
 [node name="RerollShop" type="Button" parent="Shop"]
 custom_minimum_size = Vector2(80, 200)
 layout_mode = 0
-offset_left = 219.0
-offset_top = 447.0
-offset_right = 309.0
-offset_bottom = 647.0
+offset_left = 218.0
+offset_top = 495.0
+offset_right = 308.0
+offset_bottom = 695.0
 text = "reroll"
 
 [node name="UI" type="Control" parent="Shop"]
@@ -220,46 +340,66 @@ anchors_preset = 0
 offset_top = 175.0
 offset_right = 40.0
 offset_bottom = 215.0
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Shop/UI"]
+visible = false
 layout_mode = 0
 offset_left = 209.0
 offset_top = 184.0
 offset_right = 431.0
 offset_bottom = 243.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="Shop/UI"]
+visible = false
 layout_mode = 0
-offset_left = 243.0
-offset_top = 195.0
-offset_right = 394.0
-offset_bottom = 235.0
+offset_left = 188.0
+offset_top = 227.0
+offset_right = 339.0
+offset_bottom = 267.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "[center]SHOP"
 
+[node name="ChartTitle" type="RichTextLabel" parent="Shop/UI"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 231.0
+offset_right = 508.0
+offset_bottom = 274.0
+theme = ExtResource("6_t0410")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "SHOP"
+
 [node name="InvenHolder" type="Control" parent="."]
 anchors_preset = 0
-offset_left = 55.0
-offset_top = 43.0
-offset_right = 95.0
-offset_bottom = 83.0
+offset_left = 192.0
+offset_top = 46.0
+offset_right = 232.0
+offset_bottom = 86.0
+mouse_filter = 2
 
 [node name="DescPopup" type="Control" parent="."]
 anchors_preset = 0
-offset_left = -122.0
-offset_right = -82.0
-offset_bottom = 40.0
+offset_left = 15.0
+offset_top = 3.0
+offset_right = 55.0
+offset_bottom = 43.0
+mouse_filter = 2
 
 [node name="NextButton" type="Button" parent="."]
+visible = false
 custom_minimum_size = Vector2(168, 50)
 layout_mode = 0
-offset_left = 1069.0
-offset_top = 609.0
-offset_right = 1237.0
-offset_bottom = 659.0
+offset_left = 795.0
+offset_top = 329.0
+offset_right = 963.0
+offset_bottom = 379.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_qmr4f")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8tbig")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_twy4t")
@@ -268,5 +408,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_twy4t")
 [connection signal="pressed" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_pressed"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_pressed"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_pressed"]
+[connection signal="pressed" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_pressed"]
+[connection signal="pressed" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_pressed"]
 [connection signal="pressed" from="Shop/RerollShop" to="." method="_on_reroll_shop_pressed"]
 [connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]

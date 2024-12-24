@@ -1,0 +1,199 @@
+[gd_scene load_steps=22 format=3 uid="uid://ba7ochpm4eltk"]
+
+[ext_resource type="Texture2D" uid="uid://dp75d3458lru8" path="res://Graphics/UI/FRAMES/itemframe.png" id="1_024mq"]
+[ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
+[ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
+[ext_resource type="Texture2D" uid="uid://bqomma07va3ce" path="res://Graphics/UI/Buttons/surrender_flag1.png" id="3_yfhwo"]
+[ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_ehf5i"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
+[ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
+[ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_ck00j"]
+[ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_bhmly"]
+[ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
+texture = ExtResource("1_024mq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxsso"]
+bg_color = Color(0, 0, 0, 0.45098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es6fd"]
+bg_color = Color(0, 0, 0, 0.694118)
+
+[sub_resource type="Animation" id="Animation_mh30s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xcj66"]
+resource_name = "bounce"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
+_data = {
+"RESET": SubResource("Animation_mh30s"),
+"bounce": SubResource("Animation_xcj66")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uuloi"]
+texture = ExtResource("8_rw3dl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lgmnb"]
+texture = ExtResource("9_ck00j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jv06q"]
+texture = ExtResource("10_bhmly")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ghb3f"]
+texture = ExtResource("11_dpnkk")
+
+[node name="MySkill0" type="Button"]
+custom_minimum_size = Vector2(80, 80)
+offset_right = 80.0
+offset_bottom = 80.0
+pivot_offset = Vector2(40, 40)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
+script = ExtResource("2_ks1l8")
+
+[node name="SkillThumbnail" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+texture = ExtResource("3_yfhwo")
+
+[node name="SkillShine" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("4_ehf5i")
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+
+[node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine"]
+visible = false
+layout_mode = 0
+offset_left = 19.0
+offset_top = 27.0
+offset_right = 59.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+bbcode_enabled = true
+text = "[center]8"
+
+[node name="NoSkillSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_58g8a")
+bus = &"sfx"
+
+[node name="CooldownProgressBar" type="ProgressBar" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qxsso")
+theme_override_styles/fill = SubResource("StyleBoxFlat_es6fd")
+max_value = 11.0
+step = 0.1
+fill_mode = 3
+show_percentage = false
+
+[node name="CooldownDisplay" type="RichTextLabel" parent="CooldownProgressBar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 27.0
+offset_right = 59.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+bbcode_enabled = true
+text = "[center]8"
+
+[node name="CoolTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_frreb")
+}
+
+[node name="GreyBlock" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 81.0
+offset_bottom = 81.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.247059)
+
+[node name="InteractButton" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -31.0
+offset_top = -115.0
+offset_right = 113.0
+offset_bottom = -9.0
+texture = ExtResource("7_1gl4a")
+
+[node name="UseButton" type="Button" parent="InteractButton"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 131.0
+offset_bottom = 56.0
+theme = ExtResource("4_x0ydq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_uuloi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lgmnb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jv06q")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ghb3f")
+text = "ACTIVATE"
+
+[node name="InfoButton" type="Button" parent="InteractButton"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 60.0
+offset_right = 131.0
+offset_bottom = 92.0
+theme = ExtResource("4_x0ydq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_uuloi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lgmnb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jv06q")
+text = "INFO"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="visibility_changed" from="SkillShine" to="." method="_on_skill_shine_visibility_changed"]
+[connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
+[connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
+[connection signal="pressed" from="InteractButton/InfoButton" to="." method="_on_info_button_pressed"]
