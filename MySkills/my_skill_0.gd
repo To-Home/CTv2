@@ -10,11 +10,27 @@ var mainscreen : main
 
 
 var myindex
-var stack = 1
+var mydictkey
+
+@onready var stack_display = $StackDisplay
+
+var stack = 0:
+	set(value):
+		stack = value
+		if stack != 0:
+			stack_display.visible = true
+			stack_display.text = "[right]" + str(stack)
+		else:
+			stack_display.visible = false
 
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
 @onready var animation_player = $AnimationPlayer
+
+@onready var tooltip_name = $SkillTooltip/TooltipName
+@onready var tooltip_cost = $SkillTooltip/TooltipCost
+@onready var tooltip_desc = $SkillTooltip/TooltipDesc
+@onready var desc_tooltip_frame = $SkillTooltip/TooltipTitleHolder/DescTooltipFrame
 
 
 func setup_button():
@@ -23,12 +39,12 @@ func setup_button():
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
 		
-		#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
+		
 
 func _on_pressed():
 	if myindex != null and cooldown_progress_bar.visible == false:
 		
-		
+		mainscreen.disable_all_skill()
 		
 		if ItemDic.norm_items[str(myindex)]["is_trigger"] == false:
 			
@@ -48,11 +64,18 @@ func _on_pressed():
 			cooldown_progress_bar.visible = true
 			
 			
+		
+		
 		var c = Callable(ItemDic, "active_item_" + str(myindex))
 		c.call(mainscreen, self)
 		
+		
+		
+		
 		trigger_time_display.text = "[center]" + str(remaining_trigger_time)
-				
+		
+		
+		
 	else:
 		no_skill_sfx.play()
 
@@ -92,8 +115,8 @@ func update_cooldown():
 			
 			trigger_time_display.text = "[center]" + str(remaining_trigger_time)
 			
-			var c = Callable(ItemDic, "active_item_" + str(myindex))
-			c.call(mainscreen, self)
+#			var c = Callable(ItemDic, "active_item_" + str(myindex))
+#			c.call(mainscreen, self)
 			
 			if remaining_trigger_time == 0:
 				skill_shine.visible = false
@@ -106,7 +129,10 @@ func update_cooldown():
 			use_button.disabled = true
 		else:
 			use_button.disabled = false
-			
+
+
+@onready var skill_tooltip = $SkillTooltip
+
 func _on_mouse_entered():
 	if self.scale == Vector2(1,1):
 		var tween = self.create_tween()
@@ -114,9 +140,40 @@ func _on_mouse_entered():
 		
 		self.z_index = 1
 		
+		#skill_tooltip.visible = true
+		
 		grey_block.visible = false
 		
 		mouse_inside = true
+		
+		if myindex != null:
+			skill_tooltip.visible = true
+			tooltip_name.text = "[right][b]" + str(ItemDic.norm_items[str(myindex)]["name"])
+			
+			var direction : String = "↗"
+			
+			if ItemDic.norm_items[str(myindex)]["cost_dir"] == 1:
+				direction = "🠉"
+			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == -1:
+				direction = "🠋"
+			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 0:
+				direction = "🠊"
+			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
+				direction = "🠊?"
+				
+			if ItemDic.norm_items[str(myindex)]["cost"] > 1:
+				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS "  + str(direction)
+			else:
+				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK " + str(direction)
+			
+			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
+			tooltip_desc.text = c.call(mainscreen, self)
+			
+			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+			skill_tooltip.size.y = desc_tooltip_frame.size.y + 105
+			skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+			#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
+			
 
 func _on_mouse_exited():
 	if interact_button.visible == false:
@@ -124,6 +181,8 @@ func _on_mouse_exited():
 		tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
 		
 		self.z_index = 0
+		
+		skill_tooltip.visible = false
 		
 		grey_block.visible = true
 	
@@ -158,8 +217,8 @@ func _input(event):
 		
 		if event.is_action_released("left_click"):
 			if mouse_inside == true:
-				interact_button.visible = true
-				
+				#interact_button.visible = true
+				pass
 				
 				
 			elif self.scale > Vector2(1,1):
@@ -176,6 +235,10 @@ func _input(event):
 
 
 func _on_use_button_pressed():
+	skill_tooltip.visible = false
+	interact_button.visible = false
+	_on_mouse_exited()
+	
 	_on_pressed()
 	
 	interact_button.visible = false

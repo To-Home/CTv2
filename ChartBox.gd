@@ -22,7 +22,7 @@ class_name stock
 		if gen_finished == true:
 			print("today is day" + str(day) + " rand_id = " + str(rand_id))
 #			if day >10 and (day+150)%400 == 0 and main_screen.real_main == true:
-#				#add_stock_data()
+				#add_stock_data()
 				
 
 var gen_finished = false
@@ -74,7 +74,7 @@ func low(a: float, b: float):
 
 func _ready():
 	if next_close == 0:
-		next_close = randf_range(1,20)
+		next_close = 100
 		standardclose = next_close
 		next_volume = randi_range(500000,1000000)
 		next_open = next_close * randf_range(0.95,1.05)
@@ -636,97 +636,14 @@ func setup_id():
 		var total_gain : float = 0
 		
 		
-#		for x in 400:
-#			if save_day_index > 1:
-#
-#				var prev = save_day_index - 1
-#				var prev_mult = chart_gen_rand_mult
-#
-#				var next_close = my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult
-#				var gainlimiter = 15
-#
-#				while gainlimiter < ((next_close - prev_close)/prev_close)*100 or -gainlimiter > ((next_close - prev_close)/prev_close)*100:
-#					if gainlimiter < ((next_close - prev_close)/prev_close)*100 :
-#						chart_gen_rand_mult -= 0.01
-#					else:
-#						chart_gen_rand_mult += 0.01
-#					gainlimiter = randi_range(1,15)
-#					next_close = my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult
-#
-#
-#		#			if 15 < snapped((((my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult) - (my_data[str(last_save_day_index)]["Close"]) * prev_mult)/(my_data[str(last_save_day_index)]["Close"]) * prev_mult) * 100, 1):
-#		#				chart_gen_rand_mult -= 0.01
-#		#			else:
-#		#				chart_gen_rand_mult += 0.01
-#
-#
-#
-#				new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
-#					 "Close": my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult,
-#					 "Volume": my_data[str(save_day_index)]["Volume"] * chart_gen_rand_mult,
-#					 "Open": prev_close,
-#					 "High": my_data[str(save_day_index)]["High"] * chart_gen_rand_mult,
-#					 "Low": my_data[str(save_day_index)]["Low"] * chart_gen_rand_mult
-#				}
-#
-#
-#
-#			else:
-#				new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
-#					 "Close": my_data[str(save_day_index)]["Close"],
-#					 "Volume": my_data[str(save_day_index)]["Volume"],
-#					 "Open": my_data[str(save_day_index)]["Open"],
-#					 "High": my_data[str(save_day_index)]["High"],
-#					 "Low": my_data[str(save_day_index)]["Low"]
-#				}
-#
-#			prev_close = new_stock_save.stock_data_dic[str(stock_data_dic_index)]["Close"]
-#
-#
-#			if stock_data_dic_index > 1:
-#				var gain = snapped(((new_stock_save.stock_data_dic[str(stock_data_dic_index)]["Close"] - new_stock_save.stock_data_dic[str(stock_data_dic_index - 1)]["Close"])/new_stock_save.stock_data_dic[str(stock_data_dic_index - 1)]["Close"]) * 100, 1)
-#				if gain < 0:
-#					gain *= -1
-#
-#				total_gain += gain
-#
-#
-#
-#
-#			stock_data_dic_index += 1
-#
-#			var prev_num
-#			if save_day_index >= my_data.size() - 300 or (randi()%100 == 0 and stock_data_dic_index >= 100):
-#				var randarray = [-80,-55,-39,-29,-21,-12]
-#				#save_day_index += randi_range(-modi+5, modi)
-#				save_day_index += randarray.pick_random()
-#				print("ROLLBACK AT DAY " + str(stock_data_dic_index))
-#			elif randi()%3 == 0 and save_day_index >= 30:
-#				var modi = 20
-#				if my_data.size() - save_day_index < 20:
-#					modi = my_data.size() - save_day_index
-#
-#				var randarray = [1,2,3,5,7,10]
-#				#save_day_index += randi_range(-modi+5, modi)
-#				var d = randarray.pick_random()
-#				if prev_num != d:
-#					prev_num = d
-#				save_day_index += prev_num
-#
-#
-#
-#
-#			else:
-#				save_day_index += 1
-		
 		var bars_until_day_end
 		if main_screen.real_main == false:
 			bars_until_day_end = 400
 		else:
-			bars_until_day_end = ((main_screen.day_end_hour*60) - ((main_screen.today_hour * 60) + main_screen.today_minute))/5
+			bars_until_day_end = 31
 		
-		for x in 80 + bars_until_day_end:
-			
+		for x in bars_until_day_end:
+			gen_next_price_data()
 			new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
 					 "Close": next_close,
 					 "Volume": next_volume,
@@ -739,11 +656,11 @@ func setup_id():
 			if next_close < standardclose * 0.9:
 				too_bearish = true
 				too_bullish = false
-				print("too bearish on day ", stock_data_dic_index)
+				#print("too bearish on day ", stock_data_dic_index)
 			elif next_close > standardclose * 1.1:
 				too_bullish = true
 				too_bearish = false
-				print("too bullish on day ", stock_data_dic_index)
+				#print("too bullish on day ", stock_data_dic_index)
 			else:
 				too_bullish = false
 				too_bearish = false
@@ -752,27 +669,9 @@ func setup_id():
 			
 			if lcounter%79 == 0:
 				standardclose = next_close
-				print("new standarclose on day ", stock_data_dic_index)
+				#print("new standarclose on day ", stock_data_dic_index)
 				
-#
-#			if paststandardclose == 0:
-#				paststandardclose = next_close
-#
-#			elif lcounter%10 == 0:
-#				if paststandardclose > next_close * 1.05:
-#					too_bullish = false
-#					too_bearish = true
-#					print("toobullish on day ", stock_data_dic_index)
-#				elif paststandardclose < next_close * 0.95:
-#					too_bearish = false
-#					too_bullish = true
-#					print("too bearish on day ", stock_data_dic_index)
-#				else:
-#					too_bearish = false
-#					too_bullish = false
-#
-#				paststandardclose = next_close
-				
+			last_stock_data_dic_index = stock_data_dic_index	
 				
 			gen_next_price_data()
 			
@@ -803,145 +702,58 @@ var standardclose = 0
 var too_bullish = false
 var too_bearish = false
 
-var base_volatility = 0.01
+var base_volatility = 0.005:
+	set(value):
+		if value > 1:
+			value = 0.24
+		
+		base_volatility = value
 
+#PRICE DATA GENERATORS
+
+#0. NORM - USED FOR STARTSCREEN AND GAME GEN
 func gen_next_price_data():
 	if main_screen.real_main == true:
-		if main_screen.today_rework_day < 3:
-			var change_amount = randf_range(1-base_volatility,1+base_volatility)
+		
+		var change_amount = randf_range(1-base_volatility,1+base_volatility)
+		next_volume = randi_range(5000,100000)
+		
+		if too_bullish == false and too_bearish == false:
+			change_amount = randf_range(1-base_volatility,1+base_volatility)
+			
 			next_volume = randi_range(5000,100000)
 			
-			if too_bullish == false and too_bearish == false:
-				change_amount = randf_range(1-base_volatility,1+base_volatility)
-				
-				next_volume = randi_range(5000,100000)
-				
-				if randi()%3 == 0:
-					change_amount = randf_range(1-(1*base_volatility),1+(2*base_volatility))
-					next_volume = randi_range(5000,200000)
-				if randi()%6 == 0:
-					change_amount = randf_range(1-(2*base_volatility),1+(3*base_volatility))
-					next_volume = randi_range(5000,300000)
-				if randi()%9 == 0:
-					change_amount = randf_range(1-(4*base_volatility),1+(4*base_volatility))
-					next_volume = randi_range(5000,600000)
-			
-			elif too_bullish == true:
-				if randi_range(1,100) < 100:
-					change_amount = randf_range(1-base_volatility,1+base_volatility)
-					
-					next_volume = randi_range(5000,10000)
-					
-					if randi()%3 == 0:
-						change_amount = randf_range(1-(2*base_volatility),1.00)
-						next_volume = randi_range(5000,20000)
-					if randi()%6 == 0:
-						change_amount = randf_range(1-(3*base_volatility),1.0)
-						next_volume = randi_range(5000,30000)
-					if randi()%9 == 0:
-						change_amount = randf_range(1-(7*base_volatility),1.0)
-						next_volume = randi_range(5000,60000)
-						
-			elif too_bearish == true:
-				if randi_range(1,100) < 100:
-					change_amount = randf_range(1,1+base_volatility)
-					
-					next_volume = randi_range(5000,10000)
-					
-					if randi()%3 == 0:
-						change_amount = randf_range(1,1+(base_volatility*2))
-						next_volume = randi_range(5000,200000)
-					if randi()%6 == 0:
-						change_amount = randf_range(1,1+(base_volatility*3))
-						next_volume = randi_range(5000,300000)
-					if randi()%9 == 0:
-						change_amount = randf_range(1,1+(base_volatility*7))
-						next_volume = randi_range(5000,600000)
-			
-			
-			next_open = next_close
-			next_close *= change_amount
-			
-			
-			if randi()%20 == 0:
-				next_high = high(next_close,next_open) * randf_range(1.0,1.03)
-			else:
-				next_high = high(next_close,next_open) * randf_range(1.0,1.01)
-				
-			if randi()%20 == 0:
-				next_low = low(next_close,next_open) * randf_range(0.97,1.0)
-			else:
-				next_low = low(next_close,next_open) * randf_range(0.99,1.0)
-				
-			#print("next close is", next_close)
-	
+			if randi()%3 == 0:
+				change_amount = randf_range(1-(1*base_volatility),1+(1*base_volatility))
+				next_volume = randi_range(5000,200000)
+			if randi()%6 == 0:
+				change_amount = randf_range(1-(2*base_volatility),1+(2*base_volatility))
+				next_volume = randi_range(5000,300000)
+			if randi()%9 == 0:
+				change_amount = randf_range(1-(4*base_volatility),1+(4*base_volatility))
+				next_volume = randi_range(5000,600000)
+		
+		next_open = next_close
+		next_close *= change_amount
+		
+		if last_stock_data_dic_index == 30:
+			next_close = 100.00
+			base_volatility = 0.01
+		
+		
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
 		else:
-			var change_amount = randf_range(1-base_volatility,1+base_volatility)
-			next_volume = randi_range(5000,100000)
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
 			
-			if too_bullish == false and too_bearish == false:
-				change_amount = randf_range(1-base_volatility,1+base_volatility)
-				
-				next_volume = randi_range(5000,100000)
-				
-				if randi()%3 == 0:
-					change_amount = randf_range(1-(1*base_volatility),1+(1*base_volatility))
-					next_volume = randi_range(5000,200000)
-				if randi()%6 == 0:
-					change_amount = randf_range(1-(2*base_volatility),1+(2*base_volatility))
-					next_volume = randi_range(5000,300000)
-				if randi()%9 == 0:
-					change_amount = randf_range(1-(4*base_volatility),1+(4*base_volatility))
-					next_volume = randi_range(5000,600000)
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 			
-			elif too_bullish == true:
-				if randi_range(1,100) < 100:
-					change_amount = randf_range(1-base_volatility,1+base_volatility)
-					
-					next_volume = randi_range(5000,10000)
-					
-					if randi()%3 == 0:
-						change_amount = randf_range(1-(2*base_volatility),1.00)
-						next_volume = randi_range(5000,20000)
-					if randi()%6 == 0:
-						change_amount = randf_range(1-(3*base_volatility),1.0)
-						next_volume = randi_range(5000,30000)
-					if randi()%9 == 0:
-						change_amount = randf_range(1-(7*base_volatility),1.0)
-						next_volume = randi_range(5000,60000)
-						
-			elif too_bearish == true:
-				if randi_range(1,100) < 100:
-					change_amount = randf_range(1,1+base_volatility)
-					
-					next_volume = randi_range(5000,10000)
-					
-					if randi()%3 == 0:
-						change_amount = randf_range(1,1+(base_volatility*2))
-						next_volume = randi_range(5000,200000)
-					if randi()%6 == 0:
-						change_amount = randf_range(1,1+(base_volatility*3))
-						next_volume = randi_range(5000,300000)
-					if randi()%9 == 0:
-						change_amount = randf_range(1,1+(base_volatility*7))
-						next_volume = randi_range(5000,600000)
-			
-			
-			next_open = next_close
-			next_close *= change_amount
-			
-			
-			if randi()%20 == 0:
-				next_high = high(next_close,next_open) * randf_range(1.0,1.03)
-			else:
-				next_high = high(next_close,next_open) * randf_range(1.0,1.01)
-				
-			if randi()%20 == 0:
-				next_low = low(next_close,next_open) * randf_range(0.97,1.0)
-			else:
-				next_low = low(next_close,next_open) * randf_range(0.99,1.0)
-				
-			#print("next close is", next_close)
+		#print("next close is", next_close)
+		
+	#FOR STARTSCREEN
 	else:
 		var change_amount = randf_range(1-base_volatility,1+base_volatility)
 		next_volume = randi_range(5000,100000)
@@ -1010,19 +822,87 @@ func gen_next_price_data():
 			
 		#print("next close is", next_close)
 
-func check_data(checkdate : int):
+#-1. DOWN
+func gen_next_price_data_down():
+	if main_screen.real_main == true:
+		
+		var change_amount = randf_range(1-base_volatility,1)
+		next_volume = randi_range(5000,100000)
+		
+		if randi()%3 == 0:
+			change_amount = randf_range(1-(1*base_volatility),1)
+			next_volume = randi_range(5000,200000)
+		if randi()%6 == 0:
+			change_amount = randf_range(1-(2*base_volatility),1)
+			next_volume = randi_range(5000,300000)
+		if randi()%9 == 0:
+			change_amount = randf_range(1-(4*base_volatility),1)
+			next_volume = randi_range(5000,600000)
+		
+		next_open = next_close
+		next_close *= change_amount
+		
+		if last_stock_data_dic_index == 30:
+			next_close = 10.00
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
+		else:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
+			
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
+		
+		print("gen down ", change_amount, " next close ", next_close)
+		
+#+1. UP
+func gen_next_price_data_up():
+	if main_screen.real_main == true:
+		
+		var change_amount = randf_range(1,1+base_volatility)
+		next_volume = randi_range(5000,100000)
+		
+		if randi()%3 == 0:
+			change_amount = randf_range(1,1+(1*base_volatility))
+			next_volume = randi_range(5000,200000)
+		if randi()%6 == 0:
+			change_amount = randf_range(1,1+(2*base_volatility))
+			next_volume = randi_range(5000,300000)
+		if randi()%9 == 0:
+			change_amount = randf_range(1,1+(4*base_volatility))
+			next_volume = randi_range(5000,600000)
+		
+		next_open = next_close
+		next_close *= change_amount
+		
+		if last_stock_data_dic_index == 30:
+			next_close = 10.00
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
+		else:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
+			
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
+
+
+func check_data(checkdate : int, gen_mode = 0):
 	#var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 	#my_data = DataLoader.load_chart_data(selected_data)
 	
 	if my_data.keys().has(day + checkdate) == false:
 		var addfor = day + checkdate - my_data.keys().size()
+		addfor = low(day + checkdate - my_data.keys().size(), main_screen.remaining_tick)
 		print("mydata size ", my_data.keys().size(), "day ", day, "checkdate ", checkdate)
 		print("ADDED DATA FOR ", addfor)
-		add_stock_data(addfor)
+		add_stock_data(addfor, gen_mode)
 		
 var lcounter = 1
 
-func add_stock_data(howmuch : int):
+func add_stock_data(howmuch : int, gen_mode = 0):
 	var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 	my_data = DataLoader.load_chart_data(selected_data)
 	
@@ -1031,88 +911,17 @@ func add_stock_data(howmuch : int):
 	var save_day_index = last_save_day_index
 	var stock_data_dic_index = last_stock_data_dic_index
 	var total_gain : float = 0
-	#chart_gen_rand_mult *= randf_range(0.8,1.2)
-	#var daydiff = 999
-	
-#	for x in 400:
-#
-#		#CHART CHANGE SUPPRESSOR "GAIN LIMITER" BEING THE MAX CHANGE
-#		var prev = save_day_index - 1
-#		var prev_mult = chart_gen_rand_mult
-#
-#		var next_close = my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult
-#		var gainlimiter = 15
-#
-#		while gainlimiter < ((next_close - prev_close)/prev_close)*100 or -gainlimiter > ((next_close - prev_close)/prev_close)*100:
-#			if gainlimiter < ((next_close - prev_close)/prev_close)*100 :
-#				chart_gen_rand_mult -= 0.05
-#			else:
-#				chart_gen_rand_mult += 0.05
-#			gainlimiter = randi_range(1,15)
-#			next_close = my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult
-#
-#			#print("DAY " + str(stock_data_dic_index) + " CURRENT GAIN = " + str(((next_close - prev_close)/prev_close)*100))
-##			if 15 < snapped((((my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult) - (my_data[str(last_save_day_index)]["Close"]) * prev_mult)/(my_data[str(last_save_day_index)]["Close"]) * prev_mult) * 100, 1):
-##				chart_gen_rand_mult -= 0.01
-##			else:
-##				chart_gen_rand_mult += 0.01
-#
-#		#CHART CHANGE BOOSTER
-#
-#		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
-#			 "Close": my_data[str(save_day_index)]["Close"] * chart_gen_rand_mult,
-#			 "Volume": my_data[str(save_day_index)]["Volume"] * chart_gen_rand_mult,
-#			 "Open": prev_close,
-#			 "High": my_data[str(save_day_index)]["High"] * chart_gen_rand_mult,
-#			 "Low": my_data[str(save_day_index)]["Low"] * chart_gen_rand_mult
-#		}
-#
-#		prev_close = new_stock_save.stock_data_dic[str(stock_data_dic_index)]["Close"]
-#
-#
-#		if stock_data_dic_index > 1:
-#			var gain = snapped(((new_stock_save.stock_data_dic[str(stock_data_dic_index)]["Close"] - new_stock_save.stock_data_dic[str(stock_data_dic_index - 1)]["Close"])/new_stock_save.stock_data_dic[str(stock_data_dic_index - 1)]["Close"]) * 100, 1)
-#			if gain < 0:
-#				gain *= -1
-#
-#			total_gain += gain
-#
-#		stock_data_dic_index += 1
-#
-#		last_save_day_index = save_day_index
-#
-#		var prev_num
-#		if save_day_index >= my_data.size() - randi_range(400,400) or (randi()%100 == 0 and save_day_index > 500):
-#			#var randarray = [-80,-55,-39,-29,-21,-12]
-#			#save_day_index += randi_range(-modi+5, modi)
-#
-#			save_day_index -= randi_range(200,500)
-#			print("ROLLBACK AT DAY " + str(stock_data_dic_index))
-#
-#
-#
-#
-#		elif randi()%3 == 0 and save_day_index >= 30:
-#			var modi = 20
-#			if my_data.size() - save_day_index < 20:
-#				modi = my_data.size() - save_day_index
-#
-#			var randarray = [1,2,3,5,7,10]
-#			#save_day_index += randi_range(-modi+5, modi)
-#			var d = randi_range(0,10)
-#			if prev_num != d:
-#				prev_num = d
-#			save_day_index += prev_num
-#
-#
-#		else:
-#			save_day_index += 1
-	
-	
-	
-	
+
 	for x in howmuch:
-			
+		
+		if gen_mode == 0:
+			gen_next_price_data()
+		elif gen_mode == -1:
+			gen_next_price_data_down()
+		elif gen_mode == 1:
+			gen_next_price_data_up()
+		
+		
 		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
 			 "Close": next_close,
 			 "Volume": next_volume,
@@ -1139,8 +948,10 @@ func add_stock_data(howmuch : int):
 		if lcounter%79 == 0:
 			standardclose = next_close
 		
-		gen_next_price_data()
-			
+		print("gen mode", gen_mode)
+		
+						
+		
 		stock_data_dic_index += 1
 		
 	

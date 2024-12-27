@@ -51,7 +51,7 @@ func _ready():
 	if index1 == null:
 		index1 = ItemDic.norm_items.keys().pick_random()
 		
-		while loopbreaker <= 999 and (current_indexes.has(index1) == true or mainscreen.all_skill_indexes.has(int(index1)) == true):
+		while loopbreaker <= 999 and (current_indexes.has(index1) == true):
 			index1 = ItemDic.norm_items.keys().pick_random()
 			loopbreaker += 1
 		
@@ -65,7 +65,7 @@ func _ready():
 	if index2 == null:
 		index2 = ItemDic.norm_items.keys().pick_random()
 		
-		while loopbreaker <= 999 and (current_indexes.has(index2) == true or mainscreen.all_skill_indexes.has(int(index2)) == true):
+		while loopbreaker <= 999 and (current_indexes.has(index2) == true):
 			index2 = ItemDic.norm_items.keys().pick_random()
 			loopbreaker += 1
 		
@@ -228,7 +228,7 @@ func _on_reroll_shop_pressed():
 	
 	index1 = ItemDic.norm_items.keys().pick_random()
 	
-	while loopbreaker <= 999 and (current_indexes.has(index1) == true or mainscreen.all_skill_indexes.has(int(index1)) == true):
+	while loopbreaker <= 999 and (current_indexes.has(index1) == true):
 		index1 = ItemDic.norm_items.keys().pick_random()
 		loopbreaker += 1
 	
@@ -241,7 +241,7 @@ func _on_reroll_shop_pressed():
 	
 	index2 = ItemDic.norm_items.keys().pick_random()
 	
-	while loopbreaker <= 999 and (current_indexes.has(index2) == true or mainscreen.all_skill_indexes.has(int(index2)) == true):
+	while loopbreaker <= 999 and (current_indexes.has(index2) == true):
 		index2 = ItemDic.norm_items.keys().pick_random()
 		loopbreaker += 1
 	
