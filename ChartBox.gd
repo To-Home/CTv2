@@ -889,13 +889,35 @@ func gen_next_price_data_up():
 			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 
 
+func gen_next_price_data_specific():
+	print("specific", base_volatility)
+	if main_screen.real_main == true:
+		
+		var change_amount = 1 + base_volatility
+
+		next_open = next_close
+		next_close *= change_amount
+		
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
+		else:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
+			
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
+		
+		print("gen down ", change_amount, " next close ", next_close)
+
 func check_data(checkdate : int, gen_mode = 0):
 	#var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 	#my_data = DataLoader.load_chart_data(selected_data)
 	
-	if my_data.keys().has(day + checkdate) == false:
+	if my_data.keys().has(day + checkdate) == false and my_data.keys().has(day + main_screen.remaining_tick) == false:
 		var addfor = day + checkdate - my_data.keys().size()
-		addfor = low(day + checkdate - my_data.keys().size(), main_screen.remaining_tick)
+		addfor = low(day + checkdate - my_data.keys().size(), main_screen.remaining_tick - main_screen.queued_bar)
+
 		print("mydata size ", my_data.keys().size(), "day ", day, "checkdate ", checkdate)
 		print("ADDED DATA FOR ", addfor)
 		add_stock_data(addfor, gen_mode)
@@ -920,6 +942,8 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 			gen_next_price_data_down()
 		elif gen_mode == 1:
 			gen_next_price_data_up()
+		elif gen_mode == 9:
+			gen_next_price_data_specific()
 		
 		
 		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dp75d3458lru8" path="res://Graphics/UI/FRAMES/itemframe.png" id="1_024mq"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
-[ext_resource type="Texture2D" uid="uid://bqomma07va3ce" path="res://Graphics/UI/Buttons/surrender_flag1.png" id="3_yfhwo"]
+[ext_resource type="Texture2D" uid="uid://b70nny01lwnh2" path="res://Graphics/UI/skills/null.png" id="3_lhu3c"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_ehf5i"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
@@ -104,7 +104,7 @@ offset_top = 2.0
 offset_right = 78.0
 offset_bottom = 78.0
 mouse_filter = 2
-texture = ExtResource("3_yfhwo")
+texture = ExtResource("3_lhu3c")
 
 [node name="SkillShine" type="ColorRect" parent="."]
 visible = false
@@ -209,6 +209,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_jv06q")
 text = "INFO"
 
 [node name="StackDisplay" type="RichTextLabel" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 37.0
 offset_top = 57.0

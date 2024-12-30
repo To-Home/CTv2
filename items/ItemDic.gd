@@ -103,9 +103,9 @@ var norm_items : Dictionary = {
 	},
 	
 	"11" : {
-		"name" : "BUY",
+		"name" : "PRICE CONTROL",
 		"thumbnail" : load("res://Graphics/UI/shop/shop13.png"),
-		"desc" : "BUY 1 STOCK",
+		"desc" : "LOWER PRICE, INCREASE SHARES",
 		"price" : 100,
 		"sellprice" : 100,
 		"cooldown_s" : 0,
@@ -113,13 +113,14 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 1,
-		"cost_dir" : 1
+		"cost_dir" : 9,
+		"modify": -5
 	},
 	
 	"12" : {
-		"name" : "SELL",
+		"name" : "SELL I",
 		"thumbnail" : load("res://Graphics/UI/shop/shop5.png"),
-		"desc" : "SELL 1 STOCK",
+		"desc" : "SELL SHARES +1",
 		"price" : 100,
 		"sellprice" : 100,
 		"cooldown_s" : 0,
@@ -127,7 +128,8 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 1,
-		"cost_dir" : -1
+		"cost_dir" : 9,
+		"modify": -1
 	},
 	"13" : {
 		"name" : "BOOST",
@@ -140,7 +142,8 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 3,
-		"cost_dir" : 1
+		"cost_dir" : 9,
+		"modify": 5
 	},
 }
 
@@ -221,51 +224,43 @@ func active_item_1000(mainscreen:main, mybutton = null):
 
 
 func active_item_11(mainscreen:main, mybutton = null):
-	mainscreen.buy_stock(mainscreen.new_stock, 0, 1)
+	mainscreen.new_stock.base_volatility = -0.05
+	mainscreen.sell_shares += 1
+
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(11)]["cost"], ItemDic.norm_items[str(11)]["cost_dir"])
 	mainscreen.new_day_for(ItemDic.norm_items[str(11)]["cost"])
 	
-	print("active 11")
-	mainscreen.skill_used(mybutton)
 
 func setup_desc_11(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right]Buy [color=gold]1[/color] share [color=gold] ($" + str(mainscreen.current_price * 1) + ")[/color]
-
-	[color=darkgray]If balance is insufficent, pass.[/color]"
+	var desc = "[right]MODIFY STOCK PRICE BY [color=red]-5%[/color].\n[color=green]+1[/color] SHARES"
 	
 	return desc
 
 func active_item_12(mainscreen:main, mybutton = null):
 	
+	mainscreen.new_stock.base_volatility = -0.01
+	mainscreen.sell_shares += 1
 	
-	mainscreen.sell_stock(mainscreen.new_stock, 1)
 	print("active 12")
 	
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(12)]["cost"], ItemDic.norm_items[str(12)]["cost_dir"])
 	mainscreen.new_day_for(ItemDic.norm_items[str(12)]["cost"])
-	
-	mainscreen.skill_used(mybutton)
+
 
 func setup_desc_12(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right]Sell [color=gold]1[/color] share [color=gold] ($" + str(mainscreen.current_price * 1) + ")[/color]
-
-	[color=darkgray]If owned share is insufficent, sell possible and pass.[/color]"
+	var desc = "[right][color=green]+1[/color] SHARES"
 	
 	return desc
 
 
 func active_item_13(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility += 0.1
+	mainscreen.new_stock.base_volatility = 0.05
 	
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(13)]["cost"], ItemDic.norm_items[str(13)]["cost_dir"])
 	mainscreen.new_day_for(ItemDic.norm_items[str(13)]["cost"])
 	
-	mainscreen.skill_used(mybutton)
-	mainscreen.new_stock.base_volatility -= 0.1
 
 func setup_desc_13(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right][color=gold]Increase[/color] stock price for the next [color=gold]3[/color] TICKS
-
-	[color=darkgray]Buff period equates to the cost.[/color]"
+	var desc = "[right]MODIFY STOCK PRICE BY [color=red]+5%[/color] EACH TICK THIS MODULE CONSUMES."
 	
 	return desc

@@ -180,6 +180,7 @@ func _input(event):
 			
 	if event.is_action_pressed("Play"):
 		if unplayable == false:
+			new_stock.check_data(5)
 			new_day_for(5)
 #			if is_play_queued == false:
 #				if play_button.button_pressed == true:
@@ -471,6 +472,7 @@ func refresh_visible_stocks():
 
 var current_price = 0 :
 	set(value):
+		count_price(value)
 		current_price = value
 		
 		setup_spinbox_buy()
@@ -536,7 +538,7 @@ func count_balance(target_numb):
 	
 	balance_desc.shake()
 
-@export var balance : float = 500 :
+@export var balance : float = 0 :
 	set(value):
 		
 		
@@ -1195,7 +1197,6 @@ func _on_trade_bg_msyncer_timeout():
 			new_day_timer.stop()
 			if remaining_tick > 0:
 				enable_all_skill()
-			
 		
 
 	if trade_bgm.playing == false and game_over_triggered == false and victory_sequence == false:
@@ -1407,6 +1408,7 @@ func _on_new_day_timer_timeout():
 	
 		if phase == 1 and unplayable == false and phase_2_onready == false and queued_tick > 0:
 			if all_stocks.size() > 0:
+				print("NEW DAY TIMER TIMEOUT")
 				#update_game_time()
 				rework_update_game_time()
 #				if today_minute%5 == 0:
@@ -1415,10 +1417,30 @@ func _on_new_day_timer_timeout():
 				#excitement -= daily_excitement_modifier
 				new_day_timer.wait_time = queued_time
 				queued_tick -= 1
+				
+				
+				if queued_tick == 0:
+					await get_tree().create_timer(queued_time).timeout
+					
+					var a = current_skill_button.get_index() + 1
+					if to_play_hbox.get_child_count() > a:
+						current_skill_button = to_play_hbox.get_child(a)
+						
+					else:
+						end_hand()
+						current_skill_button = null
+						queued_bar = 0
+		
+		
+		
+		
 		else:
-			print("STOOPED TIMER")
+			
 			new_day_timer.stop()
 			is_play_queued = false
+			
+			
+			
 			if remaining_tick > 0:
 				enable_all_skill()
 			
@@ -1665,7 +1687,7 @@ func new_day(play_sound = true):
 
 func new_day_for(for_how_long: int):
 	
-	queued_tick = for_how_long
+	queued_tick += for_how_long
 	is_play_queued = true
 
 func update_time_label():
@@ -1770,7 +1792,12 @@ func rework_update_game_time():
 		
 		unplayable = true
 		
+		await get_tree().create_timer(queued_time).timeout
 		
+		end_hand()
+		current_skill_button = null
+		queued_bar = 0
+				
 		end_day_button.visible = true	
 		play_stop.visible = false	
 		play_button.button_pressed = false
@@ -6932,7 +6959,7 @@ func on_day_start():
 signal new_day_signal
 
 func _on_start_day_button_pressed():
-	
+	queued_tick = 0
 	if shop_loaded == true:
 		shop_loaded = false
 #		today_rework_day += 1
@@ -7321,17 +7348,17 @@ var skill_slot = 5:
 				target = x.instantiate()
 				active_my_skills.add_child(target)
 				active_my_skills.move_child(target, active_my_skills.get_child_count())
-				target.name = "my_skill_" + str(skill_slot)
+				#target.name = "my_skill_" + str(skill_slot)
 				active_my_skills.add_theme_constant_override("separation", 0)
 				print(active_my_skills.size.x)
 				
 				var seperation = 0
 				
-				while active_my_skills.size.x >= 401:
+				while active_my_skills.size.x >= 683:
 					print("updating seperation")
 					active_my_skills.add_theme_constant_override("separation", seperation)
 					seperation -= 1
-					active_my_skills.size.x = 400
+					active_my_skills.size.x = 682
 	
 		active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
 
@@ -7387,8 +7414,7 @@ func add_character_skill_button():
 			all_skill_indexes += [character_skill_id]
 			char_skill.setup_button()
 			char_skill.mainscreen = self
-		else:
-			print("NO NEW SKILL BUTTON TARGET")
+
 
 
 func add_new_skill_button(dict_key: String):
@@ -7397,6 +7423,8 @@ func add_new_skill_button(dict_key: String):
 	#index = active_my_skills.get_child_count() - 1
 	var target: MySkillButton
 	
+	
+
 #	if index == 0:
 #		target = my_skill_0
 #	else:
@@ -7417,8 +7445,8 @@ func add_new_skill_button(dict_key: String):
 		
 		current_remaining_deck.erase(dict_key)
 		
-	else:
-		print("NO NEW SKILL BUTTON TARGET")
+#	else:
+#		print("NO NEW SKILL BUTTON TARGET")
 		
 func add_new_passive_button(skill_index):
 	var index = all_passive_buttons.size()
@@ -7460,11 +7488,13 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	target.mydictkey = null
 	target.stack = 0
 	target.myindex = null
-	target.skill_thumbnail.texture = load("res://Graphics/UI/Buttons/surrender_flag1.png")
+	target.skill_thumbnail.texture = load("res://Graphics/UI/skills/null.png")
 	target.cooldown_progress_bar.visible = false
 	target.skill_shine.visible = false
 	target.cooldown_progress_bar.value = 2
 	target.use_button.disabled = false
+	
+	target.queue_free()
 	
 	#TRIGGER ONE LAST TIME FOR TRIGGER ITEMS TO REMOVE THE CURRENT ONGOING EFFECT.
 	
@@ -7472,21 +7502,22 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	
 	
 	
-	var dummy = dummy_texture.duplicate()
-	active_my_skills.add_child(dummy)
-	active_my_skills.move_child(dummy, target.get_index())
-	target.visible = false
-	
-	var sizetween = self.create_tween()
-	sizetween.tween_property(dummy, "custom_minimum_size:x", 0, 0.1)
-	await get_tree().create_timer(0.1).timeout
-	
-	active_my_skills.move_child(target, active_my_skills.get_child_count() - 1)
-	dummy.queue_free()
-	await get_tree().create_timer(0.1).timeout
-	target.visible = true
+#	var dummy = dummy_texture.duplicate()
+#	active_my_skills.add_child(dummy)
+#	active_my_skills.move_child(dummy, target.get_index())
+#	target.visible = false
+#
+#	var sizetween = self.create_tween()
+#	sizetween.tween_property(dummy, "custom_minimum_size:x", 0, 0.1)
+#	await get_tree().create_timer(0.1).timeout
+#
+#	active_my_skills.move_child(target, active_my_skills.get_child_count() - 1)
+#	dummy.queue_free()
+#	await get_tree().create_timer(0.1).timeout
+#	target.visible = true
 	
 	active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
+	
 	
 	if draw_new == true:
 		skill_used_2()
@@ -7565,9 +7596,10 @@ func starting_hand():
 	current_remaining_deck.merge(full_deck)
 	for x in skill_slot:
 		if current_remaining_deck.size() > 0:
+			add_new_slot()
 			var target = current_remaining_deck.keys().pick_random()
 			add_new_skill_button(str(target))
-		
+		await get_tree().create_timer(0.1).timeout		
 
 func skill_used(target: MySkillButton):
 	remove_skill(target)
@@ -8077,3 +8109,93 @@ func enable_all_skill():
 		for x in all_skill_buttons.size():
 			all_skill_buttons[xx].disabled = false
 			xx += 1
+
+
+@onready var module_to_play = $TradeScreen/ModuleToPlay
+@onready var to_play_hbox = $TradeScreen/ModuleToPlay/HBoxContainer/ToPlayHbox
+
+var current_skill_button : MySkillButton:
+	set(value):
+		if current_skill_button != null:
+			current_skill_button.scale.x /= 2
+			current_skill_button.scale.y /= 2
+			
+		if value != null:
+			value.scale.x *= 2
+			value.scale.y *= 2
+			value.trigger()
+		
+		current_skill_button = value
+		
+		
+		
+var queued_bar = 0
+var current_skill_queued_bar : int
+
+func _on_trigger_hand_button_pressed():
+	disable_all_skill()
+	queued_bar = 0
+	var xx = 0
+	
+	if to_play_hbox.get_child_count() > 0:
+#		for x in to_play_hbox.get_child_count():
+#			var target  = to_play_hbox.get_child(xx)
+#			target.trigger()
+#			xx += 1
+		
+		current_skill_button  = to_play_hbox.get_child(0)
+		
+		
+func add_new_slot():
+	var x = load("res://MySkills/my_skill_0.tscn")
+	var target = x.instantiate()
+	active_my_skills.add_child(target)
+	active_my_skills.move_child(target, active_my_skills.get_child_count())
+
+func end_hand():
+	print("end hand")
+	var index = 0
+	var xx = to_play_hbox.get_child_count()
+	if to_play_hbox.get_child_count() > 0:
+		for x in to_play_hbox.get_child_count():
+			print("end hand xx")
+			remove_skill(to_play_hbox.get_child(0))
+			await get_tree().create_timer(0.1).timeout
+	
+	balance += current_price * sell_shares
+	sell_shares = 0
+	
+	for x in xx:
+		if current_remaining_deck.keys().size() > 0:
+			add_new_slot()
+			add_new_skill_button(current_remaining_deck.keys().pick_random())
+		else:
+			reroll_remaining_deck()
+			add_new_slot()
+			add_new_skill_button(current_remaining_deck.keys().pick_random())
+			
+		await get_tree().create_timer(0.1).timeout
+	
+	
+	disable_all_skill()
+	enable_all_skill()
+
+
+var sell_shares = 0:
+	set(value):
+		count_sell_shares(value)
+		sell_shares = value
+
+
+@onready var price_text = $TradeScreen/Score/PriceBox/PriceTag/Control/PriceText
+@onready var share_text = $TradeScreen/Score/ShareBox/ShareTag/Control/ShareText
+
+func count_price(target_numb):
+	price_text.text = "[right]$" + str(format_number_big(snapped(target_numb, 0.01)))
+
+	price_text.shake()
+
+func count_sell_shares(target_numb):
+	share_text.text = "[right]" + str(format_number_big(snapped(target_numb, 0.01)))
+
+	share_text.shake()

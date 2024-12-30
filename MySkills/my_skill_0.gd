@@ -160,11 +160,18 @@ func _on_mouse_entered():
 				direction = "🠊"
 			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
 				direction = "🠊?"
+			
+			var modify : String = "(0%)"
+			
+			if ItemDic.norm_items[str(myindex)]["modify"] >= 0:
+				modify = "[color=green](+" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
+			else:
+				modify = "[color=red](" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
 				
 			if ItemDic.norm_items[str(myindex)]["cost"] > 1:
-				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS "  + str(direction)
+				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS x "  + str(modify)
 			else:
-				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK " + str(direction)
+				tooltip_cost.text = "[right]" + str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK x " + str(modify)
 			
 			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
@@ -239,7 +246,11 @@ func _on_use_button_pressed():
 	interact_button.visible = false
 	_on_mouse_exited()
 	
-	_on_pressed()
+	#_on_pressed()
+	if self.get_parent() == mainscreen.active_my_skills:
+		self.reparent(mainscreen.to_play_hbox)
+	else:
+		self.reparent(mainscreen.active_my_skills)
 	
 	interact_button.visible = false
 	var tween = self.create_tween()
@@ -249,6 +260,9 @@ func _on_use_button_pressed():
 	
 	grey_block.visible = true
 
+func trigger():
+	var c = Callable(ItemDic, "active_item_" + str(myindex))
+	c.call(mainscreen, self)
 
 
 func _on_info_button_pressed():
@@ -283,3 +297,6 @@ func _on_skill_shine_visibility_changed():
 		use_button.text = "DEACTIVATE"
 	else:
 		use_button.text = "ACTIVATE"
+
+
+
