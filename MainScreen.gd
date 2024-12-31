@@ -37,6 +37,8 @@ func _ready():
 	level = 0
 	
 	phase = 1
+	share_stack = 0
+	lev_stack = 1
 	
 	sl_script.load_game()
 	#sl_script.load_global()
@@ -50,8 +52,8 @@ func _ready():
 	#update_ui()
 	
 	balance_desc.text = "10000"
-	cash_text.text = "[right]$" + str(format_number_big(balance))
-	due_amount_label.text = "[right][color=red]$" + str(format_number_big(week_due_debt))
+	cash_text.text = "$" + str(format_number_big(balance))
+	due_amount_label.text = "[color=red]$" + str(format_number_big(week_due_debt))
 	
 	
 	
@@ -473,6 +475,8 @@ var current_price = 0 :
 	set(value):
 		current_price = value
 		
+		price_var_text.text = "[right]$" + str(current_price)
+		
 		setup_spinbox_buy()
 		set_mouse_price()
 
@@ -532,11 +536,11 @@ func count_balance(target_numb):
 #	if target_numb < 1_000_000:
 #		cash_text.text = "[right]$" + str(format_number_big(target_numb))
 #	else:
-	cash_text.text = "[right]$" + str(format_number_big(target_numb))
+	cash_text.text = "$" + str(format_number_big(target_numb))
 	
 	balance_desc.shake()
 
-@export var balance : float = 500 :
+@export var balance : float = 0 :
 	set(value):
 		
 		
@@ -986,9 +990,9 @@ func sell_stock(target: stock, sell_amount = 0):
 		
 		if order_shares <= target.shares and order_shares >= 1:
 			
-			if buy_sell_tutorial_done == false:
-				show_message("FIRST TRADE", "YOU JUST MADE YOUR FIRST TRADE.\nEVERY TIME YOU MAKE PROFIT IN TRADE, YOU'LL GAIN EXPERIENCE.\nHIGHER YOUR RATE OF RETURN AND PROFIT AMOUNT IS, HIGHER THE EXPERIENCE GAIN WILL BE.\n\nWITH EXPERIENCE, YOU CAN LEVEL UP TO GAIN VARIETY OF SKILLS AND UPGRADES.", "TRADEBOT")
-				buy_sell_tutorial_done = true
+#			if buy_sell_tutorial_done == false:
+#				show_message("FIRST TRADE", "YOU JUST MADE YOUR FIRST TRADE.\nEVERY TIME YOU MAKE PROFIT IN TRADE, YOU'LL GAIN EXPERIENCE.\nHIGHER YOUR RATE OF RETURN AND PROFIT AMOUNT IS, HIGHER THE EXPERIENCE GAIN WILL BE.\n\nWITH EXPERIENCE, YOU CAN LEVEL UP TO GAIN VARIETY OF SKILLS AND UPGRADES.", "TRADEBOT")
+#				buy_sell_tutorial_done = true
 			
 			
 			if target.return_percentage > highest_return:
@@ -1752,17 +1756,32 @@ func update_game_time():
 					
 	update_time_label()
 
-var start_tick = 10
-var remaining_tick 
+var start_tick = 5
+
+var remaining_tick:
+	set(value):
+		remaining_tick = value
+		if remaining_tick <= 9:
+			remaining_tick_text.text = "0" + str(remaining_tick)
+		else:
+			remaining_tick_text.text = "" + str(remaining_tick)
 var current_stage
 var max_stage
 @onready var tick_text = $TradeScreen/Calendar/TickText
+@onready var remaining_tick_text = $TradeScreen/TickCounter/RemainingTickText
 
 func rework_update_game_time():
 	if remaining_tick > 1:
 		remaining_tick -= 1
 		
 	else:
+		remaining_tick = 0
+		sell_stack()
+	
+
+	
+func end_day():
+	if balance >= week_due_debt:
 		queued_tick = 0
 		remaining_tick = 0
 		is_play_queued = false
@@ -1774,10 +1793,13 @@ func rework_update_game_time():
 		end_day_button.visible = true	
 		play_stop.visible = false	
 		play_button.button_pressed = false
-		tick_text.visible = false
+		#tick_text.visible = false
 		disable_all_skill()
 	
-	tick_text.text = "[right]" + str(remaining_tick) + " TICKS⧖  LEFT"
+	else:
+		var dna = "FAILED ON DAY " + str(today_rework_day)
+		game_over(dna)
+	
 	
 	
 	
@@ -6935,7 +6957,7 @@ func _on_start_day_button_pressed():
 	
 	if shop_loaded == true:
 		shop_loaded = false
-#		today_rework_day += 1
+		today_rework_day += 1
 #		today_hour = 9
 #		today_minute = 25
 		starting_hand()
@@ -6946,11 +6968,13 @@ func _on_start_day_button_pressed():
 #	new_stock.check_data(bars_until_day_end)
 		
 	remaining_tick = start_tick
+	remaining_sells = max_sells
+	
 	tick_text.text = "[right]" + str(remaining_tick) + " TICKS⧖  LEFT"
 	play_button.button_pressed = true
 	
 	start_day_button.visible = false
-	tick_text.visible = true
+	#tick_text.visible = true
 	#play_stop.visible = true
 	
 	remaining_cards_button.disabled = false
@@ -7140,7 +7164,7 @@ func _on_pay_debt_pressed():
 @onready var due_amount_label = $TradeScreen/TradeAsset/targetText/Control/due_amount_label
 
 func count_debt(target_numb):
-	due_amount_label.text = "[right][color=red]$" + str(format_number_big(week_due_debt))
+	due_amount_label.text = "[color=red]$" + str(format_number_big(week_due_debt))
 
 	
 	due_amount_label.shake()
@@ -8076,4 +8100,117 @@ func enable_all_skill():
 		
 		for x in all_skill_buttons.size():
 			all_skill_buttons[xx].disabled = false
+			var index = all_skill_buttons[xx].myindex
+			
+			if ItemDic.norm_items[str(index)]["cost"] > remaining_tick:
+				all_skill_buttons[xx].disabled = true
+				
 			xx += 1
+
+
+
+
+
+
+
+
+#############
+
+var lev_stack : float = 1:
+	set(value):
+		lev_stack = snappedf(value, 0.01)
+		lev_var_text.text = "[right]x" + str(lev_stack)
+		
+var share_stack : int = 0:
+	set(value):
+		share_stack = value
+		share_var_text.text = "[right]" + str(share_stack)
+
+signal pre_sell
+var sell_wait_time = 0
+
+@onready var cash_title = $TradeScreen/TradeAsset/CashTitle
+@onready var price_var_text = $TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame/PriceVarText
+@onready var share_var_text = $TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame/ShareVarText
+@onready var lev_var_text = $TradeScreen/Control/AssetVars/LevVar/LevVarFrame/LevVarText
+
+
+var cashtobeadded = 0:
+	set(value):
+		
+		
+
+		count_cash_added(value)
+			
+		var add_tween = self.create_tween()
+		add_tween.tween_method(self.count_cash_added, snapped(cashtobeadded, 0.1), snapped(value, 0.01), 0.5)
+	
+		
+		if value == 0:
+			cash_title.text = "[left]AVAILABLE"
+			
+		cashtobeadded = value
+		
+		
+func count_cash_added(target_numb):
+	cash_title.text = "[color=green]$" + str(format_number_big(snapped(target_numb, 0.01)))
+	
+@onready var sells_remaining = $TradeScreen/TodayStatus/SellsBox/SellsTagBox/SellsRemaining
+
+var remaining_sells =  3:
+	set(value):
+		remaining_sells = value
+		sells_remaining.text = "[right]" + str(remaining_sells)
+var max_sells = 3
+
+
+func sell_stack():
+	pre_sell.emit()
+	disable_all_skill()
+	
+	await get_tree().create_timer(0.1).timeout
+	
+	await get_tree().create_timer(sell_wait_time).timeout
+	
+	
+	cashtobeadded = current_price
+	await get_tree().create_timer(0.5).timeout
+	cashtobeadded *= lev_stack
+	lev_stack = 1
+	await get_tree().create_timer(0.5).timeout 
+	cashtobeadded *= share_stack
+	share_stack = 0
+	await get_tree().create_timer(1).timeout
+	
+	
+	balance += cashtobeadded
+	cashtobeadded = 0
+	newday_animation.play("ScreenShake_Green")
+	sell_positive.play()
+	
+	remaining_sells -= 1
+	await get_tree().create_timer(0.3).timeout
+	
+	if balance >= week_due_debt:
+		
+		end_day()
+		_on_end_day_button_pressed()
+	
+	elif remaining_sells > 0:
+		remaining_tick = start_tick
+		enable_all_skill()
+		
+	else:
+		game_over("FAILED STAGE " + str(today_rework_day)) 
+	
+	
+	sell_wait_time = 0
+
+@onready var token_text = $TradeScreen/Calendar/TokenText
+
+var tokens: int = 0:
+	set(value):
+		tokens = value
+		token_text.text = "[right]TOKENS: " + str(tokens)
+		
+var base_token_reward = 3

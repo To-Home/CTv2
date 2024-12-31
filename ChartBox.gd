@@ -889,6 +889,35 @@ func gen_next_price_data_up():
 			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 
 
+func gen_next_price_data_specific():
+	print("specific", base_volatility)
+	if main_screen.real_main == true:
+		
+		var change_amount = 1 + base_volatility
+		
+		if base_volatility < 0.1:
+			next_volume = randi_range(5000,200000)
+		elif base_volatility < 0.3:
+			next_volume = randi_range(5000,400000)
+		else:
+			next_volume = randi_range(5000,600000)
+			
+		next_open = next_close
+		next_close *= change_amount
+		
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
+		else:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
+			
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
+		
+		print("gen down ", change_amount, " next close ", next_close)
+		
+		
 func check_data(checkdate : int, gen_mode = 0):
 	#var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 	#my_data = DataLoader.load_chart_data(selected_data)
@@ -920,6 +949,8 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 			gen_next_price_data_down()
 		elif gen_mode == 1:
 			gen_next_price_data_up()
+		elif gen_mode == 9:
+			gen_next_price_data_specific()
 		
 		
 		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {

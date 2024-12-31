@@ -103,9 +103,9 @@ var norm_items : Dictionary = {
 	},
 	
 	"11" : {
-		"name" : "BUY",
+		"name" : "ACQUIRE I",
 		"thumbnail" : load("res://Graphics/UI/shop/shop13.png"),
-		"desc" : "BUY 1 STOCK",
+		"desc" : "INCREASE SHARE BY 1",
 		"price" : 100,
 		"sellprice" : 100,
 		"cooldown_s" : 0,
@@ -113,13 +113,14 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 1,
-		"cost_dir" : 1
+		"cost_dir" : 9,
+		"modify" : -5
 	},
 	
 	"12" : {
-		"name" : "SELL",
+		"name" : "BOOST",
 		"thumbnail" : load("res://Graphics/UI/shop/shop5.png"),
-		"desc" : "SELL 1 STOCK",
+		"desc" : "INCREASE LEVERAGE BY x1.1",
 		"price" : 100,
 		"sellprice" : 100,
 		"cooldown_s" : 0,
@@ -127,10 +128,11 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 1,
-		"cost_dir" : -1
+		"cost_dir" : 9,
+		"modify" : -5
 	},
 	"13" : {
-		"name" : "BOOST",
+		"name" : "THE BULL",
 		"thumbnail" : load("res://Graphics/UI/shop/Skillicon1_07.png"),
 		"desc" : "SELL 1 STOCK",
 		"price" : 100,
@@ -140,7 +142,8 @@ var norm_items : Dictionary = {
 		"trigger_dur" : 0,
 		"char_skill" : false,
 		"cost" : 3,
-		"cost_dir" : 1
+		"cost_dir" : 9,
+		"modify" : 5
 	},
 }
 
@@ -221,7 +224,9 @@ func active_item_1000(mainscreen:main, mybutton = null):
 
 
 func active_item_11(mainscreen:main, mybutton = null):
-	mainscreen.buy_stock(mainscreen.new_stock, 0, 1)
+	mainscreen.new_stock.base_volatility = -0.05
+	mainscreen.share_stack += 1
+
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(11)]["cost"], ItemDic.norm_items[str(11)]["cost_dir"])
 	mainscreen.new_day_for(ItemDic.norm_items[str(11)]["cost"])
 	
@@ -229,14 +234,16 @@ func active_item_11(mainscreen:main, mybutton = null):
 	mainscreen.skill_used(mybutton)
 
 func setup_desc_11(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right]Buy [color=gold]1[/color] share [color=gold] ($" + str(mainscreen.current_price * 1) + ")[/color]
-
-	[color=darkgray]If balance is insufficent, pass.[/color]"
+	
+	
+	var desc = "GAIN +1 [color=Mediumaquamarine]SHARE[/color]"
 	
 	return desc
 
 func active_item_12(mainscreen:main, mybutton = null):
 	
+	mainscreen.new_stock.base_volatility = -0.05
+	mainscreen.lev_stack *= 1.1
 	
 	mainscreen.sell_stock(mainscreen.new_stock, 1)
 	print("active 12")
@@ -247,25 +254,20 @@ func active_item_12(mainscreen:main, mybutton = null):
 	mainscreen.skill_used(mybutton)
 
 func setup_desc_12(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right]Sell [color=gold]1[/color] share [color=gold] ($" + str(mainscreen.current_price * 1) + ")[/color]
-
-	[color=darkgray]If owned share is insufficent, sell possible and pass.[/color]"
+	var desc = "MODIFY [color=Darkorange]LEVERAGE RATE[/color] BY 1.1x"
 	
 	return desc
 
 
 func active_item_13(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility += 0.1
+	mainscreen.new_stock.base_volatility = 0.05
 	
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(13)]["cost"], ItemDic.norm_items[str(13)]["cost_dir"])
 	mainscreen.new_day_for(ItemDic.norm_items[str(13)]["cost"])
 	
 	mainscreen.skill_used(mybutton)
-	mainscreen.new_stock.base_volatility -= 0.1
 
 func setup_desc_13(mainscreen:main, mybutton = null) -> String:
-	var desc = "[right][color=gold]Increase[/color] stock price for the next [color=gold]3[/color] TICKS
-
-	[color=darkgray]Buff period equates to the cost.[/color]"
+	var desc = "MODIFY [color=Royalblue]PRICE[/color] BY [color=green]+5%[/color] EACH TICK THIS MODULE CONSUMES."
 	
 	return desc
