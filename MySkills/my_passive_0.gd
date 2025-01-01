@@ -28,9 +28,16 @@ func disconnect_signal():
 	
 	#mainscreen.connect("loan_repaid" , passive_func)
 
+var queued_trigger = false
+
 func passive_func():
 	var c = Callable(PassiveDic, "passive_item_" + str(myindex))
 	c.call(mainscreen, self)
+	
+
+func passive_queue_sell():
+	if mainscreen.current_passive != self:
+		mainscreen.trigger_next_passive(self)
 
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine

@@ -13,15 +13,21 @@ var mainscreen : main
 @onready var bonus_tag = $Report/ReportTexts/RemaingBonus/BonusTag
 @onready var interest_tag = $Report/ReportTexts/Interest/InterestTag
 @onready var total = $Report/ReportTexts/Total
+@onready var remaing_bonus = $Report/ReportTexts/RemaingBonus
 
 var totalt
 
 func _ready():
 	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + " TOKENS"
-	bonus_tag.text = "[right]+" + str(mainscreen.remaining_sells) + " TOKENS"
+	
+	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
+	bonus = snapped(bonus, 1)
+	
+	remaing_bonus.text = "OUTPERFORMED TARGET (+" + str(bonus) + "%)"
+	bonus_tag.text = "[right]+" + str(floor(bonus/100)) + " TOKENS"
 	interest_tag.text =  "[right]+" + str(floor(mainscreen.tokens/5)) + " TOKENS"
 	
-	totalt = mainscreen.base_token_reward + mainscreen.remaining_sells + floor(mainscreen.tokens/5)
+	totalt = mainscreen.base_token_reward + floor(bonus/100) + floor(mainscreen.tokens/5)
 	
 	total.text = "[right]+" + str(totalt) + " TOKENS"
 

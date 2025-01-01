@@ -114,7 +114,7 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" : -5
+		"modify" : -3
 	},
 	
 	"12" : {
@@ -129,7 +129,7 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" : -5
+		"modify" : -1
 	},
 	"13" : {
 		"name" : "THE BULL",
@@ -224,7 +224,7 @@ func active_item_1000(mainscreen:main, mybutton = null):
 
 
 func active_item_11(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = -0.05
+	mainscreen.new_stock.base_volatility = -0.03
 	mainscreen.share_stack += 1
 
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(11)]["cost"], ItemDic.norm_items[str(11)]["cost_dir"])
@@ -242,7 +242,7 @@ func setup_desc_11(mainscreen:main, mybutton = null) -> String:
 
 func active_item_12(mainscreen:main, mybutton = null):
 	
-	mainscreen.new_stock.base_volatility = -0.05
+	mainscreen.new_stock.base_volatility = -0.01
 	mainscreen.lev_stack *= 1.1
 	
 	mainscreen.sell_stock(mainscreen.new_stock, 1)

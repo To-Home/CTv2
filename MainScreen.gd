@@ -470,13 +470,14 @@ func refresh_visible_stocks():
 
 @onready var price_desc = $TradeScreen/PriceData/PriceDesc
 
+@onready var price_var_frame = $TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame
 
 var current_price = 0 :
 	set(value):
 		current_price = value
 		
 		price_var_text.text = "[right]$" + str(current_price)
-		
+		price_var_frame.bounce()
 		setup_spinbox_buy()
 		set_mouse_price()
 
@@ -805,7 +806,7 @@ func update_total_value():
 	
 	total_value = total_value_modi
 
-@onready var cash_text = $TradeScreen/TradeAsset/CashTitle/CashText
+@onready var cash_text = $TradeScreen/TradeAsset/CashTitle/Control/CashText
 
 
 
@@ -1419,6 +1420,15 @@ func _on_new_day_timer_timeout():
 				#excitement -= daily_excitement_modifier
 				new_day_timer.wait_time = queued_time
 				queued_tick -= 1
+				
+				
+				
+				if queued_tick == 0 and skill_triggered == true:
+					await get_tree().create_timer(0.3).timeout
+					skill_triggered = false
+					skill_use_finished.emit()
+				
+				
 		else:
 			print("STOOPED TIMER")
 			new_day_timer.stop()
@@ -1427,8 +1437,8 @@ func _on_new_day_timer_timeout():
 				enable_all_skill()
 			
 	
-	
-
+signal skill_use_finished
+var skill_fin_array: Array[MyPassiveButton]
 
 
 ###DAY SYSTEM
@@ -1665,7 +1675,14 @@ func new_day(play_sound = true):
 	if selected_stock != null:
 		update_ui()
 		update_wishlist()
-	pass
+	
+	
+	bar_genned.emit()
+	
+	#queued_passive_run()
+		
+
+signal bar_genned
 
 func new_day_for(for_how_long: int):
 	
@@ -1757,28 +1774,43 @@ func update_game_time():
 	update_time_label()
 
 var start_tick = 5
+@onready var tick_hourglass = $TradeScreen/TickCounter/Control2/TickHourglass
 
-var remaining_tick:
+var remaining_tick : float:
 	set(value):
 		remaining_tick = value
 		if remaining_tick <= 9:
 			remaining_tick_text.text = "0" + str(remaining_tick)
 		else:
 			remaining_tick_text.text = "" + str(remaining_tick)
+			
+		tick_hourglass.shake()
+		remaining_tick_text.shake()
+		
 var current_stage
 var max_stage
 @onready var tick_text = $TradeScreen/Calendar/TickText
-@onready var remaining_tick_text = $TradeScreen/TickCounter/RemainingTickText
+@onready var remaining_tick_text = $TradeScreen/TickCounter/Control/RemainingTickText
+
+var temp_tick = 0:
+	set(value):
+		temp_tick = value
+		if temp_tick == 0:
+			enable_all_skill()
+		else:
+			disable_all_skill()
 
 func rework_update_game_time():
-	if remaining_tick > 1:
-		remaining_tick -= 1
-		
+	if temp_tick == 0:
+		if remaining_tick > 1:
+			remaining_tick -= 1
+			
+		else:
+			remaining_tick = 0
+			sell_stack()
 	else:
-		remaining_tick = 0
-		sell_stack()
+		temp_tick -= 1
 	
-
 	
 func end_day():
 	if balance >= week_due_debt:
@@ -2953,9 +2985,9 @@ func game_over(reason_of_death:String):
 		trade_bgm.stream_paused = true
 		
 		await get_tree().create_timer(0.1).timeout
-		
-		game_over_sfx_2.play()
-		await get_tree().create_timer(1.4).timeout
+		sell_negative.play()
+		#game_over_sfx_2.play()
+		await get_tree().create_timer(1.6).timeout
 		
 		game_over_sfx.play()
 		
@@ -6968,7 +7000,6 @@ func _on_start_day_button_pressed():
 #	new_stock.check_data(bars_until_day_end)
 		
 	remaining_tick = start_tick
-	remaining_sells = max_sells
 	
 	tick_text.text = "[right]" + str(remaining_tick) + " TICKS⧖  LEFT"
 	play_button.button_pressed = true
@@ -7592,8 +7623,10 @@ func starting_hand():
 			var target = current_remaining_deck.keys().pick_random()
 			add_new_skill_button(str(target))
 		
+var skill_triggered = false
 
 func skill_used(target: MySkillButton):
+	skill_triggered = true
 	remove_skill(target)
 	print("trash size is ", current_trash_deck)
 
@@ -8094,7 +8127,7 @@ func disable_all_skill():
 		xx += 1
 
 func enable_all_skill():
-	if new_day_timer.is_stopped() == true and remaining_tick > 0 and deck_display_holder.get_child_count() == 0:
+	if new_day_timer.is_stopped() == true and remaining_tick > 0 and deck_display_holder.get_child_count() == 0 and temp_tick == 0:
 		
 		var xx = 0
 		
@@ -8120,19 +8153,25 @@ var lev_stack : float = 1:
 	set(value):
 		lev_stack = snappedf(value, 0.01)
 		lev_var_text.text = "[right]x" + str(lev_stack)
+		lev_var_frame.bounce()
 		
 var share_stack : int = 0:
 	set(value):
 		share_stack = value
 		share_var_text.text = "[right]" + str(share_stack)
+		share_var_frame.bounce()
 
-signal pre_sell
-var sell_wait_time = 0
+
+
 
 @onready var cash_title = $TradeScreen/TradeAsset/CashTitle
-@onready var price_var_text = $TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame/PriceVarText
 @onready var share_var_text = $TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame/ShareVarText
 @onready var lev_var_text = $TradeScreen/Control/AssetVars/LevVar/LevVarFrame/LevVarText
+@onready var price_tag_text = $TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame/PriceTagFrame/PriceTagText
+@onready var price_var_text = $TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame/PriceVarText
+
+@onready var lev_var_frame = $TradeScreen/Control/AssetVars/LevVar/LevVarFrame
+@onready var share_var_frame = $TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame
 
 
 var cashtobeadded = 0:
@@ -8156,23 +8195,39 @@ func count_cash_added(target_numb):
 	cash_title.text = "[color=green]$" + str(format_number_big(snapped(target_numb, 0.01)))
 	
 @onready var sells_remaining = $TradeScreen/TodayStatus/SellsBox/SellsTagBox/SellsRemaining
-
-var remaining_sells =  3:
-	set(value):
-		remaining_sells = value
-		sells_remaining.text = "[right]" + str(remaining_sells)
-var max_sells = 3
+#
+#var remaining_sells =  3:
+#	set(value):
+#		remaining_sells = value
+#		sells_remaining.text = "[right]" + str(remaining_sells)
+#var max_sells = 3
 
 
 func sell_stack():
-	pre_sell.emit()
+	
+	#INSERT PRE AFTERMATH ANIMATION HERE
+	
+	
+	
 	disable_all_skill()
 	
+	
+	await get_tree().create_timer(0.5).timeout
+	pre_sell.emit()
+	
+	if queued_passives.size() > 0:
+		queued_passive_run(pre_sell_queued_passives)
+		connect("all_skills_triggered" , sell_stack2)
+	else:
+		sell_stack2()
+		
+func sell_stack2():
+	disconnect("all_skills_triggered" , sell_stack2)
 	await get_tree().create_timer(0.1).timeout
-	
-	await get_tree().create_timer(sell_wait_time).timeout
-	
-	
+#	await get_tree().create_timer(sell_wait_time).timeout
+#	sell_wait_time = 0
+	await get_tree().create_timer(0.5).timeout
+	price_var_frame.bounce()
 	cashtobeadded = current_price
 	await get_tree().create_timer(0.5).timeout
 	cashtobeadded *= lev_stack
@@ -8185,22 +8240,24 @@ func sell_stack():
 	
 	balance += cashtobeadded
 	cashtobeadded = 0
-	newday_animation.play("ScreenShake_Green")
-	sell_positive.play()
 	
-	remaining_sells -= 1
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.4).timeout
+	cash_text.shake()
+	await get_tree().create_timer(0.8).timeout
 	
 	if balance >= week_due_debt:
 		
+		newday_animation.play("ScreenShake_Green")
+		sell_positive.play()
+		
+		await get_tree().create_timer(0.6).timeout
+		
 		end_day()
 		_on_end_day_button_pressed()
-	
-	elif remaining_sells > 0:
-		remaining_tick = start_tick
-		enable_all_skill()
+
 		
 	else:
+		
 		game_over("FAILED STAGE " + str(today_rework_day)) 
 	
 	
@@ -8214,3 +8271,52 @@ var tokens: int = 0:
 		token_text.text = "[right]TOKENS: " + str(tokens)
 		
 var base_token_reward = 3
+
+
+
+@onready var remaining_tick_symbol = $TradeScreen/TickCounter/RemainingTickSymbol
+
+
+
+signal pre_sell
+var sell_wait_time = 0
+var pre_sell_queued_passives : Array[MyPassiveButton]
+
+signal passive_triggered
+func queued_passive_run(selected_array : Array[MyPassiveButton]):
+	#await get_tree().create_timer(0.1).timeout
+	var xx = 0
+	sell_wait_time += 1
+	
+	while selected_array.size() > 0:
+		
+		var sel = selected_array[selected_array.size() - 1]
+		sel.animation_player.play("bounce")
+		sel.passive_func()
+		selected_array.erase(sel)
+		pre_sell.emit()
+		sell_wait_time += 1
+		await get_tree().create_timer(1).timeout
+		
+
+
+var current_passive : MyPassiveButton
+var queued_passives : Array[MyPassiveButton]
+
+signal all_skills_triggered
+
+func trigger_next_passive(target: MyPassiveButton):
+	if current_passive == null:
+		current_passive = target
+		current_passive.animation_player.play("bounce")
+		current_passive.passive_func()
+		passive_triggered.emit()
+		queued_passives.erase(current_passive)
+		await get_tree().create_timer(1).timeout
+		current_passive = null
+		if queued_passives.size() > 0:
+			trigger_next_passive(queued_passives[queued_passives.size()-1])
+		else:
+			all_skills_triggered.emit()
+	else:
+		queued_passives += [target]

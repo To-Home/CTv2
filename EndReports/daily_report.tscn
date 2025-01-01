@@ -677,7 +677,7 @@ theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "REMAINING SELLS BONUS:"
+text = "OUTPERFORMED TARGET (+300%):"
 
 [node name="BonusTag" type="RichTextLabel" parent="Report/ReportTexts/RemaingBonus"]
 visible = false

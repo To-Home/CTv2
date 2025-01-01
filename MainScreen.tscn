@@ -1,4 +1,4 @@
-[gd_scene load_steps=337 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=341 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -181,6 +181,7 @@
 [ext_resource type="Texture2D" uid="uid://cmhdxwar07c0" path="res://Graphics/UI/popup/popupblue.png" id="144_wjlre"]
 [ext_resource type="Texture2D" uid="uid://dddid2iwkg86w" path="res://Graphics/UI/skills/excite+.png" id="145_8f1um"]
 [ext_resource type="Texture2D" uid="uid://bbynf6yl2mjqs" path="res://Graphics/UI/popup/popSquareBlue.png" id="146_imn7o"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="149_ydcmc"]
 [ext_resource type="Texture2D" uid="uid://d3d85la5x5hrk" path="res://Graphics/UI/popup/tootip_small.png" id="150_lu17b"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="150_psjrk"]
 [ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="168_0xdrv"]
@@ -749,6 +750,10 @@ texture = ExtResource("86_u52dy")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26i08"]
 texture = ExtResource("105_a0eej")
+
+[sub_resource type="Gradient" id="Gradient_860ku"]
+offsets = PackedFloat32Array(0.358382, 0.601156)
+colors = PackedColorArray(0.223529, 0.223529, 0.431373, 1, 0.403922, 0.258824, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bkgtq"]
 texture = ExtResource("150_psjrk")
@@ -1449,6 +1454,121 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_sxxyq"]
 resource_name = "game_over"
+length = 9.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.462745, 0.129412, 0.180392, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameOverScreen/GameOverFrame:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(6.5, 6.6, 6.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverScreen/GameOverCover:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.7, 2.4, 5, 6.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0.219608, 0, 0, 0.65098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GameOverScreen/GameOverFrame:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.2, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GameOverScreen:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"game_over_text_tween"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MainCamera:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, 0), Vector2(25, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GameOverScreen/GameOverText:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.5, 5, 5.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GameOverScreen/GameOverText:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6ibwp"]
+resource_name = "game_over_backup"
 length = 7.0
 step = 0.05
 tracks/0/type = "value"
@@ -1572,6 +1692,82 @@ tracks/9/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.139626, 0.0523599, 0.0523599, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rpt25"]
+resource_name = "gameover_rework"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameOverScreen/GameOverFrame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2, 2.1, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameOverScreen/GameOverFrame:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainCamera:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, 0), Vector2(25, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.705882, 0.156863, 0.215686, 1), Color(0.364706, 0.0941176, 0.133333, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GameOverScreen:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GameOverScreen/GameOverCover:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0.545098, 0.105882, 0.156863, 0.603922)]
 }
 
 [sub_resource type="Animation" id="Animation_iu1gw"]
@@ -2004,6 +2200,8 @@ _data = {
 "ScreenShake_Green": SubResource("Animation_x2atw"),
 "ScreenShake_Green_2": SubResource("Animation_vs2ii"),
 "game_over": SubResource("Animation_sxxyq"),
+"game_over_backup": SubResource("Animation_6ibwp"),
+"gameover_rework": SubResource("Animation_rpt25"),
 "shop_trigger_off": SubResource("Animation_iu1gw"),
 "shop_trigger_on": SubResource("Animation_w3twa"),
 "skill_sel": SubResource("Animation_hdi2u"),
@@ -6025,7 +6223,7 @@ bbcode_enabled = true
 text = "TARGET"
 
 [node name="TradeAssetFrame" type="Panel" parent="TradeScreen/TradeAsset"]
-modulate = Color(0.556863, 1, 0.396078, 1)
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 978.0
 offset_top = 368.0
@@ -6072,26 +6270,15 @@ max_font_size = 18
 [node name="CashTitle" type="RichTextLabel" parent="TradeScreen/TradeAsset"]
 clip_contents = false
 layout_mode = 0
-offset_left = 994.0
+offset_left = 998.0
 offset_top = 445.0
-offset_right = 1149.0
+offset_right = 1153.0
 offset_bottom = 492.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.733333, 0.733333, 0.733333, 1)
 theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
 text = "[left]AVAILABLE"
-
-[node name="CashText" type="RichTextLabel" parent="TradeScreen/TradeAsset/CashTitle"]
-layout_mode = 0
-offset_left = -2.0
-offset_top = -30.0
-offset_right = 165.0
-offset_bottom = 57.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/normal_font_size = 27
-bbcode_enabled = true
-text = "[left]$908,382"
 
 [node name="CashText2" type="RichTextLabel" parent="TradeScreen/TradeAsset/CashTitle"]
 visible = false
@@ -6100,10 +6287,23 @@ offset_left = 15.0
 offset_top = 32.0
 offset_right = 182.0
 offset_bottom = 119.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/default_color = Color(3.24883e-06, 0.573057, 0.213701, 1)
 theme_override_font_sizes/normal_font_size = 15
 bbcode_enabled = true
-text = "[right](+194,399)"
+text = "[left]$294,999"
+
+[node name="Control" type="Control" parent="TradeScreen/TradeAsset/CashTitle"]
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -28.0
+offset_right = 39.0
+offset_bottom = 12.0
+
+[node name="CashText" parent="TradeScreen/TradeAsset/CashTitle/Control" instance=ExtResource("29_kjsqc")]
+layout_mode = 0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 27
+text = "[left]$294,999"
 
 [node name="TotalValueTitle2" type="RichTextLabel" parent="TradeScreen/TradeAsset"]
 visible = false
@@ -6186,6 +6386,56 @@ offset_right = 203.0
 offset_bottom = 73.0
 theme_override_font_sizes/normal_font_size = 26
 text = "[left][color=red]$600,000"
+
+[node name="PriceVarFrame" parent="TradeScreen/TradeAsset" instance=ExtResource("149_ydcmc")]
+visible = false
+self_modulate = Color(0, 0.376471, 0.129412, 1)
+layout_mode = 0
+offset_right = 211.0
+offset_bottom = 81.0
+
+[node name="Control" type="Control" parent="TradeScreen/TradeAsset/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 27.0
+offset_right = 46.0
+offset_bottom = 67.0
+
+[node name="CashText" parent="TradeScreen/TradeAsset/PriceVarFrame/Control" instance=ExtResource("29_kjsqc")]
+layout_mode = 0
+offset_left = -109.0
+offset_top = -4.0
+offset_right = 301.0
+offset_bottom = 109.0
+theme_override_colors/default_color = Color(0.580392, 1, 0.678431, 0.74902)
+theme_override_font_sizes/normal_font_size = 40
+text = "[center]$29,999"
+
+[node name="PriceVarFrame2" parent="TradeScreen/TradeAsset" instance=ExtResource("149_ydcmc")]
+visible = false
+self_modulate = Color(0.394376, 0.00888508, 0.00886949, 1)
+layout_mode = 0
+offset_right = 211.0
+offset_bottom = 96.0
+
+[node name="Control" type="Control" parent="TradeScreen/TradeAsset/PriceVarFrame2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 27.0
+offset_right = 46.0
+offset_bottom = 67.0
+
+[node name="CashText" parent="TradeScreen/TradeAsset/PriceVarFrame2/Control" instance=ExtResource("29_kjsqc")]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 2.0
+offset_right = 301.0
+offset_bottom = 115.0
+theme_override_colors/default_color = Color(1, 0.740295, 0.700435, 0.756863)
+theme_override_font_sizes/normal_font_size = 40
+text = "[center]$29,999"
 
 [node name="Wishlist" type="Control" parent="TradeScreen"]
 visible = false
@@ -7844,23 +8094,29 @@ offset_right = 40.0
 offset_bottom = 57.0
 mouse_filter = 2
 
+[node name="Line2D" type="Line2D" parent="TradeScreen/Control/AssetVars"]
+visible = false
+position = Vector2(44.9032, 17.6216)
+scale = Vector2(0.870968, 0.918919)
+points = PackedVector2Array(323.889, 430.265, 398.519, 430.265)
+gradient = SubResource("Gradient_860ku")
+
+[node name="Line2D2" type="Line2D" parent="TradeScreen/Control/AssetVars"]
+visible = false
+position = Vector2(0, -34)
+points = PackedVector2Array(351, 458, 375, 473)
+gradient = SubResource("Gradient_860ku")
+
 [node name="PriceVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 anchors_preset = 0
-offset_top = -11.0
-offset_right = 40.0
-offset_bottom = 29.0
+offset_left = 95.0
+offset_top = 396.0
+offset_right = 135.0
+offset_bottom = 436.0
 mouse_filter = 2
 
-[node name="PriceVarFrame" type="Panel" parent="TradeScreen/Control/AssetVars/PriceVar"]
-self_modulate = Color(0.223529, 0.223529, 0.431373, 1)
-custom_minimum_size = Vector2(40, 20)
+[node name="PriceVarFrame" parent="TradeScreen/Control/AssetVars/PriceVar" instance=ExtResource("149_ydcmc")]
 layout_mode = 0
-offset_left = 94.0
-offset_top = 407.0
-offset_right = 354.0
-offset_bottom = 475.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
 [node name="PriceTagFrame" type="Panel" parent="TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame"]
 self_modulate = Color(0.109804, 0.101961, 0.25098, 1)
@@ -7904,30 +8160,23 @@ text = "[right]$100,909"
 [node name="LevVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 286.0
-offset_top = -11.0
-offset_right = 326.0
-offset_bottom = 29.0
+offset_left = 387.0
+offset_top = 396.0
+offset_right = 427.0
+offset_bottom = 436.0
 mouse_filter = 2
 
-[node name="LevVarFrame" type="Panel" parent="TradeScreen/Control/AssetVars/LevVar"]
+[node name="LevVarFrame" parent="TradeScreen/Control/AssetVars/LevVar" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0.403922, 0.258824, 0, 1)
-custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 94.0
-offset_top = 407.0
-offset_right = 354.0
-offset_bottom = 475.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
 [node name="LevVarTag" type="Panel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
-self_modulate = Color(0.357635, 0.152077, 0.00460847, 1)
+self_modulate = Color(0.356863, 0.152941, 0.00392157, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 10.0
+offset_left = 8.0
 offset_top = 14.0
-offset_right = 135.0
+offset_right = 133.0
 offset_bottom = 51.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
@@ -7949,9 +8198,8 @@ text = "LEVERAGE"
 [node name="LevVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
 clip_contents = false
 layout_mode = 0
-offset_left = 2.0
 offset_top = 15.0
-offset_right = 255.0
+offset_right = 253.0
 offset_bottom = 64.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
@@ -7963,22 +8211,15 @@ text = "[right]x109.3"
 [node name="ShareVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 572.0
-offset_top = -11.0
-offset_right = 612.0
-offset_bottom = 29.0
+offset_left = 677.0
+offset_top = 396.0
+offset_right = 717.0
+offset_bottom = 436.0
 mouse_filter = 2
 
-[node name="ShareVarFrame" type="Panel" parent="TradeScreen/Control/AssetVars/ShareVar"]
+[node name="ShareVarFrame" parent="TradeScreen/Control/AssetVars/ShareVar" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0.2, 0.380392, 0.337255, 1)
-custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 94.0
-offset_top = 407.0
-offset_right = 354.0
-offset_bottom = 475.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
 [node name="ShareTagFrame" type="Panel" parent="TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame"]
 self_modulate = Color(0.109547, 0.227662, 0.198744, 1)
@@ -8036,30 +8277,36 @@ offset_bottom = 62.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
-text = "[center]NEXT SELL IN"
+text = "[center]SELL ALL IN"
 
-[node name="RemainingTickText" type="RichTextLabel" parent="TradeScreen/TickCounter"]
-layout_mode = 0
-offset_left = -18.0
-offset_top = 28.0
-offset_right = 184.0
-offset_bottom = 130.0
+[node name="Control" type="Control" parent="TradeScreen/TickCounter"]
+anchors_preset = 0
+offset_left = -17.0
+offset_top = 29.0
+offset_right = 23.0
+offset_bottom = 69.0
 mouse_filter = 2
-theme = ExtResource("15_n4605")
+
+[node name="RemainingTickText" parent="TradeScreen/TickCounter/Control" instance=ExtResource("29_kjsqc")]
+layout_mode = 0
+offset_bottom = 111.0
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 60
-bbcode_enabled = true
 text = "05"
 
-[node name="RemainingTickSymbol" type="RichTextLabel" parent="TradeScreen/TickCounter"]
-layout_mode = 0
-offset_left = 63.0
-offset_top = 7.0
-offset_right = 265.0
-offset_bottom = 109.0
+[node name="Control2" type="Control" parent="TradeScreen/TickCounter"]
+anchors_preset = 0
+offset_left = 59.0
+offset_top = 8.0
+offset_right = 99.0
+offset_bottom = 48.0
 mouse_filter = 2
-theme = ExtResource("15_n4605")
+
+[node name="TickHourglass" parent="TradeScreen/TickCounter/Control2" instance=ExtResource("29_kjsqc")]
+layout_mode = 0
+offset_bottom = 111.0
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 60
-bbcode_enabled = true
 text = "⧗"
 
 [node name="TodayStatus" type="Control" parent="TradeScreen"]
@@ -8093,7 +8340,7 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.556863, 1, 0.396078, 1)
 theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
-text = "TODAY"
+text = "STATUS"
 
 [node name="SellsBox" type="Panel" parent="TradeScreen/TodayStatus"]
 self_modulate = Color(0.54902, 0.137255, 0, 1)
@@ -8110,40 +8357,40 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 self_modulate = Color(0.410305, 0, 0.00296086, 0.87451)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 146.0
+offset_left = 3.0
 offset_top = 4.0
-offset_right = 208.0
+offset_right = 52.0
 offset_bottom = 36.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
-[node name="SellsRemaining" type="RichTextLabel" parent="TradeScreen/TodayStatus/SellsBox/SellsTagBox"]
+[node name="PriceVarText" type="RichTextLabel" parent="TradeScreen/TodayStatus/SellsBox/SellsTagBox"]
 clip_contents = false
 layout_mode = 0
-offset_left = -93.0
-offset_top = 2.0
-offset_right = 57.0
-offset_bottom = 45.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(1, 0.54902, 0.486275, 0.823529)
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
-text = "[right]3"
-
-[node name="PriceVarText" type="RichTextLabel" parent="TradeScreen/TodayStatus/SellsBox"]
-clip_contents = false
-layout_mode = 0
-offset_left = 4.0
-offset_top = 9.0
-offset_right = 370.0
-offset_bottom = 58.0
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 369.0
+offset_bottom = 54.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.984314, 0.537255, 0.494118, 0.823529)
 theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
-text = "SELLS LEFT"
+text = "DAY"
+
+[node name="SellsRemaining" type="RichTextLabel" parent="TradeScreen/TodayStatus/SellsBox"]
+clip_contents = false
+layout_mode = 0
+offset_left = 53.0
+offset_top = 6.0
+offset_right = 203.0
+offset_bottom = 49.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(1, 0.54902, 0.486275, 0.823529)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[right]30/30"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TradeScreen/TodayStatus"]
 layout_mode = 0
@@ -8195,10 +8442,10 @@ color = Color(0, 0, 0, 1)
 [node name="ColorRect" type="ColorRect" parent="TradeScreen"]
 modulate = Color(1, 1, 1, 0)
 z_index = 10
-offset_left = -97.0
-offset_top = -102.0
-offset_right = 1454.0
-offset_bottom = 820.0
+offset_left = -139.0
+offset_top = -96.0
+offset_right = 1412.0
+offset_bottom = 826.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 

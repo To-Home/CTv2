@@ -925,6 +925,8 @@ func check_data(checkdate : int, gen_mode = 0):
 	if my_data.keys().has(day + checkdate) == false:
 		var addfor = day + checkdate - my_data.keys().size()
 		addfor = low(day + checkdate - my_data.keys().size(), main_screen.remaining_tick)
+		if main_screen.temp_tick != 0:
+			addfor = main_screen.temp_tick
 		print("mydata size ", my_data.keys().size(), "day ", day, "checkdate ", checkdate)
 		print("ADDED DATA FOR ", addfor)
 		add_stock_data(addfor, gen_mode)
