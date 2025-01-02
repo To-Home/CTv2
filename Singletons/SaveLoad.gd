@@ -59,6 +59,10 @@ class_name SaveLoader
 @export var today_minute : int
 @export var day_end_hour : int
 
+@export var start_tick : int
+@export var remaining_tick : float
+@export var temp_tick : int
+
 #INFLATION RELATED
 @export var age_effects_updated : bool
 @export var inflation = 0
@@ -267,11 +271,18 @@ class_name SaveLoader
 #TARGET
 @export var week_due_debt: int
 
+#DECK
+@export var full_deck : Dictionary
+@export var current_remaining_deck : Dictionary
+@export var current_trash_deck : Dictionary
+@export var current_hand : Dictionary
+
 #ACTIVE SKILLS
 @export var character_skill_id : int
 
 @export var all_skill_buttons : Array[MySkillButton]
 @export var all_skill_indexes : Array
+@export var all_skill_dickeys : Array
 @export var skill_slot : int
 @export var active_skills_data : Dictionary
 
@@ -291,6 +302,10 @@ class_name SaveLoader
 
 #ETC
 @export var bonus: int
+@export var lev_stack : float
+@export var share_stack : int
+@export var tokens: int
+@export var base_token_reward : int
 
 #TUTORIAL
 

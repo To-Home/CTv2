@@ -66,7 +66,10 @@ func save_game():
 	save_data.today_hour = main_screen.today_hour
 	save_data.today_minute = main_screen.today_minute
 	save_data.day_end_hour = main_screen.day_end_hour
-		
+	
+	save_data.start_tick = main_screen.start_tick
+	save_data.remaining_tick = main_screen.remaining_tick
+	
 	
 	save_data.phase = main_screen.phase
 	
@@ -348,11 +351,31 @@ func save_game():
 	
 	save_data.week_due_debt = main_screen.week_due_debt
 	
-
+		
+	#DECK
+	save_data.full_deck = main_screen.full_deck
+	print("full deck!!!!!!!!!!!!!!!", main_screen.full_deck)
+	save_data.current_remaining_deck = main_screen.full_deck
+	
+	var deckindex= 0
+	for x in main_screen.current_trash_deck.size():
+		if save_data.current_remaining_deck.has(main_screen.current_trash_deck.keys()[deckindex]):
+			save_data.current_remaining_deck.erase(main_screen.current_trash_deck.keys()[deckindex])
+		deckindex += 1
+		
+	save_data.current_trash_deck = main_screen.current_trash_deck
+	save_data.current_hand	= main_screen.current_hand
+	
 	#ACTIVE SKILLS
 	save_data.character_skill_id = main_screen.character_skill_id
 	#save_data.all_skill_buttons = main_screen.all_skill_buttons
 	save_data.all_skill_indexes = main_screen.all_skill_indexes
+	
+	var dindex = 1
+	for x in main_screen.all_skill_buttons.size() - 1:
+		save_data.all_skill_dickeys += [main_screen.all_skill_buttons[dindex].mydictkey]
+		dindex += 1
+		
 	save_data.skill_slot = main_screen.skill_slot
 
 	var index = 0
@@ -401,6 +424,10 @@ func save_game():
 	#ETC
 	
 	save_data.bonus = main_screen.bonus
+	save_data.lev_stack = main_screen.lev_stack
+	save_data.share_stack = main_screen.share_stack
+	save_data.tokens = main_screen.tokens
+	save_data.base_token_reward = main_screen.base_token_reward
 	
 	#TUTORIAL
 
@@ -495,6 +522,9 @@ func load_game():
 		main_screen.today_minute = save_data.today_minute
 		main_screen.day_end_hour = save_data.day_end_hour
 		
+		main_screen.start_tick = save_data.start_tick
+		main_screen.remaining_tick = save_data.remaining_tick
+		
 		if main_screen.day_end_hour == main_screen.today_hour and save_data.shop_loaded == false:
 			main_screen.start_day_button.visible = false
 			main_screen.end_day_button.visible = true
@@ -542,7 +572,7 @@ func load_game():
 				main_screen.add_new_stock(save_data.stock_data[dictionary_numb]["rand_id"], save_data.stock_data[dictionary_numb]["stock_name"], save_data.stock_data[dictionary_numb]["stock_color"], (save_data.stock_data[dictionary_numb]["stock_day"])-1, save_data.stock_data[dictionary_numb]["price_multiplier"])
 				
 				main_screen.new_stock.gen_finished = true
-				
+				main_screen.new_stock.new_stock_save = load("user://save" + str(SaveNum.save_number) + "/" + str(main_screen.new_stock.rand_id) + ".tres")
 				main_screen.new_stock.symbol = save_data.stock_data[dictionary_numb]["symbol"]
 				
 				#main_screen.new_stock.price_multiplier = save_data.stock_data[dictionary_numb]["price_multiplier"]
@@ -569,7 +599,7 @@ func load_game():
 				main_screen.new_stock.base_volatility = save_data.stock_data[dictionary_numb]["base_volatility"]
 				
 				
-				main_screen.new_stock.gen_next_price_data()
+				#main_screen.new_stock.gen_next_price_data()
 				
 				if save_data.stock_data[dictionary_numb]["amount_bought"] != 0:
 					main_screen.buy_stock(main_screen.new_stock, save_data.stock_data[dictionary_numb]["amount_bought"])
@@ -794,6 +824,13 @@ func load_game():
 		main_screen.week_due_debt = save_data.week_due_debt
 		
 		
+		#DECK
+		main_screen.full_deck = save_data.full_deck
+		main_screen.current_remaining_deck = save_data.current_remaining_deck
+		main_screen.current_trash_deck = save_data.current_trash_deck
+		main_screen.current_hand = save_data.current_hand
+		
+			
 		#ACTIVE SKILLS
 		main_screen.character_skill_id = save_data.character_skill_id
 		main_screen.skill_slot = save_data.skill_slot
@@ -820,22 +857,14 @@ func load_game():
 		
 		
 		#ALL ACTIVE SKILLS
+		var idnsf = 0
 		for x in save_data.all_skill_indexes.size() - 1:
-			main_screen.add_new_skill_button(save_data.all_skill_indexes[xx])
+			main_screen.add_new_skill_button(save_data.all_skill_dickeys[idnsf])
 			current_skill_button = main_screen.all_skill_buttons[xx]
-			
-			if save_data.active_skills_data[xx]["remaining_cd"] > 0:
-				current_skill_button.cooldown_progress_bar.value = save_data.active_skills_data[xx]["remaining_cd"]
-				current_skill_button.cooldown_display.text = "[center]" + str(current_skill_button.cooldown_progress_bar.value)
-				current_skill_button.cooldown_progress_bar.visible = true
-				
-			if save_data.active_skills_data[xx]["remaining_trigger_time"] > 0:
-				current_skill_button.button_pressed = true
-				current_skill_button.remaining_trigger_time = save_data.active_skills_data[xx]["remaining_trigger_time"]
-				current_skill_button.cooldown_progress_bar.visible = false
-				current_skill_button.skill_shine.visible = true
+
 			current_skill_button.stack = save_data.active_skills_data[xx]["stack"]
 			
+			idnsf += 1
 			xx += 1
 		
 		
@@ -860,7 +889,13 @@ func load_game():
 		main_screen.color2 = save_data.color2
 		main_screen.color3 = save_data.color3
 		main_screen.stock_choice_dic = save_data.stock_choice_dic
-
+		
+		
+		#ETC
+		main_screen.lev_stack = save_data.lev_stack
+		main_screen.share_stack = save_data.share_stack
+		main_screen.tokens = save_data.tokens
+		main_screen.base_token_reward = save_data.base_token_reward
 		
 		#TUTORIAL
 		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done

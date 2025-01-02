@@ -625,7 +625,7 @@ func setup_id():
 			
 		print("gen done")
 		
-		var new_stock_save : SaveStockData = SaveStockData.new()
+		new_stock_save = SaveStockData.new()
 			
 			
 			
@@ -686,8 +686,8 @@ func setup_id():
 		last_save_day_index = save_day_index
 		last_stock_data_dic_index = stock_data_dic_index
 		
-		if main_screen.real_main == true:
-			ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
+		
+
 					
 		my_data = new_stock_save.stock_data_dic
 
@@ -736,7 +736,7 @@ func gen_next_price_data():
 		next_open = next_close
 		next_close *= change_amount
 		
-		if last_stock_data_dic_index == 30:
+		if last_stock_data_dic_index == 30 or last_stock_data_dic_index == 31 or last_stock_data_dic_index == 32:
 			next_close = 100.00
 			base_volatility = 0.01
 		
@@ -933,9 +933,11 @@ func check_data(checkdate : int, gen_mode = 0):
 		
 var lcounter = 1
 
+var new_stock_save : SaveStockData
+
 func add_stock_data(howmuch : int, gen_mode = 0):
-	var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
-	my_data = DataLoader.load_chart_data(selected_data)
+	#new_stock_save = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
+	#my_data = DataLoader.load_chart_data(selected_data)
 	
 	#MATCH OPEN AND PREVIOUS CLOSE		
 			
@@ -993,10 +995,12 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 	last_save_day_index = save_day_index
 	last_stock_data_dic_index = stock_data_dic_index
 	
-	if main_screen.real_main == true:
-		ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
 		
 	my_data = new_stock_save.stock_data_dic
+
+func save_stock_file():
+	if main_screen.real_main == true:
+		ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
 
 
 #BOOST RELATED VARIABLES

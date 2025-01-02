@@ -37,8 +37,7 @@ func _ready():
 	level = 0
 	
 	phase = 1
-	share_stack = 0
-	lev_stack = 1
+	
 	
 	sl_script.load_game()
 	#sl_script.load_global()
@@ -54,14 +53,16 @@ func _ready():
 	balance_desc.text = "10000"
 	cash_text.text = "$" + str(format_number_big(balance))
 	due_amount_label.text = "[color=red]$" + str(format_number_big(week_due_debt))
-	
+	lev_var_text.text = "[right]x" + str(lev_stack)
+	share_var_text.text = "[right]" + str(share_stack)
+	token_text.text = "[right]TOKENS: " + str(tokens)
 	
 	
 	
 	
 	#OBSOLETE: FOR DAY BASED
 	#update_calendar_label()
-	
+	disable_all_skill()
 	update_time_label()
 	
 	
@@ -135,7 +136,9 @@ func _ready():
 
 func _on_tree_exiting():
 	if game_over_triggered == false and on_replay == false and demo_end == false:
-		sl_script.save_game()
+		if shop_loaded == true:
+			save()
+		pass
 		#sl_script.save_global()
 	elif DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
 		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
@@ -143,11 +146,20 @@ func _on_tree_exiting():
 		
 	save_settings()
 	global_save_onsave()
-	
+
 func _on_auto_save_timer_timeout():
-	sl_script.save_game()
+	pass
+#	sl_script.save_game()
 	#sl_script.save_global()
 
+func save():
+	sl_script.save_game()
+	sl_script.save_global()
+	save_settings()
+	global_save_onsave()
+	
+	new_stock.save_stock_file()
+	
 @onready var chart_screen = $TradeScreen/ChartScreen
 
 
@@ -1438,7 +1450,6 @@ func _on_new_day_timer_timeout():
 			
 	
 signal skill_use_finished
-var skill_fin_array: Array[MyPassiveButton]
 
 
 ###DAY SYSTEM
@@ -1787,8 +1798,6 @@ var remaining_tick : float:
 		tick_hourglass.shake()
 		remaining_tick_text.shake()
 		
-var current_stage
-var max_stage
 @onready var tick_text = $TradeScreen/Calendar/TickText
 @onready var remaining_tick_text = $TradeScreen/TickCounter/Control/RemainingTickText
 
@@ -2546,21 +2555,22 @@ var queued_message_info : Dictionary
 @onready var noti_thumbnail = $TradeScreen/TradeNotification/NotificationBox/NotiThumbnail
 
 func show_message(title_text:String, desc_text:String, sender_text:String = "null", thumbnail:Resource = load("res://Graphics/UI/skills/bear.png")):
-	if phase == 1:
-		leverage_dropdown.visible = false
-		new_message_arrival.play()
-		#stop_button.button_pressed = true
-		#unplayable = true
-		queued_messages += 1
-		
-		queued_message_info[queued_messages] = {
-			"title_text": title_text,
-			"desc_text": desc_text,
-			"sender_text": sender_text,
-			"queued_messages": queued_messages,
-		}
-		noti_thumbnail.texture = thumbnail
-		message.visible = true
+	pass
+#	if phase == 1:
+#		leverage_dropdown.visible = false
+#		new_message_arrival.play()
+#		#stop_button.button_pressed = true
+#		#unplayable = true
+#		queued_messages += 1
+#
+#		queued_message_info[queued_messages] = {
+#			"title_text": title_text,
+#			"desc_text": desc_text,
+#			"sender_text": sender_text,
+#			"queued_messages": queued_messages,
+#		}
+#		noti_thumbnail.texture = thumbnail
+#		message.visible = true
 
 
 func trigger_simple_popup(title_text:String, desc_text:String):
@@ -6982,6 +6992,8 @@ func on_day_start():
 	unplayable = false
 	
 	
+	
+	
 #TRIGGER CODES ON DAY END / DAY START
 signal new_day_signal
 
@@ -6996,10 +7008,12 @@ func _on_start_day_button_pressed():
 		
 		new_day_signal.emit()
 		
+		remaining_tick = start_tick
+		save()
 #	var bars_until_day_end = ((day_end_hour*60) - ((today_hour * 60) + today_minute))/5
 #	new_stock.check_data(bars_until_day_end)
 		
-	remaining_tick = start_tick
+	
 	
 	tick_text.text = "[right]" + str(remaining_tick) + " TICKS⧖  LEFT"
 	play_button.button_pressed = true
@@ -7016,6 +7030,7 @@ func _on_start_day_button_pressed():
 	
 	enable_all_skill()
 	on_day_start()
+	
 
 func _on_end_day_button_pressed():
 
@@ -7055,6 +7070,7 @@ var shop_loaded = true
 func _on_next_button_pressed():
 	shop_loaded = true
 	load_day_end_shop()
+	
 	
 func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = null, index5 = null, index6 = null):
 	next_button.visible = false
@@ -7097,7 +7113,7 @@ func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = nul
 	
 	start_day_button.visible = true
 
-
+	save()
 
 
 func day_ended():
@@ -7461,7 +7477,7 @@ func add_new_skill_button(dict_key: String):
 	
 	print(target)
 	
-	if target != null and current_remaining_deck[dict_key]["index"] != null:
+	if target != null and current_remaining_deck.has(dict_key):
 		target.mydictkey = dict_key
 		target.myindex = current_remaining_deck[dict_key]["index"]
 		target.stack = current_remaining_deck[dict_key]["stack"]
@@ -7469,12 +7485,15 @@ func add_new_skill_button(dict_key: String):
 		all_skill_buttons += [target]
 		target.setup_button()
 		target.mainscreen = self
+		current_hand[target.mydictkey] = {"index": target.myindex,"stack": target.stack}
 		
 		current_remaining_deck.erase(dict_key)
 		
 	else:
 		print("NO NEW SKILL BUTTON TARGET")
-		
+
+
+
 func add_new_passive_button(skill_index):
 	var index = all_passive_buttons.size()
 	var target: MyPassiveButton
@@ -7507,6 +7526,7 @@ func remove_skill(target: MySkillButton, draw_new = true):
 		target.update_cooldown()
 	
 	
+	current_hand.erase(target.mydictkey)
 	all_skill_indexes.erase(target.myindex)
 	all_skill_buttons.erase(target)
 	
@@ -7622,7 +7642,9 @@ func starting_hand():
 		if current_remaining_deck.size() > 0:
 			var target = current_remaining_deck.keys().pick_random()
 			add_new_skill_button(str(target))
-		
+	
+	
+	
 var skill_triggered = false
 
 func skill_used(target: MySkillButton):
@@ -8078,9 +8100,6 @@ func _on_wishlist_show_info_button_pressed():
 
 @onready var deck_display_holder = $TradeScreen/DeckDisplayHolder
 
-var allremaining_dup : Array
-var alldiscard_dup : Array
-var allcards_dup : Array
 
 func _on_remaining_cards_button_pressed():
 	
@@ -8127,7 +8146,7 @@ func disable_all_skill():
 		xx += 1
 
 func enable_all_skill():
-	if new_day_timer.is_stopped() == true and remaining_tick > 0 and deck_display_holder.get_child_count() == 0 and temp_tick == 0:
+	if new_day_timer.is_stopped() == true and remaining_tick > 0 and deck_display_holder.get_child_count() == 0 and temp_tick == 0 and start_day_button.visible == false:
 		
 		var xx = 0
 		
@@ -8139,7 +8158,8 @@ func enable_all_skill():
 				all_skill_buttons[xx].disabled = true
 				
 			xx += 1
-
+		
+		#save()
 
 
 
