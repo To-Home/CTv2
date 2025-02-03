@@ -50,7 +50,7 @@ func _on_mouse_entered():
 			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
 			
-			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 15
 			skill_tooltip.size.y = desc_tooltip_frame.size.y + 105
 			skill_tooltip.global_position.y = self.global_position.y
 			#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]

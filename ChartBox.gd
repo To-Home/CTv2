@@ -710,7 +710,7 @@ var base_volatility = 0.005:
 		base_volatility = value
 
 #PRICE DATA GENERATORS
-
+var prev = 0
 #0. NORM - USED FOR STARTSCREEN AND GAME GEN
 func gen_next_price_data():
 	if main_screen.real_main == true:
@@ -736,7 +736,11 @@ func gen_next_price_data():
 		next_open = next_close
 		next_close *= change_amount
 		
+		if last_stock_data_dic_index == 29:
+			prev = next_open
+		
 		if last_stock_data_dic_index == 30 or last_stock_data_dic_index == 31 or last_stock_data_dic_index == 32:
+			next_open = prev
 			next_close = 100.00
 			base_volatility = 0.01
 		

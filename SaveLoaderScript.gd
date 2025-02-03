@@ -344,7 +344,6 @@ func save_game():
 			save_data.shopindex2 = main_screen.end_day_shop.index2
 			save_data.shopindex3 = main_screen.end_day_shop.index3
 			save_data.shopindex4 = main_screen.end_day_shop.index4
-			save_data.shopindex5 = main_screen.end_day_shop.index5
 			save_data.shopindex6 = main_screen.end_day_shop.index6
 		
 	#TARGET
@@ -354,15 +353,18 @@ func save_game():
 		
 	#DECK
 	save_data.full_deck = main_screen.full_deck
-	print("full deck!!!!!!!!!!!!!!!", main_screen.full_deck)
+
 	save_data.current_remaining_deck = main_screen.full_deck
-	
+	var temper = main_screen.full_deck.duplicate()
 	var deckindex= 0
+	
 	for x in main_screen.current_trash_deck.size():
-		if save_data.current_remaining_deck.has(main_screen.current_trash_deck.keys()[deckindex]):
-			save_data.current_remaining_deck.erase(main_screen.current_trash_deck.keys()[deckindex])
+		if temper.has(main_screen.current_trash_deck.keys()[deckindex]):
+			temper.erase(main_screen.current_trash_deck.keys()[deckindex])
 		deckindex += 1
 		
+	save_data.current_remaining_deck = temper	
+	
 	save_data.current_trash_deck = main_screen.current_trash_deck
 	save_data.current_hand	= main_screen.current_hand
 	
@@ -408,10 +410,21 @@ func save_game():
 
 		save_data.passive_data[index] = {
 			  "stack": current_passive_button.stack,
-			  "sellprice": current_passive_button.sellprice
+			  "sellprice": current_passive_button.sellprice,
+			  "trait_remaining": current_passive_button.trait_needed_day,
+			  "trait_type": current_passive_button.trait_type
 	   		}
 			
 		index += 1
+	
+	#PILL PERK
+	
+	save_data.all_perk_indexes = main_screen.all_perk_indexes
+	save_data.max_perk = main_screen.max_perk
+	save_data.all_pill_indexes = main_screen.all_pill_indexes
+	save_data.max_pill = main_screen.max_pill
+	save_data.perk_cd = main_screen.perk_cd
+	save_data.next_perk_cd = main_screen.next_perk_cd
 	
 	#STOCK CHOICE
 	save_data.div_min = main_screen.div_min
@@ -428,7 +441,11 @@ func save_game():
 	save_data.share_stack = main_screen.share_stack
 	save_data.tokens = main_screen.tokens
 	save_data.base_token_reward = main_screen.base_token_reward
-	
+	save_data.base_lev_stack = main_screen.base_lev_stack
+	save_data.base_share_stack = main_screen.base_share_stack
+	save_data.last_used_skill = main_screen.last_used_skill
+	save_data.start_reroll_cost = main_screen.start_reroll_cost
+	save_data.rare_reroll_cost = main_screen.rare_reroll_cost
 	#TUTORIAL
 
 	save_data.buy_sell_tutorial_done = main_screen.buy_sell_tutorial_done
@@ -811,14 +828,7 @@ func load_game():
 		main_screen.charge_lv_max = save_data.charge_lv_max
 		
 		
-		#DAY END SHOP
-		main_screen.shop_loaded = save_data.shop_loaded
-		if save_data.shop_loaded == true:
-			#item 0 to be deleted
-			if save_data.shopindex1 != 0:
-				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex5, save_data.shopindex6)
-			else:
-				main_screen.load_day_end_shop()
+		
 				
 		#TARGET
 		main_screen.week_due_debt = save_data.week_due_debt
@@ -879,9 +889,29 @@ func load_game():
 			current_passive_button.stack = save_data.passive_data[xx]["stack"]
 			current_passive_button.stack = save_data.passive_data[xx]["sellprice"]
 			
+			current_passive_button.trait_type = save_data.passive_data[xx]["trait_type"]
+			current_passive_button.trait_needed_day = save_data.passive_data[xx]["trait_remaining"]
+			
+
 			xx += 1
 
-		
+		#PILL PERK
+	
+		main_screen.max_perk = save_data.max_perk
+		main_screen.max_pill = save_data.max_pill
+		main_screen.perk_cd = save_data.perk_cd
+		main_screen.next_perk_cd = save_data.next_perk_cd
+
+
+		var pix = 0
+		for x in save_data.all_perk_indexes.size():
+			main_screen.add_new_perk(save_data.all_perk_indexes[pix])
+			pix += 1
+		pix = 0
+		for x in save_data.all_pill_indexes.size():
+			main_screen.add_new_pill(save_data.all_pill_indexes[pix])
+			pix += 1
+			
 		#STOCK CHOICE
 		main_screen.div_min = save_data.div_min
 		main_screen.div_max = save_data.div_max
@@ -890,12 +920,27 @@ func load_game():
 		main_screen.color3 = save_data.color3
 		main_screen.stock_choice_dic = save_data.stock_choice_dic
 		
+		#DAY END SHOP
+		main_screen.shop_loaded = save_data.shop_loaded
+		if save_data.shop_loaded == true:
+			#item 0 to be deleted
+			if save_data.shopindex1 != 0:
+				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex6)
+			else:
+				main_screen.load_day_end_shop()
+		
 		
 		#ETC
 		main_screen.lev_stack = save_data.lev_stack
 		main_screen.share_stack = save_data.share_stack
 		main_screen.tokens = save_data.tokens
 		main_screen.base_token_reward = save_data.base_token_reward
+		main_screen.base_lev_stack = save_data.base_lev_stack
+		main_screen.base_share_stack = save_data.base_share_stack
+		main_screen.last_used_skill = save_data.last_used_skill
+		main_screen.start_reroll_cost = save_data.start_reroll_cost
+		main_screen.rare_reroll_cost = save_data.rare_reroll_cost
+		
 		
 		#TUTORIAL
 		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done

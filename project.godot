@@ -29,6 +29,8 @@ StockData="*res://Singletons/stock_data.gd"
 ItemDic="*res://items/ItemDic.gd"
 PassiveDic="*res://items/PassiveDic.gd"
 StockTraits="*res://items/StockTraitDic.gd"
+PerkDic="*res://items/PerkDic.gd"
+PillsDic="*res://items/PillsDic.gd"
 
 [display]
 

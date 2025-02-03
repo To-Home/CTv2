@@ -139,7 +139,7 @@ func setup_deck():
 	print("SORT ", all_cards[0])
 	print("SORT ", all_cards[1])
 	print("SORT ", all_cards[2])
-	print("SORT ", all_cards[	3])
+	print("SORT ", all_cards[3])
 	
 	if main_screen.full_deck.size() > 0:
 		var cur_index = all_cards[numb]

@@ -3,104 +3,306 @@ extends Node
 class_name passivedic
 
 
+var norm_pool : Array = ["0","1","2","3","4","5","6","7","1003","9","10",
+"11","12","13","14","15"]
+var rare_pool : Array = ["1001","1002","8","1004","1005",]
+
 
 var norm_items : Dictionary = {
 	"0" : {
-		"name" : "RISK TAKER",
-		"thumbnail" : load("res://Graphics/UI/skills/inheritance.png"),
-		"desc" : "*2 LEVERAGE ON SELL",
-		"price" : 0,
+		"name" : "PAWN",
+		"thumbnail" : load("res://Graphics/UI/advisors/pawn.png"),
+		"desc" : "*1.5 LEVERAGE ON SELL",
+		"price" : 3,
 		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
 		"char_skill" : false
 	},
 	"1" : {
 		"name" : "SHAREHOLDER",
-		"thumbnail" : load("res://Graphics/UI/skills/health+.png"),
+		"thumbnail" : load("res://Graphics/UI/advisors/shareholder.png"),
 		"desc" : "+4 SHARES ON SELL",
-		"price" : 0,
+		"price" : 3,
 		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
 		"char_skill" : false
 	},
 	"2" : {
-		"name" : "PRICE LIFT",
-		"thumbnail" : load("res://Graphics/UI/shop/Skillicon1_07.png"),
+		"name" : "ACTIVIST",
+		"thumbnail" : load("res://Graphics/UI/advisors/activist.png"),
 		"desc" : "+5% EVERY TIME A COMMAND IS PLAYED",
-		"price" : 0,
+		"price" : 3,
 		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
 		"char_skill" : false
 	},
+	
 	"3" : {
-		"name" : "COMPOUND",
-		"thumbnail" : load("res://icon.svg"),
-		"desc" : "+1 SHARES EVERY TIME AN ITEM HAS BEEN TRIGGERED",
-		"price" : 0,
+		"name" : "GAMBLER",
+		"thumbnail" : load("res://Graphics/UI/advisors/gambler.png"),
+		"desc" : "50% CHANCE FOR SHOP REROLL TO BE FREE",
+		"price" : 3,
 		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
 		"char_skill" : false
 	},
-	"1000" : {
+
+	"4" : {
+		"name" : "DEALER",
+		"thumbnail" : load("res://Graphics/UI/advisors/dealer.png"),
+		"desc" : "IF TARGET BEATEN BY +100%, GAIN RANDOM CONSUMABLE",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+
+	"5" : {
+		"name" : "LOANSHARK",
+		"thumbnail" : load("res://Graphics/UI/advisors/loanshark.png"),
+		"desc" : "BASE REWARD GOLD +2, MAX INTEREST INCREASED TO 7",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	"6" : {
+		"name" : "A BEAR",
+		"thumbnail" : load("res://Graphics/UI/advisors/bear.png"),
+		"desc" : "EVERY TIME THE PRICE FALLS, 1.2X LEVERAGE",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	"7" : {
+		"name" : "CLERK",
+		"thumbnail" : load("res://Graphics/UI/advisors/clerk.png"),
+		"desc" : "2 SHARES EVERY TIME A CARD IS DRAWN",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	"8" : {
+		"name" : "ASTRONAUT",
+		"thumbnail" : load("res://Graphics/UI/advisors/astronaut.png"),
+		"desc" : "GAIN 0.2X LEVERAGE PER DIFFERENT COMMAND PLAYED CONSECUTIVELY",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	
+	"9" : {
+		"name" : "PROSPECT",
+		"thumbnail" : load("res://Graphics/UI/advisors/prospect.png"),
+		"desc" : "GAIN 0.2X LEVERAGE PER EVERY 5 COMMANDS PLAYED",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	"10" : {
+		"name" : "PRODIGY",
+		"thumbnail" : load("res://Graphics/UI/advisors/prodigy.png"),
+		"desc" : "30 SHARES.  AMOUNT FALLS BY 1 EVERY TIME A COMMAND IS PLAYED",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	"11" : {
+		"name" : "BANKER",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	"12" : {
+		"name" : "MANAGER",
+		"thumbnail" : load("res://Graphics/UI/advisors/manager.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	"13" : {
+		"name" : "FRAUD",
+		"thumbnail" : load("res://Graphics/UI/advisors/fraud.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	"14" : {
+		"name" : "SNOWMAN",
+		"thumbnail" : load("res://Graphics/UI/advisors/snowman.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	"15" : {
+		"name" : "LIBRARIAN",
+		"thumbnail" : load("res://Graphics/UI/advisors/librarian.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},	
+	
+	
+	"1001" : {
+		"name" : "PARROT",
+		"thumbnail" : load("res://Graphics/UI/advisors/PARROT.png"),
+		"desc" : "",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	"1002" : {
+		"name" : "SCRIBE",
+		"thumbnail" : load("res://Graphics/UI/advisors/SCRIBE.png"),
+		"desc" : "",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	"1003" : {
+		"name" : "DOPER",
+		"thumbnail" : load("res://Graphics/UI/advisors/DOPER.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	"1004" : {
+		"name" : "MAGICIAN",
+		"thumbnail" : load("res://Graphics/UI/advisors/SLOT MACHINE.png"),
+		"desc" : "",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	"1005" : {
+		"name" : "SQUIRE",
+		"thumbnail" : load("res://Graphics/UI/advisors/squire.png"),
+		"desc" : "+1 SHARES EVERY TIME AN ITEM HAS BEEN TRIGGERED",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	
+	
+	
+	
+	
+	
+	
+	"10000" : {
 		"name" : "placeholder",
 		"thumbnail" : load("res://Graphics/UI/skills/snail.png"),
 		"desc" : "null",
 		"price" : 1,
 		"sellprice" : 1,
+		"TYPE" : "PASSIVE",
 		"char_skill" : false
 	},
 }
 
 func signal_passive_0(mainscreen:main, mybutton = null):
-	mainscreen.connect("pre_sell" , mybutton.passive_func)
-
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
 func disconnect_passive_0(mainscreen:main, mybutton = null):
-	mainscreen.disconnect("pre_sell" , mybutton.passive_func)
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
 	
 func passive_item_0(mainscreen:main, mybutton = null):
-	if mybutton.queued_trigger == false:
-		mybutton.queued_trigger = true
-		mainscreen.trigger_next_passive(mybutton)
-	else:
-		mybutton.queued_trigger = false
-		mainscreen.lev_stack *= 2
+#	if mybutton.queued_trigger == false:
+#		mybutton.queued_trigger = true
+#		mainscreen.trigger_next_passive(mybutton)
+#		if mybutton.trait_type == "OBSESSIVE":
+#			mainscreen.trigger_next_passive(mybutton)
+#	else:
+#		mybutton.queued_trigger = false
+		mainscreen.lev_stack *= 1.5
 		#mybutton.animation_player.play("bounce")
 
+func setup_desc_0(mainscreen:main, mybutton = null) -> String:
+	var desc = "1.5x LEVERAGE RATIO ON DAY END"
+	
+	return mainscreen.format_text(desc)
+	
 #FORMAT FOR CONNECTING SIGNALS
 func signal_passive_1(mainscreen:main, mybutton = null):
-	mainscreen.connect("pre_sell" , mybutton.passive_func)
-
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
 func disconnect_passive_1(mainscreen:main, mybutton = null):
-	mainscreen.disconnect("pre_sell" , mybutton.passive_func)
-	print("signal")
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
 	
 func passive_item_1(mainscreen:main, mybutton = null):
-	if mybutton.queued_trigger == false:
-		mybutton.queued_trigger = true
-		mainscreen.trigger_next_passive(mybutton)
-	else:
-		mybutton.queued_trigger = false
+#	if mybutton.queued_trigger == false:
+#		mybutton.queued_trigger = true
+#		mainscreen.trigger_next_passive(mybutton)
+#
+#		if mybutton.trait_type == "OBSESSIVE":
+#			mainscreen.trigger_next_passive(mybutton)
+#	else:
+#		mybutton.queued_trigger = false
 		
 		mainscreen.share_stack += 4
 		
 		#mybutton.animation_player.play("bounce")
+
+func setup_desc_1(mainscreen:main, mybutton = null) -> String:
+	var desc = "+4 SHARES ON DAY END"
 	
+	return mainscreen.format_text(desc)
+		
 
 #FORMAT FOR EDITING VARIABLES
 func signal_passive_2(mainscreen:main, mybutton = null):
 #	if mainscreen.saveload_finished == true:
 #		mainscreen.balance += 1000000
-	mainscreen.connect("skill_use_finished" , mybutton.passive_func)
-	
+	mainscreen.connect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
 
 func disconnect_passive_2(mainscreen:main, mybutton = null):
 #	mainscreen.balance -= 1000000
 #	print("signal")
-	mainscreen.disconnect("skill_use_finished" , mybutton.passive_func)
-	
+	mainscreen.disconnect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
 	
 func passive_item_2(mainscreen:main, mybutton = null):
-	if mybutton.queued_trigger == false:
-		mybutton.queued_trigger = true
-		mainscreen.trigger_next_passive(mybutton)
-	else:
-		mybutton.queued_trigger = false
+#	if mybutton.queued_trigger == false:
+#		mybutton.queued_trigger = true
+#		mainscreen.trigger_next_passive(mybutton)
+#		if mybutton.trait_type == "OBSESSIVE":
+#			mainscreen.trigger_next_passive(mybutton)
+#	else:
+#		mybutton.queued_trigger = false
 
 		mainscreen.new_stock.base_volatility = 0.05
 		mainscreen.temp_tick += 1
@@ -110,32 +312,500 @@ func passive_item_2(mainscreen:main, mybutton = null):
 		
 		mybutton.animation_player.play("bounce")
 
+func setup_desc_2(mainscreen:main, mybutton = null) -> String:
+	var desc = "+5% PRICE ON DAY START"
+	
+	return mainscreen.format_text(desc)
+	
+
+
 
 
 func signal_passive_3(mainscreen:main, mybutton = null):
-	mainscreen.connect("passive_triggered" , mybutton.passive_queue_sell)
-
+	mainscreen.connect("shop_rerolled" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
 func disconnect_passive_3(mainscreen:main, mybutton = null):
-	mainscreen.disconnect("passive_triggered" , mybutton.passive_queue_sell)
-	print("signal")
+	mainscreen.disconnect("shop_rerolled" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
 	
 func passive_item_3(mainscreen:main, mybutton = null):
+	if randi_range(1,5) == 1:
+		mybutton.animation_player.process_mode = 0
+		mainscreen.end_day_shop.reroll_cost = 0
+	else:
+		mybutton.animation_player.process_mode = 4
+
+func setup_desc_3(mainscreen:main, mybutton = null) -> String:
+	var desc = "WHEN REROLLING SHOP, 20% CHANCE FOR REROLL COST TO RESET TO 0"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_4(mainscreen:main, mybutton = null):
+	mainscreen.connect("target_beaten_100" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_4(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("target_beaten_100" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_4(mainscreen:main, mybutton = null):
+	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+		mainscreen.add_new_pill(int(PillsDic.norm_items.keys().pick_random()))
+
+func setup_desc_4(mainscreen:main, mybutton = null) -> String:
+	var desc = "IF TARGET BEATEN BY AT LEAST 100%+, GAIN A RANDOM CONSUMABLE"
+	
+	return mainscreen.format_text(desc)
+	
+
+
+func signal_passive_5(mainscreen:main, mybutton = null):
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	if mainscreen.saveload_finished == true:
+		mainscreen.base_token_reward += 2
+		mainscreen.max_token_interest += 2
+		
+func disconnect_passive_5(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	if mainscreen.saveload_finished == true:
+		mainscreen.base_token_reward -= 2
+		mainscreen.max_token_interest -= 2
+		
+func passive_item_5(mainscreen:main, mybutton = null):
+	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+		mainscreen.add_new_pill(int(PillsDic.norm_items.keys().pick_random()))
+
+func setup_desc_5(mainscreen:main, mybutton = null) -> String:
+	var desc = " +2 DAILY REWARD GOLD, +2 MAX INTEREST"
+	
+	return mainscreen.format_text(desc)
+
+
+func signal_passive_6(mainscreen:main, mybutton = null):
+	mainscreen.connect("price_fall" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_6(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("price_fall" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_6(mainscreen:main, mybutton = null):
+	mainscreen.lev_stack *= 1.2
+	
+func setup_desc_6(mainscreen:main, mybutton = null) -> String:
+	var desc = "1.2X LEVERAGE RATIO EVERY TIME THE PRICE FALLS"
+	
+	return mainscreen.format_text(desc)
+	
+
+func signal_passive_7(mainscreen:main, mybutton = null):
+	mainscreen.connect("drawn_command" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_7(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("drawn_command" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_7(mainscreen:main, mybutton = null):
+	mainscreen.share_stack += 2
+	
+func setup_desc_7(mainscreen:main, mybutton = null) -> String:
+	var desc = "+2 SHARES EVERY TIME A NEW COMMAND IS DRAWN"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_8(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mybutton.stack = 0
+	mainscreen.connect("new_skill_used" , mybutton.passive_queue_sell)
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.connect("consecutive_skill_used" , mybutton.passive_queue_sell_3)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_8(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("new_skill_used" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.disconnect("consecutive_skill_used" , mybutton.passive_queue_sell_3)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_8(mainscreen:main, mybutton = null):
+	mybutton.stack += 1
+
+func passive_item2_8(mainscreen:main, mybutton = null):
+	var x = (1 + (mybutton.stack*0.2))
+	mainscreen.lev_stack *= x
+
+func passive_item3_8(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mybutton.stack = 0
+
+func setup_desc_8(mainscreen:main, mybutton = null) -> String:
+	var xxx
+	if mybutton is MyPassiveButton:
+		xxx = str(1 + (0.2*mybutton.stack)) + "x "
+	else:
+		xxx = "1.0x "
+	
+	var desc = xxx + "LEVERAGE RATIO ON DAY END.\n\nAMOUNT IS INCREASED BY 0.2x PER DIFFERENT COMMAND PLAYED CONSECUTIVELY"
+	
+	return mainscreen.format_text(desc)
 	
 	
-	mainscreen.share_stack += 1
-	mybutton.animation_player.play("bounce")
+	
+
+func signal_passive_9(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mybutton.stack = 0
+	mainscreen.connect("skill_use_finished" , mybutton.passive_queue_sell)
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_9(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("skill_use_finished" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_9(mainscreen:main, mybutton = null):
+	mybutton.stack += 1
+
+func passive_item2_9(mainscreen:main, mybutton = null):
+	var temp : float = mybutton.stack
+	temp /= 5
+	
+	temp = floor(temp) * 0.2
+	
+	var x : float = (1 + temp)
+	
+	mainscreen.lev_stack *= x
+	print("XXXXXXXXXX: ", x)
+	
+func setup_desc_9(mainscreen:main, mybutton = null) -> String:
+	var xxx
+	var temp  : float  = mybutton.stack
+	temp /= 5
+	temp = floor(temp) * 0.2
+	
+	if mybutton is MyPassiveButton:
+		
+		xxx = str(1 + temp) + "x "
+	else:
+		xxx = "1x "
+		
+	var desc =  xxx + "LEVERAGE RATIO ON DAY END.\n\nAMOUNT IS INCREASED BY 0.2x EVERY TIME 5 COMMANDS ARE PLAYED"
+	
+	return mainscreen.format_text(desc)
+
+
+
+
+
+func signal_passive_10(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mybutton.stack = 30
+	mainscreen.connect("skill_use_finished" , mybutton.passive_queue_sell)
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_10(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("skill_use_finished" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell_2)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_10(mainscreen:main, mybutton = null):
+	if mybutton.stack > 0:
+		mybutton.stack -= 1
+
+func passive_item2_10(mainscreen:main, mybutton = null):
+	mainscreen.share_stack += mybutton.stack
+	
+func setup_desc_10(mainscreen:main, mybutton = null) -> String:
+	var xxx
+	
+	if mybutton is MyPassiveButton:
+		xxx = str(mybutton.stack)
+	else:
+		xxx = "30"
+		
+	var desc = "+" + xxx + " SHARES ON DAY END.\n\nAMOUNT DECREASES BY 1 EVERY TIME A COMMANDS IS PLAYED"
+	
+	return mainscreen.format_text(desc)
+
+
+func signal_passive_11(mainscreen:main, mybutton = null):
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_11(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_11(mainscreen:main, mybutton = null):
+	mainscreen.share_stack += mainscreen.tokens
+
+func setup_desc_11(mainscreen:main, mybutton = null) -> String:
+	var xxx = str(mainscreen.tokens)
+	
+	var desc = "+" + xxx + " SHARES ON DAY END.\n\nGAIN AMOUNT EQUALS TO THE OWNED GOLD AMOUNT"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_12(mainscreen:main, mybutton = null):
+	mainscreen.connect("share_changed" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_12(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("share_changed" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_12(mainscreen:main, mybutton = null):
+	mainscreen.lev_stack *= 1.1
+
+func setup_desc_12(mainscreen:main, mybutton = null) -> String:
+	var xxx = str(mainscreen.tokens)
+	
+	var desc = "1.1x LEVERAGE, EVERYTIME THE SHARE AMOUNT CHANGES"
+	
+	return mainscreen.format_text(desc)
+	
+	
+
+func signal_passive_13(mainscreen:main, mybutton = null):
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_13(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_13(mainscreen:main, mybutton = null):
+	var x = (0.5 * floor((100 - mainscreen.current_price)/10))
+	
+	mainscreen.lev_stack *= (1.5 + x)
+
+
+func setup_desc_13(mainscreen:main, mybutton = null) -> String:
+	var x = (0.5 * floor((100 - mainscreen.current_price)/10))
+	
+	var xxx = str(1.5 + x)
+	
+	var desc = xxx + "x LEVERAGE ON DAY END.\n\nGAIN AMOUNT INCREASES BY 0.5x FOR EVERY $10 UNDER $100 OF CURRENT PRICE"
+	
+	return mainscreen.format_text(desc)
+	
+		
+		
+		
+		
+func signal_passive_14(mainscreen:main, mybutton = null):
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_14(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_14(mainscreen:main, mybutton = null):
+	var x = floor(mainscreen.current_price/50) * 5
+	
+	mainscreen.share_stack += x
+
+
+func setup_desc_14(mainscreen:main, mybutton = null) -> String:
+	var x = floor(mainscreen.current_price/50) * 5
+	
+	var xxx = str(x)
+	
+	var desc = "+" + xxx + " SHARES ON DAY END.\n\nGAIN AMOUNT INCREASES BY 5 FOR EVERY $50 OF CURRENT PRICE"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_15(mainscreen:main, mybutton = null):
+	mainscreen.connect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_15(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_15(mainscreen:main, mybutton = null):
+	var x : float = mainscreen.full_deck.size()
+	x /= 100
+	
+	
+	mainscreen.new_stock.base_volatility = x
+	mainscreen.temp_tick += 1
+
+	mainscreen.new_stock.check_data(1, 9)
+	mainscreen.new_day_for(1)
+
+func setup_desc_15(mainscreen:main, mybutton = null) -> String:
+	var x = mainscreen.full_deck.size()
+	
+	var xxx = str(x)
+	
+	
+	var desc = "+" + xxx + "% PRICE ON DAY START.\n\nGAIN AMOUNT INCREASES BY 1% FOR EVERY COMMAND IN FULL DECK"
+	
+	return mainscreen.format_text(desc)
+
+
+
+
+
+
+func signal_passive_1001(mainscreen:main, mybutton = null):
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_1001(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_1001(mainscreen:main, mybutton = null):
+	var num = randi_range(1, mainscreen.all_skill_buttons.size()-1)
+	var total_cost = 0
+
+	var target = mainscreen.all_skill_buttons[num]
+	total_cost = ItemDic.norm_items[str(target.myindex)]["cost"]
+
+	
+	mainscreen.temp_tick += total_cost
+	
+	target._on_pressed()
+
+func setup_desc_1001(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "AT DAY END, TRIGGER ONE RANDOM COMMAND IN HAND"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_1002(mainscreen:main, mybutton = null):
+	mainscreen.connect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_1002(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("new_day_started_complete" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_1002(mainscreen:main, mybutton = null):
+	mainscreen.dup_next_skill = true
+
+func setup_desc_1002(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "DUPLICATE THE FIRST PLAYED COMMAND EVERY DAY"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_1003(mainscreen:main, mybutton = null):
+	mainscreen.connect("pill_used" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_1003(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pill_used" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_1003(mainscreen:main, mybutton = null):
+	if mainscreen.shop_loaded == false:
+		mainscreen.lev_stack *= 1.5
+
+func setup_desc_1003(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "x1.5 LEVERAGE EVERY TIME A CONSUMABLE IS USED"
+	
+	return mainscreen.format_text(desc)
+
+
+func signal_passive_1004(mainscreen:main, mybutton = null):
+	mainscreen.connect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_1004(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("pre_sell" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_1004(mainscreen:main, mybutton = null):
+	if mainscreen.shop_loaded == false:
+		mainscreen.share_stack += 77
+
+func setup_desc_1004(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "+77 SHARES ON DAY END, IF PRICE IS BETWEEN $70 TO $80"
+	
+	return mainscreen.format_text(desc)
+
+func signal_passive_1005(mainscreen:main, mybutton = null):
+	mainscreen.connect("passive_triggered" , mybutton.passive_queue_sell)
+	mainscreen.connect("day_over" , mybutton.trait_progress)
+	
+func disconnect_passive_1005(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("passive_triggered" , mybutton.passive_queue_sell)
+	mainscreen.disconnect("day_over" , mybutton.trait_progress)
+	
+func passive_item_1005(mainscreen:main, mybutton = null):
+	
+	if mainscreen.shop_loaded == false:
+		mainscreen.share_stack += 1
+		mybutton.animation_player.process_mode = 0
+	else:
+		mybutton.animation_player.process_mode = 4
 		
 
+func setup_desc_1005(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "+1 SHARE EVERY TIME AN ADVISOR HAS BEEN TRIGGERED"
+	
+	return mainscreen.format_text(desc)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 #NULL SLOT FOR WHEN NO ITEMS ARE POSSIBLE TO APPEAR IN SHOP
-func signal_passive_1000(mainscreen:main, mybutton = null):
+func signal_passive_10000(mainscreen:main, mybutton = null):
 	pass
 
-func disconnect_passive_1000(mainscreen:main, mybutton = null):
+func disconnect_passive_10000(mainscreen:main, mybutton = null):
 	pass
 	
-func passive_item_1000(mainscreen:main, mybutton = null):
+func passive_item_10000(mainscreen:main, mybutton = null):
 	pass
 	
+func setup_desc_10000(mainscreen:main, mybutton = null) -> String:
+	var desc = "+5% [color=Royalblue]PRICE[/color] EVERY TIME A COMMAND IS PLAYED"
 	
+	return "null"	
 
 

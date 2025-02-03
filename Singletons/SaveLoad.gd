@@ -292,6 +292,16 @@ class_name SaveLoader
 @export var passive_slot : int
 @export var passive_data : Dictionary
 
+
+#PERK AND PILL
+
+@export var all_perk_indexes : Array
+@export var max_perk : int
+@export var all_pill_indexes : Array
+@export var max_pill : int
+@export var perk_cd : int
+@export var next_perk_cd : int
+
 #STOCK CHOICE
 @export var div_min : int
 @export var div_max : int
@@ -306,7 +316,11 @@ class_name SaveLoader
 @export var share_stack : int
 @export var tokens: int
 @export var base_token_reward : int
-
+@export var base_lev_stack : float
+@export var base_share_stack : int
+@export var last_used_skill : int
+@export var start_reroll_cost : int
+@export var rare_reroll_cost : int
 #TUTORIAL
 
 @export var buy_sell_tutorial_done = false

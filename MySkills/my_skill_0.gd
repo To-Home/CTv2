@@ -25,6 +25,7 @@ var stack = 0:
 
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
+
 @onready var animation_player = $AnimationPlayer
 
 @onready var tooltip_name = $SkillTooltip/TooltipName
@@ -44,6 +45,9 @@ func setup_button():
 func _on_pressed():
 	if myindex != null and cooldown_progress_bar.visible == false:
 		
+		
+		
+		
 		mainscreen.disable_all_skill()
 		
 		if ItemDic.norm_items[str(myindex)]["is_trigger"] == false:
@@ -62,14 +66,10 @@ func _on_pressed():
 			cooldown_progress_bar.value = cooldown_progress_bar.max_value
 			cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
 			cooldown_progress_bar.visible = true
-			
-			
-		
+
 		
 		var c = Callable(ItemDic, "active_item_" + str(myindex))
 		c.call(mainscreen, self)
-		
-		
 		
 		
 		trigger_time_display.text = "[center]" + str(remaining_trigger_time)
@@ -177,7 +177,7 @@ func _on_mouse_entered():
 			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
 			
-			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
 			skill_tooltip.size.y = desc_tooltip_frame.size.y + 105
 			skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
 			#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
@@ -286,8 +286,3 @@ func _on_info_button_pressed():
 	grey_block.visible = true
 
 
-func _on_skill_shine_visibility_changed():
-	if skill_shine.visible == true:
-		use_button.text = "DEACTIVATE"
-	else:
-		use_button.text = "ACTIVATE"
