@@ -90,7 +90,7 @@ texture_margin_bottom = 3.0
 custom_minimum_size = Vector2(80, 80)
 offset_right = 80.0
 offset_bottom = 80.0
-pivot_offset = Vector2(0, 80)
+pivot_offset = Vector2(40, 40)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
 script = ExtResource("2_ks1l8")
@@ -380,9 +380,13 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
 
+[node name="DragCheckTimer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_use_button_pressed"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
 [connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="pressed" from="InteractButton/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="timeout" from="DragCheckTimer" to="." method="_on_drag_check_timer_timeout"]

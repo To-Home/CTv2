@@ -180,6 +180,95 @@ var norm_items : Dictionary = {
 		"modify" :0
 	},	
 	
+	"101" : {
+		"name" : "+1%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/101.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :1
+	},	
+	
+	"102" : {
+		"name" : "+2%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/102.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :2
+	},	
+	
+	"103" : {
+		"name" : "+3%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/103.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :3
+	},	
+	
+	"111" : {
+		"name" : "-1%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/111.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-1
+	},	
+	
+	"112" : {
+		"name" : "-2%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/112.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-2
+	},	
+	
+	"113" : {
+		"name" : "-3%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/113.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-3
+	},	
 	
 	
 	"1001" : {
@@ -480,6 +569,84 @@ func setup_desc_22(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 
+
+
+func active_item_101(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0.01
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(101)]["cost"], ItemDic.norm_items[str(101)]["cost_dir"])
+	
+
+
+
+func setup_desc_101(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE +1%"
+	
+	return mainscreen.format_text(desc)
+
+func active_item_102(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0.02
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(102)]["cost"], ItemDic.norm_items[str(102)]["cost_dir"])
+
+	
+
+func setup_desc_102(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE +2%"
+	
+	return mainscreen.format_text(desc)
+	
+func active_item_103(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0.03
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(103)]["cost"], ItemDic.norm_items[str(103)]["cost_dir"])
+
+
+func setup_desc_103(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE +3%"
+	
+	return mainscreen.format_text(desc)
+	
+
+
+func active_item_111(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = -0.01
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(111)]["cost"], ItemDic.norm_items[str(111)]["cost_dir"])
+
+
+func setup_desc_111(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE -1%"
+	
+	return mainscreen.format_text(desc)
+
+func active_item_112(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = -0.02
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(112)]["cost"], ItemDic.norm_items[str(112)]["cost_dir"])
+
+
+func setup_desc_112(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE -2%"
+	
+	return mainscreen.format_text(desc)
+	
+func active_item_113(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = -0.03
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(113)]["cost"], ItemDic.norm_items[str(113)]["cost_dir"])
+
+
+func setup_desc_113(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE -3%"
+	
+	return mainscreen.format_text(desc)
 
 
 func active_item_1001(mainscreen:main, mybutton = null):

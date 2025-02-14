@@ -5526,6 +5526,7 @@ theme = ExtResource("15_n4605")
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 30
 text = "START"
+metadata/_edit_use_anchors_ = true
 
 [node name="EndDayButton" type="Button" parent="TradeScreen/play_stop"]
 visible = false
@@ -5562,6 +5563,48 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_atjdc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5pgvg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mrxrp")
+
+[node name="EndTurnButtons" type="Control" parent="TradeScreen/play_stop"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BuyTurnButton" type="Button" parent="TradeScreen/play_stop/EndTurnButtons"]
+layout_mode = 0
+offset_left = -553.0
+offset_right = -395.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
+theme_override_font_sizes/font_size = 30
+text = "BUY"
+
+[node name="SkipTurnButton" type="Button" parent="TradeScreen/play_stop/EndTurnButtons"]
+layout_mode = 0
+offset_left = -389.0
+offset_right = -231.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.72549, 0.72549, 0.72549, 1)
+theme_override_font_sizes/font_size = 30
+text = "PASS"
+
+[node name="SellTurnButton" type="Button" parent="TradeScreen/play_stop/EndTurnButtons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.125
+anchor_right = 4.125
+offset_left = -389.0
+offset_right = -231.0
+offset_bottom = 50.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.989496, 0.105254, 0.0892562, 1)
+theme_override_font_sizes/font_size = 30
+text = "SELL"
 
 [node name="Calendar" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -5907,6 +5950,7 @@ mouse_filter = 2
 texture = ExtResource("44_8u8b2")
 
 [node name="DrawLine" type="Control" parent="TradeScreen/ChartPanel" node_paths=PackedStringArray("main_screen")]
+visible = false
 anchors_preset = 0
 offset_left = -653.0
 offset_top = 178.0
@@ -6905,8 +6949,10 @@ default_color = Color(0.521569, 1, 0.698039, 0.619608)
 [node name="MySkills" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -3.0
+offset_top = -93.0
+offset_right = 37.0
+offset_bottom = -53.0
 metadata/_edit_use_anchors_ = true
 
 [node name="MySkill0" parent="TradeScreen/MySkills" instance=ExtResource("133_jrokp")]
@@ -6928,31 +6974,49 @@ offset_bottom = 639.0
 pivot_offset = Vector2(80, 80)
 size_flags_stretch_ratio = 7.62
 
-[node name="ActiveMySkills" type="HBoxContainer" parent="TradeScreen/MySkills"]
+[node name="AllSkillsBox" type="HBoxContainer" parent="TradeScreen/MySkills"]
 layout_mode = 0
-offset_left = 178.0
-offset_top = 559.0
-offset_right = 578.0
-offset_bottom = 639.0
+offset_left = 172.0
+offset_top = 660.0
+offset_right = 816.0
+offset_bottom = 740.0
+theme_override_constants/separation = 20
+
+[node name="QueuedSkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
+layout_mode = 2
 theme_override_constants/separation = 0
-metadata/_edit_use_anchors_ = true
 
-[node name="MySkill1" parent="TradeScreen/MySkills/ActiveMySkills" instance=ExtResource("133_jrokp")]
+[node name="ActiveMySkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
+modulate = Color(0.670588, 0.670588, 0.670588, 1)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MySkill1" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
 layout_mode = 2
 
-[node name="MySkill2" parent="TradeScreen/MySkills/ActiveMySkills" instance=ExtResource("133_jrokp")]
+[node name="MySkill2" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
 layout_mode = 2
 
-[node name="MySkill3" parent="TradeScreen/MySkills/ActiveMySkills" instance=ExtResource("133_jrokp")]
+[node name="MySkill3" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
 layout_mode = 2
 
-[node name="MySkill4" parent="TradeScreen/MySkills/ActiveMySkills" instance=ExtResource("133_jrokp")]
+[node name="MySkill4" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
 layout_mode = 2
 
-[node name="MySkill5" parent="TradeScreen/MySkills/ActiveMySkills" instance=ExtResource("133_jrokp")]
+[node name="MySkill5" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
+layout_mode = 2
+
+[node name="MySkill6" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
+layout_mode = 2
+
+[node name="MySkill7" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
+layout_mode = 2
+
+[node name="MySkill8" parent="TradeScreen/MySkills/AllSkillsBox/ActiveMySkills" instance=ExtResource("133_jrokp")]
 layout_mode = 2
 
 [node name="PassiveMySkills" type="HBoxContainer" parent="TradeScreen/MySkills"]
+visible = false
 layout_mode = 0
 offset_left = 740.0
 offset_top = 559.0
@@ -6973,6 +7037,35 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MyPassive4" parent="TradeScreen/MySkills/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="PassiveMySkills2" type="HBoxContainer" parent="TradeScreen/MySkills"]
+visible = false
+layout_mode = 0
+offset_left = 740.0
+offset_top = 559.0
+offset_right = 1140.0
+offset_bottom = 639.0
+theme_override_constants/separation = 0
+
+[node name="Button" type="Button" parent="TradeScreen/MySkills/PassiveMySkills2"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="TradeScreen/MySkills/PassiveMySkills2"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="TradeScreen/MySkills/PassiveMySkills2"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="TradeScreen/MySkills/PassiveMySkills2"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="TradeScreen/MySkills/PassiveMySkills2"]
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 
 [node name="ActiveModuleCount" type="RichTextLabel" parent="TradeScreen/MySkills"]
@@ -6999,6 +7092,7 @@ bbcode_enabled = true
 text = "[left]OPEN ACTIVE MODULE INFO"
 
 [node name="PassiveModuleCount" type="RichTextLabel" parent="TradeScreen/MySkills"]
+visible = false
 layout_mode = 0
 offset_left = 785.0
 offset_top = 644.0
@@ -7012,9 +7106,9 @@ text = "[right]ADVISOR SLOTS:  0/5"
 self_modulate = Color(0.0392157, 1, 1, 1)
 layout_mode = 0
 offset_left = 99.0
-offset_top = 607.0
+offset_top = 711.0
 offset_right = 129.0
-offset_bottom = 638.0
+offset_bottom = 742.0
 disabled = true
 text = "o"
 
@@ -7022,9 +7116,9 @@ text = "o"
 modulate = Color(1, 0.321569, 0.278431, 1)
 layout_mode = 0
 offset_left = 133.0
-offset_top = 606.0
+offset_top = 710.0
 offset_right = 163.0
-offset_bottom = 637.0
+offset_bottom = 741.0
 disabled = true
 text = "x"
 
@@ -7053,9 +7147,9 @@ texture = SubResource("PlaceholderTexture2D_18w3n")
 self_modulate = Color(0.0392157, 1, 1, 1)
 layout_mode = 0
 offset_left = 98.0
-offset_top = 559.0
+offset_top = 663.0
 offset_right = 163.0
-offset_bottom = 600.0
+offset_bottom = 704.0
 text = "full"
 
 [node name="AllCardsDisplay" type="ColorRect" parent="TradeScreen/MySkills/AllCardsButton"]
@@ -7083,9 +7177,9 @@ texture = SubResource("CompressedTexture2D_8ntpp")
 layout_mode = 3
 anchors_preset = 0
 offset_left = 3.0
-offset_top = 162.0
+offset_top = 254.0
 offset_right = 43.0
-offset_bottom = 202.0
+offset_bottom = 294.0
 mouse_filter = 2
 
 [node name="FrameBone" type="TextureRect" parent="TradeScreen/MySkills/Control"]
@@ -7113,6 +7207,7 @@ bbcode_enabled = true
 text = "ACTIVE MODULES"
 
 [node name="FrameBone2" type="TextureRect" parent="TradeScreen/MySkills/Control"]
+visible = false
 layout_mode = 0
 offset_left = 737.0
 offset_top = 361.0
@@ -7134,7 +7229,34 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.556863, 1, 0.396078, 1)
 theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
-text = "ADVISORS"
+text = "QUEUED TICKS"
+
+[node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 849.0
+offset_top = 662.0
+offset_right = 956.0
+offset_bottom = 699.0
+text = "BUY"
+
+[node name="SellQueuedButton" type="Button" parent="TradeScreen/MySkills"]
+visible = false
+modulate = Color(0.788242, 0.0425852, 0.0415132, 1)
+layout_mode = 0
+offset_left = 849.0
+offset_top = 662.0
+offset_right = 956.0
+offset_bottom = 699.0
+text = "SELL (3)"
+
+[node name="DiscardQueuedButton" type="Button" parent="TradeScreen/MySkills"]
+layout_mode = 0
+offset_left = 849.0
+offset_top = 702.0
+offset_right = 956.0
+offset_bottom = 739.0
+text = "DISCARD (3)"
 
 [node name="DebtScreen" type="Control" parent="TradeScreen"]
 visible = false
@@ -8098,23 +8220,25 @@ gradient = SubResource("Gradient_860ku")
 
 [node name="PriceVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 anchors_preset = 0
-offset_left = 95.0
-offset_top = 396.0
-offset_right = 135.0
-offset_bottom = 436.0
+offset_left = 93.0
+offset_top = 386.0
+offset_right = 133.0
+offset_bottom = 426.0
 mouse_filter = 2
 
 [node name="PriceVarFrame" parent="TradeScreen/Control/AssetVars/PriceVar" instance=ExtResource("149_ydcmc")]
 layout_mode = 0
+offset_right = 345.0
+offset_bottom = 40.0
 
 [node name="PriceTagFrame" type="Panel" parent="TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame"]
 self_modulate = Color(0.109804, 0.101961, 0.25098, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 10.0
-offset_top = 14.0
-offset_right = 96.0
-offset_bottom = 51.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 92.0
+offset_bottom = 35.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
@@ -8122,9 +8246,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 clip_contents = false
 layout_mode = 0
 offset_left = 8.0
-offset_top = 6.0
+offset_top = 4.0
 offset_right = 158.0
-offset_bottom = 49.0
+offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.435294, 0.611765, 0.996078, 0.552941)
@@ -8135,89 +8259,40 @@ text = "PRICE"
 [node name="PriceVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame"]
 clip_contents = false
 layout_mode = 0
-offset_left = 2.0
-offset_top = 19.0
-offset_right = 255.0
-offset_bottom = 68.0
+offset_left = 83.0
+offset_top = 9.0
+offset_right = 336.0
+offset_bottom = 58.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.564706, 0.705882, 0.996078, 0.87451)
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
-text = "[right]$100,909"
-
-[node name="LevVar" type="Control" parent="TradeScreen/Control/AssetVars"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 374.0
-offset_top = 396.0
-offset_right = 414.0
-offset_bottom = 436.0
-mouse_filter = 2
-
-[node name="LevVarFrame" parent="TradeScreen/Control/AssetVars/LevVar" instance=ExtResource("149_ydcmc")]
-self_modulate = Color(0.403922, 0.258824, 0, 1)
-layout_mode = 0
-
-[node name="LevVarTag" type="Panel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
-self_modulate = Color(0.356863, 0.152941, 0.00392157, 1)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 8.0
-offset_top = 14.0
-offset_right = 133.0
-offset_bottom = 51.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
-
-[node name="LevTagText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame/LevVarTag"]
-clip_contents = false
-layout_mode = 0
-offset_left = 8.0
-offset_top = 6.0
-offset_right = 158.0
-offset_bottom = 49.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.996078, 0.623529, 0.415686, 0.454902)
 theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
-text = "LEVERAGE"
-
-[node name="LevVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
-clip_contents = false
-layout_mode = 0
-offset_top = 18.0
-offset_right = 253.0
-offset_bottom = 67.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.997988, 0.720286, 0.571475, 0.807843)
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
-text = "[right]x109.3"
+text = "[right]$100,909"
 
 [node name="ShareVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 652.0
-offset_top = 396.0
-offset_right = 692.0
-offset_bottom = 436.0
+offset_left = 93.0
+offset_top = 436.0
+offset_right = 133.0
+offset_bottom = 476.0
 mouse_filter = 2
 
 [node name="ShareVarFrame" parent="TradeScreen/Control/AssetVars/ShareVar" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0.2, 0.380392, 0.337255, 1)
 layout_mode = 0
+offset_right = 345.0
+offset_bottom = 40.0
 
 [node name="ShareTagFrame" type="Panel" parent="TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame"]
 self_modulate = Color(0.109547, 0.227662, 0.198744, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 10.0
-offset_top = 14.0
-offset_right = 96.0
-offset_bottom = 51.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 92.0
+offset_bottom = 35.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
@@ -8225,9 +8300,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 clip_contents = false
 layout_mode = 0
 offset_left = 1.0
-offset_top = 7.0
+offset_top = 4.0
 offset_right = 151.0
-offset_bottom = 50.0
+offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.561788, 0.820473, 0.750929, 0.47451)
@@ -8238,23 +8313,135 @@ text = "SHARES"
 [node name="ShareVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame"]
 clip_contents = false
 layout_mode = 0
-offset_left = 2.0
-offset_top = 19.0
-offset_right = 255.0
-offset_bottom = 68.0
+offset_left = 85.0
+offset_top = 8.0
+offset_right = 338.0
+offset_bottom = 57.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.560784, 0.819608, 0.74902, 0.819608)
-theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
 text = "[right]190,131"
 
-[node name="TickCounter" type="Control" parent="TradeScreen"]
+[node name="LevVar" type="Control" parent="TradeScreen/Control/AssetVars"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 610.0
+offset_left = 470.0
+offset_top = 386.0
+offset_right = 510.0
+offset_bottom = 426.0
+mouse_filter = 2
+
+[node name="LevVarFrame" parent="TradeScreen/Control/AssetVars/LevVar" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.403922, 0.258824, 0, 1)
+layout_mode = 0
+offset_right = 436.0
+offset_bottom = 90.0
+
+[node name="LevVarTag" type="Panel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
+self_modulate = Color(0.356863, 0.152941, 0.00392157, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 181.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
+
+[node name="LevTagText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame/LevVarTag"]
+clip_contents = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 199.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.996078, 0.623529, 0.415686, 0.454902)
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "TOTAL ASSETS"
+
+[node name="LevVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/LevVar/LevVarFrame"]
+clip_contents = false
+layout_mode = 0
+offset_left = 170.0
+offset_top = 14.0
+offset_right = 423.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.997988, 0.720286, 0.571475, 0.807843)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[right]$819,000
+(+5.4%)"
+
+[node name="TotalAssetsVar" type="Control" parent="TradeScreen/Control/AssetVars"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 470.0
+offset_top = 386.0
+offset_right = 510.0
+offset_bottom = 426.0
+mouse_filter = 2
+
+[node name="TotalAssetsFrame" parent="TradeScreen/Control/AssetVars/TotalAssetsVar" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.403922, 0.258824, 0, 1)
+layout_mode = 0
+offset_right = 436.0
+offset_bottom = 90.0
+
+[node name="TotalAssetsTag" type="Panel" parent="TradeScreen/Control/AssetVars/TotalAssetsVar/TotalAssetsFrame"]
+self_modulate = Color(0.356863, 0.152941, 0.00392157, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 181.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
+
+[node name="TotalAssetsTagText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/TotalAssetsVar/TotalAssetsFrame/TotalAssetsTag"]
+clip_contents = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 199.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.996078, 0.623529, 0.415686, 0.454902)
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "TOTAL ASSETS"
+
+[node name="TotalAssetsText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/TotalAssetsVar/TotalAssetsFrame"]
+clip_contents = false
+layout_mode = 0
+offset_left = 170.0
+offset_top = 14.0
+offset_right = 423.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.997988, 0.720286, 0.571475, 0.807843)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[right]$819,000
+(+5.4%)"
+
+[node name="TickCounter" type="Control" parent="TradeScreen"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 999.0
 offset_top = 557.0
-offset_right = 650.0
+offset_right = 1039.0
 offset_bottom = 597.0
 mouse_filter = 2
 
@@ -8266,7 +8453,7 @@ offset_bottom = 62.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
-text = "[center]SELL ALL IN"
+text = "[center]DAY END IN"
 
 [node name="Control" type="Control" parent="TradeScreen/TickCounter"]
 anchors_preset = 0
@@ -8278,12 +8465,15 @@ mouse_filter = 2
 
 [node name="RemainingTickText" parent="TradeScreen/TickCounter/Control" instance=ExtResource("29_kjsqc")]
 layout_mode = 0
+offset_left = 11.0
+offset_right = 435.0
 offset_bottom = 111.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 60
-text = "05"
+text = "3 SELLS"
 
 [node name="Control2" type="Control" parent="TradeScreen/TickCounter"]
+visible = false
 anchors_preset = 0
 offset_left = 59.0
 offset_top = 8.0
@@ -8296,7 +8486,7 @@ layout_mode = 0
 offset_bottom = 111.0
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 60
-text = "⧗"
+text = ""
 
 [node name="TodayStatus" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -8382,57 +8572,59 @@ bbcode_enabled = true
 text = "[right]30/30"
 
 [node name="DayBox2" type="Panel" parent="TradeScreen/TodayStatus"]
-self_modulate = Color(0.54902, 0.137255, 0, 0.572549)
+self_modulate = Color(0, 0, 0, 0.282353)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = -8.0
-offset_top = 52.0
-offset_right = 204.0
-offset_bottom = 93.0
+offset_left = -872.0
+offset_top = 189.0
+offset_right = -519.0
+offset_bottom = 221.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
 [node name="DayTagBox" type="Panel" parent="TradeScreen/TodayStatus/DayBox2"]
-self_modulate = Color(0.411765, 0, 0.00392157, 0.396078)
+self_modulate = Color(0, 0, 0, 0.494118)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 3.0
-offset_top = 4.0
-offset_right = 80.0
-offset_bottom = 36.0
+offset_top = 3.0
+offset_right = 182.0
+offset_bottom = 30.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
 
 [node name="DayTag" type="RichTextLabel" parent="TradeScreen/TodayStatus/DayBox2/DayTagBox"]
+self_modulate = Color(1, 1, 1, 0.560784)
 clip_contents = false
 layout_mode = 0
 offset_left = 3.0
-offset_top = 5.0
+offset_top = 3.0
 offset_right = 369.0
-offset_bottom = 54.0
+offset_bottom = 52.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.984314, 0.537255, 0.494118, 0.823529)
-theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
-text = "PERKS"
+text = "INTRINSIC VALUE"
 
 [node name="DayText" type="RichTextLabel" parent="TradeScreen/TodayStatus/DayBox2"]
-visible = false
+self_modulate = Color(1, 1, 1, 0.623529)
 clip_contents = false
 layout_mode = 0
-offset_left = 53.0
-offset_top = 6.0
-offset_right = 203.0
-offset_bottom = 49.0
+offset_left = 198.0
+offset_top = 5.0
+offset_right = 348.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(1, 0.54902, 0.486275, 0.823529)
-theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
-text = "[right]30/30"
+text = "[right]$100"
 
 [node name="Control" type="Control" parent="TradeScreen/TodayStatus"]
+visible = false
 layout_mode = 2
 anchors_preset = 0
 offset_left = 101.0
@@ -8445,6 +8637,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="Control2" type="Control" parent="TradeScreen/TodayStatus"]
+visible = false
 layout_mode = 2
 anchors_preset = 0
 offset_left = 135.0
@@ -8457,6 +8650,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="Control3" type="Control" parent="TradeScreen/TodayStatus"]
+visible = false
 custom_minimum_size = Vector2(33.53, 0)
 layout_mode = 2
 anchors_preset = 0
@@ -9764,6 +9958,9 @@ one_shot = true
 [connection signal="pressed" from="TradeScreen/MySkills/RemainingCardsButton" to="." method="_on_remaining_cards_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/DiscardCardsButton" to="." method="_on_discard_cards_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/AllCardsButton" to="." method="_on_all_cards_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/BuyQueuedButton" to="." method="_on_buy_queued_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/SellQueuedButton" to="." method="_on_sell_queued_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/DiscardQueuedButton" to="." method="_on_discard_queued_button_pressed"]
 [connection signal="pressed" from="TradeScreen/DebtScreen/DebtProceed" to="." method="_on_debt_proceed_pressed"]
 [connection signal="pressed" from="TradeScreen/DebtScreen/DebtProceedCenter" to="." method="_on_debt_proceed_pressed"]
 [connection signal="pressed" from="TradeScreen/DebtScreen/DebtCancel" to="." method="_on_debt_cancel_pressed"]

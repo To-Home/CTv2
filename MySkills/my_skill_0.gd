@@ -6,7 +6,10 @@ class_name MySkillButton
 @onready var skill_thumbnail = $SkillThumbnail
 
 
-var mainscreen : main
+var mainscreen : main:
+	set(value):
+		mainscreen = value
+		myparent = get_parent()
 
 
 var myindex
@@ -42,38 +45,11 @@ func setup_button():
 		
 		
 
-func _on_pressed():
+func _on_pressed_gen_chart():
 	if myindex != null and cooldown_progress_bar.visible == false:
-		
-		
-		
-		
-		mainscreen.disable_all_skill()
-		
-		if ItemDic.norm_items[str(myindex)]["is_trigger"] == false:
-			
-			cooldown_progress_bar.value = cooldown_progress_bar.max_value
-			cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
-			cooldown_progress_bar.visible = true
-		
-		elif remaining_trigger_time == 0:
-			remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
-			skill_shine.visible = true
-			
-		else:
-			remaining_trigger_time = 0
-			skill_shine.visible = false
-			cooldown_progress_bar.value = cooldown_progress_bar.max_value
-			cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
-			cooldown_progress_bar.visible = true
-
 		
 		var c = Callable(ItemDic, "active_item_" + str(myindex))
 		c.call(mainscreen, self)
-		
-		
-		trigger_time_display.text = "[center]" + str(remaining_trigger_time)
-		
 		
 		
 	else:
@@ -184,17 +160,18 @@ func _on_mouse_entered():
 			
 
 func _on_mouse_exited():
-	if interact_button.visible == false:
-		var tween = self.create_tween()
-		tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+	if is_dragging == false:
+		if interact_button.visible == false:
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+			
+			self.z_index = 0
+			
+			skill_tooltip.visible = false
+			
+			grey_block.visible = true
 		
-		self.z_index = 0
-		
-		skill_tooltip.visible = false
-		
-		grey_block.visible = true
-	
-	mouse_inside = false
+		mouse_inside = false
 
 var mouse_inside = false
 
@@ -203,29 +180,58 @@ var mouse_inside = false
 @onready var grey_block = $GreyBlock
 
 @onready var interact_button = $InteractButton
+@onready var drag_check_timer = $DragCheckTimer
 
 
 func _input(event):
 	if myindex != null:
-		if event.is_action_pressed("right_click") and mouse_inside == true:
-			var x = load("res://EndReports/item_info_popup.tscn")
-			var desc = x.instantiate()
-			
-			
-			desc.is_shop_popup = false
-			
-			mainscreen.inven_info_holder.add_child(desc)
-			
-			
-			desc.mainscreen = self.mainscreen
-			desc.item_index = myindex
 
-			desc.connected_button = self
-			
+#		if event.is_action_pressed("right_click") and mouse_inside == true:
+#			var x = load("res://EndReports/item_info_popup.tscn")
+#			var desc = x.instantiate()
+#
+#
+#			desc.is_shop_popup = false
+#
+#			mainscreen.inven_info_holder.add_child(desc)
+#
+#
+#			desc.mainscreen = self.mainscreen
+#			desc.item_index = myindex
+#
+#			desc.connected_button = self
+#
+#			if is_dragging == false:
+		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
+			is_pressed = true
+			drag_check_timer.start(0.15)
 		
 		if event.is_action_released("left_click"):
-			if mouse_inside == true:
+			is_pressed = false
 				#interact_button.visible = true
+			if is_dragging == true:
+				myparent
+				var numb = -1
+				var reorder = 0
+				
+				for x in myparent.get_child_count():
+					numb += 1
+					
+					var sib = myparent.get_child(numb)
+					
+					if get_global_mouse_position().x > sib.global_position.x + 40:
+						reorder = sib.get_index() + 1
+					
+					
+					
+				self.reparent(myparent)
+				myparent.move_child(self, reorder)
+				is_dragging = false
+				set_physics_process(false)
+				drag_check_timer.stop()
+				_on_mouse_exited()
+				
+			if mouse_inside == true:
 				pass
 				
 				
@@ -238,25 +244,43 @@ func _input(event):
 				
 				grey_block.visible = true
 				interact_button.visible = false
+			
 
-
-
+			
+			
+func _physics_process(delta):
+	if is_dragging == true:
+		self.global_position.x = lerp(self.global_position.x, get_global_mouse_position().x - 40, 0.6)
+		self.global_position.y = lerp(self.global_position.y, get_global_mouse_position().y - 40, 0.6)
+		#rotation = self.global_position.angle_to_point(get_global_mouse_position())
+		lerp_angle(rotation, self.global_position.angle_to_point(get_global_mouse_position()), 10)
+		
+var is_dragging = false
+var myparent
 
 func _on_use_button_pressed():
-	skill_tooltip.visible = false
-	interact_button.visible = false
-	_on_mouse_exited()
-	
-	_on_pressed()
-	
-	interact_button.visible = false
-	var tween = self.create_tween()
-	tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-	
-	self.z_index = 0
-	
-	grey_block.visible = true
-
+	print("PRESSED")
+	if myindex != null:
+		if is_queued == false:
+			mainscreen.add_queued_skill(self)
+		else:
+			mainscreen.remove_queued_skill(self)
+		
+		_on_mouse_exited()
+#	skill_tooltip.visible = false
+#	interact_button.visible = false
+#	_on_mouse_exited()
+#
+#	_on_pressed()
+#
+#	interact_button.visible = false
+#	var tween = self.create_tween()
+#	tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+#
+#	self.z_index = 0
+#
+#	grey_block.visible = true
+#
 
 
 func _on_info_button_pressed():
@@ -285,4 +309,15 @@ func _on_info_button_pressed():
 	
 	grey_block.visible = true
 
+var is_pressed = false
 
+
+func _on_drag_check_timer_timeout():
+	if is_pressed == true:
+		is_dragging = true
+		self.reparent(mainscreen.my_skills)
+		print("DRAGGING")
+		set_physics_process(true)
+
+
+var is_queued = false
