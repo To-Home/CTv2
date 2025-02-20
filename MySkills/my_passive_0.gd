@@ -10,55 +10,10 @@ var mainscreen : main
 var stack = 1
 var sellprice
 
-var base_trait_needed_day = 3
-var trait_needed_day = base_trait_needed_day:
-	set(value):
-		trait_needed_day = value
-		if mainscreen.saveload_finished == true:
-			if trait_needed_day < 1 and trait_type == "NONE":
-				trait_type = trait_dic.keys().pick_random()
-				
-				if trait_type == "STABLE":
-					mainscreen.base_share_stack += 30
-				elif trait_type == "RISK-TAKER":
-					mainscreen.base_lev_stack *= 2
-				elif trait_type == "LOYAL":
-					mainscreen.passive_slot += 1
-				elif trait_type == "ECONOMIC":
-					mainscreen.base_token_reward += 3
-				elif trait_type == "OBSESSIVE":
-					pass
-				skill_shine.visible = true
 
-		elif trait_type != "NONE":
-			skill_shine.visible = true
-			
-			
 @onready var traitsfx = $traitsfx
 		
-var trait_type = "NONE":
-	set(value):
-		trait_type = value
-		if mainscreen.saveload_finished == false:
-			if trait_needed_day < 1 and trait_type == "NONE":
-				if trait_type == "STABLE":
-					mainscreen.base_share_stack += 30
-				elif trait_type == "RISK-TAKER":
-					mainscreen.base_lev_stack *= 2
-				elif trait_type == "LOYAL":
-					mainscreen.passive_slot += 1
-				elif trait_type == "ECONOMIC":
-					mainscreen.base_token_reward += 3
-				elif trait_type == "OBSESSIVE":
-					pass
-				skill_shine.visible = true
 
-var trait_dic = { 
-"STABLE" : "+30 BASE SHARES", 
-"RISK-TAKER" : "2X BASE LEVERAGE RATIO",
-"LOYAL" : "+1 ADVISOR SLOT",
-"ECONOMIC" : "+3 REWARD GOLD",
-"OBSESSIVE" : "ALWAYS TRIGGER TWICE"}
 
 # NONE
 # STABLE +30 SHARES
@@ -74,6 +29,7 @@ var myindex :
 			myindex = int(value)
 		else:
 			myindex = value	
+			
 func connect_signal():
 	print(str(myindex) + "myindex")
 	var c = Callable(PassiveDic, "signal_passive_" + str(myindex))
@@ -90,46 +46,20 @@ func disconnect_signal():
 
 var queued_trigger = false
 
-func trait_progress():
-	trait_needed_day -= 1
-	if trait_needed_day == 0:
-		animation_player.play("bounce")
-		traitsfx.play()
-		
-func passive_func():
+func reserve_passive():
+	var c = Callable(PassiveDic, "reserve_passive_" + str(myindex))
+	c.call(mainscreen, self)
+
+func trigger_passive():
 	var c = Callable(PassiveDic, "passive_item_" + str(myindex))
 	c.call(mainscreen, self)
-func passive_func2():
-	var c = Callable(PassiveDic, "passive_item2_" + str(myindex))
-	c.call(mainscreen, self)
-func passive_func3():
-	var c = Callable(PassiveDic, "passive_item3_" + str(myindex))
-	c.call(mainscreen, self)
-	
-	#trait_needed_day -= 1
-
-func passive_queue_sell():
-
-		mainscreen.trigger_next_passive(self)
-		if trait_type == "OBSESSIVE":
-			mainscreen.trigger_next_passive(self)
-
-func passive_queue_sell_2():
-		print("xxxxxxxxxxxxx 2")
-		mainscreen.trigger_next_passive(self, 2)
-		if trait_type == "OBSESSIVE":
-			mainscreen.trigger_next_passive(self, 2)
-
-func passive_queue_sell_3():
-
-		mainscreen.trigger_next_passive(self, 3)
-		if trait_type == "OBSESSIVE":
-			mainscreen.trigger_next_passive(self, 3)
 			
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
 @onready var animation_player = $AnimationPlayer
 
+
+var triggerable = false
 
 func setup_button():
 	if myindex != null:
@@ -138,6 +68,8 @@ func setup_button():
 		
 		if sellprice == null:
 			sellprice = PassiveDic.norm_items[str(myindex)]["sellprice"]
+
+		#triggerable = PassiveDic.norm_items[str(myindex)]["triggerable"]
 		
 
 @onready var passive_tooltip = $PassiveTooltip
@@ -164,14 +96,7 @@ func _on_mouse_entered():
 			tooltip_name.text = "[b]" + str(PassiveDic.norm_items[str(myindex)]["name"])
 			
 
-			var traittext 
-			if trait_type != "NONE":
-				traittext = mainscreen.format_text(trait_dic[trait_type])
-			else:
-				traittext = "EARNED IN " + str(trait_needed_day) + " DAY(S)"
-				
-			tooltip_trait.text = "[color=darkgoldenrod]" + trait_type + "[/color]\n" + traittext
-			
+
 			var c = Callable(PassiveDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
 			
@@ -270,38 +195,4 @@ func _on_sell_button_pressed():
 	if myindex != null:
 		mainscreen.remove_passive(self)
 		skill_shine.visible = false
-	if trait_type == "STABLE":
-		mainscreen.base_share_stack -= 30
-		trait_type = "NONE"
-		trait_needed_day = base_trait_needed_day
-	elif trait_type == "RISK-TAKER":
-		mainscreen.base_lev_stack /= 2
-		trait_type = "NONE"
-		trait_needed_day = base_trait_needed_day
-	elif trait_type == "LOYAL":
-		visible = false
-		mainscreen.passive_slot -= 1
-		queue_free()
-		var seperation = 4
-		mainscreen.passive_my_skills.size.x = 0
-		
-		while mainscreen.passive_my_skills.size.x < 390:
-			print("updating seperation too small")
-			mainscreen.passive_my_skills.add_theme_constant_override("separation", seperation)
-			seperation += 1
-			
-			while mainscreen.passive_my_skills.size.x > 401:
-				print("updating seperation")
-				mainscreen.passive_my_skills.add_theme_constant_override("separation", seperation)
-				seperation -= 1
-				mainscreen.passive_my_skills.size.x = 400
-				
-	elif trait_type == "ECONOMIC":
-		mainscreen.base_token_reward -= 3
-		trait_type = "NONE"
-		trait_needed_day = base_trait_needed_day
-	elif trait_type == "OBSESSIVE":
-		trait_type = "NONE"
-		trait_needed_day = base_trait_needed_day
-	
 	

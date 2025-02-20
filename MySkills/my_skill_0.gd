@@ -14,7 +14,7 @@ var mainscreen : main:
 
 var myindex
 var mydictkey
-
+var id
 @onready var stack_display = $StackDisplay
 
 var stack = 0:
@@ -42,7 +42,7 @@ func setup_button():
 		skill_thumbnail.texture = ItemDic.norm_items[str(myindex)]["thumbnail"]
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
-		
+		id = ItemDic.norm_items[str(myindex)]["id"]
 		
 
 func _on_pressed_gen_chart():
@@ -203,14 +203,14 @@ func _input(event):
 #
 #			if is_dragging == false:
 		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
-			is_pressed = true
-			drag_check_timer.start(0.15)
+			if self.disabled == false:
+				is_pressed = true
+				drag_check_timer.start(0.3)
 		
 		if event.is_action_released("left_click"):
 			is_pressed = false
 				#interact_button.visible = true
 			if is_dragging == true:
-				myparent
 				var numb = -1
 				var reorder = 0
 				
@@ -229,6 +229,8 @@ func _input(event):
 				is_dragging = false
 				set_physics_process(false)
 				drag_check_timer.stop()
+				dummy.queue_free()
+				dummy = null
 				_on_mouse_exited()
 				
 			if mouse_inside == true:
@@ -254,6 +256,42 @@ func _physics_process(delta):
 		self.global_position.y = lerp(self.global_position.y, get_global_mouse_position().y - 40, 0.6)
 		#rotation = self.global_position.angle_to_point(get_global_mouse_position())
 		lerp_angle(rotation, self.global_position.angle_to_point(get_global_mouse_position()), 10)
+		
+		if running_dummy == false:
+			var numb = -1
+			var reorder = 0
+			
+			for x in myparent.get_child_count():
+				numb += 1
+				
+				var sib = myparent.get_child(numb)
+				
+				if get_global_mouse_position().x > sib.global_position.x + 40:
+					reorder = sib.get_index() + 1
+			
+			if reorder != prev_target_order:
+				move_dummy(reorder)
+				prev_target_order = reorder
+
+var running_dummy = false
+var prev_target_order : int
+
+func move_dummy(target_order : int):
+	if dummy != null:
+		#running_dummy = true
+
+		
+		myparent.move_child(dummy, target_order)
+#		var sizetween = self.create_tween()
+#		sizetween.tween_property(dummy, "custom_minimum_size:x", 0, 0.1)
+#		await get_tree().create_timer(0.1).timeout
+
+		
+
+		var sizetween2 = self.create_tween()
+		sizetween2.tween_property(dummy, "custom_minimum_size:x", 80, 0.1)
+		await get_tree().create_timer(0.1).timeout
+		running_dummy = false
 		
 var is_dragging = false
 var myparent
@@ -311,13 +349,63 @@ func _on_info_button_pressed():
 
 var is_pressed = false
 
+var dummy : TextureRect
 
 func _on_drag_check_timer_timeout():
 	if is_pressed == true:
 		is_dragging = true
+		
+		dummy = mainscreen.dummy_texture.duplicate()
+		self.add_sibling(dummy)
+		get_parent().move_child(dummy, self.get_index())
+		
+		
 		self.reparent(mainscreen.my_skills)
 		print("DRAGGING")
 		set_physics_process(true)
+		
 
 
-var is_queued = false
+var is_queued = false:
+	set(value):
+		is_queued = value
+		has_repeated = false
+
+
+
+func write_log():
+	if remaining_repeat_count == 0:
+		mainscreen.format_new_log("PLAYING COMMAND: " + str(ItemDic.norm_items[str(myindex)]["name"]))
+
+
+
+
+#FLAGS
+
+var remaining_repeat_count = 0:
+	set(value):
+		if remaining_repeat_count == 0 and value != 0:
+			
+			if value == 1:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
+			if value == 2:
+				mainscreen.format_new_log("THREE IN A ROW! RETRIGGERING * 3", true)
+			if value == 3:
+				mainscreen.format_new_log("FOUR IN A ROW! RETRIGGERING * 4", true)
+			if value == 4:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
+			if value == 5:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
+			if value == 6:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
+			if value == 7:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
+			if value == 8:
+				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
+				
+		remaining_repeat_count = value
+		
+var has_repeated = false
+
+
+var skill_triggered = false

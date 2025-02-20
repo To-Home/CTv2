@@ -2,8 +2,8 @@ extends Node
 
 class_name itemdic
 
-var norm_pool : Array = ["11","12","13","14","15","16","17","18","19","20","21","22"]
-var rare_pool : Array = ["1001","1002","1003","1004","1005"]
+var norm_pool : Array = ["105","121"]
+var rare_pool : Array = ["105","121"]
 var norm_items : Dictionary = {
 	"11" : {
 		"name" : "SELL",
@@ -18,6 +18,7 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" : -3,
+		"id": 999999999999
 	},
 	
 	"12" : {
@@ -192,7 +193,8 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :1
+		"modify" :1,
+		"id" : 1
 	},	
 	
 	"102" : {
@@ -207,7 +209,8 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :2
+		"modify" :2,
+		"id" : 2
 	},	
 	
 	"103" : {
@@ -222,7 +225,24 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :3
+		"modify" :3,
+		"id" : 3
+	},	
+	
+	"105" : {
+		"name" : "+5%",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/103.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :5,
+		"id" : 5
 	},	
 	
 	"111" : {
@@ -237,7 +257,8 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :-1
+		"modify" :-1,
+		"id" : 1
 	},	
 	
 	"112" : {
@@ -252,7 +273,8 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :-2
+		"modify" :-2,
+		"id" : 2
 	},	
 	
 	"113" : {
@@ -267,7 +289,23 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :-3
+		"modify" :-3,
+		"id" : 3
+	},	
+	
+	"121" : {
+		"name" : "REPEATER",
+		"thumbnail" : load("res://Graphics/UI/shop/shop13.png"),
+		"desc" : "REPEAT ALL PREVIOUS CARDS PLAYED",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0
 	},	
 	
 	
@@ -610,15 +648,26 @@ func setup_desc_103(mainscreen:main, mybutton = null) -> String:
 	
 	return mainscreen.format_text(desc)
 	
+	
+func active_item_105(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0.05
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(105)]["cost"], ItemDic.norm_items[str(105)]["cost_dir"])
 
+
+func setup_desc_105(mainscreen:main, mybutton = null) -> String:
+	var desc = "PRICE +5%"
+	
+	return mainscreen.format_text(desc)
+	
 
 func active_item_111(mainscreen:main, mybutton = null):
 	mainscreen.new_stock.base_volatility = -0.01
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(111)]["cost"], ItemDic.norm_items[str(111)]["cost_dir"])
-
-
+	
 func setup_desc_111(mainscreen:main, mybutton = null) -> String:
 	var desc = "PRICE -1%"
 	
@@ -649,6 +698,40 @@ func setup_desc_113(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 
+	
+func active_item_121(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(121)]["cost"], ItemDic.norm_items[str(121)]["cost_dir"])
+
+	if mybutton.skill_triggered == false:
+		mainscreen.current_queue_skill = mainscreen.queued_skills.get_child(0)
+		mainscreen.queued_tick += mainscreen.queued_skills.get_child_count()
+		
+		var tickstoadd = 0
+		var n = 0
+		for x in mainscreen.queued_skills.get_child_count():
+			var target : MySkillButton = mainscreen.queued_skills.get_child(n)
+			tickstoadd += ItemDic.norm_items[str(target.myindex)]["cost"]
+			n += 1
+		
+		mainscreen.queued_tick = tickstoadd
+		
+		
+		n = 0
+		for x in mainscreen.queued_skills.get_child_count():
+			mainscreen.queued_skills.get_child(n).has_repeated = false
+			n+= 1
+		
+		mybutton.skill_triggered = true
+		
+func setup_desc_121(mainscreen:main, mybutton = null) -> String:
+	var desc = "REPEATS ALL PREVIOUS COMMANDS"
+	
+	return mainscreen.format_text(desc)
+
+
 func active_item_1001(mainscreen:main, mybutton = null):
 	mainscreen.new_stock.base_volatility = -0.1
 	
@@ -665,6 +748,9 @@ func setup_desc_1001(mainscreen:main, mybutton = null) -> String:
 	
 	return mainscreen.format_text(desc)
 	
+
+
+
 
 
 func active_item_1002(mainscreen:main, mybutton = null):

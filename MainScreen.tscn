@@ -667,6 +667,13 @@ texture = ExtResource("86_5r38i")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qwisw"]
 texture = ExtResource("87_tbd5g")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bkgtq"]
+texture = ExtResource("150_psjrk")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uey7b"]
 texture = ExtResource("53_3cyat")
 
@@ -756,13 +763,6 @@ texture = ExtResource("105_a0eej")
 [sub_resource type="Gradient" id="Gradient_860ku"]
 offsets = PackedFloat32Array(0.358382, 0.601156)
 colors = PackedColorArray(0.223529, 0.223529, 0.431373, 1, 0.403922, 0.258824, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bkgtq"]
-texture = ExtResource("150_psjrk")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 3.0
 
 [sub_resource type="Environment" id="Environment_nmgbj"]
 background_mode = 3
@@ -5125,6 +5125,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_2pj86")
 metadata/_edit_use_anchors_ = true
 
 [node name="NewsButton" type="Button" parent="TradeScreen/DownBar"]
+visible = false
 self_modulate = Color(1, 0.627451, 0, 1)
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 0
@@ -6032,6 +6033,83 @@ offset_bottom = 418.0
 theme = ExtResource("15_n4605")
 text = "FIND NEW TARGET 1/1"
 
+[node name="LogContainer" type="VBoxContainer" parent="TradeScreen/ChartPanel"]
+custom_minimum_size = Vector2(1248, 500)
+layout_mode = 0
+offset_left = 71.0
+offset_top = 734.0
+offset_right = 1319.0
+offset_bottom = 1234.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="LogText" type="RichTextLabel" parent="TradeScreen/ChartPanel/LogContainer"]
+visible = false
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]+2% PLAYED (TWO IN A ROW! RETRIGGER *2)"
+scroll_active = false
+
+[node name="IntrinsicNode" type="Control" parent="TradeScreen/ChartPanel"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="IntrinsicBox" type="Panel" parent="TradeScreen/ChartPanel/IntrinsicNode"]
+modulate = Color(1, 1, 1, 0.545098)
+self_modulate = Color(0.262745, 0.0941176, 0.0941176, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 167.0
+offset_top = 340.0
+offset_right = 520.0
+offset_bottom = 372.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
+
+[node name="IntrinsicTagBox" type="Panel" parent="TradeScreen/ChartPanel/IntrinsicNode/IntrinsicBox"]
+self_modulate = Color(0.34902, 0.160784, 0.227451, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 182.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
+
+[node name="IntrinsicTag" type="RichTextLabel" parent="TradeScreen/ChartPanel/IntrinsicNode/IntrinsicBox/IntrinsicTagBox"]
+clip_contents = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 369.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.984314, 0.537255, 0.494118, 0.823529)
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "INTRINSIC VALUE"
+
+[node name="IntrinsicText" type="RichTextLabel" parent="TradeScreen/ChartPanel/IntrinsicNode/IntrinsicBox"]
+clip_contents = false
+layout_mode = 0
+offset_left = 198.0
+offset_top = 5.0
+offset_right = 348.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(1, 0.54902, 0.486275, 0.823529)
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "[right]$100"
+
 [node name="LevelUp" type="Control" parent="TradeScreen"]
 visible = false
 layout_mode = 3
@@ -6265,7 +6343,7 @@ layout_mode = 0
 offset_left = 978.0
 offset_top = 368.0
 offset_right = 1190.0
-offset_bottom = 666.0
+offset_bottom = 678.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_8e6lg")
 
 [node name="TradeAssetFrame2" type="TextureRect" parent="TradeScreen/TradeAsset"]
@@ -6307,12 +6385,12 @@ max_font_size = 18
 [node name="CashTitle" type="RichTextLabel" parent="TradeScreen/TradeAsset"]
 clip_contents = false
 layout_mode = 0
-offset_left = 993.0
-offset_top = 449.0
-offset_right = 1148.0
-offset_bottom = 496.0
+offset_left = 992.0
+offset_top = 456.0
+offset_right = 1147.0
+offset_bottom = 503.0
 theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.733333, 0.733333, 0.733333, 1)
+theme_override_colors/default_color = Color(0.531936, 1, 0.606287, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left]AVAILABLE"
@@ -6980,7 +7058,7 @@ offset_left = 172.0
 offset_top = 660.0
 offset_right = 816.0
 offset_bottom = 740.0
-theme_override_constants/separation = 20
+theme_override_constants/separation = 100
 
 [node name="QueuedSkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
 layout_mode = 2
@@ -7234,9 +7312,9 @@ text = "QUEUED TICKS"
 [node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
-offset_left = 849.0
+offset_left = 983.0
 offset_top = 662.0
-offset_right = 956.0
+offset_right = 1090.0
 offset_bottom = 699.0
 text = "BUY"
 
@@ -7244,17 +7322,17 @@ text = "BUY"
 visible = false
 modulate = Color(0.788242, 0.0425852, 0.0415132, 1)
 layout_mode = 0
-offset_left = 849.0
-offset_top = 662.0
-offset_right = 956.0
-offset_bottom = 699.0
+offset_left = 983.0
+offset_top = 661.0
+offset_right = 1090.0
+offset_bottom = 698.0
 text = "SELL (3)"
 
 [node name="DiscardQueuedButton" type="Button" parent="TradeScreen/MySkills"]
 layout_mode = 0
-offset_left = 849.0
+offset_left = 983.0
 offset_top = 702.0
-offset_right = 956.0
+offset_right = 1090.0
 offset_bottom = 739.0
 text = "DISCARD (3)"
 
@@ -8519,9 +8597,10 @@ theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(1, 0.447059, 0.188235, 1)
 theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
-text = "STATUS"
+text = "PASSIVES"
 
 [node name="DayBox" type="Panel" parent="TradeScreen/TodayStatus"]
+visible = false
 self_modulate = Color(1, 0.447059, 0.188235, 0.4)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -8571,58 +8650,6 @@ theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[right]30/30"
 
-[node name="DayBox2" type="Panel" parent="TradeScreen/TodayStatus"]
-self_modulate = Color(0, 0, 0, 0.282353)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = -872.0
-offset_top = 189.0
-offset_right = -519.0
-offset_bottom = 221.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
-
-[node name="DayTagBox" type="Panel" parent="TradeScreen/TodayStatus/DayBox2"]
-self_modulate = Color(0, 0, 0, 0.494118)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 182.0
-offset_bottom = 30.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_bkgtq")
-
-[node name="DayTag" type="RichTextLabel" parent="TradeScreen/TodayStatus/DayBox2/DayTagBox"]
-self_modulate = Color(1, 1, 1, 0.560784)
-clip_contents = false
-layout_mode = 0
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 369.0
-offset_bottom = 52.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.984314, 0.537255, 0.494118, 0.823529)
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-text = "INTRINSIC VALUE"
-
-[node name="DayText" type="RichTextLabel" parent="TradeScreen/TodayStatus/DayBox2"]
-self_modulate = Color(1, 1, 1, 0.623529)
-clip_contents = false
-layout_mode = 0
-offset_left = 198.0
-offset_top = 5.0
-offset_right = 348.0
-offset_bottom = 48.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(1, 0.54902, 0.486275, 0.823529)
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-text = "[right]$100"
-
 [node name="Control" type="Control" parent="TradeScreen/TodayStatus"]
 visible = false
 layout_mode = 2
@@ -8661,6 +8688,37 @@ offset_bottom = 87.0
 mouse_filter = 2
 
 [node name="perk_0" parent="TradeScreen/TodayStatus/Control3" instance=ExtResource("151_na1xo")]
+layout_mode = 2
+
+[node name="PassiveMySkills" type="GridContainer" parent="TradeScreen/TodayStatus"]
+layout_mode = 0
+offset_left = -7.0
+offset_right = 33.0
+offset_bottom = 40.0
+columns = 4
+
+[node name="MyPassive0" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive1" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive2" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive3" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive4" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive5" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive6" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
+layout_mode = 2
+
+[node name="MyPassive7" parent="TradeScreen/TodayStatus/PassiveMySkills" instance=ExtResource("134_5cw6v")]
 layout_mode = 2
 
 [node name="Consumable" type="Control" parent="TradeScreen"]
@@ -9955,6 +10013,8 @@ one_shot = true
 [connection signal="pressed" from="TradeScreen/Wishlist/WishlistTag/WishlistShowInfoButton" to="." method="_on_wishlist_show_info_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartScreenBox" to="." method="_on_chart_screen_box_mouse_entered"]
 [connection signal="mouse_exited" from="TradeScreen/ChartScreenBox" to="." method="_on_chart_screen_box_mouse_exited"]
+[connection signal="child_entered_tree" from="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" to="." method="_on_queued_skills_child_entered_tree"]
+[connection signal="child_exiting_tree" from="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" to="." method="_on_queued_skills_child_exiting_tree"]
 [connection signal="pressed" from="TradeScreen/MySkills/RemainingCardsButton" to="." method="_on_remaining_cards_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/DiscardCardsButton" to="." method="_on_discard_cards_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/AllCardsButton" to="." method="_on_all_cards_button_pressed"]

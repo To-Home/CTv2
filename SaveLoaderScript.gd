@@ -411,8 +411,7 @@ func save_game():
 		save_data.passive_data[index] = {
 			  "stack": current_passive_button.stack,
 			  "sellprice": current_passive_button.sellprice,
-			  "trait_remaining": current_passive_button.trait_needed_day,
-			  "trait_type": current_passive_button.trait_type
+
 	   		}
 			
 		index += 1
@@ -888,10 +887,7 @@ func load_game():
 			
 			current_passive_button.stack = save_data.passive_data[xx]["stack"]
 			current_passive_button.stack = save_data.passive_data[xx]["sellprice"]
-			
-			current_passive_button.trait_type = save_data.passive_data[xx]["trait_type"]
-			current_passive_button.trait_needed_day = save_data.passive_data[xx]["trait_remaining"]
-			
+
 
 			xx += 1
 

@@ -3,8 +3,7 @@ extends Node
 class_name passivedic
 
 
-var norm_pool : Array = ["0","1","2","3","4","5","6","7","1003","9","10",
-"11","12","13","14","15"]
+var norm_pool : Array = ["100","101"]
 var rare_pool : Array = ["1001","1002","8","1004","1005",]
 
 
@@ -162,6 +161,29 @@ var norm_items : Dictionary = {
 		"sellprice" : 0,
 		"TYPE" : "PASSIVE",
 		"char_skill" : false
+	},	
+	
+	
+	"100" : {
+		"name" : "SHARE +1",
+		"thumbnail" : load("res://Graphics/UI/advisors/librarian.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	
+	"101" : {
+		"name" : "+10% ON +1%",
+		"thumbnail" : load("res://Graphics/UI/advisors/librarian.png"),
+		"desc" : "",
+		"price" : 3,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
 	},	
 	
 	
@@ -659,6 +681,61 @@ func setup_desc_15(mainscreen:main, mybutton = null) -> String:
 
 
 
+func signal_passive_100(mainscreen:main, mybutton = null):
+	mainscreen.connect("hand_sequence_ended" , mybutton.reserve_passive)
+	
+func disconnect_passive_100(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("hand_sequence_ended" , mybutton.reserve_passive)
+
+func reserve_passive_100(mainscreen:main, mybutton = null):
+	mybutton.queued_trigger = true
+	mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_100(mainscreen:main, mybutton = null):
+	mainscreen.share_stack += 1
+	mainscreen.format_new_log("TRIGGERED '+5%'!")
+	
+	#DOES NOT GEN NEW DAY
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	mybutton.queued_trigger = false
+
+func setup_desc_100(mainscreen:main, mybutton = null) -> String:
+	var desc = "+1 SHARE"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_101(mainscreen:main, mybutton = null):
+	mainscreen.connect("p1_card_used" , mybutton.reserve_passive)
+	
+func disconnect_passive_101(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("p1_card_used" , mybutton.reserve_passive)
+
+func reserve_passive_101(mainscreen:main, mybutton = null):
+	mybutton.queued_trigger = true
+	mainscreen.queued_passive_tick += 1
+	
+func passive_item_101(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility = 0.1
+	
+
+	mainscreen.new_stock.check_data(1, 9)
+	#mainscreen.queued_tick += 1
+	
+	mainscreen.new_day()
+	mainscreen.format_new_log("TRIGGERED '10 for 1'!")
+	
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_101(mainscreen:main, mybutton = null) -> String:
+	var desc = "+10% when '1' is used"
+	
+	return mainscreen.format_text(desc)
 
 
 
