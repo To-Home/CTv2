@@ -7,9 +7,10 @@ class_name MyPassiveButton
 
 
 var mainscreen : main
-var stack = 1
+var stack : float = 1
 var sellprice
 
+var applied_nodes : Array
 
 @onready var traitsfx = $traitsfx
 		
@@ -101,7 +102,7 @@ func _on_mouse_entered():
 			tooltip_desc.text = c.call(mainscreen, self)
 			
 			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
-			passive_tooltip.size.y = desc_tooltip_frame.size.y + 112
+			passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
 			passive_tooltip.global_position.y = self.global_position.y - (passive_tooltip.size.y + 20)
 
 
@@ -144,20 +145,21 @@ func _input(event):
 
 			
 		if event.is_action_released("left_click"):
-			if mouse_inside == true:
-				interact_button.visible = true
-				passive_tooltip.visible = false
-				
-			elif self.scale > Vector2(1,1):
-				
-				var tween = self.create_tween()
-				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-				
-				self.z_index = 0
-				
-				grey_block.visible = true
-				interact_button.visible = false
-	
+			pass
+#			if mouse_inside == true:
+#				interact_button.visible = true
+#				passive_tooltip.visible = false
+#
+#			elif self.scale > Vector2(1,1):
+#
+#				var tween = self.create_tween()
+#				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+#
+#				self.z_index = 0
+#
+#				grey_block.visible = true
+#				interact_button.visible = false
+#
 
 
 

@@ -1,13 +1,43 @@
-[gd_scene load_steps=14 format=3 uid="uid://dwh6cihk7v03d"]
+[gd_scene load_steps=26 format=3 uid="uid://dwh6cihk7v03d"]
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
 [ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
 [ext_resource type="AudioStream" uid="uid://xursr12en5vm" path="res://SFX/button_hover.wav" id="3_fn617"]
 [ext_resource type="AudioStream" uid="uid://b7104gbq7ssa3" path="res://SFX/button_press.wav" id="4_chl6g"]
+[ext_resource type="Texture2D" uid="uid://dhm0hyw7cc2q" path="res://Graphics/UI/Buttons/BuyButton1.png" id="4_ni1iu"]
+[ext_resource type="Texture2D" uid="uid://h1fuapyjgqyo" path="res://Graphics/UI/Buttons/BuyButton2.png" id="5_d288c"]
+[ext_resource type="Texture2D" uid="uid://tnjlivk2dtyr" path="res://Graphics/UI/Buttons/BuyButton3.png" id="6_bfr5q"]
 [ext_resource type="AudioStream" uid="uid://c7fpf5vql4xgq" path="res://SFX/ddddddddd.wav" id="6_jckbw"]
+[ext_resource type="Texture2D" uid="uid://bx4u86xlhvoxf" path="res://Graphics/UI/progressbars/SquareBar1.png" id="7_5minv"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="7_t7xuq"]
 [ext_resource type="AudioStream" uid="uid://yfbmucjkaetp" path="res://SFX/levelup_fail.wav" id="7_up3oi"]
 [ext_resource type="AudioStream" uid="uid://c46s0mjbpdy3k" path="res://SFX/levelup_success.wav" id="8_ox6fd"]
+[ext_resource type="Texture2D" uid="uid://btjokuhgydg75" path="res://Graphics/UI/progressbars/SquareBar2.png" id="8_vpq0u"]
+[ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="12_gotiw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p4h7w"]
+texture = ExtResource("4_ni1iu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4m3o"]
+texture = ExtResource("5_d288c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vlhw"]
+texture = ExtResource("6_bfr5q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gj6n"]
+texture = ExtResource("7_5minv")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi2ld"]
+texture = ExtResource("8_vpq0u")
+texture_margin_left = 13.0
+texture_margin_top = 4.0
+texture_margin_right = 12.0
+texture_margin_bottom = 4.0
 
 [sub_resource type="Animation" id="Animation_rxddu"]
 length = 0.001
@@ -86,7 +116,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Report/ReportTexts/Total:visible")
+tracks/6/path = NodePath("Report/ReportTexts/RemaingBonus:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -98,7 +128,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Report/ReportTexts/RemaingBonus:visible")
+tracks/7/path = NodePath("Report/ReportTexts/RemaingBonus/BonusTag:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -110,10 +140,82 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Report/ReportTexts/RemaingBonus/BonusTag:visible")
+tracks/8/path = NodePath("Report/DayProgressUI/Control:visible")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Report/DayProgressUI/DayText:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Report/DayProgressUI/SellBonus:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Report/DayProgressUI/InterestBonus:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Report/DayProgressUI/SellBonus/SellBonusTag:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Report/DayProgressUI/InterestBonus/InterestTag:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Report/DayProgressUI/DayText/DayBonusTag:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -285,85 +387,13 @@ tracks/6/use_blend = false
 [sub_resource type="Animation" id="Animation_8cvt2"]
 resource_name = "ready5"
 length = 2.0
-tracks/0/type = "value"
+tracks/0/type = "audio"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Report/ReportTexts/BaseReward:visible")
+tracks/0/path = NodePath("Audio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Report/ReportTexts/BaseReward/BaseRewardTag:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Report/ReportTexts/Interest:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Report/ReportTexts/Interest/InterestTag:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Report/ReportTexts/Total:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Report/Line2D:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.7),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/6/type = "audio"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Audio")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
 "clips": [{
 "end_offset": 1.22691,
 "start_offset": 0.0,
@@ -393,35 +423,114 @@ tracks/6/keys = {
 "start_offset": 0.0,
 "stream": ExtResource("3_fn617")
 }, {
+"end_offset": 1.25342,
+"start_offset": 0.0,
+"stream": ExtResource("12_gotiw")
+}, {
 "end_offset": 1.01,
 "start_offset": 0.0,
 "stream": ExtResource("4_chl6g")
 }],
-"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9)
+"times": PackedFloat32Array(0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1)
 }
-tracks/6/use_blend = true
-tracks/7/type = "method"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath(".")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
+tracks/0/use_blend = true
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8, 1.1),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
+"args": [],
+"method": &"progressbar_tween"
+}, {
 "args": [],
 "method": &"aftermath"
 }]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Report/ReportTexts/RemaingBonus:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Report/ReportTexts/RemaingBonus/BonusTag:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Report/DayProgressUI/Control:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Report/DayProgressUI/DayText:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Report/DayProgressUI/SellBonus:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Report/DayProgressUI/InterestBonus:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Report/ReportTexts/RemaingBonus:visible")
+tracks/8/path = NodePath("Report/DayProgressUI/SellBonus/SellBonusTag:visible")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.3),
+"times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -429,11 +538,23 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Report/ReportTexts/RemaingBonus/BonusTag:visible")
+tracks/9/path = NodePath("Report/DayProgressUI/InterestBonus/InterestTag:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.4),
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Report/DayProgressUI/DayText/DayBonusTag:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -638,6 +759,7 @@ theme = ExtResource("2_igiru")
 text = "PAY BILL"
 
 [node name="ReportTexts" type="Control" parent="Report"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -646,9 +768,9 @@ offset_bottom = 40.0
 visible = false
 layout_mode = 0
 offset_left = 205.0
-offset_top = 485.0
+offset_top = 628.0
 offset_right = 967.0
-offset_bottom = 574.0
+offset_bottom = 717.0
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
 theme_override_font_sizes/normal_font_size = 24
@@ -725,6 +847,362 @@ theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[right]+12 TOKENS"
+
+[node name="DayProgressUI" type="Control" parent="Report"]
+anchors_preset = 0
+offset_left = 131.0
+offset_top = 313.0
+offset_right = 171.0
+offset_bottom = 353.0
+
+[node name="Control" type="Control" parent="Report/DayProgressUI"]
+visible = false
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 136.0
+offset_right = 51.0
+offset_bottom = 176.0
+
+[node name="Button" type="Button" parent="Report/DayProgressUI/Control"]
+visible = false
+layout_mode = 0
+offset_left = 326.0
+offset_top = 167.0
+offset_right = 428.0
+offset_bottom = 217.0
+theme = ExtResource("2_igiru")
+theme_override_styles/normal = SubResource("StyleBoxTexture_p4h7w")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h4m3o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0vlhw")
+
+[node name="day0tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+visible = false
+layout_mode = 0
+offset_left = 63.0
+offset_top = 181.0
+offset_right = 148.0
+offset_bottom = 270.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "START"
+
+[node name="Control" type="Control" parent="Report/DayProgressUI/Control"]
+visible = false
+anchors_preset = 0
+offset_top = -9.0
+offset_right = 40.0
+offset_bottom = 31.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.0823529, 0.298039, 0, 1)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 27.0
+
+[node name="PriceVarFrame2" parent="Report/DayProgressUI/Control/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.0823529, 0.298039, 0, 1)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 27.0
+
+[node name="PriceVarFrame3" parent="Report/DayProgressUI/Control/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.0823529, 0.298039, 0, 1)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 27.0
+
+[node name="PriceVarFrame4" parent="Report/DayProgressUI/Control/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.0823529, 0.298039, 0, 1)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 27.0
+
+[node name="PriceVarFrame5" parent="Report/DayProgressUI/Control/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.0823529, 0.298039, 0, 1)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 27.0
+
+[node name="Control2" type="Control" parent="Report/DayProgressUI/Control"]
+modulate = Color(1, 1, 1, 0.803922)
+layout_mode = 3
+anchors_preset = 0
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 64.0
+
+[node name="Control" type="Control" parent="Report/DayProgressUI/Control/Control2"]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 169.0
+offset_right = 91.0
+offset_bottom = 209.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control2/Control" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.521569, 0.105882, 0, 1)
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 27.0
+
+[node name="Control2" type="Control" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 228.0
+offset_top = 169.0
+offset_right = 268.0
+offset_bottom = 209.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control2/Control2" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.521569, 0.105882, 0, 1)
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 27.0
+
+[node name="Control3" type="Control" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 401.0
+offset_top = 169.0
+offset_right = 441.0
+offset_bottom = 209.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control2/Control3" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.521569, 0.105882, 0, 1)
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 27.0
+
+[node name="Control4" type="Control" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 572.0
+offset_top = 169.0
+offset_right = 612.0
+offset_bottom = 209.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control2/Control4" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.521569, 0.105882, 0, 1)
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 27.0
+
+[node name="Control5" type="Control" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 736.0
+offset_top = 169.0
+offset_right = 776.0
+offset_bottom = 209.0
+
+[node name="PriceVarFrame" parent="Report/DayProgressUI/Control/Control2/Control5" instance=ExtResource("7_t7xuq")]
+self_modulate = Color(0.737255, 0.105882, 0, 1)
+layout_mode = 0
+offset_right = 94.0
+offset_bottom = 27.0
+
+[node name="day1target" type="RichTextLabel" parent="Report/DayProgressUI/Control/Control2"]
+clip_contents = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = 173.0
+offset_right = 139.0
+offset_bottom = 262.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]$1.4k"
+
+[node name="day2target" type="RichTextLabel" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 173.0
+offset_right = 317.0
+offset_bottom = 262.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]2k"
+
+[node name="day3target" type="RichTextLabel" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 173.0
+offset_right = 492.0
+offset_bottom = 262.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]$4k"
+
+[node name="day4target" type="RichTextLabel" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 173.0
+offset_right = 663.0
+offset_bottom = 262.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]10k"
+
+[node name="day5target" type="RichTextLabel" parent="Report/DayProgressUI/Control/Control2"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 173.0
+offset_right = 825.0
+offset_bottom = 262.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.945098, 0.54902, 0.541176, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]$100k"
+
+[node name="day1tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+clip_contents = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = 163.0
+offset_right = 139.0
+offset_bottom = 252.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]MON"
+
+[node name="day2tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 163.0
+offset_right = 317.0
+offset_bottom = 252.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]TUE"
+
+[node name="day3tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 163.0
+offset_right = 492.0
+offset_bottom = 252.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]WED"
+
+[node name="day4tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 163.0
+offset_right = 663.0
+offset_bottom = 252.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]THU"
+
+[node name="day5tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 163.0
+offset_right = 825.0
+offset_bottom = 252.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(1, 0.356863, 0.231373, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]FRI"
+
+[node name="ProgressBar" type="ProgressBar" parent="Report/DayProgressUI/Control"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 84.0
+offset_top = 125.0
+offset_right = 790.0
+offset_bottom = 149.0
+theme_override_styles/background = SubResource("StyleBoxTexture_3gj6n")
+theme_override_styles/fill = SubResource("StyleBoxTexture_pi2ld")
+max_value = 4.0
+value = 3.0
+show_percentage = false
+
+[node name="DayText" type="RichTextLabel" parent="Report/DayProgressUI"]
+visible = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 160.0
+offset_right = 850.0
+offset_bottom = 249.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "DAY 1 COMPLETED!"
+
+[node name="DayBonusTag" type="RichTextLabel" parent="Report/DayProgressUI/DayText"]
+visible = false
+layout_mode = 0
+offset_left = 402.0
+offset_right = 719.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]+1 TOKEN"
+
+[node name="SellBonus" type="RichTextLabel" parent="Report/DayProgressUI"]
+visible = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 189.0
+offset_right = 850.0
+offset_bottom = 278.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "REMAINING SELLS:"
+
+[node name="SellBonusTag" type="RichTextLabel" parent="Report/DayProgressUI/SellBonus"]
+visible = false
+layout_mode = 0
+offset_left = 402.0
+offset_right = 719.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]+5 TOKENS"
+
+[node name="InterestBonus" type="RichTextLabel" parent="Report/DayProgressUI"]
+visible = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 216.0
+offset_right = 850.0
+offset_bottom = 305.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "INTEREST(MAX 5):"
+
+[node name="InterestTag" type="RichTextLabel" parent="Report/DayProgressUI/InterestBonus"]
+visible = false
+layout_mode = 0
+offset_left = 402.0
+offset_right = 719.0
+offset_bottom = 89.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]+5 TOKENS"
 
 [node name="UI" type="Control" parent="Report"]
 anchors_preset = 0

@@ -99,7 +99,7 @@ func update_labels():
 			elif main_screen.on_load == false:
 				main_screen.stock_button_array.erase(self)
 				connected_stock.my_stocks_connected_button = null
-				print("i want to free")
+				#print("i want to free")
 				self.queue_free()
 			
 			pass

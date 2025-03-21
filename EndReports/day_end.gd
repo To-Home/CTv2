@@ -1,6 +1,6 @@
 extends Control
 
-class_name dayend_report
+class_name dayend_report0
 
 var mainscreen : main
 

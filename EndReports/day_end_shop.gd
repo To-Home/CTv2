@@ -9,17 +9,51 @@ var mainscreen : main :
 		#setup()
 
 
+var upgrade_target: String
+
+@onready var rare_reroll_tag = $Shop/ShopSlots/CommandsPanel/RareRerollTag
+
+@onready var upgrade_slot_1 = $Shop/ShopSlots/UpgradeSlot1
+@onready var upgrade_slot_2 = $Shop/ShopSlots/UpgradeSlot2
+@onready var upgrade_slot_3 = $Shop/ShopSlots/UpgradeSlot3
 
 @onready var slot_1_texture = $Shop/ShopSlots/Slot1/Slot1Texture
 @onready var slot_2_texture = $Shop/ShopSlots/Slot2/Slot2Texture
 @onready var slot_3_texture = $Shop/ShopSlots/Slot3/Slot3Texture
+@onready var slot_4_texture = $Shop/ShopSlots/Slot4/Slot4Texture
+@onready var slot_5_texture = $Shop/ShopSlots/Slot5/Slot5Texture
+@onready var slot_6_texture = $Shop/ShopSlots/Slot6/Slot6Texture
 
+@onready var slot_p_1_texture = $Shop/ShopSlots/PassiveSlot1/SlotP1Texture
+@onready var slot_p_2_texture = $Shop/ShopSlots/PassiveSlot2/SlotP2Texture
+@onready var slot_p_3_texture = $Shop/ShopSlots/PassiveSlot3/SlotP3Texture
 
 
 
 @onready var slot_1_price = $Shop/ShopSlots/Slot1/Slot1Price
 @onready var slot_2_price = $Shop/ShopSlots/Slot2/Slot2Price
 @onready var slot_3_price = $Shop/ShopSlots/Slot3/Slot3Price
+
+
+@onready var slot_1_button = $Shop/ShopSlots/Slot1/Slot1Button
+@onready var slot_2_button = $Shop/ShopSlots/Slot2/Slot2Button
+@onready var slot_3_button = $Shop/ShopSlots/Slot3/Slot3Button
+@onready var slot_4_button = $Shop/ShopSlots/Slot4/Slot4Button
+@onready var slot_5_button = $Shop/ShopSlots/Slot5/Slot5Button
+@onready var slot_6_button = $Shop/ShopSlots/Slot6/Slot6Button
+
+@onready var slot_p_1_button = $Shop/ShopSlots/PassiveSlot1/SlotP1Button
+@onready var slot_p_2_button = $Shop/ShopSlots/PassiveSlot2/SlotP2Button
+@onready var slot_p_3_button = $Shop/ShopSlots/PassiveSlot3/SlotP3Button
+
+
+@onready var upgrade_texture_1 = $Shop/ShopSlots/UpgradeSlot1/UpgradeButton1/UpgradeTexture1
+@onready var upgrade_title_1 = $Shop/ShopSlots/UpgradeSlot1/UpgradeButton1/UpgradeTitle1
+@onready var upgrade_texture_2 = $Shop/ShopSlots/UpgradeSlot2/UpgradeButton2/UpgradeTexture2
+@onready var upgrade_title_2 = $Shop/ShopSlots/UpgradeSlot2/UpgradeButton2/UpgradeTitle2
+@onready var upgrade_texture_3 = $Shop/ShopSlots/UpgradeSlot3/UpgradeButton3/UpgradeTexture3
+@onready var upgrade_title_3 = $Shop/ShopSlots/UpgradeSlot3/UpgradeButton3/UpgradeTitle3
+
 
 
 @onready var pill_thumbnail = $Shop/ShopSlots/PillSlot/PillThumbnail
@@ -39,7 +73,20 @@ var index1
 var index2
 var index3
 var index4
+var index5
 var index6
+
+var indexp1
+var indexp2
+var indexp3
+
+var upgrade_index1
+var upgrade_index2
+var upgrade_index3
+
+var slot4index
+var slot5index
+var slot6index
 
 @onready var inven_holder = $InvenHolder
 
@@ -47,28 +94,45 @@ var inventory : inven
 
 var current_indexes : Array
 var current_passive_indexes : Array
+var current_upgrade_indexes : Array
 var current_pills_indexes : Array
 @onready var reroll_shop = $Shop/RerollShop
 @onready var reroll_rare_shop = $Shop/RerollRareShop
 
 
+
+
+
 var reroll_cost :
 	set(value):
 		reroll_cost = value
-		reroll_shop.text = "REROLL\n(" + str(reroll_cost) + " GOLD)"
+		reroll_shop.text = "CHOOSE\nNEW\n\n(" + str(reroll_cost) + " TOKENS)"
 		
 var rare_reroll_cost :
 	set(value):
 		rare_reroll_cost = value
-		reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " GOLD)"
+		reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " TOKEN)"
+
+
+
+
+@onready var tag_icons_4 = $Shop/ShopSlots/Slot4/Slot4Texture/TagIcons4
+@onready var tag_icons_5 = $Shop/ShopSlots/Slot5/Slot5Texture/TagIcons5
+@onready var tag_icons_6 = $Shop/ShopSlots/Slot6/Slot6Texture/TagIcons6
+
+@onready var tag_icon_0 = $Shop/ShopSlots/TagIcon0
+
 
 func _ready():
+	
+	
+	
 	mainscreen.shop_rerolled.emit()
 	reroll_cost = mainscreen.start_reroll_cost
 	rare_reroll_cost = mainscreen.rare_reroll_cost
 	
-	reroll_shop.text = "REROLL\n(" + str(reroll_cost) + " GOLD)"
-	reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " GOLD)"
+	reroll_shop.text = "REROLL\n(" + str(reroll_cost) + " TOKEN)"
+	reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " TOKEN)"
 	
 	
 	var loopbreaker = 0
@@ -102,79 +166,291 @@ func _ready():
 		current_indexes += [index2]
 	
 	if index3 == null:
-		index3 = PassiveDic.norm_pool.pick_random()
+		index3 = ItemDic.norm_pool.pick_random()
 		
-		while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
-			index3 = PassiveDic.norm_pool.pick_random()
+		while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+			index3 = ItemDic.norm_pool.pick_random()
 			loopbreaker += 1
 		
 		if loopbreaker == 1000:
-			index3 = 10000
+			index3 = 1000
+		
 		loopbreaker = 0
-			
-		current_passive_indexes += [index3]
+		
+		current_indexes += [index3]
+	
 	
 	if index4 == null:
-		index4 = PillsDic.norm_items.keys().pick_random()
+		index4 = mainscreen.full_deck.keys().pick_random()
 		
-		while loopbreaker <= 999 and (current_pills_indexes.has(index4) == true):
-			index4 = PillsDic.norm_items.keys().pick_random()
+		while loopbreaker <= 999 and (current_indexes.has(index4) == true):
+			index4 = mainscreen.full_deck.keys().pick_random()
+			
 			loopbreaker += 1
 		
 		if loopbreaker == 1000:
-			index4 = 0
+			index4 = mainscreen.full_deck.keys().pick_random()
+		
+		
+		slot4index = mainscreen.full_deck[str(index4)]["index"]
 		loopbreaker = 0
+		
+		current_indexes += [index4]	
+	else:
+		slot4index = "0"
+		slot4index = mainscreen.full_deck[str(index4)]["index"]
+
+	if index5 == null:
+		index5 = mainscreen.full_deck.keys().pick_random()
+		
+		while loopbreaker <= 999 and (current_indexes.has(index5) == true):
+			index5 = mainscreen.full_deck.keys().pick_random()
 			
-		current_pills_indexes += [index4]
-	
+			loopbreaker += 1
+		
+		if loopbreaker == 1000:
+			index5 = mainscreen.full_deck.keys().pick_random()
+		
+		slot5index = mainscreen.full_deck[str(index5)]["index"]
+		loopbreaker = 0
+		
+		current_indexes += [index5]	
+	else:
+		slot5index = "0"
+		slot5index = mainscreen.full_deck[str(index5)]["index"]
+
 	if index6 == null:
-		index6 = PerkDic.norm_items.keys().pick_random()
+		index6 = mainscreen.full_deck.keys().pick_random()
 		
-		while loopbreaker <= 999 and (mainscreen.all_perk_indexes.has(int(index6)) == true):
-			index6 = PerkDic.norm_items.keys().pick_random()
+		while loopbreaker <= 999 and (current_indexes.has(index6) == true):
+			index6 = mainscreen.full_deck.keys().pick_random()
+			
 			loopbreaker += 1
-			
+		
 		if loopbreaker == 1000:
-			index6 = 0
-			
-			
-		index6 = int(index6)
+			index6 = mainscreen.full_deck.keys().pick_random()
+		
+		slot6index = mainscreen.full_deck[str(index6)]["index"]
 		loopbreaker = 0
 		
-		
-		
+		current_indexes += [index6]	
+	else:
+		slot6index = "0"
+		slot6index = mainscreen.full_deck[str(index6)]["index"]                                                                                                                                                                                 
+	
+	
+	if indexp1 == null:
+		indexp1 = PassiveDic.norm_pool.pick_random()
+
+		while loopbreaker <= 999 and (current_passive_indexes.has(indexp1) == true or mainscreen.all_passive_indexes.has(int(indexp1)) == true):
+			indexp1 = PassiveDic.norm_pool.pick_random()
+			loopbreaker += 1
+
+		if loopbreaker == 1000:
+			indexp1 = 10000
+		loopbreaker = 0
+
+		current_passive_indexes += [indexp1]
+	
+	
+	if indexp2 == null:
+		indexp2 = PassiveDic.norm_pool.pick_random()
+
+		while loopbreaker <= 999 and (current_passive_indexes.has(indexp2) == true or mainscreen.all_passive_indexes.has(int(indexp2)) == true):
+			indexp2 = PassiveDic.norm_pool.pick_random()
+			loopbreaker += 1
+
+		if loopbreaker == 1000:
+			indexp2 = 10000
+		loopbreaker = 0
+
+		current_passive_indexes += [indexp2]
+
+	
+	if indexp3 == null:
+		indexp3 = PassiveDic.norm_pool.pick_random()
+
+		while loopbreaker <= 999 and (current_passive_indexes.has(indexp3) == true or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
+			indexp3 = PassiveDic.norm_pool.pick_random()
+			loopbreaker += 1
+
+		if loopbreaker == 1000:
+			indexp3 = 10000
+		loopbreaker = 0
+
+		current_passive_indexes += [indexp3]
 			
+	
+	if upgrade_index1 == null:
+		upgrade_index1 = UpgradeDic.norm_pool.pick_random()
+		
+		while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index1) == true):
+			upgrade_index1 = UpgradeDic.norm_pool.pick_random()
+			loopbreaker += 1
+		
+		if loopbreaker == 1000:
+			upgrade_index1 = "0"
+		loopbreaker = 0
+		
+		current_upgrade_indexes += [upgrade_index1]
+		
+	if upgrade_index2 == null:
+		upgrade_index2 = UpgradeDic.norm_pool.pick_random()
+		
+		while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index2) == true):
+			upgrade_index2 = UpgradeDic.norm_pool.pick_random()
+			loopbreaker += 1
+		
+		if loopbreaker == 1000:
+			upgrade_index2 = "0"
+		loopbreaker = 0
+		
+		current_upgrade_indexes += [upgrade_index2]
+	
+	if upgrade_index3 == null:
+		upgrade_index3 = UpgradeDic.norm_pool.pick_random()
+		
+		while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index3) == true):
+			upgrade_index3 = UpgradeDic.norm_pool.pick_random()
+			loopbreaker += 1
+		
+		if loopbreaker == 1000:
+			upgrade_index3 = "0"
+		loopbreaker = 0
+		
+		current_upgrade_indexes += [upgrade_index3]
+		
 			
 	slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
 	slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
-	
-	slot_3_texture.texture = PassiveDic.norm_items[str(index3)]["thumbnail"]
-	
-	pill_thumbnail.texture = PillsDic.norm_items[str(index4)]["thumbnail"]
-	perk_thumbnail.texture = PerkDic.norm_items[str(index6)]["thumbnail"]
-	
+	slot_3_texture.texture = ItemDic.norm_items[str(index3)]["thumbnail"]
+
+	slot_4_texture.texture = ItemDic.norm_items[str(slot4index)]["thumbnail"]
+	slot_5_texture.texture = ItemDic.norm_items[str(slot5index)]["thumbnail"]
+	slot_6_texture.texture = ItemDic.norm_items[str(slot6index)]["thumbnail"]
+		
+	slot_p_1_texture.texture = PassiveDic.norm_items[str(indexp1)]["thumbnail"]
+	slot_p_2_texture.texture = PassiveDic.norm_items[str(indexp2)]["thumbnail"]
+	slot_p_3_texture.texture = PassiveDic.norm_items[str(indexp3)]["thumbnail"]	
+		
 	slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
 	slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+	slot_3_price.text = "[center]" + str(ItemDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+
+	upgrade_texture_1.texture = UpgradeDic.norm_ups[str(upgrade_index1)]["thumbnail"]
+	upgrade_texture_2.texture = UpgradeDic.norm_ups[str(upgrade_index2)]["thumbnail"]
+	upgrade_texture_3.texture = UpgradeDic.norm_ups[str(upgrade_index3)]["thumbnail"]
 	
-	slot_3_price.text = "[center]" + str(PassiveDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+	upgrade_title_1.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index1)]["name"]
+	upgrade_title_2.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index2)]["name"]
+	upgrade_title_3.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index3)]["name"]
 	
-	pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"]  * mainscreen.shop_price_mult) + " GOLD"
+	var tags: Dictionary  
+	
+	tags = mainscreen.full_deck[str(index4)]["tags"]
+	
+	if tags.size() > 0:
+
+		
+		
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_4.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+	
+	tags = mainscreen.full_deck[str(index5)]["tags"]
+	if tags.size() > 0:
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_5.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+			
+	tags = mainscreen.full_deck[str(index6)]["tags"]
+	if tags.size() > 0:
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_6.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+			
+	if mainscreen.today_rework_day%5 != 0:
+		commands_panel.visible = true
+		removal_panel.visible = true
+		#slot_1.visible = true
+		#slot_2.visible = true
+		#slot_3.visible = true
+		upgrade_slot_1.visible = true
+		upgrade_slot_2.visible = true
+		upgrade_slot_3.visible = true
+		
+		slot_4.visible = true
+		slot_5.visible = true
+		slot_6.visible = true
+		reroll_shop.visible = true
+		mainscreen.remaining_rare_reroll -= 1
+		
+		if mainscreen.remaining_rare_reroll <= 0:
+			_on_reroll_rare_shop_pressed()
+		else:
+			rare_reroll_tag.text = "[center]RARE UPGRADES IN " + str(mainscreen.remaining_rare_reroll) + " REROLLS"
+			
+		passive_slot_1.visible = false
+		passive_slot_2.visible = false
+		passive_slot_3.visible = false
+		passives_panel.visible = false
+
+		
+	else:
+		commands_panel.visible = false
+		removal_panel.visible = false
+		upgrade_slot_1.visible = false
+		upgrade_slot_2.visible = false
+		upgrade_slot_3.visible = false
+		slot_4.visible = false
+		slot_5.visible = false
+		slot_6.visible = false
+		reroll_shop.visible = false
+	
+		passive_slot_1.visible = true
+		passive_slot_2.visible = true
+		passive_slot_3.visible = true
+		passives_panel.visible = true
+		
+	_on_slot_4_button_pressed()
+		
+@onready var passives_panel = $Shop/ShopSlots/PassivesPanel
+
+@onready var commands_panel = $Shop/ShopSlots/CommandsPanel
+@onready var removal_panel = $Shop/ShopSlots/RemovalPanel
+@onready var slot_1 = $Shop/ShopSlots/Slot1
+@onready var slot_2 = $Shop/ShopSlots/Slot2
+@onready var slot_3 = $Shop/ShopSlots/Slot3
+@onready var slot_4 = $Shop/ShopSlots/Slot4
+@onready var slot_5 = $Shop/ShopSlots/Slot5
+@onready var slot_6 = $Shop/ShopSlots/Slot6
+@onready var passive_slot_1 = $Shop/ShopSlots/PassiveSlot1
+@onready var passive_slot_2 = $Shop/ShopSlots/PassiveSlot2
+@onready var passive_slot_3 = $Shop/ShopSlots/PassiveSlot3
 
 
-	if mainscreen.all_perk_indexes.size() >= 3:
-		perk_button.disabled = true
-		perk_desc_text.text = "[center]ALL PERKS SELECTED"
-		perk_lock.visible = true
-		
-	elif mainscreen.all_perk_indexes.has(int(index6)) == true:
-		perk_button.disabled = true
-		perk_desc_text.text = "[center]PERK ALREADY SELECTED"
-		perk_lock.visible = true
-		
-	elif mainscreen.next_perk_cd > 0:
-		perk_button.disabled = true
-		perk_desc_text.text = "[center]NEXT PERK IN " + str(mainscreen.next_perk_cd) + " DAYS"
-		perk_lock.visible = true
+
 
 #	var x = load("res://EndReports/inventory.tscn")
 #	inventory = x.instantiate()
@@ -221,151 +497,302 @@ func _ready():
 #
 	
 func _on_slot_1_button_pressed():
-
-	if mainscreen.tokens >= ItemDic.norm_items[str(index1)]["price"] * mainscreen.shop_price_mult:
-		buy_sfx.play()
-		var random_new_key = str(randi_range(1,100000))
-		
-		while mainscreen.full_deck.has(random_new_key) == true:
-			random_new_key = str(randi_range(1,100000))
-		
-		
-		mainscreen.full_deck[random_new_key] = {
-			"index": int(index1),
-			"stack": 0
-		}
-		
-		#mainscreen.current_remaining_deck = mainscreen.full_deck
-		mainscreen.tokens -= ItemDic.norm_items[str(index1)]["price"] * mainscreen.shop_price_mult
-		
-		current_indexes.erase(index1)
-		var loopbreaker = 0
-		
-		if ItemDic.norm_pool.has(str(index1)):
-			
-		
-			index1 = ItemDic.norm_pool.pick_random()
-			
-			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
-				index1 = ItemDic.norm_pool.pick_random()
-				loopbreaker += 1
-			
-			if loopbreaker == 1000:
-				index1 = 1000
-		
-		else:
-			index1 = ItemDic.rare_pool.pick_random()
-			
-			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
-				index1 = ItemDic.rare_pool.pick_random()
-				loopbreaker += 1
-			
-			if loopbreaker == 1000:
-				index1 = 1000
-		
-		loopbreaker = 0
-		
-		current_indexes += [index1]
-		
-		slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
-		slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+	buy_sfx.play()
+	var random_new_key = str(randi_range(1,100000))
 	
-	else:
-		nobuy_sfx.play()
+	while mainscreen.full_deck.has(random_new_key) == true:
+		random_new_key = str(randi_range(1,100000))
+	
+	
+	mainscreen.full_deck[random_new_key] = {
+		"index": int(index1),
+		"stack": 0
+	}
+	
+	
+	slot_1_button.disabled = true
+	slot_2_button.disabled = true
+	slot_3_button.disabled = true
+	mainscreen.save()
 		
 func _on_slot_2_button_pressed():
-	if mainscreen.tokens >= ItemDic.norm_items[str(index2)]["price"] * mainscreen.shop_price_mult:
-		buy_sfx.play()
-		var random_new_key = str(randi_range(1,100000))
-		
-		while mainscreen.full_deck.has(random_new_key) == true:
-			random_new_key = str(randi_range(1,100000))
-		
-		
-		mainscreen.full_deck[random_new_key] = {
-			"index": int(index2),
-			"stack": 0
-		}
-		
-		#mainscreen.current_remaining_deck = mainscreen.full_deck
-		mainscreen.tokens -= ItemDic.norm_items[str(index2)]["price"] * mainscreen.shop_price_mult
-		
-		current_indexes.erase(index1)
-		var loopbreaker = 0
-		
-		if ItemDic.norm_pool.has(str(index1)):
-			
-			index2 = ItemDic.norm_pool.pick_random()
-			
-			while loopbreaker <= 999 and (current_indexes.has(index2) == true):
-				index2 = ItemDic.norm_pool.pick_random()
-				loopbreaker += 1
-			
-			if loopbreaker == 1000:
-				index2 = 1000
-		
-		else:
-			index1 = ItemDic.rare_pool.pick_random()
-			
-			while loopbreaker <= 999 and (current_indexes.has(index2) == true):
-				index2 = ItemDic.rare_pool.pick_random()
-				loopbreaker += 1
-			
-			if loopbreaker == 1000:
-				index2 = 1000
-				
-		loopbreaker = 0
-		
-		current_indexes += [index2]
-		
-		slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
-		slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
-
-	else:
-		nobuy_sfx.play()
+	buy_sfx.play()
+	var random_new_key = str(randi_range(1,100000))
+	
+	while mainscreen.full_deck.has(random_new_key) == true:
+		random_new_key = str(randi_range(1,100000))
+	
+	
+	mainscreen.full_deck[random_new_key] = {
+		"index": int(index2),
+		"stack": 0
+	}
+	
+	
+	slot_1_button.disabled = true
+	slot_2_button.disabled = true
+	slot_3_button.disabled = true
+	mainscreen.save()
 		
 func _on_slot_3_button_pressed():
-	if mainscreen.tokens >= PassiveDic.norm_items[str(index3)]["price"] * mainscreen.shop_price_mult:
+	buy_sfx.play()
+	var random_new_key = str(randi_range(1,100000))
+	
+	while mainscreen.full_deck.has(random_new_key) == true:
+		random_new_key = str(randi_range(1,100000))
+	
+	
+	mainscreen.full_deck[random_new_key] = {
+		"index": int(index3),
+		"stack": 0
+	}
+	
+	
+	slot_1_button.disabled = true
+	slot_2_button.disabled = true
+	slot_3_button.disabled = true
+	mainscreen.save()
+
+@onready var click_sfx = $click_sfx
+
+
+func _on_slot_4_button_pressed():
+	click_sfx.play()
+	
+	upgrade_target = str(index4)
+	
+	slot_4_texture.modulate = Color(1, 1, 1, 1)
+	slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+#	mainscreen.full_deck.erase(index4)
+#
+#
+#	slot_4_button.disabled = true
+#	slot_4_texture.modulate = Color.hex(0xffffff7f)
+#
+#	slot_5_button.disabled = true
+#	slot_5_texture.modulate = Color.hex(0xffffff7f)
+#
+#	slot_6_button.disabled = true
+#	slot_6_texture.modulate = Color.hex(0xffffff7f)
+#	mainscreen.save()
+
+func _on_slot_5_button_pressed():
+	click_sfx.play()
+	
+	upgrade_target = str(index5)
+	
+	slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_5_texture.modulate = Color(1, 1, 1, 1)
+	slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+#	mainscreen.full_deck.erase(index5)
+#
+#	slot_4_button.disabled = true
+#	slot_5_button.disabled = true
+#	slot_6_button.disabled = true
+#	slot_4_texture.modulate = Color.hex(0xffffff7f)
+#	slot_5_texture.modulate = Color.hex(0xffffff7f)
+#	slot_6_texture.modulate = Color.hex(0xffffff7f)
+#	mainscreen.save()
+	
+func _on_slot_6_button_pressed():
+	click_sfx.play()
+	
+	upgrade_target = str(index6)
+	
+	slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_6_texture.modulate = Color(1, 1, 1, 1)
+	
+#	mainscreen.full_deck.erase(index6)
+#
+#	slot_4_button.disabled = true
+#	slot_5_button.disabled = true
+#	slot_6_button.disabled = true
+#	slot_4_texture.modulate = Color.hex(0xffffff7f)
+#	slot_5_texture.modulate = Color.hex(0xffffff7f)
+#	slot_6_texture.modulate = Color.hex(0xffffff7f)
+#	mainscreen.save()
+
+
+
+func _on_slot_p_1_button_pressed():
+	buy_sfx.play()
+	mainscreen.add_new_passive_button(indexp1)
+		
+	slot_p_1_button.disabled = true
+	slot_p_2_button.disabled = true
+	slot_p_3_button.disabled = true
+
+	slot_p_1_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_2_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_3_texture.modulate = Color.hex(0xffffff7f)
+	
+func _on_slot_p_2_button_pressed():
+	if mainscreen.all_passive_buttons.size() < mainscreen.passive_slot:
+		buy_sfx.play()
+		mainscreen.add_new_passive_button(indexp2)
+		
+	slot_p_1_button.disabled = true
+	slot_p_2_button.disabled = true
+	slot_p_3_button.disabled = true
+
+	slot_p_1_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_2_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_3_texture.modulate = Color.hex(0xffffff7f)
+
+
+func _on_slot_p_3_button_pressed():
+	if mainscreen.all_passive_buttons.size() < mainscreen.passive_slot:
+		buy_sfx.play()
+		mainscreen.add_new_passive_button(indexp3)
+		
+	slot_p_1_button.disabled = true
+	slot_p_2_button.disabled = true
+	slot_p_3_button.disabled = true
+
+	slot_p_1_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_2_texture.modulate = Color.hex(0xffffff7f)
+	slot_p_3_texture.modulate = Color.hex(0xffffff7f)
+
+
+@onready var upgrade_button_1 = $Shop/ShopSlots/UpgradeSlot1/UpgradeButton1
+@onready var upgrade_button_2 = $Shop/ShopSlots/UpgradeSlot2/UpgradeButton2
+@onready var upgrade_button_3 = $Shop/ShopSlots/UpgradeSlot3/UpgradeButton3
+
+
+
+var already_upgraded = false:
+	set(value):
+		already_upgraded = value
+		if already_upgraded == true:
+			upgrade_button_1.disabled = true
+			upgrade_button_2.disabled = true
+			upgrade_button_3.disabled = true
+			upgrade_button_1.modulate = Color(0.2,0.2,0.2,1)
+			upgrade_button_2.modulate = Color(0.2,0.2,0.2,1)
+			upgrade_button_3.modulate = Color(0.2,0.2,0.2,1)
+		else:
+			upgrade_button_1.disabled = false
+			upgrade_button_2.disabled = false
+			upgrade_button_3.disabled = false
+			upgrade_button_1.modulate = Color(1,1,1,1)
+			upgrade_button_2.modulate = Color(1,1,1,1)
+			upgrade_button_3.modulate = Color(1,1,1,1)
+
+func _on_upgrade_button_1_pressed():
+	var maxupgrades_for_target = mainscreen.upgrade_per_card
+	
+	
+	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
+	var id = ItemDic.norm_items[str(index)]["id"]
+	if id == 0:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_10
 		
 	
-		if mainscreen.all_passive_buttons.size() < mainscreen.passive_slot:
-			buy_sfx.play()
-			mainscreen.add_new_passive_button(index3)
-			mainscreen.tokens -= PassiveDic.norm_items[str(index3)]["price"] * mainscreen.shop_price_mult
+	if mainscreen.full_deck[str(upgrade_target)]["tags"].keys().size() < maxupgrades_for_target or mainscreen.full_deck[str(upgrade_target)]["tags"].keys().has(str(upgrade_index1)) == true:
+		var c = Callable(UpgradeDic, "upgrade_" + str(upgrade_index1))
+
+		c.call(mainscreen, str(upgrade_target), self)
 		
-			if ItemDic.norm_pool.has(str(index1)):
-				index3 = PassiveDic.norm_pool.pick_random()
-				
-				var loopbreaker = 0
-				while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
-					index3 = PassiveDic.norm_pool.pick_random()
-					loopbreaker += 1
-				
-				if loopbreaker == 1000:
-					index3 = 10000
-				loopbreaker = 0
-			
-			else:
-				index3 = PassiveDic.rare_pool.pick_random()
-				
-				var loopbreaker = 0
-				while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
-					index3 = PassiveDic.rare_pool.pick_random()
-					loopbreaker += 1
-				
-				if loopbreaker == 1000:
-					index3 = 10000
-				loopbreaker = 0
-			
-			current_passive_indexes += [index3]
-			slot_3_texture.texture = PassiveDic.norm_items[str(index3)]["thumbnail"]
-			slot_3_price.text = "[center]" + str(PassiveDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
-				
-					
-		else:
-			nobuy_sfx.play()
 	else:
 		nobuy_sfx.play()
+
+func _on_upgrade_button_2_pressed():
+	var maxupgrades_for_target = mainscreen.upgrade_per_card
+	
+	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
+	var id = ItemDic.norm_items[str(index)]["id"]
+	if id == 0:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_10
+	
+	if mainscreen.full_deck[str(upgrade_target)]["tags"].keys().size() < maxupgrades_for_target or mainscreen.full_deck[str(upgrade_target)]["tags"].keys().has(str(upgrade_index2)) == true:
+		var c = Callable(UpgradeDic, "upgrade_" + str(upgrade_index2))
+
+		c.call(mainscreen, str(upgrade_target), self)
+		
+	else:
+		nobuy_sfx.play()
+
+func _on_upgrade_button_3_pressed():
+	var maxupgrades_for_target = mainscreen.upgrade_per_card
+	
+	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
+	var id = ItemDic.norm_items[str(index)]["id"]
+	if id == 0:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxupgrades_for_target += mainscreen.upgrade_bonus_10
+		
+	
+	if mainscreen.full_deck[str(upgrade_target)]["tags"].keys().size() < maxupgrades_for_target or mainscreen.full_deck[str(upgrade_target)]["tags"].keys().has(str(upgrade_index3)) == true:
+		var c = Callable(UpgradeDic, "upgrade_" + str(upgrade_index3))
+
+		c.call(mainscreen, str(upgrade_target), self)
+		
+	else:
+		nobuy_sfx.play()
+				
 
 func _on_pill_button_pressed():
 
@@ -418,85 +845,140 @@ func _on_next_button_pressed():
 func _on_reroll_shop_pressed():
 	
 	if mainscreen.tokens >= reroll_cost:
-		mainscreen.shop_rerolled.emit()
-		mainscreen.tokens -= reroll_cost
-		reroll_cost += 2
-		current_indexes.clear()
+		already_upgraded = false
+		slot_1_button.disabled = false
+		slot_2_button.disabled = false
+		slot_3_button.disabled = false
 		
-		var loopbreaker = 0
-		
-		
-		index1 = ItemDic.norm_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_indexes.has(index1) == true):
+		mainscreen.remaining_rare_reroll -= 1 
+		if mainscreen.remaining_rare_reroll > 0:
+			rare_reroll_tag.text = "[center]RARE UPGRADES IN " + str(mainscreen.remaining_rare_reroll) + " REROLLS"
+			mainscreen.shop_rerolled.emit()
+			mainscreen.tokens -= reroll_cost
+			#reroll_cost += 2
+			current_indexes.clear()
+			current_upgrade_indexes.clear()
+			
+			var loopbreaker = 0
+			
+			
 			index1 = ItemDic.norm_pool.pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index1 = 1000
-		
-		loopbreaker = 0
-		
-		current_indexes += [index1]
-		
-		index2 = ItemDic.norm_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+			
+			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
+				index1 = ItemDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				index1 = 1000
+			
+			loopbreaker = 0
+			
+			current_indexes += [index1]
+			
 			index2 = ItemDic.norm_pool.pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index2 = 1000
-		
-		loopbreaker = 0
-		
-		current_indexes += [index2]
+			
+			while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+				index2 = ItemDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				index2 = 1000
+			
+			loopbreaker = 0
+			
+			current_indexes += [index2]
+			
+			
+			
+			index3 = ItemDic.norm_pool.pick_random()
+			
+			while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+				index3 = ItemDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				index3 = 1000
+			
+			loopbreaker = 0
+			
+			current_indexes += [index3]
+			
+	#		index3 = PassiveDic.norm_pool.pick_random()
+	#
+	#		while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
+	#			index3 = PassiveDic.norm_pool.pick_random()
+	#			loopbreaker += 1
+	#
+	#		if loopbreaker == 1000:
+	#			index3 = 10000
+	#		loopbreaker = 0
+	#
+	#		current_passive_indexes.clear()
+	#		current_passive_indexes += [index3]
+			
+			
+			upgrade_index1 = UpgradeDic.norm_pool.pick_random()
+			
+			while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index1) == true):
+				upgrade_index1 = UpgradeDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				upgrade_index1 = "0"
+			loopbreaker = 0
+			
+			current_upgrade_indexes += [upgrade_index1]
 		
 
-		index3 = PassiveDic.norm_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
-			index3 = PassiveDic.norm_pool.pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index3 = 10000
-		loopbreaker = 0
-		
-		current_passive_indexes.clear()
-		current_passive_indexes += [index3]
-		
-		
-		
-		index4 = PillsDic.norm_items.keys().pick_random()
-		
-		while loopbreaker <= 999 and (current_pills_indexes.has(index4) == true):
-			index4 = PillsDic.norm_items.keys().pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index4 = 0
-		loopbreaker = 0
-		
-		current_pills_indexes.clear()
-		current_pills_indexes += [index4]
-		
-		
-		slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
-		slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
-		
-		slot_3_texture.texture = PassiveDic.norm_items[str(index3)]["thumbnail"]
-		
-		pill_thumbnail.texture = PillsDic.norm_items[str(index4)]["thumbnail"]
-		
-		
-		slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
-		slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
-		
-		slot_3_price.text = "[center]" + str(PassiveDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
-		
-		pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"]  * mainscreen.shop_price_mult) + " GOLD"
-		
+			upgrade_index2 = UpgradeDic.norm_pool.pick_random()
+			
+			while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index2) == true):
+				upgrade_index2 = UpgradeDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				upgrade_index2 = "0"
+			loopbreaker = 0
+			
+			current_upgrade_indexes += [upgrade_index2]
+	
+
+			upgrade_index3 = UpgradeDic.norm_pool.pick_random()
+			
+			while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index3) == true):
+				upgrade_index3 = UpgradeDic.norm_pool.pick_random()
+				loopbreaker += 1
+			
+			if loopbreaker == 1000:
+				upgrade_index3 = "0"
+			loopbreaker = 0
+			
+			current_upgrade_indexes += [upgrade_index3]
+			
+			
+			slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
+			slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
+			slot_3_texture.texture = ItemDic.norm_items[str(index3)]["thumbnail"]
+
+			slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+			slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
+			slot_3_price.text = "[center]" + str(ItemDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
+			
+			
+			upgrade_texture_1.texture = UpgradeDic.norm_ups[str(upgrade_index1)]["thumbnail"]
+			upgrade_texture_2.texture = UpgradeDic.norm_ups[str(upgrade_index2)]["thumbnail"]
+			upgrade_texture_3.texture = UpgradeDic.norm_ups[str(upgrade_index3)]["thumbnail"]
+			
+			upgrade_title_1.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index1)]["name"]
+			upgrade_title_2.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index2)]["name"]
+			upgrade_title_3.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index3)]["name"]
+			
+			
+			
+			mainscreen.save()
+		else:
+			
+			_on_reroll_rare_shop_pressed()
 
 		
 @onready var skill_tooltip_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1
@@ -512,10 +994,54 @@ func _on_reroll_shop_pressed():
 @onready var tooltip_desc_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipDesc2
 
 
-@onready var passive_tooltip_1 = $Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1
-@onready var passive_desc_tooltip_frame_1 = $Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder/PassiveDescTooltipFrame1
-@onready var passive_tooltip_name_1 = $Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/PassiveTooltipName1
-@onready var passive_tooltip_desc_1 = $Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/PassiveTooltipDesc1
+@onready var skill_tooltip_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3
+@onready var tooltip_name_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipName3
+@onready var tooltip_cost_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipCost3
+@onready var tooltip_desc_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipDesc3
+@onready var desc_tooltip_frame_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder/DescTooltipFrame3
+
+
+@onready var skill_tooltip_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4
+@onready var tooltip_name_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipName4
+@onready var tooltip_cost_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipCost4
+@onready var tooltip_desc_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipDesc4
+@onready var desc_tooltip_frame_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder/DescTooltipFrame4
+
+
+@onready var skill_tooltip_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5
+@onready var desc_tooltip_frame_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder/DescTooltipFrame5
+@onready var tooltip_name_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipName5
+@onready var tooltip_cost_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipCost5
+@onready var tooltip_desc_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipDesc5
+
+
+@onready var skill_tooltip_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6
+@onready var desc_tooltip_frame_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder/DescTooltipFrame6
+@onready var tooltip_name_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipName6
+@onready var tooltip_cost_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipCost6
+@onready var tooltip_desc_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipDesc6
+
+
+
+@onready var passive_tooltip_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1
+@onready var passive_tooltip_name_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipName1
+@onready var passive_tooltip_cost_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipCost1
+@onready var passive_tooltip_desc_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipDesc1
+@onready var passive_desc_tooltip_frame_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder/PassiveDescTooltipFrame1
+
+@onready var passive_tooltip_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2
+@onready var passive_desc_tooltip_frame_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder/PassiveDescTooltipFrame2
+@onready var passive_tooltip_name_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipName2
+@onready var passive_tooltip_cost_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipCost2
+@onready var passive_tooltip_desc_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipDesc2
+
+@onready var passive_tooltip_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3
+@onready var passive_desc_tooltip_frame_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder/PassiveDescTooltipFrame3
+@onready var passive_tooltip_name_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipName3
+@onready var passive_tooltip_cost_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipCost3
+@onready var passive_tooltip_desc_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipDesc3
+
+
 
 
 func _on_slot_1_button_mouse_entered():
@@ -541,7 +1067,7 @@ func _on_slot_1_button_mouse_entered():
 	
 	
 	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
-	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
+	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 60
 
 func _on_slot_1_button_mouse_exited():
 	skill_tooltip_1.visible = false
@@ -573,7 +1099,7 @@ func _on_slot_2_button_mouse_entered():
 	
 	
 	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
-	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
+	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 60
 
 
 
@@ -581,28 +1107,562 @@ func _on_slot_2_button_mouse_exited():
 	skill_tooltip_2.visible = false
 
 
+
+
 func _on_slot_3_button_mouse_entered():
+	skill_tooltip_3.visible = true
 
-	passive_tooltip_1.visible = true
-	passive_tooltip_name_1.text = "[b]" + str(PassiveDic.norm_items[str(index3)]["name"])
-	
+	tooltip_name_3.text = "[b]" + str(ItemDic.norm_items[str(index3)]["name"])
 
+	var modify : String = "(0%)"
+	
+	if ItemDic.norm_items[str(index3)]["modify"] >= 0:
+		modify = "[color=green](+" + str(ItemDic.norm_items[str(index3)]["modify"]) + "%)"
+	else:
+		modify = "[color=red](" + str(ItemDic.norm_items[str(index3)]["modify"]) + "%)"
+		
+	if ItemDic.norm_items[str(index3)]["cost"] > 1:
+		tooltip_cost_3.text = str(ItemDic.norm_items[str(index3)]["cost"]) + " TICKS x "  + str(modify)
+	else:
+		tooltip_cost_3.text = str(ItemDic.norm_items[str(index3)]["cost"]) + " TICK x " + str(modify)
 	
 	
-	var c = Callable(PassiveDic, "setup_desc_" + str(index3))
-	passive_tooltip_desc_1.text = c.call(mainscreen, self)
+	var c = Callable(ItemDic, "setup_desc_" + str(index3))
+	tooltip_desc_3.text = c.call(mainscreen)
 	
-	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
-	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 112
-
+	
+	desc_tooltip_frame_3.size.y = tooltip_desc_3.get_content_height() + 15
+	skill_tooltip_3.size.y = desc_tooltip_frame_3.size.y + 60
 
 
 func _on_slot_3_button_mouse_exited():
+	skill_tooltip_3.visible = false
+
+
+
+@onready var tag_0 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Tag0
+@onready var tag_0_title = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Tag0/Tag0Title
+@onready var tag_0_desc = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Tag0/Tag0Desc
+@onready var tag_desc_container_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TagDescContainer4
+
+@onready var upgrade_tooltip_frame_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder/UpgradeTooltipFrame4
+@onready var tooltip_up_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipUp4
+
+
+func _on_slot_4_button_mouse_entered():
+	skill_tooltip_4.visible = true
+
+	tooltip_name_4.text = "[b]" + str(ItemDic.norm_items[str(slot4index)]["name"])
+
+	var modify : String = "(0%)"
+	
+	if ItemDic.norm_items[str(slot4index)]["modify"] >= 0:
+		modify = "[color=green](+" + str(ItemDic.norm_items[str(slot4index)]["modify"]) + "%)"
+	else:
+		modify = "[color=red](" + str(ItemDic.norm_items[str(slot4index)]["modify"]) + "%)"
+		
+	if ItemDic.norm_items[str(slot4index)]["cost"] > 1:
+		tooltip_cost_4.text = str(ItemDic.norm_items[str(slot4index)]["cost"]) + " TICKS x "  + str(modify)
+	else:
+		tooltip_cost_4.text = str(ItemDic.norm_items[str(slot4index)]["cost"]) + " TICK x " + str(modify)
+	
+	
+#	var c = Callable(ItemDic, "setup_desc_" + str(slot4index))
+#	tooltip_desc_4.text = c.call(mainscreen)
+	tooltip_desc_4.text = ""
+	
+	var tags: Dictionary = mainscreen.full_deck[str(index4)]["tags"]
+	
+	var price_modifier_mult : float = 1
+	var price_modifier_add : float = 0
+	
+	price_modifier_add += mainscreen.card_modif_add
+	price_modifier_mult *= mainscreen.card_modif_mult
+	
+	#"6" = MADNESS
+	if tags.keys().has("6") == true:
+		price_modifier_mult *= 10 * tags["6"]
+	
+	#"100" = VOLATILE
+	if tags.keys().has("100") == true:
+		price_modifier_mult *= 1.5 * tags["100"]
+	
+	#"102" = VOLATILE
+	if tags.keys().has("102") == true:
+		price_modifier_mult *= 10 * tags["102"]
+		
+			
+	var modif_final : float = (ItemDic.norm_items[str(slot4index)]["modify"] + (price_modifier_add)) * price_modifier_mult
+	
+	if modif_final > 0:
+		tooltip_desc_4.text = "PRICE +" + str(modif_final) + "%"
+	else:
+		tooltip_desc_4.text = "PRICE " + str(modif_final) + "%"
+	
+	var maxtags = mainscreen.upgrade_per_card
+
+	var id = ItemDic.norm_items[str(slot4index)]["id"]
+
+	if id == 0:
+		maxtags += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxtags += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxtags += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxtags += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxtags += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxtags += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxtags += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxtags += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxtags += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxtags += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxtags += mainscreen.upgrade_bonus_10
+	
+	tooltip_up_4.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+		
+	if tags.size() > 0:
+		tooltip_desc_4.text += "\n\n"
+			
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			if tags[index] == 1:
+				tooltip_up_4.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+				
+				
+			else:
+				tooltip_up_4.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+			
+			#UPGRADE +INFO SETUP
+			tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+			var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+			tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+			
+			tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+			tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+			tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+			
+			var new = tag_0.duplicate()
+			tag_desc_container_4.add_child(new)
+			new.visible = true
+			
+			numb += 1
+			
+			if numb != tags.size():
+				tooltip_up_4.text += ", "
+		
+		tooltip_desc_4.text = mainscreen.format_text(tooltip_desc_4.text)
+		tooltip_up_4.text = mainscreen.format_text(tooltip_up_4.text)
+	
+		desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 2
+		upgrade_tooltip_frame_4.size.y = tooltip_up_4.get_content_height() + 18
+			
+	#desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 15
+	#skill_tooltip_4.size.y = desc_tooltip_frame_4.size.y + 60
+	
+	skill_tooltip_4.size.y = upgrade_tooltip_frame_4.size.y + desc_tooltip_frame_4.size.y + 67
+	#skill_tooltip_4.global_position.y = self.global_position.y - (skill_tooltip_4.size.y + 20)
+		
+
+
+func _on_slot_4_button_mouse_exited():
+	skill_tooltip_4.visible = false
+	for x in tag_desc_container_4.get_children():
+		tag_desc_container_4.remove_child(x)
+		x.queue_free()
+				
+
+@onready var tag_desc_container_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TagDescContainer5
+@onready var upgrade_tooltip_frame_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder/UpgradeTooltipFrame5
+@onready var tooltip_up_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipUp5
+@onready var upgrade_tooltip_frame_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder/UpgradeTooltipFrame6
+@onready var tooltip_up_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipUp6
+
+
+func _on_slot_5_button_mouse_entered():
+	skill_tooltip_5.visible = true
+
+	tooltip_name_5.text = "[b]" + str(ItemDic.norm_items[str(slot5index)]["name"])
+
+	var modify : String = "(0%)"
+	
+	if ItemDic.norm_items[str(slot5index)]["modify"] >= 0:
+		modify = "[color=green](+" + str(ItemDic.norm_items[str(slot5index)]["modify"]) + "%)"
+	else:
+		modify = "[color=red](" + str(ItemDic.norm_items[str(slot5index)]["modify"]) + "%)"
+		
+	if ItemDic.norm_items[str(slot4index)]["cost"] > 1:
+		tooltip_cost_5.text = str(ItemDic.norm_items[str(slot5index)]["cost"]) + " TICKS x "  + str(modify)
+	else:
+		tooltip_cost_5.text = str(ItemDic.norm_items[str(slot5index)]["cost"]) + " TICK x " + str(modify)
+	
+	
+#	var c = Callable(ItemDic, "setup_desc_" + str(slot5index))
+#	tooltip_desc_5.text = c.call(mainscreen)
+	
+	tooltip_desc_5.text = ""
+	
+	var tags: Dictionary = mainscreen.full_deck[str(index5)]["tags"]
+	
+	var price_modifier_mult : float = 1
+	var price_modifier_add : float = 0
+	
+	price_modifier_add += mainscreen.card_modif_add
+	price_modifier_mult *= mainscreen.card_modif_mult
+	
+	#"6" = MADNESS
+	if tags.keys().has("6") == true:
+		price_modifier_mult *= 10 * tags["6"]
+	#"100" = VOLATILE
+	if tags.keys().has("100") == true:
+		price_modifier_mult *= 1.5 * tags["100"]
+	
+	#"102" = VOLATILE
+	if tags.keys().has("102") == true:
+		price_modifier_mult *= 10 * tags["102"]
+		
+	var modif_final : float = (ItemDic.norm_items[str(slot5index)]["modify"] + (price_modifier_add)) * price_modifier_mult
+	
+	if modif_final > 0:
+		tooltip_desc_5.text = "PRICE +" + str(modif_final) + "%"
+	else:
+		tooltip_desc_5.text = "PRICE " + str(modif_final) + "%"
+		
+	var maxtags = mainscreen.upgrade_per_card
+	
+	var id = ItemDic.norm_items[str(slot5index)]["id"]
+
+	if id == 0:
+		maxtags += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxtags += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxtags += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxtags += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxtags += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxtags += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxtags += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxtags += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxtags += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxtags += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxtags += mainscreen.upgrade_bonus_10
+	
+	tooltip_up_5.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+		
+		
+	if tags.size() > 0:
+		tooltip_desc_5.text += "\n\n"
+			
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			if tags[index] == 1:
+				tooltip_up_5.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+				
+				
+			else:
+				tooltip_up_5.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+			
+			#UPGRADE +INFO SETUP
+			tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+			var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+			tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+			
+			tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+			tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+			tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+			
+			var new = tag_0.duplicate()
+			tag_desc_container_5.add_child(new)
+			new.visible = true
+			
+			numb += 1
+			
+			if numb != tags.size():
+				tooltip_up_5.text += ", "
+		
+		tooltip_desc_5.text = mainscreen.format_text(tooltip_desc_5.text)
+		tooltip_up_5.text = mainscreen.format_text(tooltip_up_5.text)
+
+		desc_tooltip_frame_5.size.y = tooltip_desc_5.get_content_height() + 2
+		upgrade_tooltip_frame_5.size.y = tooltip_up_5.get_content_height() + 18
+			
+	#desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 15
+	#skill_tooltip_4.size.y = desc_tooltip_frame_4.size.y + 60
+
+	skill_tooltip_5.size.y = upgrade_tooltip_frame_5.size.y + desc_tooltip_frame_5.size.y + 67
+	#skill_tooltip_5.global_position.y = self.global_position.y - (skill_tooltip_5.size.y + 20)
+		
+func _on_slot_5_button_mouse_exited():
+	skill_tooltip_5.visible = false
+	for x in tag_desc_container_5.get_children():
+		tag_desc_container_5.remove_child(x)
+		x.queue_free()
+		
+@onready var tag_desc_container_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TagDescContainer6
+
+func _on_slot_6_button_mouse_entered():
+	skill_tooltip_6.visible = true
+
+	tooltip_name_6.text = "[b]" + str(ItemDic.norm_items[str(slot6index)]["name"])
+
+	var modify : String = "(0%)"
+	
+	if ItemDic.norm_items[str(slot6index)]["modify"] >= 0:
+		modify = "[color=green](+" + str(ItemDic.norm_items[str(slot6index)]["modify"]) + "%)"
+	else:
+		modify = "[color=red](" + str(ItemDic.norm_items[str(slot6index)]["modify"]) + "%)"
+		
+	if ItemDic.norm_items[str(slot6index)]["cost"] > 1:
+		tooltip_cost_6.text = str(ItemDic.norm_items[str(slot6index)]["cost"]) + " TICKS x "  + str(modify)
+	else:
+		tooltip_cost_6.text = str(ItemDic.norm_items[str(slot6index)]["cost"]) + " TICK x " + str(modify)
+	
+	
+#	var c = Callable(ItemDic, "setup_desc_" + str(slot6index))
+#	tooltip_desc_6.text = c.call(mainscreen)
+	tooltip_desc_6.text = ""
+	
+	var tags: Dictionary = mainscreen.full_deck[str(index6)]["tags"]
+	
+	var price_modifier_mult : float = 1
+	var price_modifier_add : float = 0
+	
+	price_modifier_add += mainscreen.card_modif_add
+	price_modifier_mult *= mainscreen.card_modif_mult
+	
+	#"6" = MADNESS
+	if tags.keys().has("6") == true:
+		price_modifier_mult *= 10 * tags["6"]
+	#"100" = VOLATILE
+	if tags.keys().has("100") == true:
+		price_modifier_mult *= 1.5 * tags["100"]
+	
+	#"102" = VOLATILE
+	if tags.keys().has("102") == true:
+		price_modifier_mult *= 10 * tags["102"]
+		
+	var modif_final : float = (ItemDic.norm_items[str(slot6index)]["modify"] + (price_modifier_add)) * price_modifier_mult
+	
+	if modif_final > 0:
+		tooltip_desc_6.text = "PRICE +" + str(modif_final) + "%"
+	else:
+		tooltip_desc_6.text = "PRICE " + str(modif_final) + "%"
+		
+	var maxtags = mainscreen.upgrade_per_card
+	
+	
+	var id = ItemDic.norm_items[str(slot6index)]["id"]
+
+	if id == 0:
+		maxtags += mainscreen.upgrade_bonus_0
+	if id == 1:
+		maxtags += mainscreen.upgrade_bonus_1
+	if id == 2:
+		maxtags += mainscreen.upgrade_bonus_2
+	if id == 3:
+		maxtags += mainscreen.upgrade_bonus_3
+	if id == 4:
+		maxtags += mainscreen.upgrade_bonus_4
+	if id == 5:
+		maxtags += mainscreen.upgrade_bonus_5
+	if id == 6:
+		maxtags += mainscreen.upgrade_bonus_6
+	if id == 7:
+		maxtags += mainscreen.upgrade_bonus_7
+	if id == 8:
+		maxtags += mainscreen.upgrade_bonus_8
+	if id == 9:
+		maxtags += mainscreen.upgrade_bonus_9
+	if id == 10:
+		maxtags += mainscreen.upgrade_bonus_10
+	
+	tooltip_up_6.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+		
+	if tags.size() > 0:
+		tooltip_desc_6.text += "\n\n"
+			
+		var numb = 0
+		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			if tags[index] == 1:
+				tooltip_up_6.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+				
+				
+			else:
+				tooltip_up_6.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+			
+			#UPGRADE +INFO SETUP
+			tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+			var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+			tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+			
+			tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+			tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+			tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+			
+			var new = tag_0.duplicate()
+			tag_desc_container_6.add_child(new)
+			new.visible = true
+			
+			numb += 1
+			
+			if numb != tags.size():
+				tooltip_up_6.text += ", "
+		
+		tooltip_desc_6.text = mainscreen.format_text(tooltip_desc_6.text)
+		tooltip_up_6.text = mainscreen.format_text(tooltip_up_6.text)
+
+		desc_tooltip_frame_6.size.y = tooltip_desc_6.get_content_height() + 2
+		upgrade_tooltip_frame_6.size.y = tooltip_up_6.get_content_height() + 18
+			
+	#desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 15
+	#skill_tooltip_4.size.y = desc_tooltip_frame_4.size.y + 60
+
+	skill_tooltip_6.size.y = upgrade_tooltip_frame_6.size.y + desc_tooltip_frame_6.size.y + 67
+	#skill_tooltip_6.global_position.y = self.global_position.y - (skill_tooltip_6.size.y + 20)
+	
+func _on_slot_6_button_mouse_exited():
+	skill_tooltip_6.visible = false
+	for x in tag_desc_container_6.get_children():
+		tag_desc_container_6.remove_child(x)
+		x.queue_free()
+
+
+
+
+
+func _on_slot_p_1_button_mouse_entered():
+	passive_tooltip_1.visible = true
+	passive_tooltip_name_1.text = "[b]" + str(PassiveDic.norm_items[str(indexp1)]["name"])
+
+
+
+
+	var c = Callable(PassiveDic, "setup_desc_" + str(indexp1))
+	passive_tooltip_desc_1.text = c.call(mainscreen, self)
+
+	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
+	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 60
+
+
+
+
+func _on_slot_p_1_button_mouse_exited():
 	passive_tooltip_1.visible = false
 
 
+func _on_slot_p_2_button_mouse_entered():
+	passive_tooltip_2.visible = true
+	passive_tooltip_name_2.text = "[b]" + str(PassiveDic.norm_items[str(indexp2)]["name"])
 
 
+
+
+	var c = Callable(PassiveDic, "setup_desc_" + str(indexp2))
+	passive_tooltip_desc_2.text = c.call(mainscreen, self)
+
+	passive_desc_tooltip_frame_2.size.y = passive_tooltip_desc_2.get_content_height() + 20
+	passive_tooltip_2.size.y = passive_desc_tooltip_frame_2.size.y + 60
+
+
+
+
+func _on_slot_p_2_button_mouse_exited():
+	passive_tooltip_2.visible = false
+
+
+func _on_slot_p_3_button_mouse_entered():
+	passive_tooltip_3.visible = true
+	passive_tooltip_name_3.text = "[b]" + str(PassiveDic.norm_items[str(indexp3)]["name"])
+
+
+
+
+	var c = Callable(PassiveDic, "setup_desc_" + str(indexp3))
+	passive_tooltip_desc_3.text = c.call(mainscreen, self)
+
+	passive_desc_tooltip_frame_3.size.y = passive_tooltip_desc_3.get_content_height() + 20
+	passive_tooltip_3.size.y = passive_desc_tooltip_frame_3.size.y + 60
+
+
+
+
+func _on_slot_p_3_button_mouse_exited():
+	passive_tooltip_3.visible = false
+
+
+
+@onready var tag_1 = $Shop/ShopSlots/UpgradeSlot1/Tag1
+@onready var tag_1_title = $Shop/ShopSlots/UpgradeSlot1/Tag1/Tag1Title
+@onready var tag_1_desc = $Shop/ShopSlots/UpgradeSlot1/Tag1/Tag1Desc
+@onready var tag_2 = $Shop/ShopSlots/UpgradeSlot2/Tag2
+@onready var tag_2_title = $Shop/ShopSlots/UpgradeSlot2/Tag2/Tag2Title
+@onready var tag_2_desc = $Shop/ShopSlots/UpgradeSlot2/Tag2/Tag2Desc
+@onready var tag_3 = $Shop/ShopSlots/UpgradeSlot3/Tag3
+@onready var tag_3_title = $Shop/ShopSlots/UpgradeSlot3/Tag3/Tag3Title
+@onready var tag_3_desc = $Shop/ShopSlots/UpgradeSlot3/Tag3/Tag3Desc
+
+
+func _on_upgrade_button_1_mouse_entered():
+	tag_1.visible = true
+	tag_1_title.text = "[color=" + str(UpgradeDic.norm_ups[str(upgrade_index1)]["mycolor"]) + "]" + str(UpgradeDic.norm_ups[str(upgrade_index1)]["name"])
+	
+	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index1))
+	tag_1_desc.text = c.call(mainscreen)
+		
+	tag_1.size.y = tag_1_desc.get_content_height() + 50
+	
+func _on_upgrade_button_2_mouse_entered():
+	tag_2.visible = true
+	tag_2_title.text = "[color=" + str(UpgradeDic.norm_ups[str(upgrade_index2)]["mycolor"]) + "]" + str(UpgradeDic.norm_ups[str(upgrade_index2)]["name"])
+	
+	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index2))
+	tag_2_desc.text = c.call(mainscreen)
+		
+	tag_2.size.y = tag_2_desc.get_content_height() + 50
+
+
+func _on_upgrade_button_3_mouse_entered():
+	tag_3.visible = true
+	tag_3_title.text = "[color=" + str(UpgradeDic.norm_ups[str(upgrade_index3)]["mycolor"]) + "]" + str(UpgradeDic.norm_ups[str(upgrade_index3)]["name"])
+	
+	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index3))
+	tag_3_desc.text = c.call(mainscreen)
+		
+	tag_3.size.y = tag_3_desc.get_content_height() + 50
+
+
+func _on_upgrade_button_1_mouse_exited():
+	tag_1.visible = false
+
+
+func _on_upgrade_button_2_mouse_exited():
+	tag_2.visible = false
+
+
+func _on_upgrade_button_3_mouse_exited():
+	tag_3.visible = false
+	
 
 
 @onready var pill_thumbnail_blocker = $Shop/ShopSlots/PillSlot/PillThumbnail/PillThumbnailBlocker
@@ -676,86 +1736,205 @@ func _on_pill_button_mouse_exited():
 
 
 
+@onready var rareshop_sfx = $rareshop_sfx
 
 
 func _on_reroll_rare_shop_pressed():
-	if mainscreen.tokens >= rare_reroll_cost:
-		mainscreen.tokens -= rare_reroll_cost
-		rare_reroll_cost += 5
-		
-		current_indexes.clear()
-		
-		var loopbreaker = 0
-		
-		
+	mainscreen.remaining_rare_reroll = 10
+	rare_reroll_tag.text = "[center][color=lightgreen]RARE CARDS HAVE SPAWNED"
+			
+	current_indexes.clear()
+	current_upgrade_indexes.clear()
+	
+	var loopbreaker = 0
+	
+	rareshop_sfx.play()
+	mainscreen.newday_animation.play("NewPhase")
+	
+	index1 = ItemDic.rare_pool.pick_random()
+	
+	while loopbreaker <= 999 and (current_indexes.has(index1) == true):
 		index1 = ItemDic.rare_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_indexes.has(index1) == true):
-			index1 = ItemDic.rare_pool.pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index1 = 1000
-		
-		loopbreaker = 0
-		
-		current_indexes += [index1]
-		
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		index1 = 1000
+	
+	loopbreaker = 0
+	
+	current_indexes += [index1]
+	
+	index2 = ItemDic.rare_pool.pick_random()
+	
+	while loopbreaker <= 999 and (current_indexes.has(index2) == true):
 		index2 = ItemDic.rare_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_indexes.has(index2) == true):
-			index2 = ItemDic.rare_pool.pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index2 = 1000
-		
-		loopbreaker = 0
-		
-		current_indexes += [index2]
-		
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		index2 = 1000
+	
+	loopbreaker = 0
+	
+	
+	current_indexes += [index3]
+	
+	index3 = ItemDic.rare_pool.pick_random()
+	
+	while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+		index3 = ItemDic.rare_pool.pick_random()
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		index3 = 1000
+	
+	loopbreaker = 0
+	
+	current_indexes += [index3]
 
-		index3 = PassiveDic.rare_pool.pick_random()
+
+#	index3 = PassiveDic.rare_pool.pick_random()
+#
+#	while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
+#		index3 = PassiveDic.rare_pool.pick_random()
+#		loopbreaker += 1
+#
+#	if loopbreaker == 1000:
+#		index3 = 10000
+#	loopbreaker = 0
+#
+#	current_passive_indexes.clear()
+#	current_passive_indexes += [index3]
+#
+	upgrade_index1 = UpgradeDic.rare_pool.pick_random()
+			
+	while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index1) == true):
+		upgrade_index1 = UpgradeDic.rare_pool.pick_random()
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		upgrade_index1 = "0"
+	loopbreaker = 0
+	
+	current_upgrade_indexes += [upgrade_index1]
+
+
+	upgrade_index2 = UpgradeDic.rare_pool.pick_random()
+	
+	while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index2) == true):
+		upgrade_index2 = UpgradeDic.rare_pool.pick_random()
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		upgrade_index2 = "0"
+	loopbreaker = 0
+	
+	current_upgrade_indexes += [upgrade_index2]
+
+
+	upgrade_index3 = UpgradeDic.rare_pool.pick_random()
+	
+	while loopbreaker <= 999 and (current_upgrade_indexes.has(upgrade_index3) == true):
+		upgrade_index3 = UpgradeDic.rare_pool.pick_random()
+		loopbreaker += 1
+	
+	if loopbreaker == 1000:
+		upgrade_index3 = "0"
+	loopbreaker = 0
+	
+	current_upgrade_indexes += [upgrade_index3]
+	
+	
+	slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
+	slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
+	slot_3_texture.texture = ItemDic.norm_items[str(index3)]["thumbnail"]
+
+	
+	slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
+	slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
+	slot_3_price.text = "[center]" + str(ItemDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
+	
+	upgrade_texture_1.texture = UpgradeDic.norm_ups[str(upgrade_index1)]["thumbnail"]
+	upgrade_texture_2.texture = UpgradeDic.norm_ups[str(upgrade_index2)]["thumbnail"]
+	upgrade_texture_3.texture = UpgradeDic.norm_ups[str(upgrade_index3)]["thumbnail"]
+	
+	upgrade_title_1.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index1)]["name"]
+	upgrade_title_2.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index2)]["name"]
+	upgrade_title_3.text = "[right]" +  UpgradeDic.norm_ups[str(upgrade_index3)]["name"]
+	
+
+	mainscreen.save()
+
+
+
+
+
+func update_my_slots():
+	
+	
+	slot4index = mainscreen.full_deck[str(index4)]["index"]
+	slot5index = mainscreen.full_deck[str(index5)]["index"]
+	slot6index = mainscreen.full_deck[str(index6)]["index"]
+
+	slot_4_texture.texture = ItemDic.norm_items[str(slot4index)]["thumbnail"]
+	slot_5_texture.texture = ItemDic.norm_items[str(slot5index)]["thumbnail"]
+	slot_6_texture.texture = ItemDic.norm_items[str(slot6index)]["thumbnail"]
+
+
+	var tags: Dictionary  
+	
+	tags = mainscreen.full_deck[str(index4)]["tags"]
+	
+	if tags.size() > 0:
+		for x in tag_icons_4.get_children():
+			tag_icons_4.remove_child(x)
+			x.queue_free()
 		
-		while loopbreaker <= 999 and (current_passive_indexes.has(index3) == true or mainscreen.all_passive_indexes.has(int(index3)) == true):
-			index3 = PassiveDic.rare_pool.pick_random()
-			loopbreaker += 1
+		var numb = 0
 		
-		if loopbreaker == 1000:
-			index3 = 10000
-		loopbreaker = 0
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_4.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+	
+	tags = mainscreen.full_deck[str(index5)]["tags"]
+	if tags.size() > 0:
 		
-		current_passive_indexes.clear()
-		current_passive_indexes += [index3]
+		for x in tag_icons_5.get_children():
+			tag_icons_5.remove_child(x)
+			x.queue_free()
+			
+			
+		var numb = 0
 		
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_5.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+			
+	tags = mainscreen.full_deck[str(index6)]["tags"]
+	if tags.size() > 0:
 		
+		for x in tag_icons_6.get_children():
+			tag_icons_6.remove_child(x)
+			x.queue_free()
+			
+		var numb = 0
 		
-		index4 = PillsDic.norm_items.keys().pick_random()
-		
-		while loopbreaker <= 999 and (current_pills_indexes.has(index4) == true):
-			index4 = PillsDic.norm_items.keys().pick_random()
-			loopbreaker += 1
-		
-		if loopbreaker == 1000:
-			index4 = 0
-		loopbreaker = 0
-		
-		current_pills_indexes.clear()
-		current_pills_indexes += [index4]
-		
-		
-		slot_1_texture.texture = ItemDic.norm_items[str(index1)]["thumbnail"]
-		slot_2_texture.texture = ItemDic.norm_items[str(index2)]["thumbnail"]
-		
-		slot_3_texture.texture = PassiveDic.norm_items[str(index3)]["thumbnail"]
-		
-		pill_thumbnail.texture = PillsDic.norm_items[str(index4)]["thumbnail"]
-		
-		
-		slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
-		slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
-		
-		slot_3_price.text = "[center]" + str(PassiveDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
-		
-		pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"]  * mainscreen.shop_price_mult) + " GOLD"
+		for x in tags.size():
+			var index = tags.keys()[numb]
+			var new = tag_icon_0.duplicate()
+			tag_icons_6.add_child(new)
+			new.visible = true
+			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			
+			numb+=1
+
 

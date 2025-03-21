@@ -10,11 +10,52 @@ var mainscreen : main:
 	set(value):
 		mainscreen = value
 		myparent = get_parent()
+@onready var tag_icons = $TagIcons
 
 
+@export var view_only = false
+
+#itemdic id
 var myindex
+
+#full deck entry id
 var mydictkey
+
+#card id
 var id
+
+#brand
+var brand : String
+
+#price change modis
+var price_modifier_mult : float = 1
+var price_modifier_add : float = 0
+
+var maxtags = 3
+
+
+#tags stored in card
+var tags : Dictionary:
+	set(value):
+		tags = value
+		
+
+		for x in tag_icons.get_children():
+			tag_icons.remove_child(x)
+			x.queue_free()
+		
+		var numb = 0
+		
+		for x in tags.size():
+			
+			var index = tags.keys()[numb]
+			var new : TextureRect = tag_icon_0.duplicate()
+			tag_icons.add_child(new)
+			new.texture = UpgradeDic.norm_ups[str(index)]["thumbnail"]
+			new.visible = true
+			numb += 1
+
+
 @onready var stack_display = $StackDisplay
 
 var stack = 0:
@@ -36,6 +77,17 @@ var stack = 0:
 @onready var tooltip_desc = $SkillTooltip/TooltipDesc
 @onready var desc_tooltip_frame = $SkillTooltip/TooltipTitleHolder/DescTooltipFrame
 
+@onready var tag_icon_0 = $TagIcon0
+
+#TAGS REPEAT FLAG
+var tag2_done = false
+
+var tag101_done = false
+
+var tag105_done = false
+var tag106_done = false
+var tag109_done = false
+
 
 func setup_button():
 	if myindex != null:
@@ -43,15 +95,177 @@ func setup_button():
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
 		id = ItemDic.norm_items[str(myindex)]["id"]
+		brand = ItemDic.norm_items[str(myindex)]["brand"]
 		
-
+		
+		price_modifier_add = mainscreen.card_modif_add
+		price_modifier_mult = mainscreen.card_modif_mult
+		maxtags = mainscreen.upgrade_per_card
+		
+		if id == 0:
+			maxtags += mainscreen.upgrade_bonus_0
+		if id == 1:
+			maxtags += mainscreen.upgrade_bonus_1
+		if id == 2:
+			maxtags += mainscreen.upgrade_bonus_2
+		if id == 3:
+			maxtags += mainscreen.upgrade_bonus_3
+		if id == 4:
+			maxtags += mainscreen.upgrade_bonus_4
+		if id == 5:
+			maxtags += mainscreen.upgrade_bonus_5
+		if id == 6:
+			maxtags += mainscreen.upgrade_bonus_6
+		if id == 7:
+			maxtags += mainscreen.upgrade_bonus_7
+		if id == 8:
+			maxtags += mainscreen.upgrade_bonus_8
+		if id == 9:
+			maxtags += mainscreen.upgrade_bonus_9
+		if id == 10:
+			maxtags += mainscreen.upgrade_bonus_10
+			
+			
+		#################################
+		#### EXTRA MODIFIERS BY TAGS ####
+		#################################
+		
+		##"2" = REPEAT
+		if tags.has("2") == true:
+			starting_repeat_count += tags["2"]
+		
+		#"6" = MADNESS
+		if tags.keys().has("6") == true:
+			price_modifier_mult *= 10 * tags["6"]
+		
+		#"100" = VOLATILE
+		if tags.keys().has("100") == true:
+			price_modifier_mult *= 1.5 * tags["100"]
+		
+		#"102" = VOLATILE
+		if tags.keys().has("102") == true:
+			price_modifier_mult *= 10 * tags["102"]
+		
+		#"103" = BANDWAGON
+		if tags.keys().has("103") == true:
+			if id <= 3:
+				price_modifier_mult *= 2 * tags["103"]
+		
+		#"107" = BIAS
+		if tags.keys().has("107") == true:
+			var n = 0
+			var repeat_stack = 0
+			for x in mainscreen.full_deck.size():
+				var array = mainscreen.full_deck.keys()
+				var target = array[n]
+				var check_index = mainscreen.full_deck[target]["index"]
+				
+				if id == ItemDic.norm_items[str(check_index)]["id"]:
+					repeat_stack += 1
+				
+				
+				n += 1
+			
+			
+			price_modifier_mult *= 1.1 * tags["107"] * repeat_stack
+	
+	
+		
+		
+		remaining_repeat_count = starting_repeat_count
+		
+		
+		
 func _on_pressed_gen_chart():
 	if myindex != null and cooldown_progress_bar.visible == false:
 		
+		var index = mainscreen.current_queue_skill.get_index() + 1
+		
+		if tags.has("101") and tag101_done == false:
+			if mainscreen.current_queue_skill.get_index() != 0:
+				if brand != mainscreen.queued_skills.get_child(index-2).brand:
+					mainscreen.current_queue_skill.price_modifier_mult *= 2.0 * tags["101"]
+					tag101_done = true
+		
+		#HONORED
+		if tags.keys().has("104"):
+			if mainscreen.current_queue_skill.get_index() != 0:
+				if randi_range(1,100) < 10.0 * tags["104"]:
+					mainscreen.tokens += 1
+		
+		#"105" = AFTERMARKET
+		if tags.keys().has("105") and tag105_done == false:
+			if mainscreen.remaining_discards == 0:
+				remaining_repeat_count += tags["105"]
+				tag105_done = true
+		
+		
+		
+		
+		#CULT
+		if tags.keys().has("108"):
+			if randi_range(1,100) < 5 * tags["108"]:
+				var newid = randi_range(1,10000)
+				while mainscreen.full_deck.keys().has(str(newid)):
+					newid = randi_range(1,10000)
+					
+				mainscreen.full_deck[str(newid)] = {
+					"index": myindex,
+					"stack": stack,
+					"tags" : tags
+				}
+				
+				mainscreen.current_remaining_deck[str(newid)] = {
+					"index": myindex,
+					"stack": stack,
+					"tags" : tags
+				}
+		
+		#"109" = EFFICIENCY
+		if tags.keys().has("109") == true and tag109_done == false:
+			if mainscreen.queued_skills.get_child_count() <= 3:
+				tag109_done = true
+				remaining_repeat_count += 1 * tags["109"]
+		
+		
+		
+		#"110" = ACE
+		if tags.keys().has("110") == true:
+			if mainscreen.queued_skills.get_child_count() <= 1:
+				price_modifier_mult *= 10 * tags["110"]
+			
+			
+					
+					
+		print("PRICE MULT IS " ,price_modifier_mult)
+		
+		
+		
+		
+			
 		var c = Callable(ItemDic, "active_item_" + str(myindex))
 		c.call(mainscreen, self)
 		
 		
+		
+		#ADD COPY UPON 'MADNESS'
+		if tags.keys().has("6"):
+			var newid = randi_range(0,10000000)
+			while mainscreen.full_deck.keys().has(str(newid)):
+				newid = randi_range(0,10000000)
+			
+			var newindex
+			if myindex < 110 and myindex > 100:
+				newindex = 100
+			elif myindex < 120 and myindex > 110:
+				myindex = 110
+				
+			mainscreen.full_deck[str(newid)] = {
+			"index": newindex,
+			"stack": stack,
+			"tags": tags,
+			}
+			
 	else:
 		no_skill_sfx.play()
 
@@ -108,6 +322,10 @@ func update_cooldown():
 
 
 @onready var skill_tooltip = $SkillTooltip
+@onready var tooltip_up = $SkillTooltip/TooltipUp
+@onready var up_tag_frame = $SkillTooltip/TooltipTitleHolder/UpTagFrame
+@onready var upgrade_tooltip_frame = $SkillTooltip/TooltipTitleHolder/UpgradeTooltipFrame
+@onready var tooltip_up_tag = $SkillTooltip/TooltipUpTag
 
 func _on_mouse_entered():
 	if self.scale == Vector2(1,1):
@@ -151,13 +369,103 @@ func _on_mouse_entered():
 			
 			
 			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
+			
 			tooltip_desc.text = c.call(mainscreen, self)
 			
+#			if tags.size() > 0:
+#				tooltip_desc.text += "\n\n"
+			
+			var numb = 0
+			
+			tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+			
+			for x in tags.size():
+				var index = tags.keys()[numb]
+				if tags[index] == 1:
+					tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+					
+					
+				else:
+					tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+				
+				#UPGRADE +INFO SETUP
+				tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+				var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+				tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+				
+				tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+				tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+				tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+				
+				var new = tag_0.duplicate()
+				tag_desc_container.add_child(new)
+				new.visible = true
+				
+				
+				numb += 1
+				
+				if numb != tags.size():
+					tooltip_up.text += ", "
+			
+			#THIS IS FOR DISPLAYING INDIVIDUAL TAG TOOLTIPS!!
+			#TO BE ADDED
+			#var level = tags[str(myindex)]
+			
+			tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
+			tooltip_up.text = mainscreen.format_text(tooltip_up.text)
+			
 			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
-			skill_tooltip.size.y = desc_tooltip_frame.size.y + 105
-			skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+			upgrade_tooltip_frame.size.y = tooltip_up.get_content_height() + 18
+			
+#			if tags.size() == 0:
+#				skill_tooltip.size.y = desc_tooltip_frame.size.y + 55
+#				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+#
+#				upgrade_tooltip_frame.visible = false
+#				up_tag_frame.visible = false
+#				tooltip_up.visible = false
+#				tooltip_up_tag.visible = false
+#
+#			else:
+				
+			upgrade_tooltip_frame.visible = true
+			up_tag_frame.visible = true
+			tooltip_up.visible = true
+			tooltip_up_tag.visible = true
+			
+			skill_tooltip.size.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67
+			
+			if view_only == false:
+				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+			else:
+				skill_tooltip.global_position.x = self.global_position.x + 100
+				skill_tooltip.global_position.y = self.global_position.y
+				
+			tag_desc_container.position = Vector2(308, -802)
+			tag_desc_container.position.y -= 198 - skill_tooltip.size.y
+			
+			if view_only == true:
+				tag_desc_container.alignment = 0
+				tag_desc_container.position = Vector2(308, 0)
+			
+			elif tag_desc_container.global_position.x > mainscreen.main_camera.global_position.x:
+				tag_desc_container.position.x = -271
+				
+#			if tag_desc_container.get_child_count() > 0:
+#				var check = tag_desc_container.get_child(tag_desc_container.get_child_count()-1)
+#				while check.global_position.y < mainscreen.main_camera.global_position.y - 360:
+#					tag_desc_container.global_position.y += 1
+#
+			
+			#tag_desc_container.global_position.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67 - 1000
 			#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
 			
+
+@onready var tag_0 = $SkillTooltip/Tag0
+@onready var tag_0_title = $SkillTooltip/Tag0/Tag0Title
+@onready var tag_0_desc = $SkillTooltip/Tag0/Tag0Desc
+@onready var tag_desc_container = $SkillTooltip/TagDescContainer
+
 
 func _on_mouse_exited():
 	if is_dragging == false:
@@ -168,6 +476,10 @@ func _on_mouse_exited():
 			self.z_index = 0
 			
 			skill_tooltip.visible = false
+			
+			for x in tag_desc_container.get_children():
+				tag_desc_container.remove_child(x)
+				x.queue_free()
 			
 			grey_block.visible = true
 		
@@ -184,7 +496,7 @@ var mouse_inside = false
 
 
 func _input(event):
-	if myindex != null:
+	if myindex != null and view_only == false:
 
 #		if event.is_action_pressed("right_click") and mouse_inside == true:
 #			var x = load("res://EndReports/item_info_popup.tscn")
@@ -205,7 +517,7 @@ func _input(event):
 		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
 			if self.disabled == false:
 				is_pressed = true
-				drag_check_timer.start(0.3)
+				drag_check_timer.start(0.15)
 		
 		if event.is_action_released("left_click"):
 			is_pressed = false
@@ -297,28 +609,34 @@ var is_dragging = false
 var myparent
 
 func _on_use_button_pressed():
-	print("PRESSED")
-	if myindex != null:
-		if is_queued == false:
-			mainscreen.add_queued_skill(self)
-		else:
-			mainscreen.remove_queued_skill(self)
-		
-		_on_mouse_exited()
-#	skill_tooltip.visible = false
-#	interact_button.visible = false
-#	_on_mouse_exited()
-#
-#	_on_pressed()
-#
-#	interact_button.visible = false
-#	var tween = self.create_tween()
-#	tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-#
-#	self.z_index = 0
-#
-#	grey_block.visible = true
-#
+	if view_only == false:
+		#print("PRESSED")
+		if myindex != null:
+			if is_queued == false:
+				mainscreen.add_queued_skill(self)
+				#tag 3 = repeat
+				if tags.has("3") == true:
+					mainscreen.max_card_count += tags["3"]
+			else:
+				mainscreen.remove_queued_skill(self)
+				if tags.has("3") == true:
+					mainscreen.max_card_count -= tags["3"]
+			
+			_on_mouse_exited()
+	#	skill_tooltip.visible = false
+	#	interact_button.visible = false
+	#	_on_mouse_exited()
+	#
+	#	_on_pressed()
+	#
+	#	interact_button.visible = false
+	#	var tween = self.create_tween()
+	#	tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+	#
+	#	self.z_index = 0
+	#
+	#	grey_block.visible = true
+	#
 
 
 func _on_info_button_pressed():
@@ -361,7 +679,7 @@ func _on_drag_check_timer_timeout():
 		
 		
 		self.reparent(mainscreen.my_skills)
-		print("DRAGGING")
+		#print("DRAGGING")
 		set_physics_process(true)
 		
 
@@ -381,10 +699,16 @@ func write_log():
 
 
 #FLAGS
+var starting_repeat_count = 0
 
 var remaining_repeat_count = 0:
 	set(value):
-		if remaining_repeat_count == 0 and value != 0:
+		if tags.keys().has("102") == true:
+			value = 0
+			remaining_repeat_count = 0
+		
+		
+		if remaining_repeat_count == 0 and value != 0 and mainscreen != null:
 			
 			if value == 1:
 				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
@@ -393,7 +717,7 @@ var remaining_repeat_count = 0:
 			if value == 3:
 				mainscreen.format_new_log("FOUR IN A ROW! RETRIGGERING * 4", true)
 			if value == 4:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
+				mainscreen.format_new_log("FIVE IN A ROW! RETRIGGERING * 2", true)
 			if value == 5:
 				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
 			if value == 6:
@@ -402,6 +726,14 @@ var remaining_repeat_count = 0:
 				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
 			if value == 8:
 				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
+		
+		
+		#PARROT
+		if value >= 3 and tag106_done == false:
+			if tags.has("106") == true:
+				value += tags["106"]
+				tag106_done = true
+				
 				
 		remaining_repeat_count = value
 		
@@ -409,3 +741,5 @@ var has_repeated = false
 
 
 var skill_triggered = false
+
+

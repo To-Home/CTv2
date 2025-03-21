@@ -259,14 +259,40 @@ class_name SaveLoader
 @export var charge_lv_max = 100000
 
 
+
+#ROUND STAT
+
+@export var game_just_started = true
+@export var bought_amount : float
+@export var base_remaining_sells : int
+@export var base_remaining_discards : int
+@export var start_balance : int
+@export var total_assets : float
+@export var gain_percent : float
+@export var remaining_sells : int
+@export var remaining_discards : int
+@export var phase_is_buy : bool
+@export var remaining_rare_reroll : int
+@export var base_max_card_count : int
+@export var max_card_count : int
+@export var card_modif_mult : float
+@export var card_modif_add : float
+
 #DAY END SHOP
 @export var shop_loaded: bool
+@export var already_upgraded : bool
 @export var shopindex1 : int
 @export var shopindex2 : int
 @export var shopindex3 : int
 @export var shopindex4 : int
 @export var shopindex5 : int
 @export var shopindex6 : int
+@export var shopindexp1 : int
+@export var shopindexp2 : int
+@export var shopindexp3 : int
+@export var shopindup1 : int
+@export var shopindup2 : int
+@export var shopindup3 : int
 
 #TARGET
 @export var week_due_debt: int

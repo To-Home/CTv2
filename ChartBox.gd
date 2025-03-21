@@ -20,7 +20,8 @@ class_name stock
 	set(value):
 		day = value
 		if gen_finished == true:
-			print("today is day" + str(day) + " rand_id = " + str(rand_id))
+			pass
+			#print("today is day" + str(day) + " rand_id = " + str(rand_id))
 #			if day >10 and (day+150)%400 == 0 and main_screen.real_main == true:
 				#add_stock_data()
 				
@@ -199,7 +200,7 @@ var tween_time = 0.6
 
 
 
-func add_bar(reapeat_number):
+func add_bar(reapeat_number, delay = false):
 	for x in reapeat_number:
 		
 		day += 1
@@ -295,9 +296,20 @@ func add_bar(reapeat_number):
 		
 		update_bars()
 		
+		if delay == true:
+			await get_tree().create_timer(0.05).timeout
+			main_screen.disable_all_skill()
+			var display = snappedf(my_data[str(day)]["Close"], 0.01)
+			main_screen.price_var_text.text = "[right]$" + str(display)
+			
 #		main_screen.update_price_data()
 #		main_screen.update_balance_data()
+	
+	if delay == true:
+		var display = snappedf(my_data[str(day)]["Close"], 0.01)
+		main_screen.price_var_text.text = "[right]$" + str(display)
 		
+		main_screen.enable_all_skill()
 
 var buy_sell_list: Array
 
@@ -623,7 +635,7 @@ func setup_id():
 		while FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres") == true:
 			rand_id = randi_range(10000,99999)
 			
-		print("gen done")
+		#print("gen done")
 		
 		new_stock_save = SaveStockData.new()
 			
@@ -704,10 +716,9 @@ var too_bearish = false
 
 var base_volatility = 0.005:
 	set(value):
-		if value > 1:
-			value = 0.24
 		
 		base_volatility = value
+
 
 #PRICE DATA GENERATORS
 var prev = 0
@@ -858,7 +869,7 @@ func gen_next_price_data_down():
 		else:
 			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 		
-		print("gen down ", change_amount, " next close ", next_close)
+		#print("gen down ", change_amount, " next close ", next_close)
 		
 #+1. UP
 func gen_next_price_data_up():
@@ -894,7 +905,7 @@ func gen_next_price_data_up():
 
 
 func gen_next_price_data_specific():
-	print("specific", base_volatility)
+	#print("specific", base_volatility)
 	if main_screen.real_main == true:
 		
 		var change_amount = 1 + base_volatility
@@ -919,7 +930,7 @@ func gen_next_price_data_specific():
 		else:
 			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 		
-		print("gen down ", change_amount, " next close ", next_close)
+		#print("gen down ", change_amount, " next close ", next_close)
 		
 		
 func check_data(checkdate : int, gen_mode = 0):
@@ -933,6 +944,9 @@ func check_data(checkdate : int, gen_mode = 0):
 			addfor = main_screen.temp_tick
 		print("mydata size ", my_data.keys().size(), "day ", day, "checkdate ", checkdate)
 		print("ADDED DATA FOR ", addfor)
+		
+		
+		
 		add_stock_data(addfor, gen_mode)
 		
 var lcounter = 1
@@ -987,7 +1001,7 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 		if lcounter%79 == 0:
 			standardclose = next_close
 		
-		print("gen mode", gen_mode)
+		#print("gen mode", gen_mode)
 		
 						
 		

@@ -335,17 +335,45 @@ func save_game():
 	save_data.charge_lv = main_screen.charge_lv
 	save_data.charge_lv_max = main_screen.charge_lv_max
 	
+	
+	#ROUND STAT
+	save_data.base_max_card_count = main_screen.base_max_card_count
+	save_data.max_card_count = main_screen.max_card_count
+	save_data.bought_amount = main_screen.bought_amount
+	save_data.game_just_started = main_screen.game_just_started
+	save_data.base_remaining_sells = main_screen.base_remaining_sells
+	save_data.base_remaining_discards = main_screen.base_remaining_discards
+	save_data.start_balance = main_screen.start_balance
+	save_data.total_assets = main_screen.total_assets
+	save_data.gain_percent = main_screen.gain_percent
+	save_data.remaining_sells = main_screen.remaining_sells
+	save_data.remaining_discards = main_screen.remaining_discards
+	save_data.phase_is_buy = main_screen.phase_is_buy
+	save_data.remaining_rare_reroll = main_screen.remaining_rare_reroll
+	save_data.card_modif_mult = main_screen.card_modif_mult
+	save_data.card_modif_add = main_screen.card_modif_add
+	
 	#DAY END SHOP
 	
 	if main_screen.shop_loaded == true:
 		save_data.shop_loaded = main_screen.shop_loaded
 		if main_screen.end_day_shop != null:
+			save_data.already_upgraded = main_screen.end_day_shop.already_upgraded
 			save_data.shopindex1 = main_screen.end_day_shop.index1
 			save_data.shopindex2 = main_screen.end_day_shop.index2
 			save_data.shopindex3 = main_screen.end_day_shop.index3
 			save_data.shopindex4 = main_screen.end_day_shop.index4
+			save_data.shopindex5 = main_screen.end_day_shop.index5
 			save_data.shopindex6 = main_screen.end_day_shop.index6
-		
+			
+			save_data.shopindexp1 = main_screen.end_day_shop.indexp1
+			save_data.shopindexp2 = main_screen.end_day_shop.indexp2
+			save_data.shopindexp3 = main_screen.end_day_shop.indexp3
+			
+			save_data.shopindup1 = main_screen.end_day_shop.upgrade_index1
+			save_data.shopindup2 = main_screen.end_day_shop.upgrade_index2
+			save_data.shopindup3 = main_screen.end_day_shop.upgrade_index3
+			
 	#TARGET
 	
 	save_data.week_due_debt = main_screen.week_due_debt
@@ -387,12 +415,14 @@ func save_game():
 	print("POST CLEAR")
 	for x in main_screen.all_skill_buttons.size():
 		current_skill_button = main_screen.all_skill_buttons[index]
-		print("save " + str(current_skill_button))
+		#print("save " + str(current_skill_button))
 		
 		save_data.active_skills_data[index] = {
 			  "remaining_cd": current_skill_button.cooldown_progress_bar.value,
 			  "remaining_trigger_time": current_skill_button.remaining_trigger_time,
 			  "stack": current_skill_button.stack,
+			  "myindex": current_skill_button.myindex,
+			  "id": current_skill_button.id
 	   		}
 			
 		index += 1
@@ -463,11 +493,11 @@ func load_game():
 		
 		
 		if save_data == null:
-			print("error")
+			print("error - no save but trying to load")
 		
 		#VARIABLES TO LOAD
 		main_screen.saveload_finished = false
-		
+		main_screen.start_day_button.visible = false
 		
 		#BALANCE RELATED
 		if save_data.balance != null:
@@ -836,7 +866,13 @@ func load_game():
 		#DECK
 		main_screen.full_deck = save_data.full_deck
 		main_screen.current_remaining_deck = save_data.current_remaining_deck
+		if main_screen.current_remaining_deck.size() > 0:
+			main_screen.remaining_cards_button.disabled = false
+			
 		main_screen.current_trash_deck = save_data.current_trash_deck
+		if main_screen.current_trash_deck.size() > 0:
+			main_screen.discard_cards_button.disabled = false 
+			
 		main_screen.current_hand = save_data.current_hand
 		
 			
@@ -916,15 +952,38 @@ func load_game():
 		main_screen.color3 = save_data.color3
 		main_screen.stock_choice_dic = save_data.stock_choice_dic
 		
+		#ROUND DATA
+		main_screen.base_max_card_count = save_data.base_max_card_count
+		main_screen.max_card_count = save_data.max_card_count
+		main_screen.bought_amount = save_data.bought_amount
+		main_screen.game_just_started = save_data.game_just_started
+		main_screen.base_remaining_sells = save_data.base_remaining_sells
+		main_screen.base_remaining_discards = save_data.base_remaining_discards
+		main_screen.start_balance = save_data.start_balance
+		main_screen.total_assets = save_data.total_assets
+		main_screen.gain_percent = save_data.gain_percent
+		main_screen.remaining_sells = save_data.remaining_sells
+		main_screen.remaining_discards = save_data.remaining_discards
+		main_screen.phase_is_buy = save_data.phase_is_buy
+		main_screen.remaining_rare_reroll = save_data.remaining_rare_reroll
+		main_screen.card_modif_mult = save_data.card_modif_mult
+		main_screen.card_modif_add = save_data.card_modif_add
+		
 		#DAY END SHOP
 		main_screen.shop_loaded = save_data.shop_loaded
 		if save_data.shop_loaded == true:
+			main_screen.start_day_button.visible = true
+			main_screen.remaining_rare_reroll += 1
 			#item 0 to be deleted
 			if save_data.shopindex1 != 0:
-				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex6)
+				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex5, save_data.shopindex6, save_data.shopindexp1, save_data.shopindexp2, save_data.shopindexp3, save_data.shopindup1, save_data.shopindup2, save_data.shopindup3)
 			else:
 				main_screen.load_day_end_shop()
-		
+			
+			main_screen.end_day_shop.already_upgraded = save_data.already_upgraded
+			
+		else:
+			main_screen.start_day_button.visible = false
 		
 		#ETC
 		main_screen.lev_stack = save_data.lev_stack
@@ -938,9 +997,16 @@ func load_game():
 		main_screen.rare_reroll_cost = save_data.rare_reroll_cost
 		
 		
+		
+		
+		
 		#TUTORIAL
 		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done
 		main_screen.tips_seen = save_data.tips_seen
+		
+		
+		
+		main_screen.stock_list.visible = true
 		
 	else:
 		
@@ -948,6 +1014,7 @@ func load_game():
 		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.new_prof_pic) + ".png")
 		
 		main_screen.add_new_stock()
+		
 		main_screen.refresh_visible_stocks()
 	
 	

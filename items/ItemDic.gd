@@ -2,9 +2,25 @@ extends Node
 
 class_name itemdic
 
-var norm_pool : Array = ["105","121"]
-var rare_pool : Array = ["105","121"]
+var norm_pool : Array = ["101", "102", "103","111", "112", "113"]
+var rare_pool : Array = ["105","121", "122"]
 var norm_items : Dictionary = {
+	"0": {
+		"name" : "EMPTY",
+		"thumbnail" : load("res://Graphics/UI/skills/hourglass1.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :1,
+		"id" : 0
+	},	
+		
 	"11" : {
 		"name" : "SELL",
 		"thumbnail" : load("res://Graphics/UI/shop/shop13.png"),
@@ -18,7 +34,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" : -3,
-		"id": 999999999999
+		"id": 999999999999,
+		"brand": "null"
 	},
 	
 	"12" : {
@@ -47,7 +64,9 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 3,
 		"cost_dir" : 9,
-		"modify" : 4
+		"modify" : 4,
+		"id": 999999999999,
+		"brand": "null"
 	},
 	"14" : {
 		"name" : "BLOCK SALE",
@@ -181,9 +200,26 @@ var norm_items : Dictionary = {
 		"modify" :0
 	},	
 	
+	"100" : {
+		"name" : "0: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull0.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : 0,
+		"brand": "BULL"
+	},	
+	
 	"101" : {
-		"name" : "+1%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/101.png"),
+		"name" : "1: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull1.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -194,12 +230,13 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :1,
-		"id" : 1
+		"id" : 1,
+		"brand": "BULL"
 	},	
 	
 	"102" : {
-		"name" : "+2%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/102.png"),
+		"name" : "2: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull2.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -210,12 +247,13 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :2,
-		"id" : 2
+		"id" : 2,
+		"brand": "BULL"
 	},	
 	
 	"103" : {
-		"name" : "+3%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/103.png"),
+		"name" : "3: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull3.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -226,12 +264,29 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :3,
-		"id" : 3
+		"id" : 3,
+		"brand": "BULL"
+	},	
+	"104" : {
+		"name" : "4: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull4.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :4,
+		"id" : 4,
+		"brand": "BULL"
 	},	
 	
 	"105" : {
-		"name" : "+5%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/103.png"),
+		"name" : "5: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull5.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -242,12 +297,99 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :5,
-		"id" : 5
+		"id" : 5,
+		"brand": "BULL"
+	},	
+	
+	"106" : {
+		"name" : "6: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull6.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :6,
+		"id" : 6,
+		"brand": "BULL"
+	},	
+	
+	"107" : {
+		"name" : "7: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull7.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :7,
+		"id" : 7,
+		"brand": "BULL"
+	},	
+	
+	"108" : {
+		"name" : "8: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull8.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :8,
+		"id" : 8,
+		"brand": "BULL"
+	},	
+	
+	"109" : {
+		"name" : "9: BULL",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bull9.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :8,
+		"id" : 9,
+		"brand": "BULL"
+	},	
+	
+	
+	"110" : {
+		"name" : "0: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear0.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : 0,
+		"brand": "BEAR"
 	},	
 	
 	"111" : {
-		"name" : "-1%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/111.png"),
+		"name" : "1: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear1.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -258,12 +400,13 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-1,
-		"id" : 1
+		"id" : 1,
+		"brand": "BEAR"
 	},	
 	
 	"112" : {
-		"name" : "-2%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/112.png"),
+		"name" : "2: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear2.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -274,12 +417,13 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-2,
-		"id" : 2
+		"id" : 2,
+		"brand": "BEAR"
 	},	
 	
 	"113" : {
-		"name" : "-3%",
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/113.png"),
+		"name" : "3: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear3.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -290,7 +434,108 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-3,
-		"id" : 3
+		"id" : 3,
+		"brand": "BEAR"
+	},	
+	"114" : {
+		"name" : "4: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear4.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-4,
+		"id" : 4,
+		"brand": "BEAR"
+	},	
+	"115" : {
+		"name" : "5: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear5.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-5,
+		"id" : 5,
+		"brand": "BEAR"
+	},	
+	
+	"116" : {
+		"name" : "6: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear6.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-6,
+		"id" : 6,
+		"brand": "BEAR"
+	},	
+	
+	"117" : {
+		"name" : "7: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear7.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-7,
+		"id" : 7,
+		"brand": "BEAR"
+	},	
+	
+	"118" : {
+		"name" : "8: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear8.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-8,
+		"id" : 8,
+		"brand": "BEAR"
+	},	
+	
+	"119" : {
+		"name" : "9: BEAR",
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bear9.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :-9,
+		"id" : 9,
+		"brand": "BEAR"
 	},	
 	
 	"121" : {
@@ -305,9 +550,25 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"cost" : 1,
 		"cost_dir" : 9,
-		"modify" :0
+		"modify" :0,
+		"id" : 121
 	},	
 	
+	"122" : {
+		"name" : "20: ADAPTIVE",
+		"thumbnail" : load("res://Graphics/UI/assets/asset2.png"),
+		"desc" : "ADAPTIVE BIG CHANGE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :20,
+		"id" : 20
+	},	
 	
 	"1001" : {
 		"name" : "PANIC SELL",
@@ -387,7 +648,10 @@ var norm_items : Dictionary = {
 }
 
 
-
+func setup_desc_0(mainscreen:main, mybutton = null) -> String:
+	var desc = "THERE USED TO BE A CARD HERE..."
+	
+	return mainscreen.format_text(desc)
 func active_item_11(mainscreen:main, mybutton = null):
 	mainscreen.new_stock.base_volatility = -0.03
 	mainscreen.share_stack += 1
@@ -608,9 +872,26 @@ func setup_desc_22(mainscreen:main, mybutton = null) -> String:
 	
 
 
+func active_item_100(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(100)]["cost"], ItemDic.norm_items[str(100)]["cost_dir"])
+	
+
+
+
+func setup_desc_100(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (0.0 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	
+	modif_final = snappedf(modif_final, 0.01)
+
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
 
 func active_item_101(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = 0.01
+	mainscreen.new_stock.base_volatility =(0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(101)]["cost"], ItemDic.norm_items[str(101)]["cost_dir"])
@@ -619,12 +900,14 @@ func active_item_101(mainscreen:main, mybutton = null):
 
 
 func setup_desc_101(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE +1%"
+	var modif_final : float = (1 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 
 func active_item_102(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = 0.02
+	mainscreen.new_stock.base_volatility =(0.02 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(102)]["cost"], ItemDic.norm_items[str(102)]["cost_dir"])
@@ -632,72 +915,268 @@ func active_item_102(mainscreen:main, mybutton = null):
 	
 
 func setup_desc_102(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE +2%"
+	var modif_final : float = (2 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 	
 func active_item_103(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = 0.03
+	mainscreen.new_stock.base_volatility =(0.03 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(103)]["cost"], ItemDic.norm_items[str(103)]["cost_dir"])
 
 
 func setup_desc_103(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE +3%"
+	var modif_final : float = (3 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+func active_item_104(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.04 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(104)]["cost"], ItemDic.norm_items[str(104)]["cost_dir"])
+
+
+func setup_desc_104(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (4 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 	
-	
 func active_item_105(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = 0.05
-	
+	mainscreen.new_stock.base_volatility = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	print("105 ADD: ", (0.05 + (mybutton.price_modifier_add/100)))
+	print("105 MULT: ", mybutton.price_modifier_mult)
+	print("105 VOL: ", mainscreen.new_stock.base_volatility)
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(105)]["cost"], ItemDic.norm_items[str(105)]["cost_dir"])
 
 
 func setup_desc_105(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE +5%"
+	var modif_final : float = (5 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 	
 
+
+func active_item_106(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.06 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(106)]["cost"], ItemDic.norm_items[str(106)]["cost_dir"])
+	
+
+
+
+func setup_desc_106(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (6 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func active_item_107(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(107)]["cost"], ItemDic.norm_items[str(107)]["cost_dir"])
+	
+
+
+
+func setup_desc_107(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (7 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+
+
+func active_item_108(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.08 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(108)]["cost"], ItemDic.norm_items[str(108)]["cost_dir"])
+	
+
+
+
+func setup_desc_108(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (8 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+	
+
+
+func active_item_109(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.09 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(109)]["cost"], ItemDic.norm_items[str(109)]["cost_dir"])
+	
+
+
+
+func setup_desc_109(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (9 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE +" + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+
+func active_item_110(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(110)]["cost"], ItemDic.norm_items[str(110)]["cost_dir"])
+	
+func setup_desc_110(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (0.0 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+	
+	
 func active_item_111(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = -0.01
+	mainscreen.new_stock.base_volatility =(-0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(111)]["cost"], ItemDic.norm_items[str(111)]["cost_dir"])
 	
 func setup_desc_111(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE -1%"
+	var modif_final : float = (-1 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 
 func active_item_112(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = -0.02
+	mainscreen.new_stock.base_volatility =(-0.02 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(112)]["cost"], ItemDic.norm_items[str(112)]["cost_dir"])
 
 
 func setup_desc_112(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE -2%"
+	var modif_final : float = (-2 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 	
 func active_item_113(mainscreen:main, mybutton = null):
-	mainscreen.new_stock.base_volatility = -0.03
+	mainscreen.new_stock.base_volatility =(-0.03 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
 	mainscreen.last_used_skill = mybutton.myindex
 	mainscreen.new_stock.check_data(ItemDic.norm_items[str(113)]["cost"], ItemDic.norm_items[str(113)]["cost_dir"])
 
 
 func setup_desc_113(mainscreen:main, mybutton = null) -> String:
-	var desc = "PRICE -3%"
+	var modif_final : float = (-3 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+func active_item_114(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.04 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(114)]["cost"], ItemDic.norm_items[str(114)]["cost_dir"])
+
+
+func setup_desc_114(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-4 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+func active_item_115(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(115)]["cost"], ItemDic.norm_items[str(115)]["cost_dir"])
+
+
+func setup_desc_115(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-5 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
 	
 	return mainscreen.format_text(desc)
 
 
+func active_item_116(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.06 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(116)]["cost"], ItemDic.norm_items[str(116)]["cost_dir"])
+	
+func setup_desc_116(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-6 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+func active_item_117(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(117)]["cost"], ItemDic.norm_items[str(117)]["cost_dir"])
+	
+func setup_desc_117(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-7 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+
+func active_item_118(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.08 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(118)]["cost"], ItemDic.norm_items[str(118)]["cost_dir"])
+	
+func setup_desc_118(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-8 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+
+
+func active_item_119(mainscreen:main, mybutton = null):
+	mainscreen.new_stock.base_volatility =(-0.09 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+	
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(119)]["cost"], ItemDic.norm_items[str(119)]["cost_dir"])
+	
+func setup_desc_119(mainscreen:main, mybutton = null) -> String:
+	var modif_final : float = (-9 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+	modif_final = snappedf(modif_final, 0.01)
+	var desc = "PRICE " + str(modif_final) + "%"
+	
+	return mainscreen.format_text(desc)
+	
+	
+		
 	
 func active_item_121(mainscreen:main, mybutton = null):
 	mainscreen.new_stock.base_volatility = 0
@@ -726,8 +1205,24 @@ func active_item_121(mainscreen:main, mybutton = null):
 		
 		mybutton.skill_triggered = true
 		
+		
 func setup_desc_121(mainscreen:main, mybutton = null) -> String:
 	var desc = "REPEATS ALL PREVIOUS COMMANDS"
+	
+	return mainscreen.format_text(desc)
+
+
+func active_item_122(mainscreen:main, mybutton = null):
+	if mainscreen.phase_is_buy == true:
+		mainscreen.new_stock.base_volatility = -0.2
+	else:
+		mainscreen.new_stock.base_volatility = 0.2
+	mainscreen.last_used_skill = mybutton.myindex
+	mainscreen.new_stock.check_data(ItemDic.norm_items[str(122)]["cost"], ItemDic.norm_items[str(112)]["cost_dir"])
+
+
+func setup_desc_122(mainscreen:main, mybutton = null) -> String:
+	var desc = "+20% PRICE WHEN SELLING, -20% PRICE WHEN BUYING"
 	
 	return mainscreen.format_text(desc)
 

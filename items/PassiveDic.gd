@@ -3,8 +3,8 @@ extends Node
 class_name passivedic
 
 
-var norm_pool : Array = ["100","101"]
-var rare_pool : Array = ["1001","1002","8","1004","1005",]
+var norm_pool : Array = ["103","104","106","107","108","109"]
+var rare_pool : Array = ["1001","1002","8","1004","1005"]
 
 
 var norm_items : Dictionary = {
@@ -168,7 +168,7 @@ var norm_items : Dictionary = {
 		"name" : "SHARE +1",
 		"thumbnail" : load("res://Graphics/UI/advisors/librarian.png"),
 		"desc" : "",
-		"price" : 3,
+		"price" : 0,
 		"sellprice" : 0,
 		"TYPE" : "PASSIVE",
 		"char_skill" : false,
@@ -176,16 +176,100 @@ var norm_items : Dictionary = {
 	},	
 	
 	"101" : {
-		"name" : "+10% ON +1%",
-		"thumbnail" : load("res://Graphics/UI/advisors/librarian.png"),
+		"name" : "+10% ON 1",
+		"thumbnail" : load("res://Graphics/UI/advisors/snowman.png"),
 		"desc" : "",
-		"price" : 3,
+		"price" : 0,
 		"sellprice" : 0,
 		"TYPE" : "PASSIVE",
 		"char_skill" : false,
 		"triggerable" : true
 	},	
 	
+	"102" : {
+		"name" : "DISCARD +99",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	
+	"103" : {
+		"name" : "BUBBLE",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	
+	"104" : {
+		"name" : "GOLDEN AGE",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	
+	"105" : {
+		"name" : "CHART PATTERNS",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	"106" : {
+		"name" : "EXTENSION",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	
+	"107" : {
+		"name" : "JACKPOT",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	"108" : {
+		"name" : "EXCHANGE",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
+	"109" : {
+		"name" : "NOISY MARKET",
+		"thumbnail" : load("res://Graphics/UI/advisors/banker.png"),
+		"desc" : "",
+		"price" : 0,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"triggerable" : true
+	},	
 	
 	"1001" : {
 		"name" : "PARROT",
@@ -736,6 +820,255 @@ func setup_desc_101(mainscreen:main, mybutton = null) -> String:
 	var desc = "+10% when '1' is used"
 	
 	return mainscreen.format_text(desc)
+
+
+
+
+
+func signal_passive_102(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mainscreen.remaining_discards += 99
+		mainscreen.base_remaining_discards += 99
+	
+	
+func disconnect_passive_102(mainscreen:main, mybutton = null):
+	if mainscreen.saveload_finished == true:
+		mainscreen.remaining_discards -= 99
+		mainscreen.base_remaining_discards -= 99
+
+func reserve_passive_102(mainscreen:main, mybutton = null):
+	pass
+	
+func passive_item_102(mainscreen:main, mybutton = null):
+	pass
+	
+	
+func setup_desc_102(mainscreen:main, mybutton = null) -> String:
+	var desc = "+99 DISCARDS PER DAY"
+	
+	return mainscreen.format_text(desc)
+
+
+
+
+
+func signal_passive_103(mainscreen:main, mybutton = null):
+	mainscreen.connect("change_over_20p" , mybutton.reserve_passive)
+	
+func disconnect_passive_103(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("change_over_20p" , mybutton.reserve_passive)
+
+func reserve_passive_103(mainscreen:main, mybutton = null):
+	if mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+func passive_item_103(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	mainscreen.current_queue_skill.remaining_repeat_count += 1
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	mybutton.queued_trigger = false
+	mainscreen.format_new_log("TRIGGERED 'BUBBLE'!")
+	
+func setup_desc_103(mainscreen:main, mybutton = null) -> String:
+	var desc = "IF TRIGGERED CARD EFFECT WAS BIGGER THAN +/-20%, RETRIGGER IT."
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_104(mainscreen:main, mybutton = null):
+	mainscreen.card_modif_mult *= 10
+	mybutton.stack = 10
+	mainscreen.connect("hand_sequence_ended" , mybutton.reserve_passive)
+	
+func disconnect_passive_104(mainscreen:main, mybutton = null):
+	mainscreen.card_modif_mult -= mybutton.stack
+	mainscreen.disconnect("hand_sequence_ended" , mybutton.reserve_passive)
+
+func reserve_passive_104(mainscreen:main, mybutton = null):
+	mybutton.queued_trigger = true
+	mainscreen.queued_passive_tick += 1
+		
+func passive_item_104(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	mainscreen.card_modif_mult /= mybutton.stack
+	mybutton.stack -= 0.2
+	mainscreen.card_modif_mult *= mybutton.stack
+	
+	mybutton.queued_trigger = false
+	mainscreen.format_new_log("TRIGGERED 'GOLDEN AGE'!")
+	
+func setup_desc_104(mainscreen:main, mybutton = null) -> String:
+	var desc = "ALL CARD EFFECT X10.0.\nTHIS BONUS DECAYS BY 0.1 EVERY TIME A CARD HAS BEEN TRIGGERED."
+	
+	if mybutton is MyPassiveButton:
+		var stacks = snappedf(mybutton.stack, 0.01)
+		desc = "ALL CARD EFFECT X" + str(stacks) + ".\nTHIS BONUS DECAYS BY 0.2 EVERY TIME A CARD HAS BEEN TRIGGERED."
+		
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_105(mainscreen:main, mybutton = null):
+	mainscreen.connect("five_row" , mybutton.reserve_passive)
+	
+func disconnect_passive_105(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("five_row" , mybutton.reserve_passive)
+
+func reserve_passive_105(mainscreen:main, mybutton = null):
+	mybutton.queued_trigger = true
+	mainscreen.queued_passive_tick += 1
+		
+func passive_item_105(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	var target : MySkillButton = mainscreen.queued_skills.get_child(0)
+	
+	var index : int = int(target.myindex)
+	var stack : int = target.stack
+	var tags : Dictionary = target.tags
+	
+	var newid = randi_range(1,10000)
+	
+	while mainscreen.full_deck.keys().has(str(newid)):
+		newid = randi_range(1,10000)
+		
+	mainscreen.full_deck[str(newid)] = {
+		"index": index,
+		"stack": stack,
+		"tags" : tags
+	}
+	
+	mainscreen.current_remaining_deck[str(newid)] = {
+		"index": index,
+		"stack": stack,
+		"tags" : tags
+	}
+
+	
+	mybutton.queued_trigger = false
+	mainscreen.format_new_log("TRIGGERED 'CHART PATTERNS'!")
+	
+func setup_desc_105(mainscreen:main, mybutton = null) -> String:
+	var desc = "IF FIVE IN A ROW HAS BEEN PLAYED, COPY THE FIRST CARD INTO THE DECK"
+
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_106(mainscreen:main, mybutton = null):
+	mainscreen.connect("one_card_played" , mybutton.reserve_passive)
+	
+func disconnect_passive_106(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("one_card_played" , mybutton.reserve_passive)
+
+func reserve_passive_106(mainscreen:main, mybutton = null):
+	if mainscreen.remaining_sells == 0 and mainscreen.phase_is_buy == false:
+		if mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+			mybutton.queued_trigger = true
+			mainscreen.queued_passive_tick += 1
+		
+func passive_item_106(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	mainscreen.current_queue_skill.remaining_repeat_count += 3
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	mybutton.queued_trigger = false
+	
+	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
+	
+func setup_desc_106(mainscreen:main, mybutton = null) -> String:
+	var desc = "IF ONLY ONE CARD IS PLAYED ON THE LAST SELL, RETRIGGER +3"
+	
+	return mainscreen.format_text(desc)
+	
+
+
+func signal_passive_107(mainscreen:main, mybutton = null):
+	mybutton.stack = 0
+	mainscreen.connect("p7_card_used" , mybutton.reserve_passive)
+	
+func disconnect_passive_107(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("p7_card_used" , mybutton.reserve_passive)
+
+func reserve_passive_107(mainscreen:main, mybutton = null):
+	mybutton.queued_trigger = true
+	mainscreen.queued_passive_tick += 1
+		
+func passive_item_107(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	mainscreen.balance += 77 + (mybutton.stack * 7)
+	
+	mybutton.stack += 1
+	
+	mybutton.queued_trigger = false
+	
+	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
+	
+func setup_desc_107(mainscreen:main, mybutton = null) -> String:
+	var desc = "GAIN +$77 EVERYTIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
+	
+	if mybutton is MyPassiveButton:
+		var stack = 77 + (mybutton.stack * 7)
+		desc = "BALANCE +$" + str(mainscreen.format_number_big_with_k(stack)) + " EVERYTIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_108(mainscreen:main, mybutton = null):
+	mybutton.stack = 0
+	mainscreen.connect("p1_card_used" , mybutton.reserve_passive)
+	
+func disconnect_passive_108(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("p1_card_used" , mybutton.reserve_passive)
+
+func reserve_passive_108(mainscreen:main, mybutton = null):
+	if randi_range(1,100) <= 50:
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+func passive_item_108(mainscreen:main, mybutton = null):
+	mainscreen.play_next_skill_is_no_new_day = true
+	
+	mainscreen.tokens += 1
+	
+	mybutton.queued_trigger = false
+	
+	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
+	
+func setup_desc_108(mainscreen:main, mybutton = null) -> String:
+	var desc = "EVERYTIME CARD '1' IS TRIGGERED, GAIN 1 TOKEN BY 50% CHANCE" 
+	
+	return mainscreen.format_text(desc)
+
+
+
+func signal_passive_109(mainscreen:main, mybutton = null):
+	mainscreen.upgrade_bonus_0 += 1
+	mainscreen.upgrade_bonus_1 += 1
+	mainscreen.upgrade_bonus_2 += 1
+	mainscreen.upgrade_bonus_3 += 1
+func disconnect_passive_109(mainscreen:main, mybutton = null):
+	mainscreen.upgrade_bonus_0 -= 1
+	mainscreen.upgrade_bonus_1 -= 1
+	mainscreen.upgrade_bonus_2 -= 1
+	mainscreen.upgrade_bonus_3 -= 1
+
+func reserve_passive_109(mainscreen:main, mybutton = null):
+
+	pass
+		
+func passive_item_109(mainscreen:main, mybutton = null):
+	pass
+	
+func setup_desc_109(mainscreen:main, mybutton = null) -> String:
+	var desc = "ALL CARDS NUMBERED '3' OR LESS GAINS +1 MAX UPGRADE" 
+	
+	return mainscreen.format_text(desc)
+
 
 
 

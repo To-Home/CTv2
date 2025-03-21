@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=43 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
@@ -11,11 +11,17 @@
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="9_yd10s"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="11_8p2th"]
+[ext_resource type="Texture2D" uid="uid://c4dyr0m0nota1" path="res://Graphics/UI/remakeskillicons/bear1.png" id="11_a5ujt"]
+[ext_resource type="Texture2D" uid="uid://deehtueqo5oy8" path="res://Graphics/UI/tags/tag3.png" id="11_agw0r"]
 [ext_resource type="Texture2D" uid="uid://bl0njqtrr5uxw" path="res://Graphics/UI/shop/shop_lock.png" id="11_se84j"]
+[ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="12_gw22p"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="12_os2va"]
+[ext_resource type="Texture2D" uid="uid://bq6uqoe0rul2c" path="res://Graphics/UI/tags/tag2.png" id="13_hql4y"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="13_jnkkf"]
 [ext_resource type="AudioStream" uid="uid://bvnyqs83os0ls" path="res://SFX/shop_buy.wav" id="15_rpinl"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="16_n8ux7"]
+[ext_resource type="AudioStream" uid="uid://c8dt3tg5r0c7e" path="res://SFX/s2/click.wav" id="17_6a0ak"]
+[ext_resource type="AudioStream" uid="uid://cyy5vkbfykkoa" path="res://SFX/s2/button/3.wav" id="20_j2x88"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1orh"]
 texture = ExtResource("3_brjgk")
@@ -34,6 +40,27 @@ texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f43us"]
+texture = ExtResource("7_f4q3y")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5c1ge"]
+texture = ExtResource("7_f4q3y")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6cnr"]
+texture = ExtResource("7_f4q3y")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u5nsc"]
 texture = ExtResource("7_f4q3y")
 texture_margin_left = 2.0
 texture_margin_top = 2.0
@@ -151,18 +178,88 @@ offset_right = 308.0
 offset_bottom = 515.0
 mouse_filter = 2
 
+[node name="RemovalPanel" type="Control" parent="Shop/ShopSlots"]
+anchors_preset = 0
+offset_left = -66.0
+offset_top = -11.0
+offset_right = -26.0
+offset_bottom = 29.0
+mouse_filter = 2
+
+[node name="RemovalFrame" parent="Shop/ShopSlots/RemovalPanel" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0.501961, 0.0431373, 0.0392157, 1)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 204.0
+
+[node name="Control" type="Control" parent="Shop/ShopSlots/RemovalPanel/RemovalFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 8.0
+offset_right = 51.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="RemovalTitleFrame" parent="Shop/ShopSlots/RemovalPanel/RemovalFrame/Control" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0.366603, 0.0139487, 0.0119246, 1)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 58.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/RemovalPanel/RemovalFrame/Control/RemovalTitleFrame"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 300.0
+offset_bottom = 63.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.713726, 0.670588, 0.752941)
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]TARGET"
+
+[node name="PerkDescText" type="RichTextLabel" parent="Shop/ShopSlots/RemovalPanel/RemovalFrame/Control/RemovalTitleFrame"]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = 147.0
+offset_right = 111.0
+offset_bottom = 199.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.713726, 0.670588, 0.615686)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]PERKS CANNOT BE REROLLED
+"
+
+[node name="RemovalNote" type="RichTextLabel" parent="Shop/ShopSlots/RemovalPanel"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 174.0
+offset_right = 306.0
+offset_bottom = 226.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.529412, 0.529412, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]CHOOSE A CARD TO UPGRADE"
+
 [node name="CommandsPanel" type="Control" parent="Shop/ShopSlots"]
 anchors_preset = 0
-offset_left = 30.0
+offset_left = 267.0
 offset_top = -11.0
-offset_right = 70.0
+offset_right = 307.0
 offset_bottom = 29.0
 mouse_filter = 2
 
 [node name="PriceVarFrame" parent="Shop/ShopSlots/CommandsPanel" instance=ExtResource("3_a7aqe")]
 self_modulate = Color(1.68458e-07, 0.335493, 0.111586, 1)
 layout_mode = 0
-offset_right = 228.0
+offset_right = 437.0
 offset_bottom = 204.0
 
 [node name="Control" type="Control" parent="Shop/ShopSlots/CommandsPanel/PriceVarFrame"]
@@ -176,22 +273,93 @@ mouse_filter = 2
 [node name="PriceVarFrame" parent="Shop/ShopSlots/CommandsPanel/PriceVarFrame/Control" instance=ExtResource("3_a7aqe")]
 self_modulate = Color(0, 0.180392, 0.0470588, 1)
 layout_mode = 0
-offset_right = 211.0
+offset_right = 416.0
 offset_bottom = 58.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/CommandsPanel/PriceVarFrame/Control/PriceVarFrame"]
 layout_mode = 0
+offset_left = 8.0
 offset_top = 13.0
-offset_right = 207.0
+offset_right = 407.0
 offset_bottom = 65.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
 theme_override_font_sizes/normal_font_size = 36
 bbcode_enabled = true
-text = "[center]COMMANDS"
+text = "[center]CHOOSE NEW UPGRADE"
+
+[node name="RareRerollTag" type="RichTextLabel" parent="Shop/ShopSlots/CommandsPanel"]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 180.0
+offset_right = 419.0
+offset_bottom = 232.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]RARE CARDS HAVE SPAWNED"
+
+[node name="PassivesPanel" type="Control" parent="Shop/ShopSlots"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -66.0
+offset_top = -11.0
+offset_right = -26.0
+offset_bottom = 29.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="Shop/ShopSlots/PassivesPanel" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(1.68458e-07, 0.335493, 0.111586, 1)
+layout_mode = 0
+offset_right = 773.0
+offset_bottom = 204.0
+
+[node name="Control" type="Control" parent="Shop/ShopSlots/PassivesPanel/PriceVarFrame"]
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 49.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="Shop/ShopSlots/PassivesPanel/PriceVarFrame/Control" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0, 0.180392, 0.0470588, 1)
+layout_mode = 0
+offset_right = 753.0
+offset_bottom = 58.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/PassivesPanel/PriceVarFrame/Control/PriceVarFrame"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 13.0
+offset_right = 743.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]SELECT NEW MODIFIER"
+
+[node name="RareRerollTag" type="RichTextLabel" parent="Shop/ShopSlots/PassivesPanel"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 176.0
+offset_right = 774.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]MARKET IS SHIFTING..."
 
 [node name="AugmentPanel" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 270.0
@@ -235,6 +403,7 @@ bbcode_enabled = true
 text = "[center]ADVISOR"
 
 [node name="PillsPanel" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 433.0
@@ -277,80 +446,26 @@ theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]PILLS"
 
-[node name="PerkPanel" type="Control" parent="Shop/ShopSlots"]
-anchors_preset = 0
-offset_left = 575.0
-offset_top = -9.0
-offset_right = 615.0
-offset_bottom = 31.0
-mouse_filter = 2
-
-[node name="PerkFrame" parent="Shop/ShopSlots/PerkPanel" instance=ExtResource("3_a7aqe")]
-self_modulate = Color(0.501961, 0.0431373, 0.0392157, 1)
-layout_mode = 0
-offset_right = 129.0
-offset_bottom = 204.0
-
-[node name="Control" type="Control" parent="Shop/ShopSlots/PerkPanel/PerkFrame"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 11.0
-offset_top = 8.0
-offset_right = 51.0
-offset_bottom = 48.0
-mouse_filter = 2
-
-[node name="PerkTitleFrame" parent="Shop/ShopSlots/PerkPanel/PerkFrame/Control" instance=ExtResource("3_a7aqe")]
-self_modulate = Color(0.366603, 0.0139487, 0.0119246, 1)
-layout_mode = 0
-offset_right = 109.0
-offset_bottom = 58.0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/PerkPanel/PerkFrame/Control/PerkTitleFrame"]
-layout_mode = 0
-offset_left = -27.0
-offset_top = 13.0
-offset_right = 136.0
-offset_bottom = 65.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 0.713726, 0.670588, 0.752941)
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
-text = "[center]PERK"
-
-[node name="PerkDescText" type="RichTextLabel" parent="Shop/ShopSlots/PerkPanel/PerkFrame/Control/PerkTitleFrame"]
-layout_mode = 0
-offset_left = -2.0
-offset_top = 147.0
-offset_right = 111.0
-offset_bottom = 199.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 0.713726, 0.670588, 0.615686)
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "[center]PERKS CANNOT BE REROLLED
-"
-
 [node name="Slot1" type="Control" parent="Shop/ShopSlots"]
+visible = false
 anchors_preset = 0
-offset_left = 46.0
-offset_top = 72.0
-offset_right = 86.0
-offset_bottom = 112.0
+offset_left = 55.0
+offset_top = 71.0
+offset_right = 95.0
+offset_bottom = 111.0
 mouse_filter = 2
 
 [node name="Slot1Texture" type="TextureRect" parent="Shop/ShopSlots/Slot1"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 10.0
-offset_right = 76.0
-offset_bottom = 70.0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 68.0
 mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot1Button" type="Button" parent="Shop/ShopSlots/Slot1"]
+self_modulate = Color(0.463741, 1, 0.522964, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 6.0
@@ -365,10 +480,10 @@ visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 layout_mode = 0
-offset_left = 113.2
-offset_top = 0.999998
-offset_right = 413.2
-offset_bottom = 200.0
+offset_left = 113.0
+offset_top = 1.0
+offset_right = 413.0
+offset_bottom = 154.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
 [node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
@@ -386,24 +501,14 @@ offset_right = 220.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
-[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipTitleHolder"]
-modulate = Color(0.137255, 0, 0, 1)
-custom_minimum_size = Vector2(285, 20)
-layout_mode = 0
-offset_left = 7.0
-offset_top = 49.0
-offset_right = 220.0
-offset_bottom = 88.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
-
 [node name="DescTooltipFrame1" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipTitleHolder"]
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
-offset_top = 96.0
-offset_right = 220.0
-offset_bottom = 192.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 145.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipTitleHolder"]
@@ -416,24 +521,14 @@ offset_right = 285.8
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
-[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipTitleHolder"]
-modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 223.8
-offset_top = 55.0
-offset_right = 285.8
-offset_bottom = 81.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
-
 [node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipTitleHolder"]
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 242.8
-offset_top = 101.0
+offset_top = 54.0
 offset_right = 285.8
-offset_bottom = 127.0
+offset_bottom = 80.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
@@ -454,9 +549,9 @@ text = "NAME
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
 offset_left = 246.8
-offset_top = 106.0
+offset_top = 59.0
 offset_right = 454.8
-offset_bottom = 202.0
+offset_bottom = 155.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -465,20 +560,6 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "DESC
 "
-
-[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
-layout_mode = 0
-offset_left = 227.8
-offset_top = 55.0
-offset_right = 435.8
-offset_bottom = 151.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "[color=red]TICK ⧖"
 
 [node name="TooltipName1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
@@ -494,7 +575,59 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
 
+[node name="TooltipDesc1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 58.0
+offset_right = 229.0
+offset_bottom = 365.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 223.8
+offset_top = 55.0
+offset_right = 285.8
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
+visible = false
+layout_mode = 0
+offset_left = 227.8
+offset_top = 55.0
+offset_right = 435.8
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
 [node name="TooltipCost1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
+visible = false
 layout_mode = 0
 offset_left = 13.0
 offset_top = 61.0
@@ -508,21 +641,8 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
 
-[node name="TooltipDesc1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 105.0
-offset_right = 229.0
-offset_bottom = 412.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
-
 [node name="Slot1Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot1"]
+visible = false
 layout_mode = 0
 offset_left = -32.0
 offset_top = 90.0
@@ -535,24 +655,26 @@ bbcode_enabled = true
 text = "[center]5 TOKENS"
 
 [node name="Slot2" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = -25.0
-offset_top = 72.0
-offset_right = 15.0
-offset_bottom = 112.0
+offset_left = -20.0
+offset_top = 71.0
+offset_right = 20.0
+offset_bottom = 111.0
 mouse_filter = 2
 
 [node name="Slot2Texture" type="TextureRect" parent="Shop/ShopSlots/Slot2"]
 layout_mode = 0
-offset_left = 195.714
-offset_top = 10.0
-offset_right = 255.714
-offset_bottom = 70.0
+offset_left = 197.0
+offset_top = 12.0
+offset_right = 253.0
+offset_bottom = 68.0
 mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot2Button" type="Button" parent="Shop/ShopSlots/Slot2"]
+self_modulate = Color(0.463741, 1, 0.522964, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 185.0
@@ -588,24 +710,14 @@ offset_right = 220.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
-[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipTitleHolder"]
-modulate = Color(0.137255, 0, 0, 1)
-custom_minimum_size = Vector2(285, 20)
-layout_mode = 0
-offset_left = 7.0
-offset_top = 49.0
-offset_right = 220.0
-offset_bottom = 88.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
-
 [node name="DescTooltipFrame2" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipTitleHolder"]
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
-offset_top = 96.0
-offset_right = 220.0
-offset_bottom = 192.0
+offset_top = 51.0
+offset_right = 292.0
+offset_bottom = 147.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipTitleHolder"]
@@ -618,24 +730,14 @@ offset_right = 287.4
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
-[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipTitleHolder"]
-modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 225.4
-offset_top = 55.0
-offset_right = 287.4
-offset_bottom = 81.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
-
 [node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipTitleHolder"]
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 244.4
-offset_top = 101.0
+offset_top = 56.0
 offset_right = 287.4
-offset_bottom = 127.0
+offset_bottom = 82.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
@@ -656,9 +758,9 @@ text = "NAME
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
 offset_left = 248.4
-offset_top = 106.0
+offset_top = 61.0
 offset_right = 456.4
-offset_bottom = 202.0
+offset_bottom = 157.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -667,20 +769,6 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "DESC
 "
-
-[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
-layout_mode = 0
-offset_left = 229.4
-offset_top = 55.0
-offset_right = 437.4
-offset_bottom = 151.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "[color=red]TICK ⧖"
 
 [node name="TooltipName2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
@@ -696,7 +784,59 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
 
+[node name="TooltipDesc2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 233.0
+offset_bottom = 367.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 225.4
+offset_top = 55.0
+offset_right = 287.4
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
+visible = false
+layout_mode = 0
+offset_left = 229.4
+offset_top = 55.0
+offset_right = 437.4
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
 [node name="TooltipCost2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
+visible = false
 layout_mode = 0
 offset_left = 13.0
 offset_top = 61.0
@@ -710,21 +850,8 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
 
-[node name="TooltipDesc2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 105.0
-offset_right = 233.0
-offset_bottom = 412.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
-
 [node name="Slot2Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot2"]
+visible = false
 layout_mode = 0
 offset_left = 152.0
 offset_top = 90.0
@@ -737,24 +864,1350 @@ bbcode_enabled = true
 text = "[center]4 TOKENS"
 
 [node name="Slot3" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = -75.0
-offset_top = 69.0
-offset_right = -35.0
-offset_bottom = 109.0
+offset_left = 87.0
+offset_top = 71.0
+offset_right = 127.0
+offset_bottom = 111.0
 mouse_filter = 2
 
 [node name="Slot3Texture" type="TextureRect" parent="Shop/ShopSlots/Slot3"]
 layout_mode = 0
-offset_left = 390.0
+offset_left = 197.0
 offset_top = 12.0
-offset_right = 450.0
-offset_bottom = 72.0
+offset_right = 253.0
+offset_bottom = 68.0
 mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot3Button" type="Button" parent="Shop/ShopSlots/Slot3"]
+self_modulate = Color(0.463741, 1, 0.522964, 1)
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 185.0
+offset_right = 265.0
+offset_bottom = 80.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="SkillTooltip3" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button"]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 112.6
+offset_right = 338.6
+offset_bottom = 199.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="DescTooltipFrame3" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 51.0
+offset_right = 292.0
+offset_bottom = 147.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 245.4
+offset_top = 11.0
+offset_right = 287.4
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect4" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 225.4
+offset_top = 55.0
+offset_right = 287.4
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 244.4
+offset_top = 56.0
+offset_right = 287.4
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+layout_mode = 0
+offset_left = 248.4
+offset_top = 17.0
+offset_right = 456.4
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+layout_mode = 0
+offset_left = 248.4
+offset_top = 61.0
+offset_right = 456.4
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+visible = false
+layout_mode = 0
+offset_left = 229.4
+offset_top = 55.0
+offset_right = 437.4
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
+[node name="TooltipName3" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]BUY"
+
+[node name="TooltipCost3" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 61.0
+offset_right = 220.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "3 TICKS x [color=green](+5%)"
+
+[node name="TooltipDesc3" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 233.0
+offset_bottom = 367.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
+
+[node name="Slot3Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot3"]
+visible = false
+layout_mode = 0
+offset_left = 152.0
+offset_top = 90.0
+offset_right = 303.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.505882, 1, 0.588235, 0.796078)
+bbcode_enabled = true
+text = "[center]4 TOKENS"
+
+[node name="TagIcon0" type="TextureRect" parent="Shop/ShopSlots"]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+offset_left = -1.0
+offset_top = 82.0
+offset_right = 15.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("12_gw22p")
+
+[node name="Slot4" type="Control" parent="Shop/ShopSlots"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -58.0
+offset_top = 69.0
+offset_right = -18.0
+offset_bottom = 109.0
+mouse_filter = 2
+
+[node name="Slot4Texture" type="TextureRect" parent="Shop/ShopSlots/Slot4"]
+modulate = Color(0.631373, 0.631373, 0.631373, 1)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("11_a5ujt")
+
+[node name="TagIcons4" type="VBoxContainer" parent="Shop/ShopSlots/Slot4/Slot4Texture"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_constants/separation = -12
+
+[node name="Slot4Button" type="Button" parent="Shop/ShopSlots/Slot4"]
+self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 6.0
+offset_right = 86.0
+offset_bottom = 80.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="SkillTooltip4" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button"]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+z_index = 1
+layout_mode = 0
+offset_left = 89.2
+offset_top = 0.999998
+offset_right = 389.2
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect4" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="DescTooltipFrame4" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 50.0
+offset_right = 292.0
+offset_bottom = 87.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.8
+offset_top = 11.0
+offset_right = 285.8
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 223.8
+offset_top = 55.0
+offset_right = 285.8
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 226.0
+offset_top = 55.0
+offset_right = 286.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="UpgradeTooltipFrame4" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 92.0
+offset_right = 292.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="UpTagFrame" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipTitleHolder"]
+modulate = Color(0.0980392, 0.168627, 0.0980392, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 99.0
+offset_right = 285.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 246.8
+offset_top = 17.0
+offset_right = 454.8
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 228.8
+offset_top = 60.0
+offset_right = 436.8
+offset_bottom = 156.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EFFECT
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+visible = false
+layout_mode = 0
+offset_left = 227.8
+offset_top = 55.0
+offset_right = 435.8
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
+[node name="TooltipName4" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]BUY"
+
+[node name="TooltipCost4" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 61.0
+offset_right = 220.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "3 TICKS x [color=green](+5%)"
+
+[node name="TooltipDesc4" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 59.0
+offset_right = 229.0
+offset_bottom = 366.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "+49%"
+
+[node name="TooltipUpTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 104.0
+offset_right = 416.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADES
+"
+
+[node name="TooltipUp4" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 104.0
+offset_right = 191.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADE X+1"
+
+[node name="Tag0" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+visible = false
+self_modulate = Color(0.0784314, 0.0784314, 0.0784314, 1)
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 0
+offset_left = 308.0
+offset_top = 84.0
+offset_right = 568.0
+offset_bottom = 198.425
+theme_override_styles/panel = SubResource("StyleBoxTexture_t6cnr")
+
+[node name="Tag0Title" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Tag0"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 249.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]PANIC"
+
+[node name="Tag0Desc" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Tag0"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 250.0
+offset_bottom = 337.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "MULTIPLY PRICE CHANGE BY 2. 
+
+ADD A SINGLEUSE PANIC CARD TO DECK."
+
+[node name="TagDescContainer4" type="VBoxContainer" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 1.0
+offset_right = 568.0
+offset_bottom = 1001.0
+pivot_offset = Vector2(0, 1000)
+
+[node name="Slot1Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot4"]
+visible = false
+layout_mode = 0
+offset_left = -32.0
+offset_top = 90.0
+offset_right = 119.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.505882, 1, 0.588235, 0.796078)
+bbcode_enabled = true
+text = "[center]5 TOKENS"
+
+[node name="Slot5" type="Control" parent="Shop/ShopSlots"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -130.0
+offset_top = 69.0
+offset_right = -90.0
+offset_bottom = 109.0
+mouse_filter = 2
+
+[node name="Slot5Texture" type="TextureRect" parent="Shop/ShopSlots/Slot5"]
+modulate = Color(0.631373, 0.631373, 0.631373, 1)
+layout_mode = 0
+offset_left = 197.0
+offset_top = 12.0
+offset_right = 253.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="TagIcons5" type="VBoxContainer" parent="Shop/ShopSlots/Slot5/Slot5Texture"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_constants/separation = -12
+
+[node name="TagIcon0" type="TextureRect" parent="Shop/ShopSlots/Slot5/Slot5Texture/TagIcons5"]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_gw22p")
+
+[node name="Slot5Button" type="Button" parent="Shop/ShopSlots/Slot5"]
+self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 185.0
+offset_right = 265.0
+offset_bottom = 80.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="SkillTooltip5" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button"]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 88.6
+offset_right = 388.6
+offset_bottom = 199.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="DescTooltipFrame5" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 51.0
+offset_right = 292.0
+offset_bottom = 86.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 245.4
+offset_top = 11.0
+offset_right = 287.4
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 225.4
+offset_top = 55.0
+offset_right = 287.4
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 227.0
+offset_top = 56.0
+offset_right = 287.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="UpgradeTooltipFrame5" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 92.0
+offset_right = 292.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="UpTagFrame" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipTitleHolder"]
+modulate = Color(0.0980392, 0.168627, 0.0980392, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 99.0
+offset_right = 285.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 248.4
+offset_top = 17.0
+offset_right = 456.4
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 230.4
+offset_top = 61.0
+offset_right = 438.4
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EFFECT"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+visible = false
+layout_mode = 0
+offset_left = 229.4
+offset_top = 55.0
+offset_right = 437.4
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
+[node name="TooltipName5" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]BUY"
+
+[node name="TooltipCost5" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 61.0
+offset_right = 220.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "3 TICKS x [color=green](+5%)"
+
+[node name="TooltipDesc5" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 233.0
+offset_bottom = 367.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "updfsdf"
+
+[node name="TagDescContainer5" type="VBoxContainer" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 308.0
+offset_right = 568.0
+offset_bottom = 1000.0
+pivot_offset = Vector2(0, 1000)
+
+[node name="TooltipUpTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 104.0
+offset_right = 416.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADES
+"
+
+[node name="TooltipUp5" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 104.0
+offset_right = 191.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADE X+1"
+
+[node name="Slot5Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot5"]
+visible = false
+layout_mode = 0
+offset_left = 152.0
+offset_top = 90.0
+offset_right = 303.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.505882, 1, 0.588235, 0.796078)
+bbcode_enabled = true
+text = "[center]4 TOKENS"
+
+[node name="Slot6" type="Control" parent="Shop/ShopSlots"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -25.0
+offset_top = 69.0
+offset_right = 15.0
+offset_bottom = 109.0
+mouse_filter = 2
+
+[node name="Slot6Texture" type="TextureRect" parent="Shop/ShopSlots/Slot6"]
+modulate = Color(0.631373, 0.631373, 0.631373, 1)
+layout_mode = 0
+offset_left = 197.0
+offset_top = 12.0
+offset_right = 253.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="TagIcons6" type="VBoxContainer" parent="Shop/ShopSlots/Slot6/Slot6Texture"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 1.0
+offset_right = 55.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_constants/separation = -12
+
+[node name="TagIcon0" type="TextureRect" parent="Shop/ShopSlots/Slot6/Slot6Texture/TagIcons6"]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_gw22p")
+
+[node name="Slot6Button" type="Button" parent="Shop/ShopSlots/Slot6"]
+self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 185.0
+offset_right = 265.0
+offset_bottom = 80.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="SkillTooltip6" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button"]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 88.6
+offset_right = 388.6
+offset_bottom = 199.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="DescTooltipFrame6" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 51.0
+offset_right = 292.0
+offset_bottom = 87.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 245.4
+offset_top = 11.0
+offset_right = 287.4
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect4" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 225.4
+offset_top = 55.0
+offset_right = 287.4
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 227.0
+offset_top = 56.0
+offset_right = 287.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
+
+[node name="UpgradeTooltipFrame6" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 92.0
+offset_right = 292.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="UpTagFrame" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipTitleHolder"]
+modulate = Color(0.0980392, 0.168627, 0.0980392, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 99.0
+offset_right = 285.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 248.4
+offset_top = 17.0
+offset_right = 456.4
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 230.4
+offset_top = 61.0
+offset_right = 438.4
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EFFECT"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+visible = false
+layout_mode = 0
+offset_left = 229.4
+offset_top = 55.0
+offset_right = 437.4
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
+[node name="TooltipName6" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]BUY"
+
+[node name="TooltipCost6" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 61.0
+offset_right = 220.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "3 TICKS x [color=green](+5%)"
+
+[node name="TooltipDesc6" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 233.0
+offset_bottom = 367.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "EACH CONS"
+
+[node name="TooltipUpTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 104.0
+offset_right = 416.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADES
+"
+
+[node name="TooltipUp6" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 104.0
+offset_right = 191.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADE X+1"
+
+[node name="TagDescContainer6" type="VBoxContainer" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 307.4
+offset_right = 567.4
+offset_bottom = 1000.0
+pivot_offset = Vector2(0, 1000)
+
+[node name="Slot6Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot6"]
+visible = false
+layout_mode = 0
+offset_left = 152.0
+offset_top = 90.0
+offset_right = 303.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.505882, 1, 0.588235, 0.796078)
+bbcode_enabled = true
+text = "[center]4 TOKENS"
+
+[node name="UpgradeSlot1" type="Control" parent="Shop/ShopSlots"]
+anchors_preset = 0
+offset_left = 387.0
+offset_top = 65.0
+offset_right = 427.0
+offset_bottom = 105.0
+
+[node name="UpgradeButton1" type="Button" parent="Shop/ShopSlots/UpgradeSlot1"]
+layout_mode = 0
+offset_right = 305.0
+offset_bottom = 30.0
+focus_mode = 0
+
+[node name="UpgradeTexture1" type="TextureRect" parent="Shop/ShopSlots/UpgradeSlot1/UpgradeButton1"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 27.0
+texture = ExtResource("11_agw0r")
+
+[node name="UpgradeTitle1" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot1/UpgradeButton1"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 301.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[right][color=purple]PANIC +1"
+
+[node name="Tag1" type="Panel" parent="Shop/ShopSlots/UpgradeSlot1"]
+visible = false
+self_modulate = Color(0.0784314, 0.0784314, 0.0784314, 1)
+layout_mode = 0
+offset_left = 312.0
+offset_top = 1.0
+offset_right = 564.0
+offset_bottom = 73.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_u5nsc")
+
+[node name="Tag1Title" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot1/Tag1"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 249.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]PANIC"
+
+[node name="Tag1Desc" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot1/Tag1"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 244.0
+offset_bottom = 457.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+scroll_active = false
+
+[node name="UpgradeSlot2" type="Control" parent="Shop/ShopSlots"]
+anchors_preset = 0
+offset_left = 387.0
+offset_top = 98.0
+offset_right = 427.0
+offset_bottom = 138.0
+
+[node name="UpgradeButton2" type="Button" parent="Shop/ShopSlots/UpgradeSlot2"]
+layout_mode = 0
+offset_right = 305.0
+offset_bottom = 30.0
+focus_mode = 0
+
+[node name="UpgradeTexture2" type="TextureRect" parent="Shop/ShopSlots/UpgradeSlot2/UpgradeButton2"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 27.0
+texture = ExtResource("12_gw22p")
+
+[node name="UpgradeTitle2" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot2/UpgradeButton2"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 301.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[right][color=skyblue]NEGATIVE"
+
+[node name="Tag2" type="Panel" parent="Shop/ShopSlots/UpgradeSlot2"]
+visible = false
+self_modulate = Color(0.0784314, 0.0784314, 0.0784314, 1)
+layout_mode = 0
+offset_left = 312.0
+offset_top = 1.0
+offset_right = 564.0
+offset_bottom = 115.425
+theme_override_styles/panel = SubResource("StyleBoxTexture_u5nsc")
+
+[node name="Tag2Title" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot2/Tag2"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 249.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]PANIC"
+
+[node name="Tag2Desc" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot2/Tag2"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 244.0
+offset_bottom = 473.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "MULTIPLY PRICE CHANGE BY 2. 
+
+ADD A SINGLEUSE PANIC CARD TO DECK."
+
+[node name="UpgradeSlot3" type="Control" parent="Shop/ShopSlots"]
+anchors_preset = 0
+offset_left = 387.0
+offset_top = 132.0
+offset_right = 427.0
+offset_bottom = 172.0
+
+[node name="UpgradeButton3" type="Button" parent="Shop/ShopSlots/UpgradeSlot3"]
+layout_mode = 0
+offset_right = 305.0
+offset_bottom = 30.0
+focus_mode = 0
+
+[node name="UpgradeTexture3" type="TextureRect" parent="Shop/ShopSlots/UpgradeSlot3/UpgradeButton3"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 27.0
+texture = ExtResource("13_hql4y")
+
+[node name="UpgradeTitle3" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot3/UpgradeButton3"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 301.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.532218, 1, 0.605615, 0.572549)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[right][color=orange]PANIC +1"
+
+[node name="Tag3" type="Panel" parent="Shop/ShopSlots/UpgradeSlot3"]
+visible = false
+self_modulate = Color(0.0784314, 0.0784314, 0.0784314, 1)
+layout_mode = 0
+offset_left = 312.0
+offset_top = 1.0
+offset_right = 564.0
+offset_bottom = 115.425
+theme_override_styles/panel = SubResource("StyleBoxTexture_u5nsc")
+
+[node name="Tag3Title" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot3/Tag3"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 249.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]PANIC"
+
+[node name="Tag3Desc" type="RichTextLabel" parent="Shop/ShopSlots/UpgradeSlot3/Tag3"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 244.0
+offset_bottom = 398.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "MULTIPLY PRICE CHANGE BY 2. 
+
+ADD A SINGLEUSE PANIC CARD TO DECK."
+
+[node name="PassiveSlot1" type="Control" parent="Shop/ShopSlots"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -383.0
+offset_top = 70.0
+offset_right = -343.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="SlotP1Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot1"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 14.0
+offset_right = 448.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="SlotP1Button" type="Button" parent="Shop/ShopSlots/PassiveSlot1"]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 380.0
@@ -765,7 +2218,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
 
-[node name="PassiveTooltip1" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button"]
+[node name="PassiveTooltip1" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button"]
 visible = false
 self_modulate = Color(1, 0.768627, 0.396078, 0.2)
 z_index = 1
@@ -773,16 +2226,16 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
 offset_left = 112.0
 offset_top = 2.0
-offset_right = 338.0
-offset_bottom = 219.0
+offset_right = 412.0
+offset_bottom = 156.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_n2v4t")
 
-[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
@@ -792,7 +2245,8 @@ offset_right = 220.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
+visible = false
 modulate = Color(0.207843, 0.176471, 0.0588235, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
@@ -802,17 +2256,17 @@ offset_right = 220.0
 offset_bottom = 102.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="PassiveDescTooltipFrame1" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="PassiveDescTooltipFrame1" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
-offset_top = 111.0
-offset_right = 220.0
-offset_bottom = 207.0
+offset_top = 50.0
+offset_right = 292.0
+offset_bottom = 146.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -822,7 +2276,8 @@ offset_right = 286.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
+visible = false
 modulate = Color(0.140995, 0.117569, 0.0303549, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -832,17 +2287,17 @@ offset_right = 286.0
 offset_bottom = 82.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 243.0
-offset_top = 116.0
+offset_top = 55.0
 offset_right = 286.0
-offset_bottom = 142.0
+offset_bottom = 81.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
-[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 247.0
 offset_top = 17.0
@@ -857,12 +2312,12 @@ bbcode_enabled = true
 text = "NAME
 "
 
-[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 247.0
-offset_top = 121.0
+offset_top = 60.0
 offset_right = 455.0
-offset_bottom = 217.0
+offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -872,7 +2327,8 @@ bbcode_enabled = true
 text = "DESC
 "
 
-[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
+visible = false
 layout_mode = 0
 offset_left = 241.0
 offset_top = 61.0
@@ -886,7 +2342,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
 
-[node name="PassiveTooltipName1" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="PassiveTooltipName1" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
@@ -900,7 +2356,8 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
 
-[node name="PassiveTooltipCost1" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="PassiveTooltipCost1" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
+visible = false
 layout_mode = 0
 offset_left = 15.0
 offset_top = 61.0
@@ -915,12 +2372,12 @@ bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
 EARNED IN 3 DAY(S)"
 
-[node name="PassiveTooltipDesc1" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/PassiveTooltip1"]
+[node name="PassiveTooltipDesc1" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 15.0
-offset_top = 121.0
+offset_top = 60.0
 offset_right = 225.0
-offset_bottom = 430.0
+offset_bottom = 369.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -929,19 +2386,404 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
 
-[node name="Slot3Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot3"]
+[node name="PassiveSlot2" type="Control" parent="Shop/ShopSlots"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -106.0
+offset_top = 70.0
+offset_right = -66.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="SlotP2Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot2"]
 layout_mode = 0
-offset_left = 345.0
-offset_top = 90.0
-offset_right = 496.0
-offset_bottom = 130.0
+offset_left = 392.0
+offset_top = 14.0
+offset_right = 448.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="SlotP2Button" type="Button" parent="Shop/ShopSlots/PassiveSlot2"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 380.0
+offset_top = 2.0
+offset_right = 460.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="PassiveTooltip2" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button"]
+visible = false
+self_modulate = Color(1, 0.768627, 0.396078, 0.2)
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 112.0
+offset_top = 2.0
+offset_right = 338.0
+offset_bottom = 219.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_n2v4t")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.207843, 0.176471, 0.0588235, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="PassiveDescTooltipFrame2" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 50.0
+offset_right = 292.0
+offset_bottom = 146.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 244.0
+offset_top = 11.0
+offset_right = 286.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.140995, 0.117569, 0.0303549, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 239.0
+offset_top = 56.0
+offset_right = 286.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.0
+offset_top = 55.0
+offset_right = 286.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 17.0
+offset_right = 455.0
+offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 0.760784, 0.435294, 0.862745)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]$29,919"
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 60.0
+offset_right = 455.0
+offset_bottom = 156.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+visible = false
+layout_mode = 0
+offset_left = 241.0
+offset_top = 61.0
+offset_right = 449.0
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TRAIT"
+
+[node name="PassiveTooltipName2" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]RISK TAKER"
+
+[node name="PassiveTooltipCost2" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 61.0
+offset_right = 222.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=darkgoldenrod]NONE[/color]
+EARNED IN 3 DAY(S)"
+
+[node name="PassiveTooltipDesc2" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 60.0
+offset_right = 225.0
+offset_bottom = 369.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "X2 LEVERAGE ON SELL."
+
+[node name="PassiveSlot3" type="Control" parent="Shop/ShopSlots"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 181.0
+offset_top = 70.0
+offset_right = 221.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="SlotP3Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot3"]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 14.0
+offset_right = 448.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("2_0wfss")
+
+[node name="SlotP3Button" type="Button" parent="Shop/ShopSlots/PassiveSlot3"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 380.0
+offset_top = 2.0
+offset_right = 460.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+
+[node name="PassiveTooltip3" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button"]
+visible = false
+self_modulate = Color(1, 0.768627, 0.396078, 0.2)
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 112.0
+offset_top = 2.0
+offset_right = 338.0
+offset_bottom = 219.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_n2v4t")
+
+[node name="TooltipTitleHolder" type="Control" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect5" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.207843, 0.176471, 0.0588235, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="PassiveDescTooltipFrame3" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 50.0
+offset_right = 292.0
+offset_bottom = 146.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 244.0
+offset_top = 11.0
+offset_right = 286.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect2" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.140995, 0.117569, 0.0303549, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 239.0
+offset_top = 56.0
+offset_right = 286.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TextureRect3" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.0
+offset_top = 55.0
+offset_right = 286.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 17.0
+offset_right = 455.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 60.0
+offset_right = 455.0
+offset_bottom = 156.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+visible = false
+layout_mode = 0
+offset_left = 241.0
+offset_top = 61.0
+offset_right = 449.0
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TRAIT"
+
+[node name="PassiveTooltipName3" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]RISK TAKER"
+
+[node name="PassiveTooltipCost3" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 61.0
+offset_right = 222.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=darkgoldenrod]NONE[/color]
+EARNED IN 3 DAY(S)"
+
+[node name="PassiveTooltipDesc3" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 60.0
+offset_right = 225.0
+offset_bottom = 369.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_yd10s")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "X2 LEVERAGE ON SELL."
 
 [node name="PillSlot" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 77.0
@@ -1107,6 +2949,7 @@ bbcode_enabled = true
 text = "+1 [color=gold]TICK⧗[/color]"
 
 [node name="PerkSlot" type="Control" parent="Shop/ShopSlots"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 221.0
@@ -1262,14 +3105,18 @@ DELETE [color=gold]FIRST CARD[/color] PLAYED EVERY DAY."
 
 [node name="RerollShop" type="Button" parent="Shop"]
 layout_mode = 0
-offset_left = 202.0
-offset_top = 464.0
-offset_right = 282.0
-offset_bottom = 552.0
-text = "reroll
-(0 gold)"
+offset_left = 545.0
+offset_top = 539.0
+offset_right = 656.0
+offset_bottom = 659.0
+theme = ExtResource("6_t0410")
+text = "CHOOSE
+NEW
+
+(2 TOKENS)"
 
 [node name="RerollRareShop" type="Button" parent="Shop"]
+visible = false
 layout_mode = 0
 offset_left = 202.0
 offset_top = 577.0
@@ -1351,9 +3198,16 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_twy4t")
 [node name="buy_sfx" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_rpinl")
 
+[node name="click_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_j2x88")
+
 [node name="nobuy_sfx" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("16_n8ux7")
-volume_db = 2.93
+volume_db = 5.0
+
+[node name="rareshop_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_6a0ak")
+volume_db = -5.0
 
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_exited"]
@@ -1364,6 +3218,33 @@ volume_db = 2.93
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/UpgradeSlot1/UpgradeButton1" to="." method="_on_upgrade_button_1_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/UpgradeSlot1/UpgradeButton1" to="." method="_on_upgrade_button_1_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/UpgradeSlot1/UpgradeButton1" to="." method="_on_upgrade_button_1_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/UpgradeSlot2/UpgradeButton2" to="." method="_on_upgrade_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/UpgradeSlot2/UpgradeButton2" to="." method="_on_upgrade_button_2_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/UpgradeSlot2/UpgradeButton2" to="." method="_on_upgrade_button_2_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/UpgradeSlot3/UpgradeButton3" to="." method="_on_upgrade_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/UpgradeSlot3/UpgradeButton3" to="." method="_on_upgrade_button_3_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/UpgradeSlot3/UpgradeButton3" to="." method="_on_upgrade_button_3_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_pressed"]
+[connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_exited"]
+[connection signal="pressed" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_pressed"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/PillSlot/PillThumbnail" to="." method="_on_pill_thumbnail_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/PillSlot/PillThumbnail" to="." method="_on_pill_thumbnail_mouse_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/PillSlot/PillButton" to="." method="_on_pill_button_mouse_entered"]
