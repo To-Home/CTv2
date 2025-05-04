@@ -79,7 +79,7 @@ func update_settings_save():
 		
 	else:
 		global_settings_data.fullscreen = false
-		DisplayServer.window_set_size(global_settings_data.screen_res)
+		#DisplayServer.window_set_size(global_settings_data.screen_res)
 	
 		
 	if crt_button.button_pressed == true:

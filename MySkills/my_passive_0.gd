@@ -15,6 +15,13 @@ var applied_nodes : Array
 @onready var traitsfx = $traitsfx
 		
 
+var temp_disabled = false
+
+var to_be_deleted = false:
+	set(value):
+		to_be_deleted = value
+		if value == true:
+			self.visible = false
 
 # NONE
 # STABLE +30 SHARES

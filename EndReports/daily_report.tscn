@@ -859,9 +859,9 @@ offset_bottom = 353.0
 visible = false
 anchors_preset = 0
 offset_left = 11.0
-offset_top = 136.0
+offset_top = 166.0
 offset_right = 51.0
-offset_bottom = 176.0
+offset_bottom = 206.0
 
 [node name="Button" type="Button" parent="Report/DayProgressUI/Control"]
 visible = false
@@ -925,6 +925,7 @@ offset_right = 78.0
 offset_bottom = 27.0
 
 [node name="Control2" type="Control" parent="Report/DayProgressUI/Control"]
+visible = false
 modulate = Color(1, 1, 1, 0.803922)
 layout_mode = 3
 anchors_preset = 0
@@ -1204,6 +1205,19 @@ theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "[right]+5 TOKENS"
 
+[node name="WeekDoneMessage" type="RichTextLabel" parent="Report/DayProgressUI"]
+visible = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 250.0
+offset_right = 850.0
+offset_bottom = 339.0
+theme = ExtResource("2_igiru")
+theme_override_colors/default_color = Color(1, 0.356863, 0.231373, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "WEEK COMPLETE. TARGET AMOUNT COLLECTED..."
+
 [node name="UI" type="Control" parent="Report"]
 anchors_preset = 0
 offset_top = 175.0
@@ -1268,4 +1282,5 @@ stream = ExtResource("8_ox6fd")
 bus = &"sfx"
 
 [node name="Audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fn617")
 bus = &"sfx"

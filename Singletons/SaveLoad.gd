@@ -293,6 +293,9 @@ class_name SaveLoader
 @export var shopindup1 : int
 @export var shopindup2 : int
 @export var shopindup3 : int
+@export var reroll_cost : int
+
+@export var card_already_selected : bool
 
 #TARGET
 @export var week_due_debt: int
@@ -347,6 +350,14 @@ class_name SaveLoader
 @export var last_used_skill : int
 @export var start_reroll_cost : int
 @export var rare_reroll_cost : int
+
+@export var rare_shop_chance : int
+@export var base_hand_modify_cost : int
+@export var hand_modify_cost : int
+
+@export var negative_buy_limit : int
+@export var short_sell_is : bool
+@export var short_sell_lev: float
 #TUTORIAL
 
 @export var buy_sell_tutorial_done = false

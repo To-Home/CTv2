@@ -310,7 +310,17 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.price_var_text.text = "[right]$" + str(display)
 		
 		main_screen.enable_all_skill()
-
+		main_screen.buy_queued_button.disabled = false
+		main_screen.discard_queued_button.disabled = false
+		main_screen.skip_round_button.disabled = false
+	
+		main_screen.hand_mode_norm = true
+		main_screen.move_mode_button.disabled = false
+		main_screen.remove_mode_button.disabled = false
+		
+		main_screen.current_price = 100
+		
+		main_screen.save()
 var buy_sell_list: Array
 
 

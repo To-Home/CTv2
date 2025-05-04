@@ -1,9 +1,10 @@
-[gd_scene load_steps=26 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=28 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
+[ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_ehf5i"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
@@ -13,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="13_wr82m"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="14_i6jj3"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="15_ek6lf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
 texture = ExtResource("1_57aun")
@@ -104,6 +106,16 @@ offset_top = 6.0
 offset_right = 74.0
 offset_bottom = 74.0
 mouse_filter = 2
+
+[node name="skillmodeThumb" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("4_3v77a")
 
 [node name="TagIcon0" type="TextureRect" parent="."]
 visible = false
@@ -230,24 +242,24 @@ text = "INFO"
 [node name="StackDisplay" type="RichTextLabel" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 37.0
-offset_top = 57.0
-offset_right = 77.0
-offset_bottom = 97.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 47.0
+offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 bbcode_enabled = true
-text = "[right]0"
+text = "0"
 
 [node name="SkillTooltip" type="Panel" parent="."]
 visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 layout_mode = 0
-offset_left = -104.0
-offset_top = -215.0
-offset_right = 196.0
-offset_bottom = -17.0
+offset_top = -205.0
+offset_right = 300.0
+offset_bottom = -7.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_r06dk")
 
 [node name="TooltipTitleHolder" type="Control" parent="SkillTooltip"]
@@ -276,17 +288,8 @@ offset_right = 292.0
 offset_bottom = 88.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
-[node name="DescTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
-modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 7.0
-offset_top = 48.0
-offset_right = 292.0
-offset_bottom = 87.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
-
 [node name="UpgradeTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -317,17 +320,8 @@ offset_right = 285.0
 offset_bottom = 81.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
-[node name="TextureRect3" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
-modulate = Color(0.12549, 0.14902, 0.156863, 1)
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 0
-offset_left = 224.0
-offset_top = 53.0
-offset_right = 285.0
-offset_bottom = 79.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
-
 [node name="UpTagFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
 modulate = Color(0.0980392, 0.168627, 0.0980392, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -335,6 +329,26 @@ offset_left = 202.0
 offset_top = 99.0
 offset_right = 285.0
 offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect3" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.0
+offset_top = 100.0
+offset_right = 285.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="DescTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 95.0
+offset_right = 292.0
+offset_bottom = 134.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="SkillTooltip"]
@@ -352,22 +366,8 @@ bbcode_enabled = true
 text = "NAME
 "
 
-[node name="TooltipDescTag" type="RichTextLabel" parent="SkillTooltip"]
-layout_mode = 0
-offset_left = 227.0
-offset_top = 58.0
-offset_right = 435.0
-offset_bottom = 154.0
-mouse_filter = 2
-theme = ExtResource("4_x0ydq")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("14_i6jj3")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "EFFECT
-"
-
 [node name="TooltipUpTag" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
 layout_mode = 0
 offset_left = 208.0
 offset_top = 104.0
@@ -426,12 +426,27 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
 
+[node name="TooltipDescTag" type="RichTextLabel" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 105.0
+offset_right = 455.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("14_i6jj3")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
 [node name="TooltipDesc" type="RichTextLabel" parent="SkillTooltip"]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 59.0
+offset_top = 106.0
 offset_right = 214.0
-offset_bottom = 366.0
+offset_bottom = 413.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -441,6 +456,7 @@ bbcode_enabled = true
 text = "STOCK PRICE +10%"
 
 [node name="TooltipUp" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
 layout_mode = 0
 offset_left = 13.0
 offset_top = 104.0
@@ -504,12 +520,183 @@ offset_bottom = 198.0
 pivot_offset = Vector2(0, 1000)
 alignment = 2
 
+[node name="Type" type="Control" parent="SkillTooltip"]
+anchors_preset = 0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 84.0
+
+[node name="TypePanel" type="Panel" parent="SkillTooltip/Type"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 292.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect" type="Panel" parent="SkillTooltip/Type"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.0
+offset_top = 11.0
+offset_right = 285.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TypeTag" type="RichTextLabel" parent="SkillTooltip/Type"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 16.0
+offset_right = 282.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("14_i6jj3")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[right]TYPE
+"
+
+[node name="TypeDesc1" type="RichTextLabel" parent="SkillTooltip/Type"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 215.0
+offset_bottom = 324.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("14_i6jj3")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "BULL"
+
 [node name="DragCheckTimer" type="Timer" parent="."]
 one_shot = true
 
+[node name="ModifyCostTooltip" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 133.0
+offset_bottom = 47.0
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.247059, 0.247059, 0.65098)
+layout_mode = 0
+offset_bottom = 72.0
+
+[node name="Control2" type="Control" parent="ModifyCostTooltip/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/PriceVarFrame/Control2" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.313726, 0.00392157, 0.0156863, 1)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 28.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/PriceVarFrame/Control2/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 4.0
+offset_right = 169.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/PriceVarFrame/Control2/PriceVarFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.317647, 0.317647, 1)
+layout_mode = 0
+offset_right = 116.0
+offset_bottom = 20.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/PriceVarFrame"]
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 38.0
+offset_right = 45.0
+offset_bottom = 78.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/PriceVarFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.45098, 0.0117647, 0.0117647, 1)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 28.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/PriceVarFrame/Control/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 186.0
+offset_top = 4.0
+offset_right = 226.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/PriceVarFrame/Control/PriceVarFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.317647, 0.317647, 1)
+layout_mode = 0
+offset_right = 59.0
+offset_bottom = 20.0
+
+[node name="ModifyTypeText" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 177.0
+offset_bottom = 38.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.878431, 0.137255, 0.152941, 0.827451)
+text = "MOVE"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 11.0
+offset_right = 250.0
+offset_bottom = 39.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.996078, 0.694118, 0.658824, 0.827451)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]ACTION TYPE"
+
+[node name="ModifyCostText" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 43.0
+offset_right = 177.0
+offset_bottom = 71.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.992157, 0.282353, 0.231373, 0.827451)
+text = "6 TOKENS"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 44.0
+offset_right = 250.0
+offset_bottom = 72.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.805985, 0.560019, 0.555924, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]COST"
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="pressed" from="." to="." method="_on_use_button_pressed"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
 [connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="pressed" from="InteractButton/InfoButton" to="." method="_on_info_button_pressed"]

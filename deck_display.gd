@@ -48,7 +48,7 @@ func sort_grid():
 	index = 0
 	for x in h_box_cards.get_child_count():
 		var target = h_box_cards.get_child(index)
-		if index >= 18:
+		if index >= 20:
 			target.visible = false
 		index += 1
 	
@@ -59,7 +59,7 @@ func setup_remain():
 
 	
 	card_thumb_0.texture = null
-	deck_name.text = "DRAW PILE"
+	deck_name.text = "REMAINING"
 
 	
 	var numb = 0
@@ -92,23 +92,29 @@ func setup_remain():
 			
 			var dict_key = str(allkeys[n])
 			
-			target.mydictkey = dict_key
-		
-			target.tags = main_screen.current_remaining_deck[dict_key]["tags"]
-			target.myindex = main_screen.current_remaining_deck[dict_key]["index"]
-			target.stack = main_screen.current_remaining_deck[dict_key]["stack"]
+			if dict_key != null:
+				target.mydictkey = dict_key
 			
-			target.mainscreen = main_screen
-			
-			
-			target.setup_button()
-			
-			target.visible = true
+				target.tags = main_screen.current_remaining_deck[dict_key]["tags"]
+				target.myindex = main_screen.current_remaining_deck[dict_key]["index"]
+				target.stack = main_screen.current_remaining_deck[dict_key]["stack"]
+				
+				target.mainscreen = main_screen
+				
+				
+				target.setup_button()
+				
+				target.visible = true
 			
 			n += 1
 			
 		sort_grid()
-	
+		
+		remaining_button.disabled = true
+		
+		full_deck_button.disabled = false
+		discarded_button.disabled = false
+		
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -117,7 +123,7 @@ func setup_discard():
 	main_screen.disable_all_skill()
 	
 	var index = 0
-	deck_name.text = "DISCARD PILE"
+	deck_name.text = "DISCARDED"
 	
 	card_thumb_0.texture = null
 	
@@ -169,6 +175,11 @@ func setup_discard():
 			n += 1
 			
 		sort_grid()
+		
+		discarded_button.disabled = true
+
+		full_deck_button.disabled = false
+		remaining_button.disabled = false
 	
 	else:
 		h_box_cards.visible = false
@@ -179,7 +190,7 @@ func setup_deck():
 	
 	
 	var index = 0
-	deck_name.text = "MY DECK"
+	deck_name.text = "FULL DECK"
 	
 	card_thumb_0.texture = null
 	
@@ -236,7 +247,12 @@ func setup_deck():
 			n += 1
 			
 		sort_grid()
-	
+		
+		full_deck_button.disabled = true
+		
+		discarded_button.disabled = false
+		remaining_button.disabled = false
+		
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -253,15 +269,15 @@ func _on_tree_exited():
 @onready var expand_arrow = $ExpandArrow
 
 func _on_expand_arrow_2_pressed():
-	if h_box_cards.get_child_count() > 18 and deck_display_frame.size.y == 328:
+	if h_box_cards.get_child_count() > 20 and deck_display_frame.size.y == 328:
 		expand_arrow.visible = false
 		
 		var tempfloat : float = h_box_cards.get_child_count()
-		var target_size_y = 328 + ((ceili((tempfloat-18)/9)) * 80)
+		var target_size_y = 328 + ((ceili((tempfloat-20)/10)) * 80)
 		
-		var target_size_y2 = 233 + ((ceili((tempfloat-18)/9)) * 80)
+		var target_size_y2 = 233 + ((ceili((tempfloat-20)/10)) * 80)
 		
-		print("target size y is", target_size_y, "CEIL IS",  (h_box_cards.get_child_count()-18)/9)
+		print("target size y is", target_size_y, "CEIL IS",  (h_box_cards.get_child_count()-20)/10)
 		
 		var tween0 = self.create_tween()
 		
@@ -295,7 +311,7 @@ func _on_expand_arrow_2_pressed():
 		
 
 func check_extend():
-	if h_box_cards.get_child_count() > 18:
+	if h_box_cards.get_child_count() > 20:
 		
 		await get_tree().create_timer(0.2).timeout
 		_on_expand_arrow_2_pressed()
@@ -312,7 +328,7 @@ func _on_unexpand_arrow_pressed():
 	for x in h_box_cards.get_child_count():
 		
 		
-		if index >= 18:
+		if index >= 20:
 			var target = h_box_cards.get_child(index)
 			target.visible = false
 		
@@ -335,3 +351,26 @@ func _on_unexpand_arrow_pressed():
 	
 	expand_arrow.visible = true
 	
+
+@onready var full_deck_button = $FullDeckButton
+@onready var discarded_button = $DiscardedButton
+@onready var remaining_button = $RemainingButton
+
+
+
+func _on_full_deck_button_pressed():
+	main_screen.switch_full()
+	
+
+
+func _on_discarded_button_pressed():
+	main_screen.switch_discard()
+
+func _on_remaining_button_pressed():
+	main_screen.switch_remaining()
+
+
+
+func _on_close_button_pressed():
+	main_screen.temp_chart.visible = false
+	self.queue_free()

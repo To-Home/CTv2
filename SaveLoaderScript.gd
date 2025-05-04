@@ -374,6 +374,13 @@ func save_game():
 			save_data.shopindup2 = main_screen.end_day_shop.upgrade_index2
 			save_data.shopindup3 = main_screen.end_day_shop.upgrade_index3
 			
+			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
+			
+			if main_screen.end_day_shop.slot_1_button.disabled == false:
+				save_data.card_already_selected = false
+			else:
+				save_data.card_already_selected = true
+			
 	#TARGET
 	
 	save_data.week_due_debt = main_screen.week_due_debt
@@ -399,7 +406,16 @@ func save_game():
 	#ACTIVE SKILLS
 	save_data.character_skill_id = main_screen.character_skill_id
 	#save_data.all_skill_buttons = main_screen.all_skill_buttons
-	save_data.all_skill_indexes = main_screen.all_skill_indexes
+	#save_data.all_skill_indexes = main_screen.all_skill_indexes
+	
+	var aa = 0
+	for x in main_screen.queued_skills.get_child_count():
+		var target = main_screen.queued_skills.get_child(aa)
+		if target is MySkillButton:
+			if target.myindex != null:
+				save_data.all_skill_indexes += [target.myindex]
+		
+		aa += 1
 	
 	var dindex = 1
 	for x in main_screen.all_skill_buttons.size() - 1:
@@ -475,6 +491,14 @@ func save_game():
 	save_data.last_used_skill = main_screen.last_used_skill
 	save_data.start_reroll_cost = main_screen.start_reroll_cost
 	save_data.rare_reroll_cost = main_screen.rare_reroll_cost
+	
+	save_data.rare_shop_chance = main_screen.rare_shop_chance
+	save_data.base_hand_modify_cost = main_screen.base_hand_modify_cost
+	save_data.hand_modify_cost = main_screen.hand_modify_cost
+	
+	save_data.negative_buy_limit = main_screen.negative_buy_limit
+	save_data.short_sell_is = main_screen.short_sell_is
+	save_data.short_sell_lev = main_screen.short_sell_lev
 	#TUTORIAL
 
 	save_data.buy_sell_tutorial_done = main_screen.buy_sell_tutorial_done
@@ -903,7 +927,7 @@ func load_game():
 		
 		#ALL ACTIVE SKILLS
 		var idnsf = 0
-		for x in save_data.all_skill_indexes.size() - 1:
+		for x in save_data.all_skill_indexes.size():
 			main_screen.add_new_skill_button(save_data.all_skill_dickeys[idnsf])
 			current_skill_button = main_screen.all_skill_buttons[xx]
 
@@ -982,9 +1006,37 @@ func load_game():
 			
 			main_screen.end_day_shop.already_upgraded = save_data.already_upgraded
 			
+			if save_data.card_already_selected == true:
+				main_screen.end_day_shop.slot_1_button.disabled = true
+				main_screen.end_day_shop.slot_2_button.disabled = true
+				main_screen.end_day_shop.slot_3_button.disabled = true
+				main_screen.end_day_shop.slot_4_button.disabled = true
+				main_screen.end_day_shop.slot_5_button.disabled = true
+				main_screen.end_day_shop.slot_6_button.disabled = true
+				
+				main_screen.end_day_shop.reroll_shop.disabled = true
+				
+				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+				main_screen.end_day_shop.confirm_shine.visible = false
+				main_screen.end_day_shop.confirm_button.disabled = true
+				main_screen.start_day_button.disabled = false
+			else:
+				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+				main_screen.end_day_shop.confirm_shine.visible = false
+				main_screen.end_day_shop.confirm_button.disabled = true
+			
+			main_screen.end_day_shop.reroll_cost = save_data.reroll_cost
+			
+			
 		else:
 			main_screen.start_day_button.visible = false
-		
+			main_screen.buy_queued_button.disabled = false
+			main_screen.discard_queued_button.disabled = false
+			main_screen.skip_round_button.disabled = false
+			
+			main_screen.hand_mode_norm = true
+			main_screen.move_mode_button.disabled = false
+			main_screen.remove_mode_button.disabled = false
 		#ETC
 		main_screen.lev_stack = save_data.lev_stack
 		main_screen.share_stack = save_data.share_stack
@@ -996,9 +1048,13 @@ func load_game():
 		main_screen.start_reroll_cost = save_data.start_reroll_cost
 		main_screen.rare_reroll_cost = save_data.rare_reroll_cost
 		
-		
-		
-		
+		main_screen.rare_shop_chance = save_data.rare_shop_chance
+		main_screen.base_hand_modify_cost = save_data.base_hand_modify_cost
+		main_screen.hand_modify_cost = save_data.hand_modify_cost
+		main_screen.negative_buy_limit = save_data.negative_buy_limit
+			
+		main_screen.short_sell_is = save_data.short_sell_is
+		main_screen.short_sell_lev = save_data.short_sell_lev
 		
 		#TUTORIAL
 		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done

@@ -3,9 +3,9 @@ extends Node
 class_name passivedic
 
 
-var norm_pool : Array = ["103","104","106","107","108","109"]
-var rare_pool : Array = ["1001","1002","8","1004","1005"]
-
+var norm_pool : Array = ["2001","2002","2003","2004","2005"]
+var rare_pool : Array = ["2006", "2007", "2008"]
+var legendary_pool : Array = ["2009", "2010"]
 
 var norm_items : Dictionary = {
 	"0" : {
@@ -317,11 +317,105 @@ var norm_items : Dictionary = {
 		"char_skill" : false
 	},
 	
+	"2001" : {
+		"name" : "RECYCLER",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/recycle.png"),
+		"desc" : "EVERYTIME A QUEUED CARD IS REMOVED, PRICE +9%",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
+	"2002" : {
+		"name" : "RAPIDFIRE",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/rapidfire.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
+	"2003" : {
+		"name" : "REBOUND",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/rebound.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
+	"2004" : {
+		"name" : "ON THE ROLL",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/on_a_roll.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
+	"2005" : {
+		"name" : "CROWLIKE",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/crowlike.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
+	"2006" : {
+		"name" : "POACHER",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/poacher.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	
+	"2007" : {
+		"name" : "FOMO",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/fomo.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	
+	"2008" : {
+		"name" : "RISK TAKER",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/risktaker.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	
+	"2009" : {
+		"name" : "ONE TRICK PONY",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/pony.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
+	
+	"2010" : {
+		"name" : "CONTRARIAN",
+		"thumbnail" : load("res://Graphics/UI/remakeperkicons/CONTRARIAN.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false
+	},
 	
 	"10000" : {
 		"name" : "placeholder",
@@ -1156,6 +1250,8 @@ func setup_desc_1004(mainscreen:main, mybutton = null) -> String:
 	
 	return mainscreen.format_text(desc)
 
+
+
 func signal_passive_1005(mainscreen:main, mybutton = null):
 	mainscreen.connect("passive_triggered" , mybutton.passive_queue_sell)
 	mainscreen.connect("day_over" , mybutton.trait_progress)
@@ -1183,24 +1279,369 @@ func setup_desc_1005(mainscreen:main, mybutton = null) -> String:
 	
 	
 	
+func signal_passive_2001(mainscreen:main, mybutton = null):
+	mainscreen.connect("removed_card" , mybutton.reserve_passive)
+
+func disconnect_passive_2001(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("removed_card" , mybutton.reserve_passive)
+
+
+func reserve_passive_2001(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false:
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_2001(mainscreen:main, mybutton = null):
+	
+	mainscreen.new_stock.base_volatility = 0.09
+	
+	mainscreen.new_stock.check_data(1, 9)
+	#mainscreen.queued_tick += 1
+	
+	mainscreen.new_day()
+	mainscreen.format_new_log("TRIGGERED 'RECYCLER'!")
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2001(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "EVERYTIME A QUEUED CARD IS DELETED FROM DECK, PRICE +9%"
+	
+	return mainscreen.format_text(desc)
+		
+	
+	
+	
+func signal_passive_2002(mainscreen:main, mybutton = null):
+	mainscreen.connect("first_card_finished_trigger" , mybutton.reserve_passive)
+
+func disconnect_passive_2002(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("first_card_finished_trigger" , mybutton.reserve_passive)
+
+
+func reserve_passive_2002(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2002(mainscreen:main, mybutton = null):
+	
+	mainscreen.current_queue_skill.remaining_repeat_count += 1
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2002(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "FIRST CARD IN QUEUE TRIGGERS ONCE MORE"
+	
+	return mainscreen.format_text(desc)
+		
+	
+	
+
+func signal_passive_2003(mainscreen:main, mybutton = null):
+	mainscreen.connect("drop_over_10p" , mybutton.reserve_passive)
+
+func disconnect_passive_2003(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("drop_over_10p" , mybutton.reserve_passive)
+
+
+func reserve_passive_2003(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2003(mainscreen:main, mybutton = null):
+	
+	mainscreen.new_stock.base_volatility = 0.07
+	
+	mainscreen.new_stock.check_data(1, 9)
+	#mainscreen.queued_tick += 1
+	
+	mainscreen.new_day()
+	mainscreen.format_new_log("TRIGGERED 'REBOUND'!")
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2003(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "IF PRICE DROPS -10% OR MORE IN A SINGLE TICK, PRICE +7%"
+	
+	return mainscreen.format_text(desc)
+		
+		
+	
+func signal_passive_2004(mainscreen:main, mybutton = null):
+	mainscreen.connect("retriggered_3_times" , mybutton.reserve_passive)
+
+func disconnect_passive_2004(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("retriggered_3_times" , mybutton.reserve_passive)
+
+
+func reserve_passive_2004(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2004(mainscreen:main, mybutton = null):
+	
+	mainscreen.new_stock.base_volatility = 0.05
+	
+	mainscreen.new_stock.check_data(1, 9)
+	#mainscreen.queued_tick += 1
+	
+	mainscreen.new_day()
+	mainscreen.format_new_log("TRIGGERED 'ON THE ROLL'!")
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2004(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "IF A SINGLE CARD TRIGGERS 3 TIMES IN A ROW, PRICE +5%"
+	
+	return mainscreen.format_text(desc)
+		
+		
+
+
+
+
+func signal_passive_2005(mainscreen:main, mybutton = null):
+	mainscreen.connect("bird_type_triggered" , mybutton.reserve_passive)
+
+func disconnect_passive_2005(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("bird_type_triggered" , mybutton.reserve_passive)
+
+
+func reserve_passive_2005(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and randi_range(1,2) == 1:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2005(mainscreen:main, mybutton = null):
+	
+	mainscreen.tokens += 1
+	mainscreen.format_new_log("TRIGGERED 'CROWLIKE'!")
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2005(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "50% CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
+	
+	return mainscreen.format_text(desc)	
+	
+	
+	
+func signal_passive_2006(mainscreen:main, mybutton = null):
+	mainscreen.connect("bull_type_triggered" , mybutton.reserve_passive)
+	mainscreen.connect("bear_type_triggered" , mybutton.reserve_passive)
+
+func disconnect_passive_2006(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("bull_type_triggered" , mybutton.reserve_passive)
+	mainscreen.disconnect("bear_type_triggered" , mybutton.reserve_passive)
+
+
+func reserve_passive_2006(mainscreen:main, mybutton = null):
+
+	
+	if mybutton.temp_disabled == false and randi_range(1,5) == 1:# and (mainscreen.full_deck.size() - disabled) >= 10:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2006(mainscreen:main, mybutton = null):
+	
+	var target = mainscreen.current_queue_skill
+	
+	if target.remove_queued == false:
+		mainscreen.full_deck.erase(str(target.mydictkey))
+		target.remove_queued = true
+	
+	mainscreen.format_new_log("TRIGGERED 'POACHER'!")
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2006(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "UNCOMMON\n\n20% CHANCE FOR BULL AND BEAR TYPE CARDS TO BE REMOVED UPON TRIGGERING."
+	
+	return mainscreen.format_text(desc)	
+	
+	
+	
+func signal_passive_2007(mainscreen:main, mybutton = null):
+	mainscreen.connect("rise_over_5p" , mybutton.reserve_passive)
+
+func disconnect_passive_2007(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("rise_over_5p" , mybutton.reserve_passive)
+
+
+func reserve_passive_2007(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mainscreen.share_stack >= 1:
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2007(mainscreen:main, mybutton = null):
+	
+	#SAVE TOTAL ASSETS TO USE FOR UPDATING AVG PRICE
+	mainscreen.share_stack * mainscreen.buy_price
+	var total = mainscreen.total_assets + (mainscreen.current_price*1)
+	
+	#BUY SHARES
+	mainscreen.share_stack += 1
+	mainscreen.balance -= mainscreen.current_price
+	
+	#UPDATE AVG PRICE
+	mainscreen.buy_price = total / mainscreen.share_stack
+	
+	
+	mainscreen.newday_animation.play("NewPhase")
+	
+	
+	mainscreen.format_new_log("TRIGGERED 'FOMO'!")
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2007(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "UNCOMMON\n\nIF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE IS INSUFFICIENT"
+	
+	return mainscreen.format_text(desc)	
+	
+			
+	
+	
+func signal_passive_2008(mainscreen:main, mybutton = null):
+	mainscreen.negative_buy_limit += 1000
+
+func disconnect_passive_2008(mainscreen:main, mybutton = null):
+	mainscreen.negative_buy_limit -= 1000
+
+
+func reserve_passive_2008(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_2008(mainscreen:main, mybutton = null):
+	
+	mainscreen.format_new_log("TRIGGERED 'RISK TAKER'!")
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_2008(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "UNCOMMON\n\nBALANCE CAN GO EXTRA $1000 NEGATIVE WHEN BUYING SHARES"
+	
+	return mainscreen.format_text(desc)
+		
+	
+	
+	
+func signal_passive_2009(mainscreen:main, mybutton = null):
+	mainscreen.connect("ten_copies_in_queue" , mybutton.reserve_passive)
+
+func disconnect_passive_2009(mainscreen:main, mybutton = null):
+	mainscreen.disconnect("ten_copies_in_queue" , mybutton.reserve_passive)
+
+
+func reserve_passive_2009(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mybutton.queued_trigger = true
+		mainscreen.queued_passive_tick += 1
+	
+
+
+func passive_item_2009(mainscreen:main, mybutton = null):
+	
+	var target
+	
+	var n = 0
+	var has_other_passives = false
+	for x in mainscreen.all_passive_indexes.size():
+		if mainscreen.all_passive_indexes[n] != 2009:
+			has_other_passives = true
+		n += 1
+		
+	if has_other_passives == true:
+		target = mainscreen.all_passive_indexes.pick_random()
+		while target == 2009:
+			target = mainscreen.all_passive_indexes.pick_random()
+	
+	else:
+		target = 2009
+	
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	
+	for x in 3:
+		mainscreen.add_new_passive_button(target, true)
+	
+	
+	mainscreen.format_new_log("TRIGGERED 'ONE TRICK PONY'!")
+	mybutton.queued_trigger = false
+	
+	
+	mainscreen.disconnect("ten_copies_in_queue" , mybutton.reserve_passive)
+	mybutton.to_be_deleted = true
+	
+func setup_desc_2009(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = "RARE\n\nIF TEN SAME CARDS WERE PLAYED IN A ROW, REMOVE THIS PERK AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
+	
+	return mainscreen.format_text(desc)	
+		
 	
 	
 	
 	
+func signal_passive_2010(mainscreen:main, mybutton = null):
+	mainscreen.short_sell_is = true
+	
+	mainscreen.short_sell_lev += 1
+	
+func disconnect_passive_2010(mainscreen:main, mybutton = null):
+	if mainscreen.all_passive_indexes.has(2010) == false:
+		mainscreen.short_sell_is = false
+	
+	mainscreen.short_sell_lev -= 1
+		
+func passive_item_2010(mainscreen:main, mybutton = null):
+	
+	mainscreen.format_new_log("TRIGGERED 'CONTRARIAN'!")
+	
+	mybutton.queued_trigger = false
 	
 	
+func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
 	
+	var desc = "RARE\n\nENABLE SHORT SELLING.\nSHORT SELL LIMIT +100%.\n\nYOU WILL NOW BENEFIT WHEN THE PRICE FALLS."
 	
+	return mainscreen.format_text(desc)
+		
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
 	
 	
 #NULL SLOT FOR WHEN NO ITEMS ARE POSSIBLE TO APPEAR IN SHOP

@@ -29,12 +29,7 @@ var totalt
 func _ready():
 
 	var week = floori(mainscreen.today_rework_day/5)
-	day_1_target.text = "[center]" + str(mainscreen.format_number_big_with_k(debt_days[str((week*5) + 0)]))
-	day_2_target.text = "[center]" + str(mainscreen.format_number_big_with_k(debt_days[str((week*5) + 1)]))
-	day_3_target.text = "[center]" + str(mainscreen.format_number_big_with_k(debt_days[str((week*5) + 2)]))
-	day_4_target.text = "[center]" + str(mainscreen.format_number_big_with_k(debt_days[str((week*5) + 3)]))
-	day_5_target.text = "[center]" +  str(mainscreen.format_number_big_with_k(debt_days[str((week*5) + 4)]))
-	
+
 	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + " GOLD"
 	
 	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
@@ -88,23 +83,73 @@ func _ready():
 		progress_bar.value = 1
 	elif (mainscreen.today_rework_day+4)%5 == 0:
 		progress_bar.value = 0
-		
+
+@onready var week_done_message = $Report/DayProgressUI/WeekDoneMessage
+
+	
 func aftermath():
 	mainscreen.shop_loaded = true
-	if debt_days.has(str(mainscreen.today_rework_day)) == true :
-		mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day)]
-	else:
-		mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
-		
-	mainscreen.next_button.visible = true
 	
 	var base_daily = 1
-	
+			
 	mainscreen.tokens += totalt + base_daily
-	mainscreen.balance = 0
-	mainscreen.today_rework_day += 1
+	
+	if mainscreen.today_rework_day%5 != 0:
+		mainscreen.today_rework_day += 1
+		mainscreen.next_button.visible = true
+		
+	else:
+		#GAME OVER
+		if mainscreen.week_due_debt > mainscreen.balance:
+			await get_tree().create_timer(0.1).timeout
+			week_done_message.text = "FAILURE. TARGET UNMET."
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.game_over("FIRED ON DAY " + str(mainscreen.today_rework_day))
+		
+		#PASS
+		elif mainscreen.today_rework_day != mainscreen.victory_day: 
+			
+			await get_tree().create_timer(0.1).timeout
+			
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.balance -= mainscreen.week_due_debt
+			
+			mainscreen.today_rework_day += 1
+			mainscreen.next_button.visible = true
+			
+			
+			
+			
+		#VICTORY
+		else:
+			await get_tree().create_timer(0.1).timeout
+			week_done_message.text = "INTERSHIP COMPLETE."
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.balance -= mainscreen.week_due_debt
+			mainscreen.victory("GAME CLEAR")
+	
+	await get_tree().create_timer(0.1).timeout
+	
+	
+	
+	if (mainscreen.today_rework_day-1)%5 == 0:
+		if debt_days.has(str(mainscreen.today_rework_day)) == true :
+			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day)]
+		else:
+			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
+	
+		
+	
 
+	
 @onready var progress_bar = $Report/DayProgressUI/Control/ProgressBar
+@onready var audio = $Audio
 
 func progressbar_tween():
 	var tween = self.create_tween()
@@ -124,22 +169,26 @@ func progressbar_tween():
 
 #FRIDAY ON 4, 9, 14
 var debt_days : Dictionary = {
-	"0" : 1000,
-	"1" : 2000,
-	"2" : 3000,
-	"3" : 4000,
-	"4" : 5000,
-	"5" : 6000,
-	"6" : 7000,
-	"7" : 8000,
-	"8" : 9000,
-	"9" : 10000,
-	"10" : 11000,
-	"11" : 12000,
-	"12" : 13000,
-	"13" : 14000,
-	"14" : 99999,
-	"15" : 99999,
-	"16" : 99999,
-	
+	"0" : 1200,
+	"6" : 1800,
+	"11" : 3000,
+	"16" : 6000,
+	"21" : 18000,
+	"26" : 80000,
+	"31" : 400000,
+	"36" : 2000000,
+	"41" : 10000000,
+	"46" : 30000000,
+	"51" : 100000000,
+	"56" : 8000,
+	"61" : 8000,
+	"66" : 8000,
+	"71" : 8000,
+	"76" : 8000,
+	"81" : 8000,
+	"86" : 8000,
+	"91" : 8000,
+	"96" : 8000,
+	"101" : 999999999,
+	"106" : 9999999999,
 }

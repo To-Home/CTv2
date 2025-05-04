@@ -16,12 +16,17 @@ var mainscreen : main:
 @export var view_only = false
 
 #itemdic id
-var myindex
+var myindex:
+	set(value):
+		myindex = value
+		if ItemDic.has_method("setup_on_draw_" + str(myindex)) == true:
+			var c = Callable(ItemDic, "setup_on_draw_" + str(myindex))
+			c.call(mainscreen, self)
 
 #full deck entry id
 var mydictkey
 
-#card id
+#card brand id
 var id
 
 #brand
@@ -33,6 +38,30 @@ var price_modifier_add : float = 0
 
 var maxtags = 3
 
+	
+#HOW MANY TIMES THIS CARD HAS BEEN TRIGGERED TODAY
+var has_triggered_for = 0:
+	set(value):
+		has_triggered_for = value
+		
+		if has_triggered_for >=3 and has_triggered_for%3 == 0:
+			mainscreen.retriggered_3_times.emit()
+
+#IF THIS CARD WILL BE REMOVED WHEN BEING USED
+var remove_queued = false:
+	set(value):
+		remove_queued = value
+		if remove_queued == true:
+			self.modulate = Color(0.5, 0.5, 0.5, 1)
+		else:
+			self.modulate = Color(1, 1, 1, 1)
+			
+#DEACTIVATES CARD WITHOUT REMOVING IT, NO VISUAL CHANGES
+#INTERNAL CODE PURPOSE WHEN REMOVE QUEUED CANNOT BE PLACED
+var deactivate = false
+
+#IMMOVABLE STOPS CARDS FROM MOVING, DISCARDING
+var immovable = false
 
 #tags stored in card
 var tags : Dictionary:
@@ -58,15 +87,25 @@ var tags : Dictionary:
 
 @onready var stack_display = $StackDisplay
 
-var stack = 0:
+var stack : float = 0:
 	set(value):
 		stack = value
 		if stack != 0:
 			stack_display.visible = true
-			stack_display.text = "[right]" + str(stack)
+			stack_display.text = str(stack)
 		else:
 			stack_display.visible = false
-
+		
+		
+		if myindex != null and mainscreen != null and mydictkey != null:
+			mainscreen.full_deck.erase(str(mydictkey))
+			
+			mainscreen.full_deck[str(mydictkey)] = {
+				"index": myindex,
+				"stack": stack,
+				"tags": {}
+			}
+		
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
 
@@ -327,140 +366,212 @@ func update_cooldown():
 @onready var upgrade_tooltip_frame = $SkillTooltip/TooltipTitleHolder/UpgradeTooltipFrame
 @onready var tooltip_up_tag = $SkillTooltip/TooltipUpTag
 
+
+@onready var skillmode_thumb = $skillmodeThumb
+
+@onready var modify_cost_tooltip = $ModifyCostTooltip
+@onready var modify_type_text = $ModifyCostTooltip/ModifyTypeText
+@onready var modify_cost_text = $ModifyCostTooltip/ModifyCostText
+
+@onready var type_desc_1 = $SkillTooltip/Type/TypeDesc1
+
+
+
 func _on_mouse_entered():
-	if self.scale == Vector2(1,1):
-		var tween = self.create_tween()
-		tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
+	if self.scale == Vector2(1,1) and mainscreen != null:
 		
-		self.z_index = 1
 		
-		#skill_tooltip.visible = true
 		
-		grey_block.visible = false
-		
-		mouse_inside = true
-		
-		if myindex != null:
-			skill_tooltip.visible = true
-			tooltip_name.text = "[b]" + str(ItemDic.norm_items[str(myindex)]["name"])
-			
-			var direction : String = "↗"
-			
-			if ItemDic.norm_items[str(myindex)]["cost_dir"] == 1:
-				direction = "🠉"
-			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == -1:
-				direction = "🠋"
-			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 0:
-				direction = "🠊"
-			elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
-				direction = "🠊?"
-			
-			var modify : String = "(0%)"
-			
-			if ItemDic.norm_items[str(myindex)]["modify"] >= 0:
-				modify = "[color=green](+" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
-			else:
-				modify = "[color=red](" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
 				
-			if ItemDic.norm_items[str(myindex)]["cost"] > 1:
-				tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS x "  + str(modify)
-			else:
-				tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK x " + str(modify)
+		if mainscreen.hand_mode_norm == true or view_only == true:
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
 			
+			self.z_index = 1
 			
-			var c = Callable(ItemDic, "setup_desc_" + str(myindex))
+			#skill_tooltip.visible = true
 			
-			tooltip_desc.text = c.call(mainscreen, self)
+			grey_block.visible = false
 			
-#			if tags.size() > 0:
-#				tooltip_desc.text += "\n\n"
+			mouse_inside = true
 			
-			var numb = 0
-			
-			tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
-			
-			for x in tags.size():
-				var index = tags.keys()[numb]
-				if tags[index] == 1:
-					tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
-					
-					
+			if myindex != null:
+				skill_tooltip.visible = true
+				tooltip_name.text = "[b]" + str(ItemDic.norm_items[str(myindex)]["name"])
+				
+				var direction : String = "↗"
+				
+				if ItemDic.norm_items[str(myindex)]["cost_dir"] == 1:
+					direction = "🠉"
+				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == -1:
+					direction = "🠋"
+				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 0:
+					direction = "🠊"
+				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
+					direction = "🠊?"
+				
+				var modify : String = "(0%)"
+				
+				if ItemDic.norm_items[str(myindex)]["modify"] >= 0:
+					modify = "[color=green](+" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
 				else:
-					tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
-				
-				#UPGRADE +INFO SETUP
-				tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
-				var a = Callable(UpgradeDic, "setup_desc_" + str(index))
-				tag_0_desc.text =  a.call(mainscreen, self, tags[index])
-				
-				tag_0_title.text = mainscreen.format_text(tag_0_title.text)
-				tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
-				tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
-				
-				var new = tag_0.duplicate()
-				tag_desc_container.add_child(new)
-				new.visible = true
+					modify = "[color=red](" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
+					
+				if ItemDic.norm_items[str(myindex)]["cost"] > 1:
+					tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS x "  + str(modify)
+				else:
+					tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK x " + str(modify)
 				
 				
-				numb += 1
+				var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 				
-				if numb != tags.size():
-					tooltip_up.text += ", "
-			
-			#THIS IS FOR DISPLAYING INDIVIDUAL TAG TOOLTIPS!!
-			#TO BE ADDED
-			#var level = tags[str(myindex)]
-			
-			tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
-			tooltip_up.text = mainscreen.format_text(tooltip_up.text)
-			
-			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
-			upgrade_tooltip_frame.size.y = tooltip_up.get_content_height() + 18
-			
-#			if tags.size() == 0:
-#				skill_tooltip.size.y = desc_tooltip_frame.size.y + 55
-#				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+				tooltip_desc.text = c.call(mainscreen, self)
+				
+				
+				type_desc_1.text = ItemDic.norm_items[str(myindex)]["brand"]
+				
+	#			if tags.size() > 0:
+	#				tooltip_desc.text += "\n\n"
+				
+				var numb = 0
+				
+				tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+				
+				for x in tags.size():
+					var index = tags.keys()[numb]
+					if tags[index] == 1:
+						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+						
+						
+					else:
+						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+					
+					#UPGRADE +INFO SETUP
+					tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+					var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+					tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+					
+					tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+					tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+					tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+					
+					var new = tag_0.duplicate()
+					tag_desc_container.add_child(new)
+					new.visible = true
+					
+					
+					numb += 1
+					
+					if numb != tags.size():
+						tooltip_up.text += ", "
+				
+				#THIS IS FOR DISPLAYING INDIVIDUAL TAG TOOLTIPS!!
+				#TO BE ADDED
+				#var level = tags[str(myindex)]
+				
+				tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
+				tooltip_up.text = mainscreen.format_text(tooltip_up.text)
+				type_desc_1.text = mainscreen.format_text(type_desc_1.text)
+				
+				desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
+				upgrade_tooltip_frame.size.y = tooltip_up.get_content_height() + 18
+				
+	#			if tags.size() == 0:
+	#				skill_tooltip.size.y = desc_tooltip_frame.size.y + 55
+	#				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+	#
+	#				upgrade_tooltip_frame.visible = false
+	#				up_tag_frame.visible = false
+	#				tooltip_up.visible = false
+	#				tooltip_up_tag.visible = false
+	#
+	#			else:
+					
+#				upgrade_tooltip_frame.visible = true
+#				up_tag_frame.visible = true
+#				tooltip_up.visible = true
+#				tooltip_up_tag.visible = true
 #
-#				upgrade_tooltip_frame.visible = false
-#				up_tag_frame.visible = false
-#				tooltip_up.visible = false
-#				tooltip_up_tag.visible = false
-#
-#			else:
+				skill_tooltip.size.y = desc_tooltip_frame.size.y + 104
 				
-			upgrade_tooltip_frame.visible = true
-			up_tag_frame.visible = true
-			tooltip_up.visible = true
-			tooltip_up_tag.visible = true
-			
-			skill_tooltip.size.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67
-			
-			if view_only == false:
-				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
-			else:
-				skill_tooltip.global_position.x = self.global_position.x + 100
-				skill_tooltip.global_position.y = self.global_position.y
+#				if view_only == false:
+#					skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+#				else:
+				skill_tooltip.global_position.x = self.global_position.x + 90
+				skill_tooltip.global_position.y = self.global_position.y - (desc_tooltip_frame.size.y) - 32
 				
-			tag_desc_container.position = Vector2(308, -802)
-			tag_desc_container.position.y -= 198 - skill_tooltip.size.y
-			
-			if view_only == true:
+				if view_only == true:
+					skill_tooltip.global_position.y = self.global_position.y
+				
+				tag_desc_container.position = Vector2(308, -802)
+				tag_desc_container.position.y -= 198 - skill_tooltip.size.y
+				
+#				if view_only == true:
 				tag_desc_container.alignment = 0
 				tag_desc_container.position = Vector2(308, 0)
-			
-			elif tag_desc_container.global_position.x > mainscreen.main_camera.global_position.x:
-				tag_desc_container.position.x = -271
 				
-#			if tag_desc_container.get_child_count() > 0:
-#				var check = tag_desc_container.get_child(tag_desc_container.get_child_count()-1)
-#				while check.global_position.y < mainscreen.main_camera.global_position.y - 360:
-#					tag_desc_container.global_position.y += 1
+#				elif tag_desc_container.global_position.x > mainscreen.main_camera.global_position.x:
+#					tag_desc_container.position.x = -271
 #
+	#			if tag_desc_container.get_child_count() > 0:
+	#				var check = tag_desc_container.get_child(tag_desc_container.get_child_count()-1)
+	#				while check.global_position.y < mainscreen.main_camera.global_position.y - 360:
+	#					tag_desc_container.global_position.y += 1
+	#
+				
+				#tag_desc_container.global_position.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67 - 1000
+				#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
+		
+		elif mainscreen.hand_mode_move == true:
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
 			
-			#tag_desc_container.global_position.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67 - 1000
-			#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
+			self.z_index = 1
 			
+			#skill_tooltip.visible = true
+			
+			grey_block.visible = false
+			
+			mouse_inside = true
+			
+			skillmode_thumb.texture = load("res://Graphics/UI/skills/move.png")
+			skillmode_thumb.visible = true
+			
+			modify_cost_tooltip.visible = true
+			modify_type_text.text = "MOVE"
+			
+			if mainscreen.hand_modify_cost <= 1:
+				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKEN"
+			else:
+				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKENS"
+					
+		elif mainscreen.hand_mode_remove == true:
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
+			
+			self.z_index = 1
+			
+			#skill_tooltip.visible = true
+			
+			grey_block.visible = false
+			
+			mouse_inside = true
+			
+			skillmode_thumb.texture = load("res://Graphics/UI/skills/trash2.png")
+			skillmode_thumb.visible = true
+			
+			
+			modify_cost_tooltip.visible = true
+			modify_type_text.text = "REPLACE"
+			
+			if mainscreen.hand_modify_cost <= 1:
+				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKEN"
+			else:
+				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKENS"
+					
 
+
+	
 @onready var tag_0 = $SkillTooltip/Tag0
 @onready var tag_0_title = $SkillTooltip/Tag0/Tag0Title
 @onready var tag_0_desc = $SkillTooltip/Tag0/Tag0Desc
@@ -468,14 +579,20 @@ func _on_mouse_entered():
 
 
 func _on_mouse_exited():
-	if is_dragging == false:
+	if is_dragging == false and mainscreen != null:
+		
+		
 		if interact_button.visible == false:
+			
+			
+			
 			var tween = self.create_tween()
 			tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
 			
 			self.z_index = 0
 			
 			skill_tooltip.visible = false
+			modify_cost_tooltip.visible = false
 			
 			for x in tag_desc_container.get_children():
 				tag_desc_container.remove_child(x)
@@ -483,11 +600,77 @@ func _on_mouse_exited():
 			
 			grey_block.visible = true
 		
+		
+		
 		mouse_inside = false
-
+		
+		if self == mainscreen.mode_move_target_1:
+			pass
+		else:
+			skillmode_thumb.visible = false
+		
 var mouse_inside = false
 
 
+
+
+func _on_pressed():
+	
+	if mainscreen != null:
+		if mainscreen.hand_mode_norm == true:
+			pass
+		
+		
+		elif mainscreen.hand_mode_move == true:
+			if mainscreen.mode_move_target_1 == null:
+				mainscreen.mode_move_target_1 = self
+				
+			elif mainscreen.tokens >= mainscreen.hand_modify_cost:
+				var parent = self.get_parent()
+				var myplace = self.get_index()
+				var targetplace = mainscreen.mode_move_target_1.get_index()
+
+				parent.move_child(self, targetplace)
+				parent.move_child(mainscreen.mode_move_target_1, myplace)
+				
+				
+				skillmode_thumb.visible = false
+				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
+				mainscreen.mode_move_target_1 = null
+				
+				mainscreen.tokens -= mainscreen.hand_modify_cost
+				
+				mainscreen.hand_modify_cost += 1
+
+			else:
+				mainscreen.sell_negative.play()
+				mainscreen.mode_move_target_1 = null
+				mainscreen.hand_mode_norm = true
+				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
+				mainscreen.token_text.shake()
+				mainscreen.newday_animation.play("ScreenShake")
+				
+		elif mainscreen.hand_mode_remove == true:
+			if mainscreen.tokens >= mainscreen.hand_modify_cost:
+				grey_block.visible = true
+				skillmode_thumb.visible = false
+				mainscreen.remove_skill(self)
+				mainscreen.tokens -= mainscreen.hand_modify_cost
+				
+				mainscreen.hand_modify_cost += 1
+
+			else:
+				mainscreen.sell_negative.play()
+				mainscreen.hand_mode_norm = true
+				mainscreen.token_text.shake()
+				mainscreen.newday_animation.play("ScreenShake")
+		
+		
+		
+		skill_tooltip.visible = false
+		modify_cost_tooltip.visible = false
+		self.z_index = 0
+		
 @onready var popup = $Popup
 @onready var grey_block = $GreyBlock
 
@@ -514,51 +697,63 @@ func _input(event):
 #			desc.connected_button = self
 #
 #			if is_dragging == false:
-		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
-			if self.disabled == false:
-				is_pressed = true
-				drag_check_timer.start(0.15)
+
+		if event.is_action_pressed("left_click"):
+			pass
+#			if mouse_inside == true:
+#				pass
+#
+#			else:
+#				mainscreen.mode_move_target_1
+#				mainscreen.mode_move_target_2
+#
 		
-		if event.is_action_released("left_click"):
-			is_pressed = false
-				#interact_button.visible = true
-			if is_dragging == true:
-				var numb = -1
-				var reorder = 0
-				
-				for x in myparent.get_child_count():
-					numb += 1
-					
-					var sib = myparent.get_child(numb)
-					
-					if get_global_mouse_position().x > sib.global_position.x + 40:
-						reorder = sib.get_index() + 1
-					
-					
-					
-				self.reparent(myparent)
-				myparent.move_child(self, reorder)
-				is_dragging = false
-				set_physics_process(false)
-				drag_check_timer.stop()
-				dummy.queue_free()
-				dummy = null
-				_on_mouse_exited()
-				
-			if mouse_inside == true:
-				pass
-				
-				
-			elif self.scale > Vector2(1,1):
-				
-				var tween = self.create_tween()
-				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-				
-				self.z_index = 0
-				
-				grey_block.visible = true
-				interact_button.visible = false
-			
+		#FOR DRAG AND ORDER SWITCH
+#		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
+#			if self.disabled == false:
+#				is_pressed = true
+#				drag_check_timer.start(0.15)
+#
+#		if event.is_action_released("left_click"):
+#			is_pressed = false
+#				#interact_button.visible = true
+#			if is_dragging == true:
+#				var numb = -1
+#				var reorder = 0
+#
+#				for x in myparent.get_child_count():
+#					numb += 1
+#
+#					var sib = myparent.get_child(numb)
+#
+#					if get_global_mouse_position().x > sib.global_position.x + 40:
+#						reorder = sib.get_index() + 1
+#
+#
+#
+#				self.reparent(myparent)
+#				myparent.move_child(self, reorder)
+#				is_dragging = false
+#				set_physics_process(false)
+#				drag_check_timer.stop()
+#				dummy.queue_free()
+#				dummy = null
+#				_on_mouse_exited()
+#
+#			if mouse_inside == true:
+#				pass
+#
+#
+#			elif self.scale > Vector2(1,1):
+#
+#				var tween = self.create_tween()
+#				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+#
+#				self.z_index = 0
+#
+#				grey_block.visible = true
+#				interact_button.visible = false
+#
 
 			
 			
@@ -741,5 +936,6 @@ var has_repeated = false
 
 
 var skill_triggered = false
+
 
 

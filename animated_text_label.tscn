@@ -1,10 +1,38 @@
-[gd_scene load_steps=6 format=3 uid="uid://cs4jrd4avipx7"]
+[gd_scene load_steps=7 format=3 uid="uid://cs4jrd4avipx7"]
 
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_vb2v8"]
 [ext_resource type="Script" path="res://AnimatedTextLabel.gd" id="2_1bjix"]
 
 [sub_resource type="Animation" id="Animation_f1cji"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mnj5h"]
+resource_name = "shake_horizontal"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_kxcl7"]
 resource_name = "shake_vertical"
@@ -26,6 +54,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_riuon"]
 _data = {
 "RESET": SubResource("Animation_f1cji"),
+"shake_horizontal": SubResource("Animation_mnj5h"),
 "shake_vertical": SubResource("Animation_kxcl7")
 }
 

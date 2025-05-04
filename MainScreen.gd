@@ -18,6 +18,7 @@ var saveload_finished = false
 var seedtouse
 
 func _ready():
+	Input.set_custom_mouse_cursor(temp_cursor)
 #	if myseed != null:
 #		seedtouse = hash(myseed)	
 #	else:
@@ -57,7 +58,7 @@ func _ready():
 	share_var_text.text = "[right]" + str(share_stack)
 	token_text.text = "[right]TOKENS: " + str(tokens)
 	day_text_3.text = str(today_rework_day) + "/" + str(victory_day) + " TIL PROMOTION"
-	
+	hand_modify_cost = base_hand_modify_cost
 	
 	
 	#OBSOLETE: FOR DAY BASED
@@ -215,6 +216,9 @@ func _input(event):
 			spin_box_sell.get_line_edit().release_focus()
 			
 			set_mouse_price()
+	
+	if event.is_action_pressed("right_click"):
+		hand_mode_norm = true
 	
 	if event.is_action_pressed("REPLAY"):
 		_on_replay_button_pressed()
@@ -520,7 +524,7 @@ var current_price = 0 :
 	
 		total_assets = share_stack * current_price
 
-		gain_percent = ((total_assets - bought_amount) / bought_amount) * 100
+		gain_percent = ((current_price - buy_price) / buy_price) * 100
 		
 		
 	
@@ -1588,7 +1592,7 @@ var today_rework_day = 1:
 		if value != 1 and (value-1)%5 == 0:
 			today_rework_week += 1
 		
-var victory_day = 30:
+var victory_day = 50:
 	set(value):
 		victory_day = value
 		day_text_3.text = str(today_rework_day) + "/" + str(victory_day) + " TIL PROMOTION"
@@ -1686,6 +1690,15 @@ func new_day(play_sound = true):
 					
 					if (changeamount >= 20 or changeamount <= -20) and queued_skills.get_child_count() > 0:
 						change_over_20p.emit()
+					
+					if changeamount <= -10:
+						drop_over_10p.emit()
+					
+					if changeamount >= 5:
+						rise_over_5p.emit()
+						
+					if changeamount >= 10:
+						rise_over_10p.emit()
 					
 		elif play_sound == false:
 			if current_stock.my_data.has(str(current_stock.day + 20)) == true:
@@ -1885,24 +1898,20 @@ func rework_update_game_time():
 	
 	
 func end_day():
-	if balance >= week_due_debt:
-		queued_tick = 0
-		remaining_tick = 0
-		is_play_queued = false
-		
-		
-		unplayable = true
-		
-		
-		end_day_button.visible = true	
-		play_stop.visible = false	
-		play_button.button_pressed = false
-		#tick_text.visible = false
-		disable_all_skill()
+	queued_tick = 0
+	remaining_tick = 0
+	is_play_queued = false
 	
-	else:
-		var dna = "FAILED ON DAY " + str(today_rework_day)
-		game_over(dna)
+	
+	unplayable = true
+	
+	
+	end_day_button.visible = true	
+	play_stop.visible = false	
+	play_button.button_pressed = false
+	#tick_text.visible = false
+	disable_all_skill()
+
 	
 	
 	
@@ -3290,6 +3299,14 @@ func _on_continue_button_pressed():
 	
 	end_day()
 	_on_reroll_hand()
+	
+	today_rework_day += 1
+	next_button.visible = true
+
+	if daily_report.debt_days.has(str(today_rework_day)) == true :
+		week_due_debt = daily_report.debt_days[str(today_rework_day)]
+	else:
+		week_due_debt *= (today_rework_day/2)
 	
 	#get_tree().reload_current_scene()
 
@@ -7041,13 +7058,13 @@ signal new_day_started_complete
 
 func on_day_start():
 	phase_start_value = total_value
-	balance = start_balance
+	#balance = start_balance
 	remaining_sells = base_remaining_sells
 	remaining_discards = base_remaining_discards
-	
-	sell_queued_button.disabled = false
-	discard_queued_button.disabled = false
-	buy_queued_button.disabled = false
+	cash_title.text = "AVAILABLE"
+#	sell_queued_button.disabled = false
+#	discard_queued_button.disabled = false
+#	buy_queued_button.disabled = false
 	
 	if refresh_stock_count != refresh_stock_max:
 		refresh_stock_count += 1
@@ -7079,13 +7096,21 @@ var game_just_started = true
 
 func _on_start_day_button_pressed():
 	
+	start_day_button.visible = false
+	
 	if shop_loaded == true or game_just_started == true:
+		
 		game_just_started = false
 		#today_rework_day += 1
 #		today_hour = 9
 #		today_minute = 25
-		#reset_all_flags()
+		
+		
+		
+		reset_all_flags()
 		starting_hand()
+		
+		
 		
 		new_day_signal.emit()
 		last_used_skill = 9999999
@@ -7098,20 +7123,32 @@ func _on_start_day_button_pressed():
 		
 		await get_tree().create_timer(0.2).timeout
 		
+		
+	
 		if shop_loaded == false:
+			buy_queued_button.disabled = true
+			discard_queued_button.disabled = true
+			skip_round_button.disabled = true
 			stock_list.visible = true
 			new_stock.add_bar(29, true)
 			disable_all_skill()
+		else:
+			buy_queued_button.disabled = false
+			discard_queued_button.disabled = false
+			skip_round_button.disabled = false
+			
+			hand_mode_norm = true
+			move_mode_button.disabled = false
+			remove_mode_button.disabled = false
 		
 #	var bars_until_day_end = ((day_end_hour*60) - ((today_hour * 60) + today_minute))/5
 #	new_stock.check_data(bars_until_day_end)
 		
 	
-	
 	tick_text.text = "[right]" + str(remaining_tick) + " TICKS⧖  LEFT"
 	play_button.button_pressed = true
 	
-	start_day_button.visible = false
+	
 	#tick_text.visible = true
 	#play_stop.visible = true
 	
@@ -7137,13 +7174,14 @@ func _on_reroll_hand():
 	discard_cards_button.disabled = true
 	
 	var index = 0
-	for x in active_my_skills.get_child_count():
-		remove_skill(active_my_skills.get_child(index), false)
-		await get_tree().create_timer(0.25).timeout
-		index += 1
+	for x in queued_skills.get_child_count():
+		if queued_skills.get_child(0).myindex != null:
+			remove_skill(queued_skills.get_child(0), false)
+			await remove_skill_done
+			index += 1
 		
 
-	reroll_remaining_deck()
+	#reroll_remaining_deck()
 	
 	
 	day_ended()
@@ -7208,7 +7246,13 @@ func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = nul
 	await get_tree().create_timer(1).timeout
 	
 	start_day_button.visible = true
-
+	
+	next_button.visible = false
+	chart_panel.visible = false
+	lines.visible = false
+	stock_list.visible = false
+	trade_bgm.volume_db = -5
+	
 	save()
 
 
@@ -7466,14 +7510,16 @@ var all_passive_indexes : Array
 @onready var my_skills = $TradeScreen/MySkills
 
 @onready var active_my_skills = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills
-@onready var my_skill_1 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill1
-@onready var my_skill_2 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill2
-@onready var my_skill_3 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill3
-@onready var my_skill_4 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill4
-@onready var my_skill_5 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill5
-@onready var my_skill_6 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill6
-@onready var my_skill_7 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill7
-@onready var my_skill_8 = $TradeScreen/MySkills/AllSkillsBox/ActiveMySkills/MySkill8
+
+@onready var my_skill_1 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill1
+@onready var my_skill_2 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill2
+@onready var my_skill_3 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill3
+@onready var my_skill_4 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill4
+@onready var my_skill_5 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill5
+@onready var my_skill_6 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill6
+@onready var my_skill_7 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill7
+@onready var my_skill_8 = $TradeScreen/MySkills/AllSkillsBox/QueuedSkills/MySkill8
+
 
 @onready var active_module_count = $TradeScreen/MySkills/ActiveModuleCount
 
@@ -7482,7 +7528,7 @@ var all_passive_indexes : Array
 @onready var passive_module_count = $TradeScreen/MySkills/PassiveModuleCount
 
 
-var skill_slot = 8:
+var skill_slot = 10:
 	set(value):
 		var repeatcount = value - skill_slot
 		skill_slot = value
@@ -7491,10 +7537,10 @@ var skill_slot = 8:
 			for dd in repeatcount:
 				var x = load("res://MySkills/my_skill_0.tscn")
 				target = x.instantiate()
-				active_my_skills.add_child(target)
-				active_my_skills.move_child(target, active_my_skills.get_child_count())
+				queued_skills.add_child(target)
+				queued_skills.move_child(target, queued_skills.get_child_count())
 				target.name = "my_skill_" + str(skill_slot)
-				active_my_skills.add_theme_constant_override("separation", 0)
+				queued_skills.add_theme_constant_override("separation", 0)
 				#print(active_my_skills.size.x)
 				
 				var seperation = 0
@@ -7575,30 +7621,31 @@ func add_character_skill_button():
 			print("NO NEW SKILL BUTTON TARGET")
 
 
-func reroll_hand(how_many = active_my_skills.get_child_count(), target_replace = 0):
+func reroll_hand(how_many = queued_skills.get_child_count(), target_replace = 0):
 	var index = 0
 	
-	remove_skill(active_my_skills.get_child(target_replace), true)
+	remove_skill(queued_skills.get_child(target_replace), true)
 	await get_tree().create_timer(0.25).timeout
 	
 	
 	for x in how_many:
-		remove_skill(active_my_skills.get_child(0), true)
+		remove_skill(queued_skills.get_child(0), true)
 		await get_tree().create_timer(0.25).timeout
 		index += 1
 
 signal drawn_command
 
 func add_new_skill_button(dict_key: String, emit_draw_signal = true):
-
+	
+	
 	var n = 0
 	var target: MySkillButton
 	
-	for x in active_my_skills.get_child_count():
-		if active_my_skills.get_child(n) is MySkillButton:
-			if active_my_skills.get_child(n).myindex == null:
+	for x in queued_skills.get_child_count():
+		if queued_skills.get_child(n) is MySkillButton:
+			if queued_skills.get_child(n).myindex == null:
 				if target == null:
-					target = active_my_skills.get_child(n)
+					target = queued_skills.get_child(n)
 		
 		n += 1
 
@@ -7620,11 +7667,31 @@ func add_new_skill_button(dict_key: String, emit_draw_signal = true):
 		current_hand[target.mydictkey] = {"index": target.myindex,"stack": target.stack, "tags": new_tagss}
 		
 		current_remaining_deck.erase(dict_key)
+	
+	elif target != null and dict_key == "NULL":
+		if emit_draw_signal == true:
+			drawn_command.emit()
+			
+		target.mydictkey = str(randi_range(-100000,0))
 		
+		target.tags = {}
+		target.myindex = 1000
+		target.stack = 0
+		all_skill_indexes += ["NULL"]
+		all_skill_buttons += [target]
+		
+		target.mainscreen = self
+		target.setup_button()
+		var new_tagss = target.tags.duplicate(true)
+		
+		current_hand[target.mydictkey] = {"index": target.myindex,"stack": 0, "tags": new_tagss}
+		
+	
 	else:
 		print("NO NEW SKILL BUTTON TARGET")
 		
-
+	
+	enable_all_skill()
 	
 func add_queued_skill(target: MySkillButton):
 	target.reparent(queued_skills)
@@ -7632,12 +7699,12 @@ func add_queued_skill(target: MySkillButton):
 	target.is_queued = true
 
 func remove_queued_skill(target: MySkillButton):
-	target.reparent(active_my_skills)
-	target.myparent = active_my_skills
+	target.reparent(queued_skills)
+	target.myparent = queued_skills
 	target.is_queued = false
 	
 
-func add_new_passive_button(skill_index):
+func add_new_passive_button(skill_index, temp_disabled = false):
 	var index = all_passive_buttons.size()
 	var target: MyPassiveButton
 	
@@ -7651,13 +7718,20 @@ func add_new_passive_button(skill_index):
 	#print(target)
 	
 	if target != null:
+		if temp_disabled == true:
+			target.temp_disabled = true
+			
 		target.myindex = skill_index
 		all_passive_indexes += [int(skill_index)]
 		all_passive_buttons += [target]
 		target.setup_button()
 		target.mainscreen = self
 		
+		
+		
 		target.connect_signal()
+		
+		
 	else:
 		print("NO NEW PASSIVE BUTTON TARGET")
 
@@ -7665,7 +7739,11 @@ func add_new_passive_button(skill_index):
 
 var new_tags
 
+signal remove_skill_done
+
 func remove_skill(target: MySkillButton, draw_new = true):
+	disable_all_skill()
+	
 	if target.remaining_trigger_time > 0:
 		target.remaining_trigger_time = 1
 		target.update_cooldown()
@@ -7676,8 +7754,10 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	all_skill_buttons.erase(target)
 	
 	new_tags = target.tags.duplicate(true)
-
-	current_trash_deck[target.mydictkey] = {"index": target.myindex,"stack": target.stack, "tags": new_tags}
+	
+	if target.remove_queued == false:
+		current_trash_deck[target.mydictkey] = {"index": target.myindex,"stack": target.stack, "tags": new_tags}
+	
 	delete_next_skill = false
 	dup_next_skill = false
 	
@@ -7696,6 +7776,10 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	target.cooldown_progress_bar.value = 2
 	target.use_button.disabled = false
 	target.id = 0
+	target.remove_queued = false
+	target.deactivate = false
+	target.immovable = false
+	target.has_triggered_for = 0
 	#target.tags.clear()
 	####-----------------
 	
@@ -7714,12 +7798,17 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	queued_skills.move_child(target, queued_skills.get_child_count() - 1)
 	dummy.queue_free()
 	await get_tree().create_timer(0.1).timeout
+	
+
 	target.visible = true
 	
 	#active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
 	
+	remove_skill_done.emit()
+	enable_all_skill()
 	if draw_new == true:
 		skill_used_2()
+	
 	
 func remove_passive(target: MyPassiveButton):
 	
@@ -7741,6 +7830,8 @@ func remove_passive(target: MyPassiveButton):
 	all_passive_buttons.erase(target)
 	passive_my_skills.move_child(target, passive_my_skills.get_child_count() - 1)
 	
+	target.queue_free()
+	
 	passive_module_count.text = "[right]ADVISOR SLOTS:  " + str(all_passive_buttons.size()) + "/" + str(passive_slot)
 	
 
@@ -7758,6 +7849,7 @@ func update_skill_button_cooldown():
 
 
 var full_deck : Dictionary = {
+	
 	"1": {
 		"index": 101,
 		"stack": 0,
@@ -7788,26 +7880,7 @@ var full_deck : Dictionary = {
 		"stack": 0,
 		"tags": {}
 	}, 
-	"7": {
-		"index": 104,
-		"stack": 0,
-		"tags": {}
-	}, 
-	"8": {
-		"index": 104,
-		"stack": 0,
-		"tags": {}
-	},   
-	"9": {
-		"index": 105,
-		"stack": 0,
-		"tags": {}
-	},   
-	"10": {
-		"index": 105,
-		"stack": 0,
-		"tags": {}
-	},   
+
 	"11": {
 		"index": 111,
 		"stack": 0,
@@ -7838,30 +7911,14 @@ var full_deck : Dictionary = {
 		"stack": 0,
 		"tags": {}
 	},   
-	"17": {
-		"index": 114,
-		"stack": 0,
-		"tags": {}
-	},   
-	"18": {
-		"index": 114,
-		"stack": 0,
-		"tags": {}
-	},  
-	"19": {
-		"index": 115,
-		"stack": 0,
-		"tags": {}
-	},   
-	"20": {
-		"index": 115,
-		"stack": 0,
-		"tags": {}
-	},    
+
 	
 	}:
 	set(value):
 		full_deck = value
+		
+		
+		
 		print("\n",full_deck)
 		
 		
@@ -7870,14 +7927,26 @@ var current_trash_deck : Dictionary
 var current_hand : Dictionary
 
 func starting_hand():
-	current_remaining_deck.clear()
-	current_remaining_deck.merge(full_deck)
+#	current_remaining_deck.clear()
+#	current_remaining_deck.merge(full_deck)
+
+	if current_remaining_deck.keys().size() == 0:
+		current_trash_deck.clear()
+		current_remaining_deck.merge(full_deck)
+
 	for x in skill_slot:
 		if current_remaining_deck.size() > 0:
 			var target = current_remaining_deck.keys().pick_random()
 			add_new_skill_button(str(target), false)
-	
-	
+		else:
+			reroll_remaining_deck()
+			if current_remaining_deck.size() > 0:
+				var target = current_remaining_deck.keys().pick_random()
+				print("RESHUFFLE / add new skill button")
+				add_new_skill_button(str(target), false)
+			else:
+				print("add new NULL CARD")
+				add_new_skill_button("NULL")	
 	
 var skill_triggered = false
 
@@ -7898,9 +7967,15 @@ func skill_used_2():
 			reroll_remaining_deck()
 	else:
 		reroll_remaining_deck()
-		var new_skill = current_remaining_deck.keys().pick_random()
-		print("add new skill button")
-		add_new_skill_button(str(new_skill))
+		if current_remaining_deck.size() > 0:
+			var new_skill = current_remaining_deck.keys().pick_random()
+			print("RESHUFFLE / add new skill button")
+			add_new_skill_button(str(new_skill))
+		else:
+			print("add new NULL CARD")
+			add_new_skill_button("NULL")
+			
+		
 		
 		if current_remaining_deck.size() == 0:
 			reroll_remaining_deck()
@@ -8344,6 +8419,7 @@ func _on_remaining_cards_button_pressed():
 		deck_display_holder.add_child(deckdisplay)
 		deckdisplay.main_screen = self
 		deckdisplay.setup_remain()
+
 	else:
 		deck_display_holder.get_child(0).queue_free()
 
@@ -8356,9 +8432,11 @@ func _on_discard_cards_button_pressed():
 		deck_display_holder.add_child(deckdisplay)
 		deckdisplay.main_screen = self
 		deckdisplay.setup_discard()
+
 	else:
 		deck_display_holder.get_child(0).queue_free()
 
+@onready var temp_chart = $TradeScreen/TempChart
 
 func _on_all_cards_button_pressed():
 	if deck_display_holder.get_child_count() == 0:
@@ -8367,10 +8445,29 @@ func _on_all_cards_button_pressed():
 		deck_display_holder.add_child(deckdisplay)
 		deckdisplay.main_screen = self
 		deckdisplay.setup_deck()
+		
+		temp_chart.visible = true
+		
 	else:
 		deck_display_holder.get_child(0).queue_free()
+		temp_chart.visible = false
+
+func switch_discard():
+	deck_display_holder.get_child(0).queue_free()
+	await get_tree().create_timer(0.05).timeout
+	_on_discard_cards_button_pressed()
 
 
+func switch_full():
+	deck_display_holder.get_child(0).queue_free()
+	await get_tree().create_timer(0.05).timeout
+	_on_all_cards_button_pressed()
+
+
+func switch_remaining():
+	deck_display_holder.get_child(0).queue_free()
+	await get_tree().create_timer(0.05).timeout
+	_on_remaining_cards_button_pressed()
 
 
 func disable_all_skill():
@@ -8401,7 +8498,7 @@ func enable_all_skill():
 				
 			xx += 1
 		
-		save()
+		#save()
 		#save()
 
 
@@ -8446,7 +8543,7 @@ var share_stack : int = 0:
 				
 		total_assets = share_stack * current_price
 
-		gain_percent = ((total_assets - bought_amount) / bought_amount) * 100
+		gain_percent = ((current_price - buy_price) / buy_price) * 100
 		
 signal share_changed
 
@@ -8567,13 +8664,13 @@ func sell_stack2():
 	
 signal day_over
 
-@onready var token_text = $TradeScreen/Calendar/TokenText
+@onready var token_text = $TradeScreen/Calendar/TokenControl/TokenText
 
 var tokens: int = 0:
 	set(value):
 		tokens = value
 		token_text.text = "[right]TOKENS: " + str(format_number_big_with_k(tokens))
-		
+
 var base_token_reward = 3
 var max_token_interest = 5
 
@@ -8750,6 +8847,7 @@ var rare_reroll_cost = 5
 @onready var buy_queued_button = $TradeScreen/MySkills/BuyQueuedButton
 @onready var sell_queued_button = $TradeScreen/MySkills/SellQueuedButton
 @onready var discard_queued_button = $TradeScreen/MySkills/DiscardQueuedButton
+@onready var skip_round_button = $TradeScreen/MySkills/SkipRoundButton
 
 var base_remaining_sells = 2
 var base_remaining_discards = 3
@@ -8770,6 +8868,9 @@ var total_assets : float:
 var gain_percent : float:
 	set(value):
 		gain_percent = snappedf(value, 0.01)
+		if short_sell_is == true:
+			gain_percent = snappedf(-value, 0.01)
+			
 		if total_assets == 0:
 			gain_percent = 0
 			
@@ -8791,7 +8892,8 @@ var gain_percent : float:
 		
 var buy_price : float
 var bought_amount : float
-			
+
+
 		
 func trigger_all():
 	pass
@@ -8809,22 +8911,24 @@ var remaining_sells = 2:
 	set(value):
 		deal_remaining_frame.bounce()
 		remaining_sells = value
-		if remaining_sells > 1:
-			remaining_sells_text.text = "[center]SELLS: " + str(remaining_sells)
-		else:
-			remaining_sells_text.text = "[center]SELL: " + str(remaining_sells)
+#		if remaining_sells > 1:
+#			remaining_sells_text.text = "[center]SELLS: " + str(remaining_sells)
+#		else:
+#			remaining_sells_text.text = "[center]SELL: " + str(remaining_sells)
 
 var remaining_discards = 3:
 	set(value):
 		discard_remaining_frame.bounce()
 		remaining_discards = value
-		if remaining_discards > 1:
-			remaining_discardtext.text = "[center]DISCARDS: " + str(remaining_discards)
-		else:
-			remaining_discardtext.text = "[center]DISCARD: " + str(remaining_discards)
-		if remaining_discards <= 0:
-			discard_queued_button.disabled = true
-			
+		
+		#REMOVED AS DISCARDS HAS BEEN CHANGED TO SKIP ROUND
+#		if remaining_discards > 1:
+#			remaining_discardtext.text = "[center]DISCARDS: " + str(remaining_discards)
+#		else:
+#			remaining_discardtext.text = "[center]DISCARD: " + str(remaining_discards)
+#		if remaining_discards <= 0:
+#			discard_queued_button.disabled = true
+#			skip_round_button.disabled = true
 
 @onready var phase_title = $TradeScreen/MySkills/Control/FrameBone/PhaseTitle
 
@@ -8839,23 +8943,41 @@ var phase_is_buy = true:
 		else:
 			deal_button_text.text = "[center]BUY"
 			phase_title.text = "[center][color=red][wave amp=10]🠋BUY PHASE"
-			
+
+
+#BUY_BUTTON
+
+var day_start_cash = 1000
+
 func _on_buy_queued_button_pressed():
-	if shop_loaded == false and queued_skills.get_child_count() > 0:
+	if shop_loaded == false and queued_skills.get_child_count() > 0 and deck_display_holder.get_child_count() == 0:
 		if queued_skills.get_child_count() <= max_card_count:
 			discard_queued_button.disabled = true
+			skip_round_button.disabled = true
 			buy_queued_button.disabled = true
 			sell_queued_button.disabled = true
-
-			buy_queued_button.visible = false
-			sell_queued_button.visible = true
+			
+			hand_mode_norm = true
+			move_mode_button.disabled = true
+			remove_mode_button.disabled = true
+			
+			day_start_cash = balance
+			
+#			buy_queued_button.visible = false
+#			sell_queued_button.visible = true
 			disable_all_skill()
+			
+			immediate_buy_trigger()
+			
+			await immediate_buy_end
+			
 			play_queued_cards()
 
 func _on_sell_queued_button_pressed():
 	if shop_loaded == false and queued_skills.get_child_count() > 0:
 		if queued_skills.get_child_count() <= max_card_count:
 			discard_queued_button.disabled = true
+			skip_round_button.disabled = true
 			buy_queued_button.disabled = true
 			sell_queued_button.disabled = true
 			
@@ -8868,12 +8990,13 @@ func _on_sell_queued_button_pressed():
 func _on_discard_queued_button_pressed():
 
 			
-	if queued_skills.get_child_count() <= max_card_count and queued_skills.get_child_count() != 0:
+	if queued_skills.get_child_count() <= max_card_count and queued_skills.get_child_count() != 0 and deck_display_holder.get_child_count() == 0:
 		if remaining_discards > 0:
 			disable_all_skill()
 			remaining_discards -= 1
 			
 			discard_queued_button.disabled = true
+			skip_round_button.disabled = true
 			buy_queued_button.disabled = true
 			sell_queued_button.disabled = true
 			
@@ -8885,12 +9008,13 @@ func _on_discard_queued_button_pressed():
 					remove_skill(target)
 				else:
 					target.queue_free()
-				await get_tree().create_timer(0.1).timeout
+				await drawn_command
 			
 			
 			if remaining_discards > 0 :
 				discard_queued_button.disabled = false
-			
+				skip_round_button.disabled = false
+				
 			buy_queued_button.disabled = false
 			sell_queued_button.disabled = false
 			
@@ -8900,6 +9024,26 @@ func _on_discard_queued_button_pressed():
 			enable_all_skill()
 			
 
+
+var skip_reward = 10
+var is_skipping = false
+@onready var move_mode_button = $TradeScreen/MySkills/CardModes/move_mode_button
+@onready var remove_mode_button = $TradeScreen/MySkills/CardModes/remove_mode_button
+
+func _on_skip_round_button_pressed():
+	if shop_loaded == false and queued_skills.get_child_count() > 0 and deck_display_holder.get_child_count() == 0:
+		skip_round_button.disabled = true
+		buy_queued_button.disabled = true
+		
+		hand_mode_norm = true
+		move_mode_button.disabled = true
+		remove_mode_button.disabled = true
+		
+		tokens += skip_reward
+		is_skipping = true
+		play_queued_cards()
+
+
 func play_queued_cards():
 	var n = 0
 	var tickstoadd = 0
@@ -8908,9 +9052,10 @@ func play_queued_cards():
 
 		
 	for x in queued_skills.get_child_count():
-		var target : MySkillButton = queued_skills.get_child(n)
-		tickstoadd += ItemDic.norm_items[str(target.myindex)]["cost"]
-		n += 1
+		var target = queued_skills.get_child(n)
+		if target is MySkillButton:
+			tickstoadd += ItemDic.norm_items[str(target.myindex)]["cost"]
+			n += 1
 	
 	
 	queued_tick = tickstoadd
@@ -8959,22 +9104,43 @@ func play_next_skill():
 		current_queue_skill._on_pressed_gen_chart()
 	else:
 		#TRIGGER FIRST OR LATER BAR
-		current_queue_skill.scale *= 1.1
-
-		current_queue_skill.animation_player.play("bounce")
-
+		
+		
+		var c = Callable(ItemDic, "on_visible_trigger_" + str(current_queue_skill.myindex))
+		#THIS IS FOR BUTTON ANIMATION, STACK UPDATE, ETC.
+		c.call(self, current_queue_skill)
+		
 		hand_sequence_ended.emit()
 		
-		if current_queue_skill.id == 1:
-			p1_card_used.emit()
+		if current_queue_skill.id == 0:
+			bull_type_triggered.emit()
 		
-		if current_queue_skill.id == 7:
-			p7_card_used.emit()
+		if current_queue_skill.id == 1:
+			bear_type_triggered.emit()
+
+		if current_queue_skill.id == 3:
+			bird_type_triggered.emit()
 		
 		if queued_skills.get_child_count() == 1:
 			one_card_played.emit()
 		
 		
+		if current_queue_skill.get_index() == 0:
+			if current_queue_skill.remaining_repeat_count == 0:
+				first_card_finished_trigger.emit()
+		
+		if current_queue_skill.get_index() == 9:
+			var i = 0
+			var combo_is = true
+			for x in queued_skills.get_child_count():
+				if queued_skills.get_child(i) is MySkillButton:
+					if queued_skills.get_child(i).myindex != current_queue_skill.myindex:
+						combo_is = false
+			
+			if combo_is == true:
+				ten_copies_in_queue.emit()
+				
+			
 		#CHECK PASSIVE
 		#INSIDE, WE CHOOSE NEXT BAR TO LOAD DATA
 		sort_queue_passives()
@@ -9056,16 +9222,57 @@ func play_next_skill2():
 
 	else:
 		print("QUUUUUUUUUUUUUUUUUUUEEEEEE0")
-		await get_tree().create_timer(0.5).timeout
 		
-		if phase_is_buy == true:
-			#FINISH TRIGGERING CARDS AND MOVE ON TO BUYING
-			buy_trigger()
-		else:
-			#...OR ALTERNATIVELY, SELLING
+		
+#		if phase_is_buy == true:
+#			#FINISH TRIGGERING CARDS AND MOVE ON TO BUYING
+#			buy_trigger()
+#		else:
+#			#...OR ALTERNATIVELY, SELLING
+#			sell_trigger()
+		
+		
+		#PHASES UNITED IN ONE AFTER REWORK
+		#NOW, SELL ONLY AS BUY HAPPENS ON BUTTON CLICK
+		if is_skipping == false:
+			await get_tree().create_timer(1.0).timeout
 			sell_trigger()
-			
+		else:
+			await get_tree().create_timer(0.25).timeout
+			end_skill_play()
+			is_skipping = false
 
+signal immediate_buy_end
+
+var negative_buy_limit = 0
+var short_sell_is = false
+var short_sell_lev = 0 
+
+func immediate_buy_trigger():
+	disable_all_skill()
+	await get_tree().create_timer(0.5).timeout
+	
+	var amount = floori((balance + negative_buy_limit) / current_price)
+	if short_sell_is == true:
+		amount = floori(-((balance * short_sell_lev) + negative_buy_limit) / current_price)
+		
+	share_stack = amount
+	balance -= amount * current_price
+	
+	total_assets = share_stack * current_price
+	buy_price = current_price
+	bought_amount = amount * current_price
+	
+	gain_percent = ((current_price - buy_price) / buy_price) * 100
+
+	newday_animation.play("NewPhase")
+	buy_sfx.play()
+	format_new_log("BOUGHT " + str(share_stack) + " SHARES!", true)
+	
+	queued_time = 1.067/2
+	
+	immediate_buy_end.emit()
+	
 func buy_trigger():
 	disable_all_skill()
 	await get_tree().create_timer(0.5).timeout
@@ -9078,7 +9285,7 @@ func buy_trigger():
 	buy_price = current_price
 	bought_amount = amount * current_price
 	
-	gain_percent = ((total_assets - bought_amount) / bought_amount) * 100
+	gain_percent = ((current_price - buy_price) / buy_price) * 100
 	
 	newday_animation.play("NewPhase")
 	buy_sfx.play()
@@ -9097,9 +9304,24 @@ func sell_trigger():
 	disable_all_skill()
 	await get_tree().create_timer(0.5).timeout
 	
-	format_new_log("SOLD FOR +" + str(gain_percent) + "% !!!", true)	
-	
+	if gain_percent > 0:
+		format_new_log("SOLD FOR +" + str(gain_percent) + "% !!!", true)	
+	else:
+		format_new_log("SOLD FOR " + str(gain_percent) + "% !!!", true)	
+		
 	balance += share_stack * current_price
+	
+	
+	var addedcash = balance - day_start_cash
+	
+	addedcash = snappedf(addedcash, 0.01)
+	
+	if addedcash > 0:
+		cash_title.text = "+$" + format_number_big_with_k(addedcash)
+	else:
+		cash_title.text = "-$" + format_number_big_with_k(addedcash*-1)
+	
+	
 	share_stack = 0
 	total_assets = 0
 	buy_price = 100
@@ -9113,6 +9335,8 @@ func sell_trigger():
 		newday_animation.play("ScreenShake")
 		sell_negative.play()
 	
+	
+	sell_complete.emit()
 	
 	
 	if remaining_sells >= 0:
@@ -9139,25 +9363,26 @@ func end_skill_play():
 	skill_reroll_audio.play()
 	
 	var index = 0
-	while queued_skills.get_child_count() > 0:
-		var target = queued_skills.get_child(0)
-		if target is MySkillButton:
-			remove_queued_skill(target)
-			remove_skill(target)
-		else:
-			target.queue_free()
-		await get_tree().create_timer(0.1).timeout
+#	for x in queued_skills.get_child_count():
+#		var target = queued_skills.get_child(0)
+#		if target is MySkillButton:
+#			remove_queued_skill(target)
+#			remove_skill(target)
+#		else:
+#			target.queue_free()
+#
+#		await drawn_command
 	
 	await get_tree().create_timer(0.5).timeout
 
-	reset_to_intrinsic()
+	#reset_to_intrinsic()
+	
+	#INTRINSIC HAS BEEN REMOVED
+	#RATHER, USE 'ENDFULLTURN' FUNCTION TO COMPLETE A TURN
+	
+	end_full_turn()
+	
 
-signal hand_sequence_ended
-signal p1_card_used
-signal p7_card_used
-signal change_over_20p
-signal one_card_played
-signal five_row
 
 func _on_queued_skills_child_exiting_tree(node):
 	if queued_skills.get_child_count() < 1:
@@ -9180,8 +9405,8 @@ func _on_queued_skills_child_entered_tree(node):
 	else:
 		active_module_count.text = "[right][color=green]QUEUED CARDS: " + str(queued_skills.get_child_count()) + "/" + str(max_card_count)
 
-var base_max_card_count = 5
-var max_card_count = 5:
+var base_max_card_count = 99999
+var max_card_count = 99999:
 	set(value):
 		max_card_count = value
 		if queued_skills.get_child_count() > max_card_count:
@@ -9258,7 +9483,7 @@ var resetting_intrinsic = 0:
 			if week_due_debt > balance:
 				#FINISH SINGLE QUEUED LOOP
 				discard_queued_button.disabled = false
-				
+				skip_round_button.disabled = false
 				buy_queued_button.disabled = false
 				sell_queued_button.disabled = false
 				
@@ -9310,36 +9535,91 @@ func reset_all_flags():
 	queued_time = 1.067/2
 	consecutive_play_speed_stack = 0
 	max_card_count = base_max_card_count
-	for x in active_my_skills.get_child_count():
-		var target : MySkillButton = active_my_skills.get_child(n)
-		target.remaining_repeat_count = target.starting_repeat_count
-		target.has_repeated = false
-		target.skill_triggered = false
-		
-#		target.price_modifier_mult = 1
-#		target.price_modifier_add = 0
-		
-		#TAGS
-		target.tag2_done == false
-		target.tag101_done = false
-		target.tag105_done = false
-		target.tag106_done = false
-		target.tag109_done = false
-		
-		
-		n += 1
 	
+	hand_modify_cost = base_hand_modify_cost
+	
+	for x in queued_skills.get_child_count():
+		var target = queued_skills.get_child(n)
+		if target is MySkillButton:
+			target.remaining_repeat_count = target.starting_repeat_count
+			target.has_repeated = false
+			target.skill_triggered = false
+			
+	#		target.price_modifier_mult = 1
+	#		target.price_modifier_add = 0
+			
+			#TAGS
+			target.tag2_done == false
+			target.tag101_done = false
+			target.tag105_done = false
+			target.tag106_done = false
+			target.tag109_done = false
+			
+			
+			n += 1
+		
 	n = 0
 	for x in all_passive_buttons.size():
 		var target : MyPassiveButton = all_passive_buttons[n]
-		
+
 		target.applied_nodes.clear()
+		target.temp_disabled = false
 		
-		n+= 1
+		if target.to_be_deleted == true:
+#			all_passive_buttons.erase(target)
+#			all_passive_indexes.erase(target.myindex)
+#			target.queue_free()
+			
+			remove_passive(target)
+		else:
+			n+= 1
 	
 	enable_all_skill()
 
 
+func end_full_turn():
+	#IF TODAY IS NOT FRIDAY(NOT TARGET CHECKING DAY)
+	if today_rework_day%5 != 0:
+		discard_queued_button.disabled = true
+		skip_round_button.disabled = true
+		buy_queued_button.disabled = true
+		sell_queued_button.disabled = true
+				
+		#save()
+		reset_all_flags()
+		end_day()
+		_on_reroll_hand()
+		
+		
+		
+		
+	#IF TODAY IS FRIDAY(CHECKING DAY)
+	else:
+#		#LOSS
+#		if week_due_debt > balance:
+#			game_over("FIRED ON DAY " + str(today_rework_day)) 
+#		#PASS - PROCEDE TO NEXT WEEK
+#		elif today_rework_day != victory_day:
+#			newday_animation.play("ScreenShake_Green")
+#			sell_positive.play()
+#
+#			await get_tree().create_timer(0.6).timeout
+#
+#			end_day()
+#			_on_reroll_hand()
+#		#VICTORY
+#		else:
+#			newday_animation.play("ScreenShake_Green")
+#			sell_positive.play()
+#
+#			await get_tree().create_timer(0.6).timeout
+#
+#			victory("GAME CLEAR")
+		reset_all_flags()
+		end_day()
+		_on_reroll_hand()
+		
+		
 func reset_to_intrinsic():
 	
 	queued_time = 1.067/2
@@ -9363,8 +9643,8 @@ var card_modif_mult : float = 1:
 		card_modif_mult = value
 		
 		var n = 0
-		for x in active_my_skills.get_child_count():
-			var target = active_my_skills.get_child(n)
+		for x in queued_skills.get_child_count():
+			var target = queued_skills.get_child(n)
 			if target is MySkillButton:
 				target.setup_button()
 
@@ -9387,6 +9667,79 @@ var upgrade_bonus_7 = 0
 var upgrade_bonus_8 = 0
 var upgrade_bonus_9 = 0
 var upgrade_bonus_10 = 0
+
+@onready var modify_cost_text = $TradeScreen/MySkills/CardModes/ModifyCostText
+var base_hand_modify_cost = 0
+var hand_modify_cost = 0:
+	set(value):
+		hand_modify_cost = value
+		
+		if value > 1:
+			modify_cost_text.text = "[right](MODIFY COST: " + str(value) + " TOKENS)"
+		else:
+			modify_cost_text.text = "[right](MODIFY COST: " + str(value) + " TOKEN)"
+			
+var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
+var remove_cursor = load("res://Graphics/UI/Cursors/cursor_remove.png")
+var move_cursor = load("res://Graphics/UI/Cursors/cursor_move.png")
+
+var hand_mode_norm = false:
+	set(value):
+		hand_mode_norm = value
+		
+		if hand_mode_norm == true:
+			hand_mode_move = false
+			hand_mode_remove = false
+			mode_move_target_1 = null
+			Input.set_custom_mouse_cursor(temp_cursor)
+		
+var hand_mode_move = false:
+	set(value):
+		hand_mode_move = value
+		
+		if hand_mode_move == true:
+			hand_mode_norm = false
+			hand_mode_remove = false
+			Input.set_custom_mouse_cursor(move_cursor)
+		else:
+			mode_move_target_1 = null
+			
+		
+var hand_mode_remove = false:
+	set(value):
+		hand_mode_remove = value
+		
+		if hand_mode_remove == true:
+			hand_mode_norm = false
+			hand_mode_move = false
+			Input.set_custom_mouse_cursor(remove_cursor)
+
+var mode_move_target_1 : MySkillButton:
+	set(value):
+		if value == null and mode_move_target_1 != null:
+			mode_move_target_1.skillmode_thumb.visible = false
+		
+		mode_move_target_1 = value
+
+func _on_move_mode_button_pressed():
+	if hand_mode_move == false:
+		hand_mode_move = true
+	else:
+		hand_mode_norm = true
+		mode_move_target_1 = null
+
+
+func _on_remove_mode_button_pressed():
+	if hand_mode_remove == false:
+		hand_mode_remove = true
+		mode_move_target_1 = null
+	else:
+		hand_mode_norm = true
+		mode_move_target_1 = null
+
+
+
+
 
 
 func format_text(target: String):
@@ -9421,20 +9774,40 @@ func format_text(target: String):
 	target = target.replace("REROLLS", "[color=gold]REROLLS[/color]")
 	target = target.replace("REROLL", "[color=gold]REROLL[/color]")
 	
+	target = target.replace("SHORT SELLING", "[color=gold]SHORT SELLING[/color]")
+	target = target.replace("SHORT SELLS", "[color=gold]SHORT SELL[/color]")
+	target = target.replace("SHORT SELL", "[color=gold]SHORT SELL[/color]")
+	
 	target = target.replace("SHOP", "[color=gold]SHOP[/color]")
 	
 	target = target.replace("CONSUMABLES", "[color=gold]CONSUMABLES[/color]")
 	target = target.replace("CONSUMABLE", "[color=gold]CONSUMABLE[/color]")
 	
-	#TAGS
-	target = target.replace("MADNESS", "[color=red]MADNESS")
-	target = target.replace("WHIPSAW", "[color=yellow]WHIPSAW")
-	target = target.replace("ONE UP+", "[color=skyblue]ONE UP+")
-	target = target.replace("REPEAT", "[color=orange]REPEAT")
-	target = target.replace("QUICK", "[color=purple]QUICK")
-	target = target.replace("PANIC", "[color=orange]PANIC")
-	target = target.replace("VOLATILE", "[color=skyblue]VOLATILE")
 	
+	
+	#CARD TYPES
+	target = target.replace("UNCOMMON", "[color=Paleturquoise][b]UNCOMMON[/b][/color]")
+	target = target.replace("RARE", "[color=Magenta][b]RARE[/b][/color]")
+	
+	target = target.replace("BULL", "[color=Lime]BULL[/color]")
+	target = target.replace("BEAR", "[color=firebrick]BEAR[/color]")
+	target = target.replace("BIRD", "[color=Dodgerblue]BIRD[/color]")
+	target = target.replace("DISRUPTION", "[color=Indianred]DISRUPTION[/color]")
+	target = target.replace("INVESTOR", "[color=Lightsalmon]INVESTOR[/color]")
+	target = target.replace("TRAP", "[color=Orchid]TRAP[/color]")
+	target = target.replace("???", "[color=Lightcyan]???[/color]")
+	
+	
+	
+	#TAGS
+#	target = target.replace("MADNESS", "[color=red]MADNESS")
+#	target = target.replace("WHIPSAW", "[color=yellow]WHIPSAW")
+#	target = target.replace("ONE UP+", "[color=skyblue]ONE UP+")
+#	target = target.replace("REPEAT", "[color=orange]REPEAT")
+#	target = target.replace("QUICK", "[color=purple]QUICK")
+#	target = target.replace("PANIC", "[color=orange]PANIC")
+#	target = target.replace("VOLATILE", "[color=skyblue]VOLATILE")
+#
 	return target
 
 
@@ -9442,11 +9815,41 @@ func format_text(target: String):
 
 #SIGNALS ETC
 
-var remaining_rare_reroll = 10
+var remaining_rare_reroll = 100000000000000
+var rare_shop_chance = 16
+
+signal hand_sequence_ended
+signal p1_card_used
+signal p7_card_used
+signal change_over_20p
+signal one_card_played
+signal five_row
+
+signal queue_started
 
 signal shop_rerolled
 signal target_beaten_100
 signal pill_used
+
+#EMITTED BY CARDS THAT REMOVE OTHER CARDS; TRIGGERED DIRECTLY FROM ITEMDIC
+signal removed_card
+#EMITTED WHEN FIRST CARD TRIGGERED ITS LAST TRIGGER
+signal first_card_finished_trigger
+#EMITTED WHEN SINGLE TICK CHANGES PRICE FOR +/-X%
+signal drop_over_10p
+signal rise_over_5p
+signal rise_over_10p
+#EMITTED EVERY TIME A CARD IS TRIGGERED 3 TIMES IN A ROW / EMITTED BY SKILLBUTTON DIRECTLY
+signal retriggered_3_times
+#EMITTED EVERYTIME A 'TYPE' CARD IS TRIGGERED
+signal bird_type_triggered
+signal bull_type_triggered
+signal bear_type_triggered
+#EMITTED WHEN LAST CARD TRIGGERS; IF ALL OTHER CARDS ARE EXACTLY THE SAME
+signal ten_copies_in_queue
+
+#EMITTED ON SELL; WHEN CASH IS ADDED AND ANIMATION PLAYS
+signal sell_complete
 
 func _on_drawn_command():
 	pass
@@ -9456,6 +9859,12 @@ func _on_drawn_command():
 
 func _on_target_beaten_100():
 	print("NEW COMMAND DRAWN")
+
+
+
+
+
+
 
 
 

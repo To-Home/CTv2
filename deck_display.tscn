@@ -61,7 +61,7 @@ texture = ExtResource("15_ti2af")
 texture = ExtResource("16_61hgw")
 
 [node name="DeckDisplay" type="Control"]
-z_index = 1
+z_index = 5
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -90,10 +90,10 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_tj8af")
 
 [node name="DeckName" type="RichTextLabel" parent="DeckDisplayFrame"]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 55.0
-offset_right = 458.0
-offset_bottom = 135.0
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 449.0
+offset_bottom = 129.0
 mouse_filter = 2
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/normal_font_size = 32
@@ -304,12 +304,13 @@ view_only = true
 
 [node name="HBoxCards" type="GridContainer" parent="DeckDisplayFrame"]
 layout_mode = 0
-offset_left = 30.0
+offset_left = 17.0
 offset_top = 90.0
-offset_right = 782.0
+offset_right = 808.0
 offset_bottom = 254.0
 mouse_filter = 2
-columns = 9
+theme_override_constants/h_separation = -2
+columns = 10
 
 [node name="DeckInfo" type="RichTextLabel" parent="DeckDisplayFrame"]
 visible = false
@@ -382,9 +383,49 @@ offset_top = -491.0
 offset_right = 393.0
 offset_bottom = -258.0
 
+[node name="FullDeckButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -242.0
+offset_top = -480.0
+offset_right = -137.0
+offset_bottom = -452.0
+theme = ExtResource("6_c134k")
+text = "FULL DECK"
+
+[node name="DiscardedButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -480.0
+offset_right = 219.0
+offset_bottom = -452.0
+theme = ExtResource("6_c134k")
+text = "DISCARDED CARDS"
+
+[node name="RemainingButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = -129.0
+offset_top = -480.0
+offset_right = 38.0
+offset_bottom = -452.0
+theme = ExtResource("6_c134k")
+text = "REMAINING CARDS"
+
+[node name="CloseButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 342.0
+offset_top = -478.0
+offset_right = 377.0
+offset_bottom = -443.0
+theme = ExtResource("6_c134k")
+text = "X"
+
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
 [connection signal="mouse_entered" from="DeckDisplayFrame/CardThumbButton0" to="DeckDisplayFrame/CardThumbButton0" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="DeckDisplayFrame/CardThumbButton0" to="DeckDisplayFrame/CardThumbButton0" method="_on_mouse_exited"]
 [connection signal="child_entered_tree" from="DeckDisplayFrame/HBoxCards" to="." method="_on_h_box_cards_child_entered_tree"]
 [connection signal="pressed" from="ExpandArrow" to="." method="_on_expand_arrow_2_pressed"]
 [connection signal="pressed" from="UnexpandArrow" to="." method="_on_unexpand_arrow_pressed"]
+[connection signal="pressed" from="FullDeckButton" to="." method="_on_full_deck_button_pressed"]
+[connection signal="pressed" from="DiscardedButton" to="." method="_on_discarded_button_pressed"]
+[connection signal="pressed" from="RemainingButton" to="." method="_on_remaining_button_pressed"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
