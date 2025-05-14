@@ -61,7 +61,7 @@ texture = ExtResource("15_ti2af")
 texture = ExtResource("16_61hgw")
 
 [node name="DeckDisplay" type="Control"]
-z_index = 5
+z_index = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -304,12 +304,13 @@ view_only = true
 
 [node name="HBoxCards" type="GridContainer" parent="DeckDisplayFrame"]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 90.0
-offset_right = 808.0
-offset_bottom = 254.0
+offset_left = 16.0
+offset_top = 81.0
+offset_right = 807.0
+offset_bottom = 245.0
 mouse_filter = 2
 theme_override_constants/h_separation = -2
+theme_override_constants/v_separation = -3
 columns = 10
 
 [node name="DeckInfo" type="RichTextLabel" parent="DeckDisplayFrame"]
@@ -324,6 +325,64 @@ theme = ExtResource("6_c134k")
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
 text = "[center]NO AVAILABLE CARDS"
+
+[node name="Control" type="Control" parent="DeckDisplayFrame"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PageNumText" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
+layout_mode = 0
+offset_left = 355.0
+offset_top = 238.0
+offset_right = 458.0
+offset_bottom = 278.0
+theme = ExtResource("6_c134k")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]1"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 237.0
+offset_right = 414.0
+offset_bottom = 277.0
+theme = ExtResource("6_c134k")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]<<"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 237.0
+offset_right = 503.0
+offset_bottom = 277.0
+theme = ExtResource("6_c134k")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]>>"
+
+[node name="PrevPageButton" type="Button" parent="DeckDisplayFrame/Control"]
+self_modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
+offset_left = 346.0
+offset_top = 239.0
+offset_right = 378.0
+offset_bottom = 267.0
+focus_mode = 0
+theme = ExtResource("6_c134k")
+theme_override_font_sizes/font_size = 24
+
+[node name="NextPageButton" type="Button" parent="DeckDisplayFrame/Control"]
+self_modulate = Color(1, 1, 1, 0.423529)
+layout_mode = 0
+offset_left = 435.0
+offset_top = 239.0
+offset_right = 467.0
+offset_bottom = 267.0
+focus_mode = 0
 
 [node name="ExpandArrow" type="Button" parent="."]
 visible = false
@@ -384,6 +443,7 @@ offset_right = 393.0
 offset_bottom = -258.0
 
 [node name="FullDeckButton" type="Button" parent="."]
+visible = false
 layout_mode = 0
 offset_left = -242.0
 offset_top = -480.0
@@ -393,6 +453,7 @@ theme = ExtResource("6_c134k")
 text = "FULL DECK"
 
 [node name="DiscardedButton" type="Button" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 49.0
 offset_top = -480.0
@@ -402,6 +463,7 @@ theme = ExtResource("6_c134k")
 text = "DISCARDED CARDS"
 
 [node name="RemainingButton" type="Button" parent="."]
+visible = false
 layout_mode = 0
 offset_left = -129.0
 offset_top = -480.0
@@ -413,9 +475,9 @@ text = "REMAINING CARDS"
 [node name="CloseButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 342.0
-offset_top = -478.0
+offset_top = -480.0
 offset_right = 377.0
-offset_bottom = -443.0
+offset_bottom = -452.0
 theme = ExtResource("6_c134k")
 text = "X"
 
@@ -423,6 +485,8 @@ text = "X"
 [connection signal="mouse_entered" from="DeckDisplayFrame/CardThumbButton0" to="DeckDisplayFrame/CardThumbButton0" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="DeckDisplayFrame/CardThumbButton0" to="DeckDisplayFrame/CardThumbButton0" method="_on_mouse_exited"]
 [connection signal="child_entered_tree" from="DeckDisplayFrame/HBoxCards" to="." method="_on_h_box_cards_child_entered_tree"]
+[connection signal="pressed" from="DeckDisplayFrame/Control/PrevPageButton" to="." method="_on_prev_page_button_pressed"]
+[connection signal="pressed" from="DeckDisplayFrame/Control/NextPageButton" to="." method="_on_next_page_button_pressed"]
 [connection signal="pressed" from="ExpandArrow" to="." method="_on_expand_arrow_2_pressed"]
 [connection signal="pressed" from="UnexpandArrow" to="." method="_on_unexpand_arrow_pressed"]
 [connection signal="pressed" from="FullDeckButton" to="." method="_on_full_deck_button_pressed"]

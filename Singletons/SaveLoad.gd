@@ -1,6 +1,13 @@
 extends Resource
 class_name SaveLoader
 
+#TUTORIAL
+@export var tutorial_enabled = false
+
+#DIFFICULTY
+@export var difficulty = 0
+
+
 #BALANCE RELATED
 @export var balance: float
 
@@ -290,12 +297,21 @@ class_name SaveLoader
 @export var shopindexp1 : int
 @export var shopindexp2 : int
 @export var shopindexp3 : int
+@export var shopindexevent : int
 @export var shopindup1 : int
 @export var shopindup2 : int
 @export var shopindup3 : int
 @export var reroll_cost : int
 
 @export var card_already_selected : bool
+@export var shop_path_selected : bool
+@export var card_path_selected : bool
+@export var passive_screen_open : bool
+
+@export var select_upgrade_card_dictkey : String
+@export var select_upgrade_myindex : int
+@export var card_already_upgraded : bool
+
 
 #TARGET
 @export var week_due_debt: int
@@ -320,7 +336,7 @@ class_name SaveLoader
 @export var all_passive_indexes : Array
 @export var passive_slot : int
 @export var passive_data : Dictionary
-
+@export var prev_event_index : int
 
 #PERK AND PILL
 
@@ -358,7 +374,11 @@ class_name SaveLoader
 @export var negative_buy_limit : int
 @export var short_sell_is : bool
 @export var short_sell_lev: float
-#TUTORIAL
 
-@export var buy_sell_tutorial_done = false
-@export var tips_seen = false
+@export var card_removal_cost : int
+@export var card_upgrade_cost : int
+@export var perk_buy_cost : int
+
+@export var min_cards_for_combo : int
+
+

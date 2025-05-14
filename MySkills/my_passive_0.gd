@@ -21,7 +21,7 @@ var to_be_deleted = false:
 	set(value):
 		to_be_deleted = value
 		if value == true:
-			self.visible = false
+			skill_thumbnail.texture = load("res://Graphics/UI/remakeperkicons/emptyperk.png")
 
 # NONE
 # STABLE +30 SHARES
@@ -76,7 +76,10 @@ func setup_button():
 		
 		if sellprice == null:
 			sellprice = PassiveDic.norm_items[str(myindex)]["sellprice"]
-
+		
+		
+		stack = PassiveDic.norm_items[str(myindex)]["start_stack"]
+		
 		#triggerable = PassiveDic.norm_items[str(myindex)]["triggerable"]
 		
 
@@ -110,8 +113,8 @@ func _on_mouse_entered():
 			
 			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
 			passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
-			passive_tooltip.global_position.y = self.global_position.y - (passive_tooltip.size.y + 20)
-
+			passive_tooltip.global_position.y = self.global_position.y 
+			passive_tooltip.global_position.x = self.global_position.x - passive_tooltip.size.x
 
 
 func _on_mouse_exited():

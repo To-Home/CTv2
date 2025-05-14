@@ -3,6 +3,10 @@ class_name global_save
 
 
 
+#TUTORIAL
+@export var tutorial_complete = false
+
+
 #GENERAL
 @export var game_count: int = 0
 @export var win_rate: float = 0.0

@@ -18,20 +18,43 @@ var mainscreen : main
 
 
 @onready var day_text = $Report/DayProgressUI/DayText
-@onready var sell_bonus = $Report/DayProgressUI/SellBonus
-@onready var sell_bonus_tag = $Report/DayProgressUI/SellBonus/SellBonusTag
+
+@onready var overachieve_bonus = $Report/DayProgressUI/OverachieveBonus
+@onready var overachieve_bonus_tag = $Report/DayProgressUI/OverachieveBonus/OverachieveBonusTag
+
+
 @onready var interest_bonus = $Report/DayProgressUI/InterestBonus
 @onready var interest_tag = $Report/DayProgressUI/InterestBonus/InterestTag
+@onready var day_bonus_tag = $Report/DayProgressUI/DayText/DayBonusTag
 
+@onready var animation_player = $AnimationPlayer
 
 var totalt
+var base_daily = 3
 
 func _ready():
-
+	
+	if mainscreen.today_rework_day%5 != 0:
+		animation_player.play("ready5")
+	else:
+		animation_player.play("ready5_FRIDAY")
+		
+		if mainscreen.balance - mainscreen.week_due_debt > 0:
+			var percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			overachieve_bonus.text = "OVERACHIEVEMENT BONUS (+" + str(percent) + "%):"
+			if snappedi(percent/10,1) < 2:
+				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKEN"
+			else:
+				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKENS"
+				
+		else:
+				overachieve_bonus.text = "OVERACHIEVEMENT BONUS(+0%):"
+				overachieve_bonus_tag.text = "[right]+0 TOKEN"
+				
 	var week = floori(mainscreen.today_rework_day/5)
 
 	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + " GOLD"
-	
+	day_bonus_tag.text = "[right]+" + str(base_daily) + " TOKENS"
 	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
 	bonus = snapped(bonus, 1)
 	
@@ -40,6 +63,7 @@ func _ready():
 	
 	if fin_bonus > 5:
 		fin_bonus = 5
+		
 	if fin_interest > mainscreen.max_token_interest:
 		fin_interest = mainscreen.max_token_interest
 	
@@ -53,9 +77,12 @@ func _ready():
 	interest_tag.text =  "[right]+" + str(fin_interest) + " TOKEN(S)"
 	
 	day_text.text = "DAY " + str(mainscreen.today_rework_day) + " COMPLETE!"
-	sell_bonus_tag.text = "[right]+" + str(mainscreen.remaining_sells) + " TOKEN(S)"
+
 	
-	totalt = mainscreen.remaining_sells + fin_interest
+	
+	
+	
+	totalt = fin_interest
 	
 	total.text = "[right]+" + str(totalt) + " TOKENS"
 
@@ -90,13 +117,28 @@ func _ready():
 func aftermath():
 	mainscreen.shop_loaded = true
 	
-	var base_daily = 1
+	
 			
 	mainscreen.tokens += totalt + base_daily
 	
 	if mainscreen.today_rework_day%5 != 0:
 		mainscreen.today_rework_day += 1
+		
 		mainscreen.next_button.visible = true
+		
+		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 15:
+			mainscreen.next_button.disabled = true
+			await get_tree().create_timer(0.5).timeout
+			
+			mainscreen.tuto_current_step += 1
+			mainscreen.tutorial.visible = true
+		
+		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 27:
+			mainscreen.next_button.disabled = true
+			await get_tree().create_timer(0.5).timeout
+			
+			mainscreen.tuto_current_step += 1
+			mainscreen.tutorial.visible = true
 		
 	else:
 		#GAME OVER
@@ -116,7 +158,9 @@ func aftermath():
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
-			mainscreen.balance -= mainscreen.week_due_debt
+			
+			mainscreen.newday_animation.play("ScreenShake_Green")
+			mainscreen.balance = 1000
 			
 			mainscreen.today_rework_day += 1
 			mainscreen.next_button.visible = true
@@ -131,7 +175,7 @@ func aftermath():
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
-			mainscreen.balance -= mainscreen.week_due_debt
+			mainscreen.balance = 1000
 			mainscreen.victory("GAME CLEAR")
 	
 	await get_tree().create_timer(0.1).timeout
@@ -159,7 +203,9 @@ func progressbar_tween():
 	else:
 		tween.tween_property(progress_bar, "value", 0, 0.25).from(value)
 
-
+	
+	
+	
 
 @onready var day_1_target = $Report/DayProgressUI/Control/Control2/day1target
 @onready var day_2_target = $Report/DayProgressUI/Control/Control2/day2target
@@ -170,16 +216,16 @@ func progressbar_tween():
 #FRIDAY ON 4, 9, 14
 var debt_days : Dictionary = {
 	"0" : 1200,
-	"6" : 1800,
-	"11" : 3000,
-	"16" : 6000,
-	"21" : 18000,
-	"26" : 80000,
-	"31" : 400000,
-	"36" : 2000000,
-	"41" : 10000000,
-	"46" : 30000000,
-	"51" : 100000000,
+	"6" : 2000,
+	"11" : 4000,
+	"16" : 9000,
+	"21" : 20000,
+	"26" : 50000,
+	"31" : 120000,
+	"36" : 300000,
+	"41" : 1000000,
+	"46" : 5000000,
+	"51" : 10000000,
 	"56" : 8000,
 	"61" : 8000,
 	"66" : 8000,

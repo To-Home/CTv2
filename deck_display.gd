@@ -16,6 +16,7 @@ class_name deckdis
 @onready var my_skill_0 = $DeckDisplayFrame/MySkill0
 
 var main_screen : main
+var target_select_mode = false
 
 func sort_grid():
 	var index = 0
@@ -35,7 +36,7 @@ func sort_grid():
 				rearrange_target = index - index2
 			
 			index2 += 1
-			print("GIRD SORTINGGGGG")
+
 			
 		h_box_cards.move_child(target, rearrange_target)
 		
@@ -52,6 +53,10 @@ func sort_grid():
 			target.visible = false
 		index += 1
 	
+#	main_screen.all_cards_button.disabled = false
+#	main_screen.remaining_cards_button.disabled = false
+#	main_screen.discard_cards_button.disabled = false
+#
 func setup_remain():
 	main_screen.disable_all_skill()
 	
@@ -98,6 +103,7 @@ func setup_remain():
 				target.tags = main_screen.current_remaining_deck[dict_key]["tags"]
 				target.myindex = main_screen.current_remaining_deck[dict_key]["index"]
 				target.stack = main_screen.current_remaining_deck[dict_key]["stack"]
+				target.level = main_screen.current_remaining_deck[dict_key]["level"]
 				
 				target.mainscreen = main_screen
 				
@@ -164,7 +170,7 @@ func setup_discard():
 			target.tags = main_screen.current_trash_deck[dict_key]["tags"]
 			target.myindex = main_screen.current_trash_deck[dict_key]["index"]
 			target.stack = main_screen.current_trash_deck[dict_key]["stack"]
-			
+			target.level = main_screen.current_trash_deck[dict_key]["level"]
 			target.mainscreen = main_screen
 			
 			
@@ -226,7 +232,14 @@ func setup_deck():
 		var n = 0
 		
 		for x in main_screen.full_deck.size():
-			var target : MySkillButton = my_skill_0.duplicate()
+			#var target : MySkillButton = my_skill_0.duplicate()
+			
+			var new = preload("res://MySkills/my_skill_0.tscn")
+			var target : MySkillButton = new.instantiate()
+			target.view_only = true
+			if target_select_mode == true:
+				target.target_select_mode = true
+				
 			h_box_cards.add_child(target)
 			
 			var dict_key = str(allkeys[n])
@@ -236,6 +249,7 @@ func setup_deck():
 			target.tags = main_screen.full_deck[dict_key]["tags"]
 			target.myindex = main_screen.full_deck[dict_key]["index"]
 			target.stack = main_screen.full_deck[dict_key]["stack"]
+			target.level = main_screen.full_deck[dict_key]["level"]
 			
 			target.mainscreen = main_screen
 			
@@ -304,17 +318,18 @@ func _on_expand_arrow_2_pressed():
 			index += 1
 			
 		
-		unexpand_arrow.visible = true
+		#unexpand_arrow.visible = true
 		
 		
 		unexpand_arrow.global_position.y = color_rect.global_position.y + color_rect.size.y + 2
 		
 
 func check_extend():
-	if h_box_cards.get_child_count() > 20:
-		
-		await get_tree().create_timer(0.2).timeout
-		_on_expand_arrow_2_pressed()
+	pass
+#	if h_box_cards.get_child_count() > 20:
+#
+#		await get_tree().create_timer(0.2).timeout
+#		_on_expand_arrow_2_pressed()
 
 @onready var unexpand_arrow = $UnexpandArrow
 
@@ -349,7 +364,7 @@ func _on_unexpand_arrow_pressed():
 	
 	await tween2.finished
 	
-	expand_arrow.visible = true
+	#expand_arrow.visible = true
 	
 
 @onready var full_deck_button = $FullDeckButton
@@ -372,5 +387,57 @@ func _on_remaining_button_pressed():
 
 
 func _on_close_button_pressed():
+
 	main_screen.temp_chart.visible = false
 	self.queue_free()
+
+
+
+var current_page = 1:
+	set(value):
+		current_page = value
+		page_num_text.text = "[center]" + str(current_page)
+		
+@onready var page_num_text = $DeckDisplayFrame/Control/PageNumText
+
+
+func _on_prev_page_button_pressed():
+	if current_page > 1:
+		var n = 0
+		
+		for x in h_box_cards.get_child_count():
+			h_box_cards.get_child(n).visible = false
+			n += 1
+		
+		n = 0
+		
+		current_page -= 1
+		
+		for x in 20:
+			h_box_cards.get_child((current_page - 1)*20 + n).visible = true
+			n += 1
+		
+
+
+func _on_next_page_button_pressed():
+	if h_box_cards.get_child_count() > current_page * 20:
+		
+		var repeat_count = 20
+		
+		if h_box_cards.get_child_count() < (current_page + 1) * 20:
+			repeat_count = h_box_cards.get_child_count() - ((current_page) * 20)
+		
+		var n = 0
+		
+		for x in h_box_cards.get_child_count():
+			h_box_cards.get_child(n).visible = false
+			n += 1
+		
+		n = 0
+			
+		for x in repeat_count:
+			h_box_cards.get_child((current_page * 20) + n).visible = true
+			
+			n += 1
+		
+		current_page += 1

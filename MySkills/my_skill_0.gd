@@ -14,6 +14,8 @@ var mainscreen : main:
 
 
 @export var view_only = false
+@export var shop_mode = false
+@export var target_select_mode = false
 
 #itemdic id
 var myindex:
@@ -86,13 +88,43 @@ var tags : Dictionary:
 
 
 @onready var stack_display = $StackDisplay
+@onready var level_display = $LevelDisplay
 
+#LEVEL = ADDITIONAL RETRIGGER COUNT
+var level : int:
+	set(value):
+		level = value
+		level_display.text = "+"
+		
+		if level != 0:
+			level_display.text = "+"
+			level_display.visible = true
+#			if level < 5:
+#				level_display.text = "[right]+"
+#			elif level <10:
+#				level_display.text = "[right]++"
+#			else:
+#				level_display.text = "[right]+++"
+		else:
+			level_display.visible = false
+			
+			
+		if myindex != null and mainscreen != null and mydictkey != null:
+			mainscreen.full_deck.erase(str(mydictkey))
+			
+			mainscreen.full_deck[str(mydictkey)] = {
+				"index": myindex,
+				"stack": stack,
+				"tags": {},
+				"level": level
+			}
+		
 var stack : float = 0:
 	set(value):
 		stack = value
 		if stack != 0:
 			stack_display.visible = true
-			stack_display.text = str(stack)
+			stack_display.text = "[right]" + str(stack)
 		else:
 			stack_display.visible = false
 		
@@ -103,7 +135,8 @@ var stack : float = 0:
 			mainscreen.full_deck[str(mydictkey)] = {
 				"index": myindex,
 				"stack": stack,
-				"tags": {}
+				"tags": {},
+				"level": level
 			}
 		
 @onready var no_skill_sfx = $NoSkillSFX
@@ -168,6 +201,8 @@ func setup_button():
 		#################################
 		#### EXTRA MODIFIERS BY TAGS ####
 		#################################
+		
+		starting_repeat_count += level
 		
 		##"2" = REPEAT
 		if tags.has("2") == true:
@@ -251,13 +286,15 @@ func _on_pressed_gen_chart():
 				mainscreen.full_deck[str(newid)] = {
 					"index": myindex,
 					"stack": stack,
-					"tags" : tags
+					"tags" : tags,
+					"level" : level
 				}
 				
 				mainscreen.current_remaining_deck[str(newid)] = {
 					"index": myindex,
 					"stack": stack,
-					"tags" : tags
+					"tags" : tags,
+					"level" : level
 				}
 		
 		#"109" = EFFICIENCY
@@ -303,6 +340,7 @@ func _on_pressed_gen_chart():
 			"index": newindex,
 			"stack": stack,
 			"tags": tags,
+			"level": level
 			}
 			
 	else:
@@ -380,10 +418,10 @@ func update_cooldown():
 func _on_mouse_entered():
 	if self.scale == Vector2(1,1) and mainscreen != null:
 		
-		
-		
+		if self.disabled == false and view_only == false and shop_mode == false and target_select_mode == false:
+			mainscreen.show_combos_visually()
 				
-		if mainscreen.hand_mode_norm == true or view_only == true:
+		if disabled == false and (mainscreen.hand_mode_norm == true or view_only == true):
 			var tween = self.create_tween()
 			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
 			
@@ -581,6 +619,8 @@ func _on_mouse_entered():
 func _on_mouse_exited():
 	if is_dragging == false and mainscreen != null:
 		
+		if view_only == false:
+			mainscreen.hide_combos_visualy()
 		
 		if interact_button.visible == false:
 			
@@ -616,7 +656,7 @@ var mouse_inside = false
 
 func _on_pressed():
 	
-	if mainscreen != null:
+	if mainscreen != null and view_only == false and shop_mode == false and target_select_mode == false:
 		if mainscreen.hand_mode_norm == true:
 			pass
 		
@@ -625,7 +665,7 @@ func _on_pressed():
 			if mainscreen.mode_move_target_1 == null:
 				mainscreen.mode_move_target_1 = self
 				
-			elif mainscreen.tokens >= mainscreen.hand_modify_cost:
+			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self:
 				var parent = self.get_parent()
 				var myplace = self.get_index()
 				var targetplace = mainscreen.mode_move_target_1.get_index()
@@ -640,15 +680,21 @@ func _on_pressed():
 				
 				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
-				mainscreen.hand_modify_cost += 1
+				mainscreen.hand_modify_cost += 2
+				
+				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+					mainscreen.tutorial.unhighlight_nodes()
+					await get_tree().create_timer(1).timeout
+					mainscreen.tuto_current_step += 1
 
 			else:
 				mainscreen.sell_negative.play()
 				mainscreen.mode_move_target_1 = null
 				mainscreen.hand_mode_norm = true
 				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
-				mainscreen.token_text.shake()
+				mainscreen.token_text.shake_hori()
 				mainscreen.newday_animation.play("ScreenShake")
+				
 				
 		elif mainscreen.hand_mode_remove == true:
 			if mainscreen.tokens >= mainscreen.hand_modify_cost:
@@ -657,12 +703,17 @@ func _on_pressed():
 				mainscreen.remove_skill(self)
 				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
-				mainscreen.hand_modify_cost += 1
-
+				mainscreen.hand_modify_cost += 2
+				
+				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+					mainscreen.tutorial.unhighlight_nodes()
+					await get_tree().create_timer(1).timeout
+					mainscreen.tuto_current_step += 1
+					
 			else:
 				mainscreen.sell_negative.play()
 				mainscreen.hand_mode_norm = true
-				mainscreen.token_text.shake()
+				mainscreen.token_text.shake_hori()
 				mainscreen.newday_animation.play("ScreenShake")
 		
 		
@@ -670,7 +721,29 @@ func _on_pressed():
 		skill_tooltip.visible = false
 		modify_cost_tooltip.visible = false
 		self.z_index = 0
+	
+	elif shop_mode == true:
+		mainscreen._on_all_cards_button_pressed(true)
+		#blip.play()
 		
+	elif target_select_mode == true and mainscreen.edit_target_skill != null:
+		#blip.play()
+		mainscreen.edit_target_skill.myindex = self.myindex
+		mainscreen.edit_target_skill.mydictkey = self.mydictkey
+		mainscreen.edit_target_skill.stack = self.stack
+		mainscreen.edit_target_skill.level = self.level
+		
+		mainscreen.edit_target_skill.setup_button()
+		mainscreen.deck_display_holder.get_child(0).queue_free()
+		
+		mainscreen.all_cards_button.disabled = false
+		mainscreen.remaining_cards_button.disabled = false
+		mainscreen.discard_cards_button.disabled = false
+		
+		mainscreen.temp_chart.visible = false
+		
+@onready var blip = $blip
+
 @onready var popup = $Popup
 @onready var grey_block = $GreyBlock
 
@@ -904,24 +977,8 @@ var remaining_repeat_count = 0:
 		
 		
 		if remaining_repeat_count == 0 and value != 0 and mainscreen != null:
-			
-			if value == 1:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
-			if value == 2:
-				mainscreen.format_new_log("THREE IN A ROW! RETRIGGERING * 3", true)
-			if value == 3:
-				mainscreen.format_new_log("FOUR IN A ROW! RETRIGGERING * 4", true)
-			if value == 4:
-				mainscreen.format_new_log("FIVE IN A ROW! RETRIGGERING * 2", true)
-			if value == 5:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2", true)
-			if value == 6:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
-			if value == 7:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
-			if value == 8:
-				mainscreen.format_new_log("TWO IN A ROW! RETRIGGERING * 2")
-		
+			#mainscreen.format_new_log("COMBO! RETRIGGERING +1", true)
+			pass
 		
 		#PARROT
 		if value >= 3 and tag106_done == false:
@@ -932,6 +989,7 @@ var remaining_repeat_count = 0:
 				
 		remaining_repeat_count = value
 		
+	
 var has_repeated = false
 
 

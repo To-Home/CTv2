@@ -179,13 +179,36 @@ func _on_save_1_pressed():
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level))
+		if save_data.tutorial_enabled == true:
+			confirm_text_data.text = "[right]ENABLED"
+		else:
+			confirm_text_data.text = "[right]DISABLED"
+		
+		if save_data.difficulty == 0:
+			confirm_text_data.text += "\n[right]NORMAL"
+		elif save_data.difficulty == 1:
+			confirm_text_data.text += "\n[right]HARD"
+		elif save_data.difficulty == 2:
+			confirm_text_data.text += "\n[right]VERY HARD"
+		elif save_data.difficulty == 3:
+			confirm_text_data.text += "\n[right]NIGHTMARE"
+		elif save_data.difficulty == 4:
+			confirm_text_data.text += "\n[right]IMPOSSIBLE"
+		
+			
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
 		confirm_load.text = "LOAD"
 		confirm_delete.disabled = false
 	else:
+		if FileAccess.file_exists("user://savegame0.tres") == true:
+			var global_save_data: global_save = load("user://savegame0.tres") as global_save
+			if global_save_data.tutorial_complete == false:
+				tutorial_toggle_button.button_pressed = true
+			else:
+				tutorial_toggle_button.button_pressed = false
+			
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
@@ -204,13 +227,35 @@ func _on_save_2_pressed():
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)))
+		if save_data.tutorial_enabled == true:
+			confirm_text_data.text = "[right]ENABLED"
+		else:
+			confirm_text_data.text = "[right]DISABLED"
+		
+		if save_data.difficulty == 0:
+			confirm_text_data.text += "\n[right]NORMAL"
+		elif save_data.difficulty == 1:
+			confirm_text_data.text += "\n[right]HARD"
+		elif save_data.difficulty == 2:
+			confirm_text_data.text += "\n[right]VERY HARD"
+		elif save_data.difficulty == 3:
+			confirm_text_data.text += "\n[right]NIGHTMARE"
+		elif save_data.difficulty == 4:
+			confirm_text_data.text += "\n[right]IMPOSSIBLE"
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
 		confirm_load.text = "LOAD"
 		confirm_delete.disabled = false
 	else:
+		
+		if FileAccess.file_exists("user://savegame0.tres") == true:
+			var global_save_data: global_save = load("user://savegame0.tres") as global_save
+			if global_save_data.tutorial_complete == false:
+				tutorial_toggle_button.button_pressed = true
+			else:
+				tutorial_toggle_button.button_pressed = false
+				
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
@@ -230,13 +275,36 @@ func _on_save_3_pressed():
 		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
 		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		confirm_text_data.text = "[right]$" + str(str(format_number_big_with_k(save_data.total_value) + "\n" + str(save_data.age) + "\n" + str(save_data.level)))
+		if save_data.tutorial_enabled == true:
+			confirm_text_data.text = "[right]ENABLED"
+		else:
+			confirm_text_data.text = "[right]DISABLED"
+		
+		if save_data.difficulty == 0:
+			confirm_text_data.text += "\n[right]NORMAL"
+		elif save_data.difficulty == 1:
+			confirm_text_data.text += "\n[right]HARD"
+		elif save_data.difficulty == 2:
+			confirm_text_data.text += "\n[right]VERY HARD"
+		elif save_data.difficulty == 3:
+			confirm_text_data.text += "\n[right]NIGHTMARE"
+		elif save_data.difficulty == 4:
+			confirm_text_data.text += "\n[right]IMPOSSIBLE"
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
 		confirm_load.text = "LOAD"
 		confirm_delete.disabled = false
 	else:
+		
+		if FileAccess.file_exists("user://savegame0.tres") == true:
+			var global_save_data: global_save = load("user://savegame0.tres") as global_save
+			if global_save_data.tutorial_complete == false:
+				tutorial_toggle_button.button_pressed = true
+			else:
+				tutorial_toggle_button.button_pressed = false
+				
+				
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
@@ -277,6 +345,75 @@ func update_portrait():
 	elif portrait_id == 0:
 		confirm_load.disabled = false
 
+
+@onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
+@onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
+
+func _on_tutorial_toggle_button_toggled(button_pressed):
+	if button_pressed == true:
+		SaveNum.tutorial_enabled = true
+	else:
+		SaveNum.tutorial_enabled = false
+
+func _on_next_difficulty_pressed():
+	if SaveNum.difficulty == 0:
+		SaveNum.difficulty += 1
+		select_difficulty_text.text = "[center]HARD"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 1:
+		SaveNum.difficulty += 1
+		select_difficulty_text.text = "[center]VERY HARD"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 2:
+		SaveNum.difficulty += 1
+		select_difficulty_text.text = "[center]NIGHTMARE"	
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 3:
+		SaveNum.difficulty += 1
+		select_difficulty_text.text = "[center]IMPOSSIBLE"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+func _on_prev_difficulty_pressed():
+	if SaveNum.difficulty == 4:
+		SaveNum.difficulty -= 1
+		select_difficulty_text.text = "[center]NIGHTMARE"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 3:
+		SaveNum.difficulty -= 1
+		select_difficulty_text.text = "[center]VERY HARD"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 2:
+		SaveNum.difficulty -= 1
+		select_difficulty_text.text = "[center]HARD"	
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = true
+		
+	elif SaveNum.difficulty == 1:
+		SaveNum.difficulty -= 1
+		select_difficulty_text.text = "[center]NORMAL"
+		
+		tutorial_toggle_button.button_pressed = false
+		tutorial_toggle_button.disabled = false
+
+
 func _on_select_back_pressed():
 	back_audio.play()
 	select_data.visible = false
@@ -286,11 +423,12 @@ func _on_select_back_pressed():
 
 
 func _on_profile_pic_frame_mouse_entered():
-	if portrait_id == 0:
-		confirm_tooltip_0.visible = true
-	elif portrait_id == 1:
-		confirm_tooltip_1.visible = true
-
+#	if portrait_id == 0:
+#		confirm_tooltip_0.visible = true
+#	elif portrait_id == 1:
+#		confirm_tooltip_1.visible = true
+	#THIS IS THE TOOLTIP FOR CHARACTER
+	pass
 
 func _on_profile_pic_frame_mouse_exited():
 	if portrait_id == 0:
@@ -330,7 +468,7 @@ func load_game():
 
 func _on_confirm_delete_pressed():
 	back_audio.play()
-	selected_file = "user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"
+	selected_file = "user://save" + str(SaveNum.save_number)# + "/savegame" + str(SaveNum.save_number) + ".tres"
 	confirm_screen.visible = false
 	trigger_simple_popup("DELETE SAVE "  + str(SaveNum.save_number), "DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS.")
 
@@ -470,10 +608,14 @@ func _on_stats_close_button_pressed():
 
 
 func delete_save(delete_link : String):
-	if FileAccess.file_exists(delete_link):
+	if FileAccess.file_exists(delete_link + "/savegame" + str(SaveNum.save_number) + ".tres"):
 		if delete_link != "user://savegame0.tres":
-		
-			DirAccess.remove_absolute(delete_link)		
+			
+			var dir = DirAccess.open(delete_link)
+			for file in dir.get_files():
+				dir.remove(file)
+
+			#DirAccess.remove_absolute(delete_link)		
 			
 			var global_save_data: global_save = load("user://savegame0.tres") as global_save
 			
@@ -726,3 +868,6 @@ func _on_credits_button_mouse_entered():
 
 func _on_bgm_finished():
 	bgm.play()
+
+
+

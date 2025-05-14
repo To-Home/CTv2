@@ -641,9 +641,10 @@ func setup_id():
 		
 		
 	if rand_id == 0:
-		rand_id = randi_range(10000,99999)
+		rand_id = randi_range(1,500000000000)
 		while FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres") == true:
-			rand_id = randi_range(10000,99999)
+			#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
+			rand_id = randi_range(1,500000000000)
 			
 		#print("gen done")
 		

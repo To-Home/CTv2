@@ -11,6 +11,9 @@ func save_game():
 	var save_data : SaveLoader = SaveLoader.new()
 	
 	
+	save_data.tutorial_enabled = main_screen.tutorial_enabled
+	save_data.difficulty = main_screen.difficulty
+	
 	#VARIABLES TO SAVE
 	
 	#BALANCE RELATED
@@ -370,17 +373,43 @@ func save_game():
 			save_data.shopindexp2 = main_screen.end_day_shop.indexp2
 			save_data.shopindexp3 = main_screen.end_day_shop.indexp3
 			
+			save_data.shopindexevent = main_screen.end_day_shop.indexevent
+			
 			save_data.shopindup1 = main_screen.end_day_shop.upgrade_index1
 			save_data.shopindup2 = main_screen.end_day_shop.upgrade_index2
 			save_data.shopindup3 = main_screen.end_day_shop.upgrade_index3
 			
 			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
 			
-			if main_screen.end_day_shop.slot_1_button.disabled == false:
-				save_data.card_already_selected = false
-			else:
+			if main_screen.end_day_shop.slot_p_1_button.disabled == true or main_screen.end_day_shop.confirm_event_button.disabled == true: 
 				save_data.card_already_selected = true
+			else:
+				save_data.card_already_selected = false
 			
+			if main_screen.end_day_shop.real_shop.visible == true or main_screen.end_day_shop.passive_slot_1.visible == true:
+				save_data.shop_path_selected = true
+				save_data.card_path_selected = false
+				if main_screen.end_day_shop.select_upgrade_card.mydictkey != null and main_screen.end_day_shop.select_upgrade_card.mydictkey != "":
+					save_data.select_upgrade_card_dictkey = main_screen.end_day_shop.select_upgrade_card.mydictkey
+				if main_screen.end_day_shop.select_upgrade_card.myindex != null:
+					save_data.select_upgrade_myindex = main_screen.end_day_shop.select_upgrade_card.myindex
+				if main_screen.end_day_shop.upgrade_selected_card_button.disabled == true:
+					save_data.card_already_upgraded = true
+				else:
+					save_data.card_already_upgraded = false
+			
+
+			elif main_screen.end_day_shop.shop_slots.visible == true and main_screen.end_day_shop.removal_panel.visible == true:
+				save_data.card_path_selected = true
+				save_data.shop_path_selected = false
+			
+			else:
+				save_data.card_path_selected = false
+				save_data.shop_path_selected = false
+			
+			
+			if main_screen.end_day_shop.passive_slot_1.visible == true and main_screen.end_day_shop.slot_p_1_button.disabled == false:
+				save_data.passive_screen_open = true
 	#TARGET
 	
 	save_data.week_due_debt = main_screen.week_due_debt
@@ -437,6 +466,7 @@ func save_game():
 			  "remaining_cd": current_skill_button.cooldown_progress_bar.value,
 			  "remaining_trigger_time": current_skill_button.remaining_trigger_time,
 			  "stack": current_skill_button.stack,
+			  "level": current_skill_button.level,
 			  "myindex": current_skill_button.myindex,
 			  "id": current_skill_button.id
 	   		}
@@ -446,7 +476,7 @@ func save_game():
 	#PASSIVE SKILLS	
 	save_data.all_passive_indexes = main_screen.all_passive_indexes
 	save_data.passive_slot = main_screen.passive_slot
-	save_data.passive_data.clear()
+	#save_data.passive_data.clear()
 	
 	index = 0
 	var current_passive_button : MyPassiveButton
@@ -461,6 +491,9 @@ func save_game():
 	   		}
 			
 		index += 1
+	
+	
+	save_data.prev_event_index = main_screen.prev_event_index
 	
 	#PILL PERK
 	
@@ -499,11 +532,14 @@ func save_game():
 	save_data.negative_buy_limit = main_screen.negative_buy_limit
 	save_data.short_sell_is = main_screen.short_sell_is
 	save_data.short_sell_lev = main_screen.short_sell_lev
-	#TUTORIAL
-
-	save_data.buy_sell_tutorial_done = main_screen.buy_sell_tutorial_done
-	save_data.tips_seen = main_screen.tips_seen
 	
+	save_data.card_removal_cost = main_screen.card_removal_cost
+	save_data.card_upgrade_cost = main_screen.card_upgrade_cost
+	save_data.perk_buy_cost = main_screen.perk_buy_cost
+	
+	save_data.min_cards_for_combo = main_screen.min_cards_for_combo
+	
+
 	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
 		DirAccess.make_dir_absolute("user://save" + str(current_save_num))
 	
@@ -519,9 +555,17 @@ func load_game():
 		if save_data == null:
 			print("error - no save but trying to load")
 		
+		
+		
+		
 		#VARIABLES TO LOAD
 		main_screen.saveload_finished = false
 		main_screen.start_day_button.visible = false
+		main_screen.color_rect.visible = false
+		
+		
+		main_screen.tutorial_enabled = save_data.tutorial_enabled
+		main_screen.difficulty = save_data.difficulty
 		
 		#BALANCE RELATED
 		if save_data.balance != null:
@@ -923,7 +967,7 @@ func load_game():
 			current_skill_button.cooldown_progress_bar.visible = false
 			current_skill_button.skill_shine.visible = true
 		current_skill_button.stack = save_data.active_skills_data[0]["stack"]
-		
+		current_skill_button.level = save_data.active_skills_data[0]["level"]
 		
 		#ALL ACTIVE SKILLS
 		var idnsf = 0
@@ -932,6 +976,7 @@ func load_game():
 			current_skill_button = main_screen.all_skill_buttons[xx]
 
 			current_skill_button.stack = save_data.active_skills_data[xx]["stack"]
+			current_skill_button.level = save_data.active_skills_data[xx]["level"]
 			
 			idnsf += 1
 			xx += 1
@@ -942,15 +987,20 @@ func load_game():
 		xx = 0
 		var current_passive_button : MyPassiveButton
 		for x in save_data.all_passive_indexes.size():
-			main_screen.add_new_passive_button(save_data.all_passive_indexes[xx])
+			main_screen.add_new_passive_button(save_data.all_passive_indexes[xx], false)
 			current_passive_button = main_screen.all_passive_buttons[xx]
 			
 			current_passive_button.stack = save_data.passive_data[xx]["stack"]
 			current_passive_button.stack = save_data.passive_data[xx]["sellprice"]
-
+			
+			#var curstack = save_data.passive_data[xx]["stack"]
+			
+			current_passive_button.stack = save_data.passive_data[xx]["stack"]
 
 			xx += 1
-
+		
+		main_screen.prev_event_index = save_data.prev_event_index
+		
 		#PILL PERK
 	
 		main_screen.max_perk = save_data.max_perk
@@ -1000,12 +1050,54 @@ func load_game():
 			main_screen.remaining_rare_reroll += 1
 			#item 0 to be deleted
 			if save_data.shopindex1 != 0:
-				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex5, save_data.shopindex6, save_data.shopindexp1, save_data.shopindexp2, save_data.shopindexp3, save_data.shopindup1, save_data.shopindup2, save_data.shopindup3)
+				main_screen.load_day_end_shop(save_data.shopindex1, save_data.shopindex2, save_data.shopindex3, save_data.shopindex4, save_data.shopindex5, save_data.shopindex6, save_data.shopindexp1, save_data.shopindexp2, save_data.shopindexp3, save_data.shopindup1, save_data.shopindup2, save_data.shopindup3, save_data.shopindexevent)
 			else:
 				main_screen.load_day_end_shop()
 			
 			main_screen.end_day_shop.already_upgraded = save_data.already_upgraded
 			
+			
+			if save_data.shop_path_selected == true:
+
+				
+				if save_data.select_upgrade_card_dictkey != null:
+					if main_screen.full_deck.keys().has(save_data.select_upgrade_card_dictkey):
+						main_screen.end_day_shop.select_upgrade_card.mydictkey = save_data.select_upgrade_card_dictkey
+				
+				
+				if save_data.passive_screen_open == true:
+					main_screen.end_day_shop.show_passive_selection_screen()
+				else:
+					main_screen.end_day_shop._on_enter_shop_button_pressed()
+				
+			elif save_data.card_path_selected == true:
+				main_screen.end_day_shop._on_new_cards_button_pressed()
+			
+			else:
+				if (main_screen.today_rework_day-1)%5 != 0:
+					main_screen.end_day_shop.shop_slots.visible = false
+					main_screen.end_day_shop.shop_choice.visible = true
+					main_screen.end_day_shop.mainscreen.start_day_button.disabled = true
+					main_screen.end_day_shop.real_shop.visible = false
+				
+			if main_screen.end_day_shop.real_shop.visible == true:
+				#save_data.shop_path_selected = true
+				if save_data.select_upgrade_card_dictkey != null and save_data.select_upgrade_card_dictkey != "":
+					main_screen.end_day_shop.select_upgrade_card.mydictkey = save_data.select_upgrade_card_dictkey
+					if main_screen.full_deck.keys().has(save_data.select_upgrade_card_dictkey):
+						main_screen.end_day_shop.select_upgrade_card.stack = main_screen.full_deck[save_data.select_upgrade_card_dictkey]["stack"]
+						main_screen.end_day_shop.select_upgrade_card.level = main_screen.full_deck[save_data.select_upgrade_card_dictkey]["level"]
+						
+						
+				if save_data.select_upgrade_myindex != null and save_data.select_upgrade_myindex != 0:
+					main_screen.end_day_shop.select_upgrade_card.myindex = save_data.select_upgrade_myindex
+					main_screen.end_day_shop.select_upgrade_card.setup_button()
+				
+				if save_data.card_already_upgraded == true:
+					main_screen.end_day_shop.select_upgrade_card.disabled = true
+					main_screen.end_day_shop.upgrade_selected_card_button.disabled = true
+					main_screen.end_day_shop.remove_selected_card_button.disabled = true
+					
 			if save_data.card_already_selected == true:
 				main_screen.end_day_shop.slot_1_button.disabled = true
 				main_screen.end_day_shop.slot_2_button.disabled = true
@@ -1014,16 +1106,33 @@ func load_game():
 				main_screen.end_day_shop.slot_5_button.disabled = true
 				main_screen.end_day_shop.slot_6_button.disabled = true
 				
-				main_screen.end_day_shop.reroll_shop.disabled = true
+				main_screen.end_day_shop.slot_p_1_button.disabled = true
+				main_screen.end_day_shop.slot_p_2_button.disabled = true
+				main_screen.end_day_shop.slot_p_3_button.disabled = true
+				
+				main_screen.end_day_shop.reroll_shop_button.disabled = true
 				
 				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 				main_screen.end_day_shop.confirm_shine.visible = false
 				main_screen.end_day_shop.confirm_button.disabled = true
+				
+			
+				main_screen.end_day_shop.buy_perk_button.disabled = true
+				main_screen.end_day_shop.shop_perk_buy_panel.modulate = Color.DARK_GRAY
+			
+				main_screen.end_day_shop.confirm_event_button.disabled = true
+				main_screen.end_day_shop.reroll_event_button.disabled = true
+				main_screen.end_day_shop.slot_event_texture.modulate = Color.hex(0xffffff7f)
+				
 				main_screen.start_day_button.disabled = false
+				
 			else:
 				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 				main_screen.end_day_shop.confirm_shine.visible = false
 				main_screen.end_day_shop.confirm_button.disabled = true
+			
+			
+			
 			
 			main_screen.end_day_shop.reroll_cost = save_data.reroll_cost
 			
@@ -1037,6 +1146,7 @@ func load_game():
 			main_screen.hand_mode_norm = true
 			main_screen.move_mode_button.disabled = false
 			main_screen.remove_mode_button.disabled = false
+		
 		#ETC
 		main_screen.lev_stack = save_data.lev_stack
 		main_screen.share_stack = save_data.share_stack
@@ -1056,10 +1166,18 @@ func load_game():
 		main_screen.short_sell_is = save_data.short_sell_is
 		main_screen.short_sell_lev = save_data.short_sell_lev
 		
-		#TUTORIAL
-		main_screen.buy_sell_tutorial_done = save_data.buy_sell_tutorial_done
-		main_screen.tips_seen = save_data.tips_seen
+		main_screen.card_removal_cost = save_data.card_removal_cost
+		main_screen.card_upgrade_cost = save_data.card_upgrade_cost
+		main_screen.perk_buy_cost = save_data.perk_buy_cost
 		
+		main_screen.min_cards_for_combo = save_data.min_cards_for_combo
+		
+		if save_data.shop_loaded == true:
+			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(save_data.card_upgrade_cost) + " TOKENS"
+			main_screen.end_day_shop.card_remove_cost_text.text =  "[center]" + str(save_data.card_removal_cost) + " TOKENS"
+			main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
+
+
 		
 		
 		main_screen.stock_list.visible = true
@@ -1068,6 +1186,9 @@ func load_game():
 		
 		main_screen.portrait_id = SaveNum.new_prof_pic
 		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.new_prof_pic) + ".png")
+		
+		main_screen.tutorial_enabled = SaveNum.tutorial_enabled
+		main_screen.difficulty = SaveNum.difficulty
 		
 		main_screen.add_new_stock()
 		
