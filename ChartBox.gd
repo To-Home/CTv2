@@ -313,7 +313,10 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.buy_queued_button.disabled = false
 		main_screen.discard_queued_button.disabled = false
 		main_screen.skip_round_button.disabled = false
-	
+		
+		main_screen.buy_queued_button.modulate = Color(1, 1, 1, 1)
+		main_screen.skip_round_button.modulate = Color(1, 1, 1, 1)
+		
 		main_screen.hand_mode_norm = true
 		main_screen.move_mode_button.disabled = false
 		main_screen.remove_mode_button.disabled = false
@@ -642,7 +645,7 @@ func setup_id():
 		
 	if rand_id == 0:
 		rand_id = randi_range(1,500000000000)
-		while FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres") == true:
+		while FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save") == true:
 			#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 			rand_id = randi_range(1,500000000000)
 			
@@ -962,14 +965,20 @@ func check_data(checkdate : int, gen_mode = 0):
 		
 var lcounter = 1
 
-var new_stock_save : SaveStockData
+var new_stock_save : SaveStockData = SaveStockData.new()
 
 func add_stock_data(howmuch : int, gen_mode = 0):
 	#new_stock_save = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
 	#my_data = DataLoader.load_chart_data(selected_data)
 	
-	#MATCH OPEN AND PREVIOUS CLOSE		
-			
+	
+	#MATCH OPEN AND PREVIOUS CLOSE	
+	
+	#new_stock_save = SaveStockData.new()
+	new_stock_save.stock_data_dic = my_data	
+
+	
+	
 	var save_day_index = last_save_day_index
 	var stock_data_dic_index = last_stock_data_dic_index
 	var total_gain : float = 0
@@ -1029,8 +1038,22 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 
 func save_stock_file():
 	if main_screen.real_main == true:
-		ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
-
+		#ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
+		
+		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
+			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
+		
+		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save", FileAccess.WRITE)	
+		
+		var stocksavedata = {
+			"stock_data_dic": new_stock_save.stock_data_dic,
+			}
+		
+		var jsonstring = JSON.stringify(stocksavedata)
+		
+		
+		save_file.store_line(jsonstring)
+		
 
 #BOOST RELATED VARIABLES
 

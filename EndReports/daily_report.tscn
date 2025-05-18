@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dwh6cihk7v03d"]
+[gd_scene load_steps=30 format=3 uid="uid://dwh6cihk7v03d"]
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
 [ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
@@ -13,8 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="7_t7xuq"]
 [ext_resource type="AudioStream" uid="uid://yfbmucjkaetp" path="res://SFX/levelup_fail.wav" id="7_up3oi"]
 [ext_resource type="AudioStream" uid="uid://c46s0mjbpdy3k" path="res://SFX/levelup_success.wav" id="8_ox6fd"]
-[ext_resource type="Texture2D" uid="uid://btjokuhgydg75" path="res://Graphics/UI/progressbars/SquareBar2.png" id="8_vpq0u"]
+[ext_resource type="Texture2D" uid="uid://dcfgxro1ebuq3" path="res://Graphics/UI/Buttons/testbar.png" id="9_p0nkx"]
+[ext_resource type="Texture2D" uid="uid://b86fpussuxbh6" path="res://Graphics/UI/Buttons/progress_markers.png" id="10_a5c8f"]
+[ext_resource type="Texture2D" uid="uid://dld88f8ijua1v" path="res://Graphics/UI/Buttons/progress_flat.png" id="11_n4ogm"]
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="12_gotiw"]
+[ext_resource type="Texture2D" uid="uid://r8xd0m8x6s5t" path="res://Graphics/UI/Buttons/progress_flat_fill.png" id="12_spx2v"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p4h7w"]
 texture = ExtResource("4_ni1iu")
@@ -33,7 +36,7 @@ texture_margin_right = 4.0
 texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi2ld"]
-texture = ExtResource("8_vpq0u")
+texture = ExtResource("9_p0nkx")
 texture_margin_left = 13.0
 texture_margin_top = 4.0
 texture_margin_right = 12.0
@@ -994,6 +997,14 @@ offset_right = 986.0
 offset_bottom = 681.0
 color = Color(0, 0, 0, 0.803922)
 
+[node name="Panel" type="Panel" parent="Report"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 453.0
+offset_right = 987.0
+offset_bottom = 682.0
+mouse_filter = 2
+
 [node name="ColorRect" type="TextureRect" parent="Report"]
 layout_mode = 0
 offset_left = 177.0
@@ -1332,9 +1343,9 @@ text = "[center]$100k"
 clip_contents = false
 layout_mode = 0
 offset_left = 54.0
-offset_top = 163.0
+offset_top = 123.0
 offset_right = 139.0
-offset_bottom = 252.0
+offset_bottom = 212.0
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -1342,10 +1353,10 @@ text = "[center]MON"
 
 [node name="day2tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
 layout_mode = 0
-offset_left = 232.0
-offset_top = 163.0
-offset_right = 317.0
-offset_bottom = 252.0
+offset_left = 226.0
+offset_top = 123.0
+offset_right = 311.0
+offset_bottom = 212.0
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -1353,10 +1364,10 @@ text = "[center]TUE"
 
 [node name="day3tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
 layout_mode = 0
-offset_left = 407.0
-offset_top = 163.0
-offset_right = 492.0
-offset_bottom = 252.0
+offset_left = 398.0
+offset_top = 123.0
+offset_right = 483.0
+offset_bottom = 212.0
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -1364,10 +1375,10 @@ text = "[center]WED"
 
 [node name="day4tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
 layout_mode = 0
-offset_left = 578.0
-offset_top = 163.0
-offset_right = 663.0
-offset_bottom = 252.0
+offset_left = 570.0
+offset_top = 123.0
+offset_right = 655.0
+offset_bottom = 212.0
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -1375,10 +1386,10 @@ text = "[center]THU"
 
 [node name="day5tag" type="RichTextLabel" parent="Report/DayProgressUI/Control"]
 layout_mode = 0
-offset_left = 740.0
-offset_top = 163.0
-offset_right = 825.0
-offset_bottom = 252.0
+offset_left = 742.0
+offset_top = 123.0
+offset_right = 827.0
+offset_bottom = 212.0
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(1, 0.356863, 0.231373, 1)
 theme_override_font_sizes/normal_font_size = 24
@@ -1386,6 +1397,7 @@ bbcode_enabled = true
 text = "[center]FRI"
 
 [node name="ProgressBar" type="ProgressBar" parent="Report/DayProgressUI/Control"]
+visible = false
 modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 84.0
@@ -1395,8 +1407,31 @@ offset_bottom = 149.0
 theme_override_styles/background = SubResource("StyleBoxTexture_3gj6n")
 theme_override_styles/fill = SubResource("StyleBoxTexture_pi2ld")
 max_value = 4.0
-value = 3.0
+value = 2.91
 show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="Report/DayProgressUI/Control"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 88.0
+offset_top = 148.0
+offset_right = 794.0
+offset_bottom = 188.0
+texture = ExtResource("10_a5c8f")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Report/DayProgressUI/Control"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 158.0
+offset_right = 794.0
+offset_bottom = 182.0
+max_value = 4.0
+step = 0.01
+value = 4.0
+texture_under = ExtResource("11_n4ogm")
+texture_progress = ExtResource("12_spx2v")
+tint_under = Color(0.0117647, 1, 0.396078, 1)
+tint_progress = Color(0.0117647, 1, 0.396078, 1)
 
 [node name="DayText" type="RichTextLabel" parent="Report/DayProgressUI"]
 visible = false
@@ -1457,7 +1492,7 @@ theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "INTEREST(MAX 5):"
+text = "INTEREST(MAX 10):"
 
 [node name="InterestTag" type="RichTextLabel" parent="Report/DayProgressUI/InterestBonus"]
 visible = false

@@ -19,11 +19,13 @@ var nega_add_target: String = "":
 			confirm_panel.modulate = Color(1, 1, 1, 1)
 			confirm_shine.visible = true
 			confirm_button.disabled = false
+			confirm_button.modulate = Color(1, 1, 1, 1)
 			#mainscreen.start_day_button.disabled = false
 		else:
 			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 			confirm_shine.visible = false
 			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			#mainscreen.start_day_button.disabled = true
 
 var posi_add_target: String = "":
@@ -34,11 +36,13 @@ var posi_add_target: String = "":
 			confirm_panel.modulate = Color(1, 1, 1, 1)
 			confirm_shine.visible = true
 			confirm_button.disabled = false
+			confirm_button.modulate = Color(1, 1, 1, 1)
 			#mainscreen.start_day_button.disabled = true
 		else:
 			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 			confirm_shine.visible = false
 			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			#mainscreen.start_day_button.disabled = true
 		
 
@@ -46,7 +50,8 @@ var upgrade_target: String
 
 
 @onready var confirm_button = $Shop/ConfirmButton
-@onready var confirm_shine = $Shop/ConfirmNode/ConfirmPanel/ConfirmShine
+
+@onready var confirm_shine = $Shop/ConfirmButton/ConfirmShine
 
 @onready var rare_reroll_tag = $Shop/ShopSlots/CommandsPanel/RareRerollTag
 
@@ -154,8 +159,7 @@ var current_pills_indexes : Array
 @onready var type_desc_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type/TypeDesc5
 @onready var type_desc_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/Type/TypeDesc6
 
-@onready var reroll_cost_text = $Shop/RerollShop/RerollCostText
-
+@onready var reroll_cost_text = $Shop/RerollShop/RerollShopButton/RerollCostText
 
 var reroll_cost :
 	set(value):
@@ -202,6 +206,7 @@ func _ready():
 	confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 	confirm_shine.visible = false
 	confirm_button.disabled = true
+	confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 	
 	var loopbreaker = 0
 	
@@ -620,12 +625,12 @@ func _ready():
 	
 	if indexevent == null:
 		
-		if mainscreen.prev_event_index == 10000:
+		if mainscreen.prev_event_index == 10000 and mainscreen.tuto_current_step > 0:
 			indexevent = "10001"
 		else:
 			indexevent = PassiveDic.event_pool.pick_random()
 			
-			while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true) and mainscreen.prev_event_index == int(indexevent):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
+			while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index == int(indexevent)):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
 					indexevent = PassiveDic.event_pool.pick_random()
 					loopbreaker += 1
 
@@ -761,8 +766,9 @@ func _ready():
 		if mainscreen.tuto_current_step == 18:
 			#confirm_button.disabled = true
 			reroll_shop_button.disabled = true
+			reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			
-	else:
+	elif event_already_sel == false:
 		real_shop.visible = false
 		shop_slots.visible = false
 		shop_choice.visible = false
@@ -789,14 +795,17 @@ func _ready():
 		weekly_event.visible = true
 		
 		mainscreen.start_day_button.disabled = true
-		
+		mainscreen.start_day_button_shine.visible = false
+	
 	#_on_slot_4_button_pressed()
 	
 	
 #		enter_shop_button.disabled = true
 #		new_cards_button.disabled = true
 		
-	
+
+var event_already_sel = false
+
 @onready var shop_slots = $Shop/ShopSlots
 @onready var shop_choice = $Shop/ShopChoice
 
@@ -1021,104 +1030,88 @@ func _on_slot_6_button_pressed():
 
 
 func _on_slot_p_1_button_pressed():
-		buy_sfx.play()
-		mainscreen.add_new_passive_button(indexp1)
-			
-		slot_p_1_button.disabled = true
-		slot_p_2_button.disabled = true
-		slot_p_3_button.disabled = true
-
-		slot_p_1_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_2_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_3_texture.modulate = Color.hex(0xffffff7f)
+	click_sfx.play()
+	
+	slot_p_1_texture.modulate = Color(1, 1, 1, 1)
+	slot_p_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	passive_add_target = str(indexp1)
 		
-		
-		real_shop.visible = true
-		
-		shop_slots.visible = false
-		passive_slot_1.visible = false
-		passive_slot_2.visible = false
-		passive_slot_3.visible = false
-		passives_panel.visible = false
-		
-		buy_perk_button.disabled = true
-		mainscreen.start_day_button.disabled = false
-		
-		mainscreen.ap.play("shop_trigger_off")
-		
-		mainscreen.save()
-		
-		
-		if mainscreen.tuto_current_step == 23:
-			#mainscreen.tuto_current_step += 1
-			
-			mainscreen.start_day_button.visible = true
-			mainscreen.tutorial.set_arrow_pos(Vector2(674,600))
-			
 func _on_slot_p_2_button_pressed():
 
-		buy_sfx.play()
-		mainscreen.add_new_passive_button(indexp2)
-		
-		slot_p_1_button.disabled = true
-		slot_p_2_button.disabled = true
-		slot_p_3_button.disabled = true
-
-		slot_p_1_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_2_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_3_texture.modulate = Color.hex(0xffffff7f)
-		
-		real_shop.visible = true
-		
-		shop_slots.visible = false
-		passive_slot_1.visible = false
-		passive_slot_2.visible = false
-		passive_slot_3.visible = false
-		passives_panel.visible = false
-		
-		buy_perk_button.disabled = true
-		mainscreen.start_day_button.disabled = false
-		
-		mainscreen.ap.play("shop_trigger_off")
-		
-		mainscreen.save()
-		
-		if mainscreen.tuto_current_step == 23:
-			mainscreen.start_day_button.visible = true
-			mainscreen.tutorial.set_arrow_pos(Vector2(674,600))
-
+	click_sfx.play()
+	
+	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_2_texture.modulate = Color(1, 1, 1, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	passive_add_target = str(indexp2)
+	
 func _on_slot_p_3_button_pressed():
+	
+	click_sfx.play()
+	
+	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_3_texture.modulate = Color(1, 1, 1, 1)
+	
+	passive_add_target = str(indexp3)
+		
+		
 
-		buy_sfx.play()
-		mainscreen.add_new_passive_button(indexp3)
-		
-		slot_p_1_button.disabled = true
-		slot_p_2_button.disabled = true
-		slot_p_3_button.disabled = true
+@onready var confirm_passive_shine = $Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton/ConfirmPassiveShine
 
-		slot_p_1_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_2_texture.modulate = Color.hex(0xffffff7f)
-		slot_p_3_texture.modulate = Color.hex(0xffffff7f)
+var passive_add_target: String = "":
+	set(value):
+		passive_add_target = value
 		
-		
-		real_shop.visible = true
-		
-		shop_slots.visible = false
-		passive_slot_1.visible = false
-		passive_slot_2.visible = false
-		passive_slot_3.visible = false
-		passives_panel.visible = false
-		
-		buy_perk_button.disabled = true
-		mainscreen.start_day_button.disabled = false
-		
-		mainscreen.ap.play("shop_trigger_off")
-		
-		mainscreen.save()
+		if passive_add_target != "":
+			confirm_passive_button.modulate = Color(1, 1, 1, 1)
+			confirm_passive_shine.visible = true
+			confirm_passive_button.disabled = false
+			#mainscreen.start_day_button.disabled = false
+		else:
+			confirm_passive_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			confirm_passive_shine.visible = false
+			confirm_passive_button.disabled = true
+			#mainscreen.start_day_button.disabled = true
 
-		if mainscreen.tuto_current_step == 23:
-			mainscreen.start_day_button.visible = true
-			mainscreen.tutorial.set_arrow_pos(Vector2(674,600))
+
+func _on_confirm_passive_button_pressed():
+	buy_sfx.play()
+	
+	mainscreen.add_new_passive_button(passive_add_target)
+		
+
+	real_shop.visible = true
+	
+	shop_slots.visible = false
+	passive_slot_1.visible = false
+	passive_slot_2.visible = false
+	passive_slot_3.visible = false
+	passives_panel.visible = false
+	
+	buy_perk_button.disabled = true
+	buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	mainscreen.start_day_button.disabled = false
+	#mainscreen.start_day_button_shine.visible = true
+	
+	mainscreen.ap.play("shop_trigger_off")
+	
+	mainscreen.save()
+
+	if mainscreen.tuto_current_step == 23:
+		#mainscreen.start_day_button.visible = true
+		mainscreen.start_button_contro.visible = true
+		mainscreen.tutorial.set_arrow_pos(Vector2(1103,480))
+
+
+
+@onready var confirm_passive_button = $Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton
+
+
 @onready var upgrade_button_1 = $Shop/ShopSlots/UpgradeSlot1/UpgradeButton1
 @onready var upgrade_button_2 = $Shop/ShopSlots/UpgradeSlot2/UpgradeButton2
 @onready var upgrade_button_3 = $Shop/ShopSlots/UpgradeSlot3/UpgradeButton3
@@ -1148,7 +1141,7 @@ func _on_upgrade_button_1_pressed():
 	
 	
 	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
-	var id = ItemDic.norm_items[str(index)]["id"]
+	var id = ItemDic.norm_items[str(index)]["id"].duplicate()
 	if id == 0:
 		maxupgrades_for_target += mainscreen.upgrade_bonus_0
 	if id == 1:
@@ -1186,7 +1179,7 @@ func _on_upgrade_button_2_pressed():
 	var maxupgrades_for_target = mainscreen.upgrade_per_card
 	
 	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
-	var id = ItemDic.norm_items[str(index)]["id"]
+	var id = ItemDic.norm_items[str(index)]["id"].duplicate()
 	if id == 0:
 		maxupgrades_for_target += mainscreen.upgrade_bonus_0
 	if id == 1:
@@ -1223,7 +1216,7 @@ func _on_upgrade_button_3_pressed():
 	var maxupgrades_for_target = mainscreen.upgrade_per_card
 	
 	var index = mainscreen.full_deck[str(upgrade_target)]["index"]
-	var id = ItemDic.norm_items[str(index)]["id"]
+	var id = ItemDic.norm_items[str(index)]["id"].duplicate()
 	if id == 0:
 		maxupgrades_for_target += mainscreen.upgrade_bonus_0
 	if id == 1:
@@ -1307,6 +1300,7 @@ func _on_next_button_pressed():
 
 
 
+@onready var skill_reroll_audio = $skillRerollAudio
 
 func _on_reroll_shop_pressed():
 	
@@ -1657,7 +1651,7 @@ func _on_reroll_shop_pressed():
 			upgrade_title_3.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index3)]["name"]
 			
 			
-			
+			skill_reroll_audio.play()
 			animation_player.play("reroll_cards")
 			
 			mainscreen.save()
@@ -1754,8 +1748,16 @@ func _on_slot_1_button_mouse_entered():
 	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
 	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
 	
-	type_desc_1.text = ItemDic.norm_items[str(index1)]["brand"]
-	
+	var n = 0
+	type_desc_1.text = ""
+	for x in ItemDic.norm_items[str(index1)]["brand"].size():
+		if n == 0:
+			type_desc_1.text += ItemDic.norm_items[str(index1)]["brand"][n]
+		else:
+			type_desc_1.text += ", " + ItemDic.norm_items[str(index1)]["brand"][n]
+		
+		n += 1
+		
 	tooltip_desc_1.text = mainscreen.format_text(tooltip_desc_1.text)
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
@@ -1792,7 +1794,15 @@ func _on_slot_2_button_mouse_entered():
 	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
 	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
 
-	type_desc_2.text = ItemDic.norm_items[str(index2)]["brand"]
+	var n = 0
+	type_desc_2.text = ""
+	for x in ItemDic.norm_items[str(index2)]["brand"].size():
+		if n == 0:
+			type_desc_2.text += ItemDic.norm_items[str(index2)]["brand"][n]
+		else:
+			type_desc_2.text += ", " + ItemDic.norm_items[str(index2)]["brand"][n]
+		
+		n += 1
 	
 	tooltip_desc_2.text = mainscreen.format_text(tooltip_desc_2.text)
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
@@ -1830,8 +1840,16 @@ func _on_slot_3_button_mouse_entered():
 	skill_tooltip_3.size.y = desc_tooltip_frame_3.size.y + 105
 	
 	
-	type_desc_3.text = ItemDic.norm_items[str(index3)]["brand"]
-	
+	var n = 0
+	type_desc_3.text = ""
+	for x in ItemDic.norm_items[str(index3)]["brand"].size():
+		if n == 0:
+			type_desc_3.text += ItemDic.norm_items[str(index3)]["brand"][n]
+		else:
+			type_desc_3.text += ", " + ItemDic.norm_items[str(index3)]["brand"][n]
+		
+		n += 1
+		
 	tooltip_desc_3.text = mainscreen.format_text(tooltip_desc_3.text)
 	type_desc_3.text = mainscreen.format_text(type_desc_3.text)
 	
@@ -1875,7 +1893,15 @@ func _on_slot_4_button_mouse_entered():
 	desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 15
 	skill_tooltip_4.size.y = desc_tooltip_frame_4.size.y + 105
 	
-	type_desc_4.text = ItemDic.norm_items[str(index4)]["brand"]
+	var n = 0
+	type_desc_4.text = ""
+	for x in ItemDic.norm_items[str(index4)]["brand"].size():
+		if n == 0:
+			type_desc_4.text += ItemDic.norm_items[str(index4)]["brand"][n]
+		else:
+			type_desc_4.text += ", " + ItemDic.norm_items[str(index4)]["brand"][n]
+		
+		n += 1
 	
 	tooltip_desc_4.text = mainscreen.format_text(tooltip_desc_4.text)
 	type_desc_4.text = mainscreen.format_text(type_desc_4.text)
@@ -2045,8 +2071,16 @@ func _on_slot_5_button_mouse_entered():
 	desc_tooltip_frame_5.size.y = tooltip_desc_5.get_content_height() + 15
 	skill_tooltip_5.size.y = desc_tooltip_frame_5.size.y + 105
 	
-	type_desc_5.text = ItemDic.norm_items[str(index5)]["brand"]
-	
+	var n = 0
+	type_desc_5.text = ""
+	for x in ItemDic.norm_items[str(index5)]["brand"].size():
+		if n == 0:
+			type_desc_5.text += ItemDic.norm_items[str(index5)]["brand"][n]
+		else:
+			type_desc_5.text += ", " + ItemDic.norm_items[str(index5)]["brand"][n]
+		
+		n += 1
+		
 	tooltip_desc_5.text = mainscreen.format_text(tooltip_desc_5.text)
 	type_desc_5.text = mainscreen.format_text(type_desc_5.text)
 	
@@ -2082,8 +2116,16 @@ func _on_slot_6_button_mouse_entered():
 	desc_tooltip_frame_6.size.y = tooltip_desc_6.get_content_height() + 15
 	skill_tooltip_6.size.y = desc_tooltip_frame_6.size.y + 105
 	
-	type_desc_6.text = ItemDic.norm_items[str(index6)]["brand"]
-	
+	var n = 0
+	type_desc_6.text = ""
+	for x in ItemDic.norm_items[str(index6)]["brand"].size():
+		if n == 0:
+			type_desc_6.text += ItemDic.norm_items[str(index6)]["brand"][n]
+		else:
+			type_desc_6.text += ", " + ItemDic.norm_items[str(index6)]["brand"][n]
+		
+		n += 1
+		
 	tooltip_desc_6.text = mainscreen.format_text(tooltip_desc_6.text)
 	type_desc_6.text = mainscreen.format_text(type_desc_6.text)
 	
@@ -2542,10 +2584,12 @@ func _on_confirm_button_pressed():
 		slot_6_button.disabled = true
 		
 		reroll_shop_button.disabled = true
+		reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 		confirm_shine.visible = false
 		confirm_button.disabled = true
+		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		
 		#await get_tree().create_timer(0.2).timeout 
@@ -2555,14 +2599,19 @@ func _on_confirm_button_pressed():
 		_on_enter_shop_button_pressed()
 		
 		mainscreen.start_day_button.disabled = false
+		#mainscreen.start_day_button_shine.visible = true
+		
 		mainscreen.save()
 	
 	if mainscreen.tuto_current_step == 19:
 		mainscreen.tuto_current_step += 1
 		
 		buy_perk_button.disabled = true
+		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		
 		select_upgrade_card.disabled = true
 		mainscreen.start_day_button.disabled = true
+		mainscreen.start_day_button_shine.visible = false
 		
 		
 @onready var reroll_shop_button = $Shop/RerollShop/RerollShopButton
@@ -2571,8 +2620,7 @@ func _on_confirm_button_pressed():
 @onready var new_cards_button = $Shop/ShopChoice/ConfirmNode2/NewCardsButton
 
 func _on_new_cards_button_pressed():
-	if (mainscreen.today_rework_day-1)%5 != 0:
-		
+
 		
 		mainscreen.ap.play("shop_trigger_off")
 		mainscreen.skill_sel_audio.play()
@@ -2582,7 +2630,7 @@ func _on_new_cards_button_pressed():
 		shop_choice.visible = false
 		
 		confirm_button.visible = true
-		confirm_node.visible = true
+		#confirm_node.visible = true
 		
 		#commands_panel.visible = true
 		removal_panel.visible = true
@@ -2614,6 +2662,7 @@ func _on_new_cards_button_pressed():
 		passives_panel.visible = false
 		
 		mainscreen.start_day_button.disabled = true
+		mainscreen.start_day_button_shine.visible = false
 
 
 
@@ -2623,7 +2672,6 @@ func _on_new_cards_button_pressed():
 @onready var enter_shop_button = $Shop/ShopChoice/ConfirmNode/EnterShopButton
 
 func _on_enter_shop_button_pressed():
-	if (mainscreen.today_rework_day-1)%5 != 0:
 		mainscreen.ap.play("shop_trigger_off")
 		#mainscreen.skill_sel_audio.play()
 		
@@ -2656,6 +2704,10 @@ func _on_remove_selected_card_button_pressed():
 			remove_selected_card_button.disabled = true
 			upgrade_selected_card_button.disabled = true
 			
+			remove_selected_card_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			upgrade_selected_card_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+			
 			mainscreen.tokens -= mainscreen.card_removal_cost
 			mainscreen.card_removal_cost *= 2
 			buy_sfx.play()
@@ -2667,9 +2719,13 @@ func _on_remove_selected_card_button_pressed():
 		else:
 			nobuy_sfx.play()
 			mainscreen.token_text.shake_hori()
-			
-@onready var card_upgrade_cost_panel = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopUpgrade/ShopRemove/CardUpgradeCostPanel
-@onready var card_remove_cost_panel = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/ShopRemove/CardRemoveCostPanel
+		
+@onready var card_upgrade_cost_panel = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopUpgrade/UpgradeSelectedCardButton/ShopRemove/CardUpgradeCostPanel
+@onready var card_remove_cost_panel = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/RemoveSelectedCardButton/ShopRemove/CardRemoveCostPanel
+
+
+@onready var card_upgrade_cost_text = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopUpgrade/UpgradeSelectedCardButton/ShopRemove/CardUpgradeCostPanel/CardUpgradeCostText
+@onready var card_remove_cost_text = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/RemoveSelectedCardButton/ShopRemove/CardRemoveCostPanel/CardRemoveCostText
 
 	
 @onready var remove_selected_card_button = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/RemoveSelectedCardButton
@@ -2718,6 +2774,8 @@ func _on_upgrade_selected_card_button_pressed():
 			select_upgrade_card.disabled = true
 			remove_selected_card_button.disabled = true
 			upgrade_selected_card_button.disabled = true
+			remove_selected_card_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			upgrade_selected_card_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			
 			mainscreen.tokens -= mainscreen.card_upgrade_cost
 			mainscreen.card_upgrade_cost *= 2
@@ -2731,13 +2789,12 @@ func _on_upgrade_selected_card_button_pressed():
 			nobuy_sfx.play()
 			mainscreen.token_text.shake_hori()
 			
-@onready var shop_perk_panel = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/ShopPerkPanel
-@onready var buy_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/ShopPerkPanel/BuyPerkButton
-@onready var perk_price_text = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/ShopPerkPanel/Control2/PerkPriceText
 @onready var shop_perk_buy_panel = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel
 
-@onready var card_upgrade_cost_text = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopUpgrade/ShopRemove/CardUpgradeCostPanel/CardUpgradeCostText
-@onready var card_remove_cost_text = $Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/ShopRemove/CardRemoveCostPanel/CardRemoveCostText
+@onready var shop_perk_panel = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/ShopPerkPanel
+@onready var buy_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton
+@onready var perk_price_text = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control2/PerkPriceText
+
 
 
 func _on_buy_perk_button_pressed():
@@ -2749,6 +2806,8 @@ func _on_buy_perk_button_pressed():
 		perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + " TOKENS"
 		#shop_perk_panel.bounce()
 		buy_perk_button.disabled = true
+		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		
 		shop_perk_buy_panel.modulate = Color.DARK_GRAY
 		
 		mainscreen.ap.play("shop_trigger_off")
@@ -2767,7 +2826,6 @@ func _on_buy_perk_button_pressed():
 
 
 func show_passive_selection_screen():
-	if (mainscreen.today_rework_day-1)%5 != 0:
 		real_shop.visible = false
 		shop_choice.visible = false
 		shop_slots.visible = true
@@ -2788,6 +2846,7 @@ func show_passive_selection_screen():
 		passives_panel.visible = true
 		
 		mainscreen.start_day_button.disabled = true
+		mainscreen.start_day_button_shine.visible = false
 
 
 @onready var weekly_event = $Shop/WeeklyEvent
@@ -2819,7 +2878,7 @@ func _on_slot_event_button_mouse_exited():
 @onready var reroll_event_button = $Shop/WeeklyEvent/RerollEvent/RerollEventButton
 
 func _on_confirm_event_button_pressed():
-	buy_sfx.play()
+	#buy_sfx.play()
 	mainscreen.add_new_passive_button(indexevent)
 	
 	mainscreen.prev_event_index = int(indexevent)
@@ -2829,14 +2888,20 @@ func _on_confirm_event_button_pressed():
 
 	slot_event_texture.modulate = Color.hex(0xffffff7f)
 
-	mainscreen.start_day_button.disabled = false
+	#mainscreen.start_day_button.disabled = false
 	
 
 	mainscreen.save()
+	
+	weekly_event.visible = false
+		
+
+		
+	_on_new_cards_button_pressed()
 
 
+@onready var reroll_event_cost = $Shop/WeeklyEvent/RerollEvent/RerollEventButton/RerollEventCost
 
-@onready var reroll_event_cost = $Shop/WeeklyEvent/RerollEvent/ConfirmPanel/RerollEventCost
 
 func _on_reroll_event_button_pressed():
 	if mainscreen.tokens >= mainscreen.event_reroll_cost:
@@ -2847,7 +2912,7 @@ func _on_reroll_event_button_pressed():
 		
 		var loopbreaker = 0
 		
-		while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true) and mainscreen.prev_event_index == int(indexevent):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
+		while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index == int(indexevent)):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
 			indexevent = PassiveDic.event_pool.pick_random()
 			loopbreaker += 1
 
@@ -2860,8 +2925,10 @@ func _on_reroll_event_button_pressed():
 		
 		
 		slot_event_texture.texture = PassiveDic.norm_items[str(indexevent)]["thumbnail"]
-	
+		skill_reroll_audio.play()	
 		animation_player.play("reroll_event")
 	
 	reroll_event_cost.text = "[center]REROLL\n\n(" + str(mainscreen.event_reroll_cost) + " TOKEN)"
 		
+
+

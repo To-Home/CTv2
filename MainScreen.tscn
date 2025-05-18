@@ -1,4 +1,4 @@
-[gd_scene load_steps=358 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=440 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -175,7 +175,9 @@
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="135_emq4l"]
 [ext_resource type="Texture2D" uid="uid://d1oq6e6yoe5x7" path="res://Graphics/UI/skills/stock_select_button1.png" id="136_rnjnt"]
 [ext_resource type="AudioStream" uid="uid://d3uagh84s66p5" path="res://SFX/s2/blip7.wav" id="137_4c02n"]
+[ext_resource type="FontFile" uid="uid://bdtogvppv4wfl" path="res://fonts/Stacked pixel.ttf" id="138_6fu47"]
 [ext_resource type="Texture2D" uid="uid://djm0sdaywm6il" path="res://Graphics/UI/Buttons/leverage_button.png" id="140_47qh3"]
+[ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="141_6odpe"]
 [ext_resource type="Texture2D" uid="uid://ctlil2udnqccf" path="res://Graphics/UI/sector_icon/2.png" id="143_fts2i"]
 [ext_resource type="Texture2D" uid="uid://0enr3qgvgb73" path="res://Graphics/UI/skills/stock_select_frame.png" id="144_whfru"]
 [ext_resource type="Texture2D" uid="uid://cmhdxwar07c0" path="res://Graphics/UI/popup/popupblue.png" id="144_wjlre"]
@@ -629,14 +631,103 @@ texture = ExtResource("16_6mjwv")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kop8n"]
 texture = ExtResource("17_cja4d")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_atjdc"]
-texture = ExtResource("15_1u7dg")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_632so"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pgvg"]
-texture = ExtResource("16_6mjwv")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_myrek"]
+texture = SubResource("CompressedTexture2D_632so")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.552941, 0.207843, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mrxrp"]
-texture = ExtResource("17_cja4d")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8vmm"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqopi"]
+texture = SubResource("CompressedTexture2D_p8vmm")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.686275, 0.262745, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nltgq"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxaql"]
+texture = SubResource("CompressedTexture2D_nltgq")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.427451, 0.152941, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_32oyn"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tkcn0"]
+texture = SubResource("CompressedTexture2D_32oyn")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.309804, 0.101961, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p3fjs"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi14i"]
+texture = SubResource("CompressedTexture2D_p3fjs")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_agfj5"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ee6p2"]
+texture = SubResource("CompressedTexture2D_agfj5")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.552941, 0.207843, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5tvhs"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a5c6e"]
+texture = SubResource("CompressedTexture2D_5tvhs")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.705882, 0.27451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ielk5"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qybgt"]
+texture = SubResource("CompressedTexture2D_ielk5")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.352941, 0.121569, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rrlc6"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qjq3p"]
+texture = SubResource("CompressedTexture2D_rrlc6")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.231373, 0.0705882, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1c151"]
 texture = ExtResource("70_0kdhi")
@@ -713,9 +804,381 @@ texture = ExtResource("71_rr0i6")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p3n45"]
 texture = ExtResource("72_7nlho")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8oxdd"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0s062"]
+texture = SubResource("CompressedTexture2D_8oxdd")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.341176, 0.215686, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w3rwm"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3o21"]
+texture = SubResource("CompressedTexture2D_w3rwm")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.192157, 0.109804, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k4a0x"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_25iwi"]
+texture = SubResource("CompressedTexture2D_k4a0x")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.415686, 0.262745, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ycy3i"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ugwy1"]
+texture = SubResource("CompressedTexture2D_ycy3i")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.176471, 0.101961, 1)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8ntpp"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ap671"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fxrwp"]
+texture = SubResource("CompressedTexture2D_ap671")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0431373, 0.243137, 0.439216, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_70sda"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_af13e"]
+texture = SubResource("CompressedTexture2D_70sda")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0784314, 0.337255, 0.592157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v8xqh"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ixvju"]
+texture = SubResource("CompressedTexture2D_v8xqh")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0235294, 0.180392, 0.337255, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5e1oa"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vti64"]
+texture = SubResource("CompressedTexture2D_5e1oa")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0156863, 0.14902, 0.282353, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dymfe"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c7g88"]
+texture = SubResource("CompressedTexture2D_dymfe")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.443137, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4purj"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q20ig"]
+texture = SubResource("CompressedTexture2D_4purj")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.658824, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dfr60"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e7vb4"]
+texture = SubResource("CompressedTexture2D_dfr60")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.301961, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_scbhs"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qquwr"]
+texture = SubResource("CompressedTexture2D_scbhs")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.313726, 0, 0, 1)
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_18w3n"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mp1j7"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hljho"]
+texture = SubResource("CompressedTexture2D_mp1j7")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.352941)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4a6ex"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4t5y"]
+texture = SubResource("CompressedTexture2D_4a6ex")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.211765)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_crjk5"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4vea"]
+texture = SubResource("CompressedTexture2D_crjk5")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.509804)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xsxbi"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_77wvt"]
+texture = SubResource("CompressedTexture2D_xsxbi")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.352941)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vifk0"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3bskr"]
+texture = SubResource("CompressedTexture2D_vifk0")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.352941)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4d6ul"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_txqfo"]
+texture = SubResource("CompressedTexture2D_4d6ul")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.211765)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v5gu3"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ijpk0"]
+texture = SubResource("CompressedTexture2D_v5gu3")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.509804)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ebaap"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0p6hk"]
+texture = SubResource("CompressedTexture2D_ebaap")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0, 0, 0.352941)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lhfjm"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iw8w1"]
+texture = SubResource("CompressedTexture2D_lhfjm")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0823529, 0.443137, 0.631373, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jkktp"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ka5ls"]
+texture = SubResource("CompressedTexture2D_jkktp")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.180392, 0.619608, 0.862745, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_osxio"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_exasq"]
+texture = SubResource("CompressedTexture2D_osxio")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0509804, 0.333333, 0.482353, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dvuad"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fuawg"]
+texture = SubResource("CompressedTexture2D_dvuad")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.027451, 0.25098, 0.368627, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m4cyb"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_arbvb"]
+texture = SubResource("CompressedTexture2D_m4cyb")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.443137, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xdp3m"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g16uk"]
+texture = SubResource("CompressedTexture2D_xdp3m")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.341176, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7sl6s"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jxpvm"]
+texture = SubResource("CompressedTexture2D_7sl6s")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.670588, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rehjy"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_icmil"]
+texture = SubResource("CompressedTexture2D_rehjy")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.27451, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ycit"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.623529, 0.235294, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cp5c2"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.796078, 0.309804, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxy6b"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0, 0.388235, 0.133333, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hlqx8"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0, 0.623529, 0.235294, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rntve"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 3.0
+texture_margin_top = 5.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xmchu"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.85098, 0.0509804, 0.0509804, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6yq5q"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 3.0
+texture_margin_top = 2.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.305882, 0.00392157, 0.00392157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fur13"]
+texture = ExtResource("141_6odpe")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tbis"]
 bg_color = Color(0, 0, 0, 0.784314)
@@ -1351,6 +1814,642 @@ tracks/37/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [1.4]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("TradeScreen/Filter:material:shader_parameter/overlay")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_opacity")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_width")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("TradeScreen/Filter:material:shader_parameter/grille_opacity")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("TradeScreen/Filter:material:shader_parameter/resolution")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 720)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("TradeScreen/Filter:material:shader_parameter/pixelate")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_speed")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.97]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_size")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [22.137]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_variation")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.8]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("TradeScreen/Filter:material:shader_parameter/distort_intensity")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.05]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_opacity")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_speed")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [5.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("TradeScreen/Filter:material:shader_parameter/static_noise_intensity")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("TradeScreen/Filter:material:shader_parameter/discolor")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("TradeScreen/Filter:material:shader_parameter/warp_amount")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("TradeScreen/Filter:material:shader_parameter/clip_warp")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_intensity")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.415]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_opacity")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.288]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_1")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.0313726, 0, 1)]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_3")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.117647, 0.188235, 0.215686, 1)]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("TradeScreen/BG:material:shader_parameter/contrast")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("TradeScreen/BG:material:shader_parameter/spin_amount")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("TradeScreen/BG:material:shader_parameter/pixel_filter")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [300.0]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_1")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.0313726, 0, 1)]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_3")
+tracks/63/interp = 1
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.117647, 0.188235, 0.215686, 1)]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("ProfileScreen/BG2:material:shader_parameter/contrast")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("ProfileScreen/BG2:material:shader_parameter/spin_amount")
+tracks/65/interp = 1
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("ProfileScreen/BG2:material:shader_parameter/pixel_filter")
+tracks/66/interp = 1
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [300.0]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("ProfileScreen/BG2:material:shader_parameter/spin_rotation")
+tracks/67/interp = 1
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.44]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("ProfileScreen/BG2:material:shader_parameter/polar_zoom")
+tracks/68/interp = 1
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.4]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("ProfileScreen/BG2:material:shader_parameter/spin_speed")
+tracks/69/interp = 1
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [10.0]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/overlay")
+tracks/70/interp = 1
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/scanlines_opacity")
+tracks/71/interp = 1
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/scanlines_width")
+tracks/72/interp = 1
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/grille_opacity")
+tracks/73/interp = 1
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/resolution")
+tracks/74/interp = 1
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 720)]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/pixelate")
+tracks/75/interp = 1
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/roll")
+tracks/76/interp = 1
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/roll_speed")
+tracks/77/interp = 1
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.97]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/roll_size")
+tracks/78/interp = 1
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [22.137]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/roll_variation")
+tracks/79/interp = 1
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.8]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/distort_intensity")
+tracks/80/interp = 1
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.05]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/noise_opacity")
+tracks/81/interp = 1
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/noise_speed")
+tracks/82/interp = 1
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [5.0]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/static_noise_intensity")
+tracks/83/interp = 1
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/aberration")
+tracks/84/interp = 1
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.75e-08]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/brightness")
+tracks/85/interp = 1
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.4]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/discolor")
+tracks/86/interp = 1
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/warp_amount")
+tracks/87/interp = 1
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/clip_warp")
+tracks/88/interp = 1
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/vignette_intensity")
+tracks/89/interp = 1
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.415]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("ProfileScreen/Filter2:material:shader_parameter/vignette_opacity")
+tracks/90/interp = 1
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.288]
 }
 
 [sub_resource type="Animation" id="Animation_vw0wv"]
@@ -2752,12 +3851,41 @@ tracks/1/keys = {
 "values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.415686, 0.662745, 0.164706, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_87aie"]
+resource_name = "ScreenShake_weak"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.2, 0.0352941, 0.0627451, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cjpdl"]
 _data = {
 "NewBar": SubResource("Animation_hjr8h"),
 "NewPhase": SubResource("Animation_n82d2"),
 "ScreenShake": SubResource("Animation_dyxjo"),
-"ScreenShake_Green": SubResource("Animation_qwk0a")
+"ScreenShake_Green": SubResource("Animation_qwk0a"),
+"ScreenShake_weak": SubResource("Animation_87aie")
 }
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cjxo"]
@@ -5372,9 +6500,9 @@ position = Vector2(84, -817)
 
 [node name="BG" type="ColorRect" parent="TradeScreen"]
 material = ExtResource("2_syro0")
-offset_left = -54.0
+offset_left = -56.0
 offset_top = -35.0
-offset_right = 1340.0
+offset_right = 1338.0
 offset_bottom = 804.0
 
 [node name="FrameBone" type="TextureRect" parent="TradeScreen"]
@@ -5847,17 +6975,50 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_w5qps")
 theme_override_styles/hover = SubResource("StyleBoxTexture_x4o8c")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kop8n")
 
-[node name="StartDayButton" type="Button" parent="TradeScreen/play_stop"]
+[node name="StartButtonContro" type="Control" parent="TradeScreen/play_stop"]
+anchors_preset = 0
+offset_left = 13.0
+offset_top = -113.0
+offset_right = 53.0
+offset_bottom = -73.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="TradeScreen/play_stop/StartButtonContro" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0, 0.27451, 0.0862745, 1)
 layout_mode = 0
-offset_left = -389.0
-offset_right = -231.0
-offset_bottom = 50.0
+offset_right = 211.0
+offset_bottom = 71.0
+
+[node name="StartDayButton" type="Button" parent="TradeScreen/play_stop/StartButtonContro"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.05
+anchor_top = -2.675
+anchor_right = 11.35
+anchor_bottom = -2.175
+offset_left = -397.0
+offset_top = 111.0
+offset_right = -267.0
+offset_bottom = 147.0
+scale = Vector2(1.1, 1.1)
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.835294, 0.94902, 0.839216, 0.67451)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_myrek")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rqopi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wxaql")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tkcn0")
 text = "START"
-metadata/_edit_use_anchors_ = true
+
+[node name="StartDayButtonShine" type="Panel" parent="TradeScreen/play_stop/StartButtonContro/StartDayButton"]
+modulate = Color(0, 0.917647, 0.447059, 0.164706)
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 182.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pi14i")
 
 [node name="EndDayButton" type="Button" parent="TradeScreen/play_stop"]
 visible = false
@@ -5881,19 +7042,46 @@ theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 30
 text = "PAY BILL"
 
-[node name="NextButton" type="Button" parent="TradeScreen/play_stop"]
+[node name="NextButtonControl" type="Control" parent="TradeScreen/play_stop"]
 visible = false
+anchors_preset = 0
+offset_left = 13.0
+offset_top = -113.0
+offset_right = 53.0
+offset_bottom = -73.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="TradeScreen/play_stop/NextButtonControl" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0, 0.27451, 0.0862745, 1)
 layout_mode = 0
-offset_left = -386.0
-offset_right = -228.0
-offset_bottom = 50.0
+offset_right = 211.0
+offset_bottom = 71.0
+
+[node name="NextButton" type="Button" parent="TradeScreen/play_stop/NextButtonControl"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 187.0
+offset_bottom = 60.0
+scale = Vector2(1.1, 1.1)
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_atjdc")
-theme_override_styles/hover = SubResource("StyleBoxTexture_5pgvg")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_mrxrp")
+theme_override_colors/font_color = Color(0.835294, 0.94902, 0.839216, 0.67451)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_ee6p2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a5c6e")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qybgt")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qjq3p")
+text = "NEXT"
+
+[node name="NextButtonShine" type="Panel" parent="TradeScreen/play_stop/NextButtonControl/NextButton"]
+modulate = Color(0, 0.917647, 0.447059, 0.164706)
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 182.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pi14i")
 
 [node name="EndTurnButtons" type="Control" parent="TradeScreen/play_stop"]
 visible = false
@@ -6382,9 +7570,9 @@ text = "FIND NEW TARGET 1/1"
 [node name="LogContainer" type="VBoxContainer" parent="TradeScreen/ChartPanel"]
 custom_minimum_size = Vector2(400, 500)
 layout_mode = 0
-offset_left = 297.0
+offset_left = 170.0
 offset_top = 354.0
-offset_right = 697.0
+offset_right = 930.0
 offset_bottom = 854.0
 mouse_filter = 2
 theme_override_constants/separation = 5
@@ -6493,7 +7681,6 @@ mouse_filter = 2
 texture = ExtResource("53_3cyat")
 
 [node name="LevelUpButton" type="Button" parent="TradeScreen/LevelUp"]
-visible = false
 material = ExtResource("28_nrjhp")
 layout_mode = 0
 offset_left = 199.0
@@ -6693,6 +7880,7 @@ offset_left = 978.0
 offset_top = 368.0
 offset_right = 1190.0
 offset_bottom = 678.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8e6lg")
 
 [node name="TradeAssetFrame2" type="TextureRect" parent="TradeScreen/TradeAsset"]
@@ -7402,6 +8590,7 @@ offset_left = 99.0
 offset_top = 656.0
 offset_right = 1079.0
 offset_bottom = 736.0
+mouse_filter = 2
 theme_override_constants/separation = 100
 
 [node name="QueuedSkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
@@ -7570,7 +8759,6 @@ bbcode_enabled = true
 text = "[right]ADVISOR SLOTS:  0/5"
 
 [node name="AllCardsButton" type="Button" parent="TradeScreen/MySkills"]
-self_modulate = Color(0.0392157, 1, 1, 1)
 layout_mode = 0
 offset_left = 984.0
 offset_top = 612.0
@@ -7578,6 +8766,11 @@ offset_right = 1191.0
 offset_bottom = 653.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.816584, 1, 0.834583, 0.823529)
+theme_override_styles/normal = SubResource("StyleBoxTexture_0s062")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h3o21")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_25iwi")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ugwy1")
 text = "VIEW DECK"
 
 [node name="AllCardsDisplay" type="ColorRect" parent="TradeScreen/MySkills/AllCardsButton"]
@@ -7610,7 +8803,11 @@ offset_right = 1191.0
 offset_bottom = 653.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.239216, 0.670588, 0.917647, 1)
+theme_override_colors/font_color = Color(0.494118, 0.788235, 0.980392, 0.780392)
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxrwp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_af13e")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ixvju")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_vti64")
 text = "REMAINING"
 
 [node name="DiscardCardsButton" type="Button" parent="TradeScreen/MySkills"]
@@ -7622,7 +8819,11 @@ offset_right = 1191.0
 offset_bottom = 653.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.667304, 0.0278039, 0.027734, 1)
+theme_override_colors/font_color = Color(1, 0.682353, 0.631373, 0.717647)
+theme_override_styles/normal = SubResource("StyleBoxTexture_c7g88")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q20ig")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e7vb4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qquwr")
 text = "DISCARDED"
 
 [node name="DiscardDisplay" type="ColorRect" parent="TradeScreen/MySkills/DiscardCardsButton"]
@@ -7648,25 +8849,33 @@ texture = SubResource("PlaceholderTexture2D_18w3n")
 
 [node name="ViewDeckPrevButton" type="Button" parent="TradeScreen/MySkills"]
 layout_mode = 0
-offset_left = 983.0
-offset_top = 611.0
-offset_right = 1004.0
-offset_bottom = 654.0
+offset_left = 987.0
+offset_top = 616.0
+offset_right = 1015.0
+offset_bottom = 648.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.239216, 0.670588, 0.917647, 1)
-text = "<<"
+theme_override_colors/font_color = Color(1, 1, 1, 0.568627)
+theme_override_styles/normal = SubResource("StyleBoxTexture_hljho")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j4t5y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k4vea")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_77wvt")
+text = "<"
 
 [node name="ViewDeckNextButton" type="Button" parent="TradeScreen/MySkills"]
 layout_mode = 0
-offset_left = 1162.0
-offset_top = 612.0
-offset_right = 1191.0
-offset_bottom = 653.0
+offset_left = 1159.0
+offset_top = 616.0
+offset_right = 1188.0
+offset_bottom = 648.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
-theme_override_colors/font_color = Color(0.239216, 0.670588, 0.917647, 1)
-text = ">>"
+theme_override_colors/font_color = Color(1, 1, 1, 0.568627)
+theme_override_styles/normal = SubResource("StyleBoxTexture_3bskr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_txqfo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ijpk0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0p6hk")
+text = ">"
 
 [node name="CardModes" type="Control" parent="TradeScreen/MySkills"]
 anchors_preset = 0
@@ -7677,7 +8886,6 @@ offset_bottom = 653.0
 mouse_filter = 2
 
 [node name="move_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-self_modulate = Color(0.0392157, 1, 1, 1)
 layout_mode = 0
 offset_left = -1.0
 offset_top = 2.0
@@ -7685,11 +8893,23 @@ offset_right = 105.0
 offset_bottom = 40.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_iw8w1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ka5ls")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_exasq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fuawg")
 disabled = true
 text = "MOVE"
 
+[node name="MoveModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/move_mode_button"]
+visible = false
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 106.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.47451, 0.780392, 0.980392, 1)
+
 [node name="remove_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-self_modulate = Color(1, 0.356863, 0.231373, 1)
 layout_mode = 0
 offset_left = 113.0
 offset_top = 2.0
@@ -7697,8 +8917,21 @@ offset_right = 219.0
 offset_bottom = 40.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_arbvb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g16uk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jxpvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_icmil")
 disabled = true
 text = "DISCARD"
+
+[node name="DiscardModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/remove_mode_button"]
+visible = false
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 106.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(1, 0.721569, 0.678431, 1)
 
 [node name="ModifyCostText" type="RichTextLabel" parent="TradeScreen/MySkills/CardModes"]
 layout_mode = 0
@@ -7782,6 +9015,7 @@ texture = ExtResource("26_c0egn")
 expand_mode = 1
 
 [node name="ButtonControls" type="Control" parent="TradeScreen/MySkills"]
+visible = false
 anchors_preset = 0
 offset_left = 1183.0
 offset_top = 622.0
@@ -7789,7 +9023,62 @@ offset_right = 1223.0
 offset_bottom = 662.0
 mouse_filter = 2
 
+[node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
+modulate = Color(0.47451, 0.47451, 0.47451, 1)
+layout_mode = 0
+offset_left = -200.0
+offset_top = 40.0
+offset_right = -100.0
+offset_bottom = 116.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3ycit")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cp5c2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wxy6b")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_hlqx8")
+disabled = true
+
+[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 42.0
+offset_right = 46.0
+offset_bottom = 82.0
+mouse_filter = 2
+
+[node name="DealRemainingFrame" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton/Control" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.12681, 0.465014, 0.183694, 1)
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 29.0
+
+[node name="DealButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
+layout_mode = 0
+offset_top = 9.0
+offset_right = 100.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.659201, 0.996774, 0.681467, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]TRADE"
+
+[node name="RemainingSellsText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 48.0
+offset_right = 94.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.23516, 0.926832, 0.368269, 1)
+theme_override_fonts/normal_font = ExtResource("138_6fu47")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[center]+0 TOKEN"
+
 [node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
 anchors_preset = 0
 offset_left = -200.0
 offset_top = 40.0
@@ -7803,60 +9092,22 @@ layout_mode = 0
 offset_right = 100.0
 offset_bottom = 76.0
 
-[node name="DealButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/Control/DealFrame"]
+[node name="SkipRoundButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
+modulate = Color(0.443137, 0.443137, 0.443137, 1)
 layout_mode = 0
-offset_top = 9.0
-offset_right = 100.0
-offset_bottom = 56.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.659201, 0.996774, 0.681467, 1)
-theme_override_font_sizes/normal_font_size = 32
-bbcode_enabled = true
-text = "[center]TRADE"
-
-[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/Control/DealFrame"]
-anchors_preset = 0
-offset_left = 6.0
-offset_top = 42.0
-offset_right = 46.0
-offset_bottom = 82.0
-mouse_filter = 2
-
-[node name="DealRemainingFrame" parent="TradeScreen/MySkills/ButtonControls/Control/DealFrame/Control" instance=ExtResource("149_ydcmc")]
-self_modulate = Color(0.12681, 0.465014, 0.183694, 1)
-layout_mode = 0
-offset_right = 88.0
-offset_bottom = 29.0
-
-[node name="RemainingSellsText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/Control/DealFrame/Control/DealRemainingFrame"]
-layout_mode = 0
-offset_top = 6.0
-offset_right = 88.0
-offset_bottom = 46.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.23516, 0.926832, 0.368269, 1)
-theme_override_font_sizes/normal_font_size = 18
-bbcode_enabled = true
-text = "[center]+0 TOKEN"
-
-[node name="Control2" type="Control" parent="TradeScreen/MySkills/ButtonControls"]
-layout_mode = 3
-anchors_preset = 0
 offset_left = -92.0
 offset_top = 40.0
-offset_right = -52.0
-offset_bottom = 80.0
-mouse_filter = 2
+offset_right = 8.0
+offset_bottom = 116.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_rntve")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xmchu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6yq5q")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fur13")
+disabled = true
 
-[node name="DiscardFrame" parent="TradeScreen/MySkills/ButtonControls/Control2" instance=ExtResource("149_ydcmc")]
-self_modulate = Color(0.541176, 0.160784, 0.160784, 1)
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 76.0
-
-[node name="DiscardButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame"]
+[node name="DiscardButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton"]
 layout_mode = 0
 offset_left = -26.0
 offset_top = 9.0
@@ -7869,7 +9120,7 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[center]SKIP"
 
-[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame"]
+[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton"]
 anchors_preset = 0
 offset_left = 6.0
 offset_top = 43.0
@@ -7877,13 +9128,13 @@ offset_right = 46.0
 offset_bottom = 83.0
 mouse_filter = 2
 
-[node name="DiscardRemainingFrame" parent="TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame/Control" instance=ExtResource("149_ydcmc")]
+[node name="DiscardRemainingFrame" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton/Control" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0.488742, 0.142571, 0.142752, 1)
 layout_mode = 0
 offset_right = 88.0
 offset_bottom = 28.0
 
-[node name="RemainingDiscardtext" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame/Control/DiscardRemainingFrame"]
+[node name="RemainingDiscardtext" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton/Control/DiscardRemainingFrame"]
 layout_mode = 0
 offset_top = 7.0
 offset_right = 88.0
@@ -7891,19 +9142,27 @@ offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
-theme_override_font_sizes/normal_font_size = 15
+theme_override_fonts/normal_font = ExtResource("138_6fu47")
+theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
 text = "[center]+10 TOKENS"
 
-[node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills"]
-modulate = Color(1, 1, 1, 0.313726)
+[node name="Control2" type="Control" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -92.0
+offset_top = 40.0
+offset_right = -52.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="DiscardFrame" parent="TradeScreen/MySkills/ButtonControls/Control2" instance=ExtResource("149_ydcmc")]
+visible = false
+self_modulate = Color(0.541176, 0.160784, 0.160784, 1)
 layout_mode = 0
-offset_left = 983.0
-offset_top = 662.0
-offset_right = 1083.0
-offset_bottom = 738.0
-focus_mode = 0
-disabled = true
+offset_right = 100.0
+offset_bottom = 76.0
 
 [node name="SellQueuedButton" type="Button" parent="TradeScreen/MySkills"]
 visible = false
@@ -7914,17 +9173,6 @@ offset_top = 662.0
 offset_right = 1083.0
 offset_bottom = 738.0
 focus_mode = 0
-
-[node name="SkipRoundButton" type="Button" parent="TradeScreen/MySkills"]
-modulate = Color(1, 1, 1, 0.313726)
-layout_mode = 0
-offset_left = 1091.0
-offset_top = 662.0
-offset_right = 1191.0
-offset_bottom = 738.0
-focus_mode = 0
-theme = ExtResource("15_n4605")
-disabled = true
 
 [node name="DiscardQueuedButton" type="Button" parent="TradeScreen/MySkills"]
 visible = false
@@ -8993,6 +10241,70 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 60
 text = ""
 
+[node name="ReworkCalendar" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 980.0
+offset_top = 78.0
+offset_right = 1020.0
+offset_bottom = 118.0
+
+[node name="Control2" type="Control" parent="TradeScreen/ReworkCalendar"]
+anchors_preset = 0
+offset_left = -440.0
+offset_top = 605.0
+offset_right = -400.0
+offset_bottom = 645.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="TradeScreen/ReworkCalendar/Control2" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0, 0, 0, 0.152941)
+layout_mode = 0
+offset_right = 226.0
+offset_bottom = 51.0
+
+[node name="DayText" type="RichTextLabel" parent="TradeScreen/ReworkCalendar"]
+clip_contents = false
+layout_mode = 0
+offset_left = -428.0
+offset_top = 607.0
+offset_right = -229.0
+offset_bottom = 676.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 0.768627)
+theme_override_font_sizes/normal_font_size = 52
+bbcode_enabled = true
+text = "MON"
+
+[node name="DayText3" type="RichTextLabel" parent="TradeScreen/ReworkCalendar"]
+clip_contents = false
+layout_mode = 0
+offset_left = -587.0
+offset_top = 611.0
+offset_right = -230.0
+offset_bottom = 654.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 0.768627)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[right]DAY 1/40"
+
+[node name="DayText4" type="RichTextLabel" parent="TradeScreen/ReworkCalendar"]
+clip_contents = false
+layout_mode = 0
+offset_left = -587.0
+offset_top = 631.0
+offset_right = -230.0
+offset_bottom = 674.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 0.768627)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[right]WEEK 1/8"
+
 [node name="TodayStatus" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
@@ -9059,50 +10371,6 @@ theme_override_colors/default_color = Color(1, 0.67, 0.758, 0.768627)
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "TODAY IS"
-
-[node name="DayText" type="RichTextLabel" parent="TradeScreen/TodayStatus/day_infos"]
-clip_contents = false
-layout_mode = 0
-offset_left = -864.0
-offset_top = 237.0
-offset_right = -649.0
-offset_bottom = 280.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 0.768627)
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "MONDAY"
-
-[node name="DayText3" type="RichTextLabel" parent="TradeScreen/TodayStatus/day_infos"]
-clip_contents = false
-layout_mode = 0
-offset_left = -448.0
-offset_top = 237.0
-offset_right = -91.0
-offset_bottom = 280.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 0.768627)
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "[right]1/30 TIL PROMOTION"
-
-[node name="DayText4" type="RichTextLabel" parent="TradeScreen/TodayStatus/day_infos"]
-visible = false
-modulate = Color(0.0117647, 1, 0.396078, 0.768627)
-clip_contents = false
-layout_mode = 0
-offset_left = -727.0
-offset_top = 234.0
-offset_right = -370.0
-offset_bottom = 277.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-theme_override_colors/default_color = Color(1, 0.933333, 0.905882, 0.768627)
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "[left]9:00 AM"
 
 [node name="PassiveCountText" type="RichTextLabel" parent="TradeScreen/TodayStatus"]
 visible = false
@@ -9493,7 +10761,7 @@ script = ExtResource("158_xmidl")
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="TradeScreen/Tutorial/TutoBody/TutoPortrait"]
 z_as_relative = false
-position = Vector2(48, 46)
+position = Vector2(82, 80)
 amount = 5
 lifetime = 0.5
 randomness = 1.0
@@ -9511,10 +10779,10 @@ color_ramp = SubResource("Gradient_o1qu8")
 [node name="Arrow" type="Control" parent="TradeScreen/Tutorial"]
 visible = false
 anchors_preset = 0
-offset_left = 716.0
-offset_top = 395.0
-offset_right = 756.0
-offset_bottom = 435.0
+offset_left = 727.0
+offset_top = 593.0
+offset_right = 767.0
+offset_bottom = 633.0
 mouse_filter = 2
 
 [node name="ArrowTexture" type="TextureRect" parent="TradeScreen/Tutorial/Arrow"]
@@ -10937,10 +12205,10 @@ one_shot = true
 [connection signal="mouse_entered" from="TradeScreen/play_stop/PlayStop/PlaySpeed2" to="hoverScript" method="_on_play_speed_2_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/play_stop/PlayStop/PlaySpeed2" to="." method="_on_play_speed_2_pressed"]
 [connection signal="pressed" from="TradeScreen/play_stop/NextPhaseButton" to="." method="_on_next_phase_button_pressed"]
-[connection signal="pressed" from="TradeScreen/play_stop/StartDayButton" to="." method="_on_start_day_button_pressed"]
+[connection signal="pressed" from="TradeScreen/play_stop/StartButtonContro/StartDayButton" to="." method="_on_start_day_button_pressed"]
 [connection signal="pressed" from="TradeScreen/play_stop/EndDayButton" to="." method="_on_end_day_button_pressed"]
 [connection signal="pressed" from="TradeScreen/play_stop/PayDebt" to="." method="_on_pay_debt_pressed"]
-[connection signal="pressed" from="TradeScreen/play_stop/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="TradeScreen/play_stop/NextButtonControl/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/BuyButton" to="hoverScript" method="_on_buy_button_mouse_entered"]
 [connection signal="pressed" from="TradeScreen/ChartPanel/Order/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/ChartPanel/Order/SellButton" to="hoverScript" method="_on_sell_button_mouse_entered"]
@@ -10990,9 +12258,9 @@ one_shot = true
 [connection signal="pressed" from="TradeScreen/MySkills/ViewDeckNextButton" to="." method="_on_view_deck_next_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/CardModes/move_mode_button" to="." method="_on_move_mode_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/CardModes/remove_mode_button" to="." method="_on_remove_mode_button_pressed"]
-[connection signal="pressed" from="TradeScreen/MySkills/BuyQueuedButton" to="." method="_on_buy_queued_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/SkipRoundButton" to="." method="_on_skip_round_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/SellQueuedButton" to="." method="_on_sell_queued_button_pressed"]
-[connection signal="pressed" from="TradeScreen/MySkills/SkipRoundButton" to="." method="_on_skip_round_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/DiscardQueuedButton" to="." method="_on_discard_queued_button_pressed"]
 [connection signal="pressed" from="TradeScreen/DebtScreen/DebtProceed" to="." method="_on_debt_proceed_pressed"]
 [connection signal="pressed" from="TradeScreen/DebtScreen/DebtProceedCenter" to="." method="_on_debt_proceed_pressed"]

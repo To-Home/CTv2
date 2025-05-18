@@ -32,9 +32,11 @@ func sort_grid():
 		for y in index:
 			var compare_to = h_box_cards.get_child(index - index2)
 			
-			if target.myindex < compare_to.myindex:
+			if target.id[0] < compare_to.id[0]:
 				rearrange_target = index - index2
-			
+			elif target.id[0] == compare_to.id[0]:
+				if target.myindex < compare_to.myindex:
+					rearrange_target = index - index2
 			index2 += 1
 
 			
@@ -53,13 +55,23 @@ func sort_grid():
 			target.visible = false
 		index += 1
 	
+	var temp: float = h_box_cards.get_child_count()
+	page_num_text.text = "[center]" + str(current_page) + "/" + str(ceil(temp/20))
+	
+	if h_box_cards.get_child_count() > current_page * 20:
+		next_page_button.disabled = false
+	else:
+		next_page_button.disabled = true
+	
 #	main_screen.all_cards_button.disabled = false
 #	main_screen.remaining_cards_button.disabled = false
 #	main_screen.discard_cards_button.disabled = false
 #
 func setup_remain():
-	main_screen.disable_all_skill()
-	
+	#main_screen.disable_all_skill()
+	main_screen.hand_mode_norm = true
+	main_screen.move_mode_button.disabled = true
+	main_screen.remove_mode_button.disabled = true
 	var index = 0
 
 	
@@ -126,8 +138,13 @@ func setup_remain():
 		deck_info.visible = true
 
 func setup_discard():
-	main_screen.disable_all_skill()
+	#main_screen.disable_all_skill()
 	
+	
+	main_screen.hand_mode_norm = true
+	main_screen.move_mode_button.disabled = true
+	main_screen.remove_mode_button.disabled = true
+
 	var index = 0
 	deck_name.text = "DISCARDED"
 	
@@ -192,8 +209,12 @@ func setup_discard():
 		deck_info.visible = true
 
 func setup_deck():
-	main_screen.disable_all_skill()
+	#main_screen.disable_all_skill()
 	
+	
+	main_screen.hand_mode_norm = true
+	main_screen.move_mode_button.disabled = true
+	main_screen.remove_mode_button.disabled = true
 	
 	var index = 0
 	deck_name.text = "FULL DECK"
@@ -273,7 +294,10 @@ func setup_deck():
 
 
 func _on_tree_exited():
-	main_screen.enable_all_skill()
+	#main_screen.enable_all_skill()
+	main_screen.hand_mode_norm = false
+	main_screen.move_mode_button.disabled = false
+	main_screen.remove_mode_button.disabled = false
 
 @onready var color_rect = $ColorRect
 @onready var deck_display_frame = $DeckDisplayFrame
@@ -396,8 +420,24 @@ func _on_close_button_pressed():
 var current_page = 1:
 	set(value):
 		current_page = value
-		page_num_text.text = "[center]" + str(current_page)
 		
+		var temp: float = h_box_cards.get_child_count()
+		page_num_text.text = "[center]" + str(current_page) + "/" + str(ceil(temp/20))
+		
+		if value >= 2:
+			prev_page_button.disabled = false
+		else:
+			prev_page_button.disabled = true
+		
+		if h_box_cards.get_child_count() > current_page * 20:
+			next_page_button.disabled = false
+		else:
+			next_page_button.disabled = true
+
+@onready var prev_page_button = $DeckDisplayFrame/Control/PrevPageButton
+@onready var next_page_button = $DeckDisplayFrame/Control/NextPageButton
+
+
 @onready var page_num_text = $DeckDisplayFrame/Control/PageNumText
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://crh2bqmjqss4q"]
+[gd_scene load_steps=23 format=3 uid="uid://crh2bqmjqss4q"]
 
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
@@ -17,6 +17,15 @@ texture = ExtResource("7_e5foq")
 texture = ExtResource("8_uo40h")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ong5b"]
+texture = ExtResource("9_nmgf8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_snq7b"]
+texture = ExtResource("7_e5foq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v5272"]
+texture = ExtResource("8_uo40h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mkx1"]
 texture = ExtResource("9_nmgf8")
 
 [sub_resource type="ImageTexture" id="ImageTexture_y0wtu"]
@@ -396,6 +405,7 @@ bbcode_enabled = true
 text = "SCREENSHAKE"
 
 [node name="GlowEffect" type="Control" parent="Display"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 298.0
@@ -430,6 +440,40 @@ theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "SCREEN GLOW"
+
+[node name="GameSpeed" type="Control" parent="Display"]
+anchors_preset = 0
+offset_left = 297.0
+offset_top = 103.0
+offset_right = 337.0
+offset_bottom = 143.0
+
+[node name="GameSpeedButton" type="Button" parent="Display/GameSpeed"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 234.0
+offset_top = 143.0
+offset_right = 250.0
+offset_bottom = 159.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/GameSpeed"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 144.0
+offset_right = 187.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "2X GAME SPEED"
 
 [node name="MasterSlider" type="HSlider" parent="."]
 layout_mode = 0
@@ -481,6 +525,7 @@ value = 22.0
 [connection signal="pressed" from="Display/CrtEffect/CrtButton" to="." method="_on_crt_button_pressed"]
 [connection signal="pressed" from="Display/FovEffect/FovButton" to="." method="_on_fov_button_pressed"]
 [connection signal="pressed" from="Display/GlowEffect/GlowButton" to="." method="_on_glow_button_pressed"]
+[connection signal="pressed" from="Display/GameSpeed/GameSpeedButton" to="." method="_on_game_speed_button_pressed"]
 [connection signal="drag_ended" from="MasterSlider" to="." method="_on_master_slider_drag_ended"]
 [connection signal="value_changed" from="MasterSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="drag_ended" from="SfxSlider" to="." method="_on_sfx_slider_drag_ended"]

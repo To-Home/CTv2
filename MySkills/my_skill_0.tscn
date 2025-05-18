@@ -8,8 +8,8 @@
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_ehf5i"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
-[ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="8_aok5r"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
+[ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
 [ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_ck00j"]
 [ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_bhmly"]
 [ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
@@ -168,8 +168,13 @@ stream = ExtResource("3_58g8a")
 bus = &"sfx"
 
 [node name="blip" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_aok5r")
+stream = ExtResource("8_yvvqa")
 bus = &"sfx"
+
+[node name="DeletedAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="CantMoveAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_58g8a")
 
 [node name="CooldownProgressBar" type="ProgressBar" parent="."]
 visible = false

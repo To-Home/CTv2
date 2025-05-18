@@ -76,6 +76,58 @@ func set_arrow_pos(arrow_pos: Vector2):
 
 func trigger_next_tutorial():
 	if mainscreen.tuto_current_step == 1:
+		
+		#TUTORIAL COMPLETE
+		if FileAccess.file_exists("user://savegame0.save") == false:
+			#var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+			#global_save_data.tutorial_complete = true
+			
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			
+			var global_save_data = global_save.new()
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)	
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+			
+			
+			
+			var testsavedata = {
+			"tutorial_complete": true,
+			"game_count": global_save_data.game_count,
+			"win_rate": global_save_data.win_rate,
+			"lose_count": global_save_data.lose_count,
+			"win_count": global_save_data.win_count,
+			}
+			
+			var jsonstring = JSON.stringify(testsavedata)
+	
+			save_file.store_line(jsonstring)
+			
+			save_file.close()
+		
+		else:
+#			var global_save_data = global_save.new()
+#			global_save_data.tutorial_complete = true
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+			var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+			
+		
+			parsed_save["tutorial_complete"] = true
+		
+			var jsonstring = JSON.stringify(parsed_save)
+
+
+			global_save_data.store_line(jsonstring)
+		
+			global_save_data.close()
+		
+		SaveNum.tutorial_enabled = false	
+				
 		tween_position()
 		
 		
@@ -227,8 +279,9 @@ func trigger_next_tutorial():
 		unhighlight_nodes()
 		highlight_node(mainscreen.day_text)
 		highlight_node(mainscreen.day_text_3)
+		highlight_node(mainscreen.day_text_4)
 		
-		set_arrow_pos(Vector2(813,206))
+		set_arrow_pos(Vector2(727,593))
 		
 		resize_tuto_text()
 		
@@ -266,7 +319,7 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.start_day_button)
 		#highlight_node(mainscreen.day_text_3)
 		
-		set_arrow_pos(Vector2(674,580))
+		set_arrow_pos(Vector2(1102,490))
 		
 		resize_tuto_text()
 		
@@ -286,6 +339,7 @@ func trigger_next_tutorial():
 		#mainscreen.tuto_next.visible = true
 		
 		mainscreen.start_day_button.disabled = false
+		mainscreen.start_day_button_shine.visible = true
 		
 	
 	elif mainscreen.tuto_current_step == 7:
@@ -411,7 +465,8 @@ func trigger_next_tutorial():
 		unhighlight_nodes()
 		highlight_node(mainscreen.button_controls)
 		
-		
+		mainscreen.buy_queued_button.disabled = true
+		mainscreen.skip_round_button.disabled = true
 		
 		set_arrow_pos(Vector2(1100,476))
 		
@@ -475,7 +530,7 @@ func trigger_next_tutorial():
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
-		#highlight_node(mainscreen.button_controls)
+		highlight_node(mainscreen.button_controls)
 		highlight_node(mainscreen.all_skills_box)
 		
 		set_arrow_pos(Vector2(1048,476))
@@ -616,6 +671,9 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.my_skills)
 		#highlight_node(mainscreen.all_skills_box)
 		
+		mainscreen.buy_queued_button.disabled = false
+		mainscreen.skip_round_button.disabled = false
+		
 		set_arrow_pos(Vector2(1050,480))
 		
 		resize_tuto_text()
@@ -686,10 +744,11 @@ func trigger_next_tutorial():
 		unhighlight_nodes()
 		highlight_node(mainscreen.next_button)
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
-		set_arrow_pos(Vector2(674,598))
+		set_arrow_pos(Vector2(1102,501))
 		
 		resize_tuto_text()
 		
@@ -725,6 +784,7 @@ func trigger_next_tutorial():
 		unhighlight_nodes()
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
@@ -804,6 +864,7 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.day_end_holder)
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 
 		#highlight_node(mainscreen.all_skills_box)
 		
@@ -840,6 +901,7 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.day_end_holder)
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
@@ -881,6 +943,8 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.day_end_holder)
 		
 		mainscreen.end_day_shop.buy_perk_button.disabled = false
+		mainscreen.end_day_shop.buy_perk_button.modulate = Color(1, 1, 1, 1)
+		
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
@@ -911,7 +975,7 @@ func trigger_next_tutorial():
 		arrow_texture.rotation_degrees = 90
 		arrow.visible = false
 		
-		tween_position(Vector2(844,372))
+		tween_position(Vector2(70,325))
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
@@ -924,6 +988,7 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.start_day_button)
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
@@ -966,6 +1031,7 @@ func trigger_next_tutorial():
 
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 	
 		
@@ -1111,6 +1177,7 @@ func trigger_next_tutorial():
 
 		
 		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
 		
 	
 		arrow.visible = false
@@ -1288,381 +1355,20 @@ func trigger_next_tutorial():
 		
 		
 		#TUTORIAL COMPLETE
-		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-			global_save_data.tutorial_complete = true
-			
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
-			
-		else:
-			var global_save_data = global_save.new()
-			global_save_data.tutorial_complete = true
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
-		
+		#ran this script at start
+#		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
+#			var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#			global_save_data.tutorial_complete = true
+#
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+#		else:
+#			var global_save_data = global_save.new()
+#			global_save_data.tutorial_complete = true
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
 				
 		
 	
 	
 	
-	
-	
-	
-#	elif mainscreen.tuto_current_step == 18:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#		#mainscreen.mouse_blocker.visible = true
-#
-#		tween_position(Vector2(903,286))
-#		await tween_position_finished
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "IN AFTERMARKET, YOU CAN CHOOSE TO EITHER FIND NEW CARDS, OR VISIT THE SHOP."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.day_end_holder)
-#
-#
-#
-#		#highlight_node(mainscreen.all_skills_box)
-#
-#		#set_arrow_pos(Vector2(674,598))
-#		arrow.visible = false
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 19:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#		#mainscreen.mouse_blocker.visible = false
-#		mainscreen.end_day_shop.new_cards_button.disabled = false
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "AS WE ARE CURRENTLY SHORT ON TOKENS, LET'S LOOK FOR SOME CARDS."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.day_end_holder)
-#
-#
-#
-#		#highlight_node(mainscreen.all_skills_box)
-#
-#		set_arrow_pos(Vector2(300,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		#mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 20:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#		arrow.visible = false
-#
-#		await get_tree().create_timer(0.2).timeout
-#		self.visible = true
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "YOU MUST ALWAYS PICK TWO CARDS IN THIS SCREEN: ONE CARD THAT LIFTS THE PRICE, AND THE OTHER THAT LOWERS IT."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.day_end_holder)
-#
-#
-#
-#		#highlight_node(mainscreen.all_skills_box)
-#
-#		#set_arrow_pos(Vector2(349,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 21:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#		arrow.visible = false
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "MAKE YOUR CHOICE, PRESS CONFIRM, AND LET'S MOVE ON TO THE NEXT DAY."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.day_end_holder)
-#		highlight_node(mainscreen.start_day_button)
-#
-#		#mainscreen.end_day_shop.confirm_button.disabled = false
-#		mainscreen.end_day_shop.reroll_shop_button.disabled = false
-#		#highlight_node(mainscreen.all_skills_box)
-#
-#		#set_arrow_pos(Vector2(349,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		#mainscreen.tuto_next.visible = true
-#
-#
-#
-#	elif mainscreen.tuto_current_step == 22:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#		tween_position()
-#		await tween_position_finished
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "ONE LAST THING TO KNOW ABOUT THE CARDS ARE COMBOS."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#
-#
-#		#set_arrow_pos(Vector2(349,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 23:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "PLACING THREE OR MORE CARDS OF THE SAME TYPE NEXT TO EACH OTHER, WILL CREATE A COMBO."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.all_skills_box)
-#
-#
-#		#set_arrow_pos(Vector2(349,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 24:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "COMBOS WILL RETRIGGER ALL CARDS INSIDE THAT COMBO."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.all_skills_box)
-#
-#
-#		#set_arrow_pos(Vector2(349,96))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#
-#	elif mainscreen.tuto_current_step == 25:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "CARDS THAT MAKE A COMBO WILL SHINE WHEN YOU HOVER YOUR MOUSE OVER IT."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.all_skills_box)
-#
-#
-#		set_arrow_pos(Vector2(238,482))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 26:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "OK, NOW I'LL LEAVE YOU TO GO THROUGH THE DAY ON YOUR OWN."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		highlight_node(mainscreen.all_skills_box)
-#
-#
-#		set_arrow_pos(Vector2(238,482))
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		mainscreen.tuto_next.visible = true
-#
-#
-#	elif mainscreen.tuto_current_step == 27:
-#		#SETUP TEXT + HIGHLIGHTS
-#		#mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#
-#		mainscreen.tuto_desc_text.text = ""
-#		mainscreen.tuto_desc_text.text = "OK, NOW I'LL LEAVE YOU TO GO THROUGH THE DAY ON YOUR OWN."
-#
-#		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
-#
-#		unhighlight_nodes()
-#		#highlight_node(mainscreen.all_skills_box)
-#
-#
-#		#set_arrow_pos(Vector2(238,482))
-#
-#		self.visible = false
-#
-#		resize_tuto_text()
-#
-#		mainscreen.tuto_desc_text.visible_ratio = 0
-#
-#
-#		#DISPLAY TEXT
-#		mainscreen.new_message.play()
-#		var desc_tween = mainscreen.tuto_desc_text.create_tween()
-#		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
-#
-#		await get_tree().create_timer(0.4).timeout
-#		mainscreen.new_message.stop()
-#
-#		#mainscreen.tuto_next.visible = true
-#
-#
-#
-#
-#
-#

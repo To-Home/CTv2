@@ -34,6 +34,8 @@ var base_daily = 3
 
 func _ready():
 	
+	interest.text = "INTEREST (MAX " + str(mainscreen.max_token_interest) + "):"
+	
 	if mainscreen.today_rework_day%5 != 0:
 		animation_player.play("ready5")
 	else:
@@ -41,6 +43,9 @@ func _ready():
 		
 		if mainscreen.balance - mainscreen.week_due_debt > 0:
 			var percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			if percent >= 1000:
+				percent = 999
+				
 			overachieve_bonus.text = "OVERACHIEVEMENT BONUS (+" + str(percent) + "%):"
 			if snappedi(percent/10,1) < 2:
 				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKEN"
@@ -70,7 +75,7 @@ func _ready():
 	if fin_bonus > 0:
 		mainscreen.target_beaten_100.emit()
 	
-	interest.text = "INTEREST (MAX " + str(mainscreen.max_token_interest) + "):"
+	
 	
 	remaing_bonus.text = "OUTPERFORMED TARGET (+" + str(bonus) + "%)"
 	bonus_tag.text = "[right]+" + str(fin_bonus) + " GOLD"
@@ -115,7 +120,7 @@ func _ready():
 
 	
 func aftermath():
-	mainscreen.shop_loaded = true
+	#mainscreen.shop_loaded = true
 	
 	
 			
@@ -124,10 +129,13 @@ func aftermath():
 	if mainscreen.today_rework_day%5 != 0:
 		mainscreen.today_rework_day += 1
 		
-		mainscreen.next_button.visible = true
+		mainscreen.next_button_control.visible = true
+		
+		mainscreen.button_controls.visible = false
 		
 		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 15:
 			mainscreen.next_button.disabled = true
+			mainscreen.next_button_shine.visible = false
 			await get_tree().create_timer(0.5).timeout
 			
 			mainscreen.tuto_current_step += 1
@@ -135,6 +143,7 @@ func aftermath():
 		
 		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 27:
 			mainscreen.next_button.disabled = true
+			mainscreen.next_button_shine.visible = false
 			await get_tree().create_timer(0.5).timeout
 			
 			mainscreen.tuto_current_step += 1
@@ -159,11 +168,13 @@ func aftermath():
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
 			
+			pass_sfx.play()
 			mainscreen.newday_animation.play("ScreenShake_Green")
 			mainscreen.balance = 1000
 			
 			mainscreen.today_rework_day += 1
-			mainscreen.next_button.visible = true
+			mainscreen.next_button_control.visible = true
+			mainscreen.button_controls.visible = false
 			
 			
 			
@@ -192,7 +203,9 @@ func aftermath():
 	
 
 	
-@onready var progress_bar = $Report/DayProgressUI/Control/ProgressBar
+@onready var progress_bar = $Report/DayProgressUI/Control/TextureProgressBar
+
+
 @onready var audio = $Audio
 
 func progressbar_tween():

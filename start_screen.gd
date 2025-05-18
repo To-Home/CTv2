@@ -4,6 +4,8 @@ extends Node2D
 
 @onready var main_buttons = $MainButtons
 @onready var title = $Title
+@onready var title_img = $TitleImg
+
 @onready var select_data = $SelectData
 
 @onready var stats_screen = $StatsScreen
@@ -28,17 +30,55 @@ var real_main = false
 var zoom_level = 1
 func _ready():
 	
+	SaveNum.tutorial_enabled = false
 	
 	var global_save_data : global_save
 	var global_setting_data : global_settings
 	
-	if FileAccess.file_exists("user://savegame0.tres") == false:
+	if FileAccess.file_exists("user://savegame0.save") == false:
 		global_save_data = global_save.new()
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 	
-	if FileAccess.file_exists("user://settings.tres") == false:
-		global_setting_data = global_settings.new()
-		ResourceSaver.save(global_setting_data, "user://settings.tres")
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		var testsavedata = {
+			"tutorial_complete": global_save_data.tutorial_complete,
+			"game_count": global_save_data.game_count,
+			"win_rate": global_save_data.win_rate,
+			"lose_count": global_save_data.lose_count,
+			"win_count": global_save_data.win_count,
+			}
+			
+		var jsonstring = JSON.stringify(testsavedata)
+	
+		save_file.store_line(jsonstring)
+		save_file.close()
+	
+	if FileAccess.file_exists("user://settings.save") == false:
+		var data = global_settings.new()
+		var save_file = FileAccess.open("user://settings.save", FileAccess.WRITE)	
+		var settingsavedata = {
+			"master_vol" : data.master_vol,
+			"sfx_vol" : data.sfx_vol,
+			"bgm_vol" : data.bgm_vol,
+			"fullscreen" : data.fullscreen,
+			"filter" : data.filter,
+			"fov" : data.fov,
+			"resizable_window" : data.resizable_window,
+			"glow" : data.glow,
+			"mouse_move" : data.mouse_move,
+			"screenshake" : data.screenshake,
+			"game_speed" : data.game_speed,
+			}
+		
+		var jsonstring = JSON.stringify(settingsavedata)
+		
+		save_file.store_line(jsonstring)
+		#global_setting_data = global_settings.new()
+		#ResourceSaver.save(global_setting_data, "user://settings.tres")
 	
 	setup_settings()
 	
@@ -88,6 +128,7 @@ func _on_play_button_pressed():
 	click_audio.play()
 	main_buttons.visible = false
 	title.visible = false
+	title_img.visible = false
 	
 	select_data.visible = true
 
@@ -99,6 +140,7 @@ func _on_stats_button_pressed():
 	click_audio.play()
 	main_buttons.visible = false
 	title.visible = false
+	title_img.visible = false
 	
 	update_stats()
 	stats_screen.visible = true
@@ -134,34 +176,57 @@ func save_info_refresh():
 	
 	
 	if FileAccess.file_exists("user://save1/savegame1.tres"):
-		var save_data : SaveLoader = load("user://save1/savegame1.tres") as SaveLoader
+		var save_data : SaveLoader = SafeResourceLoader.load("user://save1/savegame1.tres") as SaveLoader
+	
+	
+	if FileAccess.file_exists("user://save1/savejson1.save"):
+			
+		var savefile = FileAccess.open("user://save1/savejson1.save", FileAccess.READ)
 		
-		if save_data.playtime_min > 9:
-			save_info_1.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+		var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+		if parsed_save["playtime_min"] > 9:
+			save_info_1.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
 		else:
-			save_info_1.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+			save_info_1.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+	
 	else:
 		save_info_1.text = "[right][EMPTY]"
 		
 		
 	if FileAccess.file_exists("user://save2/savegame2.tres"):
-		var save_data : SaveLoader = load("user://save2/savegame2.tres") as SaveLoader
+		var save_data : SaveLoader = SafeResourceLoader.load("user://save2/savegame2.tres") as SaveLoader
 		
-		if save_data.playtime_min > 9:
-			save_info_2.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+		
+	if FileAccess.file_exists("user://save2/savejson2.save"):
+			
+		var savefile = FileAccess.open("user://save2/savejson2.save", FileAccess.READ)
+		
+		var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+		if parsed_save["playtime_min"] > 9:
+			save_info_2.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
 		else:
-			save_info_2.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+			save_info_2.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+	
 	else:
 		save_info_2.text = "[right][EMPTY]"
 		
 		
 	if FileAccess.file_exists("user://save3/savegame3.tres"):
-		var save_data : SaveLoader = load("user://save3/savegame3.tres") as SaveLoader
+		var save_data : SaveLoader = SafeResourceLoader.load("user://save3/savegame3.tres") as SaveLoader
 		
-		if save_data.playtime_min > 9:
-			save_info_3.text = "[right]" + str(save_data.playtime_hr) + ":" + str(save_data.playtime_min) 
+	if FileAccess.file_exists("user://save3/savejson3.save"):
+			
+		var savefile = FileAccess.open("user://save3/savejson3.save", FileAccess.READ)
+		
+		var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+		if parsed_save["playtime_min"] > 9:
+			save_info_3.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
 		else:
-			save_info_3.text = "[right]" + str(save_data.playtime_hr) + ":0" + str(save_data.playtime_min) 
+			save_info_3.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+	
 	else:
 		save_info_3.text = "[right][EMPTY]"
 	
@@ -172,27 +237,34 @@ func _on_save_1_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
+	display_save_info()
+	
+func display_save_info():
 	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
+		var save_data : SaveLoader = SafeResourceLoader.load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
 		
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savejson" + str(SaveNum.save_number) + ".save"):
+			
+		var savefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/savejson" + str(SaveNum.save_number) + ".save", FileAccess.READ)
 		
-		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
+		var parsed_save = JSON.parse_string(savefile.get_as_text())
+	
+		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(parsed_save["portrait_id"]) + ".png")
 		
-		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		if save_data.tutorial_enabled == true:
-			confirm_text_data.text = "[right]ENABLED"
-		else:
-			confirm_text_data.text = "[right]DISABLED"
+		confirm_time_data.text = "[right]" + str(parsed_save["playtime_total"])
+
+		confirm_text_data.text = "[right]" + str(parsed_save["today_rework_day"])
+		confirm_text_data.text += "\n" + str(format_number_big_with_k(parsed_save["tokens"]))
 		
-		if save_data.difficulty == 0:
+		if parsed_save["difficulty"] == 0:
 			confirm_text_data.text += "\n[right]NORMAL"
-		elif save_data.difficulty == 1:
+		elif parsed_save["difficulty"] == 1:
 			confirm_text_data.text += "\n[right]HARD"
-		elif save_data.difficulty == 2:
+		elif parsed_save["difficulty"] == 2:
 			confirm_text_data.text += "\n[right]VERY HARD"
-		elif save_data.difficulty == 3:
+		elif parsed_save["difficulty"] == 3:
 			confirm_text_data.text += "\n[right]NIGHTMARE"
-		elif save_data.difficulty == 4:
+		elif parsed_save["difficulty"] == 4:
 			confirm_text_data.text += "\n[right]IMPOSSIBLE"
 		
 			
@@ -202,13 +274,25 @@ func _on_save_1_pressed():
 		confirm_load.text = "LOAD"
 		confirm_delete.disabled = false
 	else:
-		if FileAccess.file_exists("user://savegame0.tres") == true:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-			if global_save_data.tutorial_complete == false:
+#		if FileAccess.file_exists("user://savegame0.save") == true:
+#			var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#			if global_save_data.tutorial_complete == false:
+#				tutorial_toggle_button.button_pressed = true
+#			else:
+#				tutorial_toggle_button.button_pressed = false
+#
+		if FileAccess.file_exists("user://savegame0.save"):
+	
+			var savefile = FileAccess.open("user://savegame0.save", FileAccess.READ)
+			
+			var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+			if parsed_save["tutorial_complete"] == false:
 				tutorial_toggle_button.button_pressed = true
 			else:
 				tutorial_toggle_button.button_pressed = false
-			
+		
+		
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
@@ -222,45 +306,7 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
-	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
-		
-		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
-		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		if save_data.tutorial_enabled == true:
-			confirm_text_data.text = "[right]ENABLED"
-		else:
-			confirm_text_data.text = "[right]DISABLED"
-		
-		if save_data.difficulty == 0:
-			confirm_text_data.text += "\n[right]NORMAL"
-		elif save_data.difficulty == 1:
-			confirm_text_data.text += "\n[right]HARD"
-		elif save_data.difficulty == 2:
-			confirm_text_data.text += "\n[right]VERY HARD"
-		elif save_data.difficulty == 3:
-			confirm_text_data.text += "\n[right]NIGHTMARE"
-		elif save_data.difficulty == 4:
-			confirm_text_data.text += "\n[right]IMPOSSIBLE"
-		
-		confirm_data.visible = true
-		confirm_no_data.visible = false
-		confirm_load.text = "LOAD"
-		confirm_delete.disabled = false
-	else:
-		
-		if FileAccess.file_exists("user://savegame0.tres") == true:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-			if global_save_data.tutorial_complete == false:
-				tutorial_toggle_button.button_pressed = true
-			else:
-				tutorial_toggle_button.button_pressed = false
-				
-		confirm_text_data.text = "[right]0\n0\n0\n"
-		confirm_data.visible = false
-		confirm_no_data.visible = true
-		confirm_load.text = "NEW GAME"
-		confirm_delete.disabled = true
+	display_save_info()
 
 
 func _on_save_3_pressed():
@@ -269,47 +315,7 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	
-	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
-		var save_data : SaveLoader = load("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") as SaveLoader
-		
-		
-		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(save_data.portrait_id) + ".png")
-		confirm_time_data.text = "[right]" + str(save_data.playtime_total)
-		if save_data.tutorial_enabled == true:
-			confirm_text_data.text = "[right]ENABLED"
-		else:
-			confirm_text_data.text = "[right]DISABLED"
-		
-		if save_data.difficulty == 0:
-			confirm_text_data.text += "\n[right]NORMAL"
-		elif save_data.difficulty == 1:
-			confirm_text_data.text += "\n[right]HARD"
-		elif save_data.difficulty == 2:
-			confirm_text_data.text += "\n[right]VERY HARD"
-		elif save_data.difficulty == 3:
-			confirm_text_data.text += "\n[right]NIGHTMARE"
-		elif save_data.difficulty == 4:
-			confirm_text_data.text += "\n[right]IMPOSSIBLE"
-		
-		confirm_data.visible = true
-		confirm_no_data.visible = false
-		confirm_load.text = "LOAD"
-		confirm_delete.disabled = false
-	else:
-		
-		if FileAccess.file_exists("user://savegame0.tres") == true:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-			if global_save_data.tutorial_complete == false:
-				tutorial_toggle_button.button_pressed = true
-			else:
-				tutorial_toggle_button.button_pressed = false
-				
-				
-		confirm_text_data.text = "[right]0\n0\n0\n"
-		confirm_data.visible = false
-		confirm_no_data.visible = true
-		confirm_load.text = "NEW GAME"
-		confirm_delete.disabled = true
+	display_save_info()
 
 
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
@@ -342,7 +348,7 @@ func update_portrait():
 	
 	if portrait_id == 1:
 		confirm_load.disabled = true
-	elif portrait_id == 0:
+	elif portrait_id == 0 and SaveNum.difficulty == 0:
 		confirm_load.disabled = false
 
 
@@ -358,66 +364,84 @@ func _on_tutorial_toggle_button_toggled(button_pressed):
 func _on_next_difficulty_pressed():
 	if SaveNum.difficulty == 0:
 		SaveNum.difficulty += 1
-		select_difficulty_text.text = "[center]HARD"
-		
+		select_difficulty_text.text = "[center]LOCKED"
+		confirm_load.disabled = true
 		tutorial_toggle_button.button_pressed = false
 		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 1:
-		SaveNum.difficulty += 1
-		select_difficulty_text.text = "[center]VERY HARD"
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 2:
-		SaveNum.difficulty += 1
-		select_difficulty_text.text = "[center]NIGHTMARE"	
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 3:
-		SaveNum.difficulty += 1
-		select_difficulty_text.text = "[center]IMPOSSIBLE"
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
+	
+#	if SaveNum.difficulty == 0:
+#		SaveNum.difficulty += 1
+#		select_difficulty_text.text = "[center]HARD"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 1:
+#		SaveNum.difficulty += 1
+#		select_difficulty_text.text = "[center]VERY HARD"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 2:
+#		SaveNum.difficulty += 1
+#		select_difficulty_text.text = "[center]NIGHTMARE"	
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 3:
+#		SaveNum.difficulty += 1
+#		select_difficulty_text.text = "[center]IMPOSSIBLE"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
 		
 func _on_prev_difficulty_pressed():
-	if SaveNum.difficulty == 4:
-		SaveNum.difficulty -= 1
-		select_difficulty_text.text = "[center]NIGHTMARE"
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 3:
-		SaveNum.difficulty -= 1
-		select_difficulty_text.text = "[center]VERY HARD"
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 2:
-		SaveNum.difficulty -= 1
-		select_difficulty_text.text = "[center]HARD"	
-		
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
-		
-	elif SaveNum.difficulty == 1:
+	
+	if SaveNum.difficulty == 1:
 		SaveNum.difficulty -= 1
 		select_difficulty_text.text = "[center]NORMAL"
-		
+		if portrait_id == 0:
+			confirm_load.disabled = false
 		tutorial_toggle_button.button_pressed = false
 		tutorial_toggle_button.disabled = false
+	
+#	if SaveNum.difficulty == 4:
+#		SaveNum.difficulty -= 1
+#		select_difficulty_text.text = "[center]NIGHTMARE"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 3:
+#		SaveNum.difficulty -= 1
+#		select_difficulty_text.text = "[center]VERY HARD"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 2:
+#		SaveNum.difficulty -= 1
+#		select_difficulty_text.text = "[center]HARD"	
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = true
+#
+#	elif SaveNum.difficulty == 1:
+#		SaveNum.difficulty -= 1
+#		select_difficulty_text.text = "[center]NORMAL"
+#
+#		tutorial_toggle_button.button_pressed = false
+#		tutorial_toggle_button.disabled = false
 
 
 func _on_select_back_pressed():
 	back_audio.play()
 	select_data.visible = false
-	title.visible = true
+	#title.visible = true
+	title_img.visible = true
+	
 	main_buttons.visible = true
 
 
@@ -458,11 +482,28 @@ func _on_confirm_load_pressed():
 func load_game():
 	
 	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
-		var global_save_data: global_save = load("user://savegame0.tres") as global_save
-		global_save_data.game_count += 1
+		pass
 		
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
-	
+	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savejson" + str(SaveNum.save_number) + ".save") == false:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+
+		parsed_save["game_count"] += 1
+		
+		var jsonstring = JSON.stringify(parsed_save)
+
+		global_save_data.store_line(jsonstring)
+		
+		global_save_data.close()
+#		var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#		global_save_data.game_count += 1
+#
+#		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
 	get_tree().change_scene_to_file("res://MainScreen.tscn")
 	
 
@@ -541,13 +582,14 @@ func format_number_big_with_k(n: int) -> String:
 		return str(n)
 
 func update_stats():
+	#OBSOLETE
 	var global_save_data : global_save
 	
 	if FileAccess.file_exists("user://savegame0.tres") == false:
 		stats_text_data.text = "[right]0\n0\n0\n"
 		stats_reset_button.disabled = true
 	else:
-		global_save_data = load("user://savegame0.tres") as global_save
+		global_save_data = SafeResourceLoader.load("user://savegame0.tres") as global_save
 		stats_reset_button.disabled = false
 		
 		
@@ -590,9 +632,11 @@ func update_stats():
 		
 		wins_text_data.text = win_data_1 + "\n" + win_data_2
 		
+		#OBSOLETE
 		ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
 func _on_stats_reset_button_pressed():
+	#OBSOLETE
 	click_audio.play()
 	selected_file = "user://savegame0.tres"
 	stats_screen.visible = false
@@ -602,14 +646,18 @@ func _on_stats_reset_button_pressed():
 func _on_stats_close_button_pressed():
 	click_audio.play()
 	stats_screen.visible = false
-	title.visible = true
+	#title.visible = true
+	title_img.visible = true
+	
 	main_buttons.visible = true
 
 
 
 func delete_save(delete_link : String):
 	if FileAccess.file_exists(delete_link + "/savegame" + str(SaveNum.save_number) + ".tres"):
-		if delete_link != "user://savegame0.tres":
+		pass
+	if FileAccess.file_exists(delete_link + "/savejson" + str(SaveNum.save_number) + ".save"):
+		if delete_link != "user://savegame0.save":
 			
 			var dir = DirAccess.open(delete_link)
 			for file in dir.get_files():
@@ -617,22 +665,51 @@ func delete_save(delete_link : String):
 
 			#DirAccess.remove_absolute(delete_link)		
 			
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
+			var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 			
-			global_save_data.lose_count += 1
-			
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
-	
+
+			parsed_save["lose_count"] += 1
+		
+			var jsonstring = JSON.stringify(parsed_save)
+
+			global_save_data.store_line(jsonstring)
+			global_save_data.close()
+#			var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#
+#			global_save_data.lose_count += 1
+#
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
 		else:
 			DirAccess.remove_absolute(delete_link)	
 		
 	var global_save_data : global_save
 	
-	if FileAccess.file_exists("user://savegame0.tres") == false:
+	if FileAccess.file_exists("user://savegame0.save") == false:
+#		global_save_data = global_save.new()
+#		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
 		global_save_data = global_save.new()
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)	
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
-		
+		var testsavedata = {
+			"tutorial_complete": global_save_data.tutorial_complete,
+			"game_count": global_save_data.game_count,
+			"win_rate": global_save_data.win_rate,
+			"lose_count": global_save_data.lose_count,
+			"win_count": global_save_data.win_count,
+			}
+			
+		var jsonstring = JSON.stringify(testsavedata)
+	
+		save_file.store_line(jsonstring)
+		save_file.close()
 	
 	save_info_refresh()
 		
@@ -654,7 +731,7 @@ func trigger_simple_popup(title_text:String, desc_text:String):
 	popup_desc_tween.tween_property(pop_up_desc, "visible_ratio", 1.0, 0.3).from(0.0)
 	
 	profile_pop_up_window.visible = true
-	button_coverer.visible = true
+	#button_coverer.visible = true
 
 var selected_file : String
 
@@ -662,7 +739,8 @@ func _on_pop_up_clear_button_pressed():
 	click_audio.play()
 	delete_save(selected_file)
 	profile_pop_up_window.visible = false
-	title.visible = true
+	#title.visible = true
+	title_img.visible = true
 	main_buttons.visible = true
 	
 func _on_pop_up_clear_button_2_pressed():
@@ -772,40 +850,54 @@ func _on_settings_button_pressed():
 @onready var world_environment = $WorldEnvironment
 
 func setup_settings():
-	var global_settings_data : global_settings = load("user://settings.tres")
+	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
+	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)
 	
-	if global_settings_data.fullscreen == true:
+	var global_settings_data = JSON.parse_string(savefile.get_as_text())
+	
+	
+	if global_settings_data["fullscreen"] == true:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		#DisplayServer.window_set_size(global_settings_data.screen_res)
 		
-	if global_settings_data.filter == true:
+	if global_settings_data["filter"] == true:
 		filter_2.visible = true
 	else:
 		filter_2.visible = false
 	
-	if global_settings_data.mouse_move == true:
+	if global_settings_data["mouse_move"] == true:
 		mouse_move = true
 	else:
 		mouse_move = false
 	
-	if global_settings_data.fov == true:
+	if global_settings_data["game_speed"] == 2:
+		Engine.time_scale = 2
+		f_xap.speed_scale = 1/2
+	else:
+		Engine.time_scale = 1
+		f_xap.speed_scale = 1
+		
+	
+	if global_settings_data["fov"] == true:
 		pass
 		
-	if global_settings_data.glow == true:
+	if global_settings_data["glow"] == true:
 		world_environment.environment.glow_enabled = true
 	else:
 		world_environment.environment.glow_enabled = false	
 
-	
-	
-	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data.master_vol))
-	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data.sfx_vol)) 
-	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data.bgm_vol))
+	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
+	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"])) 
+	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
 
 	print(AudioServer.get_bus_volume_db(0))
-
+	
+	var jsonstring = JSON.stringify(global_settings_data)
+	
+	savefile.store_line(jsonstring)
+	
 func db_convert(value : float) -> float:
 	var min_db = -80.0
 	var max_db = 6.0
@@ -830,15 +922,29 @@ func _on_setting_coverer_pressed():
 
 
 func save_settings():
-	var global_settings_data : global_settings = load("user://settings.tres")
+	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
 	
-	if global_settings_data.fullscreen == false:
-		global_settings_data.screen_res = DisplayServer.window_get_size()
-		
-	ResourceSaver.save(global_settings_data, "user://settings.tres")
+	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)	
+	var global_settings_data = JSON.parse_string(savefile.get_as_text())
+	
+	if global_settings_data["fullscreen"] == false:
+		global_settings_data["screen_res"] = DisplayServer.window_get_size()
+	
+	
+	var jsonstring = JSON.stringify(global_settings_data)
+	
+	savefile.store_line(jsonstring)
+	
+	
+	savefile.close()
+	
+	#ResourceSaver.save(global_settings_data, "user://settings.tres")
 
+@onready var f_xap = $FXap
 
 func _on_tree_exiting():
+	f_xap.stop()
+	f_xap.play("RESET")
 	save_settings()
 
 

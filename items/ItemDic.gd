@@ -42,8 +42,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" : -3,
-		"id": 999999999999,
-		"brand": "null"
+		"id": [999999999999],
+		"brand": ["null"]
 	},
 	
 	"12" : {
@@ -221,8 +221,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -239,8 +239,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :1,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -257,8 +257,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :2,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -275,8 +275,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :3,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	"104" : {
@@ -292,8 +292,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :4,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -310,8 +310,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :5,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -328,8 +328,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :6,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -346,8 +346,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :7,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -364,8 +364,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :8,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -382,8 +382,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :8,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},	
 	
@@ -401,8 +401,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -419,8 +419,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-1,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -437,8 +437,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-2,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -455,8 +455,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-3,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	"114" : {
@@ -472,8 +472,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-4,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	"115" : {
@@ -489,8 +489,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-5,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -507,8 +507,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-6,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -525,8 +525,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-7,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -543,8 +543,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-8,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -561,8 +561,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :-9,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -579,8 +579,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 121,
-		"brand": "REPEATER",
+		"id" : [121],
+		"brand": ["REPEATER"],
 		"start_stack": 0
 	},	
 	
@@ -615,8 +615,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 99999,
-		"brand": "NULL",
+		"id" : [99999],
+		"brand": ["NULL"],
 		"start_stack": 0
 	},		
 	
@@ -634,8 +634,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 3,
-		"brand": "BIRD",
+		"id" : [3],
+		"brand": ["BIRD"],
 		"start_stack": 0
 	},		
 	
@@ -652,8 +652,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 3,
-		"brand": "BIRD",
+		"id" : [3],
+		"brand": ["BIRD"],
 		"start_stack": 0
 	},		
 	
@@ -670,8 +670,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 4,
-		"brand": "INVESTOR",
+		"id" : [4],
+		"brand": ["INVESTOR"],
 		"start_stack": 0
 	},		
 	
@@ -688,8 +688,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 2,
-		"brand": "DISRUPTION",
+		"id" : [2],
+		"brand": ["DISRUPTION"],
 		"start_stack": 3
 	},	
 	
@@ -706,8 +706,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 0,
-		"brand": "BULL",
+		"id" : [0],
+		"brand": ["BULL"],
 		"start_stack": 0
 	},			
 	
@@ -724,8 +724,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 4,
-		"brand": "INVESTOR",
+		"id" : [4],
+		"brand": ["INVESTOR"],
 		"start_stack": 0
 	},	
 	
@@ -742,8 +742,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 3,
-		"brand": "BIRD",
+		"id" : [3],
+		"brand": ["BIRD"],
 		"start_stack": 0
 	},	
 	"1008" : {
@@ -759,8 +759,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 6,
-		"brand": "TRAP",
+		"id" : [6],
+		"brand": ["TRAP"],
 		"start_stack": 0
 	},	
 	
@@ -777,8 +777,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 4,
-		"brand": "INVESTOR",
+		"id" : [4],
+		"brand": ["INVESTOR"],
 		"start_stack": 0
 	},	
 	"1010" : {
@@ -794,8 +794,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 7,
-		"brand": "GLITCH",
+		"id" : [7],
+		"brand": ["GLITCH"],
 		"start_stack": 0
 	},	
 	
@@ -814,8 +814,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 3,
-		"brand": "BIRD",
+		"id" : [3],
+		"brand": ["BIRD"],
 		"start_stack": 0
 	},	
 	
@@ -832,8 +832,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 3,
-		"brand": "BIRD",
+		"id" : [3],
+		"brand": ["BIRD"],
 		"start_stack": 0
 	},	
 	"2003" : {
@@ -849,8 +849,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 6,
-		"brand": "TRAP",
+		"id" : [6],
+		"brand": ["TRAP"],
 		"start_stack": 0
 	},	
 	"2004" : {
@@ -866,8 +866,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 2,
-		"brand": "DISRUPTION",
+		"id" : [2],
+		"brand": ["DISRUPTION"],
 		"start_stack": 3
 	},	
 	
@@ -884,8 +884,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 1,
-		"brand": "BEAR",
+		"id" : [1],
+		"brand": ["BEAR"],
 		"start_stack": 0
 	},	
 	
@@ -902,8 +902,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 4,
-		"brand": "INVESTOR",
+		"id" : [4],
+		"brand": ["INVESTOR"],
 		"start_stack": 0
 	},	
 	
@@ -920,8 +920,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 2,
-		"brand": "DISRUPTION",
+		"id" : [2],
+		"brand": ["DISRUPTION"],
 		"start_stack": 0
 	},	
 	
@@ -938,8 +938,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 2,
-		"brand": "DISRUPTION",
+		"id" : [2],
+		"brand": ["DISRUPTION"],
 		"start_stack": -10
 	},	
 	"2009" : {
@@ -955,8 +955,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 4,
-		"brand": "INVESTOR",
+		"id" : [4, 8],
+		"brand": ["INVESTOR", "MONKEY"],
 		"start_stack": 0
 	},	
 	"2010" : {
@@ -972,8 +972,8 @@ var norm_items : Dictionary = {
 		"cost" : 1,
 		"cost_dir" : 9,
 		"modify" :0,
-		"id" : 7,
-		"brand": "GLITCH",
+		"id" : [8],
+		"brand": ["MONKEY"],
 		"start_stack": 0
 	},	
 }
@@ -1934,6 +1934,7 @@ func setup_desc_1001(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_1001(mainscreen:main, mybutton:MySkillButton):
+	
 
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
@@ -2030,6 +2031,7 @@ func on_visible_trigger_1004(mainscreen:main, mybutton:MySkillButton):
 		mainscreen.full_deck.erase(str(mybutton.mydictkey))
 		if mybutton.remove_queued == false:
 			mainscreen.removed_card.emit()
+			mainscreen.play_stop_audio.play()
 		mybutton.remove_queued = true
 		
 		
@@ -2045,7 +2047,7 @@ func active_item_1005(mainscreen:main, mybutton = null):
 		for x in mainscreen.queued_skills.get_child_count():
 			var target = mainscreen.queued_skills.get_child(n)
 			if target is MySkillButton:
-				if target.id == 0:
+				if target.id.has(0):
 					vol += 0.01
 					
 			n += 1
@@ -2070,7 +2072,7 @@ func setup_desc_1005(mainscreen:main, mybutton = null) -> String:
 		for x in mainscreen.queued_skills.get_child_count():
 			var target = mainscreen.queued_skills.get_child(n)
 			if target is MySkillButton:
-				if target.id == 0:
+				if target.id.has(0):
 					vol += 0.01
 					
 			n += 1
@@ -2094,12 +2096,12 @@ func active_item_1006(mainscreen:main, mybutton = null):
 		var index = mybutton.get_index()
 		var temp_stack:float = 0.0
 		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id == 4 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index-1).id.has(4) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				mainscreen.queued_skills.get_child(index-1).deactivate = true
 				temp_stack += 1
 		
 		if mainscreen.queued_skills.get_child_count() > index+1:	
-			if mainscreen.queued_skills.get_child(index+1).id == 4 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index+1).id.has(4) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				mainscreen.queued_skills.get_child(index+1).deactivate = true
 				temp_stack += 1
 			
@@ -2131,9 +2133,10 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 		var index = mybutton.get_index()
 		
 		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id == 4 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index-1).id.has(4) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
+					mainscreen.play_stop_audio.play()
 				
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
@@ -2141,9 +2144,11 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 				
 				
 		if mainscreen.queued_skills.get_child_count() > index+1:
-			if mainscreen.queued_skills.get_child(index+1).id == 4 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index+1).id.has(4) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
+					mainscreen.play_stop_audio.play()
+					
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				mybutton.stack += 1
@@ -2159,12 +2164,12 @@ func active_item_1007(mainscreen:main, mybutton = null):
 		var index = mybutton.get_index()
 		var tempstack:float = 0.0
 		
-		if mainscreen.queued_skills.get_child(index-1).id == 3 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+		if mainscreen.queued_skills.get_child(index-1).id.has(3) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 			mainscreen.queued_skills.get_child(index-1).deactivate = true
 			tempstack += 1
 		
 		if mainscreen.queued_skills.get_child_count() > index+1:
-			if mainscreen.queued_skills.get_child(index+1).id == 3 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index+1).id.has(3) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				mainscreen.queued_skills.get_child(index+1).deactivate = true
 				tempstack += 1
 		
@@ -2199,18 +2204,20 @@ func on_visible_trigger_1007(mainscreen:main, mybutton:MySkillButton):
 		var index = mybutton.get_index()
 		
 		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id == 3 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index-1).id.has(3) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
+					mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 				mybutton.stack += 1
 				
 				
 		if mainscreen.queued_skills.get_child_count() > index+1:
-			if mainscreen.queued_skills.get_child(index+1).id == 3 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index+1).id.has(3) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
+					mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				mybutton.stack += 1
@@ -2225,10 +2232,10 @@ func active_item_1008(mainscreen:main, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false:
 		
 		var index = mybutton.get_index()
-		if mainscreen.queued_skills.get_child(index-1).id == 1 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+		if mainscreen.queued_skills.get_child(index-1).id.has(1) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 			mainscreen.queued_skills.get_child(index-1).deactivate = true
 			
-		if mainscreen.queued_skills.get_child(index+1).id == 1 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+		if mainscreen.queued_skills.get_child(index+1).id.has(1) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 			mainscreen.queued_skills.get_child(index+1).deactivate = true
 
 			
@@ -2256,26 +2263,30 @@ func setup_desc_1008(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_1008(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false:
 		var index = mybutton.get_index()
-		if mainscreen.queued_skills.get_child(index-1).id == 1 and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+		if mainscreen.queued_skills.get_child(index-1).id.has(1) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 			if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				mainscreen.removed_card.emit()
+				mainscreen.play_stop_audio.play()
 			mainscreen.queued_skills.get_child(index-1).remove_queued = true
 			mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
+				mainscreen.play_stop_audio.play()
 			mybutton.remove_queued = true
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			
 			
-		if mainscreen.queued_skills.get_child(index+1).id == 1 and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+		if mainscreen.queued_skills.get_child(index+1).id.has(1) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 			if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				mainscreen.removed_card.emit()
+				mainscreen.play_stop_audio.play()
 			mainscreen.queued_skills.get_child(index+1).remove_queued = true
 			mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 			
 			
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
+				mainscreen.play_stop_audio.play()
 				
 			mybutton.remove_queued = true
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
@@ -2292,7 +2303,7 @@ func active_item_1009(mainscreen:main, mybutton = null):
 		var index = mybutton.get_index()
 		
 		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id == 0:
+			if mainscreen.queued_skills.get_child(index-1).id.has(0):
 				if mainscreen.queued_skills.get_child(index-1).myindex < 109:
 					mainscreen.queued_skills.get_child(index-1).myindex += 1
 					
@@ -2311,7 +2322,7 @@ func active_item_1009(mainscreen:main, mybutton = null):
 					}
 					
 		if mainscreen.queued_skills.get_child_count() > index+1:
-			if mainscreen.queued_skills.get_child(index+1).id == 0:
+			if mainscreen.queued_skills.get_child(index+1).id.has(0):
 				if mainscreen.queued_skills.get_child(index+1).myindex < 109:
 					mainscreen.queued_skills.get_child(index+1).myindex += 1
 				
@@ -2330,7 +2341,7 @@ func active_item_1009(mainscreen:main, mybutton = null):
 					}
 				
 		
-		mainscreen.new_stock.base_volatility =(0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		mainscreen.new_stock.base_volatility =(0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		mainscreen.last_used_skill = mybutton.myindex
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1009)]["cost"], ItemDic.norm_items[str(1009)]["cost_dir"])
@@ -2343,7 +2354,7 @@ func active_item_1009(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_1009(mainscreen:main, mybutton = null) -> String:
-	var desc = "RARE\n\nPRICE +1%.\n\nIF ADJACENT TO A NUMBERED BULL CARD, INCREASE ITS EFFECT BY +1% (MAX 9)"
+	var desc = "RARE\n\nDOES NOT AFFECT THE PRICE.\n\nIF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)"
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n(TRIGGER COUNT +" + str(mybutton.level) + ")"
@@ -2355,10 +2366,14 @@ func on_visible_trigger_1009(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false:
 		var index = mybutton.get_index()
 		
-		if mainscreen.queued_skills.get_child(index+1).id == 0:
-			mainscreen.queued_skills.get_child(index+1).setup_button()
-		if mainscreen.queued_skills.get_child(index-1).id == 0:
-			mainscreen.queued_skills.get_child(index-1).setup_button()
+		if mainscreen.queued_skills.get_child_count() > index+1:
+			if mainscreen.queued_skills.get_child(index+1).id.has(0):
+				mainscreen.queued_skills.get_child(index+1).setup_button()
+				mainscreen.play_stop_audio.play()
+		if index != 0:
+			if mainscreen.queued_skills.get_child(index-1).id.has(0):
+				mainscreen.queued_skills.get_child(index-1).setup_button()
+				mainscreen.play_stop_audio.play()
 				
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
@@ -2419,7 +2434,8 @@ func on_visible_trigger_1010(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-		
+				mainscreen.play_stop_audio.play()
+				
 			mybutton.remove_queued = true
 		
 	mybutton.scale *= 1.1
@@ -2457,6 +2473,7 @@ func setup_desc_2001(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2001(mainscreen:main, mybutton:MySkillButton):
 
+	
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
@@ -2499,12 +2516,12 @@ func active_item_2003(mainscreen:main, mybutton = null):
 		var vol:float = -0.00
 		
 		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id == 0:
+			if mainscreen.queued_skills.get_child(index-1).id.has(0):
 				mainscreen.queued_skills.get_child(index-1).deactivate = true
 				vol = -0.06
 		
 		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:
-			if mainscreen.queued_skills.get_child(index+1).id == 0:
+			if mainscreen.queued_skills.get_child(index+1).id.has(0):
 				mainscreen.queued_skills.get_child(index+1).deactivate = true
 				vol = -0.06
 			
@@ -2521,9 +2538,9 @@ func active_item_2003(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_2003(mainscreen:main, mybutton = null) -> String:
-	var desc = "DOES NOTHING.\nIF ADJACENT TO A BULL, PRICE -6% INSTEAD"
+	var desc = "DOES NOTHING.\n\nIF ADJACENT TO A BULL, PRICE -6% INSTEAD"
 	if mybutton != null:
-		desc = "DOES NOTHING.\nIF ADJACENT TO A BULL, PRICE -6% INSTEAD"
+		desc = "DOES NOTHING.\n\nIF ADJACENT TO A BULL, PRICE -6% INSTEAD"
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n(TRIGGER COUNT +" + str(mybutton.level) + ")"
@@ -2531,7 +2548,21 @@ func setup_desc_2003(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_2003(mainscreen:main, mybutton:MySkillButton):
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false:
 
+		var index = mybutton.get_index()
+
+		if index != 0:
+			if mainscreen.queued_skills.get_child(index-1).id.has(0):
+				mainscreen.play_stop_audio.play()
+		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:
+			if mainscreen.queued_skills.get_child(index+1).id.has(0):
+				mainscreen.play_stop_audio.play()
+				
+	
+	
+	
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
@@ -2571,6 +2602,8 @@ func on_visible_trigger_2004(mainscreen:main, mybutton:MySkillButton):
 		mainscreen.full_deck.erase(str(mybutton.mydictkey))
 		if mybutton.remove_queued == false:
 			mainscreen.removed_card.emit()
+			mainscreen.play_stop_audio.play()
+			
 		mybutton.remove_queued = true
 
 			
@@ -2588,7 +2621,7 @@ func active_item_2005(mainscreen:main, mybutton = null):
 		for x in mainscreen.queued_skills.get_child_count():
 			var target = mainscreen.queued_skills.get_child(n)
 			if target is MySkillButton:
-				if target.id == 1:
+				if target.id.has(1):
 					vol -= 0.01
 					
 			n += 1
@@ -2613,7 +2646,7 @@ func setup_desc_2005(mainscreen:main, mybutton = null) -> String:
 		for x in mainscreen.queued_skills.get_child_count():
 			var target = mainscreen.queued_skills.get_child(n)
 			if target is MySkillButton:
-				if target.id == 1:
+				if target.id.has(1):
 					vol -= 0.01
 					
 			n += 1
@@ -2648,9 +2681,9 @@ func active_item_2006(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_2006(mainscreen:main, mybutton = null) -> String:
-	var desc = "UNCOMMON\n\nPRICE -5%.\n\nPERMANENTLY INCREASE CHANCE TO FIND RARE CARDS ON TRIGGER."
+	var desc = "UNCOMMON\n\nPRICE -5%.\n\nPERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER."
 	if mybutton != null:
-		desc = "UNCOMMON\n\nPRICE -5%.\n\nPERMANENTLY INCREASE CHANCE TO FIND RARE CARDS ON TRIGGER."
+		desc = "UNCOMMON\n\nPRICE -5%.\n\nPERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER."
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n(TRIGGER COUNT +" + str(mybutton.level) + ")"
@@ -2670,6 +2703,9 @@ func active_item_2007(mainscreen:main, mybutton = null):
 		var temp : float = mainscreen.tokens
 		var vol = -(temp / 2)/100
 		
+		if vol < -0.2:
+			vol = -0.2
+		
 		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 
 		mainscreen.last_used_skill = mybutton.myindex
@@ -2684,9 +2720,12 @@ func active_item_2007(mainscreen:main, mybutton = null):
 func setup_desc_2007(mainscreen:main, mybutton = null) -> String:
 	var new = snappedf(mainscreen.tokens/2, 0.1)
 	
-	var desc = "UNCOMMON\n\nPRICE " + str(-new) + "%.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\nGAIN A TOKEN ON TRIGGER."
+	if new > 20:
+		new = 20
+	
+	var desc = "UNCOMMON\n\nPRICE " + str(-new) + "%.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n(MAX -20%)\n\nGAIN A TOKEN ON TRIGGER."
 	if mybutton != null:
-		desc = "UNCOMMON\n\nPRICE " + str(-new) + "%.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\nGAIN A TOKEN ON TRIGGER."
+		desc = "UNCOMMON\n\nPRICE " + str(-new) + "%.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n(MAX -20%)\n\nGAIN A TOKEN ON TRIGGER."
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n(TRIGGER COUNT +" + str(mybutton.level) + ")"
@@ -2749,6 +2788,9 @@ func active_item_2009(mainscreen:main, mybutton = null):
 			
 			target.myindex = 2009
 			target.stack = mybutton.stack
+			
+			target.setup_button(true)
+			
 			mainscreen.full_deck.erase(str(target.mydictkey))
 			
 			var randomnewkey = randi_range(1,10000)
@@ -2793,7 +2835,13 @@ func on_visible_trigger_2009(mainscreen:main, mybutton:MySkillButton):
 
 	if mybutton.get_index() != 0:
 		var target : MySkillButton = mainscreen.queued_skills.get_child(mybutton.get_index()-1)
+		if target.skill_thumbnail.texture != mybutton.skill_thumbnail.texture:
+			mainscreen.play_stop_audio.play()
+		
 		target.setup_button()
+		target.remove_queued = false
+		
+		
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
@@ -2820,9 +2868,9 @@ func active_item_2010(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
-	var desc = "RARE\n\nSET PRICE TO $100."
+	var desc = "RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED ON TRIGGER."
 	if mybutton != null:
-		desc = "RARE\n\nSET PRICE TO $100."
+		desc = "RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED ON TRIGGER."
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -2836,3 +2884,11 @@ func on_visible_trigger_2010(mainscreen:main, mybutton:MySkillButton):
 	mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
+	
+
+	mainscreen.full_deck.erase(str(mybutton.mydictkey))
+	if mybutton.remove_queued == false:
+		mainscreen.removed_card.emit()
+		mainscreen.play_stop_audio.play()
+		
+	mybutton.remove_queued = true

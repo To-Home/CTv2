@@ -304,6 +304,7 @@ class_name SaveLoader
 @export var reroll_cost : int
 
 @export var card_already_selected : bool
+@export var event_already_selected : bool
 @export var shop_path_selected : bool
 @export var card_path_selected : bool
 @export var passive_screen_open : bool
@@ -372,7 +373,7 @@ class_name SaveLoader
 @export var hand_modify_cost : int
 
 @export var negative_buy_limit : int
-@export var short_sell_is : bool
+@export var short_sell_is : int
 @export var short_sell_lev: float
 
 @export var card_removal_cost : int

@@ -10,6 +10,8 @@ class_name global_settings
 @export var sfx_vol : int = 50
 @export var bgm_vol : int = 50
 
+@export var game_speed : int = 1
+
 @export var fullscreen : bool = false
 @export var filter : bool = true
 @export var fov : bool = true

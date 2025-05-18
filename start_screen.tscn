@@ -1,10 +1,11 @@
-[gd_scene load_steps=56 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=57 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
+[ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
 [ext_resource type="Texture2D" uid="uid://bh2pibdxf7ugv" path="res://Graphics/UI/FRAMES/portrait_frame.png" id="5_gp1nd"]
 [ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort0.png" id="6_j0r72"]
@@ -367,7 +368,16 @@ offset_bottom = 510.0
 wait_time = 0.1
 autostart = true
 
+[node name="TitleImg" type="TextureRect" parent="."]
+offset_left = 77.0
+offset_top = 122.0
+offset_right = 733.0
+offset_bottom = 478.0
+mouse_filter = 2
+texture = ExtResource("4_pn7dy")
+
 [node name="Title" type="RichTextLabel" parent="."]
+visible = false
 offset_left = 77.0
 offset_top = 140.0
 offset_right = 1202.0
@@ -388,10 +398,11 @@ offset_bottom = 58.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainButtons"]
 layout_mode = 0
-offset_left = 155.0
-offset_top = 459.0
-offset_right = 655.0
-offset_bottom = 725.0
+offset_left = 166.0
+offset_top = 460.0
+offset_right = 666.0
+offset_bottom = 726.0
+mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="PlayButton" type="Button" parent="MainButtons/VBoxContainer"]
@@ -635,23 +646,24 @@ text = "[right] 30:29"
 [node name="ConfirmTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
 offset_left = 265.0
-offset_top = 141.0
+offset_top = 115.0
 offset_right = 565.0
-offset_bottom = 245.0
+offset_bottom = 219.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
-text = "[left]TUTORIAL :
+text = "[left]DAY :
+TOKENS :
 DIFFICULTY :
 "
 
 [node name="ConfirmTextData" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
 offset_left = 279.0
-offset_top = 141.0
+offset_top = 115.0
 offset_right = 579.0
-offset_bottom = 230.0
+offset_bottom = 204.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 25
@@ -825,7 +837,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pwdlg")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mwvsp")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ivdp3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_w5mmx")
-disabled = true
 
 [node name="PrevDifficulty" type="Button" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
 custom_minimum_size = Vector2(20, 20)
@@ -839,7 +850,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3mjs3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nhp3e")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6tkpk")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xsgov")
-disabled = true
 
 [node name="ConfirmTooltip0" type="Control" parent="ConfirmScreen"]
 visible = false
@@ -1558,6 +1568,7 @@ offset_left = 612.0
 offset_top = 67.0
 offset_right = 1213.0
 offset_bottom = 371.0
+mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.164706, 0.988235, 0.768627, 1)
 theme_override_font_sizes/normal_font_size = 16

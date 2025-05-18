@@ -1367,14 +1367,10 @@ func reserve_passive_2001(mainscreen:main, mybutton = null):
 
 func passive_item_2001(mainscreen:main, mybutton = null):
 	
-	mybutton.applied_nodes += [mainscreen.current_queue_skill]
-	
-	mainscreen.new_stock.base_volatility = 0.09
-	
-	mainscreen.new_stock.check_data(1, 9)
+
+	mainscreen.asset_modifier += mainscreen.share_stack * 0.09
 	#mainscreen.queued_tick += 1
-	
-	mainscreen.new_day()
+
 	mainscreen.format_new_log("TRIGGERED 'RECYCLER'!")
 	
 	mybutton.queued_trigger = false
@@ -1382,7 +1378,7 @@ func passive_item_2001(mainscreen:main, mybutton = null):
 	
 func setup_desc_2001(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = "EVERYTIME A QUEUED CARD IS DELETED FROM DECK, PRICE +9%"
+	var desc = "EVERYTIME A QUEUED CARD IS DELETED FROM DECK, TOTAL ASSETS +9%"
 	
 	return mainscreen.format_text(desc)
 		
@@ -1471,12 +1467,8 @@ func reserve_passive_2004(mainscreen:main, mybutton = null):
 
 func passive_item_2004(mainscreen:main, mybutton = null):
 	
-	mainscreen.new_stock.base_volatility = 0.05
+	mainscreen.asset_modifier += mainscreen.share_stack * 0.05
 	
-	mainscreen.new_stock.check_data(1, 9)
-	#mainscreen.queued_tick += 1
-	
-	mainscreen.new_day()
 	mainscreen.format_new_log("TRIGGERED 'ON THE ROLL'!")
 	
 	mybutton.queued_trigger = false
@@ -1484,7 +1476,7 @@ func passive_item_2004(mainscreen:main, mybutton = null):
 	
 func setup_desc_2004(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = "IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, PRICE +5%"
+	var desc = "IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, TOTAL ASSETS +5%"
 	
 	return mainscreen.format_text(desc)
 		
@@ -1635,10 +1627,10 @@ func setup_desc_2008(mainscreen:main, mybutton = null) -> String:
 	
 	
 func signal_passive_2009(mainscreen:main, mybutton = null):
-	mainscreen.connect("ten_copies_in_queue" , mybutton.reserve_passive)
+	mainscreen.connect("retriggered_5_times" , mybutton.reserve_passive)
 
 func disconnect_passive_2009(mainscreen:main, mybutton = null):
-	mainscreen.disconnect("ten_copies_in_queue" , mybutton.reserve_passive)
+	mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
 
 
 func reserve_passive_2009(mainscreen:main, mybutton = null):
@@ -1655,13 +1647,13 @@ func passive_item_2009(mainscreen:main, mybutton = null):
 	var n = 0
 	var has_other_passives = false
 	for x in mainscreen.all_passive_indexes.size():
-		if mainscreen.all_passive_indexes[n] != 2009:
+		if mainscreen.all_passive_indexes[n] != 2009 and mainscreen.all_passive_indexes[n] < 10000:
 			has_other_passives = true
 		n += 1
 		
 	if has_other_passives == true:
 		target = mainscreen.all_passive_indexes.pick_random()
-		while target == 2009:
+		while target == 2009 or target >= 10000:
 			target = mainscreen.all_passive_indexes.pick_random()
 	
 	else:
@@ -1677,12 +1669,12 @@ func passive_item_2009(mainscreen:main, mybutton = null):
 	mybutton.queued_trigger = false
 	
 	
-	mainscreen.disconnect("ten_copies_in_queue" , mybutton.reserve_passive)
+	mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
 	mybutton.to_be_deleted = true
 	
 func setup_desc_2009(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = "RARE\n\nIF TEN SAME CARDS WERE PLAYED IN A ROW, REMOVE THIS PERK AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
+	var desc = "RARE\n\nIF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
 	
 	return mainscreen.format_text(desc)	
 		
@@ -1710,7 +1702,11 @@ func passive_item_2010(mainscreen:main, mybutton = null):
 	mybutton.stack += 1
 	
 	if mybutton.stack == 50:
-		mainscreen.tokens *= 3
+		if mainscreen.tokens <= 50:
+			mainscreen.tokens *= 2
+		else:
+			mainscreen.tokens += 50
+			
 		mainscreen.skill_sel_audio.play()
 		mainscreen.disconnect("price_dropped" , mybutton.reserve_passive)
 		mybutton.to_be_deleted = true
@@ -1724,10 +1720,10 @@ func passive_item_2010(mainscreen:main, mybutton = null):
 	
 func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = "RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, TRIPLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK."
+	var desc = "RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)"
 	
 	if mybutton is MyPassiveButton:
-		desc = "RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, TRIPLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n\n(CURRENT STACK IS " + str(mybutton.stack) + ")"
+		desc = "RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)\n\n(CURRENT STACK IS " + str(mybutton.stack) + ")"
 	
 	return mainscreen.format_text(desc)	
 	
@@ -1755,15 +1751,14 @@ func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10001(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	
-	mainscreen.short_sell_is = true
+	mainscreen.short_sell_is += 1
 	
 	mainscreen.short_sell_lev += 1
 	
 func disconnect_passive_10001(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
 	
-	if mainscreen.all_passive_indexes.has(2010) == false:
-		mainscreen.short_sell_is = false
+	mainscreen.short_sell_is -= 1
 	
 	mainscreen.short_sell_lev -= 1
 		
@@ -1782,10 +1777,10 @@ func passive_item_10001(mainscreen:main, mybutton = null):
 	
 func setup_desc_10001(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = "ENABLE SHORT SELLING.\n\nYOU WILL NOW BENEFIT WHEN THE PRICE FALLS.\n\n(EFFECT REMOVED IN 5 DAYS)"
+	var desc = "SWITCH TO SHORT SELLING.\n\nYOU WILL NOW BENEFIT WHEN THE PRICE FALLS, AND BE PUNISHED WHEN THE PRICE RISES.\n\n(EFFECT REMOVED IN 5 DAYS)"
 	
 	if mybutton != null:
-		desc = "ENABLE SHORT SELLING.\n\nYOU WILL NOW BENEFIT WHEN THE PRICE FALLS.\n\n(EFFECT REMOVED IN " + str(mybutton.stack) + " DAYS)"
+		desc = "SWITCH TO SHORT SELLING.\n\nYOU WILL NOW BENEFIT WHEN THE PRICE FALLS, AND BE PUNISHED WHEN THE PRICE RISES.\n\n(EFFECT REMOVED IN " + str(mybutton.stack) + " DAYS)"
 	
 	return mainscreen.format_text(desc)
 		

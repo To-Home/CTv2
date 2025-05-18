@@ -28,7 +28,9 @@ func _ready():
 #		seedtouse = randi()
 #
 #	seed(seedtouse)
-	
+	ap.stop()
+
+	ap.play("RESET")
 	ap.play("SceneSwap_2")
 	
 	setup_settings()
@@ -60,7 +62,7 @@ func _ready():
 	lev_var_text.text = "[right]x" + str(lev_stack)
 	share_var_text.text = "[right]" + str(share_stack)
 	token_text.text = "[right]TOKENS: " + str(tokens)
-	day_text_3.text = "[right]" + str(today_rework_day) + "/" + str(victory_day) + " TIL PROMOTION"
+	day_text_3.text = "[right]DAY " + str(today_rework_day) + "/" + str(victory_day)
 	hand_modify_cost = base_hand_modify_cost
 	
 	
@@ -106,20 +108,64 @@ func _ready():
 	#TUTORIAL
 	if tutorial_enabled == true:
 		start_day_button.disabled = true
+		start_day_button_shine.visible = false
 	
 	else:
-		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-			global_save_data.tutorial_complete = true
+#		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
+#			var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#			global_save_data.tutorial_complete = true
+#
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+#		else:
+#			var global_save_data = global_save.new()
+#			global_save_data.tutorial_complete = true
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+		if FileAccess.file_exists("user://savegame0.save") == false:
+			#var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+			#global_save_data.tutorial_complete = true
 			
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			
+			var global_save_data = global_save.new()
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	
+
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)	
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+			
+
+			var testsavedata = {
+			"tutorial_complete": global_save_data.tutorial_complete,
+			"game_count": global_save_data.game_count,
+			"win_rate": global_save_data.win_rate,
+			"lose_count": global_save_data.lose_count,
+			"win_count": global_save_data.win_count,
+			}
+			
+			var jsonstring = JSON.stringify(testsavedata)
+			
+			save_file.store_line(jsonstring)
+			save_file.close()
 			
 		else:
-			var global_save_data = global_save.new()
-			global_save_data.tutorial_complete = true
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#			var global_save_data = global_save.new()
+#			global_save_data.tutorial_complete = true
+#			ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+			var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+
+			parsed_save["tutorial_complete"] = true
 		
-	
+			var jsonstring = JSON.stringify(parsed_save)
+
+			global_save_data.store_line(jsonstring)
+			
+			global_save_data.close()
+		
 	await get_tree().create_timer(4.5).timeout
 	
 	if tutorial_enabled == true:
@@ -163,24 +209,31 @@ func _ready():
 #################
 ### SAVE LOAD ###
 #################
+
+@onready var next_button_shine = $TradeScreen/play_stop/NextButtonControl/NextButton/NextButtonShine
+
+@onready var start_day_button_shine = $TradeScreen/play_stop/StartButtonContro/StartDayButton/StartDayButtonShine
+
+
 @onready var play_time = $PlayTime
 
 @onready var sl_script : sl = $SaveLoaderScript
 
 func _on_tree_exiting():
 	if game_over_triggered == false and on_replay == false and demo_end == false:
-		
+		#PASS NORMALLY IF NOT GAME OVER, NOT REPLAYING, NOT END OF DEMO
 		pass
-		#sl_script.save_global()
-	elif DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:
-		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
+		
+	#ELSE, IF DIR EXISTS, DELETE IT
+	elif DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == true:
+		
 			#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")	
-			
-			var dir = DirAccess.open("user://save" + str(SaveNum.save_number))
-			for file in dir.get_files():
-				dir.remove(file)
+		
+		var dir = DirAccess.open("user://save" + str(SaveNum.save_number))
+		for file in dir.get_files():
+			dir.remove(file)
 	
-	if shop_loaded == true and on_replay == false:
+	if shop_loaded == true and on_replay == false and game_over_triggered == false:
 		save()
 	
 	save_settings()
@@ -211,6 +264,7 @@ func save():
 
 @onready var spin_box_buy = $TradeScreen/ChartPanel/Order/SpinBoxBuy
 @onready var spin_box_sell = $TradeScreen/ChartPanel/Order/SpinBoxSell
+@onready var bg = $TradeScreen/BG
 
 var debug = true
 
@@ -234,13 +288,26 @@ func _input(event):
 			
 	if event.is_action_pressed("Play"):
 		if Engine.time_scale == 1:
-			Engine.time_scale = 2
-			ap.speed_scale /= 2
-			newday_animation.speed_scale /= 2
+			Engine.time_scale = 8
+			ap.speed_scale /= 8
+			newday_animation.speed_scale /= 8
+			animation_player_full_loop.speed_scale = 1/8
+			screenshake_animation.speed_scale = 1/8
+			var bg_shader = bg.material
+			bg_shader.set("shader_parameter/spin_speed" , 10/8)
+			
+			
+			
 		else:
 			Engine.time_scale = 1
 			ap.speed_scale = 1
 			newday_animation.speed_scale = 1
+			animation_player_full_loop.speed_scale = 1
+			screenshake_animation.speed_scale = 1
+			var bg_shader = bg.material
+			bg_shader.set("shader_parameter/spin_speed" , 10)
+			
+			
 #			if is_play_queued == false:
 #		if play_button.button_pressed == true:
 #			play_button.button_pressed = false
@@ -263,11 +330,11 @@ func _input(event):
 		
 		if event.is_action_pressed("ui_up"):
 			#week_due_debt += 10000
-			tokens += 7
+			tokens += 1000000
 		
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance += 2410
+			balance += 100000
 		
 		if event.is_action_pressed("ui_right"):
 			ap.play("shop_trigger_on_blackout")
@@ -357,24 +424,22 @@ func add_new_stock(rand_id = 0, stock_name = "", stock_color = "", stock_day = 0
 		new_stock = new.instantiate()
 		new_stock.main_screen = self
 		if rand_id == 0:
-			var global_save_data: global_save = load("user://savegame0.tres") as global_save
-		
-#			if global_save_data.spawned_stock_count == 0:
-#				new_stock.stock_id = 8
-#				stock_day = 920
-				
-				
-			global_save_data.spawned_stock_count += 1	
-			ResourceSaver.save(global_save_data, "user://savegame0.tres")
-			
+			pass
 			
 		elif rand_id != 0:
 			new_stock.rand_id = rand_id
 			#CHANGE CHECKING FILE TO BE IN ACCORDANCE WITH SAVE NAME AND STOCK ID.
-			if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres") == true:
-				var stock_data : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
-				new_stock.my_data = stock_data.stock_data_dic
+			if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save") == true:
+				#var stock_data : SaveStockData = SafeResourceLoader.load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save")
 				
+				
+
+				var stocksavefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save", FileAccess.READ)
+		
+				var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
+		
+				new_stock.my_data = parsed_stock_data["stock_data_dic"]
+		
 				
 		if price_multiplier != 0:
 			new_stock.price_multiplier = price_multiplier
@@ -561,12 +626,24 @@ var current_price = 0 :
 		set_mouse_price()
 
 	
-		total_assets = share_stack * current_price
+		total_assets = (asset_modifier + share_stack) * current_price
+		
+		var current_total = balance + total_assets
+		gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 
-		gain_percent = ((current_price - buy_price) / buy_price) * 100
+#HIDDEN MODIFIER THAT EDITS TOTAL ASSETS
+#total_assets = (asset_modifier + share_stack) * current_price
+
+var asset_modifier : float = 0:
+	set(value):
+		asset_modifier = value	
+		
+		total_assets = (asset_modifier + share_stack) * current_price
+		
+		var current_total = balance + total_assets
+		gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 		
 		
-	
 var selected_stock : stock = null:
 	set(value):
 		if on_load == false and selected_stock != null:
@@ -1313,8 +1390,7 @@ func _on_trade_bg_msyncer_timeout():
 	
 	var time_dict : Dictionary = Time.get_time_dict_from_system()
 	
-	day_text_4.text = str(time_dict["hour"]) + ":" + str(time_dict["minute"])
-
+	
 func lowpass_bgm(hz):
 	var lowpass = AudioServer.get_bus_effect(2,0)
 	var lowpass2 = AudioServer.get_bus_effect(1,0)
@@ -1533,12 +1609,10 @@ func _on_new_day_timer_timeout():
 			#GENERATES THE NEXT BAR (SHOOT)
 			
 			#IF PASSIVE IS TRIGGERED AND NO NEW DAYS ARE TO BE SPAWNED
-
 			new_day()
 			queued_tick -= 1
 			new_day_timer.wait_time = queued_time
-			
-			
+
 			if resetting_intrinsic == 0:
 				#SETS UP THE NEXT BAR INFO (RELOAD)
 				play_next_skill()
@@ -1617,36 +1691,40 @@ var today_weekday_numb = 1:
 			today_weekday = "WEEKENDS"
 
 
-@onready var day_text = $TradeScreen/TodayStatus/day_infos/DayText
-@onready var day_text_3 = $TradeScreen/TodayStatus/day_infos/DayText3
-@onready var day_text_4 = $TradeScreen/TodayStatus/day_infos/DayText4
+
+@onready var day_text = $TradeScreen/ReworkCalendar/DayText
+@onready var day_text_3 = $TradeScreen/ReworkCalendar/DayText3
+@onready var day_text_4 = $TradeScreen/ReworkCalendar/DayText4
+
 
 
 var today_rework_day = 1:
 	set(value):
-		today_rework_day = value
+		today_rework_day = int(value)
+		
 		age_text.text = "DAY    " + str(today_rework_day) + "/" + str(victory_day)
 		if today_rework_day == 0:
-			day_text.text = "MONDAY"
+			day_text.text = "MON"
 		elif today_rework_day%5 == 0:
-			day_text.text = "FRIDAY"
+			day_text.text = "[color=firebrick]FRI"
 		elif (today_rework_day+1)%5 == 0:
-			day_text.text = "THURSDAY"
+			day_text.text = "THU"
 		elif (today_rework_day+2)%5 == 0:
-			day_text.text = "WEDNESDAY"
+			day_text.text = "WED"
 		elif (today_rework_day+3)%5 == 0:
-			day_text.text = "TUESDAY"
+			day_text.text = "TUE"
 		elif (today_rework_day+4)%5 == 0:
-			day_text.text = "MONDAY"
-			
-		day_text_3.text = "[right]" + str(today_rework_day) + "/" + str(victory_day) + " TIL PROMOTION"
-		if value != 1 and (value-1)%5 == 0:
+			day_text.text = "MON"
+		
+		day_text_4.text = "[right]WEEK " + str(ceil(today_rework_day/5)) + "/" + str(ceil(victory_day/5))
+		day_text_3.text = "[right]DAY " + str(today_rework_day) + "/" + str(victory_day)
+		if today_rework_day != 1 and (today_rework_day-1)%5 == 0:
 			today_rework_week += 1
 		
-var victory_day = 40:
+var victory_day = 10:
 	set(value):
 		victory_day = value
-		day_text_3.text = "[right]" + str(today_rework_day) + "/" + str(victory_day) + " TIL PROMOTION"
+		day_text_3.text = "[right]DAY " + str(today_rework_day) + "/" + str(victory_day)
 		age_text.text = "DAY " + str(today_rework_day) + "/" + str(victory_day)
 
 var today_rework_week = 1:
@@ -1707,7 +1785,7 @@ func kill_stock(current_stock : stock):
 	if current_stock == selected_stock:
 		selected_stock = null
 	
-	var delete_link = "user://save" + str(SaveNum.save_number) + "/" + str(current_stock.rand_id) + ".tres"
+	var delete_link = "user://save" + str(SaveNum.save_number) + "/" + str(current_stock.rand_id) + ".save"
 	DirAccess.remove_absolute(delete_link)
 	
 	
@@ -1880,12 +1958,17 @@ func update_calendar_label():
 var crit_counter = 0
 
 
-@onready var start_day_button = $TradeScreen/play_stop/StartDayButton
 @onready var end_day_button = $TradeScreen/play_stop/EndDayButton
 @onready var pay_debt = $TradeScreen/play_stop/PayDebt
 @onready var play_stop = $TradeScreen/play_stop/PlayStop
-@onready var next_button = $TradeScreen/play_stop/NextButton
 
+@onready var next_button = $TradeScreen/play_stop/NextButtonControl/NextButton
+@onready var next_button_control = $TradeScreen/play_stop/NextButtonControl
+
+
+@onready var start_day_button = $TradeScreen/play_stop/StartButtonContro/StartDayButton
+
+@onready var start_button_contro = $TradeScreen/play_stop/StartButtonContro
 
 @onready var target_text = $TradeScreen/TradeAsset/targetText
 
@@ -2690,21 +2773,22 @@ var queued_message_info : Dictionary
 @onready var noti_thumbnail = $TradeScreen/TradeNotification/NotificationBox/NotiThumbnail
 
 func show_message(title_text:String, desc_text:String, sender_text:String = "null", thumbnail:Resource = load("res://Graphics/UI/skills/bear.png")):
-	if phase == 1:
-		leverage_dropdown.visible = false
-		new_message_arrival.play()
-		#stop_button.button_pressed = true
-		#unplayable = true
-		queued_messages += 1
-
-		queued_message_info[queued_messages] = {
-			"title_text": title_text,
-			"desc_text": desc_text,
-			"sender_text": sender_text,
-			"queued_messages": queued_messages,
-		}
-		noti_thumbnail.texture = thumbnail
-		message.visible = true
+	pass
+#	if phase == 1:
+#		leverage_dropdown.visible = false
+#		new_message_arrival.play()
+#		#stop_button.button_pressed = true
+#		#unplayable = true
+#		queued_messages += 1
+#
+#		queued_message_info[queued_messages] = {
+#			"title_text": title_text,
+#			"desc_text": desc_text,
+#			"sender_text": sender_text,
+#			"queued_messages": queued_messages,
+#		}
+#		noti_thumbnail.texture = thumbnail
+#		message.visible = true
 
 
 func trigger_simple_popup(title_text:String, desc_text:String):
@@ -3071,10 +3155,22 @@ func game_over_text_tween():
 	temptext_tween.tween_property(game_over_text, "visible_ratio", 1.0, 0.8).from(0.0)
 
 func game_over(reason_of_death:String):
+	var current_speed = Engine.time_scale
+	
+	Engine.time_scale = 1
+	ap.speed_scale = 1
+	newday_animation.speed_scale = 1
+	animation_player_full_loop.speed_scale = 1
+	screenshake_animation.speed_scale = 1
+	var bg_shader = bg.material
+	bg_shader.set("shader_parameter/spin_speed" , 10)
+	
+			
+	settings_button.disabled = true
 	
 	if game_over_triggered == false:
 		game_over_triggered = true
-		
+		save()
 		
 		if phase == 2:
 			game_over_screen.position = Vector2(1528,-748)
@@ -3084,12 +3180,13 @@ func game_over(reason_of_death:String):
 		stop_button.button_pressed = true
 		
 		
-		var global_save_data: global_save = load("user://savegame0.tres") as global_save
+		#var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
 		
-		global_save_data.lose_count += 1	
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
 		
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
-		
+
 		#GAMEOVER DESC
 		
 		game_over_desc.text = "[center]" + reason_of_death
@@ -3107,19 +3204,33 @@ func game_over(reason_of_death:String):
 		game_over_desc_2.text = desc2_text
 		
 		
-			
-		global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
-		global_save_data.win_rate = snapped(global_save_data.win_rate, 0.1)
+		var new_win_rate: float = (parsed_save["win_count"] / (parsed_save["win_count"] + (parsed_save["lose_count"]+1))) * 100
+		#global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
+		new_win_rate = snapped(new_win_rate, 0.1)
 		
-		if global_save_data.lose_count + global_save_data.win_count == 0:
-			global_save_data.win_rate = 0
+		if parsed_save["lose_count"] + parsed_save["win_count"] == 0:
+			parsed_save["win_rate"] = 0
 		
-		var desc3_line1 = "[center]WIN RATE: " + str(global_save_data.win_rate) + "%"
-		var desc3_line2 = "(" + str(global_save_data.win_count) + " WINS " + str(global_save_data.lose_count) + " LOSSES)"
+		var desc3_line1 = "[center]WIN RATE: " + str(new_win_rate) + "%"
+		var desc3_line2 = "(" + str(parsed_save["win_count"]) + " WINS " + str(parsed_save["lose_count"]+1) + " LOSSES)"
 		
 		game_over_desc_3.text = desc3_line1 + "\n" + desc3_line2
 		
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		#var old_global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+
+
+		parsed_save["win_rate"] = new_win_rate
+		parsed_save["lose_count"] += 1
+		
+		var jsonstring = JSON.stringify(parsed_save)
+		
+	
+		global_save_data.store_line(jsonstring)
+	
+		global_save_data.close()
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
 		
 		ap.play("game_over")
@@ -3161,7 +3272,16 @@ func game_over(reason_of_death:String):
 #
 #			AudioServer.playback_speed_scale *= 0.95
 
-
+	Engine.time_scale = current_speed
+	ap.speed_scale = 1/current_speed
+	newday_animation.speed_scale = 1/current_speed
+	animation_player_full_loop.speed_scale = 1/current_speed
+	screenshake_animation.speed_scale = 1/current_speed
+	bg_shader = bg.material
+	bg_shader.set("shader_parameter/spin_speed" , 10/current_speed)
+	
+	
+	settings_button.disabled = false
 
 ###############
 ### VICTORY ###
@@ -3184,18 +3304,55 @@ var has_won = false
 var victory_sequence = false
 
 func victory(vic_cond : String):
+	var current_speed = Engine.time_scale
+	
+	Engine.time_scale = 1
+	ap.speed_scale = 1
+	newday_animation.speed_scale = 1
+	animation_player_full_loop.speed_scale = 1
+	screenshake_animation.speed_scale = 1
+	var bg_shader = bg.material
+	bg_shader.set("shader_parameter/spin_speed" , 10)
+	
+	
+	settings_button.disabled = true
+		
 	if demo_end == false:
+		
+		
 		
 		victory_sequence = true
 		
 		stop_button.button_pressed = true
 		
-		var global_save_data: global_save = load("user://savegame0.tres") as global_save
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+	
 		if has_won == false:
-			global_save_data = load("user://savegame0.tres") as global_save
-			global_save_data.win_count += 1
+			
+
+			parsed_save["win_count"] += 1
+		
+			var jsonstring = JSON.stringify(parsed_save)
+		
+
+			global_save_data.store_line(jsonstring)
+			
+			
+			
+#			global_save_data = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#			global_save_data.win_count += 1
 		
 			has_won = true
+		
+		global_save_data.close()
+		
+		
+		global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		
+		parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
 		
 		victory_desc.text = "[center]" + vic_cond
@@ -3213,22 +3370,30 @@ func victory(vic_cond : String):
 		
 		victory_desc_2.text = desc2_text
 		
+		var new_rate : float = ((parsed_save["win_count"]) / ((parsed_save["win_count"]) + parsed_save["lose_count"])) * 100
+		new_rate = snapped(new_rate, 0.01)
 		
-		global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
-		global_save_data.win_rate = snapped(global_save_data.win_rate, 0.01)
-		
-		if global_save_data.lose_count + global_save_data.win_count == 0:
-				global_save_data.win_rate = 0
-		var desc3_line1 = "[center]WIN RATE: " + str(global_save_data.win_rate) + "%"
-		var desc3_line2 = "(" + str(global_save_data.win_count) + " WINS " + str(global_save_data.lose_count) + " LOSSES)"
+		if parsed_save["lose_count"] + parsed_save["win_count"] + 1== 0:
+				new_rate = 0
+		var desc3_line1 = "[center]WIN RATE: " + str(new_rate) + "%"
+		var desc3_line2 = "(" + str(parsed_save["win_count"]) + " WINS " + str(parsed_save["lose_count"]) + " LOSSES)"
 		
 		victory_desc_3.text = desc3_line1 + "\n" + desc3_line2
 		
 		
 		
 		
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		parsed_save["win_rate"] = new_rate
+		
+		var jsonstring = JSON.stringify(parsed_save)
+		
+
+		global_save_data.store_line(jsonstring)
+		
+		global_save_data.close()
 		
 		trade_bgm.stream_paused = true
 		
@@ -3258,6 +3423,8 @@ func victory(vic_cond : String):
 		var tween2 = self.create_tween()
 		tween2.tween_property(trade_bgm, "volume_db", 0, 2).from(-20)
 	
+	
+	
 	elif demo_end == true:
 		has_won = true
 		victory_sequence = true
@@ -3266,7 +3433,11 @@ func victory(vic_cond : String):
 		
 		continue_button.disabled = true
 		
-		var global_save_data: global_save = load("user://savegame0.tres") as global_save
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		#var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
 		#global_save_data.win_count += 1
 		
 		victory_title.text = "[center]END OF DEMO"
@@ -3287,20 +3458,35 @@ func victory(vic_cond : String):
 		victory_desc_2.text = desc2_text
 		
 		
-		global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
-		global_save_data.win_rate = snapped(global_save_data.win_rate, 0.01)
+		var new_rate : float = ((parsed_save["win_count"]) / (parsed_save["win_count"] + parsed_save["lose_count"])) * 100
+		new_rate = snapped(new_rate, 0.01)
 		
-		if global_save_data.lose_count + global_save_data.win_count == 0:
-				global_save_data.win_rate = 0
-		var desc3_line1 = "[center]WIN RATE: " + str(global_save_data.win_rate) + "%"
-		var desc3_line2 = "(" + str(global_save_data.win_count) + " WINS " + str(global_save_data.lose_count) + " LOSSES)"
+		if parsed_save["lose_count"] + parsed_save["win_count"] + 1 == 0:
+				new_rate = 0
+		var desc3_line1 = "[center]WIN RATE: " + str(new_rate) + "%"
+		var desc3_line2 = "(" + str(parsed_save["win_count"]) + " WINS " + str(parsed_save["lose_count"]) + " LOSSES)"
 		
 		victory_desc_3.text = desc3_line1 + "\n" + desc3_line2
 		
 		
 		
 		
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+
+		
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		parsed_save["win_rate"] = new_rate
+		parsed_save["win_count"] += 1
+		
+		var jsonstring = JSON.stringify(parsed_save)
+		
+
+		
+		global_save_data.store_line(jsonstring)
+		
+		global_save_data.close()
+		
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
 		
 		trade_bgm.stream_paused = true
@@ -3331,18 +3517,44 @@ func victory(vic_cond : String):
 		var tween2 = self.create_tween()
 		tween2.tween_property(trade_bgm, "volume_db", 0, 2).from(-20)
 
+	
+	
+	Engine.time_scale = current_speed
+
+	ap.speed_scale = 1/current_speed
+	newday_animation.speed_scale = 1/current_speed
+	animation_player_full_loop.speed_scale = 1/current_speed
+	screenshake_animation.speed_scale = 1/current_speed
+	bg_shader = bg.material
+	bg_shader.set("shader_parameter/spin_speed" , 10/current_speed)
+	
+	
+	settings_button.disabled = false
 
 
 var on_replay = false
 
 func _on_replay_button_pressed():
-	
+	ap.stop()
+	ap.play("RESET")
 	on_replay = true
 	
-	var global_save_data: global_save = load("user://savegame0.tres") as global_save
-	global_save_data.game_count += 1
-	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#	var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#	global_save_data.game_count += 1
+#	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+	var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+	#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+	var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 	
+	
+	parsed_save["game_count"] += 1
+		
+	var jsonstring = JSON.stringify(parsed_save)
+
+
+	global_save_data.store_line(jsonstring)
+	global_save_data.close()
 	AudioServer.playback_speed_scale = 1
 	
 	get_tree().reload_current_scene()
@@ -3350,7 +3562,7 @@ func _on_replay_button_pressed():
 
 func _on_mainmenu_button_pressed():
 	AudioServer.playback_speed_scale = 1
-	DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")
+	#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")
 	get_tree().change_scene_to_file("res://start_screen.tscn")
 	
 
@@ -3363,7 +3575,8 @@ func _on_continue_button_pressed():
 	_on_reroll_hand()
 	
 	today_rework_day += 1
-	next_button.visible = true
+	
+	button_controls.visible = false
 
 	if daily_report.debt_days.has(str(today_rework_day)) == true :
 		week_due_debt = daily_report.debt_days[str(today_rework_day)]
@@ -5021,34 +5234,75 @@ func _on_setting_coverer_shop_pressed():
 @onready var world_environment = $WorldEnvironment
 
 var global_setting_data : global_settings
+@onready var animation_player_full_loop = $AnimationPlayerFullLoop
+@onready var screenshake_animation = $screenshakeAnimation
 
 func setup_settings():
 	
-	if FileAccess.file_exists("user://settings.tres") == false:
-		global_setting_data = global_settings.new()
-		ResourceSaver.save(global_setting_data, "user://settings.tres")
+	if FileAccess.file_exists("user://settings.save") == false:
+		var data = global_settings.new()
+		var save_file = FileAccess.open("user://settings.save", FileAccess.WRITE)	
+		var settingsavedata = {
+			"master_vol" : data.master_vol,
+			"sfx_vol" : data.sfx_vol,
+			"bgm_vol" : data.bgm_vol,
+			"fullscreen" : data.fullscreen,
+			"filter" : data.filter,
+			"fov" : data.fov,
+			"resizable_window" : data.resizable_window,
+			"glow" : data.glow,
+			"mouse_move" : data.mouse_move,
+			"screenshake" : data.screenshake,
+			"game_speed" : data.game_speed,
+			}
+		
+		var jsonstring = JSON.stringify(settingsavedata)
+		
+		save_file.store_line(jsonstring)
 		
 		
-	var global_settings_data : global_settings = load("user://settings.tres")
+	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
+	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)
 	
-	if global_settings_data.fullscreen == true:
+	var global_settings_data = JSON.parse_string(savefile.get_as_text())
+	
+	
+	if global_settings_data["fullscreen"] == true:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		
-	if global_settings_data.filter == true:
+	if global_settings_data["filter"] == true:
 		filter.visible = true
 		filter_2.visible = true
 	else:
 		filter.visible = false
 		filter_2.visible = false
 		
-	if global_settings_data.mouse_move == true:
+	if global_settings_data["mouse_move"] == true:
 		mouse_move = true
 	else:
 		mouse_move = false
 	
-	if global_settings_data.screenshake == true:
+	if global_settings_data["game_speed"] == 2:
+		Engine.time_scale = 2
+		ap.speed_scale /= 2
+		newday_animation.speed_scale /= 2
+		animation_player_full_loop.speed_scale = 1/2
+		screenshake_animation.speed_scale = 1/2
+		var bg_shader = bg.material
+		bg_shader.set("shader_parameter/spin_speed" , 10/5)
+		
+	else:
+		Engine.time_scale = 1
+		ap.speed_scale = 1
+		newday_animation.speed_scale = 1
+		animation_player_full_loop.speed_scale = 1
+		screenshake_animation.speed_scale = 1
+		var bg_shader = bg.material
+		bg_shader.set("shader_parameter/spin_speed" , 10)
+		
+	if global_settings_data["screenshake"] == true:
 		enable_screenshake = true
 	else:
 		enable_screenshake = false
@@ -5057,18 +5311,20 @@ func setup_settings():
 		#DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_RESIZE_DISABLED, true)
 		
 		
-	if global_settings_data.glow == true:
+	if global_settings_data["glow"] == true:
 		world_environment.environment.glow_enabled = true
 	else:
 		world_environment.environment.glow_enabled = false	
 
-	
-	
-	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data.master_vol))
-	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data.sfx_vol)) 
-	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data.bgm_vol))
+	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
+	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"])) 
+	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
 
 	print(AudioServer.get_bus_volume_db(0))
+	
+	var jsonstring = JSON.stringify(global_settings_data)
+	
+	savefile.store_line(jsonstring)
 
 var enable_screenshake = true
 
@@ -5089,12 +5345,27 @@ func db_convert(value : float) -> float:
 
 
 func save_settings():
-	var global_settings_data : global_settings = load("user://settings.tres")
 	
-	if global_settings_data.fullscreen == false:
-		global_settings_data.screen_res = DisplayServer.window_get_size()
+	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)	
+	var global_settings_data = JSON.parse_string(savefile.get_as_text())
+	
+	if global_settings_data["fullscreen"] == false:
+		global_settings_data["screen_res"] = DisplayServer.window_get_size()
 		
-	ResourceSaver.save(global_settings_data, "user://settings.tres")
+		
+	var jsonstring = JSON.stringify(global_settings_data)
+	
+	savefile.store_line(jsonstring)
+	
+	
+	savefile.close()
+	
+#	var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
+#
+#	if global_settings_data.fullscreen == false:
+#		global_settings_data.screen_res = DisplayServer.window_get_size()
+#
+#	ResourceSaver.save(global_settings_data, "user://settings.tres")
 
 
 
@@ -6582,14 +6853,29 @@ func extra_new_day_checker():
 
 
 func global_save_onload():
-	var global_save_data: global_save = load("user://savegame0.tres") as global_save
+	pass
+#	var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#
+#
+#	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+#	var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+#	#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#	var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+#
+#	var testsavedata = {
+#		"tutorial_complete": parsed_save["tutorial_complete"],
+#		"game_count": parsed_save["game_count"],
+#		"win_rate": parsed_save["win_rate"],
+#		"lose_count": parsed_save["lose_count"],
+#		"win_count": parsed_save["win_count"],
+#		}
+#
+#	var jsonstring = JSON.stringify(testsavedata)
+#
+#	global_save_data.store_line(jsonstring)
+#	global_save_data.close()
 	
-	global_save_data.trade_count -= trade_count
-	global_save_data.trade_amount -= trade_amount
-	
-	ResourceSaver.save(global_save_data, "user://savegame0.tres")
-
-
 var biggest_profit : int = 0
 var highest_return : float = 0
 var highest_total_value : int = 0
@@ -6598,31 +6884,50 @@ var highest_total_value : int = 0
 
 
 func global_save_onsave():
-	var global_save_data: global_save = load("user://savegame0.tres") as global_save
 	
-	global_save_data.trade_count += trade_count
-	global_save_data.trade_amount += trade_amount
+	pass
 	
-
+#	var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+#	#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#	var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+#
+#	var testsavedata = {
+#		"tutorial_complete": parsed_save["tutorial_complete"],
+#		"game_count": parsed_save["game_count"],
+#		"win_rate": parsed_save["win_rate"],
+#		"lose_count": parsed_save["lose_count"],
+#		"win_count": parsed_save["win_count"],
+#		}
+#
+#	var jsonstring = JSON.stringify(testsavedata)
+#
+#	global_save_data.store_line(jsonstring)
+#	global_save_data.close()
+	#var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
 	
-	
-	
-	if today_age > global_save_data.highest_age:
-		global_save_data.highest_age = today_age
-		
-	if level > global_save_data.highest_level:
-		global_save_data.highest_level = level
-		
-	if biggest_profit > global_save_data.biggest_profit:
-		global_save_data.biggest_profit = biggest_profit
-		
-	if highest_return > global_save_data.highest_return:
-		global_save_data.highest_return = highest_return
-	
-	if total_value > global_save_data.highest_total_value:
-		global_save_data.highest_total_value = total_value
-	
-	ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#	global_save_data.trade_count += trade_count
+#	global_save_data.trade_amount += trade_amount
+#
+#
+#
+#
+#
+#	if today_age > global_save_data.highest_age:
+#		global_save_data.highest_age = today_age
+#
+#	if level > global_save_data.highest_level:
+#		global_save_data.highest_level = level
+#
+#	if biggest_profit > global_save_data.biggest_profit:
+#		global_save_data.biggest_profit = biggest_profit
+#
+#	if highest_return > global_save_data.highest_return:
+#		global_save_data.highest_return = highest_return
+#
+#	if total_value > global_save_data.highest_total_value:
+#		global_save_data.highest_total_value = total_value
+#
+	#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 
 
 
@@ -6920,10 +7225,18 @@ var modify_stock_price_cooldown = 0
 
 
 func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_dur: int, save_day_index = target_stock.day + 1):
-	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".tres" 
+	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save" 
 	
 	if modify_stock_price_cooldown == 0 and FileAccess.file_exists(file_name) == true:
-		var targetfile : SaveStockData = load(file_name)
+		var stocksavefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.READ)
+		
+		var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
+
+		#new_stock.my_data = parsed_stock_data["stock_data_dic"]
+
+
+		var targetfile = SaveStockData.new()
+		targetfile.stock_data_dic = parsed_stock_data["stock_data_dic"]
 		var target_data = targetfile.stock_data_dic
 		var current_day = target_stock.day
 		
@@ -6993,16 +7306,38 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 		
 		targetfile.stock_data_dic = target_data
 		
-		ResourceSaver.save(targetfile, file_name)	
-				
+		#ResourceSaver.save(targetfile, file_name)	
+		
+		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
+			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
+		
+		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)	
+		
+		var stocksavedata = {
+			"stock_data_dic": targetfile.stock_data_dic,
+			}
+		
+		var jsonstring = JSON.stringify(stocksavedata)
+		
+		
+		save_file.store_line(jsonstring)
+		
 		target_stock.my_data = targetfile.stock_data_dic
 
 func add_stock_data(target_stock: stock, add_amont: int):
-	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".tres" 
+	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save" 
 	
-	if modify_stock_price_cooldown == 0 and FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".tres") == true:
-		var targetfile : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".tres")
+	if modify_stock_price_cooldown == 0 and FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save") == true:
+		
+		var stocksavefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.READ)
+		
+		var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
+
+		var targetfile = SaveStockData.new()
+		
+		targetfile.stock_data_dic = parsed_stock_data["stock_data_dic"]
 		var target_data = targetfile.stock_data_dic
+		
 		var current_day = target_stock.day
 		
 				
@@ -7061,13 +7396,22 @@ func add_stock_data(target_stock: stock, add_amont: int):
 		
 		targetfile.stock_data_dic = target_data
 		
+	
+		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
+			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
+		
+		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)	
+		
+		var stocksavedata = {
+			"stock_data_dic": targetfile.stock_data_dic,
+			}
+		
+		var jsonstring = JSON.stringify(stocksavedata)
 		
 		
-		ResourceSaver.save(targetfile, file_name)	
-				
+		save_file.store_line(jsonstring)
+		
 		target_stock.my_data = targetfile.stock_data_dic
-
-
 
 var subscriber_count : int
 var paid_subscriber_count : int
@@ -7145,7 +7489,11 @@ var game_just_started = true
 
 func _on_start_day_button_pressed():
 	#new_message_arrival.play()
-	start_day_button.visible = false
+	#start_day_button.visible = false
+	start_button_contro.visible = false
+	button_controls.visible = true
+	
+	
 	
 	if shop_loaded == true or game_just_started == true:
 		
@@ -7176,15 +7524,19 @@ func _on_start_day_button_pressed():
 	
 		if shop_loaded == false:
 			buy_queued_button.disabled = true
+			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			discard_queued_button.disabled = true
 			skip_round_button.disabled = true
+			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			stock_list.visible = true
 			new_stock.add_bar(29, true)
 			disable_all_skill()
 		else:
 			buy_queued_button.disabled = false
+			buy_queued_button.modulate = Color(1, 1, 1, 1)
 			discard_queued_button.disabled = false
 			skip_round_button.disabled = false
+			skip_round_button.modulate = Color(1, 1, 1, 1)
 			
 			hand_mode_norm = true
 			move_mode_button.disabled = false
@@ -7268,7 +7620,9 @@ func _on_next_button_pressed():
 @onready var day_infos = $TradeScreen/TodayStatus/day_infos
 
 func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = null, index5 = null, index6 = null, indexp1 = null, indexp2 = null, indexp3 = null, indup1 = null, indup2 = null, indup3 = null, indexevent = null):
-	next_button.visible = false
+	next_button_control.visible = false
+	#start_day_button.visible =true
+	start_button_contro.visible = true
 	chart_panel.visible = false
 	lines.visible = false
 	stock_list.visible = false
@@ -7314,9 +7668,10 @@ func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = nul
 	
 	await get_tree().create_timer(1).timeout
 	
-	start_day_button.visible = true
+	#start_day_button.visible = true
+	start_button_contro.visible = true
 	
-	next_button.visible = false
+	next_button_control.visible = false
 	chart_panel.visible = false
 	lines.visible = false
 	day_infos.visible = false
@@ -7501,7 +7856,8 @@ func _on_debt_proceed_pressed():
 			
 			await get_tree().create_timer(1).timeout
 			
-			start_day_button.visible = true
+			#start_day_button.visible = true
+			start_button_contro.visible = true
 			
 		else:
 			victory("`THE MANIPULATOR'")
@@ -7525,7 +7881,8 @@ func _on_debt_proceed_pressed():
 			
 			await get_tree().create_timer(1).timeout
 			
-			start_day_button.visible = true
+			#start_day_button.visible = true
+			start_button_contro.visible = true
 			
 	else:
 		game_over("FAILED TO PAY BILL ON WEEK" + str(today_week))	
@@ -7841,6 +8198,9 @@ func add_new_passive_button(skill_index, temp_disabled = false):
 		target.connect_signal()
 		
 		
+		if int(skill_index) >= 10000:
+			passive_my_skills.move_child(target, 0)
+		
 	else:
 		print("NO NEW PASSIVE BUTTON TARGET")
 
@@ -7872,7 +8232,7 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	
 	####-----------------
 	target.mydictkey = null
-	target.brand = ""
+	target.brand = []
 	target.price_modifier_mult = 1
 	target.price_modifier_add = 0
 	target.starting_repeat_count = 0
@@ -7885,7 +8245,7 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	target.skill_shine.visible = false
 	target.cooldown_progress_bar.value = 2
 	target.use_button.disabled = false
-	target.id = 0
+	target.id = []
 	target.remove_queued = false
 	target.deactivate = false
 	target.immovable = false
@@ -8033,8 +8393,33 @@ var full_deck : Dictionary = {
 		"tags": {},
 		"level": 0
 	},   
-
 	
+	"17": {
+		"index": 2009,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	
+	"18": {
+		"index": 2010,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"180": {
+		"index": 2010,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	
+	"170": {
+		"index": 2009,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
 	}:
 	set(value):
 		full_deck = value
@@ -8752,9 +9137,10 @@ var share_stack : int = 0:
 			share_changed.emit()
 
 				
-		total_assets = share_stack * current_price
+		total_assets = (asset_modifier + share_stack) * current_price
 
-		gain_percent = ((current_price - buy_price) / buy_price) * 100
+		var current_total = balance + total_assets
+		gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 		
 signal share_changed
 
@@ -8877,7 +9263,7 @@ signal day_over
 
 @onready var token_text = $TradeScreen/Calendar/TokenControl/TokenText
 
-var tokens: int = 0:
+var tokens: int = 5:
 	set(value):
 		tokens = value
 		token_text.text = "[right]TOKENS: " + str(format_number_big_with_k(tokens))
@@ -9056,10 +9442,11 @@ var rare_reroll_cost = 5
 	
 
 
-@onready var buy_queued_button = $TradeScreen/MySkills/BuyQueuedButton
 @onready var sell_queued_button = $TradeScreen/MySkills/SellQueuedButton
 @onready var discard_queued_button = $TradeScreen/MySkills/DiscardQueuedButton
-@onready var skip_round_button = $TradeScreen/MySkills/SkipRoundButton
+
+@onready var buy_queued_button = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton
+@onready var skip_round_button = $TradeScreen/MySkills/ButtonControls/SkipRoundButton
 
 var base_remaining_sells = 2
 var base_remaining_discards = 3
@@ -9080,8 +9467,8 @@ var total_assets : float:
 var gain_percent : float:
 	set(value):
 		gain_percent = snappedf(value, 0.01)
-		if short_sell_is == true:
-			gain_percent = snappedf(-value, 0.01)
+#		if short_sell_is >= 1:
+#			gain_percent = snappedf(-value, 0.01)
 			
 		if total_assets == 0:
 			gain_percent = 0
@@ -9102,21 +9489,29 @@ var gain_percent : float:
 		#total_assets_text.add_theme_color_override("default_color", Color.from_hsv(0.1,0.7-(new_v-0.49),1))
 		total_assets_frame.modulate = Color.from_hsv(0.12,1,new_v)
 		
+		print("CURRENT TOTAL: ", balance + total_assets)
+		
 var buy_price : float
 var bought_amount : float
 
+var day_start_grand_total : float
 
 		
 func trigger_all():
 	pass
 
 
-@onready var deal_button_text = $TradeScreen/MySkills/ButtonControls/Control/DealFrame/DealButtonText
-@onready var deal_remaining_frame = $TradeScreen/MySkills/ButtonControls/Control/DealFrame/Control/DealRemainingFrame
-@onready var remaining_sells_text = $TradeScreen/MySkills/ButtonControls/Control/DealFrame/Control/DealRemainingFrame/RemainingSellsText
-@onready var discard_button_text = $TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame/DiscardButtonText
-@onready var discard_remaining_frame = $TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame/Control/DiscardRemainingFrame
-@onready var remaining_discardtext = $TradeScreen/MySkills/ButtonControls/Control2/DiscardFrame/Control/DiscardRemainingFrame/RemainingDiscardtext
+@onready var deal_button_text = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton/DealButtonText
+
+@onready var remaining_sells_text = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton/RemainingSellsText
+
+@onready var discard_button_text = $TradeScreen/MySkills/ButtonControls/SkipRoundButton/DiscardButtonText
+@onready var discard_remaining_frame = $TradeScreen/MySkills/ButtonControls/SkipRoundButton/Control/DiscardRemainingFrame
+@onready var remaining_discardtext = $TradeScreen/MySkills/ButtonControls/SkipRoundButton/Control/DiscardRemainingFrame/RemainingDiscardtext
+
+
+@onready var deal_remaining_frame = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton/Control/DealRemainingFrame
+@onready var deal_frame = $TradeScreen/MySkills/ButtonControls/Control/DealFrame
 
 
 var remaining_sells = 2:
@@ -9174,7 +9569,9 @@ func _on_buy_queued_button_pressed():
 				
 			discard_queued_button.disabled = true
 			skip_round_button.disabled = true
+			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			buy_queued_button.disabled = true
+			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			sell_queued_button.disabled = true
 			
 			
@@ -9187,7 +9584,7 @@ func _on_buy_queued_button_pressed():
 			remove_mode_button.disabled = true
 			
 			day_start_cash = balance
-			
+			day_start_grand_total = balance
 #			buy_queued_button.visible = false
 #			sell_queued_button.visible = true
 			disable_all_skill()
@@ -9203,7 +9600,9 @@ func _on_sell_queued_button_pressed():
 		if queued_skills.get_child_count() <= max_card_count:
 			discard_queued_button.disabled = true
 			skip_round_button.disabled = true
+			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			buy_queued_button.disabled = true
+			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			sell_queued_button.disabled = true
 			
 			remaining_sells -= 1
@@ -9222,7 +9621,9 @@ func _on_discard_queued_button_pressed():
 			
 			discard_queued_button.disabled = true
 			skip_round_button.disabled = true
+			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			buy_queued_button.disabled = true
+			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 			sell_queued_button.disabled = true
 			
 			var index = 0
@@ -9239,8 +9640,10 @@ func _on_discard_queued_button_pressed():
 			if remaining_discards > 0 :
 				discard_queued_button.disabled = false
 				skip_round_button.disabled = false
+				skip_round_button.modulate = Color(1, 1, 1, 1)
 				
 			buy_queued_button.disabled = false
+			buy_queued_button.modulate = Color(1, 1, 1, 1)
 			sell_queued_button.disabled = false
 			
 			await get_tree().create_timer(0.5).timeout
@@ -9264,7 +9667,9 @@ func _on_skip_round_button_pressed():
 			
 			
 		skip_round_button.disabled = true
+		skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		buy_queued_button.disabled = true
+		buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		all_cards_button.disabled = true
 		discard_cards_button.disabled = true
@@ -9357,64 +9762,77 @@ func play_next_skill():
 		
 		if queued_skills.get_child_count() >= index + 1:
 			if current_queue_skill.get_index() != 0:
-				if current_queue_skill.id != queued_skills.get_child(index).id and current_queue_skill.has_repeated == false:
-					current_queue_skill.has_repeated = true
-					var sum : int = 0
-					#SUM = HOW MANY CARDS ARE IN COMBO
-					while current_queue_skill.id == queued_skills.get_child(index-n).id and n <= index:
-						n+=1
-						sum += 1
-						print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
-						
-					if sum == 4:
-						five_row.emit()
-						
-					if sum >= min_cards_for_combo: 
-						combo_triggered.emit()
-						
-						n -= 1
+				var idindex = 0
+				for v in current_queue_skill.id.size():
 					
-						#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
-						queued_tick += sum
-						current_queue_skill = queued_skills.get_child(index-n)
-						current_queue_skill.remaining_repeat_count += 1
-						
+					if current_queue_skill.id.size() > idindex:
+					
+						if queued_skills.get_child(index).id.has(current_queue_skill.id[idindex]) == false and current_queue_skill.has_repeated == false:
+							current_queue_skill.has_repeated = true
+							var sum : int = 0
+							#SUM = HOW MANY CARDS ARE IN COMBO
+							while queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true and n <= index:
+								n+=1
+								sum += 1
+								print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
+								
+							if sum == 4:
+								five_row.emit()
+								
+							if sum >= min_cards_for_combo: 
+								combo_triggered.emit()
+								
+								n -= 1
+							
+								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
+								queued_tick += sum
+								current_queue_skill = queued_skills.get_child(index-n)
+								current_queue_skill.remaining_repeat_count += 1
+								break
+								
+						idindex += 1
 		
 		else:
 			n = 2
 			var sum : int = 0
 			
-			if current_queue_skill.has_repeated == false:
-				current_queue_skill.has_repeated = true
+			var idindex = 0
+			for v in current_queue_skill.id.size():
 				
-				while index-n >= 0 and current_queue_skill.id == queued_skills.get_child(index-n).id:
-					n+=1
-					sum += 1
-					print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
-				
-				if sum == 4:
-					five_row.emit()
-				
-				#COMBO IF 3 OR MORE CARDS ARE IN A ROW
-				if sum >= min_cards_for_combo:
-					
-					combo_triggered.emit()
-					
-					n -= 1
-					
-					#already_triggered_skill = current_queue_skill
-					queued_tick += sum
-					current_queue_skill = queued_skills.get_child(index-n)
-					current_queue_skill.remaining_repeat_count += 1
-				
-		
-		if current_queue_skill.id == 0:
+				if current_queue_skill.id.size() > idindex:		
+					if current_queue_skill.has_repeated == false:
+						current_queue_skill.has_repeated = true
+						
+						while index-n >= 0 and queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true:
+							n+=1
+							sum += 1
+							print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
+						
+						if sum == 4:
+							five_row.emit()
+						
+						#COMBO IF 3 OR MORE CARDS ARE IN A ROW
+						if sum >= min_cards_for_combo:
+							
+							combo_triggered.emit()
+							
+							n -= 1
+							
+							#already_triggered_skill = current_queue_skill
+							queued_tick += sum
+							current_queue_skill = queued_skills.get_child(index-n)
+							current_queue_skill.remaining_repeat_count += 1
+							break
+							
+					idindex += 1	
+			
+		if current_queue_skill.id.has(0):
 			bull_type_triggered.emit()
 		
-		if current_queue_skill.id == 1:
+		if current_queue_skill.id.has(1):
 			bear_type_triggered.emit()
 
-		if current_queue_skill.id == 3:
+		if current_queue_skill.id.has(3):
 			bird_type_triggered.emit()
 		
 		if queued_skills.get_child_count() == 1:
@@ -9522,12 +9940,12 @@ func play_next_skill2():
 ##
 			
 	#CHECK IF 'WHIPSAW' UPGRADE EXISTS
-	if current_queue_skill.tags.has("5") and current_queue_skill.tag2_done == false:
-		if current_queue_skill.get_index() != 0:
-			if current_queue_skill.brand != queued_skills.get_child(index-2).brand:
-				current_queue_skill.remaining_repeat_count += current_queue_skill.tags["5"]
-				current_queue_skill.tag2_done = true
-	
+#	if current_queue_skill.tags.has("5") and current_queue_skill.tag2_done == false:
+#		if current_queue_skill.get_index() != 0:
+#			if current_queue_skill.brand != queued_skills.get_child(index-2).brand:
+#				current_queue_skill.remaining_repeat_count += current_queue_skill.tags["5"]
+#				current_queue_skill.tag2_done = true
+#
 	
 	
 	
@@ -9602,47 +10020,63 @@ func show_combos_visually():
 			
 			
 			#CHECKING COMBO IN GENERAL
+			
+			
+			
 			if queued_skills.get_child_count() >= index + 1:
-				if target_skill.id != queued_skills.get_child(index).id:
+				#CHECK FOR EACH typeID
+				var idindex = 0
+				for v in target_skill.id.size():
+					#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
+					if queued_skills.get_child(index).id.has(target_skill.id[idindex]) == false:
+						var n = 2
+						
+						#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+						if target_skill.get_index() != 0:
+							var sum : int = 0
+							#SUM = HOW MANY CARDS ARE IN COMBO
+							#WHILE PREV CARD HAS THE CHECKING TYPE
+							while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+								#queued_skills.get_child(index-n).skill_shine.visible = true
+								sum += 1
+								n += 1
+							
+							n = 2
+							
+							if sum >= min_cards_for_combo:
+								target_skill.skill_shine.visible = true
+								while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+									queued_skills.get_child(index-n).skill_shine.visible = true
+									n += 1
+				
+					idindex += 1
+			
+			else:
+				
+				var idindex = 0
+				
+				for v in target_skill.id.size():
 					var n = 2
 					
 					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
 					if target_skill.get_index() != 0:
 						var sum : int = 0
 						#SUM = HOW MANY CARDS ARE IN COMBO
-						while target_skill.id == queued_skills.get_child(index-n).id and n <= index:
+						while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
 							#queued_skills.get_child(index-n).skill_shine.visible = true
 							sum += 1
 							n += 1
 						
 						n = 2
-						
 						if sum >= min_cards_for_combo:
 							target_skill.skill_shine.visible = true
-							while target_skill.id == queued_skills.get_child(index-n).id:
-								queued_skills.get_child(index-n).skill_shine.visible = true
-								n += 1
 							
-			
-			else:
-				var n = 2
-				
-				#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
-				if target_skill.get_index() != 0:
-					var sum : int = 0
-					#SUM = HOW MANY CARDS ARE IN COMBO
-					while target_skill.id == queued_skills.get_child(index-n).id and n <= index:
-						#queued_skills.get_child(index-n).skill_shine.visible = true
-						sum += 1
-						n += 1
+							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
+									queued_skills.get_child(index-n).skill_shine.visible = true
+									n += 1
 					
-					n = 2
-					if sum >= min_cards_for_combo:
-						target_skill.skill_shine.visible = true
-						
-						while n <= index and target_skill.id == queued_skills.get_child(index-n).id:
-								queued_skills.get_child(index-n).skill_shine.visible = true
-								n += 1
+					idindex += 1
+					
 			qq += 1
 			
 func hide_combos_visualy():
@@ -9657,7 +10091,7 @@ func hide_combos_visualy():
 signal immediate_buy_end
 
 var negative_buy_limit = 0
-var short_sell_is = false
+var short_sell_is = 0
 var short_sell_lev = 0 
 
 func immediate_buy_trigger():
@@ -9665,17 +10099,22 @@ func immediate_buy_trigger():
 	await get_tree().create_timer(0.5).timeout
 	
 	var amount = floori((balance + negative_buy_limit) / current_price)
-	if short_sell_is == true:
+	
+
+	if short_sell_is >= 1:
 		amount = floori(-((balance * short_sell_lev) + negative_buy_limit) / current_price)
-		
+	
+
+	
 	share_stack = amount
 	balance -= amount * current_price
 	
-	total_assets = share_stack * current_price
+	total_assets = (asset_modifier + share_stack) * current_price
 	buy_price = current_price
 	bought_amount = amount * current_price
 	
-	gain_percent = ((current_price - buy_price) / buy_price) * 100
+	var current_total = balance + total_assets
+	gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 
 	newday_animation.play("NewPhase")
 	buy_sfx.play()
@@ -9690,14 +10129,16 @@ func buy_trigger():
 	await get_tree().create_timer(0.5).timeout
 	
 	var amount = floori(balance / current_price)
+	
 	share_stack += amount
 	balance -= amount * current_price
 	
-	total_assets = share_stack * current_price
+	total_assets = (asset_modifier + share_stack) * current_price
 	buy_price = current_price
 	bought_amount = amount * current_price
 	
-	gain_percent = ((current_price - buy_price) / buy_price) * 100
+	var current_total = balance + total_assets
+	gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 	
 	newday_animation.play("NewPhase")
 	buy_sfx.play()
@@ -9721,8 +10162,8 @@ func sell_trigger():
 	else:
 		format_new_log("SOLD FOR " + str(gain_percent) + "% !!!", true)	
 		
-	balance += share_stack * current_price
-	
+	balance += total_assets
+	day_start_grand_total = balance
 	
 	var addedcash = balance - day_start_cash
 	
@@ -9733,19 +10174,23 @@ func sell_trigger():
 	else:
 		cash_title.text = "-$" + format_number_big_with_k(addedcash*-1)
 	
-	
-	share_stack = 0
-	total_assets = 0
-	buy_price = 100
-	bought_amount = 0
-	gain_percent = 0
-	
 	if gain_percent >= 0:
 		newday_animation.play("ScreenShake_Green")
 		sell_positive.play()
 	else:
 		newday_animation.play("ScreenShake")
 		sell_negative.play()
+		
+	share_stack = 0
+	total_assets = 0
+	buy_price = 100
+	bought_amount = 0
+	
+	
+	
+	gain_percent = 0
+	
+	
 	
 	
 	sell_complete.emit()
@@ -9773,7 +10218,7 @@ func end_skill_play():
 	skill_play_finished.emit()
 	
 	await get_tree().create_timer(1).timeout
-	skill_reroll_audio.play()
+	#skill_reroll_audio.play()
 	
 	var index = 0
 #	for x in queued_skills.get_child_count():
@@ -9812,6 +10257,7 @@ func _on_queued_skills_child_exiting_tree(node):
 func _on_queued_skills_child_entered_tree(node):
 	sell_queued_button.disabled = false
 	buy_queued_button.disabled = false
+	buy_queued_button.modulate = Color(1, 1, 1, 1)
 			
 	if queued_skills.get_child_count() > max_card_count:
 		active_module_count.text = "[right][color=red]QUEUED CARDS: " + str(queued_skills.get_child_count()) + "/" + str(max_card_count)
@@ -9906,7 +10352,9 @@ var resetting_intrinsic = 0:
 				#FINISH SINGLE QUEUED LOOP
 				discard_queued_button.disabled = false
 				skip_round_button.disabled = false
+				skip_round_button.modulate = Color(1, 1, 1, 1)
 				buy_queued_button.disabled = false
+				buy_queued_button.modulate = Color(1, 1, 1, 1)
 				sell_queued_button.disabled = false
 				
 				await get_tree().create_timer(0.5).timeout
@@ -9957,7 +10405,7 @@ func reset_all_flags():
 	queued_time = 1.067/2
 	consecutive_play_speed_stack = 0
 	max_card_count = base_max_card_count
-	
+	asset_modifier = 0
 	hand_modify_cost = base_hand_modify_cost
 	
 	changeamount = 0 
@@ -10014,7 +10462,9 @@ func end_full_turn():
 	if today_rework_day%5 != 0:
 		discard_queued_button.disabled = true
 		skip_round_button.disabled = true
+		skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		buy_queued_button.disabled = true
+		buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		sell_queued_button.disabled = true
 				
 		#save()
@@ -10115,6 +10565,11 @@ var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 var remove_cursor = load("res://Graphics/UI/Cursors/cursor_remove.png")
 var move_cursor = load("res://Graphics/UI/Cursors/cursor_move.png")
 
+
+
+@onready var move_mode_highlight = $TradeScreen/MySkills/CardModes/move_mode_button/MoveModeHighlight
+@onready var discard_mode_highlight = $TradeScreen/MySkills/CardModes/remove_mode_button/DiscardModeHighlight
+
 var hand_mode_norm = false:
 	set(value):
 		hand_mode_norm = value
@@ -10124,7 +10579,10 @@ var hand_mode_norm = false:
 			hand_mode_remove = false
 			mode_move_target_1 = null
 			Input.set_custom_mouse_cursor(temp_cursor)
-		
+			
+			move_mode_highlight.visible = false
+			discard_mode_highlight.visible = false
+			
 var hand_mode_move = false:
 	set(value):
 		hand_mode_move = value
@@ -10133,6 +10591,8 @@ var hand_mode_move = false:
 			hand_mode_norm = false
 			hand_mode_remove = false
 			Input.set_custom_mouse_cursor(move_cursor)
+			move_mode_highlight.visible = true
+			discard_mode_highlight.visible = false
 		else:
 			mode_move_target_1 = null
 			
@@ -10145,7 +10605,9 @@ var hand_mode_remove = false:
 			hand_mode_norm = false
 			hand_mode_move = false
 			Input.set_custom_mouse_cursor(remove_cursor)
-
+			move_mode_highlight.visible = false
+			discard_mode_highlight.visible = true
+			
 var mode_move_target_1 : MySkillButton:
 	set(value):
 		if value == null and mode_move_target_1 != null:
@@ -10224,7 +10686,7 @@ func format_text(target: String):
 	
 	#CARD TYPES
 	target = target.replace("UNCOMMON", "[color=Paleturquoise][b]UNCOMMON[/b][/color]")
-	target = target.replace("RARE", "[color=Magenta][b]RARE[/b][/color]")
+	target = target.replace("RARE", "[color=goldenrod][b]RARE[/b][/color]")
 	
 	target = target.replace("BULL", "[color=Lime]BULL[/color]")
 	target = target.replace("BEAR", "[color=firebrick]BEAR[/color]")
@@ -10233,7 +10695,7 @@ func format_text(target: String):
 	target = target.replace("INVESTOR", "[color=Lightsalmon]INVESTOR[/color]")
 	target = target.replace("TRAP", "[color=Orchid]TRAP[/color]")
 	target = target.replace("???", "[color=Lightcyan]???[/color]")
-	
+	target = target.replace("MONKEY", "[color=chocolate]MONKEY[/color]")
 	
 	target = target.replace("INTERN", "[color=gold]INTERN[/color]")
 	target = target.replace("SUPERVISOR", "[color=gold]SUPERVISOR[/color]")
@@ -10259,6 +10721,10 @@ func format_text(target: String):
 	
 	target = target.replace("COMBOS", "[color=gold]COMBOS[/color]")
 	target = target.replace("COMBO", "[color=gold]COMBO[/color]")
+	
+	target = target.replace("TOTAL ASSETS", "[color=gold]TOTAL ASSETS[/color]")
+	target = target.replace("TOTAL ASSET", "[color=gold]TOTAL ASSET[/color]")
+
 
 	
 	
@@ -10317,6 +10783,7 @@ signal rise_over_10p
 signal change_over_10p
 #EMITTED EVERY TIME A CARD IS TRIGGERED 3 TIMES IN A ROW / EMITTED BY SKILLBUTTON DIRECTLY
 signal retriggered_3_times
+signal retriggered_5_times
 #EMITTED EVERYTIME A 'TYPE' CARD IS TRIGGERED
 signal bird_type_triggered
 signal bull_type_triggered
@@ -10359,12 +10826,28 @@ func _on_target_beaten_100():
 
 
 func tutorial_finished():
-	if FileAccess.file_exists("user://savegame0.tres") == true:
-		var global_save_data: global_save = load("user://savegame0.tres") as global_save
-		global_save_data.tutorial_complete = true
+	if FileAccess.file_exists("user://savegame0.save") == true:
 		
-		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
+
+		parsed_save["tutorial_complete"] = true
+		
+		var jsonstring = JSON.stringify(parsed_save)
+
+		global_save_data.store_line(jsonstring)
+		
+		global_save_data.close()
+		
+		
+		
+#		var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#		global_save_data.tutorial_complete = true
+#
+#		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
 		
 		print("GLOBAL SAVE UPDATED")
 

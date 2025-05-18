@@ -1,8 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://bvobq5lu8ti0c"]
+[gd_scene load_steps=44 format=3 uid="uid://bvobq5lu8ti0c"]
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_1fpfk"]
 [ext_resource type="Script" path="res://deck_display.gd" id="1_sqlof"]
 [ext_resource type="Texture2D" uid="uid://dp75d3458lru8" path="res://Graphics/UI/FRAMES/itemframe.png" id="3_6p3x2"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="3_chihl"]
 [ext_resource type="Script" path="res://CardThumbButton0.gd" id="4_fcu8y"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_ovuh5"]
 [ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
@@ -10,13 +11,20 @@
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="8_lg1yy"]
 [ext_resource type="Texture2D" uid="uid://b3d5p50a8u1tb" path="res://Graphics/UI/FRAMES/downarrow.png" id="9_pcd5l"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="9_tdbhx"]
+[ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="10_kuxir"]
 [ext_resource type="Texture2D" uid="uid://epa6l1a376go" path="res://Graphics/UI/FRAMES/downarrow1.png" id="11_5fi3f"]
+[ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="11_rbgph"]
+[ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="12_hu3mx"]
 [ext_resource type="Texture2D" uid="uid://d2k6o2hmqpbyr" path="res://Graphics/UI/FRAMES/downarrow2.png" id="12_ja0mc"]
+[ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="13_4m0ph"]
 [ext_resource type="Texture2D" uid="uid://d2w01vx5hx2lh" path="res://Graphics/UI/FRAMES/downarrow3.png" id="13_k6xq3"]
 [ext_resource type="Texture2D" uid="uid://xxytjj7pvgv2" path="res://Graphics/UI/FRAMES/uparrow1.png" id="14_ardbn"]
 [ext_resource type="Texture2D" uid="uid://cj6l2ghlb5hbh" path="res://Graphics/UI/FRAMES/downarrowsheet.png" id="14_fxdb4"]
+[ext_resource type="Texture2D" uid="uid://cgww4xf2a4qdx" path="res://Graphics/UI/Buttons/nextpage2.png" id="14_teq33"]
+[ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="15_3xllp"]
 [ext_resource type="Texture2D" uid="uid://cm3ovodevrskg" path="res://Graphics/UI/FRAMES/uparrow3.png" id="15_ti2af"]
 [ext_resource type="Texture2D" uid="uid://birakl0cgn21t" path="res://Graphics/UI/FRAMES/uparrow2.png" id="16_61hgw"]
+[ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="25_dpaog"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tj8af"]
 texture = ExtResource("1_1fpfk")
@@ -41,6 +49,32 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i1ib4"]
+texture = ExtResource("10_kuxir")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_th2ej"]
+texture = ExtResource("11_rbgph")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7xit1"]
+texture = ExtResource("12_hu3mx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2s74f"]
+texture = ExtResource("10_kuxir")
+modulate_color = Color(0.509804, 0.509804, 0.509804, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2kf7"]
+texture = ExtResource("13_4m0ph")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6rpg2"]
+texture = ExtResource("14_teq33")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bayxx"]
+texture = ExtResource("15_3xllp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0slkb"]
+texture = ExtResource("13_4m0ph")
+modulate_color = Color(0.509804, 0.509804, 0.509804, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gahd"]
 texture = ExtResource("11_5fi3f")
@@ -88,12 +122,26 @@ offset_bottom = -202.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_tj8af")
 
+[node name="Control2" type="Control" parent="DeckDisplayFrame"]
+anchors_preset = 0
+offset_left = 17.0
+offset_top = 49.0
+offset_right = 57.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="DeckDisplayFrame/Control2" instance=ExtResource("3_chihl")]
+self_modulate = Color(0, 0.231373, 0.0666667, 0.658824)
+layout_mode = 0
+offset_right = 734.0
+offset_bottom = 32.0
+
 [node name="DeckName" type="RichTextLabel" parent="DeckDisplayFrame"]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 49.0
-offset_right = 449.0
-offset_bottom = 129.0
+offset_left = 23.0
+offset_top = 52.0
+offset_right = 453.0
+offset_bottom = 132.0
 mouse_filter = 2
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/normal_font_size = 32
@@ -304,13 +352,13 @@ view_only = true
 
 [node name="HBoxCards" type="GridContainer" parent="DeckDisplayFrame"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 81.0
-offset_right = 807.0
-offset_bottom = 245.0
+offset_left = 19.0
+offset_top = 86.0
+offset_right = 810.0
+offset_bottom = 250.0
 mouse_filter = 2
 theme_override_constants/h_separation = -2
-theme_override_constants/v_separation = -3
+theme_override_constants/v_separation = -7
 columns = 10
 
 [node name="DeckInfo" type="RichTextLabel" parent="DeckDisplayFrame"]
@@ -328,61 +376,47 @@ text = "[center]NO AVAILABLE CARDS"
 
 [node name="Control" type="Control" parent="DeckDisplayFrame"]
 anchors_preset = 0
-offset_right = 40.0
+offset_left = 16.0
+offset_right = 56.0
 offset_bottom = 40.0
 
 [node name="PageNumText" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
 layout_mode = 0
 offset_left = 355.0
-offset_top = 238.0
+offset_top = 242.0
 offset_right = 458.0
-offset_bottom = 278.0
+offset_bottom = 282.0
 theme = ExtResource("6_c134k")
-theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[center]1"
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
-layout_mode = 0
-offset_left = 311.0
-offset_top = 237.0
-offset_right = 414.0
-offset_bottom = 277.0
-theme = ExtResource("6_c134k")
-theme_override_font_sizes/normal_font_size = 32
-bbcode_enabled = true
-text = "[center]<<"
-
-[node name="RichTextLabel3" type="RichTextLabel" parent="DeckDisplayFrame/Control"]
-layout_mode = 0
-offset_left = 400.0
-offset_top = 237.0
-offset_right = 503.0
-offset_bottom = 277.0
-theme = ExtResource("6_c134k")
-theme_override_font_sizes/normal_font_size = 32
-bbcode_enabled = true
-text = "[center]>>"
+text = "[center]1/1"
 
 [node name="PrevPageButton" type="Button" parent="DeckDisplayFrame/Control"]
-self_modulate = Color(1, 1, 1, 0.423529)
 layout_mode = 0
-offset_left = 346.0
-offset_top = 239.0
-offset_right = 378.0
-offset_bottom = 267.0
+offset_left = 331.0
+offset_top = 238.0
+offset_right = 363.0
+offset_bottom = 266.0
 focus_mode = 0
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_i1ib4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_th2ej")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7xit1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_2s74f")
+disabled = true
 
 [node name="NextPageButton" type="Button" parent="DeckDisplayFrame/Control"]
-self_modulate = Color(1, 1, 1, 0.423529)
 layout_mode = 0
-offset_left = 435.0
+offset_left = 447.0
 offset_top = 239.0
-offset_right = 467.0
+offset_right = 479.0
 offset_bottom = 267.0
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_a2kf7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6rpg2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bayxx")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0slkb")
 
 [node name="ExpandArrow" type="Button" parent="."]
 visible = false
@@ -474,11 +508,16 @@ text = "REMAINING CARDS"
 
 [node name="CloseButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 342.0
-offset_top = -480.0
-offset_right = 377.0
-offset_bottom = -452.0
+offset_left = 338.0
+offset_top = -479.0
+offset_right = 378.0
+offset_bottom = -447.0
 theme = ExtResource("6_c134k")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("25_dpaog")
+theme_override_styles/hover = ExtResource("25_dpaog")
+theme_override_styles/pressed = ExtResource("25_dpaog")
+theme_override_styles/disabled = ExtResource("25_dpaog")
 text = "X"
 
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

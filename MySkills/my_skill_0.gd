@@ -29,10 +29,10 @@ var myindex:
 var mydictkey
 
 #card brand id
-var id
+var id : Array
 
 #brand
-var brand : String
+var brand : Array
 
 #price change modis
 var price_modifier_mult : float = 1
@@ -48,11 +48,15 @@ var has_triggered_for = 0:
 		
 		if has_triggered_for >=3 and has_triggered_for%3 == 0:
 			mainscreen.retriggered_3_times.emit()
-
+		
+		if has_triggered_for >=5 and has_triggered_for%5 == 0:
+			mainscreen.retriggered_5_times.emit()
+			
 #IF THIS CARD WILL BE REMOVED WHEN BEING USED
 var remove_queued = false:
 	set(value):
 		remove_queued = value
+
 		if remove_queued == true:
 			self.modulate = Color(0.5, 0.5, 0.5, 1)
 		else:
@@ -161,42 +165,48 @@ var tag106_done = false
 var tag109_done = false
 
 
-func setup_button():
+func setup_button(internal = false):
 	if myindex != null:
-		skill_thumbnail.texture = ItemDic.norm_items[str(myindex)]["thumbnail"]
+		if internal == false:
+			skill_thumbnail.texture = ItemDic.norm_items[str(myindex)]["thumbnail"]
+	
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
-		id = ItemDic.norm_items[str(myindex)]["id"]
-		brand = ItemDic.norm_items[str(myindex)]["brand"]
-		
+		id.clear()
+		id = ItemDic.norm_items[str(myindex)]["id"].duplicate()
+		brand.clear()
+		brand = ItemDic.norm_items[str(myindex)]["brand"].duplicate()
+		print("///INDEX IS ", myindex)
+		print("///LOADED BRAND IS ", ItemDic.norm_items[str(myindex)]["brand"])
+		print("///BRAND IS", brand)
 		
 		price_modifier_add = mainscreen.card_modif_add
 		price_modifier_mult = mainscreen.card_modif_mult
 		maxtags = mainscreen.upgrade_per_card
 		
-		if id == 0:
-			maxtags += mainscreen.upgrade_bonus_0
-		if id == 1:
-			maxtags += mainscreen.upgrade_bonus_1
-		if id == 2:
-			maxtags += mainscreen.upgrade_bonus_2
-		if id == 3:
-			maxtags += mainscreen.upgrade_bonus_3
-		if id == 4:
-			maxtags += mainscreen.upgrade_bonus_4
-		if id == 5:
-			maxtags += mainscreen.upgrade_bonus_5
-		if id == 6:
-			maxtags += mainscreen.upgrade_bonus_6
-		if id == 7:
-			maxtags += mainscreen.upgrade_bonus_7
-		if id == 8:
-			maxtags += mainscreen.upgrade_bonus_8
-		if id == 9:
-			maxtags += mainscreen.upgrade_bonus_9
-		if id == 10:
-			maxtags += mainscreen.upgrade_bonus_10
-			
+#		if id.has(0):
+#			maxtags += mainscreen.upgrade_bonus_0
+#		if id.has(1):
+#			maxtags += mainscreen.upgrade_bonus_1
+#		if id.has(2):
+#			maxtags += mainscreen.upgrade_bonus_2
+#		if id.has(3):
+#			maxtags += mainscreen.upgrade_bonus_3
+#		if id.has(0):
+#			maxtags += mainscreen.upgrade_bonus_4
+#		if id == 5:
+#			maxtags += mainscreen.upgrade_bonus_5
+#		if id == 6:
+#			maxtags += mainscreen.upgrade_bonus_6
+#		if id == 7:
+#			maxtags += mainscreen.upgrade_bonus_7
+#		if id == 8:
+#			maxtags += mainscreen.upgrade_bonus_8
+#		if id == 9:
+#			maxtags += mainscreen.upgrade_bonus_9
+#		if id == 10:
+#			maxtags += mainscreen.upgrade_bonus_10
+#
 			
 		#################################
 		#### EXTRA MODIFIERS BY TAGS ####
@@ -219,12 +229,12 @@ func setup_button():
 		#"102" = VOLATILE
 		if tags.keys().has("102") == true:
 			price_modifier_mult *= 10 * tags["102"]
-		
-		#"103" = BANDWAGON
-		if tags.keys().has("103") == true:
-			if id <= 3:
-				price_modifier_mult *= 2 * tags["103"]
-		
+#
+#		#"103" = BANDWAGON
+#		if tags.keys().has("103") == true:
+#			if id <= 3:
+#				price_modifier_mult *= 2 * tags["103"]
+#
 		#"107" = BIAS
 		if tags.keys().has("107") == true:
 			var n = 0
@@ -255,11 +265,11 @@ func _on_pressed_gen_chart():
 		
 		var index = mainscreen.current_queue_skill.get_index() + 1
 		
-		if tags.has("101") and tag101_done == false:
-			if mainscreen.current_queue_skill.get_index() != 0:
-				if brand != mainscreen.queued_skills.get_child(index-2).brand:
-					mainscreen.current_queue_skill.price_modifier_mult *= 2.0 * tags["101"]
-					tag101_done = true
+#		if tags.has("101") and tag101_done == false:
+#			if mainscreen.current_queue_skill.get_index() != 0:
+#				if brand != mainscreen.queued_skills.get_child(index-2).brand:
+#					mainscreen.current_queue_skill.price_modifier_mult *= 2.0 * tags["101"]
+#					tag101_done = true
 		
 		#HONORED
 		if tags.keys().has("104"):
@@ -466,7 +476,15 @@ func _on_mouse_entered():
 				tooltip_desc.text = c.call(mainscreen, self)
 				
 				
-				type_desc_1.text = ItemDic.norm_items[str(myindex)]["brand"]
+				var n = 0
+				type_desc_1.text = ""
+				for x in ItemDic.norm_items[str(myindex)]["brand"].size():
+					if n == 0:
+						type_desc_1.text += ItemDic.norm_items[str(myindex)]["brand"][n]
+					else:
+						type_desc_1.text += ", " + ItemDic.norm_items[str(myindex)]["brand"][n]
+					
+					n += 1
 				
 	#			if tags.size() > 0:
 	#				tooltip_desc.text += "\n\n"
@@ -652,6 +670,7 @@ func _on_mouse_exited():
 var mouse_inside = false
 
 
+@onready var cant_move_audio = $CantMoveAudio
 
 
 func _on_pressed():
@@ -664,6 +683,7 @@ func _on_pressed():
 		elif mainscreen.hand_mode_move == true:
 			if mainscreen.mode_move_target_1 == null:
 				mainscreen.mode_move_target_1 = self
+				blip.play()
 				
 			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self:
 				var parent = self.get_parent()
@@ -681,19 +701,25 @@ func _on_pressed():
 				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
 				mainscreen.hand_modify_cost += 2
+				blip.play()
 				
 				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
 					mainscreen.tuto_current_step += 1
-
+			
+			elif mainscreen.mode_move_target_1 == self:
+				mainscreen.mode_move_target_1 = null
+				mainscreen.hand_mode_norm = true
+			
 			else:
-				mainscreen.sell_negative.play()
+				#mainscreen.sell_negative.play()
+				cant_move_audio.play()
 				mainscreen.mode_move_target_1 = null
 				mainscreen.hand_mode_norm = true
 				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
 				mainscreen.token_text.shake_hori()
-				mainscreen.newday_animation.play("ScreenShake")
+				mainscreen.newday_animation.play("ScreenShake_weak")
 				
 				
 		elif mainscreen.hand_mode_remove == true:
@@ -705,16 +731,19 @@ func _on_pressed():
 				
 				mainscreen.hand_modify_cost += 2
 				
+				blip.play()
+				
 				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
 					mainscreen.tuto_current_step += 1
 					
 			else:
-				mainscreen.sell_negative.play()
+				cant_move_audio.play()
+				#mainscreen.sell_negative.play()
 				mainscreen.hand_mode_norm = true
 				mainscreen.token_text.shake_hori()
-				mainscreen.newday_animation.play("ScreenShake")
+				mainscreen.newday_animation.play("ScreenShake_weak")
 		
 		
 		
