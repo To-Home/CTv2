@@ -73,7 +73,23 @@ func low(a: float, b: float):
 		return a
 
 
+var posi_bar_col : Color = Color.GREEN
+var nega_bar_col : Color = Color.FIREBRICK
+
 func _ready():
+	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ)
+
+	var global_settings_data = JSON.parse_string(savefile.get_as_text())
+	
+	savefile.close()
+
+#	if global_settings_data.has("positive_candle_color") == true:
+#		posi_bar_col = Color.hex(global_settings_data["positive_candle_color"])
+#
+#	if global_settings_data.has("negative_candle_color") == false:
+#		nega_bar_col = Color.hex(global_settings_data["negative_candle_color"])
+#
+		
 	if next_close == 0:
 		next_close = 100
 		standardclose = next_close
@@ -271,12 +287,12 @@ func add_bar(reapeat_number, delay = false):
 		
 		if my_data[str(day)]["Open"] < my_data[str(day)]["Close"]:
 			new_bar.positive = true
-			new_bar.main_bar.default_color = Color.GREEN
-			new_bar.tail_bar.default_color = Color.GREEN
+			new_bar.main_bar.default_color = posi_bar_col
+			new_bar.tail_bar.default_color = posi_bar_col
 		else:
 			new_bar.positive = false
-			new_bar.main_bar.default_color = Color.FIREBRICK
-			new_bar.tail_bar.default_color = Color.FIREBRICK
+			new_bar.main_bar.default_color = nega_bar_col
+			new_bar.tail_bar.default_color = nega_bar_col
 
 		
 		
@@ -564,8 +580,8 @@ var current_event_positive : bool
 #UTILITY > WATER, OIL. GAMES > 'AGE OF WAR' FRANCHISE. ETC.
 var major_product : String
 
-var full_name = null
-var my_color = null
+var full_name = ""
+var my_color = "gold"
 
 
 var smallcap_color : Array = ["Cornflowerblue", "Lightcyan", "Lightblue"]
@@ -576,7 +592,7 @@ var rand_name_1 : Array = ["NEXUS", "QUANT", "VYRON", "BLITZ", "ZEPHYR", "CIRCA"
 
 var rand_name_2 : Array = ["TECH", "INC", "SYS", "CO", "LABS", "WORKS", "GROUP", "MEDIA", "PRO", "NET", "CORE", "DATA", "SOFT", "WORLD", "ZONE", "PLUS", "GLOBAL", "EDGE", "STAR", "ONE", "WEB", "SYNC", "WARE", "LTD", "MAX", "DIGI", "FIRM", "BIZ", "COM", "MART", "LINK", "NETS", "DESK", "PORT", "FLOW", "BYTE", "NODE", "LITE", "GRID", "GATE", "WAY", "SERV", "POINT", "FORCE", "TECHS", "PLAN", "CUBE", "MAP", "BITS", "MIND", "MET", "CONS", "TRADE", "VENT", "PARTS", "CHEM", "LIFT", "TOOL", "CELL", "BIO", "FLEX", "FIX", "WISE", "FIT", "SCOPE", "MOVE", "KEY", "RUSH", "TONE", "HUB", "BASE", "FIN", "GEN", "KIT", "SOURCE", "ECO", "PACT", "CART", "FUND", "MIX", "TASK", "GEAR", "CREW", "EASY", "RIDE", "FORM", "LIFT", "TRACK", "SIGHT", "SCAN", "GROW", "PEAK", "HUNT", "FUSE", "CODE", "FOCUS", "JUMP", "FLOW", "BLAST", "SPARK"]
 
-var symbol: String
+var symbol: String = ""
 
 var rand_id : int = 0
 
@@ -588,7 +604,7 @@ var next_low = 0
 			
 
 func setup_id():
-	if full_name == null:
+	if full_name == "":
 		
 		var current_stock : stock
 		var current_stock_numb = 0
@@ -715,7 +731,7 @@ func setup_id():
 		
 
 					
-		my_data = new_stock_save.stock_data_dic
+		my_data = new_stock_save.stock_data_dic.duplicate(true)
 
 var prev_close: float = 0.0
 var last_save_day_index
@@ -732,7 +748,9 @@ var base_volatility = 0.005:
 	set(value):
 		
 		base_volatility = value
-
+		
+		if base_volatility <= -0.9999:
+			base_volatility = -0.9999
 
 #PRICE DATA GENERATORS
 var prev = 0
@@ -924,6 +942,11 @@ func gen_next_price_data_specific():
 		
 		var change_amount = 1 + base_volatility
 		
+		if main_screen.current_price < 0.0000001 and change_amount < 1:
+			change_amount = 1
+		elif main_screen.current_price * change_amount < 0.0000001 and change_amount < 1:
+			change_amount = 0.0000001/main_screen.current_price
+		
 		if base_volatility < 0.1:
 			next_volume = randi_range(5000,200000)
 		elif base_volatility < 0.3:
@@ -975,7 +998,7 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 	#MATCH OPEN AND PREVIOUS CLOSE	
 	
 	#new_stock_save = SaveStockData.new()
-	new_stock_save.stock_data_dic = my_data	
+	new_stock_save.stock_data_dic = my_data.duplicate(true)
 
 	
 	
@@ -1034,7 +1057,7 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 	last_stock_data_dic_index = stock_data_dic_index
 	
 		
-	my_data = new_stock_save.stock_data_dic
+	my_data = new_stock_save.stock_data_dic.duplicate(true)
 
 func save_stock_file():
 	if main_screen.real_main == true:
@@ -1046,14 +1069,16 @@ func save_stock_file():
 		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save", FileAccess.WRITE)	
 		
 		var stocksavedata = {
-			"stock_data_dic": new_stock_save.stock_data_dic,
+			"stock_data_dic": my_data,
 			}
 		
 		var jsonstring = JSON.stringify(stocksavedata)
 		
-		
+		print("CHARTBOX ///Saving stock data with keys: ", stocksavedata["stock_data_dic"].keys())
+
 		save_file.store_line(jsonstring)
 		
+		save_file.close()
 
 #BOOST RELATED VARIABLES
 

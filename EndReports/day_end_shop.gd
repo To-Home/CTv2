@@ -164,12 +164,12 @@ var current_pills_indexes : Array
 var reroll_cost :
 	set(value):
 		reroll_cost = value
-		reroll_cost_text.text = "[center]REROLL\n(" + str(reroll_cost) + " TOKEN)"
+		reroll_cost_text.text = tr("[center]REROLL\n(") + str(reroll_cost) + tr(" TOKEN)")
 		
 var rare_reroll_cost :
 	set(value):
 		rare_reroll_cost = value
-		reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " TOKEN)"
+		reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
 
 
 
@@ -185,23 +185,85 @@ var rare_reroll_cost :
 @onready var posi_card_panel = $Shop/ShopSlots/RemovalPanel/PosiCardPanel
 
 
+func get_visual_width(text: String, target: RichTextLabel) -> int:
+	var label := target.duplicate()
+	label.text = text
+	
+	label.visible = false
+	add_child(label)
+	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	#await get_tree().process_frame  # Let layout update
+	var width = label.get_minimum_size().x
+	label.queue_free()
+	return width
 
+
+func wrap_text(target: RichTextLabel) -> String:
+	if TranslationServer.get_locale() == "ko":
+		var original := target.text
+		var font := target.get_theme_font("normal_font", "RichTextLabel")
+		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
+		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+
+		var words := original.split(" ", false)
+		var result := ""
+		var current_line := ""
+		var current_width := 0
+
+		for word in words:
+			var visible_word := strip_bbcode(word)
+			var word_width = await get_visual_width(visible_word, target)
+			var space_width := await get_visual_width(" ", target)
+
+			var needs_space = current_line != ""
+			var projected_width = current_width + word_width
+			if current_line != "":
+				projected_width += space_width
+
+			if projected_width > max_width:
+				# wrap before this word
+				result += current_line + "\n"
+				current_line = word
+				current_width = word_width
+			else:
+				if needs_space:
+					current_line += " "
+					current_width += space_width
+				current_line += word
+				current_width += word_width
+
+		result += current_line
+		return result
+
+
+	else:
+		return target.text
+	
+func strip_bbcode(text: String) -> String:
+	var re := RegEx.new()
+	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
+	return re.sub(text, "", true)
+	
+	
 func _ready():
 	
+	set_all_scales(mainscreen.bigger_tooltips)
 	
 	select_upgrade_card.mainscreen = mainscreen
 	
-	card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + " TOKENS"
-	card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + " TOKENS"
-	reroll_event_cost.text = "[center]REROLL\n\n(" + str(mainscreen.event_reroll_cost) + " TOKENS)"
-	perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + " TOKENS"
+	card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + tr(" TOKENS")
+	card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
+	reroll_event_cost.text = tr("[center]REROLL\n\n(") + str(mainscreen.event_reroll_cost) + tr(" TOKENS)")
+	perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + tr(" TOKENS")
 	
 	mainscreen.shop_rerolled.emit()
 	reroll_cost = mainscreen.start_reroll_cost
 	rare_reroll_cost = mainscreen.rare_reroll_cost
 	
-	reroll_cost_text.text = "[center]REROLL\n(" + str(reroll_cost) + " TOKEN)"
-	reroll_rare_shop.text ="RARE\nSHOP\n(" + str(rare_reroll_cost) + " TOKEN)"
+	reroll_cost_text.text = tr("[center]REROLL\n(") + str(reroll_cost) + tr(" TOKEN)")
+	reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
 	
 	confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 	confirm_shine.visible = false
@@ -503,7 +565,7 @@ func _ready():
 #
 	
 	if indexp1 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.5 < randi_range(1,100):
 			indexp1 = PassiveDic.norm_pool.pick_random()
 
 			while loopbreaker <= 999 and (current_passive_indexes.has(indexp1) == true):# or mainscreen.all_passive_indexes.has(int(indexp1)) == true):
@@ -544,7 +606,7 @@ func _ready():
 		
 			
 	if indexp2 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.5 < randi_range(1,100):
 			indexp2 = PassiveDic.norm_pool.pick_random()
 
 			while loopbreaker <= 999 and (current_passive_indexes.has(indexp2) == true):# or mainscreen.all_passive_indexes.has(int(indexp2)) == true):
@@ -585,7 +647,7 @@ func _ready():
 			
 			
 	if indexp3 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.5 < randi_range(1,100):
 			indexp3 = PassiveDic.norm_pool.pick_random()
 
 			while loopbreaker <= 999 and (current_passive_indexes.has(indexp3) == true):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
@@ -710,9 +772,9 @@ func _ready():
 	upgrade_texture_2.texture = UpgradeDic.norm_ups[str(upgrade_index2)]["thumbnail"]
 	upgrade_texture_3.texture = UpgradeDic.norm_ups[str(upgrade_index3)]["thumbnail"]
 	
-	upgrade_title_1.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index1)]["name"]
-	upgrade_title_2.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index2)]["name"]
-	upgrade_title_3.text = "[right]" + UpgradeDic.norm_ups[str(upgrade_index3)]["name"]
+	upgrade_title_1.text = "[right]" + tr(UpgradeDic.norm_ups[str(upgrade_index1)]["name"])
+	upgrade_title_2.text = "[right]" + tr(UpgradeDic.norm_ups[str(upgrade_index2)]["name"])
+	upgrade_title_3.text = "[right]" + tr(UpgradeDic.norm_ups[str(upgrade_index3)]["name"])
 	
 #	var tags: Dictionary  
 #
@@ -1291,7 +1353,7 @@ func _on_perk_button_pressed():
 	buy_sfx.play()
 	mainscreen.add_new_perk(index6)
 	perk_button.disabled = true
-	perk_desc_text.text = "[center]PERK SELECTED"
+	perk_desc_text.text = tr("[center]PERK SELECTED")
 	perk_lock.visible = true
 	mainscreen.next_perk_cd = mainscreen.perk_cd
 
@@ -1322,7 +1384,7 @@ func _on_reroll_shop_pressed():
 		
 		#mainscreen.remaining_rare_reroll -= 1 
 		if mainscreen.remaining_rare_reroll > 0:
-			rare_reroll_tag.text = "[center]RARE UPGRADES IN " + str(mainscreen.remaining_rare_reroll) + " REROLLS"
+			rare_reroll_tag.text = tr("[center]RARE UPGRADES IN ") + str(mainscreen.remaining_rare_reroll) + tr(" REROLLS")
 			mainscreen.shop_rerolled.emit()
 			mainscreen.tokens -= reroll_cost
 			reroll_cost += 1
@@ -1726,7 +1788,7 @@ func _on_reroll_shop_pressed():
 func _on_slot_1_button_mouse_entered():
 	skill_tooltip_1.visible = true
 
-	tooltip_name_1.text = "[b]" + str(ItemDic.norm_items[str(index1)]["name"])
+	tooltip_name_1.text = "[b]" + tr(str(ItemDic.norm_items[str(index1)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -1743,7 +1805,7 @@ func _on_slot_1_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index1))
 	tooltip_desc_1.text = c.call(mainscreen)
-	
+	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
 	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
 	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
@@ -1761,6 +1823,7 @@ func _on_slot_1_button_mouse_entered():
 	tooltip_desc_1.text = mainscreen.format_text(tooltip_desc_1.text)
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
+	tooltip_desc_1.text = await mainscreen.wrap_text(tooltip_desc_1)
 	
 func _on_slot_1_button_mouse_exited():
 	skill_tooltip_1.visible = false
@@ -1772,7 +1835,7 @@ func _on_slot_1_button_mouse_exited():
 func _on_slot_2_button_mouse_entered():
 	skill_tooltip_2.visible = true
 
-	tooltip_name_2.text = "[b]" + str(ItemDic.norm_items[str(index2)]["name"])
+	tooltip_name_2.text = "[b]" + tr(str(ItemDic.norm_items[str(index2)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -1789,7 +1852,7 @@ func _on_slot_2_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index2))
 	tooltip_desc_2.text = c.call(mainscreen)
-	
+	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
 	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
 	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
@@ -1807,6 +1870,7 @@ func _on_slot_2_button_mouse_entered():
 	tooltip_desc_2.text = mainscreen.format_text(tooltip_desc_2.text)
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
+	tooltip_desc_2.text = await mainscreen.wrap_text(tooltip_desc_2)
 
 func _on_slot_2_button_mouse_exited():
 	skill_tooltip_2.visible = false
@@ -1817,7 +1881,7 @@ func _on_slot_2_button_mouse_exited():
 func _on_slot_3_button_mouse_entered():
 	skill_tooltip_3.visible = true
 
-	tooltip_name_3.text = "[b]" + str(ItemDic.norm_items[str(index3)]["name"])
+	tooltip_name_3.text = "[b]" + tr(str(ItemDic.norm_items[str(index3)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -1834,7 +1898,7 @@ func _on_slot_3_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index3))
 	tooltip_desc_3.text = c.call(mainscreen)
-	
+	tooltip_desc_3.text = await mainscreen.wrap_text(tooltip_desc_3)
 	
 	desc_tooltip_frame_3.size.y = tooltip_desc_3.get_content_height() + 15
 	skill_tooltip_3.size.y = desc_tooltip_frame_3.size.y + 105
@@ -1871,7 +1935,7 @@ func _on_slot_3_button_mouse_exited():
 func _on_slot_4_button_mouse_entered():
 	skill_tooltip_4.visible = true
 
-	tooltip_name_4.text = "[b]" + str(ItemDic.norm_items[str(index4)]["name"])
+	tooltip_name_4.text = "[b]" + tr(str(ItemDic.norm_items[str(index4)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -1888,7 +1952,7 @@ func _on_slot_4_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index4))
 	tooltip_desc_4.text = c.call(mainscreen)
-	
+	tooltip_desc_4.text = await mainscreen.wrap_text(tooltip_desc_4)
 	
 	desc_tooltip_frame_4.size.y = tooltip_desc_4.get_content_height() + 15
 	skill_tooltip_4.size.y = desc_tooltip_frame_4.size.y + 105
@@ -1905,6 +1969,7 @@ func _on_slot_4_button_mouse_entered():
 	
 	tooltip_desc_4.text = mainscreen.format_text(tooltip_desc_4.text)
 	type_desc_4.text = mainscreen.format_text(type_desc_4.text)
+	
 	
 	
 	
@@ -2049,7 +2114,7 @@ func _on_slot_4_button_mouse_exited():
 func _on_slot_5_button_mouse_entered():
 	skill_tooltip_5.visible = true
 
-	tooltip_name_5.text = "[b]" + str(ItemDic.norm_items[str(index5)]["name"])
+	tooltip_name_5.text = "[b]" + tr(str(ItemDic.norm_items[str(index5)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -2066,7 +2131,7 @@ func _on_slot_5_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index5))
 	tooltip_desc_5.text = c.call(mainscreen)
-	
+	tooltip_desc_5.text = await mainscreen.wrap_text(tooltip_desc_5)
 	
 	desc_tooltip_frame_5.size.y = tooltip_desc_5.get_content_height() + 15
 	skill_tooltip_5.size.y = desc_tooltip_frame_5.size.y + 105
@@ -2094,7 +2159,7 @@ func _on_slot_5_button_mouse_exited():
 func _on_slot_6_button_mouse_entered():
 	skill_tooltip_6.visible = true
 
-	tooltip_name_6.text = "[b]" + str(ItemDic.norm_items[str(index6)]["name"])
+	tooltip_name_6.text = "[b]" + tr(str(ItemDic.norm_items[str(index6)]["name"]))
 
 	var modify : String = "(0%)"
 	
@@ -2111,7 +2176,7 @@ func _on_slot_6_button_mouse_entered():
 	
 	var c = Callable(ItemDic, "setup_desc_" + str(index6))
 	tooltip_desc_6.text = c.call(mainscreen)
-	
+	tooltip_desc_6.text = await mainscreen.wrap_text(tooltip_desc_6)
 	
 	desc_tooltip_frame_6.size.y = tooltip_desc_6.get_content_height() + 15
 	skill_tooltip_6.size.y = desc_tooltip_frame_6.size.y + 105
@@ -2140,18 +2205,19 @@ func _on_slot_6_button_mouse_exited():
 
 func _on_slot_p_1_button_mouse_entered():
 	passive_tooltip_1.visible = true
-	passive_tooltip_name_1.text = "[b]" + str(PassiveDic.norm_items[str(indexp1)]["name"])
+	passive_tooltip_name_1.text = "[b]" + tr(str(PassiveDic.norm_items[str(indexp1)]["name"]))
 
 
 
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp1))
 	passive_tooltip_desc_1.text = c.call(mainscreen, self)
-
+	passive_tooltip_desc_1.text = await mainscreen.wrap_text(passive_tooltip_desc_1)
+	
 	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
 	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 60
 
-
+	
 
 
 func _on_slot_p_1_button_mouse_exited():
@@ -2160,19 +2226,20 @@ func _on_slot_p_1_button_mouse_exited():
 
 func _on_slot_p_2_button_mouse_entered():
 	passive_tooltip_2.visible = true
-	passive_tooltip_name_2.text = "[b]" + str(PassiveDic.norm_items[str(indexp2)]["name"])
+	passive_tooltip_name_2.text = "[b]" + tr(str(PassiveDic.norm_items[str(indexp2)]["name"]))
 
 
 
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp2))
 	passive_tooltip_desc_2.text = c.call(mainscreen, self)
+	passive_tooltip_desc_2.text = await mainscreen.wrap_text(passive_tooltip_desc_2)
 
 	passive_desc_tooltip_frame_2.size.y = passive_tooltip_desc_2.get_content_height() + 20
 	passive_tooltip_2.size.y = passive_desc_tooltip_frame_2.size.y + 60
 
 
-
+	
 
 func _on_slot_p_2_button_mouse_exited():
 	passive_tooltip_2.visible = false
@@ -2180,18 +2247,19 @@ func _on_slot_p_2_button_mouse_exited():
 
 func _on_slot_p_3_button_mouse_entered():
 	passive_tooltip_3.visible = true
-	passive_tooltip_name_3.text = "[b]" + str(PassiveDic.norm_items[str(indexp3)]["name"])
+	passive_tooltip_name_3.text = "[b]" + tr(str(PassiveDic.norm_items[str(indexp3)]["name"]))
 
 
 
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp3))
 	passive_tooltip_desc_3.text = c.call(mainscreen, self)
+	passive_tooltip_desc_3.text = await mainscreen.wrap_text(passive_tooltip_desc_3)
 
 	passive_desc_tooltip_frame_3.size.y = passive_tooltip_desc_3.get_content_height() + 20
 	passive_tooltip_3.size.y = passive_desc_tooltip_frame_3.size.y + 60
 
-
+	
 
 
 func _on_slot_p_3_button_mouse_exited():
@@ -2216,7 +2284,9 @@ func _on_upgrade_button_1_mouse_entered():
 	
 	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index1))
 	tag_1_desc.text = c.call(mainscreen)
-		
+	
+	tag_1_desc.text = await mainscreen.wrap_text(tag_1_desc)
+	
 	tag_1.size.y = tag_1_desc.get_content_height() + 50
 	
 func _on_upgrade_button_2_mouse_entered():
@@ -2225,7 +2295,9 @@ func _on_upgrade_button_2_mouse_entered():
 	
 	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index2))
 	tag_2_desc.text = c.call(mainscreen)
-		
+	
+	mainscreen.wrap_text(tag_2_desc)
+	
 	tag_2.size.y = tag_2_desc.get_content_height() + 50
 
 
@@ -2235,7 +2307,9 @@ func _on_upgrade_button_3_mouse_entered():
 	
 	var c = Callable(UpgradeDic, "setup_desc_" + str(upgrade_index3))
 	tag_3_desc.text = c.call(mainscreen)
-		
+	
+	mainscreen.wrap_text(tag_3_desc)
+	
 	tag_3.size.y = tag_3_desc.get_content_height() + 50
 
 
@@ -2328,7 +2402,7 @@ func _on_pill_button_mouse_exited():
 
 func _on_reroll_rare_shop_pressed():
 	#mainscreen.remaining_rare_reroll = 10
-	rare_reroll_tag.text = "[center][color=lightgreen]RARE CARDS HAVE SPAWNED"
+	rare_reroll_tag.text = tr("[center][color=lightgreen]RARE CARDS HAVE SPAWNED")
 			
 	current_indexes.clear()
 	current_upgrade_indexes.clear()
@@ -2556,6 +2630,8 @@ func _on_confirm_button_pressed():
 		}
 		
 		
+		mainscreen.tuto_nega_dictkey = random_new_key
+		
 		random_new_key = str(randi_range(1,100000))
 
 		while mainscreen.full_deck.has(random_new_key) == true:
@@ -2654,7 +2730,7 @@ func _on_new_cards_button_pressed():
 		if mainscreen.remaining_rare_reroll <= 0:
 			_on_reroll_rare_shop_pressed()
 		else:
-			rare_reroll_tag.text = "[center]RARE UPGRADES IN " + str(mainscreen.remaining_rare_reroll) + " REROLLS"
+			rare_reroll_tag.text = tr("[center]RARE UPGRADES IN ") + str(mainscreen.remaining_rare_reroll) + tr(" REROLLS")
 			
 		passive_slot_1.visible = false
 		passive_slot_2.visible = false
@@ -2803,7 +2879,7 @@ func _on_buy_perk_button_pressed():
 		mainscreen.tokens -= mainscreen.perk_buy_cost
 		
 		mainscreen.perk_buy_cost *= 1.5
-		perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + " TOKENS"
+		perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + tr(" TOKENS")
 		#shop_perk_panel.bounce()
 		buy_perk_button.disabled = true
 		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -2861,14 +2937,16 @@ func show_passive_selection_screen():
 
 func _on_slot_event_button_mouse_entered():
 	event_tooltip.visible = true
-	event_tooltip_name.text = "[b]" + str(PassiveDic.norm_items[str(indexevent)]["name"])
+	event_tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(indexevent)]["name"]))
 	
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexevent))
 	event_tooltip_desc.text = c.call(mainscreen)
-
+	event_tooltip_desc.text = await mainscreen.wrap_text(event_tooltip_desc)
+	
 	event_desc_tooltip_frame.size.y = event_tooltip_desc.get_content_height() + 20
 	event_tooltip.size.y = event_desc_tooltip_frame.size.y + 60
-
+	
+	
 
 
 func _on_slot_event_button_mouse_exited():
@@ -2928,7 +3006,65 @@ func _on_reroll_event_button_pressed():
 		skill_reroll_audio.play()	
 		animation_player.play("reroll_event")
 	
-	reroll_event_cost.text = "[center]REROLL\n\n(" + str(mainscreen.event_reroll_cost) + " TOKEN)"
+	reroll_event_cost.text = tr("[center]REROLL\n\n(") + str(mainscreen.event_reroll_cost) + tr(" TOKEN)")
 		
 
 
+func set_all_scales(is_large: bool):
+	if is_large == true:
+		skill_tooltip_1.scale.x = 1.2
+		skill_tooltip_1.scale.y = 1.2
+		skill_tooltip_2.scale.x = 1.2
+		skill_tooltip_2.scale.y = 1.2
+		skill_tooltip_3.scale.x = 1.2
+		skill_tooltip_3.scale.y = 1.2
+		skill_tooltip_4.scale.x = 1.2
+		skill_tooltip_4.scale.y = 1.2
+		skill_tooltip_5.scale.x = 1.2
+		skill_tooltip_5.scale.y = 1.2
+		skill_tooltip_6.scale.x = 1.2
+		skill_tooltip_6.scale.y = 1.2
+		
+		passive_tooltip_1.scale.x = 1.2
+		passive_tooltip_1.scale.y = 1.2
+		
+		passive_tooltip_2.scale.x = 1.2
+		passive_tooltip_2.scale.y = 1.2
+		
+		passive_tooltip_3.scale.x = 1.2
+		passive_tooltip_3.scale.y = 1.2
+		
+		event_tooltip.scale.x = 1.2
+		event_tooltip.scale.y = 1.2
+		
+		select_upgrade_card.skill_tooltip.scale.x = 1.15
+		select_upgrade_card.skill_tooltip.scale.y = 1.15
+
+	else:
+		skill_tooltip_1.scale.x = 1
+		skill_tooltip_1.scale.y = 1
+		skill_tooltip_2.scale.x = 1
+		skill_tooltip_2.scale.y = 1
+		skill_tooltip_3.scale.x = 1
+		skill_tooltip_3.scale.y = 1
+		skill_tooltip_4.scale.x = 1
+		skill_tooltip_4.scale.y = 1
+		skill_tooltip_5.scale.x = 1
+		skill_tooltip_5.scale.y = 1
+		skill_tooltip_6.scale.x = 1
+		skill_tooltip_6.scale.y = 1
+		
+		passive_tooltip_1.scale.x = 1
+		passive_tooltip_1.scale.y = 1
+		
+		passive_tooltip_2.scale.x = 1
+		passive_tooltip_2.scale.y = 1
+		
+		passive_tooltip_3.scale.x = 1
+		passive_tooltip_3.scale.y = 1
+		
+		event_tooltip.scale.x = 1
+		event_tooltip.scale.y = 1
+		
+		select_upgrade_card.skill_tooltip.scale.x = 1
+		select_upgrade_card.skill_tooltip.scale.y = 1

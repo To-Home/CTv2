@@ -9,7 +9,10 @@ class_name MySkillButton
 var mainscreen : main:
 	set(value):
 		mainscreen = value
+		
 		myparent = get_parent()
+		
+		
 @onready var tag_icons = $TagIcons
 
 
@@ -51,13 +54,15 @@ var has_triggered_for = 0:
 		
 		if has_triggered_for >=5 and has_triggered_for%5 == 0:
 			mainscreen.retriggered_5_times.emit()
-			
+
+var effect_already_triggered = false
+
 #IF THIS CARD WILL BE REMOVED WHEN BEING USED
 var remove_queued = false:
 	set(value):
 		remove_queued = value
 
-		if remove_queued == true:
+		if remove_queued == true or long_deactivate == true:
 			self.modulate = Color(0.5, 0.5, 0.5, 1)
 		else:
 			self.modulate = Color(1, 1, 1, 1)
@@ -66,7 +71,21 @@ var remove_queued = false:
 #INTERNAL CODE PURPOSE WHEN REMOVE QUEUED CANNOT BE PLACED
 var deactivate = false
 
+#DEACTIVATES CARD WITHOUT REMOVING IT, WITH VISUAL CHANGES
+#WILL NOT RESET AUTOMATICALLY, NEED EXTERNAL CODE TO CHANGE.
+var long_deactivate = false:
+	set(value):
+		long_deactivate = value
+		
+		if remove_queued == true or long_deactivate == true:
+			self.modulate = Color(0.5, 0.5, 0.5, 1)
+		else:
+			self.modulate = Color(1, 1, 1, 1)
+			
+
+			
 #IMMOVABLE STOPS CARDS FROM MOVING, DISCARDING
+#(IS NOT SETUP YET)
 var immovable = false
 
 #tags stored in card
@@ -142,6 +161,9 @@ var stack : float = 0:
 				"tags": {},
 				"level": level
 			}
+
+#FOR KEEPING SINGLE-USE VARIABLES
+var temp_stack : float = 0
 		
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
@@ -165,11 +187,11 @@ var tag106_done = false
 var tag109_done = false
 
 
-func setup_button(internal = false):
+func setup_button(internal = false, only_visuals = false):
 	if myindex != null:
 		if internal == false:
 			skill_thumbnail.texture = ItemDic.norm_items[str(myindex)]["thumbnail"]
-	
+		
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
 		id.clear()
@@ -180,9 +202,12 @@ func setup_button(internal = false):
 		print("///LOADED BRAND IS ", ItemDic.norm_items[str(myindex)]["brand"])
 		print("///BRAND IS", brand)
 		
-		price_modifier_add = mainscreen.card_modif_add
-		price_modifier_mult = mainscreen.card_modif_mult
+		#price_modifier_add = mainscreen.card_modif_add
+		#price_modifier_mult = mainscreen.card_modif_mult
 		maxtags = mainscreen.upgrade_per_card
+		
+		
+		
 		
 #		if id.has(0):
 #			maxtags += mainscreen.upgrade_bonus_0
@@ -212,7 +237,7 @@ func setup_button(internal = false):
 		#### EXTRA MODIFIERS BY TAGS ####
 		#################################
 		
-		starting_repeat_count += level
+		
 		
 		##"2" = REPEAT
 		if tags.has("2") == true:
@@ -255,8 +280,9 @@ func setup_button(internal = false):
 	
 	
 		
-		
-		remaining_repeat_count = starting_repeat_count
+		if only_visuals == false:
+			starting_repeat_count += level
+			remaining_repeat_count = starting_repeat_count
 		
 		
 		
@@ -323,9 +349,7 @@ func _on_pressed_gen_chart():
 			
 					
 					
-		print("PRICE MULT IS " ,price_modifier_mult)
-		
-		
+	
 		
 		
 			
@@ -423,6 +447,10 @@ func update_cooldown():
 
 @onready var type_desc_1 = $SkillTooltip/Type/TypeDesc1
 
+@onready var modify_tooltip_frame = $ModifyCostTooltip/ModifyTooltipFrame
+
+
+
 
 
 func _on_mouse_entered():
@@ -431,7 +459,7 @@ func _on_mouse_entered():
 		if self.disabled == false and view_only == false and shop_mode == false and target_select_mode == false:
 			mainscreen.show_combos_visually()
 				
-		if disabled == false and (mainscreen.hand_mode_norm == true or view_only == true):
+		if disabled == false:# and (mainscreen.hand_mode_norm == true or view_only == true):
 			var tween = self.create_tween()
 			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
 			
@@ -445,7 +473,7 @@ func _on_mouse_entered():
 			
 			if myindex != null:
 				skill_tooltip.visible = true
-				tooltip_name.text = "[b]" + str(ItemDic.norm_items[str(myindex)]["name"])
+				tooltip_name.text = "[b]" + tr(str(ItemDic.norm_items[str(myindex)]["name"]))
 				
 				var direction : String = "↗"
 				
@@ -474,7 +502,7 @@ func _on_mouse_entered():
 				var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 				
 				tooltip_desc.text = c.call(mainscreen, self)
-				
+				tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 				
 				var n = 0
 				type_desc_1.text = ""
@@ -560,7 +588,7 @@ func _on_mouse_entered():
 					skill_tooltip.global_position.y = self.global_position.y
 				
 				tag_desc_container.position = Vector2(308, -802)
-				tag_desc_container.position.y -= 198 - skill_tooltip.size.y
+				tag_desc_container.position.y -= 198 - (skill_tooltip.size.y * skill_tooltip.scale.y)
 				
 #				if view_only == true:
 				tag_desc_container.alignment = 0
@@ -577,55 +605,43 @@ func _on_mouse_entered():
 				
 				#tag_desc_container.global_position.y = upgrade_tooltip_frame.size.y + desc_tooltip_frame.size.y + 67 - 1000
 				#remaining_trigger_time = ItemDic.norm_items[str(myindex)]["trigger_dur"]
-		
-		elif mainscreen.hand_mode_move == true:
-			var tween = self.create_tween()
-			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
-			
-			self.z_index = 1
-			
-			#skill_tooltip.visible = true
-			
-			grey_block.visible = false
-			
-			mouse_inside = true
-			
-			skillmode_thumb.texture = load("res://Graphics/UI/skills/move.png")
-			skillmode_thumb.visible = true
-			
-			modify_cost_tooltip.visible = true
-			modify_type_text.text = "MOVE"
-			
-			if mainscreen.hand_modify_cost <= 1:
-				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKEN"
-			else:
-				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKENS"
-					
-		elif mainscreen.hand_mode_remove == true:
-			var tween = self.create_tween()
-			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
-			
-			self.z_index = 1
-			
-			#skill_tooltip.visible = true
-			
-			grey_block.visible = false
-			
-			mouse_inside = true
-			
-			skillmode_thumb.texture = load("res://Graphics/UI/skills/trash2.png")
-			skillmode_thumb.visible = true
-			
-			
-			modify_cost_tooltip.visible = true
-			modify_type_text.text = "REPLACE"
-			
-			if mainscreen.hand_modify_cost <= 1:
-				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKEN"
-			else:
-				modify_cost_text.text = str(mainscreen.hand_modify_cost) + " TOKENS"
-					
-
+				
+				
+				
+			if mainscreen.hand_mode_move == true:
+				
+				skillmode_thumb.texture = load("res://Graphics/UI/skills/move.png")
+				skillmode_thumb.visible = true
+				
+				modify_cost_tooltip.visible = true
+				modify_type_text.text = tr("MOVE")
+				
+				if mainscreen.hand_modify_cost <= 1:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKEN")
+				else:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
+				
+				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
+				skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
+				
+			elif mainscreen.hand_mode_remove == true:
+				
+				#skill_tooltip.visible = true
+				
+				skillmode_thumb.texture = load("res://Graphics/UI/skills/trash2.png")
+				skillmode_thumb.visible = true
+				
+				
+				modify_cost_tooltip.visible = true
+				modify_type_text.text = tr("REPLACE")
+				
+				if mainscreen.hand_modify_cost <= 1:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKEN")
+				else:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
+				
+				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
+				skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
 
 	
 @onready var tag_0 = $SkillTooltip/Tag0
@@ -1025,4 +1041,27 @@ var has_repeated = false
 var skill_triggered = false
 
 
+@onready var effect_ui = $EffectUI
+@onready var effect_text = $EffectUI/EffectText
 
+var effect_tween
+func show_effect():
+	if mainscreen.card_popup == true:
+		if effect_tween == null:
+			effect_tween = self.create_tween()
+		else:
+			effect_tween.stop()
+		
+		effect_tween = self.create_tween()
+		effect_tween.set_trans(Tween.TRANS_EXPO)
+		
+		effect_ui.modulate = Color(1,1,1,0)
+		effect_ui.modulate = Color(1,1,1,1)
+		if mainscreen.changeamount > 0:
+			effect_text.text = "[center][color=green]+" + str(mainscreen.changeamount) + "%"
+		else:
+			effect_text.text = "[center][color=firebrick]" + str(mainscreen.changeamount) + "%"
+		
+		
+		effect_tween.tween_property(effect_ui, "modulate:a", 0, 1*Engine.time_scale)
+		effect_tween.play()

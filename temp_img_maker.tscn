@@ -1,11 +1,10 @@
-[gd_scene load_steps=58 format=3 uid="uid://bqgswadvt7x6p"]
+[gd_scene load_steps=57 format=3 uid="uid://bqgswadvt7x6p"]
 
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_sl7ox"]
 [ext_resource type="Script" path="res://start_screen.gd" id="2_na2re"]
 [ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="3_y8cmv"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
+[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="5_4aa8n"]
-[ext_resource type="Texture2D" uid="uid://dbw0itc46w7xb" path="res://Graphics/UI/start/frame_asset.png" id="5_ioidb"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="5_pefmr"]
 [ext_resource type="Texture2D" uid="uid://bh2pibdxf7ugv" path="res://Graphics/UI/FRAMES/portrait_frame.png" id="6_ephkr"]
 [ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort0.png" id="7_8ed8x"]
@@ -54,10 +53,11 @@ colors = PackedColorArray(0, 0, 0, 0.862745, 0, 0, 0, 0.862745, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_c1qeh"]
 gradient = SubResource("Gradient_i7bxi")
-fill_from = Vector2(0, 0.017094)
+fill_from = Vector2(0.527066, 0.404558)
+fill_to = Vector2(0.504274, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gkhqd"]
-texture = ExtResource("5_ioidb")
+texture = ExtResource("20_tsfb1")
 texture_margin_left = 288.0
 texture_margin_top = 41.0
 texture_margin_right = 20.0
@@ -166,9 +166,9 @@ modulate = Color(1, 1, 1, 0.862745)
 
 [node name="ChartScreen" type="TextureRect" parent="chart"]
 offset_left = 70.0
-offset_top = 196.0
+offset_top = 198.0
 offset_right = 1222.0
-offset_bottom = 511.0
+offset_bottom = 513.0
 
 [node name="Timer" type="Timer" parent="chart"]
 wait_time = 0.1
@@ -211,20 +211,18 @@ INSIDER TRADING
 TO BE RELEASED 2025"
 
 [node name="TextureRect2" type="TextureRect" parent="."]
-visible = false
-offset_left = 155.0
-offset_top = 196.0
-offset_right = 859.0
-offset_bottom = 552.0
-scale = Vector2(1.4, 1.4)
+offset_left = 291.0
+offset_top = 237.0
+offset_right = 995.0
+offset_bottom = 593.0
 texture = ExtResource("5_pefmr")
 
 [node name="Panel" type="Panel" parent="."]
-visible = false
-offset_top = 140.0
-offset_right = 640.0
-offset_bottom = 354.0
-scale = Vector2(2, 2)
+offset_left = 165.0
+offset_top = 156.0
+offset_right = 585.0
+offset_bottom = 330.0
+scale = Vector2(2.3, 2.3)
 theme_override_styles/panel = SubResource("StyleBoxTexture_gkhqd")
 
 [node name="LineDeco" type="Control" parent="."]
@@ -1364,6 +1362,7 @@ text = "WEBSITE"
 uri = "https://cymatics.fm/"
 
 [node name="Control" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

@@ -7,7 +7,11 @@ class_name MyPassiveButton
 
 
 var mainscreen : main
+
 var stack : float = 1
+
+var alt_stack : float = 0
+
 var sellprice
 
 var applied_nodes : Array
@@ -39,7 +43,7 @@ var myindex :
 			myindex = value	
 			
 func connect_signal():
-	print(str(myindex) + "myindex")
+	print("///ADDING PASSIVE: " +  str(myindex) + "myindex")
 	var c = Callable(PassiveDic, "signal_passive_" + str(myindex))
 	c.call(mainscreen, self)
 	
@@ -89,6 +93,68 @@ func setup_button():
 @onready var desc_tooltip_frame = $PassiveTooltip/TooltipTitleHolder/DescTooltipFrame
 @onready var tooltip_trait = $PassiveTooltip/TooltipTrait
 
+func get_visual_width(text: String, target: RichTextLabel) -> int:
+	var label := target.duplicate()
+	label.text = text
+	
+	label.visible = false
+	add_child(label)	
+	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	#await get_tree().process_frame  # Let layout update
+	var width = label.get_minimum_size().x
+	label.queue_free()
+	return width
+
+
+func wrap_text(target: RichTextLabel) -> String:
+	if TranslationServer.get_locale() == "ko":
+		var original := target.text
+		var font := target.get_theme_font("normal_font", "RichTextLabel")
+		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
+		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+
+		var words := original.split(" ", false)
+		var result := ""
+		var current_line := ""
+		var current_width := 0
+
+		for word in words:
+			var visible_word := strip_bbcode(word)
+			var word_width = await get_visual_width(visible_word, target)
+			var space_width := await get_visual_width(" ", target)
+
+			var needs_space = current_line != ""
+			var projected_width = current_width + word_width
+			if current_line != "":
+				projected_width += space_width
+
+			if projected_width > max_width:
+				# wrap before this word
+				result += current_line + "\n"
+				current_line = word
+				current_width = word_width
+			else:
+				if needs_space:
+					current_line += " "
+					current_width += space_width
+				current_line += word
+				current_width += word_width
+
+		result += current_line
+		return result
+
+
+	else:
+		return target.text
+	
+func strip_bbcode(text: String) -> String:
+	var re := RegEx.new()
+	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
+	return re.sub(text, "", true)
+	
+	
 func _on_mouse_entered():
 	if self.scale == Vector2(1,1):
 		var tween = self.create_tween()
@@ -104,18 +170,20 @@ func _on_mouse_entered():
 		
 		if myindex != null:
 			passive_tooltip.visible = true
-			tooltip_name.text = "[b]" + str(PassiveDic.norm_items[str(myindex)]["name"])
+			tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(myindex)]["name"]))
 			
 
 
 			var c = Callable(PassiveDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
+			tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 			
 			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
 			passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
 			passive_tooltip.global_position.y = self.global_position.y 
-			passive_tooltip.global_position.x = self.global_position.x - passive_tooltip.size.x
-
+			passive_tooltip.global_position.x = self.global_position.x - (passive_tooltip.size.x * passive_tooltip.scale.x)
+	
+		
 
 func _on_mouse_exited():
 	if interact_button.visible == false:

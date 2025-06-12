@@ -80,6 +80,9 @@ func save_game():
 	
 	save_data.camera_pos = main_screen.main_camera.global_position
 	
+	save_data.total_play_time = main_screen.total_play_time
+	
+	
 	
 	#INFLATION RELATED
 	
@@ -128,6 +131,7 @@ func save_game():
 		dictionary_numb += 1
 		current_stock_numb += 1
 	
+	save_data.alt_data = main_screen.alt_data
 	save_data.stocktooltip_dic = main_screen.all_stocks[0].my_connected_button.stocktooltip_dic
 	
 	#SHOP RELATED
@@ -471,6 +475,7 @@ func save_game():
 			  "remaining_cd": current_skill_button.cooldown_progress_bar.value,
 			  "remaining_trigger_time": current_skill_button.remaining_trigger_time,
 			  "stack": current_skill_button.stack,
+			  "temp_stack": current_skill_button.temp_stack,
 			  "level": current_skill_button.level,
 			  "myindex": current_skill_button.myindex,
 			  "id": current_skill_button.id
@@ -491,6 +496,7 @@ func save_game():
 
 		save_data.passive_data[index] = {
 			  "stack": current_passive_button.stack,
+			  "alt_stack": current_passive_button.alt_stack,
 			  "sellprice": current_passive_button.sellprice,
 
 	   		}
@@ -517,11 +523,18 @@ func save_game():
 	save_data.color3 = main_screen.color3
 	save_data.stock_choice_dic = main_screen.stock_choice_dic
 	
+	
+	#TYPE VARS
+	save_data.monkey_add = main_screen.monkey_add
+	save_data.monkey_mult = main_screen.monkey_mult
+	
 	#ETC
 	
 	save_data.bonus = main_screen.bonus
 	save_data.lev_stack = main_screen.lev_stack
 	save_data.share_stack = main_screen.share_stack
+	save_data.asset_modifier = main_screen.asset_modifier
+	save_data.day_start_grand_total = main_screen.day_start_grand_total
 	save_data.tokens = main_screen.tokens
 	save_data.base_token_reward = main_screen.base_token_reward
 	save_data.base_lev_stack = main_screen.base_lev_stack
@@ -543,8 +556,12 @@ func save_game():
 	save_data.perk_buy_cost = main_screen.perk_buy_cost
 	
 	save_data.min_cards_for_combo = main_screen.min_cards_for_combo
+	save_data.skip_reward = main_screen.skip_reward
+	save_data.trade_reward = main_screen.trade_reward
 	
-	
+	save_data.base_skill_repeat_count = main_screen.base_skill_repeat_count
+	save_data.sell_enabled = main_screen.sell_enabled
+		
 	actual_save(save_data)
 
 #	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
@@ -620,12 +637,15 @@ func actual_save(data : SaveLoader):
 	  "inflation": data.inflation,
 	  "all_stat_modifier": data.all_stat_modifier,
 	  
+	  "total_play_time": data.total_play_time,
+	
 	  "camera_pos_x": data.camera_pos.x,
 		"camera_pos_y": data.camera_pos.y,
 
 		"stock_data": data.stock_data,
 		"stocktooltip_dic": data.stocktooltip_dic,
-
+		"alt_data": data.alt_data,
+		
 		"events_data": data.events_data,
 		"last_mail_month": data.last_mail_month,
 		"new_year_event": data.new_year_event,
@@ -831,6 +851,8 @@ func actual_save(data : SaveLoader):
 		"bonus": data.bonus,
 		"lev_stack": data.lev_stack,
 		"share_stack": data.share_stack,
+		"asset_modifier": data.asset_modifier,
+		"day_start_grand_total": data.day_start_grand_total,
 		"tokens": data.tokens,
 		"base_token_reward": data.base_token_reward,
 		"base_lev_stack": data.base_lev_stack,
@@ -851,7 +873,16 @@ func actual_save(data : SaveLoader):
 		"card_upgrade_cost": data.card_upgrade_cost,
 		"perk_buy_cost": data.perk_buy_cost,
 
-		"min_cards_for_combo": data.min_cards_for_combo
+		"min_cards_for_combo": data.min_cards_for_combo,
+		"skip_reward": data.skip_reward,
+		"trade_reward": data.trade_reward,
+		
+		"monkey_add": data.monkey_add,
+		"monkey_mult": data.monkey_mult,
+		
+		"base_skill_repeat_count": data.base_skill_repeat_count,
+		"sell_enabled": data.sell_enabled,
+		
 	  
 	}
 	
@@ -859,7 +890,8 @@ func actual_save(data : SaveLoader):
 	
 	save_file.store_line(jsonstring)
 
-
+	save_file.close()
+	
 func load_game():
 #	if FileAccess.file_exists("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres"):
 #		var save_data : SaveLoader = SafeResourceLoader.load("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres") as SaveLoader
@@ -879,6 +911,7 @@ func load_game():
 		
 		parsed_save = JSON.parse_string(savefile.get_as_text())
 		
+		savefile.close()
 		
 		main_screen.saveload_finished = false
 		#main_screen.start_day_button.visible = false
@@ -984,7 +1017,9 @@ func load_game():
 			main_screen.next_phase_button.visible = true
 			main_screen.phase_2_onready = true
 
-
+		
+		main_screen.total_play_time = parsed_save["total_play_time"]
+		
 		#INFLATION RELATED
 		main_screen.inflation = parsed_save["inflation"]
 		main_screen.all_stat_modifier = parsed_save["all_stat_modifier"]
@@ -994,7 +1029,9 @@ func load_game():
 		var current_stock : stock
 		var current_stock_numb = 0
 		var dictionary_numb = "0"
-
+		
+		
+		main_screen.alt_data = parsed_save["alt_data"]
 		if parsed_save["stock_data"].size() != 0:
 
 			for x in parsed_save["stock_data"].size():
@@ -1008,7 +1045,7 @@ func load_game():
 				var stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
 		
 				var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
-				
+				stocksavefile.close()
 				var temp_new_stock_save = SaveStockData.new()
 				temp_new_stock_save.stock_data_dic = parsed_stock_data["stock_data_dic"]
 				#main_screen.new_stock.new_stock_save = parsed_stock_data["stock_data_dic"]
@@ -1245,6 +1282,7 @@ func load_game():
 			current_skill_button.cooldown_progress_bar.visible = false
 			current_skill_button.skill_shine.visible = true
 		current_skill_button.stack = parsed_save["active_skills_data"]["0"]["stack"]
+		current_skill_button.temp_stack = parsed_save["active_skills_data"]["0"]["temp_stack"]
 		current_skill_button.level = parsed_save["active_skills_data"]["0"]["level"]
 		
 		#ALL ACTIVE SKILLS
@@ -1254,6 +1292,7 @@ func load_game():
 			current_skill_button = main_screen.all_skill_buttons[xx]
 
 			current_skill_button.stack = parsed_save["active_skills_data"][str(xx)]["stack"]
+			current_skill_button.temp_stack = parsed_save["active_skills_data"][str(xx)]["temp_stack"]
 			current_skill_button.level = parsed_save["active_skills_data"][str(xx)]["level"]
 			
 			idnsf += 1
@@ -1269,6 +1308,7 @@ func load_game():
 			current_passive_button = main_screen.all_passive_buttons[int(xxx)]
 			
 			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
+			current_passive_button.alt_stack = parsed_save["passive_data"][xxx]["alt_stack"]
 			current_passive_button.stack = parsed_save["passive_data"][xxx]["sellprice"]
 			
 			#var curstack = parsed_save["passive_data"][xxx]["stack"]
@@ -1432,6 +1472,8 @@ func load_game():
 		#ETC
 		main_screen.lev_stack = parsed_save["lev_stack"]
 		main_screen.share_stack = parsed_save["share_stack"]
+		main_screen.asset_modifier = parsed_save["asset_modifier"]
+		main_screen.day_start_grand_total = parsed_save["day_start_grand_total"]
 		main_screen.tokens = parsed_save["tokens"]
 		main_screen.base_token_reward = parsed_save["base_token_reward"]
 		main_screen.base_lev_stack = parsed_save["base_lev_stack"]
@@ -1453,6 +1495,15 @@ func load_game():
 		main_screen.perk_buy_cost = parsed_save["perk_buy_cost"]
 		
 		main_screen.min_cards_for_combo = parsed_save["min_cards_for_combo"]
+		main_screen.skip_reward = parsed_save["skip_reward"]
+		main_screen.trade_reward = parsed_save["trade_reward"]
+		
+		main_screen.monkey_add = parsed_save["monkey_add"]
+		main_screen.monkey_mult = parsed_save["monkey_mult"]
+		
+		main_screen.base_skill_repeat_count = parsed_save["base_skill_repeat_count"]
+		main_screen.sell_enabled = parsed_save["sell_enabled"]
+		
 		
 		if parsed_save["shop_loaded"] == true:
 			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(parsed_save["card_upgrade_cost"]) + " TOKENS"
@@ -1487,7 +1538,9 @@ func actual_load():
 		
 		var parsed_save = JSON.parse_string(savefile.get_as_text())
 		
-		print("///ACTUAL LOAD", parsed_save["tutorial_enabled"])
+		savefile.close()
+		
+		#print("///ACTUAL LOAD", parsed_save["tutorial_enabled"])
 
 
 #RAN ON GAME LOAD

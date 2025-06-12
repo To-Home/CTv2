@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://bvobq5lu8ti0c"]
+[gd_scene load_steps=51 format=3 uid="uid://bvobq5lu8ti0c"]
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_1fpfk"]
 [ext_resource type="Script" path="res://deck_display.gd" id="1_sqlof"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="3_chihl"]
 [ext_resource type="Script" path="res://CardThumbButton0.gd" id="4_fcu8y"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_ovuh5"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
+[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="7_222hi"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="8_lg1yy"]
 [ext_resource type="Texture2D" uid="uid://b3d5p50a8u1tb" path="res://Graphics/UI/FRAMES/downarrow.png" id="9_pcd5l"]
@@ -24,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="15_3xllp"]
 [ext_resource type="Texture2D" uid="uid://cm3ovodevrskg" path="res://Graphics/UI/FRAMES/uparrow3.png" id="15_ti2af"]
 [ext_resource type="Texture2D" uid="uid://birakl0cgn21t" path="res://Graphics/UI/FRAMES/uparrow2.png" id="16_61hgw"]
-[ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="25_dpaog"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tj8af"]
 texture = ExtResource("1_1fpfk")
@@ -94,6 +93,50 @@ texture = ExtResource("15_ti2af")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bwddi"]
 texture = ExtResource("16_61hgw")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f1pag"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kh8j8"]
+texture = SubResource("CompressedTexture2D_f1pag")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.443137, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mshpy"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nisvf"]
+texture = SubResource("CompressedTexture2D_mshpy")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.862745, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3o5ac"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_83hi3"]
+texture = SubResource("CompressedTexture2D_3o5ac")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.282353, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_alqfn"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xrm72"]
+texture = SubResource("CompressedTexture2D_alqfn")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.443137, 0, 0, 1)
+
 [node name="DeckDisplay" type="Control"]
 z_index = 1
 layout_mode = 3
@@ -109,7 +152,6 @@ offset_left = -416.0
 offset_top = -493.0
 offset_right = 388.0
 offset_bottom = -260.0
-mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DeckDisplayFrame" type="Panel" parent="."]
@@ -139,9 +181,9 @@ offset_bottom = 32.0
 [node name="DeckName" type="RichTextLabel" parent="DeckDisplayFrame"]
 layout_mode = 0
 offset_left = 23.0
-offset_top = 52.0
+offset_top = 51.0
 offset_right = 453.0
-offset_bottom = 132.0
+offset_bottom = 131.0
 mouse_filter = 2
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/normal_font_size = 32
@@ -509,15 +551,16 @@ text = "REMAINING CARDS"
 [node name="CloseButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 338.0
-offset_top = -479.0
+offset_top = -481.0
 offset_right = 378.0
-offset_bottom = -447.0
+offset_bottom = -449.0
+focus_mode = 0
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = ExtResource("25_dpaog")
-theme_override_styles/hover = ExtResource("25_dpaog")
-theme_override_styles/pressed = ExtResource("25_dpaog")
-theme_override_styles/disabled = ExtResource("25_dpaog")
+theme_override_styles/normal = SubResource("StyleBoxTexture_kh8j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nisvf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_83hi3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xrm72")
 text = "X"
 
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

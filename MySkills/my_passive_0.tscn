@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="3_uis4f"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
 [ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]
@@ -300,13 +300,13 @@ text = "FIRE"
 [node name="PassiveTooltip" type="Panel" parent="."]
 visible = false
 self_modulate = Color(0.384314, 0.180392, 0.121569, 0.694118)
+top_level = true
 z_index = 1
 layout_mode = 0
 offset_left = -136.0
 offset_top = -202.0
 offset_right = 164.0
 offset_bottom = -10.0
-scale = Vector2(0.752, 0.752)
 theme_override_styles/panel = SubResource("StyleBoxTexture_63inf")
 
 [node name="TooltipTitleHolder" type="Control" parent="PassiveTooltip"]
@@ -380,12 +380,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
 layout_mode = 0
 offset_left = 246.0
 offset_top = 17.0
-offset_right = 454.0
+offset_right = 283.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("12_71pna")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "NAME
@@ -395,12 +394,11 @@ text = "NAME
 layout_mode = 0
 offset_left = 246.0
 offset_top = 59.0
-offset_right = 454.0
+offset_right = 283.0
 offset_bottom = 155.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("12_71pna")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "DESC
@@ -460,7 +458,6 @@ offset_bottom = 368.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("12_71pna")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."

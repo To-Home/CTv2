@@ -2,6 +2,11 @@ extends Node2D
 
 
 
+
+
+
+
+
 @onready var main_buttons = $MainButtons
 @onready var title = $Title
 @onready var title_img = $TitleImg
@@ -28,7 +33,22 @@ var real_main = false
 
 
 var zoom_level = 1
+
+@onready var title_info = $Control/TitleInfo
+
+
+var posi_bar_col = Color.GREEN
+var nega_bar_col = Color.FIREBRICK
+
 func _ready():
+	print("??? START SCREEN READY")
+		
+	#title_info.add_theme_font_override("normal_font", load("res://fonts/Kubasta.ttf"))
+	#title_info.get_theme()
+#	if OS.has_feature("DEMO") == true:
+#		debug = false
+		
+	steam_check()
 	
 	SaveNum.tutorial_enabled = false
 	
@@ -57,14 +77,15 @@ func _ready():
 		save_file.store_line(jsonstring)
 		save_file.close()
 	
-	if FileAccess.file_exists("user://settings.save") == false:
+	if FileAccess.file_exists("user://settings_demo.save") == false:
 		var data = global_settings.new()
-		var save_file = FileAccess.open("user://settings.save", FileAccess.WRITE)	
+		var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)	
 		var settingsavedata = {
 			"master_vol" : data.master_vol,
 			"sfx_vol" : data.sfx_vol,
 			"bgm_vol" : data.bgm_vol,
 			"fullscreen" : data.fullscreen,
+			"lang" : data.lang,
 			"filter" : data.filter,
 			"fov" : data.fov,
 			"resizable_window" : data.resizable_window,
@@ -72,6 +93,15 @@ func _ready():
 			"mouse_move" : data.mouse_move,
 			"screenshake" : data.screenshake,
 			"game_speed" : data.game_speed,
+			"screen_res_x" : data.screen_res_x,
+			"screen_res_y" : data.screen_res_y,
+			
+			"noise" : data.noise,
+			"big_tooltip" : data.big_tooltip,
+			"queued_time_mult" : data.queued_time_mult,
+			"card_popup" : data.card_popup,
+			"positive_candle_color" : data.positive_candle_color,
+			"negative_candle_color" : data.negative_candle_color
 			}
 		
 		var jsonstring = JSON.stringify(settingsavedata)
@@ -79,6 +109,95 @@ func _ready():
 		save_file.store_line(jsonstring)
 		#global_setting_data = global_settings.new()
 		#ResourceSaver.save(global_setting_data, "user://settings.tres")
+	
+	else:
+		var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)
+
+		var global_settings_data = JSON.parse_string(savefile.get_as_text())
+
+		savefile.close()
+
+		var preset_data = global_settings.new()
+		
+		if global_settings_data.has("lang") == false:
+			global_settings_data["lang"] = preset_data.lang
+		
+		if global_settings_data.has("fullscreen") == false:
+			global_settings_data["fullscreen"] = preset_data.fullscreen
+
+#		if global_settings_data.has("screen_res") == false:
+#			global_settings_data["screen_res"] = preset_data.screen_res
+
+		if global_settings_data.has("screen_res_x") == false:
+			global_settings_data["screen_res_x"] = preset_data.screen_res_x
+
+		if global_settings_data.has("screen_res_y") == false:
+			global_settings_data["screen_res_y"] = preset_data.screen_res_y
+
+		if global_settings_data.has("filter") == false:
+			global_settings_data["filter"] = preset_data.filter
+
+		if global_settings_data.has("screenshake") == false:
+			global_settings_data["screenshake"] = preset_data.screenshake
+
+		if global_settings_data.has("glow") == false:
+			global_settings_data["glow"] = preset_data.glow
+
+		if global_settings_data.has("mouse_move") == false:
+			global_settings_data["mouse_move"] = preset_data.mouse_move
+
+		if global_settings_data.has("game_speed") == false:
+			global_settings_data["game_speed"] = preset_data.game_speed
+
+		if global_settings_data.has("noise") == false:
+			global_settings_data["noise"] = preset_data.noise
+
+		if global_settings_data.has("big_tooltip") == false:
+			global_settings_data["big_tooltip"] = preset_data.big_tooltip
+
+		if global_settings_data.has("queued_time_mult") == false:
+			global_settings_data["queued_time_mult"] = preset_data.queued_time_mult
+
+		if global_settings_data.has("card_popup") == false:
+			global_settings_data["card_popup"] = preset_data.card_popup
+
+
+		if global_settings_data.has("master_vol") == false:
+			global_settings_data["master_vol"] = preset_data.master_vol
+
+		if global_settings_data.has("sfx_vol") == false:
+			global_settings_data["sfx_vol"] = preset_data.sfx_vol
+
+		if global_settings_data.has("bgm_vol") == false:
+			global_settings_data["bgm_vol"] = preset_data.bgm_vol
+		
+		
+		if global_settings_data.has("positive_candle_color") == false:
+			global_settings_data["positive_candle_color"] = preset_data.positive_candle_color
+#		else:
+#			posi_bar_col = Color.hex(int(global_settings_data["positive_candle_color"]))
+#			posi_bar_color_select.color = Color.hex(int(global_settings_data["positive_candle_color"]))
+#
+		if global_settings_data.has("negative_candle_color") == false:
+			global_settings_data["negative_candle_color"] = preset_data.negative_candle_color
+#		else:
+#			nega_bar_col = Color.hex(int(global_settings_data["negative_candle_color"]))
+#			nega_bar_color_select.color = Color.hex(int(global_settings_data["negative_candle_color"]))
+
+		#ResourceSaver.save(global_settings_data, "user://settings.tres")
+
+
+		var jsonstring = JSON.stringify(global_settings_data)
+
+		var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+	
+	
+			
+		positive_bar_color_button.self_modulate = posi_bar_col
+		negative_bar_color_button.self_modulate = nega_bar_col	
+		
 	
 	setup_settings()
 	
@@ -151,11 +270,12 @@ func _on_stats_button_pressed():
 @onready var confirm_text_data = $ConfirmScreen/ConfirmData/ConfirmTextData
 @onready var confirm_data = $ConfirmScreen/ConfirmData
 @onready var confirm_time_data = $ConfirmScreen/ConfirmData/ConfirmTimeData
+@onready var confirm_title = $ConfirmScreen/ConfirmTitle
 
 @onready var confirm_no_data = $ConfirmScreen/ConfirmNoData
-@onready var confirm_load = $ConfirmScreen/ConfirmButtons/ConfirmLoad
-@onready var confirm_delete = $ConfirmScreen/ConfirmButtons/ConfirmDelete
 @onready var profile_pic = $ConfirmScreen/ConfirmData/ProfilePic
+@onready var confirm_load = $ConfirmScreen/ConfirmButtons/HBoxContainer/ConfirmLoad
+@onready var confirm_delete = $ConfirmScreen/ConfirmButtons/HBoxContainer/ConfirmDelete
 
 
 @onready var save_number_1 = $SelectData/VBoxContainer/Save1/Save1Info/SaveNumber1
@@ -184,14 +304,19 @@ func save_info_refresh():
 		var savefile = FileAccess.open("user://save1/savejson1.save", FileAccess.READ)
 		
 		var parsed_save = JSON.parse_string(savefile.get_as_text())
-			
-		if parsed_save["playtime_min"] > 9:
-			save_info_1.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
-		else:
-			save_info_1.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+		
+		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
+		if int(total_play_min) < 10:
+			total_play_min = "0" + total_play_min
+		
+		var total_play_sec : String = str(floori(parsed_save["total_play_time"] - (int(total_play_min)*60)))
+		if int(total_play_sec) < 10:
+			total_play_sec = "0" + total_play_sec
+		
+		save_info_1.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
-		save_info_1.text = "[right][EMPTY]"
+		save_info_1.text = tr("[right][EMPTY]")
 		
 		
 	if FileAccess.file_exists("user://save2/savegame2.tres"):
@@ -204,13 +329,18 @@ func save_info_refresh():
 		
 		var parsed_save = JSON.parse_string(savefile.get_as_text())
 			
-		if parsed_save["playtime_min"] > 9:
-			save_info_2.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
-		else:
-			save_info_2.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
+		if int(total_play_min) < 10:
+			total_play_min = "0" + total_play_min
+		
+		var total_play_sec : String = str(floori(parsed_save["total_play_time"] - (int(total_play_min)*60)))
+		if int(total_play_sec) < 10:
+			total_play_sec = "0" + total_play_sec
+		
+		save_info_2.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
-		save_info_2.text = "[right][EMPTY]"
+		save_info_2.text = tr("[right][EMPTY]")
 		
 		
 	if FileAccess.file_exists("user://save3/savegame3.tres"):
@@ -222,13 +352,18 @@ func save_info_refresh():
 		
 		var parsed_save = JSON.parse_string(savefile.get_as_text())
 			
-		if parsed_save["playtime_min"] > 9:
-			save_info_3.text = "[right]" + str(parsed_save["playtime_hr"]) + ":" + str(parsed_save["playtime_min"]) 
-		else:
-			save_info_3.text = "[right]" + str(parsed_save["playtime_hr"]) + ":0" + str(parsed_save["playtime_min"]) 
+		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
+		if int(total_play_min) < 10:
+			total_play_min = "0" + total_play_min
+		
+		var total_play_sec : String = str(floori(parsed_save["total_play_time"] - (int(total_play_min)*60)))
+		if int(total_play_sec) < 10:
+			total_play_sec = "0" + total_play_sec
+		
+		save_info_3.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
-		save_info_3.text = "[right][EMPTY]"
+		save_info_3.text = tr("[right][EMPTY]")
 	
 			
 func _on_save_1_pressed():
@@ -236,6 +371,7 @@ func _on_save_1_pressed():
 	SaveNum.save_number = 1
 	confirm_screen.visible = true
 	select_data.visible = false
+	confirm_title.text = tr("[center]SAVE SLOT 1")
 	
 	display_save_info()
 	
@@ -248,30 +384,41 @@ func display_save_info():
 		var savefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/savejson" + str(SaveNum.save_number) + ".save", FileAccess.READ)
 		
 		var parsed_save = JSON.parse_string(savefile.get_as_text())
-	
+		
+		savefile.close()
+		
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(parsed_save["portrait_id"]) + ".png")
 		
-		confirm_time_data.text = "[right]" + str(parsed_save["playtime_total"])
+		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
+		if int(total_play_min) < 10:
+			total_play_min = "0" + total_play_min
+		
+		var total_play_sec : String = str(floori(parsed_save["total_play_time"] - (int(total_play_min)*60)))
+		if int(total_play_sec) < 10:
+			total_play_sec = "0" + total_play_sec
+		
+		confirm_time_data.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
+
 
 		confirm_text_data.text = "[right]" + str(parsed_save["today_rework_day"])
 		confirm_text_data.text += "\n" + str(format_number_big_with_k(parsed_save["tokens"]))
 		
 		if parsed_save["difficulty"] == 0:
-			confirm_text_data.text += "\n[right]NORMAL"
+			confirm_text_data.text += tr("\n[right]NORMAL")
 		elif parsed_save["difficulty"] == 1:
-			confirm_text_data.text += "\n[right]HARD"
+			confirm_text_data.text += tr("\n[right]HARD")
 		elif parsed_save["difficulty"] == 2:
-			confirm_text_data.text += "\n[right]VERY HARD"
+			confirm_text_data.text += tr("\n[right]VERY HARD")
 		elif parsed_save["difficulty"] == 3:
-			confirm_text_data.text += "\n[right]NIGHTMARE"
+			confirm_text_data.text += tr("\n[right]NIGHTMARE")
 		elif parsed_save["difficulty"] == 4:
-			confirm_text_data.text += "\n[right]IMPOSSIBLE"
+			confirm_text_data.text += tr("\n[right]IMPOSSIBLE")
 		
 			
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
-		confirm_load.text = "LOAD"
+		confirm_load.text = tr("LOAD")
 		confirm_delete.disabled = false
 	else:
 #		if FileAccess.file_exists("user://savegame0.save") == true:
@@ -296,7 +443,7 @@ func display_save_info():
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
-		confirm_load.text = "NEW GAME"
+		confirm_load.text = tr("NEW GAME")
 		confirm_delete.disabled = true
 		
 
@@ -305,7 +452,7 @@ func _on_save_2_pressed():
 	SaveNum.save_number = 2
 	confirm_screen.visible = true
 	select_data.visible = false
-	
+	confirm_title.text = tr("[center]SAVE SLOT 2")
 	display_save_info()
 
 
@@ -314,7 +461,7 @@ func _on_save_3_pressed():
 	SaveNum.save_number = 3
 	confirm_screen.visible = true
 	select_data.visible = false
-	
+	confirm_title.text = tr("[center]SAVE SLOT 3")
 	display_save_info()
 
 
@@ -342,10 +489,13 @@ func _on_prev_profile_image_pressed():
 	
 	update_portrait()
 
+@onready var profile_name_data = $ConfirmScreen/ConfirmNoData/ProfileNameData
+
+
 func update_portrait():
 	select_profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(portrait_id) + ".png")
 	SaveNum.new_prof_pic = portrait_id
-	
+	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id])
 	if portrait_id == 1:
 		confirm_load.disabled = true
 	elif portrait_id == 0 and SaveNum.difficulty == 0:
@@ -364,10 +514,10 @@ func _on_tutorial_toggle_button_toggled(button_pressed):
 func _on_next_difficulty_pressed():
 	if SaveNum.difficulty == 0:
 		SaveNum.difficulty += 1
-		select_difficulty_text.text = "[center]LOCKED"
+		select_difficulty_text.text = tr("[center]LOCKED")
 		confirm_load.disabled = true
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = true
+		#tutorial_toggle_button.button_pressed = false
+		#tutorial_toggle_button.disabled = true
 	
 #	if SaveNum.difficulty == 0:
 #		SaveNum.difficulty += 1
@@ -401,11 +551,11 @@ func _on_prev_difficulty_pressed():
 	
 	if SaveNum.difficulty == 1:
 		SaveNum.difficulty -= 1
-		select_difficulty_text.text = "[center]NORMAL"
+		select_difficulty_text.text = tr("[center]NORMAL")
 		if portrait_id == 0:
 			confirm_load.disabled = false
-		tutorial_toggle_button.button_pressed = false
-		tutorial_toggle_button.disabled = false
+		#tutorial_toggle_button.button_pressed = false
+		#tutorial_toggle_button.disabled = false
 	
 #	if SaveNum.difficulty == 4:
 #		SaveNum.difficulty -= 1
@@ -491,27 +641,30 @@ func load_game():
 		
 		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
+		global_save_data.close()
 
 		parsed_save["game_count"] += 1
 		
 		var jsonstring = JSON.stringify(parsed_save)
-
-		global_save_data.store_line(jsonstring)
 		
-		global_save_data.close()
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+		
 #		var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
 #		global_save_data.game_count += 1
 #
 #		ResourceSaver.save(global_save_data, "user://savegame0.tres")
 #
-	get_tree().change_scene_to_file("res://MainScreen.tscn")
-	
+	#get_tree().change_scene_to_file("res://MainScreen.tscn")
+	Events.change_scene.emit("res://MainScreen.tscn")
+
 
 func _on_confirm_delete_pressed():
 	back_audio.play()
 	selected_file = "user://save" + str(SaveNum.save_number)# + "/savegame" + str(SaveNum.save_number) + ".tres"
 	confirm_screen.visible = false
-	trigger_simple_popup("DELETE SAVE "  + str(SaveNum.save_number), "DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS.")
+	trigger_simple_popup(tr("DELETE SAVE ")  + str(SaveNum.save_number), tr("DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."))
 
 func _on_confirm_back_pressed():
 	back_audio.play()
@@ -669,13 +822,18 @@ func delete_save(delete_link : String):
 			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 			
-
+			global_save_data.close()
+			
+			
 			parsed_save["lose_count"] += 1
 		
 			var jsonstring = JSON.stringify(parsed_save)
-
-			global_save_data.store_line(jsonstring)
-			global_save_data.close()
+			
+			
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+			save_file.store_string(jsonstring)  # Writes your clean JSON
+			save_file.close()
+			
 #			var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
 #
 #			global_save_data.lose_count += 1
@@ -724,8 +882,8 @@ func delete_save(delete_link : String):
 		
 func trigger_simple_popup(title_text:String, desc_text:String):
 	
-	pop_up_title.text = "[center]" + title_text
-	pop_up_desc.text = "[center]" + desc_text
+	pop_up_title.text = "[center]" + tr(title_text)
+	pop_up_desc.text = "[center]" + tr(desc_text)
 	
 	var popup_desc_tween = pop_up_desc.create_tween()
 	popup_desc_tween.tween_property(pop_up_desc, "visible_ratio", 1.0, 0.3).from(0.0)
@@ -849,24 +1007,51 @@ func _on_settings_button_pressed():
 @onready var filter_2 = $Filter2
 @onready var world_environment = $WorldEnvironment
 
+var bigger_tooltips = false
+var card_popup = true
+
 func setup_settings():
 	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
-	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)
+	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)
 	
 	var global_settings_data = JSON.parse_string(savefile.get_as_text())
 	
+	savefile.close()
+	
+	TranslationServer.set_locale(global_settings_data["lang"])
 	
 	if global_settings_data["fullscreen"] == true:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		#DisplayServer.window_set_size(global_settings_data.screen_res)
-		
-	if global_settings_data["filter"] == true:
-		filter_2.visible = true
-	else:
-		filter_2.visible = false
+		DisplayServer.window_set_size(Vector2(global_settings_data["screen_res_x"],global_settings_data["screen_res_y"]))
 	
+	var filter_material = filter_2.material
+	
+	if global_settings_data["filter"] == false:
+		filter_material.set("shader_parameter/scanlines_opacity" , 0)
+		filter_material.set("shader_parameter/scanlines_width" , 0)
+		filter_material.set("shader_parameter/grille_opacity" , 0)
+	else:
+		filter_material.set("shader_parameter/scanlines_opacity" , 0.2)
+		filter_material.set("shader_parameter/scanlines_width" , 0.1)
+		filter_material.set("shader_parameter/grille_opacity" , 0.1)
+	
+	if global_settings_data["noise"] == true:
+		filter_material.set("shader_parameter/static_noise_intensity" , 0.06)
+
+	else:
+		filter_material.set("shader_parameter/static_noise_intensity" , 0)
+	
+	if global_settings_data["big_tooltip"] == true:
+		bigger_tooltips = true
+	else:
+		bigger_tooltips = false
+	
+	if global_settings_data["card_popup"] == true:
+		pass
+		
 	if global_settings_data["mouse_move"] == true:
 		mouse_move = true
 	else:
@@ -874,14 +1059,14 @@ func setup_settings():
 	
 	if global_settings_data["game_speed"] == 2:
 		Engine.time_scale = 2
-		f_xap.speed_scale = 1/2
+		f_xap.speed_scale = 1/ Engine.time_scale
 	else:
 		Engine.time_scale = 1
 		f_xap.speed_scale = 1
 		
 	
 	if global_settings_data["fov"] == true:
-		pass
+		card_popup = true
 		
 	if global_settings_data["glow"] == true:
 		world_environment.environment.glow_enabled = true
@@ -896,7 +1081,9 @@ func setup_settings():
 	
 	var jsonstring = JSON.stringify(global_settings_data)
 	
-	savefile.store_line(jsonstring)
+	var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)  # Clears file
+	save_file.store_string(jsonstring)  # Writes your clean JSON
+	save_file.close()
 	
 func db_convert(value : float) -> float:
 	var min_db = -80.0
@@ -924,19 +1111,23 @@ func _on_setting_coverer_pressed():
 func save_settings():
 	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
 	
-	var savefile = FileAccess.open("user://settings.save", FileAccess.READ_WRITE)	
+	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)	
 	var global_settings_data = JSON.parse_string(savefile.get_as_text())
 	
-	if global_settings_data["fullscreen"] == false:
-		global_settings_data["screen_res"] = DisplayServer.window_get_size()
+	savefile.close()
 	
+	if global_settings_data["fullscreen"] == false:
+		#global_settings_data["screen_res"] = DisplayServer.window_get_size()
+		global_settings_data["screen_res_x"] = DisplayServer.window_get_size().x
+		global_settings_data["screen_res_y"] = DisplayServer.window_get_size().y
+	
+	global_settings_data["lang"] = TranslationServer.get_locale()
 	
 	var jsonstring = JSON.stringify(global_settings_data)
 	
-	savefile.store_line(jsonstring)
-	
-	
-	savefile.close()
+	var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)  # Clears file
+	save_file.store_string(jsonstring)  # Writes your clean JSON
+	save_file.close()
 	
 	#ResourceSaver.save(global_settings_data, "user://settings.tres")
 
@@ -977,3 +1168,215 @@ func _on_bgm_finished():
 
 
 
+
+
+#############
+### STEAM ###
+#############
+
+var appid = "3271420"
+
+func _init():
+	OS.set_environment("SteamAppID", appid)
+	OS.set_environment("SteamGameID", appid)
+
+@onready var crash_error = $CrashError
+@onready var error_message = $CrashError/Control/TutoMessageFrame/TutoDesc/TutoDescFrame/ErrorMessage
+
+func steam_check():
+	if debug == false:
+		Steam.steamInit()
+		var isrunning = Steam.isSteamRunning()
+		
+		if isrunning == false:
+			crash_error.visible = true
+			error_message.text = tr("ERROR: STEAM IS NOT RUNNING.
+
+PLEASE START STEAM AND RESTART THE PROGRAMME.
+
+IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD.")
+
+
+#		else:
+#			print("///STEAM RUNNING!")
+#			if Steam.isSubscribed() == false:
+#				crash_error.visible = true
+#				error_message.text = "ERROR: GAME IS NOT FOUND IN STEAM LIBRARY.
+#
+#
+#
+#IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+#
+#			else :
+#				print("///USER VERIFIED!")
+		
+
+
+func _on_close_button_pressed():
+	get_tree().quit()
+
+
+func _on_start_screen_tree_exiting():
+	_on_tree_exiting()
+
+
+
+
+####TRANSLATIONS####
+@onready var translate_menu = $TranslateMenu
+
+func _on_translate_button_pressed():
+	translate_menu.visible = true
+
+
+
+func _on_close_translation_button_pressed():
+	translate_menu.visible = false
+	
+
+
+
+
+func _on_english_button_pressed():
+	if TranslationServer.get_locale() != "en":
+		TranslationServer.set_locale("en")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_korean_button_pressed():
+	if TranslationServer.get_locale() != "ko":
+		TranslationServer.set_locale("ko")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_chn_simp_button_pressed():
+	if TranslationServer.get_locale() != "zh_CN":
+		TranslationServer.set_locale("zh_CN")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_chn_tra_button_pressed():
+	if TranslationServer.get_locale() != "zh_TW":
+		TranslationServer.set_locale("zh_TW")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_japanese_button_pressed():
+	if TranslationServer.get_locale() != "ja":
+		TranslationServer.set_locale("ja")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+
+
+
+
+
+
+
+func get_visual_width(text: String, target: RichTextLabel) -> int:
+	var label : RichTextLabel = target.duplicate()
+	label.text = text
+	
+	label.visible = false
+	add_child(label)
+#	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+#	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+#	label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	#await get_tree().process_frame  # Let layout update
+	
+	label.size.x = 9999
+		
+	#label.fit_content = true
+	var width = label.get_content_width()
+	label.queue_free()
+	
+	return width
+	
+func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
+	if TranslationServer.get_locale() == "ko":
+		var original := target.text
+		var font := target.get_theme_font("normal_font", "RichTextLabel")
+		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " ").split(" ", false)
+		var result := ""
+		var current_line := ""
+		var current_width := 0
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
+		for word in words:
+			var visible_word := strip_bbcode(word)
+			var word_width = await get_visual_width(visible_word, target)
+			var space_width := await get_visual_width(" ", target)
+
+			var needs_space = current_line != ""
+			var projected_width = current_width + word_width
+			if current_line != "":
+				projected_width += space_width
+
+			if projected_width > max_width or word.begins_with("\n"):
+				# wrap before this word
+				result += current_line + "\n"
+				current_line = word
+				current_width = word_width
+			else:
+				if needs_space:
+					current_line += " "
+					current_width += space_width
+				current_line += word
+				current_width += word_width
+
+		result += current_line
+		
+		#result = result.replace("*","\n\n")
+		return result
+
+
+	else:
+		return target.text
+	
+func strip_bbcode(text: String) -> String:
+	var re := RegEx.new()
+	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
+	return re.sub(text, "", true)
+
+
+
+@onready var customize_bars = $TranslateMenu/CustomizeBars
+@onready var positive_bar_color_button = $TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton
+@onready var posi_bar_color_select = $TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton/PosiBarColorSelect
+@onready var negative_bar_color_button = $TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton
+@onready var nega_bar_color_select = $TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton/NegaBarColorSelect
+
+
+
+
+func _on_positive_bar_color_button_pressed():
+	if posi_bar_color_select.visible == true:
+		posi_bar_color_select.visible = false
+	else:
+		posi_bar_color_select.visible = true
+
+
+func _on_negative_bar_color_button_pressed():
+	if nega_bar_color_select.visible == true:
+		nega_bar_color_select.visible = false
+	else:
+		nega_bar_color_select.visible = true
+
+
+func _on_posi_bar_color_select_color_changed(color):
+	positive_bar_color_button.self_modulate = color
+	
+
+func _on_nega_bar_color_select_color_changed(color):
+	negative_bar_color_button.self_modulate = color

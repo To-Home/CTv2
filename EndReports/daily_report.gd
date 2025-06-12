@@ -34,32 +34,33 @@ var base_daily = 3
 
 func _ready():
 	
-	interest.text = "INTEREST (MAX " + str(mainscreen.max_token_interest) + "):"
-	
+	interest.text = tr("INTEREST (MAX ") + str(mainscreen.max_token_interest) + "):"
+	var percent = 0 
 	if mainscreen.today_rework_day%5 != 0:
 		animation_player.play("ready5")
 	else:
 		animation_player.play("ready5_FRIDAY")
 		
+		
 		if mainscreen.balance - mainscreen.week_due_debt > 0:
-			var percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
 			if percent >= 1000:
 				percent = 999
 				
-			overachieve_bonus.text = "OVERACHIEVEMENT BONUS (+" + str(percent) + "%):"
+			overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS (+") + str(percent) + "%):"
 			if snappedi(percent/10,1) < 2:
 				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKEN"
 			else:
 				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKENS"
 				
 		else:
-				overachieve_bonus.text = "OVERACHIEVEMENT BONUS(+0%):"
-				overachieve_bonus_tag.text = "[right]+0 TOKEN"
+				overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS(+0%):")
+				overachieve_bonus_tag.text = tr("[right]+0 TOKEN")
 				
 	var week = floori(mainscreen.today_rework_day/5)
 
-	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + " GOLD"
-	day_bonus_tag.text = "[right]+" + str(base_daily) + " TOKENS"
+	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" GOLD")
+	day_bonus_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" TOKENS")
 	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
 	bonus = snapped(bonus, 1)
 	
@@ -77,19 +78,23 @@ func _ready():
 	
 	
 	
-	remaing_bonus.text = "OUTPERFORMED TARGET (+" + str(bonus) + "%)"
-	bonus_tag.text = "[right]+" + str(fin_bonus) + " GOLD"
-	interest_tag.text =  "[right]+" + str(fin_interest) + " TOKEN(S)"
+	remaing_bonus.text = tr("OUTPERFORMED TARGET (+") + str(bonus) + "%)"
+	bonus_tag.text = "[right]+" + str(fin_bonus) + tr(" GOLD")
+	interest_tag.text =  "[right]+" + str(fin_interest) + tr(" TOKEN(S)")
 	
-	day_text.text = "DAY " + str(mainscreen.today_rework_day) + " COMPLETE!"
-
+	var tempte = tr("DAY XXX COMPLETE!")
+	tempte = tempte.replace("XXX", str(mainscreen.today_rework_day))
+	
+	day_text.text = tempte
 	
 	
 	
 	
-	totalt = fin_interest
 	
-	total.text = "[right]+" + str(totalt) + " TOKENS"
+	
+	totalt = fin_interest + snappedi(percent/10,1)
+	
+	total.text = "[right]+" + str(totalt) + tr(" TOKENS")
 
 
 #	if mainscreen.today_rework_day == 1:
@@ -126,8 +131,9 @@ func aftermath():
 			
 	mainscreen.tokens += totalt + base_daily
 	
-	if mainscreen.today_rework_day%5 != 0:
+	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0:
 		mainscreen.today_rework_day += 1
+		mainscreen.alt_data += 0.1
 		
 		mainscreen.next_button_control.visible = true
 		
@@ -141,23 +147,35 @@ func aftermath():
 			mainscreen.tuto_current_step += 1
 			mainscreen.tutorial.visible = true
 		
-		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 27:
+		
+		
+		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 29:
 			mainscreen.next_button.disabled = true
 			mainscreen.next_button_shine.visible = false
 			await get_tree().create_timer(0.5).timeout
 			
 			mainscreen.tuto_current_step += 1
 			mainscreen.tutorial.visible = true
-		
+	
+	elif mainscreen.balance <= 0:
+		await get_tree().create_timer(0.1).timeout
+		week_done_message.text = tr("INSUFFICIENT BALANCE. LIQUIDATED.")
+		mainscreen.fin_score = mainscreen.balance
+		week_done_message.visible = true
+		audio.play()
+		await get_tree().create_timer(0.3).timeout
+		mainscreen.game_over(tr("LIQUIDATED ON DAY: ") + str(mainscreen.today_rework_day))
+
 	else:
 		#GAME OVER
 		if mainscreen.week_due_debt > mainscreen.balance:
 			await get_tree().create_timer(0.1).timeout
-			week_done_message.text = "FAILURE. TARGET UNMET."
+			week_done_message.text = tr("FAILURE. TARGET UNMET.")
+			mainscreen.fin_score = mainscreen.balance
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
-			mainscreen.game_over("FIRED ON DAY " + str(mainscreen.today_rework_day))
+			mainscreen.game_over(tr("FIRED ON DAY: ") + str(mainscreen.today_rework_day))
 		
 		#PASS
 		elif mainscreen.today_rework_day != mainscreen.victory_day: 
@@ -173,6 +191,7 @@ func aftermath():
 			mainscreen.balance = 1000
 			
 			mainscreen.today_rework_day += 1
+			mainscreen.alt_data += 0.1
 			mainscreen.next_button_control.visible = true
 			mainscreen.button_controls.visible = false
 			
@@ -182,12 +201,13 @@ func aftermath():
 		#VICTORY
 		else:
 			await get_tree().create_timer(0.1).timeout
-			week_done_message.text = "INTERSHIP COMPLETE."
+			week_done_message.text = tr("DEMO COMPLETE.")
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
+			mainscreen.fin_score = mainscreen.balance
 			mainscreen.balance = 1000
-			mainscreen.victory("GAME CLEAR")
+			mainscreen.victory(tr("END OF DEMO"))
 	
 	await get_tree().create_timer(0.1).timeout
 	
@@ -229,10 +249,10 @@ func progressbar_tween():
 #FRIDAY ON 4, 9, 14
 var debt_days : Dictionary = {
 	"0" : 1200,
-	"6" : 2000,
-	"11" : 4000,
-	"16" : 9000,
-	"21" : 20000,
+	"6" : 1800,
+	"11" : 2500,
+	"16" : 4000,
+	"21" : 10000,
 	"26" : 50000,
 	"31" : 120000,
 	"36" : 300000,

@@ -19,6 +19,8 @@ var main_screen : main
 var target_select_mode = false
 
 func sort_grid():
+	set_all_scales(main_screen.bigger_tooltips)
+	
 	var index = 0
 	
 	for x in h_box_cards.get_child_count():
@@ -32,11 +34,15 @@ func sort_grid():
 		for y in index:
 			var compare_to = h_box_cards.get_child(index - index2)
 			
-			if target.id[0] < compare_to.id[0]:
-				rearrange_target = index - index2
-			elif target.id[0] == compare_to.id[0]:
-				if target.myindex < compare_to.myindex:
+			if target.id.size() > 0 and compare_to.id.size() > 0:
+				if target.id[0] < compare_to.id[0]:
 					rearrange_target = index - index2
+				elif target.id[0] == compare_to.id[0]:
+					if target.myindex < compare_to.myindex:
+						rearrange_target = index - index2
+			elif target.id.size() == 0:
+				rearrange_target = 0
+				
 			index2 += 1
 
 			
@@ -76,7 +82,7 @@ func setup_remain():
 
 	
 	card_thumb_0.texture = null
-	deck_name.text = "REMAINING"
+	deck_name.text = tr("REMAINING")
 
 	
 	var numb = 0
@@ -146,7 +152,7 @@ func setup_discard():
 	main_screen.remove_mode_button.disabled = true
 
 	var index = 0
-	deck_name.text = "DISCARDED"
+	deck_name.text = tr("DISCARDED")
 	
 	card_thumb_0.texture = null
 	
@@ -217,7 +223,7 @@ func setup_deck():
 	main_screen.remove_mode_button.disabled = true
 	
 	var index = 0
-	deck_name.text = "FULL DECK"
+	deck_name.text = tr("FULL DECK")
 	
 	card_thumb_0.texture = null
 	
@@ -295,7 +301,7 @@ func setup_deck():
 
 func _on_tree_exited():
 	#main_screen.enable_all_skill()
-	main_screen.hand_mode_norm = false
+	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = false
 	main_screen.remove_mode_button.disabled = false
 
@@ -481,3 +487,17 @@ func _on_next_page_button_pressed():
 			n += 1
 		
 		current_page += 1
+
+
+
+func set_all_scales(is_large : bool):
+	if is_large == true:
+		for x in h_box_cards.get_child_count():
+			var tar = h_box_cards.get_child(x)
+			tar.skill_tooltip.scale.x = 1.15
+			tar.skill_tooltip.scale.y = 1.15
+	else:
+		for x in h_box_cards.get_child_count():
+			var tar = h_box_cards.get_child(x)
+			tar.skill_tooltip.scale.x = 1
+			tar.skill_tooltip.scale.y = 1

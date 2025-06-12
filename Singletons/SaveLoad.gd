@@ -70,6 +70,8 @@ class_name SaveLoader
 @export var remaining_tick : float
 @export var temp_tick : int
 
+@export var total_play_time : float
+
 #INFLATION RELATED
 @export var age_effects_updated : bool
 @export var inflation = 0
@@ -80,6 +82,7 @@ class_name SaveLoader
 #STOCK RELATED
 @export var stock_data : Dictionary
 @export var stocktooltip_dic : Dictionary
+@export var alt_data : float
 
 #EVENTS RELATED
 @export var events_data : Dictionary
@@ -356,14 +359,23 @@ class_name SaveLoader
 @export var color3 : String
 @export var stock_choice_dic : Dictionary
 
+
+#TYPE VARS
+@export var monkey_add: float
+@export var monkey_mult: float
+
+
 #ETC
 @export var bonus: int
 @export var lev_stack : float
 @export var share_stack : int
+@export var asset_modifier : int
+
 @export var tokens: int
 @export var base_token_reward : int
 @export var base_lev_stack : float
 @export var base_share_stack : int
+@export var day_start_grand_total : float
 @export var last_used_skill : int
 @export var start_reroll_cost : int
 @export var rare_reroll_cost : int
@@ -382,4 +394,9 @@ class_name SaveLoader
 
 @export var min_cards_for_combo : int
 
+@export var skip_reward : int
+@export var trade_reward : int
 
+@export var base_skill_repeat_count : int
+
+@export var sell_enabled : int

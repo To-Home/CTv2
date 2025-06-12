@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=125 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c6wcji25bqtdq" path="res://Graphics/UI/shop/shopslot3.png" id="5_3s06o"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://ds10ddgnr6hla" path="res://Graphics/UI/shop/choose_perk_button.png" id="23_s34m2"]
 [ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="23_xstbb"]
 [ext_resource type="Texture2D" uid="uid://cdm3enasixeps" path="res://Graphics/UI/shop/eventpanel.png" id="24_abq0v"]
+[ext_resource type="Script" path="res://label_resizer.gd" id="24_arleg"]
 [ext_resource type="Texture2D" uid="uid://b805hripcsmtj" path="res://Graphics/UI/remakeperkicons/event_temp.png" id="25_bbdgh"]
 [ext_resource type="Texture2D" uid="uid://c1or1sxxibvd2" path="res://Graphics/UI/shop/shoplegendaryslot1.png" id="26_uo20v"]
 [ext_resource type="Texture2D" uid="uid://don8yy2grflsb" path="res://Graphics/UI/shop/shoplegendaryslot2.png" id="27_g3435"]
@@ -877,7 +878,6 @@ mouse_filter = 2
 texture = ExtResource("2_q6l78")
 
 [node name="ShopSlots" type="Control" parent="Shop"]
-visible = false
 anchors_preset = 0
 offset_left = 266.0
 offset_top = 481.0
@@ -886,6 +886,7 @@ offset_bottom = 521.0
 mouse_filter = 2
 
 [node name="RemovalPanel" type="Control" parent="Shop/ShopSlots"]
+visible = false
 anchors_preset = 0
 offset_left = -66.0
 offset_top = 50.0
@@ -903,7 +904,7 @@ offset_bottom = -28.0
 mouse_filter = 2
 
 [node name="RemovalTitleFrame" parent="Shop/ShopSlots/RemovalPanel/Control" instance=ExtResource("3_a7aqe")]
-self_modulate = Color(0, 0.623529, 0.235294, 1)
+self_modulate = Color(0, 0.454902, 0.160784, 1)
 layout_mode = 0
 offset_right = 779.0
 offset_bottom = 58.0
@@ -1309,32 +1310,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
-offset_left = 246.8
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 454.8
+offset_right = 286.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
-offset_left = 246.8
+offset_left = 243.0
 offset_top = 104.0
-offset_right = 454.8
+offset_right = 286.0
 offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipName1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
@@ -1346,7 +1345,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -1360,7 +1358,6 @@ offset_bottom = 410.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
@@ -1397,7 +1394,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -1412,7 +1408,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -1446,17 +1441,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/Type"]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 242.0
 offset_top = 16.0
-offset_right = 282.0
+offset_right = 285.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]TYPE
+text = "[center]TYPE
 "
 
 [node name="TypeDesc1" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/Type"]
@@ -1468,7 +1462,6 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
@@ -1578,32 +1571,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
-offset_left = 248.4
+offset_left = 246.0
 offset_top = 17.0
-offset_right = 456.4
+offset_right = 287.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
-offset_left = 248.4
+offset_left = 244.0
 offset_top = 105.0
-offset_right = 456.4
+offset_right = 287.0
 offset_bottom = 201.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipName2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
@@ -1615,7 +1606,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -1629,7 +1619,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
@@ -1666,7 +1655,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -1681,7 +1669,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -1715,17 +1702,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/Type"]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 243.0
 offset_top = 16.0
-offset_right = 282.0
+offset_right = 285.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]TYPE
+text = "[center]TYPE
 "
 
 [node name="TypeDesc2" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/Type"]
@@ -1737,7 +1723,6 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
@@ -1869,32 +1854,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
 layout_mode = 0
-offset_left = 248.4
+offset_left = 246.0
 offset_top = 17.0
-offset_right = 456.4
+offset_right = 287.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
 layout_mode = 0
-offset_left = 248.4
+offset_left = 245.0
 offset_top = 103.0
-offset_right = 456.4
+offset_right = 286.0
 offset_bottom = 199.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
@@ -1907,7 +1890,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -1921,7 +1903,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -1936,7 +1917,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -1950,7 +1930,6 @@ offset_bottom = 409.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
@@ -1984,17 +1963,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/Type"]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 244.0
 offset_top = 16.0
-offset_right = 282.0
+offset_right = 286.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]TYPE
+text = "[center]TYPE
 "
 
 [node name="TypeDesc3" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/Type"]
@@ -2006,7 +1984,6 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
@@ -2180,32 +2157,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
 layout_mode = 0
-offset_left = 246.8
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 454.8
+offset_right = 286.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
 layout_mode = 0
-offset_left = 246.8
+offset_left = 242.0
 offset_top = 105.0
-offset_right = 454.8
+offset_right = 285.0
 offset_bottom = 201.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
@@ -2218,7 +2193,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -2232,7 +2206,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -2247,7 +2220,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -2261,7 +2233,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "+49%"
@@ -2276,7 +2247,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADES
@@ -2292,7 +2262,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADE X+1"
@@ -2375,17 +2344,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Type"]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 243.0
 offset_top = 16.0
-offset_right = 282.0
+offset_right = 285.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]TYPE
+text = "[center]TYPE
 "
 
 [node name="TypeDesc4" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Type"]
@@ -2397,7 +2365,6 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
@@ -2568,32 +2535,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
 layout_mode = 0
-offset_left = 248.4
+offset_left = 245.0
 offset_top = 17.0
-offset_right = 456.4
+offset_right = 287.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
 layout_mode = 0
-offset_left = 249.4
+offset_left = 247.0
 offset_top = 103.0
-offset_right = 457.4
+offset_right = 288.0
 offset_bottom = 199.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC"
+text = "[center]DESC"
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
 visible = false
@@ -2605,7 +2570,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -2619,7 +2583,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -2634,7 +2597,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -2648,7 +2610,6 @@ offset_bottom = 409.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "updfsdf"
@@ -2670,7 +2631,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADES
@@ -2686,7 +2646,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADE X+1"
@@ -2720,17 +2679,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type"]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 244.0
 offset_top = 16.0
-offset_right = 282.0
+offset_right = 285.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]TYPE
+text = "[center]TYPE
 "
 
 [node name="TypeDesc5" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type"]
@@ -2742,7 +2700,6 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
@@ -2911,35 +2868,6 @@ offset_right = 285.0
 offset_bottom = 125.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
 
-[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
-layout_mode = 0
-offset_left = 248.4
-offset_top = 17.0
-offset_right = 456.4
-offset_bottom = 113.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "NAME
-"
-
-[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
-layout_mode = 0
-offset_left = 248.4
-offset_top = 105.0
-offset_right = 456.4
-offset_bottom = 201.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "DESC"
-
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
 visible = false
 layout_mode = 0
@@ -2950,7 +2878,6 @@ offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=red]TICK ⧖"
@@ -2964,7 +2891,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
@@ -2979,7 +2905,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "3 TICKS x [color=green](+5%)"
@@ -2993,7 +2918,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "EACH CONS"
@@ -3008,7 +2932,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADES
@@ -3024,7 +2947,6 @@ offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "UPGRADE X+1"
@@ -3063,21 +2985,6 @@ offset_right = 285.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
-[node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/Type"]
-layout_mode = 0
-offset_left = 74.0
-offset_top = 16.0
-offset_right = 282.0
-offset_bottom = 112.0
-mouse_filter = 2
-theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
-theme_override_font_sizes/normal_font_size = 16
-bbcode_enabled = true
-text = "[right]TYPE
-"
-
 [node name="TypeDesc6" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/Type"]
 layout_mode = 0
 offset_left = 13.0
@@ -3087,10 +2994,50 @@ offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 17.0
+offset_right = 287.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 105.0
+offset_right = 287.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]DESC"
+
+[node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 60.0
+offset_right = 285.0
+offset_bottom = 156.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]TYPE
+"
 
 [node name="Slot6Price" type="RichTextLabel" parent="Shop/ShopSlots/Slot6"]
 visible = false
@@ -3448,32 +3395,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 455.0
+offset_right = 286.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 244.0
 offset_top = 60.0
-offset_right = 455.0
+offset_right = 286.0
 offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1"]
@@ -3486,7 +3431,6 @@ offset_bottom = 157.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
@@ -3500,7 +3444,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
@@ -3515,7 +3458,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
@@ -3530,7 +3472,6 @@ offset_bottom = 369.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
@@ -3649,32 +3590,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 455.0
+offset_right = 285.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 243.0
 offset_top = 60.0
-offset_right = 455.0
+offset_right = 285.0
 offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2"]
@@ -3687,7 +3626,6 @@ offset_bottom = 157.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
@@ -3701,7 +3639,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
@@ -3716,7 +3653,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
@@ -3731,7 +3667,6 @@ offset_bottom = 369.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
@@ -3850,32 +3785,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 455.0
+offset_right = 286.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 243.0
 offset_top = 60.0
-offset_right = 455.0
+offset_right = 286.0
 offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3"]
@@ -3888,7 +3821,6 @@ offset_bottom = 157.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
@@ -3902,7 +3834,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
@@ -3917,7 +3848,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
@@ -3932,7 +3862,6 @@ offset_bottom = 369.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
@@ -4468,6 +4397,7 @@ offset_bottom = 93.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.992157, 0.282353, 0.231373, 0.858824)
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "[center]REROLL
 (4 TOKENS)"
@@ -4503,14 +4433,16 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_asrms")
 
 [node name="ConfirmLabel" type="RichTextLabel" parent="Shop/ConfirmButton"]
 layout_mode = 0
-offset_top = 6.0
-offset_right = 109.0
-offset_bottom = 49.0
+offset_left = 1.0
+offset_top = 15.0
+offset_right = 110.0
+offset_bottom = 66.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.533333, 1, 0.509804, 1)
 bbcode_enabled = true
-text = "[center]CONFIRM CHOICE"
+text = "[center]CONFIRM"
+script = ExtResource("24_arleg")
 
 [node name="ConfirmShine" parent="Shop/ConfirmButton" instance=ExtResource("3_a7aqe")]
 visible = false
@@ -4598,7 +4530,7 @@ offset_bottom = -28.0
 mouse_filter = 2
 
 [node name="RemovalTitleFrame" parent="Shop/RealShop/RealShopUI/RealShopTitle" instance=ExtResource("3_a7aqe")]
-self_modulate = Color(0, 0.623529, 0.235294, 1)
+self_modulate = Color(0, 0.419608, 0.14902, 1)
 layout_mode = 0
 offset_right = 779.0
 offset_bottom = 58.0
@@ -4900,7 +4832,7 @@ text = "[center]30 TOKENS"
 layout_mode = 0
 offset_left = 15.0
 offset_top = 107.0
-offset_right = 335.0
+offset_right = 178.0
 offset_bottom = 135.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -4908,6 +4840,7 @@ theme_override_colors/default_color = Color(0.788235, 1, 0.529412, 0.572549)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[left]FIND A NEW PERK"
+script = ExtResource("24_arleg")
 
 [node name="WeeklyEvent" type="Control" parent="Shop"]
 visible = false
@@ -5125,32 +5058,30 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_olsmg")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 244.0
 offset_top = 17.0
-offset_right = 455.0
+offset_right = 285.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
+text = "[center]NAME
 "
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 243.0
 offset_top = 60.0
-offset_right = 455.0
+offset_right = 286.0
 offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
+text = "[center]DESC
 "
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip"]
@@ -5163,7 +5094,6 @@ offset_bottom = 157.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
@@ -5177,7 +5107,6 @@ offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
@@ -5192,7 +5121,6 @@ offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
@@ -5207,7 +5135,6 @@ offset_bottom = 369.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("9_yd10s")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
