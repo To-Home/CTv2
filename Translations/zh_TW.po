@@ -61,21 +61,32 @@ msgid "YOUR GOAL IS TO MAKE MONEY OFF THE MARKET BY TRADING STOCKS."
 msgstr "你的目標是透過交易股票在市場上賺錢。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOU OWN AT LEAST THE TARGET AMOUNT."
+msgid ""
+"AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOU OWN AT LEAST THE TARGET "
+"AMOUNT."
 msgstr "每週五結束時，我們會檢查你的資產是否達到目標金額。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"IF YOU FAIL TO MEET THE TARGET, YOUR CONTRACT WILL BE TERMINATED - IN OTHER WORDS, YOU'LL BE [color=firebrick]KICKED OUT[/color]."
-msgstr "如果你未能達到目標，你的合約將被終止——換句話說，你將被[color=firebrick]踢出去[/color]。"
+"IF YOU FAIL TO MEET THE TARGET, YOUR CONTRACT WILL BE TERMINATED - IN OTHER "
+"WORDS, YOU'LL BE [color=firebrick]KICKED OUT[/color]."
+msgstr ""
+"如果你未能達到目標，你的合約將被終止——換句話說，你將被[color=firebrick]踢出去"
+"[/color]。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "YOUR BALANCE WILL RESET TO $1000 EVERY WEEK; STILL, YOU'LL BE GIVEN A BONUS BASED ON YOUR OVERACHIEVEMENT."
+msgid ""
+"YOUR BALANCE WILL RESET TO $1000 EVERY WEEK; STILL, YOU'LL BE GIVEN A BONUS "
+"BASED ON YOUR OVERACHIEVEMENT."
 msgstr "你的餘額每週會重設為 $1000；不過，你將根據超額完成的部分獲得獎金。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE FOR 4 WEEKS, OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
-msgstr "在[color=gold]試玩版[/color]中，你必須存活 4 週，也就是 20 天，才能贏得你的[color=green]晉升[/color]。"
+msgid ""
+"FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE FOR 4 WEEKS, OR "
+"20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
+msgstr ""
+"在[color=gold]試玩版[/color]中，你必須存活 4 週，也就是 20 天，才能贏得你的"
+"[color=green]晉升[/color]。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "ENOUGH SAID, LET'S GET INTO WORK. CLICK START TO BEGIN YOUR DAY."
@@ -90,35 +101,49 @@ msgid "THESE CARDS WILL BE RANDOMLY PICKED FROM YOUR DECK."
 msgstr "這些卡牌將從你的牌組中隨機抽取。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "DURING THE MARKET PHASE, YOU MAY TAKE ONE OF TWO ACTIONS: TRADE, OR SKIP."
+msgid ""
+"DURING THE MARKET PHASE, YOU MAY TAKE ONE OF TWO ACTIONS: TRADE, OR SKIP."
 msgstr "在市場階段，你可以採取兩種行動之一：交易或跳過。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "IF YOU EXPECT TO MAKE PROFIT, `TRADE' WOULD BE THE PREFERRED OPTION. USUALLY, THAT'D BE WHEN THE PRICE IS EXPECTED TO RISE."
+msgid ""
+"IF YOU EXPECT TO MAKE PROFIT, `TRADE' WOULD BE THE PREFERRED OPTION. "
+"USUALLY, THAT'D BE WHEN THE PRICE IS EXPECTED TO RISE."
 msgstr "如果你預期能獲利，「交易」會是較好的選擇。通常，這是在預期股價上漲時。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "PRESSING THIS BUTTON WILL AUTOMATICALLY BUY MAXIMUM AMOUNT OF SHARES POSSIBLE, AND SELL THEM AFTER ALL THE QUEUED CARDS TRIGGER."
-msgstr "按下此按鈕將自動購買最大可能數量的持股，並在所有序列中的卡牌觸發後賣出。"
+msgid ""
+"PRESSING THIS BUTTON WILL AUTOMATICALLY BUY MAXIMUM AMOUNT OF SHARES "
+"POSSIBLE, AND SELL THEM AFTER ALL THE QUEUED CARDS TRIGGER."
+msgstr ""
+"按下此按鈕將自動購買最大可能數量的持股，並在所有序列中的卡牌觸發後賣出。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "ON THE OTHER HAND, IF YOU DON'T LIKE THE CARDS YOU SEE, YOU CAN SKIP THE DAY TO EARN BONUS TOKENS INSTEAD."
+msgid ""
+"ON THE OTHER HAND, IF YOU DON'T LIKE THE CARDS YOU SEE, YOU CAN SKIP THE DAY "
+"TO EARN BONUS TOKENS INSTEAD."
 msgstr "另一方面，如果你不喜歡看到的卡牌，你可以跳過這一天來賺取額外的代幣。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"TOKENS CAN BE USED TO MODIFY YOUR QUEUE. WITH TOKENS, YOU MAY DISCARD OR [color=gold]MOVE[/color] YOUR CARDS.\n"
+"TOKENS CAN BE USED TO MODIFY YOUR QUEUE. WITH TOKENS, YOU MAY DISCARD OR "
+"[color=gold]MOVE[/color] YOUR CARDS.\n"
 "TRY IT!"
 msgstr ""
-"代幣可以用來修改你的序列。使用代幣，你可以棄牌或[color=gold]移動[/color]你的卡牌。\n"
+"代幣可以用來修改你的序列。使用代幣，你可以棄牌或[color=gold]移動[/color]你的"
+"卡牌。\n"
 "試試看！"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "FIRST MODIFICATION OF THE DAY IS ALWAYS FREE; BUT THE COST WILL RISE EVERY TIME YOU MAKE AN EDIT."
+msgid ""
+"FIRST MODIFICATION OF THE DAY IS ALWAYS FREE; BUT THE COST WILL RISE EVERY "
+"TIME YOU MAKE AN EDIT."
 msgstr "每天的第一次修改是免費的；但每次編輯後成本都會上升。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "TO SEE WHAT TRADING FEELS LIKE, LET'S END THE MARKET PHASE BY PRESSING `TRADE'."
+msgid ""
+"TO SEE WHAT TRADING FEELS LIKE, LET'S END THE MARKET PHASE BY PRESSING "
+"`TRADE'."
 msgstr "為了體驗交易的感覺，讓我們按下「交易」來結束市場階段。"
 
 #: MainScreen.tscn Tutorial.gd
@@ -130,8 +155,12 @@ msgid "PRESS NEXT TO PROCEED TO AFTERMARKET."
 msgstr "按下「下一步」進入盤後交易。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "IN AFTERMARKET, YOU CAN CHOOSE TWO CARDS TO ADD TO THE DECK - ONE THAT LIFTS THE PRICE, AND ANOTHER THAT LOWERS IT."
-msgstr "在盤後交易中，你可以選擇兩張卡牌加入牌組——一張會提升股價，另一張則會降低股價。"
+msgid ""
+"IN AFTERMARKET, YOU CAN CHOOSE TWO CARDS TO ADD TO THE DECK - ONE THAT LIFTS "
+"THE PRICE, AND ANOTHER THAT LOWERS IT."
+msgstr ""
+"在盤後交易中，你可以選擇兩張卡牌加入牌組——一張會提升股價，另一張則會降低股"
+"價。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "MAKE YOUR CHOICE, AND PRESS CONFIRM TO CONTINUE."
@@ -142,7 +171,8 @@ msgid "AFTER YOU SELECT THE CARDS, YOU'LL BE DIRECTED TO THE SHOP."
 msgstr "選擇卡牌後，你將被引導至商店。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "HERE, YOU CAN UPGRADE AND DELETE CARDS FROM YOUR DECK, OR BUY POWERFUL PERKS."
+msgid ""
+"HERE, YOU CAN UPGRADE AND DELETE CARDS FROM YOUR DECK, OR BUY POWERFUL PERKS."
 msgstr "在這裡，你可以升級和刪除牌組中的卡牌，或購買強大的專長。"
 
 #: MainScreen.tscn Tutorial.gd
@@ -158,7 +188,9 @@ msgstr ""
 "我會給你一些代幣，讓你可以試一試。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "PERKS ARE POWERFUL PASSIVES THAT WILL ASSIST YOUR TRADES. SELECT ONE, AND LET'S MOVE TO THE NEXT DAY."
+msgid ""
+"PERKS ARE POWERFUL PASSIVES THAT WILL ASSIST YOUR TRADES. SELECT ONE, AND "
+"LET'S MOVE TO THE NEXT DAY."
 msgstr "專長是能協助你交易的強大被動技能。選擇一個，然後我們就進入下一天。"
 
 #: MainScreen.tscn Tutorial.gd
@@ -178,39 +210,53 @@ msgid "THAT'S OK THOUGH! WE HAVE SOME TIME UNTIL FRIDAY."
 msgstr "不過沒關係！我們還有一些時間直到星期五。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "SINCE MAKING MONEY SEEMS OUT OF REACH TODAY, LET'S TRY SKIPPING TO EARN SOME TOKENS INSTEAD."
+msgid ""
+"SINCE MAKING MONEY SEEMS OUT OF REACH TODAY, LET'S TRY SKIPPING TO EARN SOME "
+"TOKENS INSTEAD."
 msgstr "既然今天賺錢似乎遙不可及，讓我們試著跳過來賺取一些代幣吧。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "WHEN YOU SKIP, YOUR BALANCE WILL REMAIN UNCHANGED AS YOU WON'T BUY ANY SHARES. HOWEVER, ALL CARDS WILL STILL TRIGGER REGULARLY."
-msgstr "當你跳過時，你的餘額將保持不變，因為你不會購買任何持股。然而，所有卡牌仍會正常觸發。"
+msgid ""
+"WHEN YOU SKIP, YOUR BALANCE WILL REMAIN UNCHANGED AS YOU WON'T BUY ANY "
+"SHARES. HOWEVER, ALL CARDS WILL STILL TRIGGER REGULARLY."
+msgstr ""
+"當你跳過時，你的餘額將保持不變，因為你不會購買任何持股。然而，所有卡牌仍會正"
+"常觸發。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "OK, LET'S CLICK SKIP AND MOVE ON."
 msgstr "好的，讓我們點擊「跳過」繼續。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "SKIPPING AT THE RIGHT MOMENTS FOR EXTRA TOKENS CAN BE CRUCIAL FOR YOUR SUCCESS."
+msgid ""
+"SKIPPING AT THE RIGHT MOMENTS FOR EXTRA TOKENS CAN BE CRUCIAL FOR YOUR "
+"SUCCESS."
 msgstr "在適當的時機跳過以獲得額外代幣，對你的成功至關重要。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "AFTER ALL, IT'S TOKENS NOT DOLLARS THAT GETS YOU PERKS, BETTER CARDS, AND OPTIMAL HANDS."
+msgid ""
+"AFTER ALL, IT'S TOKENS NOT DOLLARS THAT GETS YOU PERKS, BETTER CARDS, AND "
+"OPTIMAL HANDS."
 msgstr "畢竟，是代幣而不是金錢讓你獲得專長、更好的卡牌和最佳手牌。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "OK, NOW TRY GOING THROUGH THE AFTERMARKET ON YOUR OWN. I'LL SEE YOU TOMORROW!"
+msgid ""
+"OK, NOW TRY GOING THROUGH THE AFTERMARKET ON YOUR OWN. I'LL SEE YOU TOMORROW!"
 msgstr "好的，現在自己試著完成盤後交易吧。明天見！"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "DID YOU CHOOSE YOUR CARDS WISELY?\n"
-"WELL THEN, THERE'S JUST ONE MORE THING I GOTTA TELL YOU - THAT IS THE COMBO SYSTEM."
+"WELL THEN, THERE'S JUST ONE MORE THING I GOTTA TELL YOU - THAT IS THE COMBO "
+"SYSTEM."
 msgstr ""
 "你明智地選擇你的卡牌了嗎？\n"
 "那麼，我還有最後一件事要告訴你——那就是連擊系統。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "HAVING FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] NEXT TO EACH OTHER, WILL CREATE A COMBO."
+msgid ""
+"HAVING FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] NEXT TO EACH "
+"OTHER, WILL CREATE A COMBO."
 msgstr "將五張或更多相同[color=gold]類型[/color]的卡牌相鄰放置，將會產生連擊。"
 
 #: MainScreen.tscn Tutorial.gd
@@ -238,16 +284,20 @@ msgid "I'LL LEAVE THE REST FOR YOU TO DISCOVER ON YOUR OWN."
 msgstr "剩下的就留給你自己去探索了。"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "NOW REMEMBER, ALTHOUGH YOUR GOAL IS TO HIT THE TARGET BEFORE THE END OF EVERY FRIDAY..."
+msgid ""
+"NOW REMEMBER, ALTHOUGH YOUR GOAL IS TO HIT THE TARGET BEFORE THE END OF "
+"EVERY FRIDAY..."
 msgstr "現在記住，雖然你的目標是在每週五結束前達到目標…"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"...DON'T GET RECKLESS TO A POINT THE PRICE EXCEEDS YOUR BALANCE. YOU WON'T BE ABLE TO BUY ANYTHING ONCE THAT HAPPENS.\n"
+"...DON'T GET RECKLESS TO A POINT THE PRICE EXCEEDS YOUR BALANCE. YOU WON'T "
+"BE ABLE TO BUY ANYTHING ONCE THAT HAPPENS.\n"
 "\n"
 "BE SELF-AWARE OF YOUR ACTIONS, OK?"
 msgstr ""
-"…不要魯莽行事，以至於股價超過你的餘額。一旦發生這種情況，你將無法購買任何東西。\n"
+"…不要魯莽行事，以至於股價超過你的餘額。一旦發生這種情況，你將無法購買任何東"
+"西。\n"
 "\n"
 "要對自己的行為有自知之明，好嗎？"
 
@@ -258,6 +308,12 @@ msgid ""
 msgstr ""
 "我希望能在這裡長久地看到你。\n"
 "祝你好運！"
+
+#: MainScreen.tscn
+#, fuzzy
+#| msgid "[right] 30:29"
+msgid "[right]DEMO 0.2"
+msgstr "[right] 30:29"
 
 #: MainScreen.tscn
 msgid "100"
@@ -298,6 +354,10 @@ msgstr "通過"
 #: MainScreen.tscn
 msgid "SELL"
 msgstr "賣出"
+
+#: MainScreen.tscn
+msgid "DAY SEPARATORS"
+msgstr "日期分隔符"
 
 #: MainScreen.tscn
 msgid "CHART"
@@ -363,17 +423,21 @@ msgstr "▼ 特性"
 msgid "+"
 msgstr "+"
 
-#: MainScreen.tscn
+#: MainScreen.tscn MainScreen.gd
 msgid "ASSETS"
 msgstr "資產"
+
+#: MainScreen.tscn
+msgid "?"
+msgstr "?"
 
 #: MainScreen.tscn
 msgid "[center]PRICE"
 msgstr "[center]股價"
 
 #: MainScreen.tscn
-msgid "[right]$0.0000000001"
-msgstr "[right]$0.0000000001"
+msgid "[right]$0.0000001[color=red][font_size=16](+99.9%)"
+msgstr "[right]$0.0000001[color=red][font_size=16](+99.9%)"
 
 #: MainScreen.tscn
 msgid "!"
@@ -424,6 +488,10 @@ msgid "PERKS"
 msgstr "專長"
 
 #: MainScreen.tscn
+msgid "[right] - WEEKLY MODIFIER"
+msgstr "[right] - 本週修正"
+
+#: MainScreen.tscn
 msgid "[right]QUEUED CARDS:  0/5"
 msgstr "[right]序列卡牌: 0/5"
 
@@ -459,12 +527,12 @@ msgstr ">"
 msgid "MOVE"
 msgstr "移動"
 
-#: MainScreen.tscn MainScreen.gd
-msgid "DISCARD"
-msgstr "棄牌"
+#: MainScreen.tscn
+msgid "REMOVE"
+msgstr "移除"
 
 #: MainScreen.tscn
-msgid "[right](MODIFY COST:"
+msgid "[right](MODIFY COST: "
 msgstr "[right](修改成本:"
 
 #: MainScreen.tscn
@@ -476,6 +544,10 @@ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
 msgstr "[center][color=red][wave amp=10]提升以獲利"
 
 #: MainScreen.tscn
+msgid "(?)  COMBOS"
+msgstr "(?) 連擊"
+
+#: MainScreen.tscn MainScreen.gd
 msgid "[center]TRADE"
 msgstr "[center]交易"
 
@@ -590,14 +662,16 @@ msgid ""
 "THANK YOU FOR PLAYING!\n"
 "YOU'VE COMPLETED THE DEMO.\n"
 "\n"
-"PLEASE LEAVE YOUR THOUGHTS IN [color=green]DISCORD[/color] OR [color=green]STEAMPAGE[/color] TO HELP IMPROVE [color=gold]INSIDER "
-"TRADING[/color].\n"
+"PLEASE LEAVE YOUR THOUGHTS IN [color=green]DISCORD[/color] OR "
+"[color=green]STEAMPAGE[/color] TO HELP IMPROVE [color=gold]INSIDER TRADING[/"
+"color].\n"
 "THANK YOU!"
 msgstr ""
 "感謝您的遊玩！\n"
 "您已完成試玩版。\n"
 "\n"
-"請在 [color=green]DISCORD[/color] 或 [color=green]STEAM頁面[/color] 留下您的想法，以幫助改進 [color=gold]內線交易[/color]。\n"
+"請在 [color=green]DISCORD[/color] 或 [color=green]STEAM頁面[/color] 留下您的"
+"想法，以幫助改進 [color=gold]內線交易[/color]。\n"
 "謝謝！"
 
 #: MainScreen.gd
@@ -694,11 +768,45 @@ msgstr "遊戲通關"
 
 #: MainScreen.gd
 msgid "FAILED DAY "
-msgstr "第 "
+msgstr "第 天失敗"
+
+#: MainScreen.gd
+msgid ""
+"SHORT SELLING IS ENABLED!\n"
+"\n"
+"THIS WEEK, BET ONLY WHEN YOU EXPECT THE PRICE TO FALL!"
+msgstr ""
+"放空機制已啟用！\n"
+"\n"
+"本週，僅在預期價格會下跌時下注！"
 
 #: MainScreen.gd
 msgid "SKIPPING DAY..."
 msgstr "跳過一天..."
+
+#: MainScreen.gd
+msgid "[center][shake]SHORT"
+msgstr "[center][shake]放空"
+
+#: MainScreen.gd
+msgid "SHORT POSITION"
+msgstr "放空倉位"
+
+#: MainScreen.gd
+msgid ""
+"[b]HOW SHORT SELLING WORKS:[/b]\n"
+"\n"
+"SHORT SELLING FLIPS AROUND TRADING ORDER.\n"
+"\n"
+"YOU SELL THE SHARES FIRST, AND BUY THEM BACK AFTER THE CARDS TRIGGER.\n"
+"IF THE PRICE FALLS IN BETWEEN, THAT BECOMES YOUR PROFIT."
+msgstr ""
+"[b]放空原理：[/b]\n"
+"\n"
+"放空會顛倒交易的順序。\n"
+"\n"
+"您先賣出股票，在卡牌觸發後再將其買回。\n"
+"如果在此期間價格下跌，即為您的利潤。"
 
 #: MainScreen.gd
 msgid "BOUGHT XXX SHARES!"
@@ -709,8 +817,16 @@ msgid "SOLD FOR +XXX% !!!"
 msgstr "以 +XXX% 賣出！！！"
 
 #: MainScreen.gd
+msgid "TRADED FOR +XXX%!!!"
+msgstr "以 +XXX% 交易！！！"
+
+#: MainScreen.gd
 msgid "SOLD FOR XXX% !!!"
 msgstr "以 XXX% 賣出！！！"
+
+#: MainScreen.gd
+msgid "TRADED FOR XXX%!!!"
+msgstr "以 XXX% 交易！！！"
 
 #: MainScreen.gd
 msgid "[right][color=red]QUEUED CARDS: "
@@ -734,11 +850,11 @@ msgstr "[color=Mediumaquamarine]持股[/color]"
 
 #: MainScreen.gd
 msgid "SHARE"
-msgstr "持股"
+msgstr "股"
 
 #: MainScreen.gd
 msgid "[color=Mediumaquamarine]SHARE[/color]"
-msgstr "[color=Mediumaquamarine]份额[/color]"
+msgstr "[color=Mediumaquamarine]股[/color]"
 
 #: MainScreen.gd
 msgid "LEVERAGE RATIO"
@@ -807,6 +923,10 @@ msgstr "[color=gold]棄牌堆[/color]"
 #: MainScreen.gd
 msgid "[color=gold]DISCARDED[/color]"
 msgstr "[color=gold]已棄[/color]"
+
+#: MainScreen.gd
+msgid "DISCARD"
+msgstr "棄牌"
 
 #: MainScreen.gd
 msgid "[color=gold]DISCARD[/color]"
@@ -1012,7 +1132,8 @@ msgstr "故障"
 msgid "[color=magenta]GLITCHES[/color]"
 msgstr "[color=magenta]故障[/color]"
 
-#: MainScreen.gd items/ItemDic.gd EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: MainScreen.gd items/ItemDic.gd EndReports/day_end_shop.tscn
+#: MySkills/my_skill_0.tscn
 msgid "BULL"
 msgstr "牛市"
 
@@ -1241,8 +1362,21 @@ msgid "[color=firebrick]DELETE[/color]"
 msgstr "[color=firebrick]刪除[/color]"
 
 #: MainScreen.gd
+msgid ""
+"COMBOS ARE CREATED WHEN FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/"
+"color] ARE SET IN A ROW.\n"
+"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
+msgstr ""
+"當五張或更多相同[color=gold]類型[/color]的卡牌連成一排時，就會產生連擊。\n"
+"連擊中的所有卡牌將會再次觸發。"
+
+#: MainScreen.gd
 msgid "10000"
 msgstr "10000"
+
+#: MainScreen.gd
+msgid "[right]$100"
+msgstr "[right]$100"
 
 #: MainScreen.gd
 msgid "0"
@@ -1480,7 +1614,7 @@ msgstr "新常態"
 msgid "APES"
 msgstr "猿類"
 
-#: items/ItemDic.gd
+#: items/ItemDic.gd start_screen.tscn
 msgid "RESET"
 msgstr "重置"
 
@@ -1671,7 +1805,8 @@ msgid ""
 "+0% PRICE.\n"
 "\n"
 "DELETE ALL INVESTORS IN QUEUE.\n"
-"FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY +1%."
+"FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY "
+"+1%."
 msgstr ""
 "罕見\n"
 "\n"
@@ -1684,17 +1819,17 @@ msgstr ""
 msgid ""
 "UNCOMMON\n"
 "\n"
-"+0% PRICE.\n"
+"+xxx% PRICE.\n"
 "\n"
 "IF ADJACENT TO A BIRD, DELETE IT.\n"
-"FOR EVERY 5 CARDS DELETED, EFFECT INCREASES BY +10%"
+"FOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%"
 msgstr ""
 "罕見\n"
 "\n"
-"股價 +0%。\n"
+"股價 +xxx%。\n"
 "\n"
 "如果與鳥類卡牌相鄰，則將其刪除。\n"
-"每刪除 5 張卡牌，效果增加 +10%。"
+"每以此方式刪除5張牌，此效果增加+10%。"
 
 #: items/ItemDic.gd
 msgid "IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL."
@@ -2054,15 +2189,16 @@ msgstr ""
 msgid ""
 "UNCOMMON\n"
 "\n"
-"-5% PRICE.\n"
+"-7.5% PRICE.\n"
 "\n"
-"ON EVERY TRIGGER, ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO THEIR EFFECTS."
+"ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
+"THEIR EFFECTS."
 msgstr ""
 "罕見\n"
 "\n"
-"股價 -5%。\n"
+"股價 -7.5%。\n"
 "\n"
-"每次觸發時，序列中所有其他猴子卡牌的效果獲得暫時的 +1.5 倍增益。"
+"每次觸發時，佇列中的所有猴子都會獲得臨時的+1.5倍效果增益。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2126,7 +2262,8 @@ msgid ""
 "\n"
 "-10% PRICE.\n"
 "\n"
-"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE IN xxx TRIGGERS)"
+"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE "
+"IN xxx TRIGGERS)"
 msgstr ""
 "稀有\n"
 "\n"
@@ -2505,6 +2642,18 @@ msgid "[center]<TRANSLATIONS ARE IN BETA STAGE>"
 msgstr "[center]<翻譯處於測試階段>"
 
 #: start_screen.tscn
+msgid "[center]CHART CUSTOMIZATION"
+msgstr "[center]圖表自訂"
+
+#: start_screen.tscn
+msgid "+POSITIVE CANDLES"
+msgstr "陽線"
+
+#: start_screen.tscn
+msgid " -NEGATIVE CANDLES"
+msgstr "陰線"
+
+#: start_screen.tscn
 msgid "ERROR!"
 msgstr "錯誤！"
 
@@ -2642,7 +2791,8 @@ msgstr "[right]+0 代幣"
 msgid " GOLD"
 msgstr " 金幣"
 
-#: EndReports/daily_report.tscn EndReports/daily_report.gd EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 #: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
 msgid " TOKENS"
 msgstr " 代幣"
@@ -2665,7 +2815,7 @@ msgstr "餘額不足。已清算。"
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "LIQUIDATED ON DAY: "
-msgstr "在第 "
+msgstr "在第 天清算: "
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "FAILURE. TARGET UNMET."
@@ -2673,7 +2823,7 @@ msgstr "失敗。未達到目標。"
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "FIRED ON DAY: "
-msgstr "在第 "
+msgstr "在第 天解僱: "
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "DEMO COMPLETE."
@@ -2819,6 +2969,14 @@ msgstr " 次重抽後出現"
 msgid "[center][color=lightgreen]RARE CARDS HAVE SPAWNED"
 msgstr "[center][color=lightgreen]稀有卡牌已出現"
 
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+msgstr "[center][shake]特殊[/shake]每週事件"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]NEW WEEKLY EVENT"
+msgstr "[center]新每週事件"
+
 #: EndReports/day_end_shop.tscn
 msgid "[center]CHOOSE NEW CARDS"
 msgstr "[center]選擇新卡牌"
@@ -2871,7 +3029,7 @@ msgstr "[center]藥丸"
 msgid "[center]NAME\n"
 msgstr "[center]名稱\n"
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: EndReports/day_end_shop.tscn
 msgid "[center]DESC\n"
 msgstr "[center]描述\n"
 
@@ -2929,7 +3087,7 @@ msgstr ""
 "\n"
 "將一張一次性使用的恐慌卡牌加入牌組。"
 
-#: EndReports/day_end_shop.tscn
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "[center]DESC"
 msgstr "[center]描述"
 
@@ -3066,12 +3224,18 @@ msgid "[left]FIND A NEW PERK"
 msgstr "[left]尋找新專長"
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]NEW WEEKLY EVENT"
-msgstr "[center]新每週事件"
+msgid ""
+"[right][shake]SPECIAL EVENT: RECESSION[/shake][font_size=20]\n"
+"\n"
+"(RECESSION'S SPAWN CHANCE SCALES WITH LAST WEEKS PRICE CHANGE)"
+msgstr ""
+"[right][shake]特殊事件：經濟衰退[/shake][font_size=20]\n"
+"\n"
+"(經濟衰退的出現機率與上週的價格變化相關)"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
-"[right]EVENT WILL BE ACTIVE FOR 5 DAYS \n"
+"[right]EVENT WILL BE ACTIVE FOR 5 DAYS\n"
 "(UNTIL NEXT EVENT)\n"
 msgstr ""
 "[right]事件將持續 5 天\n"
@@ -3087,6 +3251,28 @@ msgstr ""
 "\n"
 "(50 代幣)"
 
+#: EndReports/day_end_shop.tscn
+msgid "[center]PUMP OR DUMP"
+msgstr "[center]拉高倒貨"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]EVENT WILL BE ACTIVE FOR 5 DAYS \n"
+"(UNTIL NEXT EVENT)\n"
+msgstr ""
+"[right]事件將持續 5 天\n"
+"（直到下一個事件）\n"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]BASE: +20%\n"
+"WEEK 3: +10%\n"
+"WEEKLY PRICE CHANGE(+180%): +18%\n"
+msgstr ""
+"[right]基礎: +20%\n"
+"第 3 週: +10%\n"
+"每週價格變動(+180%): +18%\n"
+
 #: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
 msgid "[center]8"
 msgstr "[center]8"
@@ -3094,6 +3280,10 @@ msgstr "[center]8"
 #: MySkills/my_passive_0.tscn
 msgid "FIRE"
 msgstr "開火"
+
+#: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center][color=green]+5%"
+msgstr "[center][color=green]+5%"
 
 #: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
 msgid " TOKEN"
@@ -3135,10 +3325,6 @@ msgstr "6 代幣"
 msgid "[center]COST"
 msgstr "[center]成本"
 
-#: MySkills/my_skill_0.tscn
-msgid "[center][color=green]+5%"
-msgstr "[center][color=green]+5%"
-
 #: settings.tscn settings.gd
 msgid "WHEN ENABLED, GAME WILL BE DISPLAYED IN FULLSCREEN MODE."
 msgstr "啟用後，遊戲將以全螢幕模式顯示。"
@@ -3172,15 +3358,20 @@ msgid "WHEN ENABLED, GLOW EFFECT WILL OVERLAY THE SCREEN."
 msgstr "啟用後，光暈效果將覆蓋在螢幕上。"
 
 #: settings.tscn settings.gd
-msgid "WHEN ENABLED, CARDS AND PERKS WILL TRIGGER WITH LONGER DELAYS IN BETWEEN."
+msgid ""
+"WHEN ENABLED, CARDS AND PERKS WILL TRIGGER WITH LONGER DELAYS IN BETWEEN."
 msgstr "啟用後，卡牌和專長的觸發之間會有更長的延遲。"
 
 #: settings.tscn settings.gd
-msgid "WHEN ENABLED, POPUPS SHOWING PRICE CHANGES WILL BE DISPLAYED OVER CARDS WHEN THEY TRIGGER."
+msgid ""
+"WHEN ENABLED, POPUPS SHOWING PRICE CHANGES WILL BE DISPLAYED OVER CARDS WHEN "
+"THEY TRIGGER."
 msgstr "啟用後，卡牌觸發時將在其上方顯示股價變動的彈出視窗。"
 
 #: settings.tscn settings.gd
-msgid "WHEN ENABLED, SCREEN WILL HAVE A SLIGHT SHAKE ANIMATION EACH TIME CARD'S TRIGGER."
+msgid ""
+"WHEN ENABLED, SCREEN WILL HAVE A SLIGHT SHAKE ANIMATION EACH TIME CARD'S "
+"TRIGGER."
 msgstr "啟用後，每次卡牌觸發時螢幕都會有輕微的震動動畫。"
 
 #: settings.tscn settings.gd
@@ -3188,8 +3379,24 @@ msgid "WHEN ENABLED, TOOLTIPS ON PERKS, CARDS, AND EVENTS WILL BE ENLARGED."
 msgstr "啟用後，專長、卡牌和事件的提示框將會放大。"
 
 #: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN NORMAL SPEED."
+msgstr "啟用後，遊戲將以 1 倍速度運行。"
+
+#: settings.tscn settings.gd
 msgid "WHEN ENABLED, THE GAME WILL RUN IN 2X SPEED."
 msgstr "啟用後，遊戲將以 2 倍速度運行。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN 4X SPEED."
+msgstr "啟用後，遊戲將以 4 倍速度運行。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, ADVANCED OPTIONS WILL BE DISPLAYED IN CHART"
+msgstr "啟用後，進階選項將會顯示在圖表中。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, COLORS WILL BE MORE SATURATED"
+msgstr "啟用後，色彩會更加飽和。"
 
 #: settings.tscn
 msgid "[center]SETTINGS"
@@ -3240,6 +3447,10 @@ msgid "GLOW FILTER"
 msgstr "光暈濾鏡"
 
 #: settings.tscn
+msgid "SATURATED COLORS"
+msgstr "高飽和度"
+
+#: settings.tscn
 msgid "[GAMEPLAY]"
 msgstr "[遊戲性]"
 
@@ -3260,36 +3471,24 @@ msgid "BIGGER TOOLTIP DESC."
 msgstr "較大的提示框描述"
 
 #: settings.tscn
-msgid "2X GAME SPEED"
-msgstr "2倍遊戲速度"
+msgid "ADVANCED CHART OPTIONS"
+msgstr "進階圖表選項"
 
 #: settings.tscn
-msgid "[TRANSLATE (AI BETA)]"
-msgstr "[翻譯 (AI 測試版)]"
+msgid "[center]1x"
+msgstr "[center]1x"
 
 #: settings.tscn
-msgid "[right][color=firebrick]CHANGING THE LANGUAGE WILL RESTART THE GAME"
-msgstr "[right][color=firebrick]更換語言將重新啟動遊戲"
+msgid "[center]2x"
+msgstr "[center]2x"
 
 #: settings.tscn
-msgid "ENG"
-msgstr "ENG"
+msgid "[center]4x"
+msgstr "[center]4x"
 
 #: settings.tscn
-msgid "한국어"
-msgstr "한국어"
-
-#: settings.tscn
-msgid "JPN"
-msgstr "JPN"
-
-#: settings.tscn
-msgid "CHN"
-msgstr "CHN"
-
-#: settings.tscn
-msgid "RESTART"
-msgstr "重新啟動"
+msgid "GAME SPEED"
+msgstr "遊戲速度"
 
 #: settings.tscn
 msgid "TOGGLES FULLSCREEN"
@@ -3474,8 +3673,8 @@ msgid "VOLATILE"
 msgstr "波動"
 
 #: items/PassiveDic.gd
-msgid "MANIPULATION"
-msgstr "操縱"
+msgid "SHORT SPONSORS"
+msgstr "空頭金主"
 
 #: items/PassiveDic.gd
 msgid "FALLING KNIFE"
@@ -3494,6 +3693,26 @@ msgid "none"
 msgstr "無"
 
 #: items/PassiveDic.gd
+msgid "CHOICES MATTER"
+msgstr "選擇取向"
+
+#: items/PassiveDic.gd
+msgid "OVERHEATED"
+msgstr "過熱"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLY"
+msgstr "壟斷"
+
+#: items/PassiveDic.gd
+msgid "RESTRUCTURING"
+msgstr "重組"
+
+#: items/PassiveDic.gd
+msgid "STAMPEDE"
+msgstr "蜂擁"
+
+#: items/PassiveDic.gd
 msgid "TRIGGERED '+5%'!"
 msgstr "觸發了 '+5%'！"
 
@@ -3506,8 +3725,14 @@ msgid "EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, +9% MARKET VALUE"
 msgstr "每次從牌組中刪除一張序列中的卡牌，市值 +9%"
 
 #: items/PassiveDic.gd
-msgid "FIRST CARD IN QUEUE GETS +3 TRIGGERS"
-msgstr "序列中的第一張卡牌獲得 +3 觸發次數"
+msgid ""
+"RARE\n"
+"\n"
+"FIRST CARD IN QUEUE GETS +3 TRIGGERS"
+msgstr ""
+"稀有\n"
+"\n"
+"序列中的第一張卡牌獲得 +3 觸發次數"
 
 #: items/PassiveDic.gd
 msgid "TRIGGERED 'REBOUND'!"
@@ -3555,11 +3780,14 @@ msgstr "觸發了 '錯失恐懼症'！"
 msgid ""
 "UNCOMMON\n"
 "\n"
-"IF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE IS INSUFFICIENT"
+"IF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE "
+"IS INSUFFICIENT\n"
+"(ONLY TRIGGERS WHEN HOLDING AT LEAST 1 SHARE)"
 msgstr ""
 "罕見\n"
 "\n"
-"如果股價在單一時間點上漲 +5% 或更多，即使餘額不足也購買 +1 股。"
+"如果股價在單一時間點上漲 +5% 或更多，即使餘額不足也購買 +1 股。\n"
+"(僅在持有至少1股時觸發)"
 
 #: items/PassiveDic.gd
 msgid "TRIGGERED 'RISK TAKER'!"
@@ -3585,7 +3813,8 @@ msgstr "觸發了 '一招鮮'！"
 msgid ""
 "RARE\n"
 "\n"
-"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
+"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND "
+"ADD THREE COPIES OF ANOTHER RANDOM PERK."
 msgstr ""
 "稀有\n"
 "\n"
@@ -3601,7 +3830,8 @@ msgid ""
 "\n"
 "GAIN A STACK EVERY TIME THE PRICE FALLS.\n"
 "\n"
-"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n"
+"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS "
+"PERK.\n"
 "(MAX +50)"
 msgstr ""
 "稀有\n"
@@ -3617,7 +3847,8 @@ msgid ""
 "\n"
 "GAIN A STACK EVERY TIME THE PRICE FALLS.\n"
 "\n"
-"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n"
+"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS "
+"PERK.\n"
 "(MAX +50)\n"
 "\n"
 "(CURRENT STACK IS xxx)"
@@ -3685,11 +3916,13 @@ msgstr "觸發了 '團結力量大'！"
 msgid ""
 "UNCOMMON\n"
 "\n"
-"IF ALL QUEUED CARDS ARE MONKEYS WHEN MARKET CLOSES, DELETE 5 RANDOM MONKEYS IN QUEUE AND GAIN +100% MARKET VALUE."
+"IF ALL QUEUED CARDS ARE MONKEYS WHEN MARKET CLOSES, DELETE 5 RANDOM MONKEYS "
+"IN QUEUE AND GAIN +100% MARKET VALUE."
 msgstr ""
 "罕見\n"
 "\n"
-"如果市場收盤時所有序列中的卡牌都是猴子，則刪除序列中 5 張隨機的猴子卡牌並獲得 +100% 市值。"
+"如果市場收盤時所有序列中的卡牌都是猴子，則刪除序列中 5 張隨機的猴子卡牌並獲"
+"得 +100% 市值。"
 
 #: items/PassiveDic.gd
 msgid "TRIGGERED 'BOTTOM FISHER'!"
@@ -3713,11 +3946,13 @@ msgstr "觸發了 '餵養者'！"
 msgid ""
 "UNCOMMON\n"
 "\n"
-"1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO RETRIGGER AFTER TRIGGERING."
+"1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO RETRIGGER AFTER TRIGGERING.\n"
+"(MAX: +5 RETRIGGERS PER CARD)"
 msgstr ""
 "罕見\n"
 "\n"
-"牛市和熊市類型卡牌在觸發後有 1/5 的機率再次觸發。"
+"牛市和熊市類型卡牌在觸發後有 1/5 的機率再次觸發。\n"
+"(最多：每張卡+5次重新觸發)"
 
 #: items/PassiveDic.gd
 msgid "TRIGGERED 'GORILLA MARKETING'!"
@@ -3833,29 +4068,37 @@ msgstr "序列中最後三張卡牌獲得 +1 觸發次數"
 
 #: items/PassiveDic.gd
 msgid ""
+"[color=aqua][b]SPECIAL[/b][/color]\n"
+"\n"
 "SWITCH TO SHORT SELLING.\n"
 "\n"
-"TRADES WILL NOW BENEFIT WHEN THE PRICE FALLS, AND BE PUNISHED WHEN THE PRICE RISES.\n"
+"TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
 "\n"
 "(EFFECT REMOVED IN 5 DAYS)"
 msgstr ""
-"切換到賣空。\n"
+"[color=aqua][b]特殊[/b][/color]\n"
 "\n"
-"現在交易將在股價下跌時獲利，在股價上漲時受罰。\n"
+"切換至放空。\n"
+"\n"
+"現在交易將從價格下跌中獲利，從價格上漲中虧損。\n"
 "\n"
 "（效果在 5 天後移除）"
 
 #: items/PassiveDic.gd
 msgid ""
+"[color=aqua][b]SPECIAL[/b][/color]\n"
+"\n"
 "SWITCH TO SHORT SELLING.\n"
 "\n"
-"TRADES WILL NOW BENEFIT WHEN THE PRICE FALLS, AND BE PUNISHED WHEN THE PRICE RISES.\n"
+"TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
 "\n"
 "(EFFECT REMOVED IN xxx DAYS)"
 msgstr ""
-"切換到賣空。\n"
+"[color=aqua][b]特殊[/b][/color]\n"
 "\n"
-"現在交易將在股價下跌時獲利，在股價上漲時受罰。\n"
+"切換至放空。\n"
+"\n"
+"現在交易將從價格下跌中獲利，從價格上漲中虧損。\n"
 "\n"
 "（效果在 xxx 天後移除）"
 
@@ -3912,10 +4155,6 @@ msgstr ""
 "（效果在 xxx 天後移除）"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'CORRECTIONS'!"
-msgstr "觸發了 '修正'！"
-
-#: items/PassiveDic.gd
 msgid ""
 "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
 "\n"
@@ -3956,14 +4195,22 @@ msgstr ""
 "（效果在 xxx 天後移除）"
 
 #: items/PassiveDic.gd
+msgid "TOKENS -3"
+msgstr "代幣 -3"
+
+#: items/PassiveDic.gd
+msgid "TOKENS +3"
+msgstr "代幣 +3"
+
+#: items/PassiveDic.gd
 msgid ""
-"IF PRICE IS BELOW $yyy AT DAY END, EARN 7 TOKENS.\n"
+"AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, -3 TOKENS.\n"
 "\n"
-"IF PRICE IS OVER $yyy AT DAY END, LOSE 7 TOKENS."
+"IF DAILY PRICE CHANGE WAS NEGATIVE, +3 TOKENS"
 msgstr ""
-"如果當天結束時股價低於 $yyy，賺取 7 個代幣。\n"
+"收盤時，若當日價格變動為正，-3代幣。\n"
 "\n"
-"如果當天結束時股價高於 $yyy，失去 7 個代幣。"
+"若當日價格變動為負，+3代幣。"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -3976,22 +4223,14 @@ msgstr ""
 "（效果在 5 天後移除）"
 
 #: items/PassiveDic.gd
-msgid "IF PRICE IS BELOW $"
-msgstr "如果股價低於 $"
-
-#: items/PassiveDic.gd
 msgid ""
-" AT DAY END, EARN 7 TOKENS.\n"
+"AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, +3 TOKENS.\n"
 "\n"
-"IF PRICE IS OVER $"
+"IF DAILY PRICE CHANGE WAS NEGATIVE, -3 TOKENS"
 msgstr ""
-" 時，在當天結束時賺取 7 個代幣。\n"
+"收盤時，若當日價格變動為正，+3代幣。\n"
 "\n"
-"如果股價高於 $"
-
-#: items/PassiveDic.gd
-msgid " AT DAY END, LOSE 7 TOKENS."
-msgstr " 時，在當天結束時失去 7 個代幣。"
+"若當日價格變動為負，-3代幣。"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -4005,7 +4244,8 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET +1 TRIGGER COUNT.\n"
+"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
+"+1 TRIGGER COUNT.\n"
 "\n"
 "(EFFECT REMOVED IN 5 DAYS)"
 msgstr ""
@@ -4015,7 +4255,8 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET +1 TRIGGER COUNT.\n"
+"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
+"+1 TRIGGER COUNT.\n"
 "\n"
 "(EFFECT REMOVED IN xxx DAYS)"
 msgstr ""
@@ -4042,3 +4283,82 @@ msgstr ""
 "持股只會在星期五結束時賣出。\n"
 "\n"
 "（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr "您必須在選卡時選擇額外選項。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT."
+msgstr "如果單張卡牌在一天內觸發五次或更多次，則將其刪除。"
+
+#: items/PassiveDic.gd
+msgid "DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED."
+msgstr "每次觸發連擊時，從序列中隨機刪除一張卡牌。"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO "
+"THE DECK."
+msgstr "每次刪除序列中的卡牌時，將一張隨機序列卡牌的複製品加入牌組。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE "
+"DECK."
+msgstr "每天結束時，將一張隨機編號的牛市或熊市卡牌加入牌組。"
+
+#~ msgid "TRIGGERED 'CORRECTIONS'!"
+#~ msgstr "觸發了 '修正'！"
+
+#~ msgid "[right]$0.0000000001"
+#~ msgstr "[right]$0.0000000001"
+
+#~ msgid "MANIPULATION"
+#~ msgstr "操縱"
+
+#~ msgid ""
+#~ "IF PRICE IS BELOW $yyy AT DAY END, EARN 7 TOKENS.\n"
+#~ "\n"
+#~ "IF PRICE IS OVER $yyy AT DAY END, LOSE 7 TOKENS."
+#~ msgstr ""
+#~ "如果當天結束時股價低於 $yyy，賺取 7 個代幣。\n"
+#~ "\n"
+#~ "如果當天結束時股價高於 $yyy，失去 7 個代幣。"
+
+#~ msgid "IF PRICE IS BELOW $"
+#~ msgstr "如果股價低於 $"
+
+#~ msgid ""
+#~ " AT DAY END, EARN 7 TOKENS.\n"
+#~ "\n"
+#~ "IF PRICE IS OVER $"
+#~ msgstr ""
+#~ " 時，在當天結束時賺取 7 個代幣。\n"
+#~ "\n"
+#~ "如果股價高於 $"
+
+#~ msgid " AT DAY END, LOSE 7 TOKENS."
+#~ msgstr " 時，在當天結束時失去 7 個代幣。"
+
+#~ msgid "[TRANSLATE (AI BETA)]"
+#~ msgstr "[翻譯 (AI 測試版)]"
+
+#~ msgid "[right][color=firebrick]CHANGING THE LANGUAGE WILL RESTART THE GAME"
+#~ msgstr "[right][color=firebrick]更換語言將重新啟動遊戲"
+
+#~ msgid "ENG"
+#~ msgstr "ENG"
+
+#~ msgid "한국어"
+#~ msgstr "한국어"
+
+#~ msgid "JPN"
+#~ msgstr "JPN"
+
+#~ msgid "CHN"
+#~ msgstr "CHN"
+
+#~ msgid "RESTART"
+#~ msgstr "重新啟動"

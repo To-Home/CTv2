@@ -3,30 +3,51 @@ extends Control
 
 class_name the_top
 
+
+var appid = "3271420"
+
+func _init():
+	OS.set_environment("SteamAppID", appid)
+	OS.set_environment("SteamGameID", appid)
+	var initial = Steam.steamInit(true)
+	print(initial)
+	
+#	Steam.clearAchievement("ACH_STARTGAME")
+#	Steam.clearAchievement("ACH_DEMOEND")
+#	Steam.clearAchievement("ACH_TUTOEND")
+	
 func _ready():
+	print("CURRENT VERSION IS 0.2.0.3")
+	AudioServer.set_bus_volume_db(0, -72)
+	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		pass
 	
 	else:
+		
 		var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)
 
 		var global_settings_data = JSON.parse_string(savefile.get_as_text())
 
 		savefile.close()
+		if global_settings_data != null:
+			print("///GLOBAL SETTINGS DATA ", global_settings_data)
+			
+			var preset_data = global_settings.new()
+			
+			if global_settings_data.has("lang") == false:
+				global_settings_data["lang"] = preset_data.lang
+			else:
+				TranslationServer.set_locale(global_settings_data["lang"])
+					
+			var jsonstring = JSON.stringify(global_settings_data)
 
-		var preset_data = global_settings.new()
-		
-		if global_settings_data.has("lang") == false:
-			global_settings_data["lang"] = preset_data.lang
+			var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)  # Clears file
+			save_file.store_string(jsonstring)  # Writes your clean JSON
+			save_file.close()
+			
 		else:
-			TranslationServer.set_locale(global_settings_data["lang"])
-				
-		var jsonstring = JSON.stringify(global_settings_data)
-
-		var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)  # Clears file
-		save_file.store_string(jsonstring)  # Writes your clean JSON
-		save_file.close()
-	
+			DirAccess.remove_absolute("user://settings_demo.save")
 	
 	setup_fonts()
 		

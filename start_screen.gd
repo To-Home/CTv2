@@ -37,8 +37,8 @@ var zoom_level = 1
 @onready var title_info = $Control/TitleInfo
 
 
-var posi_bar_col = Color.GREEN
-var nega_bar_col = Color.FIREBRICK
+var posi_bar_col : String = Color.GREEN.to_html()
+var nega_bar_col : String = Color.FIREBRICK.to_html()
 
 func _ready():
 	print("??? START SCREEN READY")
@@ -100,8 +100,13 @@ func _ready():
 			"big_tooltip" : data.big_tooltip,
 			"queued_time_mult" : data.queued_time_mult,
 			"card_popup" : data.card_popup,
-			"positive_candle_color" : data.positive_candle_color,
-			"negative_candle_color" : data.negative_candle_color
+			"positive_candle_color_new" : data.positive_candle_color_new,
+			"negative_candle_color_new" : data.negative_candle_color_new,
+			
+			"advanced_chart_options" : data.advanced_chart_options,
+			"day_separator" : data.day_separator,
+			
+			"desaturate" : data.desaturate
 			}
 		
 		var jsonstring = JSON.stringify(settingsavedata)
@@ -127,7 +132,7 @@ func _ready():
 
 #		if global_settings_data.has("screen_res") == false:
 #			global_settings_data["screen_res"] = preset_data.screen_res
-
+		
 		if global_settings_data.has("screen_res_x") == false:
 			global_settings_data["screen_res_x"] = preset_data.screen_res_x
 
@@ -139,7 +144,10 @@ func _ready():
 
 		if global_settings_data.has("screenshake") == false:
 			global_settings_data["screenshake"] = preset_data.screenshake
-
+		
+		if global_settings_data.has("fov") == false:
+			global_settings_data["fov"] = preset_data.fov
+			
 		if global_settings_data.has("glow") == false:
 			global_settings_data["glow"] = preset_data.glow
 
@@ -160,7 +168,10 @@ func _ready():
 
 		if global_settings_data.has("card_popup") == false:
 			global_settings_data["card_popup"] = preset_data.card_popup
-
+		
+		if global_settings_data.has("desaturate") == false:
+			global_settings_data["desaturate"] = preset_data.desaturate
+			
 
 		if global_settings_data.has("master_vol") == false:
 			global_settings_data["master_vol"] = preset_data.master_vol
@@ -171,19 +182,48 @@ func _ready():
 		if global_settings_data.has("bgm_vol") == false:
 			global_settings_data["bgm_vol"] = preset_data.bgm_vol
 		
-		
-		if global_settings_data.has("positive_candle_color") == false:
-			global_settings_data["positive_candle_color"] = preset_data.positive_candle_color
-#		else:
-#			posi_bar_col = Color.hex(int(global_settings_data["positive_candle_color"]))
-#			posi_bar_color_select.color = Color.hex(int(global_settings_data["positive_candle_color"]))
-#
-		if global_settings_data.has("negative_candle_color") == false:
-			global_settings_data["negative_candle_color"] = preset_data.negative_candle_color
-#		else:
-#			nega_bar_col = Color.hex(int(global_settings_data["negative_candle_color"]))
-#			nega_bar_color_select.color = Color.hex(int(global_settings_data["negative_candle_color"]))
+		if global_settings_data.has("advanced_chart_options") == false:
+			global_settings_data["advanced_chart_options"] = preset_data.advanced_chart_options
+			
+		if global_settings_data.has("positive_candle_color_new") == false:
+			global_settings_data["positive_candle_color_new"] = preset_data.positive_candle_color_new
+			posi_bar_col = global_settings_data["positive_candle_color_new"]
 
+			posi_color_thumbnail.color = Color.GREEN
+			posi_bar_col = Color.GREEN.to_html()
+			posi_bar_color_select.color = Color.GREEN
+			#bgstock.posi_bar_col = Color.GREEN.to_html()
+
+		else:
+			posi_color_thumbnail.color = Color.html(global_settings_data["positive_candle_color_new"])
+			posi_bar_col = global_settings_data["positive_candle_color_new"]
+			posi_bar_color_select.color = Color.html(global_settings_data["positive_candle_color_new"])
+			#bgstock.posi_bar_col = Color.html(global_settings_data["positive_candle_color_new"])
+			
+		if global_settings_data.has("negative_candle_color_new") == false:
+			global_settings_data["negative_candle_color_new"] = preset_data.negative_candle_color_new
+			nega_bar_col = global_settings_data["negative_candle_color_new"]
+
+			nega_color_thumbnail.color = Color.FIREBRICK
+			nega_bar_col = Color.FIREBRICK.to_html()
+			nega_bar_color_select.color = Color.FIREBRICK
+			#bgstock.nega_bar_col = Color.FIREBRICK.to_html()
+		
+		else:
+			nega_color_thumbnail.color = Color.html(global_settings_data["negative_candle_color_new"])
+			nega_bar_col = global_settings_data["negative_candle_color_new"]
+			nega_bar_color_select.color = Color.html(global_settings_data["negative_candle_color_new"])
+			#bgstock.nega_bar_col = Color.html(global_settings_data["negative_candle_color_new"])
+		
+		if global_settings_data.has("day_separator") == false:
+			global_settings_data["day_separator"] = preset_data.day_separator
+			
+		else:
+			nega_bar_col = global_settings_data["negative_candle_color_new"]
+			nega_bar_color_select.color = Color.html(global_settings_data["negative_candle_color_new"])
+
+
+			
 		#ResourceSaver.save(global_settings_data, "user://settings.tres")
 
 
@@ -193,10 +233,11 @@ func _ready():
 		save_file.store_string(jsonstring)  # Writes your clean JSON
 		save_file.close()
 	
+	posi_bar_color_select.position = Vector2(-44,47)
+	nega_bar_color_select.position = Vector2(-44,45)
 	
-			
-		positive_bar_color_button.self_modulate = posi_bar_col
-		negative_bar_color_button.self_modulate = nega_bar_col	
+	posi_color_thumbnail.color = Color.html(posi_bar_col)
+	nega_color_thumbnail.color = Color.html(nega_bar_col)
 		
 	
 	setup_settings()
@@ -206,16 +247,25 @@ func _ready():
 	var new = load("res://stock.tscn")
 	bgstock = new.instantiate()
 	bgstock.main_screen = self
+	
+	bgstock.posi_bar_col = Color.html(posi_bar_col)
+	bgstock.nega_bar_col = Color.html(nega_bar_col)
+	
 	chart.add_child(bgstock)
 	bgstock.add_bar(randi_range(100,120))
 	bgstock.tween_time = 2
 	bgstock.change_bar_zoom(1.5)
 	
+	
+	
 	var lowpass = AudioServer.get_bus_effect(2,0)
 	lowpass.cutoff_hz = 2000
 	var tween = self.create_tween()
 	tween.tween_property(bgm, "volume_db", 0, 3).from(-3)
-	
+
+
+@onready var timer = $chart/Timer
+
 func _on_timer_timeout():
 	bgstock.add_bar(1)
 	if bgstock.my_data.has(str(bgstock.day + 1)) == false:
@@ -1021,7 +1071,7 @@ func setup_settings():
 	TranslationServer.set_locale(global_settings_data["lang"])
 	
 	if global_settings_data["fullscreen"] == true:
-		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:			
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
@@ -1057,12 +1107,14 @@ func setup_settings():
 	else:
 		mouse_move = false
 	
-	if global_settings_data["game_speed"] == 2:
-		Engine.time_scale = 2
+	if global_settings_data["game_speed"] != 1:
+		Engine.time_scale = global_settings_data["game_speed"]
 		f_xap.speed_scale = 1/ Engine.time_scale
+		timer.wait_time = 0.1 * Engine.time_scale
 	else:
 		Engine.time_scale = 1
 		f_xap.speed_scale = 1
+		timer.wait_time = 0.1 * Engine.time_scale
 		
 	
 	if global_settings_data["fov"] == true:
@@ -1072,6 +1124,11 @@ func setup_settings():
 		world_environment.environment.glow_enabled = true
 	else:
 		world_environment.environment.glow_enabled = false	
+	
+	if global_settings_data["desaturate"] == true:
+		world_environment.environment.adjustment_saturation = 0.8
+	else:
+		world_environment.environment.adjustment_saturation = 1.2
 
 	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
 	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"])) 
@@ -1086,14 +1143,19 @@ func setup_settings():
 	save_file.close()
 	
 func db_convert(value : float) -> float:
-	var min_db = -80.0
-	var max_db = 6.0
-	if value <= 50:
-		# Map the first half of the slider to -80 dB to 0 dB
-		return lerp(min_db, 0.0, value / 50.0)
-	else:
-		# Map the second half of the slider to 0 dB to 6 dB
-		return lerp(0.0, max_db, (value - 50) / 50.0)
+	
+	
+	return linear_to_db(value/50)
+	
+#	var min_db = -80.0
+#	var max_db = 6.0
+#	if value <= 50:
+#		# Map the first half of the slider to -80 dB to 0 dB
+#		value = lerp(min_db, 0.0, value / 50.0)
+#	else:
+#		# Map the second half of the slider to 0 dB to 6 dB
+#		value = lerp(0.0, max_db, (value - 50) / 50.0)
+#
 	
 	#var db_value = lerp(min_db, max_db, value / 100.0)
 	
@@ -1120,6 +1182,9 @@ func save_settings():
 		#global_settings_data["screen_res"] = DisplayServer.window_get_size()
 		global_settings_data["screen_res_x"] = DisplayServer.window_get_size().x
 		global_settings_data["screen_res_y"] = DisplayServer.window_get_size().y
+	
+	global_settings_data["positive_candle_color_new"] = posi_bar_col
+	global_settings_data["negative_candle_color_new"] = nega_bar_col
 	
 	global_settings_data["lang"] = TranslationServer.get_locale()
 	
@@ -1174,11 +1239,6 @@ func _on_bgm_finished():
 ### STEAM ###
 #############
 
-var appid = "3271420"
-
-func _init():
-	OS.set_environment("SteamAppID", appid)
-	OS.set_environment("SteamGameID", appid)
 
 @onready var crash_error = $CrashError
 @onready var error_message = $CrashError/Control/TutoMessageFrame/TutoDesc/TutoDescFrame/ErrorMessage
@@ -1357,10 +1417,14 @@ func strip_bbcode(text: String) -> String:
 @onready var negative_bar_color_button = $TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton
 @onready var nega_bar_color_select = $TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton/NegaBarColorSelect
 
+@onready var posi_color_thumbnail = $TranslateMenu/CustomizeBars/HBoxContainer/PosiColorThumbnail
+@onready var nega_color_thumbnail = $TranslateMenu/CustomizeBars/HBoxContainer/NegaColorThumbnail
 
 
 
 func _on_positive_bar_color_button_pressed():
+	posi_bar_color_select.position = Vector2(-44,47)
+	nega_bar_color_select.position = Vector2(-44,45)
 	if posi_bar_color_select.visible == true:
 		posi_bar_color_select.visible = false
 	else:
@@ -1368,6 +1432,8 @@ func _on_positive_bar_color_button_pressed():
 
 
 func _on_negative_bar_color_button_pressed():
+	posi_bar_color_select.position = Vector2(-44,47)
+	nega_bar_color_select.position = Vector2(-44,45)
 	if nega_bar_color_select.visible == true:
 		nega_bar_color_select.visible = false
 	else:
@@ -1375,8 +1441,57 @@ func _on_negative_bar_color_button_pressed():
 
 
 func _on_posi_bar_color_select_color_changed(color):
-	positive_bar_color_button.self_modulate = color
+	posi_color_thumbnail.color = color
+	posi_bar_col = color.to_html()
+	bgstock.posi_bar_col = color.to_html()
 	
 
 func _on_nega_bar_color_select_color_changed(color):
-	negative_bar_color_button.self_modulate = color
+	nega_color_thumbnail.color = color
+	nega_bar_col = color.to_html()
+	bgstock.nega_bar_col = color.to_html()
+
+
+func _on_reset_bar_color_pressed():
+	posi_color_thumbnail.color = Color.GREEN
+	posi_bar_col = Color.GREEN.to_html()
+	posi_bar_color_select.color = Color.GREEN
+	bgstock.posi_bar_col = Color.GREEN.to_html()
+
+	nega_color_thumbnail.color = Color.FIREBRICK
+	nega_bar_col = Color.FIREBRICK.to_html()
+	nega_bar_color_select.color = Color.FIREBRICK
+	bgstock.nega_bar_col = Color.FIREBRICK.to_html()
+
+
+
+func _on_history_button_pressed():
+	
+#		var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
+#		global_save_data.game_count += 1
+#
+#		ResourceSaver.save(global_save_data, "user://savegame0.tres")
+#
+	#get_tree().change_scene_to_file("res://MainScreen.tscn")
+	
+	var dir := DirAccess.open("user://archive")
+	if dir == null: printerr("Could not open folder"); return
+	
+	dir.list_dir_begin()
+	
+	var all_archive_ids = dir.get_directories()
+
+	all_archive_ids.sort()
+		
+	print("ALL IDS ", all_archive_ids)
+		
+		
+	var target_id = 0
+	
+	if all_archive_ids.size() > 0:
+		target_id = int(all_archive_ids[0])
+	
+	SaveNum.archive_id = target_id
+	
+	
+	Events.change_scene.emit("res://MainScreen.tscn")

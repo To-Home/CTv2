@@ -1,6 +1,6 @@
-[gd_scene load_steps=50 format=3 uid="uid://crh2bqmjqss4q"]
+[gd_scene load_steps=38 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -31,6 +31,15 @@ texture = ExtResource("8_uo40h")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_61rm0"]
 texture = ExtResource("9_nmgf8")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05vxw"]
+texture = ExtResource("7_e5foq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j46er"]
+texture = ExtResource("8_uo40h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxikr"]
+texture = ExtResource("9_nmgf8")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xw01l"]
 texture = ExtResource("7_e5foq")
 
@@ -38,6 +47,15 @@ texture = ExtResource("7_e5foq")
 texture = ExtResource("8_uo40h")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0rwa"]
+texture = ExtResource("9_nmgf8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hkvb5"]
+texture = ExtResource("7_e5foq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7sekm"]
+texture = ExtResource("8_uo40h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uexic"]
 texture = ExtResource("9_nmgf8")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_snq7b"]
@@ -48,105 +66,6 @@ texture = ExtResource("8_uo40h")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mkx1"]
 texture = ExtResource("9_nmgf8")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2wgu7"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nxv54"]
-texture = SubResource("CompressedTexture2D_2wgu7")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.560754, 0.207683, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3j017"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s4vo2"]
-texture = SubResource("CompressedTexture2D_3j017")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(7.60466e-06, 0.814827, 0.316071, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ufog2"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nf45d"]
-texture = SubResource("CompressedTexture2D_ufog2")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.305882, 0.0980392, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l756l"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aipvc"]
-texture = SubResource("CompressedTexture2D_l756l")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.560754, 0.207683, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ioyx7"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ca7cl"]
-texture = SubResource("CompressedTexture2D_ioyx7")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(7.60466e-06, 0.814827, 0.316071, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rapv6"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frec5"]
-texture = SubResource("CompressedTexture2D_rapv6")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(2.40654e-08, 0.412936, 0.144623, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g15pn"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mnd2b"]
-texture = SubResource("CompressedTexture2D_g15pn")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.443137, 0, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_trpw4"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w67yb"]
-texture = SubResource("CompressedTexture2D_trpw4")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.760784, 0, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2dj1p"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_el7sv"]
-texture = SubResource("CompressedTexture2D_2dj1p")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.258824, 0, 0, 1)
 
 [sub_resource type="ImageTexture" id="ImageTexture_y0wtu"]
 
@@ -380,16 +299,20 @@ theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[DISPLAY]"
 
-[node name="DisplayMode" type="Control" parent="Display"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 298.0
-offset_top = -22.0
-offset_right = 338.0
-offset_bottom = 18.0
+[node name="VBoxContainer" type="VBoxContainer" parent="Display"]
+layout_mode = 0
+offset_left = 296.0
+offset_top = -42.0
+offset_right = 336.0
+offset_bottom = 134.0
+theme_override_constants/separation = -2
+
+[node name="DisplayMode" type="Control" parent="Display/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="DisplayModeButton" type="Button" parent="Display/DisplayMode"]
+[node name="DisplayModeButton" type="Button" parent="Display/VBoxContainer/DisplayMode"]
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -403,7 +326,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
 toggle_mode = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Display/DisplayMode"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/DisplayMode"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -417,16 +340,12 @@ bbcode_enabled = true
 text = "FULLSCREEN"
 script = ExtResource("10_xnsd4")
 
-[node name="MouseMovement" type="Control" parent="Display"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 298.0
-offset_top = 9.0
-offset_right = 338.0
-offset_bottom = 49.0
+[node name="MouseMovement" type="Control" parent="Display/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="MouseButton" type="Button" parent="Display/MouseMovement"]
+[node name="MouseButton" type="Button" parent="Display/VBoxContainer/MouseMovement"]
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -440,7 +359,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
 toggle_mode = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Display/MouseMovement"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/MouseMovement"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -454,14 +373,11 @@ bbcode_enabled = true
 text = "SCREEN-MOUSE MOVEMENT"
 script = ExtResource("10_xnsd4")
 
-[node name="NoiseFilter" type="Control" parent="Display"]
-anchors_preset = 0
-offset_left = 298.0
-offset_top = 40.0
-offset_right = 338.0
-offset_bottom = 80.0
+[node name="NoiseFilter" type="Control" parent="Display/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Display/NoiseFilter"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/NoiseFilter"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -475,7 +391,7 @@ bbcode_enabled = true
 text = "NOISE FILTER"
 script = ExtResource("10_xnsd4")
 
-[node name="NoiseButton" type="Button" parent="Display/NoiseFilter"]
+[node name="NoiseButton" type="Button" parent="Display/VBoxContainer/NoiseFilter"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -489,16 +405,12 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8veio")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_61rm0")
 toggle_mode = true
 
-[node name="CrtEffect" type="Control" parent="Display"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 298.0
-offset_top = 71.0
-offset_right = 338.0
-offset_bottom = 111.0
+[node name="CrtEffect" type="Control" parent="Display/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="CrtButton" type="Button" parent="Display/CrtEffect"]
+[node name="CrtButton" type="Button" parent="Display/VBoxContainer/CrtEffect"]
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -512,7 +424,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
 toggle_mode = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Display/CrtEffect"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/CrtEffect"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -526,16 +438,12 @@ bbcode_enabled = true
 text = "GRILLE FILTER"
 script = ExtResource("10_xnsd4")
 
-[node name="GlowEffect" type="Control" parent="Display"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 298.0
-offset_top = 103.0
-offset_right = 338.0
-offset_bottom = 143.0
+[node name="GlowEffect" type="Control" parent="Display/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="GlowButton" type="Button" parent="Display/GlowEffect"]
+[node name="GlowButton" type="Button" parent="Display/VBoxContainer/GlowEffect"]
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -549,7 +457,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
 toggle_mode = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Display/GlowEffect"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/GlowEffect"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -562,6 +470,37 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "GLOW FILTER"
 script = ExtResource("10_xnsd4")
+
+[node name="Control" type="Control" parent="Display/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/Control"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 144.0
+offset_right = 228.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "SATURATED COLORS"
+script = ExtResource("10_xnsd4")
+
+[node name="DesaturateButton" type="Button" parent="Display/VBoxContainer/Control"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 142.0
+offset_right = 249.0
+offset_bottom = 158.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_05vxw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j46er")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xxikr")
+toggle_mode = true
 
 [node name="Gameplay" type="Control" parent="."]
 anchors_preset = 0
@@ -580,16 +519,19 @@ theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[GAMEPLAY]"
 
-[node name="DisplayMode" type="Control" parent="Gameplay"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 536.0
-offset_top = -22.0
-offset_right = 576.0
-offset_bottom = 18.0
+[node name="VBoxContainer" type="VBoxContainer" parent="Gameplay"]
+layout_mode = 0
+offset_left = 533.0
+offset_top = -41.0
+offset_right = 573.0
+offset_bottom = 135.0
+
+[node name="DisplayMode" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/DisplayMode"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 143.0
@@ -603,7 +545,7 @@ bbcode_enabled = true
 text = "SLOWER CARD TRIGGER"
 script = ExtResource("10_xnsd4")
 
-[node name="card_speed_button" type="Button" parent="Gameplay/DisplayMode"]
+[node name="card_speed_button" type="Button" parent="Gameplay/VBoxContainer/DisplayMode"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -617,16 +559,12 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
 toggle_mode = true
 
-[node name="DisplayMode2" type="Control" parent="Gameplay"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 536.0
-offset_top = 11.0
-offset_right = 576.0
-offset_bottom = 51.0
+[node name="DisplayMode2" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/DisplayMode2"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode2"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 143.0
@@ -640,7 +578,7 @@ bbcode_enabled = true
 text = "CARD POPUPS ON TRIGGER"
 script = ExtResource("10_xnsd4")
 
-[node name="CardPopupButton" type="Button" parent="Gameplay/DisplayMode2"]
+[node name="CardPopupButton" type="Button" parent="Gameplay/VBoxContainer/DisplayMode2"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -654,21 +592,17 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
 toggle_mode = true
 
-[node name="FovEffect" type="Control" parent="Gameplay"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 536.0
-offset_top = 41.0
-offset_right = 576.0
-offset_bottom = 81.0
+[node name="FovEffect" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="FovButton" type="Button" parent="Gameplay/FovEffect"]
+[node name="FovButton" type="Button" parent="Gameplay/VBoxContainer/FovEffect"]
 layout_mode = 0
 offset_left = 233.0
-offset_top = 142.0
+offset_top = 141.0
 offset_right = 249.0
-offset_bottom = 158.0
+offset_bottom = 157.0
 scale = Vector2(1.2, 1.2)
 focus_mode = 0
 theme = ExtResource("1_mnliy")
@@ -677,7 +611,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
 toggle_mode = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/FovEffect"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/FovEffect"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -691,16 +625,12 @@ bbcode_enabled = true
 text = "SCREENSHAKE"
 script = ExtResource("10_xnsd4")
 
-[node name="DisplayMode4" type="Control" parent="Gameplay"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 536.0
-offset_top = 72.0
-offset_right = 576.0
-offset_bottom = 112.0
+[node name="DisplayMode4" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/DisplayMode4"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode4"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -714,7 +644,7 @@ bbcode_enabled = true
 text = "BIGGER TOOLTIP DESC."
 script = ExtResource("10_xnsd4")
 
-[node name="BigTooltipButton" type="Button" parent="Gameplay/DisplayMode4"]
+[node name="BigTooltipButton" type="Button" parent="Gameplay/VBoxContainer/DisplayMode4"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -728,28 +658,11 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
 toggle_mode = true
 
-[node name="GameSpeed" type="Control" parent="Gameplay"]
-anchors_preset = 0
-offset_left = 535.0
-offset_top = 103.0
-offset_right = 575.0
-offset_bottom = 143.0
+[node name="ChartOptions" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
 
-[node name="GameSpeedButton" type="Button" parent="Gameplay/GameSpeed"]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 0
-offset_left = 234.0
-offset_top = 143.0
-offset_right = 250.0
-offset_bottom = 159.0
-scale = Vector2(1.2, 1.2)
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
-theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
-toggle_mode = true
-
-[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/GameSpeed"]
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/ChartOptions"]
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
@@ -760,106 +673,126 @@ theme = ExtResource("1_mnliy")
 theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "2X GAME SPEED"
+text = "ADVANCED CHART OPTIONS"
 script = ExtResource("10_xnsd4")
 
-[node name="Language" type="Control" parent="."]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="DisplayTitle" type="RichTextLabel" parent="Language"]
+[node name="ChartOptionButton" type="Button" parent="Gameplay/VBoxContainer/ChartOptions"]
 layout_mode = 0
-offset_left = 27.0
-offset_top = 275.0
-offset_right = 356.0
-offset_bottom = 357.0
+offset_left = 233.0
+offset_top = 141.0
+offset_right = 249.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hkvb5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7sekm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uexic")
+toggle_mode = true
+
+[node name="GameSpeed" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+
+[node name="GameSpeedButton1" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 178.0
+offset_top = 141.0
+offset_right = 194.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1"]
+layout_mode = 0
+offset_left = -11.6667
+offset_top = 18.3333
+offset_right = 52.3333
+offset_bottom = 41.3333
+scale = Vector2(0.615, 0.615)
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
-theme_override_font_sizes/normal_font_size = 30
-bbcode_enabled = true
-text = "[TRANSLATE (AI BETA)]"
-script = ExtResource("10_xnsd4")
-
-[node name="DisplayTitle2" type="RichTextLabel" parent="Language"]
-layout_mode = 0
-offset_left = 164.0
-offset_top = 287.0
-offset_right = 792.0
-offset_bottom = 369.0
-mouse_filter = 2
-theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right][color=firebrick]CHANGING THE LANGUAGE WILL RESTART THE GAME"
+text = "[center]1x"
+script = ExtResource("10_xnsd4")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Language"]
+[node name="GameSpeedButton2" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
-offset_left = 32.0
-offset_top = 316.0
-offset_right = 532.0
-offset_bottom = 356.0
-theme_override_constants/separation = 10
-
-[node name="LangEngButton" type="Button" parent="Language/HBoxContainer"]
-custom_minimum_size = Vector2(80, 50)
-layout_mode = 2
+offset_left = 206.0
+offset_top = 141.0
+offset_right = 222.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
 focus_mode = 0
-theme = ExtResource("1_mnliy")
-theme_override_styles/normal = SubResource("StyleBoxTexture_nxv54")
-theme_override_styles/hover = SubResource("StyleBoxTexture_s4vo2")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_nf45d")
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
 toggle_mode = true
-text = "ENG"
 
-[node name="LangKorButton" type="Button" parent="Language/HBoxContainer"]
-custom_minimum_size = Vector2(80, 50)
-layout_mode = 2
-focus_mode = 0
-theme = ExtResource("1_mnliy")
-theme_override_styles/normal = SubResource("StyleBoxTexture_aipvc")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ca7cl")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_frec5")
-toggle_mode = true
-text = "한국어"
-
-[node name="LangJpnButton" type="Button" parent="Language/HBoxContainer"]
-custom_minimum_size = Vector2(80, 50)
-layout_mode = 2
-focus_mode = 0
-theme = ExtResource("1_mnliy")
-theme_override_styles/normal = SubResource("StyleBoxTexture_aipvc")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ca7cl")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_frec5")
-toggle_mode = true
-text = "JPN"
-
-[node name="LangChnButton" type="Button" parent="Language/HBoxContainer"]
-custom_minimum_size = Vector2(80, 50)
-layout_mode = 2
-focus_mode = 0
-theme = ExtResource("1_mnliy")
-theme_override_styles/normal = SubResource("StyleBoxTexture_aipvc")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ca7cl")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_frec5")
-toggle_mode = true
-text = "CHN"
-
-[node name="LangRestartButton" type="Button" parent="Language"]
-visible = false
-custom_minimum_size = Vector2(200, 50)
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2"]
 layout_mode = 0
-offset_left = 595.0
-offset_top = 316.0
-offset_right = 795.0
-offset_bottom = 366.0
+offset_left = -10.8334
+offset_top = 18.3333
+offset_right = 53.1666
+offset_bottom = 41.3333
+scale = Vector2(0.615, 0.615)
+mouse_filter = 2
 theme = ExtResource("1_mnliy")
-theme_override_colors/font_color = Color(1, 0.603922, 0.545098, 1)
-theme_override_styles/normal = SubResource("StyleBoxTexture_mnd2b")
-theme_override_styles/hover = SubResource("StyleBoxTexture_w67yb")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_el7sv")
-text = "RESTART"
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]2x"
+script = ExtResource("10_xnsd4")
+
+[node name="GameSpeedButton4" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 141.0
+offset_right = 249.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4"]
+layout_mode = 0
+offset_left = -10.8334
+offset_top = 18.3333
+offset_right = 53.1666
+offset_bottom = 41.3333
+scale = Vector2(0.615, 0.615)
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]4x"
+script = ExtResource("10_xnsd4")
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 144.0
+offset_right = 228.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "GAME SPEED"
+script = ExtResource("10_xnsd4")
 
 [node name="MasterSlider" type="HSlider" parent="."]
 layout_mode = 0
@@ -967,40 +900,48 @@ scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 texture = ExtResource("11_ee15n")
 
-[connection signal="mouse_entered" from="Display/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_entered"]
-[connection signal="mouse_exited" from="Display/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_exited"]
-[connection signal="pressed" from="Display/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_pressed"]
-[connection signal="mouse_entered" from="Display/MouseMovement/MouseButton" to="." method="_on_mouse_button_mouse_entered"]
-[connection signal="mouse_exited" from="Display/MouseMovement/MouseButton" to="." method="_on_mouse_button_mouse_exited"]
-[connection signal="pressed" from="Display/MouseMovement/MouseButton" to="." method="_on_mouse_button_pressed"]
-[connection signal="mouse_entered" from="Display/NoiseFilter/NoiseButton" to="." method="_on_noise_button_mouse_entered"]
-[connection signal="mouse_exited" from="Display/NoiseFilter/NoiseButton" to="." method="_on_noise_button_mouse_exited"]
-[connection signal="pressed" from="Display/NoiseFilter/NoiseButton" to="." method="_on_noise_button_pressed"]
-[connection signal="mouse_entered" from="Display/CrtEffect/CrtButton" to="." method="_on_crt_button_mouse_entered"]
-[connection signal="mouse_exited" from="Display/CrtEffect/CrtButton" to="." method="_on_crt_button_mouse_exited"]
-[connection signal="pressed" from="Display/CrtEffect/CrtButton" to="." method="_on_crt_button_pressed"]
-[connection signal="mouse_entered" from="Display/GlowEffect/GlowButton" to="." method="_on_glow_button_mouse_entered"]
-[connection signal="mouse_exited" from="Display/GlowEffect/GlowButton" to="." method="_on_glow_button_mouse_exited"]
-[connection signal="pressed" from="Display/GlowEffect/GlowButton" to="." method="_on_glow_button_pressed"]
-[connection signal="mouse_entered" from="Gameplay/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_entered"]
-[connection signal="mouse_exited" from="Gameplay/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_pressed"]
-[connection signal="mouse_entered" from="Gameplay/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_entered"]
-[connection signal="mouse_exited" from="Gameplay/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_pressed"]
-[connection signal="mouse_entered" from="Gameplay/FovEffect/FovButton" to="." method="_on_fov_button_mouse_entered"]
-[connection signal="mouse_exited" from="Gameplay/FovEffect/FovButton" to="." method="_on_fov_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/FovEffect/FovButton" to="." method="_on_fov_button_pressed"]
-[connection signal="mouse_entered" from="Gameplay/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_entered"]
-[connection signal="mouse_exited" from="Gameplay/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_pressed"]
-[connection signal="mouse_entered" from="Gameplay/GameSpeed/GameSpeedButton" to="." method="_on_game_speed_button_mouse_entered"]
-[connection signal="mouse_exited" from="Gameplay/GameSpeed/GameSpeedButton" to="." method="_on_game_speed_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/GameSpeed/GameSpeedButton" to="." method="_on_game_speed_button_pressed"]
-[connection signal="pressed" from="Language/HBoxContainer/LangEngButton" to="." method="_on_lang_eng_button_pressed"]
-[connection signal="pressed" from="Language/HBoxContainer/LangKorButton" to="." method="_on_lang_kor_button_pressed"]
-[connection signal="pressed" from="Language/HBoxContainer/LangJpnButton" to="." method="_on_lang_jpn_button_pressed"]
-[connection signal="pressed" from="Language/HBoxContainer/LangChnButton" to="." method="_on_lang_chn_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/MouseMovement/MouseButton" to="." method="_on_mouse_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/MouseMovement/MouseButton" to="." method="_on_mouse_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/MouseMovement/MouseButton" to="." method="_on_mouse_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/NoiseFilter/NoiseButton" to="." method="_on_noise_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/NoiseFilter/NoiseButton" to="." method="_on_noise_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/NoiseFilter/NoiseButton" to="." method="_on_noise_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/CrtEffect/CrtButton" to="." method="_on_crt_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/CrtEffect/CrtButton" to="." method="_on_crt_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/CrtEffect/CrtButton" to="." method="_on_crt_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/GlowEffect/GlowButton" to="." method="_on_glow_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/GlowEffect/GlowButton" to="." method="_on_glow_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/GlowEffect/GlowButton" to="." method="_on_glow_button_pressed"]
+[connection signal="mouse_entered" from="Display/VBoxContainer/Control/DesaturateButton" to="." method="_on_desaturate_button_mouse_entered"]
+[connection signal="mouse_exited" from="Display/VBoxContainer/Control/DesaturateButton" to="." method="_on_desaturate_button_mouse_exited"]
+[connection signal="pressed" from="Display/VBoxContainer/Control/DesaturateButton" to="." method="_on_desaturate_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/ChartOptions/ChartOptionButton" to="." method="_on_chart_option_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/ChartOptions/ChartOptionButton" to="." method="_on_chart_option_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/ChartOptions/ChartOptionButton" to="." method="_on_chart_option_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1" to="." method="_on_game_speed_button_1_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1" to="." method="_on_game_speed_button_1_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1" to="." method="_on_game_speed_button_1_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2" to="." method="_on_game_speed_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2" to="." method="_on_game_speed_button_2_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2" to="." method="_on_game_speed_button_2_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4" to="." method="_on_game_speed_button_4_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4" to="." method="_on_game_speed_button_4_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4" to="." method="_on_game_speed_button_4_pressed"]
 [connection signal="drag_ended" from="MasterSlider" to="." method="_on_master_slider_drag_ended"]
 [connection signal="value_changed" from="MasterSlider" to="." method="_on_h_slider_value_changed"]
 [connection signal="drag_ended" from="SfxSlider" to="." method="_on_sfx_slider_drag_ended"]

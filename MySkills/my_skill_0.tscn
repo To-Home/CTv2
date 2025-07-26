@@ -1,15 +1,17 @@
-[gd_scene load_steps=34 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=36 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
+[ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
-[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
 [ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
 [ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_ck00j"]
+[ext_resource type="AudioStream" uid="uid://d4nxwh5vb2k12" path="res://SFX/glass-shatter-3-100155.mp3" id="9_kphvh"]
 [ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_bhmly"]
 [ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="13_wr82m"]
@@ -296,7 +298,7 @@ texture_margin_bottom = 3.0
 offsets = PackedFloat32Array(0.524444, 1)
 colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_lc0fh"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ci0v8"]
 gradient = SubResource("Gradient_tnjnl")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qjw4t"]
@@ -311,7 +313,7 @@ angle_min = -30.0
 angle_max = 30.0
 scale_min = 40.0
 scale_max = 40.0
-color_ramp = SubResource("GradientTexture1D_lc0fh")
+color_ramp = SubResource("GradientTexture1D_ci0v8")
 
 [node name="MySkill0" type="Button"]
 custom_minimum_size = Vector2(80, 80)
@@ -330,6 +332,15 @@ offset_top = 6.0
 offset_right = 74.0
 offset_bottom = 74.0
 mouse_filter = 2
+
+[node name="BrokenThumb" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
+texture = ExtResource("3_bs7tx")
 
 [node name="skillmodeThumb" type="TextureRect" parent="."]
 visible = false
@@ -362,6 +373,9 @@ mouse_filter = 2
 theme_override_constants/separation = -12
 
 [node name="SkillShine" type="ColorRect" parent="."]
+process_thread_group = 2
+process_thread_group_order = 0
+process_thread_messages = 0
 visible = false
 material = SubResource("ShaderMaterial_dv4yn")
 layout_mode = 0
@@ -394,9 +408,12 @@ stream = ExtResource("8_yvvqa")
 bus = &"sfx"
 
 [node name="DeletedAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_kphvh")
+bus = &"sfx"
 
 [node name="CantMoveAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_58g8a")
+bus = &"sfx"
 
 [node name="CooldownProgressBar" type="ProgressBar" parent="."]
 visible = false

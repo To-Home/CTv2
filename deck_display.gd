@@ -138,6 +138,8 @@ func setup_remain():
 		
 		full_deck_button.disabled = false
 		discarded_button.disabled = false
+		deck_info.visible = false
+		h_box_cards.visible = true
 		
 	else:
 		h_box_cards.visible = false
@@ -209,7 +211,8 @@ func setup_discard():
 
 		full_deck_button.disabled = false
 		remaining_button.disabled = false
-	
+		deck_info.visible = false
+		h_box_cards.visible = true
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -293,7 +296,8 @@ func setup_deck():
 		
 		discarded_button.disabled = false
 		remaining_button.disabled = false
-		
+		deck_info.visible = false
+		h_box_cards.visible = true
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -501,3 +505,29 @@ func set_all_scales(is_large : bool):
 			var tar = h_box_cards.get_child(x)
 			tar.skill_tooltip.scale.x = 1
 			tar.skill_tooltip.scale.y = 1
+
+
+
+func change_to_remaining():
+	if h_box_cards.get_child_count() > 0:
+		for x in h_box_cards.get_child_count():
+			h_box_cards.get_child(0).free()
+			
+		
+	setup_remain()
+
+func change_to_full():
+	if h_box_cards.get_child_count() > 0:
+		for x in h_box_cards.get_child_count():
+			h_box_cards.get_child(0).free()
+			
+	
+	setup_deck()
+
+func change_to_discard():
+	if h_box_cards.get_child_count() > 0:
+		for x in h_box_cards.get_child_count():
+			h_box_cards.get_child(0).free()
+		
+	
+	setup_discard()

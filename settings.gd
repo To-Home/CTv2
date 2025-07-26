@@ -24,6 +24,7 @@ func save_settings_as_json(data):
 		"sfx_vol" : data.sfx_vol,
 		"bgm_vol" : data.bgm_vol,
 		"fullscreen" : data.fullscreen,
+		"lang" : data.lang,
 		"filter" : data.filter,
 		"fov" : data.fov,
 		"resizable_window" : data.resizable_window,
@@ -31,11 +32,20 @@ func save_settings_as_json(data):
 		"mouse_move" : data.mouse_move,
 		"screenshake" : data.screenshake,
 		"game_speed" : data.game_speed,
+		"screen_res_x" : data.screen_res_x,
+		"screen_res_y" : data.screen_res_y,
 		
 		"noise" : data.noise,
 		"big_tooltip" : data.big_tooltip,
 		"queued_time_mult" : data.queued_time_mult,
-		"card_popup" : data.card_popup
+		"card_popup" : data.card_popup,
+		"positive_candle_color_new" : data.positive_candle_color_new,
+		"negative_candle_color_new" : data.negative_candle_color_new,
+		
+		"advanced_chart_options" : data.advanced_chart_options,
+		"day_separator" : data.day_separator,
+		
+		"desaturate" : data.desaturate
 		}
 	
 	var jsonstring = JSON.stringify(settingsavedata)
@@ -56,24 +66,29 @@ func save_settings_as_json(data):
 @onready var sfx_volume_bar = $Sound/SFX/SfxVolumeBar
 @onready var music_volume_button = $Sound/MUSIC/MusicVolumeButton
 
-@onready var display_mode_button = $Display/DisplayMode/DisplayModeButton
-@onready var crt_button = $Display/CrtEffect/CrtButton
-@onready var glow_button = $Display/GlowEffect/GlowButton
-@onready var mouse_button = $Display/MouseMovement/MouseButton
-@onready var game_speed_button = $Gameplay/GameSpeed/GameSpeedButton
-@onready var fov_button = $Gameplay/FovEffect/FovButton
 
-@onready var noise_button = $Display/NoiseFilter/NoiseButton
-@onready var big_tooltip_button = $Gameplay/DisplayMode4/BigTooltipButton
-@onready var card_speed_button = $Gameplay/DisplayMode/card_speed_button
-@onready var card_popup_button = $Gameplay/DisplayMode2/CardPopupButton
+@onready var display_mode_button = $Display/VBoxContainer/DisplayMode/DisplayModeButton
+@onready var mouse_button = $Display/VBoxContainer/MouseMovement/MouseButton
+@onready var noise_button = $Display/VBoxContainer/NoiseFilter/NoiseButton
+@onready var crt_button = $Display/VBoxContainer/CrtEffect/CrtButton
+@onready var glow_button = $Display/VBoxContainer/GlowEffect/GlowButton
+@onready var desaturate_button = $Display/VBoxContainer/Control/DesaturateButton
 
-@onready var lang_eng_button = $Language/HBoxContainer/LangEngButton
-@onready var lang_kor_button = $Language/HBoxContainer/LangKorButton
-@onready var lang_jpn_button = $Language/HBoxContainer/LangJpnButton
-@onready var lang_chn_button = $Language/HBoxContainer/LangChnButton
 
-@onready var lang_restart_button = $Language/LangRestartButton
+@onready var card_speed_button = $Gameplay/VBoxContainer/DisplayMode/card_speed_button
+@onready var card_popup_button = $Gameplay/VBoxContainer/DisplayMode2/CardPopupButton
+@onready var fov_button = $Gameplay/VBoxContainer/FovEffect/FovButton
+@onready var big_tooltip_button = $Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton
+
+@onready var game_speed_button_1 = $Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1
+@onready var game_speed_button_2 = $Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2
+@onready var game_speed_button_4 = $Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4
+
+
+@onready var chart_option_button = $Gameplay/VBoxContainer/ChartOptions/ChartOptionButton
+
+
+
 
 #SETUP UI BASED ON CURRENT SETTING
 func update_settings_load():
@@ -100,14 +115,29 @@ func update_settings_load():
 		
 	if global_settings_data["glow"] == true:
 		glow_button.button_pressed = true
-		
+	
+	if global_settings_data["desaturate"] == false:
+		desaturate_button.button_pressed = true
+	
 	if global_settings_data["mouse_move"] == true:
 		mouse_button.button_pressed = true
 	
+	if global_settings_data["game_speed"] == 1:
+		game_speed_button_1.button_pressed = true	
+		game_speed_button_2.button_pressed = false
+		game_speed_button_4.button_pressed = false
+		
 	if global_settings_data["game_speed"] == 2:
-		game_speed_button.button_pressed = true
+		game_speed_button_1.button_pressed = false
+		game_speed_button_2.button_pressed = true
+		game_speed_button_4.button_pressed = false
 	
-	
+	if global_settings_data["game_speed"] == 4:
+		game_speed_button_1.button_pressed = false
+		game_speed_button_2.button_pressed = false
+		game_speed_button_4.button_pressed = true
+		
+		
 	if global_settings_data["noise"] == true:
 		noise_button.button_pressed = true
 	
@@ -123,6 +153,8 @@ func update_settings_load():
 	if global_settings_data["card_popup"] == true:
 		card_popup_button.button_pressed = true
 		
+	if global_settings_data["advanced_chart_options"] == true:
+		chart_option_button.button_pressed = true
 		
 	master_volume_bar.value = global_settings_data["master_vol"]
 	sfx_volume_bar.value = global_settings_data["sfx_vol"]
@@ -197,10 +229,20 @@ func update_settings_save():
 	else:
 		global_settings_data["mouse_move"] = false
 	
-	if game_speed_button.button_pressed == true:
-		global_settings_data["game_speed"] = 2
-	else:
+	if game_speed_button_1.button_pressed == true:
 		global_settings_data["game_speed"] = 1
+		game_speed_button_2.button_pressed = false
+		game_speed_button_4.button_pressed = false
+		
+	elif game_speed_button_2.button_pressed == true:
+		global_settings_data["game_speed"] = 2
+		game_speed_button_1.button_pressed = false
+		game_speed_button_4.button_pressed = false
+		
+	elif game_speed_button_4.button_pressed == true:
+		global_settings_data["game_speed"] = 4
+		game_speed_button_1.button_pressed = false
+		game_speed_button_2.button_pressed = false
 	
 	if noise_button.button_pressed == true:
 		global_settings_data["noise"] = true
@@ -227,7 +269,15 @@ func update_settings_save():
 	else:
 		global_settings_data["card_popup"] = false
 	
+	if chart_option_button.button_pressed == true:
+		global_settings_data["advanced_chart_options"] = true
+	else:
+		global_settings_data["advanced_chart_options"] = false
 	
+	if desaturate_button.button_pressed == true:
+		global_settings_data["desaturate"] = false
+	else:
+		global_settings_data["desaturate"] = true
 	
 	global_settings_data["master_vol"] = master_volume_bar.value
 	global_settings_data["sfx_vol"] = sfx_volume_bar.value
@@ -303,6 +353,10 @@ func _on_noise_button_pressed():
 	update_settings_save()
 
 
+func _on_desaturate_button_pressed():
+	update_settings_save()
+
+
 func _on_big_tooltip_button_pressed():
 	update_settings_save()
 
@@ -343,24 +397,41 @@ func _on_mouse_button_pressed():
 func _on_game_speed_button_pressed():
 	update_settings_save()
 
-func _on_lang_eng_button_pressed():
-	if TranslationServer.get_locale() != "en":
-		TranslationServer.set_locale("en")
-		Events.change_scene.emit("res://start_screen.tscn")
 
 
-func _on_lang_kor_button_pressed():
-	if TranslationServer.get_locale() != "ko":
-		TranslationServer.set_locale("ko")
-		Events.change_scene.emit("res://start_screen.tscn")
+func _on_chart_option_button_pressed():
+	update_settings_save()
 
 
-func _on_lang_jpn_button_pressed():
-	Events.change_scene.emit("res://start_screen.tscn")
+func _on_game_speed_button_1_pressed():
+	if game_speed_button_2.button_pressed == false and game_speed_button_4.button_pressed == false:
+		game_speed_button_1.button_pressed = true
+	else:
+		game_speed_button_2.button_pressed = false
+		game_speed_button_4.button_pressed = false
+	
+	update_settings_save()
+
+func _on_game_speed_button_2_pressed():
+	if game_speed_button_1.button_pressed == false and game_speed_button_4.button_pressed == false:
+		game_speed_button_2.button_pressed = true
+	else:
+		game_speed_button_1.button_pressed = false
+		game_speed_button_4.button_pressed = false
+
+	update_settings_save()
+	
+func _on_game_speed_button_4_pressed():
+	if game_speed_button_1.button_pressed == false and game_speed_button_4.button_pressed == false:
+		game_speed_button_4.button_pressed = true
+	else:
+		game_speed_button_2.button_pressed = false
+		game_speed_button_1.button_pressed = false
+	
+	update_settings_save()
 
 
-func _on_lang_chn_button_pressed():
-	Events.change_scene.emit("res://start_screen.tscn")
+
 
 
 @onready var tooltip = $Tooltip
@@ -434,6 +505,8 @@ func strip_bbcode(text: String) -> String:
 
 func show_tooltip(desc: String, newposition: Vector2):
 	tooltip.global_position = newposition
+	tooltip.global_position.x += 1.5
+	tooltip.global_position.y += 10
 	
 	tooltip_desc.text = desc
 	
@@ -532,12 +605,53 @@ func _on_big_tooltip_button_mouse_exited():
 
 
 
-func _on_game_speed_button_mouse_entered():
-	show_tooltip(tr("WHEN ENABLED, THE GAME WILL RUN IN 2X SPEED."), game_speed_button.global_position)
+func _on_game_speed_button_1_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, THE GAME WILL RUN IN NORMAL SPEED."), game_speed_button_1.global_position)
 
 
-func _on_game_speed_button_mouse_exited():
+func _on_game_speed_button_1_mouse_exited():
+	tooltip.visible = false
+
+
+func _on_game_speed_button_2_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, THE GAME WILL RUN IN 2X SPEED."), game_speed_button_2.global_position)
+
+
+func _on_game_speed_button_2_mouse_exited():
+	tooltip.visible = false
+
+
+func _on_game_speed_button_4_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, THE GAME WILL RUN IN 4X SPEED."), game_speed_button_4.global_position)
+
+
+func _on_game_speed_button_4_mouse_exited():
 	tooltip.visible = false
 
 
 
+
+func _on_chart_option_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, ADVANCED OPTIONS WILL BE DISPLAYED IN CHART"), chart_option_button.global_position)
+
+
+func _on_chart_option_button_mouse_exited():
+	tooltip.visible = false
+
+
+
+
+
+
+
+
+
+
+
+
+func _on_desaturate_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, COLORS WILL BE MORE SATURATED"), desaturate_button.global_position)
+
+
+func _on_desaturate_button_mouse_exited():
+	tooltip.visible = false

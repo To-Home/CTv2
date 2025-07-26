@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bt82hyx2pqgek"]
+[gd_scene load_steps=36 format=3 uid="uid://bt82hyx2pqgek"]
 
 [ext_resource type="Texture2D" uid="uid://bg6d5kppl81a5" path="res://Graphics/UI/remakeperkicons/perkbutton1.png" id="1_aa580"]
 [ext_resource type="Script" path="res://MySkills/my_passive_0.gd" id="2_fw42l"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="3_uis4f"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
 [ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
-[ext_resource type="Theme" uid="uid://ctomopjkqcv36" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="11_vy117"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="12_71pna"]
 [ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="13_fyhut"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="16_4swq6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwk0w"]
 texture = ExtResource("1_aa580")
@@ -152,6 +153,27 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
+
+[sub_resource type="Gradient" id="Gradient_wka6q"]
+offsets = PackedFloat32Array(0.524444, 1)
+colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lc0fh"]
+gradient = SubResource("Gradient_wka6q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ncryk"]
+particle_flag_disable_z = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 60.0
+angular_velocity_max = 100.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+angle_min = -30.0
+angle_max = 30.0
+scale_min = 40.0
+scale_max = 40.0
+color_ramp = SubResource("GradientTexture1D_lc0fh")
 
 [node name="MyPassive0" type="Button"]
 self_modulate = Color(0.517647, 0.0901961, 0, 0)
@@ -465,6 +487,76 @@ text = "X2 LEVERAGE ON SELL."
 [node name="traitsfx" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_fyhut")
 volume_db = -4.0
+bus = &"sfx"
+
+[node name="EffectUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="EffectUI"]
+visible = false
+layout_mode = 0
+offset_left = -141.0
+offset_top = -80.0
+offset_right = 91.0
+offset_bottom = -40.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.258824)
+
+[node name="Control" type="Control" parent="EffectUI"]
+visible = false
+modulate = Color(0, 0, 0, 0.52549)
+anchors_preset = 0
+offset_left = -33.0
+offset_top = -73.0
+offset_right = 7.0
+offset_bottom = -33.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="EffectUI/Control" instance=ExtResource("16_4swq6")]
+layout_mode = 0
+offset_right = 67.0
+offset_bottom = 30.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="EffectUI"]
+position = Vector2(-25, -47)
+emitting = false
+amount = 2
+process_material = SubResource("ParticleProcessMaterial_ncryk")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+
+[node name="EffectText" type="RichTextLabel" parent="EffectUI"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+offset_left = -142.0
+offset_top = -93.0
+offset_right = 90.0
+offset_bottom = -43.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.847059)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center][color=green]+5%"
+
+[node name="EffectTextVbox" type="VBoxContainer" parent="EffectUI"]
+z_index = 2
+layout_mode = 0
+offset_left = -142.0
+offset_top = -93.0
+offset_right = 90.0
+offset_bottom = -93.0
+mouse_filter = 2
+theme_override_constants/separation = 0
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

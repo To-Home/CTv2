@@ -120,7 +120,11 @@ func _ready():
 		progress_bar.value = 1
 	elif (mainscreen.today_rework_day+4)%5 == 0:
 		progress_bar.value = 0
-
+	
+	
+	GodotLogger.info("DAILY REPORT LOADED", self)
+	
+	
 @onready var week_done_message = $Report/DayProgressUI/WeekDoneMessage
 
 	
@@ -129,7 +133,7 @@ func aftermath():
 	
 	
 			
-	mainscreen.tokens += totalt + base_daily
+	mainscreen.tokens += totalt + mainscreen.max_token_interest
 	
 	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0:
 		mainscreen.today_rework_day += 1
@@ -213,9 +217,10 @@ func aftermath():
 	
 	
 	
-	if (mainscreen.today_rework_day-1)%5 == 0:
-		if debt_days.has(str(mainscreen.today_rework_day)) == true :
-			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day)]
+	
+	if (mainscreen.today_rework_day - 1)%5 == 0:
+		if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
+			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)]
 		else:
 			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 	
@@ -249,12 +254,12 @@ func progressbar_tween():
 #FRIDAY ON 4, 9, 14
 var debt_days : Dictionary = {
 	"0" : 1200,
-	"6" : 1800,
-	"11" : 2500,
-	"16" : 4000,
-	"21" : 10000,
-	"26" : 50000,
-	"31" : 120000,
+	"5" : 1800,
+	"10" : 2500,
+	"15" : 4000,
+	"20" : 10000,
+	"25" : 50000,
+	"30" : 120000,
 	"36" : 300000,
 	"41" : 1000000,
 	"46" : 5000000,
@@ -271,3 +276,7 @@ var debt_days : Dictionary = {
 	"101" : 999999999,
 	"106" : 9999999999,
 }
+
+
+func _on_tree_exiting():
+	GodotLogger.info("DAILY REPORT EXITED ", self)

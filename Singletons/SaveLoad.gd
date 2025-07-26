@@ -91,7 +91,7 @@ class_name SaveLoader
 
 #SHOP RELATED
 @export var bought_array: Array[int]
-@export var has_won : bool
+
 
 #STATS RELATED
 
@@ -340,7 +340,7 @@ class_name SaveLoader
 @export var all_passive_indexes : Array
 @export var passive_slot : int
 @export var passive_data : Dictionary
-@export var prev_event_index : int
+@export var prev_event_index : Array
 
 #PERK AND PILL
 
@@ -400,3 +400,18 @@ class_name SaveLoader
 @export var base_skill_repeat_count : int
 
 @export var sell_enabled : int
+
+@export var opening_price : float
+@export var week_start_price : float
+@export var shorts_spawned_count : int
+
+@export var add_count : int
+
+
+
+
+### ARCHIVE RELATED
+@export var game_over_triggered : bool
+@export var has_won : bool
+@export var is_archived : bool
+@export var archive_id : int

@@ -706,7 +706,8 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.modify_cost_text)
 		highlight_node(mainscreen.all_skills_box)
 		
-		set_arrow_pos(Vector2(808,550))
+		arrow.visible = false
+		#set_arrow_pos(Vector2(808,550))
 		
 		resize_tuto_text()
 		
@@ -1046,7 +1047,7 @@ func trigger_next_tutorial():
 		arrow_texture.rotation_degrees = 90
 		arrow.visible = false
 		
-		tween_position(Vector2(70,345))
+		tween_position(Vector2(70,400))
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""

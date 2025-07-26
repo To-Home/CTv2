@@ -64,7 +64,8 @@ func save_game():
 	save_data.month = main_screen.today_month
 	
 	save_data.today_rework_day = main_screen.today_rework_day
-	save_data.victory_day = main_screen.victory_day
+	#save_data.victory_day = main_screen.victory_day
+	save_data.victory_day = 0
 	save_data.today_rework_week = main_screen.today_rework_week
 	save_data.today_hour = main_screen.today_hour
 	save_data.today_minute = main_screen.today_minute
@@ -137,7 +138,7 @@ func save_game():
 	#SHOP RELATED
 	
 	save_data.bought_array = main_screen.bought_array
-	save_data.has_won = main_screen.has_won
+	
 	
 	#EVENTS RELATED
 	
@@ -385,7 +386,7 @@ func save_game():
 			
 			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
 			
-			if main_screen.end_day_shop.slot_p_1_button.disabled == true: 
+			if main_screen.end_day_shop.buy_perk_button.disabled == true: 
 				save_data.card_already_selected = true
 			else:
 				save_data.card_already_selected = false
@@ -561,7 +562,20 @@ func save_game():
 	
 	save_data.base_skill_repeat_count = main_screen.base_skill_repeat_count
 	save_data.sell_enabled = main_screen.sell_enabled
-		
+	
+	
+	save_data.opening_price = main_screen.opening_price
+	save_data.week_start_price = main_screen.week_start_price
+	save_data.shorts_spawned_count = main_screen.shorts_spawned_count
+	save_data.add_count = main_screen.add_count
+	
+	
+	#ARCHIVE
+	save_data.has_won = main_screen.has_won
+	save_data.game_over_triggered = main_screen.game_over_triggered
+	save_data.is_archived = main_screen.is_archived
+	save_data.archive_id = main_screen.archive_id
+	
 	actual_save(save_data)
 
 #	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
@@ -572,10 +586,7 @@ func save_game():
 
 
 func actual_save(data : SaveLoader):
-	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
-		DirAccess.make_dir_absolute("user://save" + str(current_save_num))
 	
-	var save_file = FileAccess.open("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save", FileAccess.WRITE)	
 	
 	var testsavedata = {
 		"tutorial_enabled": data.tutorial_enabled,
@@ -651,7 +662,7 @@ func actual_save(data : SaveLoader):
 		"new_year_event": data.new_year_event,
 
 		"bought_array": data.bought_array,
-		"has_won": data.has_won,
+		
 
 		"game_count": data.game_count,
 		"trade_count": data.trade_count,
@@ -883,16 +894,51 @@ func actual_save(data : SaveLoader):
 		"base_skill_repeat_count": data.base_skill_repeat_count,
 		"sell_enabled": data.sell_enabled,
 		
-	  
+		"opening_price": data.opening_price,
+		"week_start_price": data.week_start_price,
+		"shorts_spawned_count": data.shorts_spawned_count,
+		"add_count": data.add_count,
+		
+		
+		"has_won": data.has_won,
+		"game_over_triggered": data.game_over_triggered,
+		"is_archived": data.is_archived,
+		"archive_id": data.archive_id
 	}
 	
-	var jsonstring = JSON.stringify(testsavedata)
 	
-	save_file.store_line(jsonstring)
+	if main_screen.is_archived == false:
+		if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
+			DirAccess.make_dir_absolute("user://save" + str(current_save_num))
+		
+		var save_file = FileAccess.open("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save", FileAccess.WRITE)	
+		
+		
+		
+		var jsonstring = JSON.stringify(testsavedata)
+		
+		save_file.store_line(jsonstring)
 
-	save_file.close()
+		save_file.close()
 	
-func load_game():
+	else:
+		if DirAccess.dir_exists_absolute("user://archive") == false:
+			DirAccess.make_dir_absolute("user://archive")
+			
+		DirAccess.make_dir_absolute("user://archive/" + str(main_screen.archive_id))
+		
+		var save_file = FileAccess.open("user://archive/" + str(main_screen.archive_id) + "/archive.save", FileAccess.WRITE)	
+		
+		
+		
+		var jsonstring = JSON.stringify(testsavedata)
+		
+		save_file.store_line(jsonstring)
+
+		save_file.close()
+		
+	
+func load_game(loading_archive_numb : int = SaveNum.archive_id):
 #	if FileAccess.file_exists("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres"):
 #		var save_data : SaveLoader = SafeResourceLoader.load("user://save" + str(current_save_num) + "/savegame" + str(current_save_num) + ".tres") as SaveLoader
 #
@@ -900,14 +946,19 @@ func load_game():
 #		if save_data == null:
 #			print("error - no save but trying to load")
 #
-		
+	SaveNum.archive_id = 0
+	
 	var parsed_save
 	
-	
+	var savefile
 		
-	if FileAccess.file_exists("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save"):
+	if FileAccess.file_exists("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save") or FileAccess.file_exists("user://archive/" + str(loading_archive_numb) + "/archive.save"):
 		
-		var savefile = FileAccess.open("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save", FileAccess.READ)
+		if loading_archive_numb == 0:
+			savefile = FileAccess.open("user://save" + str(current_save_num) + "/savejson" + str(current_save_num) + ".save", FileAccess.READ)
+		
+		else:
+			savefile = FileAccess.open("user://archive/" + str(loading_archive_numb) + "/archive.save", FileAccess.READ)
 		
 		parsed_save = JSON.parse_string(savefile.get_as_text())
 		
@@ -924,6 +975,13 @@ func load_game():
 			
 		main_screen.tutorial_enabled = parsed_save["tutorial_enabled"]
 		main_screen.difficulty = parsed_save["difficulty"]
+		
+		if parsed_save["is_archived"] == true:
+			main_screen.is_archived = parsed_save["is_archived"]
+			main_screen.has_won = parsed_save["has_won"]
+			main_screen.game_over_triggered = parsed_save["game_over_triggered"]
+			main_screen.archive_id = parsed_save["archive_id"]
+			
 
 		#BALANCE RELATED
 		if parsed_save["balance"] != null:
@@ -988,7 +1046,7 @@ func load_game():
 			main_screen.today_month = parsed_save["month"]	
 
 		main_screen.today_rework_day = parsed_save["today_rework_day"]
-		main_screen.victory_day = parsed_save["victory_day"]
+		#main_screen.victory_day = parsed_save["victory_day"]
 		main_screen.today_rework_week = parsed_save["today_rework_week"]
 		main_screen.today_hour = parsed_save["today_hour"]
 		main_screen.today_minute = parsed_save["today_minute"]
@@ -1042,8 +1100,15 @@ func load_game():
 
 				main_screen.new_stock.gen_finished = true
 				
-				var stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
-		
+				
+				var stocksavefile
+				
+				if parsed_save["is_archived"] == false:
+					stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+				else:
+					stocksavefile = FileAccess.open("user://archive/" + str(parsed_save["archive_id"]) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+				
+				
 				var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
 				stocksavefile.close()
 				var temp_new_stock_save = SaveStockData.new()
@@ -1095,7 +1160,7 @@ func load_game():
 		#SHOP RELATED
 
 		#main_screen.bought_array = parsed_save["bought_array"]
-		main_screen.has_won = parsed_save["has_won"]
+		
 
 		#EVENTS RELATED
 		main_screen.last_mail_month = parsed_save["last_mail_month"]
@@ -1505,11 +1570,20 @@ func load_game():
 		main_screen.sell_enabled = parsed_save["sell_enabled"]
 		
 		
+		if parsed_save.has("opening_price"):
+			main_screen.opening_price = parsed_save["opening_price"]
+			main_screen.week_start_price = parsed_save["week_start_price"]
+			main_screen.shorts_spawned_count = parsed_save["shorts_spawned_count"]
+			main_screen.add_count = parsed_save["add_count"]
+		
 		if parsed_save["shop_loaded"] == true:
 			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(parsed_save["card_upgrade_cost"]) + " TOKENS"
 			main_screen.end_day_shop.card_remove_cost_text.text = "[center]" + str(parsed_save["card_removal_cost"]) + " TOKENS"
 			main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
-
+		
+		
+		
+		
 		main_screen.stock_list.visible = true
 		
 		actual_load()

@@ -12,6 +12,9 @@ var stack : float = 1
 
 var alt_stack : float = 0
 
+#RESETS ON 'RESET_ALL_FLAGS' CALL
+var temp_stacks : float = 0
+
 var sellprice
 
 var applied_nodes : Array
@@ -154,7 +157,9 @@ func strip_bbcode(text: String) -> String:
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
 	return re.sub(text, "", true)
 	
-	
+
+var tooltip_on_up = false
+
 func _on_mouse_entered():
 	if self.scale == Vector2(1,1):
 		var tween = self.create_tween()
@@ -173,16 +178,25 @@ func _on_mouse_entered():
 			tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(myindex)]["name"]))
 			
 
-
+			
+			
 			var c = Callable(PassiveDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
 			tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 			
-			desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
-			passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
-			passive_tooltip.global_position.y = self.global_position.y 
-			passive_tooltip.global_position.x = self.global_position.x - (passive_tooltip.size.x * passive_tooltip.scale.x)
-	
+			if myindex > 10000:
+				desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+				passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
+				passive_tooltip.global_position.y = self.global_position.y - ((passive_tooltip.size.y * passive_tooltip.scale.y) + 5)
+				passive_tooltip.global_position.x = self.global_position.x + 20 - ((passive_tooltip.size.x * passive_tooltip.scale.x)/2)
+
+			else:
+					
+				desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+				passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
+				passive_tooltip.global_position.y = self.global_position.y 
+				passive_tooltip.global_position.x = self.global_position.x - (passive_tooltip.size.x * passive_tooltip.scale.x)
+		
 		
 
 func _on_mouse_exited():
@@ -275,4 +289,77 @@ func _on_sell_button_pressed():
 	if myindex != null:
 		mainscreen.remove_passive(self)
 		skill_shine.visible = false
-	
+
+
+
+
+
+
+@onready var effect_ui = $EffectUI
+@onready var effect_text_vbox = $EffectUI/EffectTextVbox
+
+@onready var effect_text = $EffectUI/EffectText
+
+#var effect_tween 
+func show_effect(text_color: Color, displayed_text: String):
+	if mainscreen.card_popup == true:
+#		if effect_tween == null:
+#			effect_tween = self.create_tween()
+#		else:
+#			effect_tween.stop()
+
+		#var target = effect_text
+		
+		var target = effect_text.duplicate()
+		effect_text_vbox.add_child(target)
+		
+#		target.tween_self(text_color, displa)
+#
+#		var effect_tween = target.create_tween()
+#		effect_tween.set_trans(Tween.TRANS_EXPO)
+		
+		target.modulate = Color(1,1,1,0)
+		target.modulate = Color(1,1,1,1)
+		
+		target.add_theme_color_override("default_color", text_color)
+		target.text = "[center]" + displayed_text
+		
+		target.custom_minimum_size.y = target.get_content_height()# + 2
+		target.size.y = target.custom_minimum_size.y
+		
+		var move_dist = 0
+		
+		var ind = 0
+		
+		for x in effect_text_vbox.get_child_count():
+			move_dist += effect_text_vbox.get_child(ind).size.y + 6
+			ind += 1
+			
+		effect_text_vbox.size.y = 0
+		effect_text_vbox.global_position.y = self.global_position.y - (move_dist)
+		
+#		effect_tween.tween_property(target, "modulate:a", 0, 3*Engine.time_scale).set_trans(Tween.TRANS_CIRC)
+#		effect_tween.play()
+#
+#		await effect_tween.finished
+#
+#		if target != effect_text:
+#			target.queue_free()
+		await get_tree().create_timer(3*Engine.time_scale).timeout
+		
+		target.queue_free()
+		
+		move_dist = 0
+		
+		ind = 0
+		
+		await get_tree().create_timer(0.05).timeout
+		
+		for x in effect_text_vbox.get_child_count():
+			move_dist += effect_text_vbox.get_child(ind).size.y + 6
+			ind += 1
+			
+		effect_text_vbox.size.y = 0
+
+		effect_text_vbox.global_position.y = self.global_position.y - (move_dist)
+		

@@ -606,7 +606,7 @@ var norm_items : Dictionary = {
 	
 	"1000" : {
 		"name" : tr("NULL"),
-		"thumbnail" : load("res://Graphics/UI/skills/insider1.png"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/null2.png"),
 		"desc" : "placeholder, when not enough cards in deck",
 		"price" : 1,
 		"sellprice" : 100,
@@ -1667,7 +1667,8 @@ func setup_desc_100(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_100(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1704,7 +1705,8 @@ func setup_desc_101(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_101(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -1739,7 +1741,8 @@ func setup_desc_102(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_102(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1774,7 +1777,8 @@ func setup_desc_103(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_103(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 	
@@ -1813,7 +1817,8 @@ func setup_desc_104(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_104(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1845,7 +1850,8 @@ func setup_desc_105(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_105(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1883,7 +1889,8 @@ func setup_desc_106(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_106(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1921,7 +1928,8 @@ func setup_desc_107(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_107(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1960,7 +1968,8 @@ func setup_desc_108(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_108(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -1997,7 +2006,8 @@ func setup_desc_109(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_109(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2031,7 +2041,8 @@ func setup_desc_110(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_110(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2065,7 +2076,8 @@ func setup_desc_111(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_111(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2099,7 +2111,8 @@ func setup_desc_112(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_112(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2133,7 +2146,8 @@ func setup_desc_113(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_113(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2168,7 +2182,8 @@ func setup_desc_114(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_114(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2201,7 +2216,8 @@ func setup_desc_115(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_115(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 			
@@ -2234,7 +2250,8 @@ func setup_desc_116(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_116(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2268,7 +2285,8 @@ func setup_desc_117(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_117(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 
@@ -2301,7 +2319,8 @@ func setup_desc_118(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_118(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1		
 			
@@ -2334,7 +2353,8 @@ func setup_desc_119(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 	
 func on_visible_trigger_119(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1			
 		
@@ -2373,7 +2393,8 @@ func setup_desc_121(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 
 func on_visible_trigger_121(mainscreen:main, mybutton:MySkillButton):
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 			
 
@@ -2420,7 +2441,8 @@ func on_visible_trigger_1000(mainscreen:main, mybutton:MySkillButton):
 	
 	mybutton.remove_queued = true
 	
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -2468,7 +2490,8 @@ func setup_desc_1001(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_1001(mainscreen:main, mybutton:MySkillButton):
 	
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -2504,7 +2527,8 @@ func setup_desc_1002(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1002(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -2539,7 +2563,8 @@ func setup_desc_1003(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1003(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -2587,11 +2612,12 @@ func on_visible_trigger_1004(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 			mybutton.remove_queued = true
 		
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -2652,7 +2678,8 @@ func setup_desc_1005(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1005(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -2716,7 +2743,7 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 #			if mainscreen.queued_skills.get_child(index-1).id.has(4) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 #				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 #					mainscreen.removed_card.emit()
-#					mainscreen.play_stop_audio.play()
+#					#mainscreen.play_stop_audio.play()
 #
 #				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 #				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
@@ -2727,7 +2754,7 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 #			if mainscreen.queued_skills.get_child(index+1).id.has(4) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 #				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 #					mainscreen.removed_card.emit()
-#					mainscreen.play_stop_audio.play()
+#					#mainscreen.play_stop_audio.play()
 #
 #				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 #				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
@@ -2740,7 +2767,7 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 				var target = mainscreen.queued_skills.get_child(n)
 				if target.id.has(4) and target.remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 					target.remove_queued = true
 					mainscreen.full_deck.erase(str(target.mydictkey))
 				
@@ -2750,7 +2777,8 @@ func on_visible_trigger_1006(mainscreen:main, mybutton:MySkillButton):
 			n += 1
 		
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -2760,9 +2788,10 @@ func active_item_1007(mainscreen:main, mybutton = null):
 		var index = mybutton.get_index()
 		var tempstack:float = 0.0
 		
-		if mainscreen.queued_skills.get_child(index-1).id.has(3) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
-			mainscreen.queued_skills.get_child(index-1).deactivate = true
-			tempstack += 1
+		if index != 0:
+			if mainscreen.queued_skills.get_child(index-1).id.has(3) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+				mainscreen.queued_skills.get_child(index-1).deactivate = true
+				tempstack += 1
 		
 		if mainscreen.queued_skills.get_child_count() > index+1:
 			if mainscreen.queued_skills.get_child(index+1).id.has(3) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
@@ -2784,9 +2813,10 @@ func active_item_1007(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_1007(mainscreen:main, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+xxx% PRICE.\n\nIF ADJACENT TO A BIRD, DELETE IT.\nFOR EVERY 5 CARDS DELETED, EFFECT INCREASES BY +10%")
+	var desc = tr("UNCOMMON\n\n+xxx% PRICE.\n\nIF ADJACENT TO A BIRD, DELETE IT.\nFOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%")
 	if mybutton != null:
-		var finvol = floori(mybutton.stack / 5) * 10
+		var finvol : float = floori(mybutton.stack / 5) * 10
+		
 		finvol = (finvol/100 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if finvol < 0:
 			desc = desc.replace("+xxx", str(finvol*100))
@@ -2801,6 +2831,7 @@ func setup_desc_1007(mainscreen:main, mybutton = null) -> String:
 			
 	return mainscreen.format_text(desc)
 	
+	
 func on_visible_trigger_1007(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		var index = mybutton.get_index()
@@ -2809,7 +2840,7 @@ func on_visible_trigger_1007(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index-1).id.has(3) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 				mybutton.stack += 1
@@ -2819,13 +2850,14 @@ func on_visible_trigger_1007(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index+1).id.has(3) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				mybutton.stack += 1
 				
 				
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -2876,12 +2908,12 @@ func on_visible_trigger_1008(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index-1).id.has(1) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 				if mybutton.remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mybutton.remove_queued = true
 				mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			
@@ -2889,21 +2921,22 @@ func on_visible_trigger_1008(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index+1).id.has(1) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				
 				
 				if mybutton.remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 					
 				mybutton.remove_queued = true
 				mainscreen.full_deck.erase(str(mybutton.mydictkey))
 				
 			
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -2998,7 +3031,7 @@ func on_visible_trigger_1009(mainscreen:main, mybutton:MySkillButton):
 					mainscreen.queued_skills.get_child(index+1).mydictkey = str(randomnewkey)
 					
 				mainscreen.queued_skills.get_child(index+1).setup_button()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 		
 		
 		if index != 0:
@@ -3024,9 +3057,10 @@ func on_visible_trigger_1009(mainscreen:main, mybutton:MySkillButton):
 					mainscreen.queued_skills.get_child(index-1).mydictkey = str(randomnewkey)
 					
 				mainscreen.queued_skills.get_child(index-1).setup_button()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3086,11 +3120,12 @@ func on_visible_trigger_1010(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
 			mybutton.remove_queued = true
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3101,6 +3136,7 @@ func on_visible_trigger_1010(mainscreen:main, mybutton:MySkillButton):
 func setup_on_draw_1011(mainscreen:main, mybutton: MySkillButton = null):
 	mybutton.temp_stack = randf_range(0.01, 0.10)
 	mybutton.temp_stack = snappedf(mybutton.temp_stack, 0.01)
+	mybutton.stack = mybutton.temp_stack * 100
 	
 func active_item_1011(mainscreen:main, mybutton = null):
 	
@@ -3137,7 +3173,8 @@ func setup_desc_1011(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1011(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3183,7 +3220,8 @@ func setup_desc_1012(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_1012(mainscreen:main, mybutton:MySkillButton):
 	
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1	
 	
@@ -3225,7 +3263,8 @@ func setup_desc_1013(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1013(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3270,10 +3309,10 @@ func setup_desc_1014(mainscreen:main, mybutton = null) -> String:
 		
 		if vol < 0:
 			desc = desc.replace("+3", str(vol*100))
-			desc = desc.replace("+7", str(vol*100))
+			desc = desc.replace("+7", str(vol2*100))
 		else:
 			desc = desc.replace("3", str(vol*100))
-			desc = desc.replace("7", str(vol*100))
+			desc = desc.replace("7", str(vol2*100))
 
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -3282,7 +3321,8 @@ func setup_desc_1014(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1014(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3362,7 +3402,8 @@ func setup_desc_1015(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1015(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3465,7 +3506,7 @@ func on_visible_trigger_1016(mainscreen:main, mybutton:MySkillButton):
 				mainscreen.queued_skills.get_child(index+1).price_modifier_add = 0
 				
 				mainscreen.queued_skills.get_child(index+1).setup_button()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 		
 		if index != 0:
 			if mainscreen.queued_skills.get_child(index-1).id.has(4):
@@ -3493,9 +3534,10 @@ func on_visible_trigger_1016(mainscreen:main, mybutton:MySkillButton):
 				mainscreen.queued_skills.get_child(index-1).price_modifier_add = 0
 				
 				mainscreen.queued_skills.get_child(index-1).setup_button()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3559,7 +3601,8 @@ func setup_desc_1017(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1017(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3599,7 +3642,8 @@ func setup_desc_1018(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_1018(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3643,11 +3687,12 @@ func on_visible_trigger_1019(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 			mybutton.remove_queued = true
 		
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3706,7 +3751,8 @@ func on_visible_trigger_1020(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		mybutton.stack += 1
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3755,7 +3801,7 @@ func on_visible_trigger_1021(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 			mybutton.remove_queued = true
 		
 		
@@ -3765,7 +3811,8 @@ func on_visible_trigger_1021(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.queued_skills.get_child(index+1).remaining_repeat_count += 2
 
 				
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -3839,7 +3886,8 @@ func on_visible_trigger_1022(mainscreen:main, mybutton:MySkillButton):
 			mybutton.myindex = 2022
 			mybutton.setup_button(false, true)
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3884,7 +3932,8 @@ func setup_desc_2001(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_2001(mainscreen:main, mybutton:MySkillButton):
 
 	
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3919,7 +3968,8 @@ func setup_desc_2002(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2002(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -3971,12 +4021,12 @@ func on_visible_trigger_2003(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index-1).id.has(0) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 				if mybutton.remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mybutton.remove_queued = true
 				mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			
@@ -3984,21 +4034,22 @@ func on_visible_trigger_2003(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index+1).id.has(0) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				
 				
 				if mybutton.remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 					
 				mybutton.remove_queued = true
 				mainscreen.full_deck.erase(str(mybutton.mydictkey))
 				
 			
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4043,12 +4094,13 @@ func on_visible_trigger_2004(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
 			mybutton.remove_queued = true
 
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1	
 
@@ -4110,7 +4162,8 @@ func setup_desc_2005(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2005(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4148,7 +4201,8 @@ func setup_desc_2006(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2006(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4210,10 +4264,16 @@ func on_visible_trigger_2007(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		mainscreen.tokens += 1
 	
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
+
+
+func setup_on_draw_2008(mainscreen:main, mybutton: MySkillButton = null):
+	if mybutton.stack > 0:
+		mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/newnorm_green.png")
 
 func active_item_2008(mainscreen:main, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
@@ -4254,8 +4314,12 @@ func setup_desc_2008(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_2008(mainscreen:main, mybutton:MySkillButton):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		mybutton.stack += 1
-	
-	mybutton.scale *= 1.1
+		if mybutton.stack > 0:
+			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/newnorm_green.png")
+			
+			
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4344,8 +4408,8 @@ func on_visible_trigger_2009(mainscreen:main, mybutton:MySkillButton):
 			}
 		
 			
-			if target.skill_thumbnail.texture != mybutton.skill_thumbnail.texture:
-				mainscreen.play_stop_audio.play()
+			#if target.skill_thumbnail.texture != mybutton.skill_thumbnail.texture:
+				#mainscreen.play_stop_audio.play()
 			
 			target.mydictkey = str(randomnewkey)
 			
@@ -4353,7 +4417,8 @@ func on_visible_trigger_2009(mainscreen:main, mybutton:MySkillButton):
 			target.remove_queued = false
 		
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4362,15 +4427,19 @@ func on_visible_trigger_2009(mainscreen:main, mybutton:MySkillButton):
 	
 
 func active_item_2010(mainscreen:main, mybutton = null):
+	print("LOG: RESET CARD PRE-TRIGGER")
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		
-		var vol = ((100/mainscreen.current_price)-1)
+		var vol : float = ((100/mainscreen.current_price)-1)
 		mainscreen.new_stock.base_volatility = vol
-
+		print("LOG: RESET CARD VOL ", vol)
 		mainscreen.last_used_skill = mybutton.myindex
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
 
 	else:
+		print("LOG: RESET CARD REMOVE QUEUED ", mybutton.remove_queued)
+		print("LOG: RESET CARD deactivate ", mybutton.deactivate)
+		print("LOG: RESET CARD long_deactivate ", mybutton.long_deactivate)
 		mainscreen.new_stock.base_volatility = 0
 		mainscreen.last_used_skill = mybutton.myindex
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
@@ -4390,7 +4459,8 @@ func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2010(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -4398,7 +4468,7 @@ func on_visible_trigger_2010(mainscreen:main, mybutton:MySkillButton):
 	mainscreen.full_deck.erase(str(mybutton.mydictkey))
 	if mybutton.remove_queued == false:
 		mainscreen.removed_card.emit()
-		mainscreen.play_stop_audio.play()
+		#mainscreen.play_stop_audio.play()
 		
 	mybutton.remove_queued = true
 	
@@ -4407,7 +4477,7 @@ func on_visible_trigger_2010(mainscreen:main, mybutton:MySkillButton):
 func setup_on_draw_2011(mainscreen:main, mybutton: MySkillButton = null):
 	mybutton.temp_stack = randf_range(-0.00, -0.10)
 	mybutton.temp_stack = snappedf(mybutton.temp_stack, 0.01)
-	
+	mybutton.stack = mybutton.temp_stack * 100
 	
 func active_item_2011(mainscreen:main, mybutton = null):
 	
@@ -4443,7 +4513,8 @@ func setup_desc_2011(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2011(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -4489,7 +4560,8 @@ func setup_desc_2012(mainscreen:main, mybutton = null) -> String:
 func on_visible_trigger_2012(mainscreen:main, mybutton:MySkillButton):
 	
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1	
 	
@@ -4536,7 +4608,8 @@ func setup_desc_2013(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2013(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4596,7 +4669,7 @@ func on_visible_trigger_2014(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index-1).id.has(8) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 
@@ -4604,7 +4677,7 @@ func on_visible_trigger_2014(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index+1).id.has(8) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				
@@ -4612,7 +4685,8 @@ func on_visible_trigger_2014(mainscreen:main, mybutton:MySkillButton):
 				
 			
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -4681,7 +4755,7 @@ func on_visible_trigger_2015(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index-1).id.has(1) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 				noadj = false
@@ -4691,7 +4765,7 @@ func on_visible_trigger_2015(mainscreen:main, mybutton:MySkillButton):
 			if mainscreen.queued_skills.get_child(index+1).id.has(1) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
-					mainscreen.play_stop_audio.play()
+					#mainscreen.play_stop_audio.play()
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				noadj = false
@@ -4701,11 +4775,12 @@ func on_visible_trigger_2015(mainscreen:main, mybutton:MySkillButton):
 			if mybutton.remove_queued == false:
 				mybutton.remove_queued = true
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
 			
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -4741,7 +4816,7 @@ func active_item_2016(mainscreen:main, mybutton = null):
 		
 		
 func setup_desc_2016(mainscreen:main, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nON EVERY TRIGGER, ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO THEIR EFFECTS.")
+	var desc = tr("UNCOMMON\n\n-7.5% PRICE.\n\nON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO THEIR EFFECTS.")
 	
 	if mybutton != null:
 		var n = 0
@@ -4771,7 +4846,8 @@ func on_visible_trigger_2016(mainscreen:main, mybutton:MySkillButton):
 					
 			n += 1
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4848,7 +4924,8 @@ func on_visible_trigger_2017(mainscreen:main, mybutton:MySkillButton):
 			}	
 			
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -4889,7 +4966,8 @@ func setup_desc_2018(mainscreen:main, mybutton = null) -> String:
 	
 func on_visible_trigger_2018(mainscreen:main, mybutton:MySkillButton):
 
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -4933,11 +5011,12 @@ func on_visible_trigger_2019(mainscreen:main, mybutton:MySkillButton):
 			mainscreen.full_deck.erase(str(mybutton.mydictkey))
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 			mybutton.remove_queued = true
 		
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 	
@@ -5009,12 +5088,13 @@ func on_visible_trigger_2020(mainscreen:main, mybutton:MySkillButton):
 			
 			if mybutton.remove_queued == false:
 				mainscreen.removed_card.emit()
-				mainscreen.play_stop_audio.play()
+				#mainscreen.play_stop_audio.play()
 				
 			mybutton.remove_queued = true
 
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1	
 
@@ -5061,22 +5141,27 @@ func on_visible_trigger_2021(mainscreen:main, mybutton:MySkillButton):
 			while mainscreen.full_deck.has(str(randomnewkey)):
 				randomnewkey = randi_range(1,10000)
 			
-			var new_stack = mainscreen.queued_skills.get_child(index-1).stack
+			#var new_stack = mainscreen.queued_skills.get_child(index-1).stack
 			
 	
+			var target_skill: MySkillButton = mainscreen.queued_skills.get_child(index-1)
 			
 			mainscreen.full_deck[str(randomnewkey)] = {
-				"index": mainscreen.queued_skills.get_child(index-1).myindex,
-				"stack": new_stack,
+				"index": target_skill.myindex,
+				"stack": target_skill.stack,
 				"tags": {},
-				"level": mainscreen.queued_skills.get_child(index-1).level,
+				"level": target_skill.level,
 			}
 			
 			mybutton.mydictkey = str(randomnewkey)
-			mybutton.myindex = mainscreen.queued_skills.get_child(index-1).myindex
+			mybutton.myindex = target_skill.myindex
+			mybutton.stack = target_skill.stack
+			mybutton.level = target_skill.level
+			
 			mybutton.setup_button()
 			
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 
@@ -5155,7 +5240,8 @@ func on_visible_trigger_2022(mainscreen:main, mybutton:MySkillButton):
 			mybutton.myindex = 1022
 			mybutton.setup_button(false, true)
 		
-	mybutton.scale *= 1.1
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
 	mybutton.has_triggered_for += 1
 

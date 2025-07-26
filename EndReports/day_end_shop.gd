@@ -11,40 +11,36 @@ var mainscreen : main :
 
 @onready var confirm_panel = $Shop/ConfirmNode/ConfirmPanel
 
-var nega_add_target: String = "":
+
+
+var nega_add_target: Array = []:
 	set(value):
 		nega_add_target = value
 		
-		if nega_add_target != "" and posi_add_target != "":
-			confirm_panel.modulate = Color(1, 1, 1, 1)
-			confirm_shine.visible = true
-			confirm_button.disabled = false
-			confirm_button.modulate = Color(1, 1, 1, 1)
-			#mainscreen.start_day_button.disabled = false
-		else:
-			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-			confirm_shine.visible = false
-			confirm_button.disabled = true
-			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		confirm_enabler()
 			#mainscreen.start_day_button.disabled = true
 
-var posi_add_target: String = "":
+var posi_add_target: Array = []:
 	set(value):
 		posi_add_target = value
+		confirm_enabler()
 		
-		if nega_add_target != "" and posi_add_target != "":
-			confirm_panel.modulate = Color(1, 1, 1, 1)
-			confirm_shine.visible = true
-			confirm_button.disabled = false
-			confirm_button.modulate = Color(1, 1, 1, 1)
-			#mainscreen.start_day_button.disabled = true
-		else:
-			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-			confirm_shine.visible = false
-			confirm_button.disabled = true
-			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			#mainscreen.start_day_button.disabled = true
 		
+func confirm_enabler():
+	if nega_add_target.size() == mainscreen.add_count and posi_add_target.size() == mainscreen.add_count:
+		confirm_panel.modulate = Color(1, 1, 1, 1)
+		confirm_shine.visible = true
+		confirm_button.disabled = false
+		confirm_button.modulate = Color(1, 1, 1, 1)
+		#mainscreen.start_day_button.disabled = true
+		
+	else:
+		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+		confirm_shine.visible = false
+		confirm_button.disabled = true
+		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		#mainscreen.start_day_button.disabled = true
+
 
 var upgrade_target: String
 
@@ -73,7 +69,9 @@ var upgrade_target: String
 @onready var slot_p_2_texture = $Shop/ShopSlots/PassiveSlot2/SlotP2Texture
 @onready var slot_p_3_texture = $Shop/ShopSlots/PassiveSlot3/SlotP3Texture
 
-@onready var slot_event_texture = $Shop/WeeklyEvent/NewEventSlot/SlotEventTexture
+@onready var slot_event_texture = $Shop/WeeklyEvent/NewEventSlot/EventTextureSlot/SlotEventTexture
+@onready var slot_event_roll_texture_1 = $Shop/WeeklyEvent/NewEventSlot/EventTextureSlot/SlotEventRollTexture1
+@onready var slot_event_roll_texture_2 = $Shop/WeeklyEvent/NewEventSlot/EventTextureSlot/SlotEventRollTexture2
 
 
 @onready var slot_1_price = $Shop/ShopSlots/Slot1/Slot1Price
@@ -687,19 +685,38 @@ func _ready():
 	
 	if indexevent == null:
 		
-		if mainscreen.prev_event_index == 10000 and mainscreen.tuto_current_step > 0:
+		if mainscreen.prev_event_index.has(10008) == false and mainscreen.tuto_current_step > 0:
+			indexevent = "10008"
+		
+		elif mainscreen.tuto_current_step > 0 and mainscreen.prev_event_index.has(10001) == false:
 			indexevent = "10001"
-		else:
-			indexevent = PassiveDic.event_pool.pick_random()
 			
-			while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index == int(indexevent)):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
-					indexevent = PassiveDic.event_pool.pick_random()
-					loopbreaker += 1
-
-			if loopbreaker == 1000:
+		else:
+			
+			if randi_range(1,100) > mainscreen.shorts_spawn_chance():
+				
 				indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker = 0
+				
+				while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
+						indexevent = PassiveDic.event_pool.pick_random()
+						loopbreaker += 1
 
+				if loopbreaker == 1000:
+					indexevent = PassiveDic.event_pool.pick_random()
+				loopbreaker = 0
+				
+				while loopbreaker <= 999 and mainscreen.prev_event_index.has(int(indexevent)) == true:
+						indexevent = PassiveDic.event_pool.pick_random()
+						loopbreaker += 1
+
+				if loopbreaker == 1000:
+					indexevent = PassiveDic.event_pool.pick_random()
+				loopbreaker = 0
+				
+				
+			else:
+				#SPAWN SHORT
+				indexevent = "10001"
 		
 		current_passive_indexes += [indexevent]
 			
@@ -820,8 +837,19 @@ func _ready():
 #			new.texture =  UpgradeDic.norm_ups[str(index)]["thumbnail"]
 #
 #			numb+=1
-			
-	if (mainscreen.today_rework_day-1)%5 != 0:
+	
+	if mainscreen.add_count > 1:
+		var nega = tr("[center]CHOOSE xxx NEGATIVE CARDS")
+		var posi = tr("[center]CHOOSE xxx POSITIVE CARDS")
+		
+		nega = nega.replace("xxx", str(mainscreen.add_count))
+		posi = posi.replace("xxx", str(mainscreen.add_count))
+		
+		nega_card_choose_tooltip.text = nega
+		posi_card_choose_tooltip.text = posi
+		
+	
+	if (mainscreen.today_rework_day - 1)%5 != 0 or mainscreen.today_rework_day == 1:
 		
 		_on_new_cards_button_pressed()
 		
@@ -858,13 +886,155 @@ func _ready():
 		
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
-	
+		
+		#
+		#spin_new_event()
+		
+		setup_unique_event()
+		
+		
+		GodotLogger.info("SHOP LOADED", self)
+		
 	#_on_slot_4_button_pressed()
 	
 	
 #		enter_shop_button.disabled = true
 #		new_cards_button.disabled = true
+
+@onready var nega_card_choose_tooltip = $Shop/ShopSlots/RemovalPanel/NegaCardPanel/RemovalFrame/NegaCardChooseTooltip
+@onready var posi_card_choose_tooltip = $Shop/ShopSlots/RemovalPanel/PosiCardPanel/PosiCardChooseTooltip
+
+
+@onready var event_roll_audio = $EventRollAudio
+@onready var event_fin_audio = $EventFinAudio
+@onready var slot_event_flash = $Shop/WeeklyEvent/NewEventSlot/EventTextureSlot/SlotEventFlash
+
+
+@onready var perk_unique_desc = $Shop/WeeklyEvent/EventBody/TextureRect/PerkUniqueDesc
+@onready var perk_frame_desc = $Shop/WeeklyEvent/EventBody/TextureRect/PerkFrameDesc
+@onready var event_frame_title = $Shop/WeeklyEvent/EventTitle/RemovalTitleFrame/EventFrameTitle
+
+
+func setup_unique_event():
+	#IF EVENT = SHORT SELL
+	if int(indexevent) == 10001:
+		perk_frame_desc.visible = false
+		perk_unique_desc.visible = true
+		event_frame_title.text = "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+
+	else:
+		perk_frame_desc.visible = true
+		perk_unique_desc.visible = false
+		event_frame_title.text = "[center]NEW WEEKLY EVENT"
 		
+
+func spin_new_event():
+	#THIS IS FOR EVENT SPINNING ANIMATION
+	
+	slot_event_button.disabled = true
+	
+	var spin_time = 0.025
+	
+	var newid = PassiveDic.event_pool.pick_random()
+	slot_event_roll_texture_1.texture = PassiveDic.norm_items[str(newid)]["thumbnail"]
+	
+	var newid2 = PassiveDic.event_pool.pick_random()
+	
+	while newid == newid2:
+		newid2 = PassiveDic.event_pool.pick_random()
+		
+	slot_event_roll_texture_2.texture = PassiveDic.norm_items[str(newid2)]["thumbnail"]
+	
+	for x in 10:
+		
+		event_roll_audio.play()
+		
+		
+		slot_event_roll_texture_1.position = Vector2.ZERO
+		slot_event_roll_texture_2.position.x = slot_event_roll_texture_1.position.x
+		slot_event_roll_texture_2.position.y = slot_event_roll_texture_1.position.y - 76
+		
+		var tween = self.create_tween()
+		tween.tween_property(slot_event_roll_texture_1, "position:y", 76, spin_time)
+		
+		var tween2 = self.create_tween()
+		tween2.tween_property(slot_event_roll_texture_2, "position:y", 0, spin_time)
+		
+		await get_tree().create_timer(spin_time).timeout
+	
+		event_roll_audio.play()
+	
+		await tween.finished
+		newid = PassiveDic.event_pool.pick_random()
+		slot_event_roll_texture_1.texture = PassiveDic.norm_items[str(newid)]["thumbnail"]
+		
+		slot_event_roll_texture_2.position = Vector2.ZERO
+		slot_event_roll_texture_1.position.y = slot_event_roll_texture_2.position.y - 76
+		
+		var tween3 = self.create_tween()
+		tween3.tween_property(slot_event_roll_texture_2, "position:y", 76, spin_time)
+		
+		var tween4 = self.create_tween()
+		tween4.tween_property(slot_event_roll_texture_1, "position:y", 0, spin_time)
+		
+		await get_tree().create_timer(spin_time).timeout
+	
+		event_roll_audio.play()
+		
+		await tween3.finished
+		
+		newid2 = PassiveDic.event_pool.pick_random()
+		
+		while newid == newid2:
+			newid2 = PassiveDic.event_pool.pick_random()
+		
+		slot_event_roll_texture_2.texture = PassiveDic.norm_items[str(newid2)]["thumbnail"]
+		
+		#await tween.finished
+		
+		spin_time *= 1.2
+		
+	#ROLL BACK TO FINAL 'SLOT_EVENT_TEXTURE' WITH ACTUAL EVENT
+	
+	spin_time *= 2
+	
+	slot_event_roll_texture_1.position = Vector2.ZERO
+	slot_event_roll_texture_2.position.y = slot_event_roll_texture_1.position.y - 76
+	slot_event_texture.global_position = slot_event_roll_texture_2.global_position
+	slot_event_texture.position.y = slot_event_roll_texture_2.position.y - 76
+	
+	var tween = self.create_tween()
+	tween.tween_property(slot_event_roll_texture_1, "position:y", 76*2, spin_time*2)
+	
+	var tween2 = self.create_tween()
+	tween2.tween_property(slot_event_roll_texture_2, "position:y", 76, spin_time*2)
+	
+	var tween3 = self.create_tween()
+	tween3.tween_property(slot_event_texture, "position:y", 0, spin_time*2)
+	
+	await get_tree().create_timer(spin_time).timeout
+	
+	
+	event_roll_audio.play()
+	
+	await tween.finished
+	
+	await get_tree().create_timer(0.2).timeout
+	
+	event_fin_audio.play()
+	
+	for x in 3:
+		slot_event_flash.visible = true
+		await get_tree().create_timer(0.1).timeout
+		slot_event_flash.visible = false
+		await get_tree().create_timer(0.1).timeout
+		
+	
+	#slot_event_roll_texture_2.position = Vector2.ZERO
+	#slot_event_roll_texture_1.position.x = slot_event_roll_texture_2.position.x + 76
+		
+		
+	slot_event_button.disabled = false
 
 var event_already_sel = false
 
@@ -936,11 +1106,36 @@ var event_already_sel = false
 func _on_slot_1_button_pressed():
 	click_sfx.play()
 	
-	nega_add_target = str(index1)
+	if slot_1_texture.modulate != Color(1, 1, 1, 1):
+		nega_add_target += [str(index1)]
+		
+		while nega_add_target.size() > mainscreen.add_count:
+			nega_add_target.remove_at(0)
+		
+		if nega_add_target.has(str(index1)):
+			slot_1_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if nega_add_target.has(str(index2)):
+			slot_2_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if nega_add_target.has(str(index3)):
+			slot_3_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	slot_1_texture.modulate = Color(1, 1, 1, 1)
-	slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	else:
+		nega_add_target.erase(str(index1))
+		slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	
+	confirm_enabler()
+		
+#	slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+#	slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
 	
 	
@@ -967,14 +1162,32 @@ func _on_slot_1_button_pressed():
 func _on_slot_2_button_pressed():
 	click_sfx.play()
 	
-	nega_add_target = str(index2)
+	if slot_2_texture.modulate != Color(1, 1, 1, 1):
+		nega_add_target += [str(index2)]
+		
+		while nega_add_target.size() > mainscreen.add_count:
+			nega_add_target.remove_at(0)
+		
+		if nega_add_target.has(str(index1)):
+			slot_1_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if nega_add_target.has(str(index2)):
+			slot_2_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if nega_add_target.has(str(index3)):
+			slot_3_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	slot_2_texture.modulate = Color(1, 1, 1, 1)
-	slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	else:
+		nega_add_target.erase(str(index2))
+		slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	
-	
+	confirm_enabler()
 #	buy_sfx.play()
 #	var random_new_key = str(randi_range(1,100000))
 #
@@ -997,14 +1210,33 @@ func _on_slot_2_button_pressed():
 func _on_slot_3_button_pressed():
 	click_sfx.play()
 	
-	nega_add_target = str(index3)
+	if slot_3_texture.modulate != Color(1, 1, 1, 1):
+		
+		nega_add_target += [str(index3)]
+		
+		while nega_add_target.size() > mainscreen.add_count:
+			nega_add_target.remove_at(0)
+		
+		if nega_add_target.has(str(index1)):
+			slot_1_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if nega_add_target.has(str(index2)):
+			slot_2_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if nega_add_target.has(str(index3)):
+			slot_3_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	slot_3_texture.modulate = Color(1, 1, 1, 1)
-	slot_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	
-	
-	
+	else:
+		nega_add_target.erase(str(index3))
+		slot_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+	confirm_enabler()
 #	buy_sfx.play()
 #	var random_new_key = str(randi_range(1,100000))
 #
@@ -1032,11 +1264,39 @@ func _on_slot_3_button_pressed():
 func _on_slot_4_button_pressed():
 	click_sfx.play()
 	
-	posi_add_target = str(index4)
+	if slot_4_texture.modulate != Color(1, 1, 1, 1):
+		posi_add_target += [str(index4)]
+		
+		while posi_add_target.size() > mainscreen.add_count:
+			posi_add_target.remove_at(0)
+		
+		if posi_add_target.has(str(index4)):
+			slot_4_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if posi_add_target.has(str(index5)):
+			slot_5_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if posi_add_target.has(str(index6)):
+			slot_6_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	slot_4_texture.modulate = Color(1, 1, 1, 1)
-	slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	else:
+		posi_add_target.erase(str(index4))
+		slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		
+	confirm_enabler()	
+		
+#	posi_add_target = str(index4)
+#
+#	slot_4_texture.modulate = Color(1, 1, 1, 1)
+#	slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+#	slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
 #	mainscreen.full_deck.erase(index4)
 #
@@ -1053,13 +1313,32 @@ func _on_slot_4_button_pressed():
 
 func _on_slot_5_button_pressed():
 	click_sfx.play()
+	if slot_5_texture.modulate != Color(1, 1, 1, 1):
+		posi_add_target += [str(index5)]
+		
+		while posi_add_target.size() > mainscreen.add_count:
+			posi_add_target.remove_at(0)
+		
+		if posi_add_target.has(str(index4)):
+			slot_4_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if posi_add_target.has(str(index5)):
+			slot_5_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if posi_add_target.has(str(index6)):
+			slot_6_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 	
-	posi_add_target = str(index5)
-	
-	slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_5_texture.modulate = Color(1, 1, 1, 1)
-	slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	
+	else:
+		posi_add_target.erase(str(index5))
+		slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+	confirm_enabler()
 #	mainscreen.full_deck.erase(index5)
 #
 #	slot_4_button.disabled = true
@@ -1072,13 +1351,33 @@ func _on_slot_5_button_pressed():
 	
 func _on_slot_6_button_pressed():
 	click_sfx.play()
+	if slot_6_texture.modulate != Color(1, 1, 1, 1):
+		posi_add_target += [str(index6)]
+		
+		while posi_add_target.size() > mainscreen.add_count:
+			posi_add_target.remove_at(0)
+		
+		if posi_add_target.has(str(index4)):
+			slot_4_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+		if posi_add_target.has(str(index5)):
+			slot_5_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+		if posi_add_target.has(str(index6)):
+			slot_6_texture.modulate = Color(1, 1, 1, 1)
+		else:
+			slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+			
 	
-	posi_add_target = str(index6)
-	
-	slot_4_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
-	slot_6_texture.modulate = Color(1, 1, 1, 1)
-	
+	else:
+		posi_add_target.erase(str(index6))
+		slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+		
+	confirm_enabler()
 #	mainscreen.full_deck.erase(index6)
 #
 #	slot_4_button.disabled = true
@@ -1379,8 +1678,10 @@ func _on_reroll_shop_pressed():
 		slot_5_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 		slot_6_texture.modulate = Color(0.5, 0.5, 0.5, 1)
 		
-		posi_add_target = ""
-		nega_add_target = ""
+		posi_add_target.clear()
+		nega_add_target.clear()
+		
+		confirm_enabler()
 		
 		#mainscreen.remaining_rare_reroll -= 1 
 		if mainscreen.remaining_rare_reroll > 0:
@@ -2606,52 +2907,61 @@ func _on_confirm_button_pressed():
 	if mainscreen.tuto_current_step != 18:
 		buy_sfx.play()
 		
+		
 		var random_new_key = str(randi_range(1,100000))
-
-		while mainscreen.full_deck.has(random_new_key) == true:
-			random_new_key = str(randi_range(1,100000))
-
 		
-		var start_stack = ItemDic.norm_items[str(nega_add_target)]["start_stack"]
-		
-		mainscreen.full_deck[random_new_key] = {
-			"index": int(nega_add_target),
-			"stack": start_stack,
-			"tags": {},
-			"level": 0
+		for x in nega_add_target.size():
 			
-		}
+			while mainscreen.full_deck.has(random_new_key) == true:
+				random_new_key = str(randi_range(1,100000))
+
+			
+			
+			var start_stack = ItemDic.norm_items[str(nega_add_target[x])]["start_stack"]
+			
+			mainscreen.full_deck[random_new_key] = {
+				"index": int(nega_add_target[x]),
+				"stack": start_stack,
+				"tags": {},
+				"level": 0
+				
+			}
+			
+			mainscreen.current_remaining_deck[random_new_key] = {
+				"index": int(nega_add_target[x]),
+				"stack": start_stack,
+				"tags": {},
+				"level": 0
+			}
+			
+			
+			mainscreen.tuto_nega_dictkey = random_new_key
 		
-		mainscreen.current_remaining_deck[random_new_key] = {
-			"index": int(nega_add_target),
-			"stack": start_stack,
-			"tags": {},
-			"level": 0
-		}
-		
-		
-		mainscreen.tuto_nega_dictkey = random_new_key
 		
 		random_new_key = str(randi_range(1,100000))
+		
+		for x in posi_add_target.size():
+			
+			while mainscreen.full_deck.has(random_new_key) == true:
+				random_new_key = str(randi_range(1,100000))
 
-		while mainscreen.full_deck.has(random_new_key) == true:
-			random_new_key = str(randi_range(1,100000))
+			var start_stack = ItemDic.norm_items[str(posi_add_target[x])]["start_stack"]
 
-		start_stack = ItemDic.norm_items[str(posi_add_target)]["start_stack"]
-
-		mainscreen.full_deck[random_new_key] = {
-			"index": int(posi_add_target),
-			"stack": start_stack,
-			"tags": {},
-			"level": 0
-		}
-		mainscreen.current_remaining_deck[random_new_key] = {
-			"index": int(posi_add_target),
-			"stack": start_stack,
-			"tags": {},
-			"level": 0
-		}
-
+			mainscreen.full_deck[random_new_key] = {
+				"index": int(posi_add_target[x]),
+				"stack": start_stack,
+				"tags": {},
+				"level": 0
+			}
+			mainscreen.current_remaining_deck[random_new_key] = {
+				"index": int(posi_add_target[x]),
+				"stack": start_stack,
+				"tags": {},
+				"level": 0
+			}
+			
+			mainscreen.tuto_posi_dictkey = random_new_key
+		
 		slot_1_button.disabled = true
 		slot_2_button.disabled = true
 		slot_3_button.disabled = true
@@ -2881,7 +3191,7 @@ func _on_buy_perk_button_pressed():
 		mainscreen.perk_buy_cost *= 1.5
 		perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + tr(" TOKENS")
 		#shop_perk_panel.bounce()
-		buy_perk_button.disabled = true
+		#buy_perk_button.disabled = true
 		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		shop_perk_buy_panel.modulate = Color.DARK_GRAY
@@ -2959,8 +3269,11 @@ func _on_confirm_event_button_pressed():
 	#buy_sfx.play()
 	mainscreen.add_new_passive_button(indexevent)
 	
-	mainscreen.prev_event_index = int(indexevent)
-
+	mainscreen.prev_event_index += [int(indexevent)]
+	
+	if str(indexevent) == "10001":
+		mainscreen.shorts_spawned_count += 1
+		
 	confirm_event_button.disabled = true
 	reroll_event_button.disabled = true
 
@@ -2976,7 +3289,18 @@ func _on_confirm_event_button_pressed():
 
 		
 	_on_new_cards_button_pressed()
-
+	
+	
+	if mainscreen.add_count > 1:
+		var nega = tr("[center]CHOOSE xxx NEGATIVE CARDS")
+		var posi = tr("[center]CHOOSE xxx POSITIVE CARDS")
+		
+		nega = nega.replace("xxx", str(mainscreen.add_count))
+		posi = posi.replace("xxx", str(mainscreen.add_count))
+		
+		nega_card_choose_tooltip.text = nega
+		posi_card_choose_tooltip.text = posi
+		
 
 @onready var reroll_event_cost = $Shop/WeeklyEvent/RerollEvent/RerollEventButton/RerollEventCost
 
@@ -2986,18 +3310,37 @@ func _on_reroll_event_button_pressed():
 		
 		mainscreen.tokens -= mainscreen.event_reroll_cost
 		
-		indexevent = PassiveDic.event_pool.pick_random()
-		
-		var loopbreaker = 0
-		
-		while loopbreaker <= 999 and (current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index == int(indexevent)):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
+		if randi_range(1,100) > mainscreen.shorts_spawn_chance() or current_passive_indexes.has("10001") == true:
+			
+			
 			indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker += 1
+			
+			var loopbreaker = 0
+			
+			#LOOP REROLL EVENT WHILE CURRENT EVENT IS NOT 'RIGHT'
+			while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
+				indexevent = PassiveDic.event_pool.pick_random()
+				loopbreaker += 1
 
-		if loopbreaker == 1000:
-			indexevent = PassiveDic.event_pool.pick_random()
-		loopbreaker = 0
-
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
+			
+			while loopbreaker <= 999 and current_passive_indexes.has(indexevent) == true:
+				indexevent = PassiveDic.event_pool.pick_random()
+				loopbreaker += 1
+				
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
+			
+			
+			if current_passive_indexes.size() == PassiveDic.event_pool.size():
+				current_passive_indexes.clear()
+			
+		else:
+			indexevent = "10001"
+		
 		current_passive_indexes += [indexevent]
 		
 		
@@ -3005,6 +3348,8 @@ func _on_reroll_event_button_pressed():
 		slot_event_texture.texture = PassiveDic.norm_items[str(indexevent)]["thumbnail"]
 		skill_reroll_audio.play()	
 		animation_player.play("reroll_event")
+		
+		setup_unique_event()
 	
 	reroll_event_cost.text = tr("[center]REROLL\n\n(") + str(mainscreen.event_reroll_cost) + tr(" TOKEN)")
 		
@@ -3068,3 +3413,7 @@ func set_all_scales(is_large: bool):
 		
 		select_upgrade_card.skill_tooltip.scale.x = 1
 		select_upgrade_card.skill_tooltip.scale.y = 1
+
+
+func _on_tree_exiting():
+	GodotLogger.info("SHOP EXITED", self)

@@ -33,16 +33,23 @@ PerkDic="*res://items/PerkDic.gd"
 PillsDic="*res://items/PillsDic.gd"
 UpgradeDic="*res://items/UpgradeDic.gd"
 Events="*res://Singletons/events.gd"
+GodotLogger="*res://addons/logger/logger.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=3
+window/size/initial_position_type=3
 window/stretch/mode="canvas_items"
 
 [dotnet]
 
 project/assembly_name="Chart Trader"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/logger/plugin.cfg")
 
 [input]
 

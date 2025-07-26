@@ -33,7 +33,13 @@ class_name global_settings
 
 @export var card_popup : bool = true
 
+@export var advanced_chart_options: bool = false
+@export var day_separator: bool = true
 
-@export var positive_candle_color = str(0x008000)
-@export var negative_candle_color = str(0xB22222)
+@export var desaturate : bool = false
+
+
+
+@export var positive_candle_color_new = Color.GREEN.to_html()
+@export var negative_candle_color_new = Color.FIREBRICK.to_html()
 

@@ -4,6 +4,7 @@ extends Button
 class_name MySkillButton
 
 @onready var skill_thumbnail = $SkillThumbnail
+@onready var broken_thumb = $BrokenThumb
 
 
 var mainscreen : main:
@@ -24,9 +25,7 @@ var mainscreen : main:
 var myindex:
 	set(value):
 		myindex = value
-		if ItemDic.has_method("setup_on_draw_" + str(myindex)) == true:
-			var c = Callable(ItemDic, "setup_on_draw_" + str(myindex))
-			c.call(mainscreen, self)
+		
 
 #full deck entry id
 var mydictkey
@@ -54,6 +53,7 @@ var has_triggered_for = 0:
 		
 		if has_triggered_for >=5 and has_triggered_for%5 == 0:
 			mainscreen.retriggered_5_times.emit()
+			print("@@EMITTED RETRIGGER5")
 
 var effect_already_triggered = false
 
@@ -61,11 +61,21 @@ var effect_already_triggered = false
 var remove_queued = false:
 	set(value):
 		remove_queued = value
-
+		
 		if remove_queued == true or long_deactivate == true:
-			self.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+			if remove_queued == true and long_deactivate == true:
+				broken_thumb.visible = true
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
+			elif remove_queued == false:
+				broken_thumb.visible = false
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
+			else:
+				broken_thumb.visible = true
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
 		else:
 			self.modulate = Color(1, 1, 1, 1)
+			broken_thumb.visible = false
 			
 #DEACTIVATES CARD WITHOUT REMOVING IT, NO VISUAL CHANGES
 #INTERNAL CODE PURPOSE WHEN REMOVE QUEUED CANNOT BE PLACED
@@ -78,9 +88,19 @@ var long_deactivate = false:
 		long_deactivate = value
 		
 		if remove_queued == true or long_deactivate == true:
-			self.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+			if remove_queued == true and long_deactivate == true:
+				broken_thumb.visible = true
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
+			elif remove_queued == false:
+				broken_thumb.visible = false
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
+			else:
+				broken_thumb.visible = true
+				self.modulate = Color(0.5, 0.5, 0.5, 1)
 		else:
 			self.modulate = Color(1, 1, 1, 1)
+			broken_thumb.visible = false
 			
 
 			
@@ -285,6 +305,11 @@ func setup_button(internal = false, only_visuals = false):
 			remaining_repeat_count = starting_repeat_count
 		
 		
+		
+		if ItemDic.has_method("setup_on_draw_" + str(myindex)) == true:
+			var c = Callable(ItemDic, "setup_on_draw_" + str(myindex))
+			c.call(mainscreen, self)
+			
 		
 func _on_pressed_gen_chart():
 	if myindex != null and cooldown_progress_bar.visible == false:
@@ -653,8 +678,8 @@ func _on_mouse_entered():
 func _on_mouse_exited():
 	if is_dragging == false and mainscreen != null:
 		
-		if view_only == false:
-			mainscreen.hide_combos_visualy()
+#		if view_only == false:
+#			mainscreen.hide_combos_visualy()
 		
 		if interact_button.visible == false:
 			
@@ -723,7 +748,8 @@ func _on_pressed():
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
 					mainscreen.tuto_current_step += 1
-			
+
+				
 			elif mainscreen.mode_move_target_1 == self:
 				mainscreen.mode_move_target_1 = null
 				mainscreen.hand_mode_norm = true
@@ -753,7 +779,9 @@ func _on_pressed():
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
 					mainscreen.tuto_current_step += 1
-					
+				
+				#mainscreen.event_pickers_setup()
+				
 			else:
 				cant_move_audio.play()
 				#mainscreen.sell_negative.play()

@@ -73,8 +73,9 @@ func low(a: float, b: float):
 		return a
 
 
-var posi_bar_col : Color = Color.GREEN
-var nega_bar_col : Color = Color.FIREBRICK
+var posi_bar_col : Color = Color.html(Color.GREEN.to_html())
+var nega_bar_col : Color = Color.html(Color.FIREBRICK.to_html())
+
 
 func _ready():
 	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ)
@@ -83,12 +84,12 @@ func _ready():
 	
 	savefile.close()
 
-#	if global_settings_data.has("positive_candle_color") == true:
-#		posi_bar_col = Color.hex(global_settings_data["positive_candle_color"])
-#
-#	if global_settings_data.has("negative_candle_color") == false:
-#		nega_bar_col = Color.hex(global_settings_data["negative_candle_color"])
-#
+	if global_settings_data.has("positive_candle_color") == true:
+		posi_bar_col = Color.html(global_settings_data["positive_candle_color_new"])
+
+	if global_settings_data.has("negative_candle_color") == true:
+		nega_bar_col = Color.html(global_settings_data["negative_candle_color_new"])
+
 		
 	if next_close == 0:
 		next_close = 100
@@ -340,6 +341,9 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.current_price = 100
 		
 		main_screen.save()
+		
+		main_screen.draw_line.new_day_line()
+		
 var buy_sell_list: Array
 
 
@@ -749,8 +753,8 @@ var base_volatility = 0.005:
 		
 		base_volatility = value
 		
-		if base_volatility <= -0.9999:
-			base_volatility = -0.9999
+#		if base_volatility < -1:
+#			base_volatility = -0.999999999
 
 #PRICE DATA GENERATORS
 var prev = 0
@@ -1062,11 +1066,23 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 func save_stock_file():
 	if main_screen.real_main == true:
 		#ResourceSaver.save(new_stock_save, "user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")	
+		var save_file
 		
-		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
-			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
+		if main_screen.is_archived == false:
+			if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
+				DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
+			
+			save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save", FileAccess.WRITE)	
+				
 		
-		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".save", FileAccess.WRITE)	
+		else:
+			if DirAccess.dir_exists_absolute("user://archive/" + str(main_screen.archive_id)) == false:
+				DirAccess.make_dir_absolute("user://archive/" + str(main_screen.archive_id))
+			
+			
+			save_file = FileAccess.open("user://archive/" + str(main_screen.archive_id) + "/" + str(rand_id) + ".save", FileAccess.WRITE)	
+		
+		
 		
 		var stocksavedata = {
 			"stock_data_dic": my_data,
