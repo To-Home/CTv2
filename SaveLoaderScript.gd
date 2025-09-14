@@ -384,6 +384,10 @@ func save_game():
 			save_data.shopindup2 = main_screen.end_day_shop.upgrade_index2
 			save_data.shopindup3 = main_screen.end_day_shop.upgrade_index3
 			
+			save_data.pool_index1 = main_screen.end_day_shop.pool_index1
+			save_data.pool_index2 = main_screen.end_day_shop.pool_index2
+			
+			
 			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
 			
 			if main_screen.end_day_shop.buy_perk_button.disabled == true: 
@@ -393,7 +397,8 @@ func save_game():
 				
 			if main_screen.end_day_shop.confirm_event_button.disabled == true: 	
 				save_data.event_already_selected = true
-				
+			
+			save_data.pool_already_sel = main_screen.end_day_shop.pool_already_sel
 			
 			
 			if main_screen.end_day_shop.real_shop.visible == true or main_screen.end_day_shop.passive_slot_1.visible == true:
@@ -570,11 +575,17 @@ func save_game():
 	save_data.add_count = main_screen.add_count
 	
 	
+	save_data.seperator_days = main_screen.selected_stock.seperator_days
+	
+	save_data.id_pool = main_screen.id_pool
+	
+	
 	#ARCHIVE
 	save_data.has_won = main_screen.has_won
 	save_data.game_over_triggered = main_screen.game_over_triggered
 	save_data.is_archived = main_screen.is_archived
 	save_data.archive_id = main_screen.archive_id
+	save_data.cur_version = main_screen.cur_version
 	
 	actual_save(save_data)
 
@@ -812,10 +823,13 @@ func actual_save(data : SaveLoader):
 		"shopindup1": data.shopindup1,
 		"shopindup2": data.shopindup2,
 		"shopindup3": data.shopindup3,
+		"pool_index1": data.pool_index1,
+		"pool_index2": data.pool_index2,
 		"reroll_cost": data.reroll_cost,
 
 		"card_already_selected": data.card_already_selected,
 		"event_already_selected": data.event_already_selected,
+		"pool_already_sel": data.pool_already_sel,
 		"shop_path_selected": data.shop_path_selected,
 		"card_path_selected": data.card_path_selected,
 		"passive_screen_open": data.passive_screen_open,
@@ -899,11 +913,16 @@ func actual_save(data : SaveLoader):
 		"shorts_spawned_count": data.shorts_spawned_count,
 		"add_count": data.add_count,
 		
+		"seperator_days": data.seperator_days,
+		
+		"id_pool": data.id_pool,
+		
 		
 		"has_won": data.has_won,
 		"game_over_triggered": data.game_over_triggered,
 		"is_archived": data.is_archived,
-		"archive_id": data.archive_id
+		"archive_id": data.archive_id,
+		"cur_version": data.cur_version
 	}
 	
 	
@@ -976,11 +995,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.tutorial_enabled = parsed_save["tutorial_enabled"]
 		main_screen.difficulty = parsed_save["difficulty"]
 		
-		if parsed_save["is_archived"] == true:
+		if parsed_save.has("is_archived"):
 			main_screen.is_archived = parsed_save["is_archived"]
 			main_screen.has_won = parsed_save["has_won"]
 			main_screen.game_over_triggered = parsed_save["game_over_triggered"]
 			main_screen.archive_id = parsed_save["archive_id"]
+			main_screen.cur_version = parsed_save["cur_version"]
 			
 
 		#BALANCE RELATED
@@ -1096,25 +1116,34 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 
 				print(parsed_save["stock_data"][dictionary_numb]["stock_name"])
 
-				main_screen.add_new_stock(parsed_save["stock_data"][dictionary_numb]["rand_id"], parsed_save["stock_data"][dictionary_numb]["stock_name"], parsed_save["stock_data"][dictionary_numb]["stock_color"], (parsed_save["stock_data"][dictionary_numb]["stock_day"])-1, parsed_save["stock_data"][dictionary_numb]["price_multiplier"])
+				if parsed_save.has("seperator_days"):
+					main_screen.add_new_stock(parsed_save["stock_data"][dictionary_numb]["rand_id"], parsed_save["stock_data"][dictionary_numb]["stock_name"], parsed_save["stock_data"][dictionary_numb]["stock_color"], (parsed_save["stock_data"][dictionary_numb]["stock_day"])-1, parsed_save["stock_data"][dictionary_numb]["price_multiplier"], parsed_save["seperator_days"])
+				else:
+					main_screen.add_new_stock(parsed_save["stock_data"][dictionary_numb]["rand_id"], parsed_save["stock_data"][dictionary_numb]["stock_name"], parsed_save["stock_data"][dictionary_numb]["stock_color"], (parsed_save["stock_data"][dictionary_numb]["stock_day"])-1, parsed_save["stock_data"][dictionary_numb]["price_multiplier"])
 
+				
 				main_screen.new_stock.gen_finished = true
 				
 				
 				var stocksavefile
 				
-				if parsed_save["is_archived"] == false:
-					stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+				if parsed_save.has("is_archived") == true:
+					if parsed_save["is_archived"] == false:	
+						stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+					else:
+						stocksavefile = FileAccess.open("user://archive/" + str(parsed_save["archive_id"]) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+					
 				else:
-					stocksavefile = FileAccess.open("user://archive/" + str(parsed_save["archive_id"]) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
-				
-				
+					stocksavefile = FileAccess.open("user://save" + str(current_save_num) + "/" + str(parsed_save["stock_data"][dictionary_numb]["rand_id"]) + ".save", FileAccess.READ)
+					
 				var parsed_stock_data = JSON.parse_string(stocksavefile.get_as_text())
 				stocksavefile.close()
 				var temp_new_stock_save = SaveStockData.new()
 				temp_new_stock_save.stock_data_dic = parsed_stock_data["stock_data_dic"]
 				#main_screen.new_stock.new_stock_save = parsed_stock_data["stock_data_dic"]
-		
+				
+				
+				
 				#main_screen.new_stock.new_stock_save = SafeResourceLoader.load("user://save" + str(SaveNum.save_number) + "/" + str(main_screen.new_stock.rand_id) + ".tres")
 				main_screen.new_stock.symbol = parsed_save["stock_data"][dictionary_numb]["symbol"]
 
@@ -1328,7 +1357,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.skill_slot = parsed_save["skill_slot"]
 
 		
-		var xx = 1
+		
 		var current_skill_button : MySkillButton
 
 		#CHARACTER SKILL
@@ -1351,6 +1380,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		current_skill_button.level = parsed_save["active_skills_data"]["0"]["level"]
 		
 		#ALL ACTIVE SKILLS
+		var xx = 1
 		var idnsf = 0
 		for x in parsed_save["all_skill_indexes"].size():
 			main_screen.add_new_skill_button(parsed_save["all_skill_dickeys"][idnsf])
@@ -1374,7 +1404,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			
 			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
 			current_passive_button.alt_stack = parsed_save["passive_data"][xxx]["alt_stack"]
-			current_passive_button.stack = parsed_save["passive_data"][xxx]["sellprice"]
+			current_passive_button.sellprice = parsed_save["passive_data"][xxx]["sellprice"]
 			
 			#var curstack = parsed_save["passive_data"][xxx]["stack"]
 			
@@ -1426,16 +1456,32 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.card_modif_add = parsed_save["card_modif_add"]
 		
 		#DAY END SHOP
-		main_screen.shop_loaded = parsed_save["shop_loaded"]
-		if parsed_save["shop_loaded"] == true:
+		
+		if parsed_save.has("id_pool"):
+			for x in parsed_save["id_pool"]:
+				main_screen.id_pool += [int(x)]
+			#main_screen.id_pool = parsed_save["id_pool"]
+		
+		
+		
+		var archive_status = false
+		if parsed_save.has("is_archived"):
+			archive_status = parsed_save["is_archived"]
+		
+		if parsed_save["shop_loaded"] == true and archive_status == false:
+			main_screen.shop_loaded = parsed_save["shop_loaded"]
 			#main_screen.start_day_button.visible = true
 			main_screen.start_button_contro.visible = true
 			main_screen.button_controls.visible = false
 			main_screen.remaining_rare_reroll += 1
 			#item 0 to be deleted
 			if parsed_save["shopindex1"] != 0:
-				main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"])
-			else:
+				if parsed_save.has("pool_index1") == false:
+					main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"])
+				else:
+					main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"], parsed_save["pool_index1"], parsed_save["pool_index2"])
+			
+			else:	
 				main_screen.load_day_end_shop()
 			
 			main_screen.end_day_shop.already_upgraded = parsed_save["already_upgraded"]
@@ -1517,7 +1563,16 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				main_screen.end_day_shop.reroll_event_button.disabled = true
 				main_screen.end_day_shop.slot_event_texture.modulate = Color.hex(0xffffff7f)
 				main_screen.end_day_shop.event_already_sel = true
-			
+				
+				var pool_sel_array = [2,4]
+				
+				if parsed_save["pool_already_sel"] == false and (main_screen.today_rework_week == 4 or main_screen.today_rework_week == 2):# and pool_sel_array.has(main_screen.today_rework_week):
+					print("POOL REWORK WEEK", main_screen.today_rework_week)
+					main_screen.end_day_shop.load_card_pool_selection()
+				else:
+					print("POOL REWORK WEEK", main_screen.today_rework_week)
+					main_screen.end_day_shop.pool_already_sel = true
+				
 			main_screen.end_day_shop.reroll_cost = parsed_save["reroll_cost"]
 			
 		else:
@@ -1529,6 +1584,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.discard_queued_button.disabled = false
 			main_screen.skip_round_button.disabled = false
 			main_screen.skip_round_button.modulate = Color(1, 1, 1, 1)
+			main_screen.short_queued_button.disabled = false
+			main_screen.short_queued_button.modulate = Color(1,1,1,1)
+			
 			
 			main_screen.hand_mode_norm = true
 			main_screen.move_mode_button.disabled = false
@@ -1576,7 +1634,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.shorts_spawned_count = parsed_save["shorts_spawned_count"]
 			main_screen.add_count = parsed_save["add_count"]
 		
-		if parsed_save["shop_loaded"] == true:
+		
+		
+		if parsed_save["shop_loaded"] == true and archive_status == false:
 			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(parsed_save["card_upgrade_cost"]) + " TOKENS"
 			main_screen.end_day_shop.card_remove_cost_text.text = "[center]" + str(parsed_save["card_removal_cost"]) + " TOKENS"
 			main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
@@ -1590,8 +1650,27 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		
 	else:
 		
-		main_screen.portrait_id = SaveNum.new_prof_pic
-		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.new_prof_pic) + ".png")
+		main_screen.portrait_id = SaveNum.current_char
+
+		main_screen.full_deck = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
+		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.current_char) + ".png")
+		main_screen.id_pool = SaveNum.prof_names[SaveNum.current_char]["starting_pool"]
+		
+		var xxx = "0"
+		var current_passive_button : MyPassiveButton
+		var passive_dic = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
+	
+		for x in passive_dic.keys().size():
+			main_screen.add_new_passive_button(passive_dic[xxx]["id"], false)
+			current_passive_button = main_screen.all_passive_buttons[int(xxx)]
+			
+			current_passive_button.stack = passive_dic[xxx]["stack"]
+			current_passive_button.alt_stack = passive_dic[xxx]["alt_stack"]
+			
+
+			xxx = str(int(xxx) + 1)
+		
+		
 		
 		main_screen.tutorial_enabled = SaveNum.tutorial_enabled
 		main_screen.difficulty = SaveNum.difficulty

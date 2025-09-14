@@ -304,10 +304,14 @@ class_name SaveLoader
 @export var shopindup1 : int
 @export var shopindup2 : int
 @export var shopindup3 : int
+@export var pool_index1 : String
+@export var pool_index2 : String
+
 @export var reroll_cost : int
 
 @export var card_already_selected : bool
 @export var event_already_selected : bool
+@export var pool_already_sel : bool
 @export var shop_path_selected : bool
 @export var card_path_selected : bool
 @export var passive_screen_open : bool
@@ -408,10 +412,13 @@ class_name SaveLoader
 @export var add_count : int
 
 
+@export var seperator_days = []
 
+@export var id_pool : Array
 
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool
 @export var has_won : bool
 @export var is_archived : bool
 @export var archive_id : int
+@export var cur_version : String

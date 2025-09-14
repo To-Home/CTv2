@@ -48,9 +48,12 @@ func _ready():
 #	if OS.has_feature("DEMO") == true:
 #		debug = false
 		
-	steam_check()
+	#steam_check()
 	
 	SaveNum.tutorial_enabled = false
+	#SaveNum.current_char = 1
+	
+	
 	
 	var global_save_data : global_save
 	var global_setting_data : global_settings
@@ -70,12 +73,63 @@ func _ready():
 			"win_rate": global_save_data.win_rate,
 			"lose_count": global_save_data.lose_count,
 			"win_count": global_save_data.win_count,
+			
+			"char1_locked": global_save_data.char1_locked,
+			"char2_locked": global_save_data.char2_locked,
+			"char3_locked": global_save_data.char3_locked,
+			"char4_locked": global_save_data.char4_locked,
+			"char5_locked": global_save_data.char5_locked,
+			"char6_locked": global_save_data.char6_locked,
+			"char7_locked": global_save_data.char7_locked,
+			"char8_locked": global_save_data.char8_locked,
+			"char9_locked": global_save_data.char9_locked,
+			"char10_locked": global_save_data.char10_locked,
+			"char11_locked": global_save_data.char11_locked,
+			"char12_locked": global_save_data.char12_locked,
+			
+			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate()
+			
 			}
 			
 		var jsonstring = JSON.stringify(testsavedata)
 	
 		save_file.store_line(jsonstring)
 		save_file.close()
+	
+	
+	#FOR ADDED STATS ON PATCH 0.3.0
+	else:
+		global_save_data = global_save.new()
+		
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		if parsed_save.has("char1_locked") == false:
+			parsed_save["char1_locked"] = global_save_data.char1_locked
+			parsed_save["char2_locked"] = global_save_data.char2_locked
+			parsed_save["char3_locked"] = global_save_data.char3_locked
+			parsed_save["char4_locked"] = global_save_data.char4_locked
+			parsed_save["char5_locked"] = global_save_data.char5_locked
+			parsed_save["char6_locked"] = global_save_data.char6_locked
+			parsed_save["char7_locked"] = global_save_data.char7_locked
+			parsed_save["char8_locked"] = global_save_data.char8_locked
+			parsed_save["char9_locked"] = global_save_data.char9_locked
+			parsed_save["char10_locked"] = global_save_data.char10_locked
+			parsed_save["char11_locked"] = global_save_data.char11_locked
+			parsed_save["char12_locked"] = global_save_data.char12_locked
+			
+			parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate()
+		
+		
+		var jsonstring = JSON.stringify(parsed_save)
+
+		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		new_save_file.store_string(jsonstring)  # Writes your clean JSON
+		new_save_file.close()
+		
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		var data = global_settings.new()
@@ -238,7 +292,36 @@ func _ready():
 	
 	posi_color_thumbnail.color = Color.html(posi_bar_col)
 	nega_color_thumbnail.color = Color.html(nega_bar_col)
+	
+	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	
+	var parsed_save = JSON.parse_string(save_file.get_as_text())
+	
+	save_file.close()
 		
+	char_lock_status = {
+		1 : parsed_save["char1_locked"],
+		2 : parsed_save["char2_locked"],
+		3 : parsed_save["char3_locked"],
+		4 : parsed_save["char4_locked"],
+		5 : parsed_save["char5_locked"],
+		6 : parsed_save["char6_locked"],
+		7 : parsed_save["char7_locked"],
+		8 : parsed_save["char8_locked"],
+		9 : parsed_save["char9_locked"],
+		10 : parsed_save["char10_locked"],
+		11 : parsed_save["char11_locked"],
+		12 : parsed_save["char12_locked"],
+	}
+	
+	#QUEUE UP ALL ACH ALERTS
+	var n = 1
+	for x in parsed_save["ach_queue_dic"].size():
+		if parsed_save["ach_queue_dic"][str(n)]["is_queued"] == 1:
+			queued_alerts += [n]
+		n += 1
+	
 	
 	setup_settings()
 	
@@ -262,7 +345,95 @@ func _ready():
 	lowpass.cutoff_hz = 2000
 	var tween = self.create_tween()
 	tween.tween_property(bgm, "volume_db", 0, 3).from(-3)
+	
+	
+	popup_next_alert()
+	
+var queued_alerts : Array
+@onready var achievement_alert = $AchievementAlert
+@onready var achievement_desc = $AchievementAlert/AchievementDesc
+@onready var ach_animation_player = $AchievementAlert/AchAnimationPlayer
+@onready var ach_blocker = $AchBlocker
+@onready var ach_audio = $Audio/AchAudio
 
+
+func _on_achievement_confirm_button_pressed():
+	achievement_alert.visible = false
+	
+	var target = queued_alerts[0]
+	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	
+	var parsed_save = JSON.parse_string(save_file.get_as_text())
+	
+	save_file.close()
+	
+	
+	parsed_save["ach_queue_dic"][str(target)]["is_queued"] = 2
+	
+	queued_alerts.erase(target)
+	
+	if parsed_save["ach_queue_dic"][str(target)]["type"] == "CHARACTER":
+		parsed_save[("char" + str(parsed_save["ach_queue_dic"][str(target)]["id"]) + "_locked")] = false
+	
+	
+	char_lock_status = {
+		1 : parsed_save["char1_locked"],
+		2 : parsed_save["char2_locked"],
+		3 : parsed_save["char3_locked"],
+		4 : parsed_save["char4_locked"],
+		5 : parsed_save["char5_locked"],
+		6 : parsed_save["char6_locked"],
+		7 : parsed_save["char7_locked"],
+		8 : parsed_save["char8_locked"],
+		9 : parsed_save["char9_locked"],
+		10 : parsed_save["char10_locked"],
+		11 : parsed_save["char11_locked"],
+		12 : parsed_save["char12_locked"],
+	}
+	
+	var jsonstring = JSON.stringify(parsed_save)
+
+	var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+	new_save_file.store_string(jsonstring)  # Writes your clean JSON
+	new_save_file.close()
+	
+	
+	
+	if queued_alerts.size() > 0:
+		popup_next_alert()
+	else:
+		ach_blocker.visible = false
+	
+	
+	
+func popup_next_alert():
+	if queued_alerts.size() > 0:
+		ach_blocker.visible = true
+		
+		await get_tree().create_timer(0.5*Engine.time_scale).timeout
+		
+		ach_audio.play()
+		
+		var target = queued_alerts[0]
+		
+		achievement_alert.visible = true
+		ach_animation_player.play("ach_popup")
+		
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		
+		var desc = tr("[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!")
+		desc = desc.replace("xxx1", parsed_save["ach_queue_dic"][str(target)]["type"])
+		desc = desc.replace("xxx2", parsed_save["ach_queue_dic"][str(target)]["name"])
+		
+		achievement_desc.text = desc
+		
+		
 
 @onready var timer = $chart/Timer
 
@@ -422,7 +593,7 @@ func _on_save_1_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 1")
-	
+	update_portrait()
 	display_save_info()
 	
 func display_save_info():
@@ -437,6 +608,7 @@ func display_save_info():
 		
 		savefile.close()
 		
+		SaveNum.current_char = int(parsed_save["portrait_id"])
 		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(parsed_save["portrait_id"]) + ".png")
 		
 		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
@@ -489,7 +661,7 @@ func display_save_info():
 			else:
 				tutorial_toggle_button.button_pressed = false
 		
-		
+		SaveNum.current_char = 1
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		confirm_no_data.visible = true
@@ -503,8 +675,9 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 2")
+	update_portrait()
 	display_save_info()
-
+	
 
 func _on_save_3_pressed():
 	click_audio.play()
@@ -512,44 +685,110 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 3")
+	update_portrait()
 	display_save_info()
-
+	
 
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
 
-var portrait_id : int = 0
-var max_portrait_id = 1
+var portrait_id : int = 1
+var max_portrait_id = 2
+
+var char_lock_status : Dictionary
+
 
 func _on_next_profile_image_pressed():
+	max_portrait_id = SaveNum.prof_names.size()
+	
 	#click_audio.play()
 	if portrait_id < max_portrait_id:
 		portrait_id += 1
 	else:
-		portrait_id = 0	
+		portrait_id = 1	
 	
 	update_portrait()
 
 
 func _on_prev_profile_image_pressed():
 	#click_audio.play()
-	if portrait_id > 0:
+	if portrait_id > 1:
 		portrait_id -= 1
 	else:
 		portrait_id = max_portrait_id	
 	
 	update_portrait()
 
+
 @onready var profile_name_data = $ConfirmScreen/ConfirmNoData/ProfileNameData
+@onready var confirm_no_data_locked = $ConfirmScreen/ConfirmNoData_Locked
+@onready var confirm_no_data_lock_desc = $ConfirmScreen/ConfirmNoData_Locked/ConfirmNoData_LockDesc
+@onready var select_profile_pic_lock = $ConfirmScreen/ConfirmNoData_Locked/SelectProfilePicLock
+@onready var profile_name_data_lock = $ConfirmScreen/ConfirmNoData_Locked/ProfileNameDataLock
+@onready var confirm_no_data_tut = $ConfirmScreen/ConfirmNoData/ConfirmNoDataTut
 
 
 func update_portrait():
-	select_profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(portrait_id) + ".png")
-	SaveNum.new_prof_pic = portrait_id
-	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id])
-	if portrait_id == 1:
+	
+
+	if char_lock_status[portrait_id] == false:
+		print("$$$$$$ UNLOCKED")
+		#IF SEL CHAR IS NOT LOCKED
+		select_profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(portrait_id) + ".png")
+		
+		confirm_no_data.visible = true
+		confirm_no_data_locked.visible = false
+		
+		#CHECK DIFFICULTY LOCK STATUS
+		if SaveNum.difficulty == 0:
+			confirm_load.disabled = false
+		else:
+			confirm_load.disabled = true
+			
+			
+			
+	else:
+		#IF SEL CHAR IS LOCKED
+		print("$$$$$$ LOCKED", portrait_id)
+		select_profile_pic_lock.texture = load("res://Graphics/Portraits/TempPortLocked.png")
 		confirm_load.disabled = true
-	elif portrait_id == 0 and SaveNum.difficulty == 0:
-		confirm_load.disabled = false
+		
+		confirm_no_data.visible = false
+		confirm_no_data_locked.visible = true
+		
+		confirm_no_data_lock_desc.text = "[center]" + SaveNum.prof_names[portrait_id]["lock_desc"]
+	
+	
+	if portrait_id != 1:
+		tutorial_toggle_button.disabled = true
+		tutorial_toggle_button.button_pressed = false
+		
+		confirm_no_data_tut.visible = false
+		tutorial_toggle_button.visible = false
+		
+		
+		
+	else:
+		tutorial_toggle_button.disabled = false
+		
+		confirm_no_data_tut.visible = true
+		tutorial_toggle_button.visible = true
+		
+		
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+	
+		if parsed_save["tutorial_complete"] == false:
+			tutorial_toggle_button.button_pressed = true
+		
+	
+	
+	
+	SaveNum.current_char = portrait_id
+	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
+	profile_name_data_lock.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
 
 
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
@@ -602,7 +841,7 @@ func _on_prev_difficulty_pressed():
 	if SaveNum.difficulty == 1:
 		SaveNum.difficulty -= 1
 		select_difficulty_text.text = tr("[center]NORMAL")
-		if portrait_id == 0:
+		if char_lock_status[portrait_id] == false:
 			confirm_load.disabled = false
 		#tutorial_toggle_button.button_pressed = false
 		#tutorial_toggle_button.disabled = false
@@ -857,8 +1096,118 @@ func _on_stats_close_button_pressed():
 
 
 func delete_save(delete_link : String):
+	print("@@@@0000")
+	if FileAccess.file_exists(delete_link + "/savejson" + str(SaveNum.save_number) + ".save"):
+		if delete_link != "user://savegame0.save":
+			
+			#1. LOAD THE SAVE DATA AS PARSED_SAVE
+			print("@@@@1111")
+			var savefile = FileAccess.open(delete_link + "/savejson" + str(SaveNum.save_number) + ".save", FileAccess.READ)
+
+			var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+			savefile.close()
+			
+			var archive_id = Time.get_unix_time_from_system()
+			
+			#2. EDIT THE SAVE DATA TO ARCHIVE IT
+			print("@@@@2")
+			if parsed_save.has("is_archived") == true:
+				parsed_save["is_archived"] = true
+
+				var now = Time.get_datetime_dict_from_system(true)
+
+				var temp_year = str(now.year)
+				
+				while temp_year.length() < 4:
+					temp_year += "0" + temp_year
+				
+				var temp : String = temp_year
+				
+				
+				if str(now.month).length() == 1:
+					temp += "0" + str(now.month)
+				else:
+					temp += str(now.month)
+				
+				if str(now.day).length() == 1:
+					temp += "0" + str(now.day)
+				else:
+					temp += str(now.day)
+					
+				if str(now.hour).length() == 1:
+					temp += "0" + str(now.hour)
+				else:
+					temp += str(now.hour)
+					
+				if str(now.minute).length() == 1:
+					temp += "0" + str(now.minute)
+				else:
+					temp += str(now.minute)
+					
+				if str(now.second).length() == 1:
+					temp += "0" + str(now.second)
+				else:
+					temp += str(now.second)
+
+				
+				archive_id = int(temp)
+				
+				parsed_save["archive_id"] = archive_id
+				parsed_save["game_over_triggered"] = true
+				
+			
+			#3. DO THE SAME FOR STOCK DATA
+			print("@@@@3")
+			var stocksavefile = FileAccess.open(delete_link + "/" + str(parsed_save["stock_data"]["0"]["rand_id"]) + ".save", FileAccess.READ)	
+			
+			var parsed_stock_save = JSON.parse_string(stocksavefile.get_as_text())
+			
+			stocksavefile.close()
+			
+			#MAKE AN ARCHIVE FOLDER IF THERE AINT ONE ALREADY
+			print("@@@@4")
+			if DirAccess.dir_exists_absolute("user://archive") == false:
+				DirAccess.make_dir_absolute("user://archive")
+					
+			
+			#MAKE THE ARCHIVE SPECIFIC FOLDER
+			print("@@@@5")
+			DirAccess.make_dir_absolute("user://archive/" + str(archive_id))
+			
+			
+			#MAKE THE ARCHIVE SAVE FILE
+			print("@@@@6")
+			var save_file = FileAccess.open("user://archive/" + str(archive_id) + "/archive.save", FileAccess.WRITE)	
+			
+			#SAVE EDITED SAVE DATA
+			print("@@@@7")
+			var jsonstring = JSON.stringify(parsed_save)
+			
+			save_file.store_line(jsonstring)
+
+			save_file.close()
+			
+			
+			#MAKE THE ARCHIVE STOCK FILE
+			print("@@@@8")
+			var save_file_stock = FileAccess.open("user://archive/" + str(archive_id) + "/" + str(parsed_save["stock_data"]["0"]["rand_id"]) + ".save", FileAccess.WRITE)	
+			
+			#SAVE ARCHIVE STOCK DATA
+			print("@@@@9")
+			var jsonstring_stock = JSON.stringify(parsed_stock_save)
+			save_file_stock.store_line(jsonstring_stock)
+
+			save_file_stock.close()
+			
+				
+				
+	###
 	if FileAccess.file_exists(delete_link + "/savegame" + str(SaveNum.save_number) + ".tres"):
 		pass
+		
+		
+		
 	if FileAccess.file_exists(delete_link + "/savejson" + str(SaveNum.save_number) + ".save"):
 		if delete_link != "user://savegame0.save":
 			
@@ -892,6 +1241,10 @@ func delete_save(delete_link : String):
 #
 		else:
 			DirAccess.remove_absolute(delete_link)	
+		
+		
+		
+		
 		
 	var global_save_data : global_save
 	
@@ -1465,6 +1818,17 @@ func _on_reset_bar_color_pressed():
 
 
 
+
+
+
+@onready var history_window = $HistoryWindow
+@onready var history_container = $HistoryWindow/ScrollContainer/HistoryContainer
+
+@onready var winrate_label = $HistoryWindow/Panel3/WinrateLabel
+@onready var no_history = $HistoryWindow/NoHistory
+
+@onready var scroll_container = $HistoryWindow/ScrollContainer
+
 func _on_history_button_pressed():
 	
 #		var global_save_data: global_save = SafeResourceLoader.load("user://savegame0.tres") as global_save
@@ -1474,24 +1838,205 @@ func _on_history_button_pressed():
 #
 	#get_tree().change_scene_to_file("res://MainScreen.tscn")
 	
-	var dir := DirAccess.open("user://archive")
-	if dir == null: printerr("Could not open folder"); return
+	click_audio.play()
 	
-	dir.list_dir_begin()
-	
-	var all_archive_ids = dir.get_directories()
+	if history_container.get_child_count() == 0:
+		
+		if DirAccess.dir_exists_absolute("user://archive") == false:
+			DirAccess.make_dir_absolute("user://archive")
+		
+		var dir := DirAccess.open("user://archive")
+		if dir == null: printerr("Could not open folder"); return
+		
+		
+		
+		dir.list_dir_begin()
+		
+		var all_archive_ids: Array[String]
+		all_archive_ids.assign(dir.get_directories())
 
-	all_archive_ids.sort()
-		
-	print("ALL IDS ", all_archive_ids)
 		
 		
-	var target_id = 0
+		print("ALL IDS ", all_archive_ids)
+			
+			
+	#	var target_id = 0
+	#
+	#	if all_archive_ids.size() > 0:
+	#		target_id = int(all_archive_ids[0])
+		
+		history_window.visible = true
+		
+		all_archive_ids.sort_custom(func(a,b): return int(a) > int(b))
+		
+		print("ALL IDS ", all_archive_ids)
+		
+		if all_archive_ids.size() > 0:
+			no_history.visible = false
+			scroll_container.visible = true
+			
+			for n in all_archive_ids.size():
+				var x = load("res://history_box_0.tscn")
+				var newbox : history_box = x.instantiate()
+				newbox.mainscreen = self
+				history_container.add_child(newbox)
+
+				newbox.setup_save(str(all_archive_ids[n]))
+			
+			
+			var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			
+			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+			
+			global_save_data.close()
+			
+			
+			var new_win_rate: float = (parsed_save["win_count"] / (parsed_save["win_count"] + (parsed_save["lose_count"]))) * 100
+			#global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
+			new_win_rate = snapped(new_win_rate, 0.1)
+			
+			if parsed_save["lose_count"] + parsed_save["win_count"] == 0:
+				parsed_save["win_rate"] = 0
+			
+			var desc_pt2 = tr(" (WIN RATE: ") + str(new_win_rate) + "%)"
+			var desc_pt1 = "[center]" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES")
+			
+			winrate_label.text = desc_pt1 + desc_pt2
+		
+		else:
+			no_history.visible = true
+			scroll_container.visible = false
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		
+		var new_win_rate: float = (parsed_save["win_count"] / (parsed_save["win_count"] + (parsed_save["lose_count"]))) * 100
+		#global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
+		new_win_rate = snapped(new_win_rate, 0.1)
+		
+		if parsed_save["lose_count"] + parsed_save["win_count"] == 0:
+			parsed_save["win_rate"] = 0
+		
+		var desc_pt2 = tr(" (WIN RATE: ") + str(new_win_rate) + "%)"
+		var desc_pt1 = "[right]" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES")
+		
+		winrate_label.text = desc_pt1 + desc_pt2
+			
+
+
+func _on_history_box_0_mouse_entered():
+	pass # Replace with function body.
+
+
+func _on_history_box_0_mouse_exited():
+	pass # Replace with function body.
+
+
+func _on_close_history_button_pressed():
+	for x in history_container.get_child_count():
+		var target = history_container.get_child(x)
+		target.queue_free()
 	
-	if all_archive_ids.size() > 0:
-		target_id = int(all_archive_ids[0])
+	history_window.visible = false
 	
-	SaveNum.archive_id = target_id
+	#history_window.get_child(0).queue_free()
+
+
+@onready var save_preview = $HistoryWindow/SavePreview
+@onready var cards_preview_whole = $HistoryWindow/SavePreview/CardsPreviewWhole
+@onready var cards_preview = $HistoryWindow/SavePreview/CardsPreviewWhole/CardsPreview
+@onready var cards_container = $HistoryWindow/SavePreview/CardsPreviewWhole/CardsPreview/CardsContainer
+@onready var card_display_0 = $HistoryWindow/SavePreview/CardsPreviewWhole/CardsPreview/CardsContainer/CardDisplay0
+@onready var perks_preview_whole = $HistoryWindow/SavePreview/PerksPreviewWhole
+@onready var perks_preview = $HistoryWindow/SavePreview/PerksPreviewWhole/PerksPreview
+@onready var perks_container = $HistoryWindow/SavePreview/PerksPreviewWhole/PerksPreview/PerksContainer
+@onready var perk_display_0 = $HistoryWindow/SavePreview/PerksPreviewWhole/PerksPreview/PerksContainer/PerkDisplay0
+
+
+
+
+@onready var char_preview = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview
+@onready var char_cards_preview = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview
+@onready var char_perks_preview = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview
+
+
+@onready var char_cards_preview_panel = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel
+@onready var char_perks_preview_panel = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel
+@onready var char_card_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0
+@onready var char_perk_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0
+
+
+func _on_preview_hover_button_mouse_entered():
+	var char_cards : Dictionary = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
+	var char_perks : Dictionary = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
+	
+	if char_cards.keys().size() > 0:
+		char_cards_preview.visible = true
+		var key = char_cards.keys()
+		
+		for x in char_cards.keys().size():
+			
+			var new = char_card_display_0.duplicate()
+			char_card_display_0.add_sibling(new)
+			new.visible = true
+			
+			var target : TextureRect = new.get_child(0)
+			#var keys : Array = parsed_save["full_deck"].keys()
+			var dict_key = key[x]
+			
+			var index = char_cards[dict_key]["index"]
+			target.texture = ItemDic.norm_items[str(index)]["thumbnail"]
+		
+			
+	else:
+		char_cards_preview.visible = false
 	
 	
-	Events.change_scene.emit("res://MainScreen.tscn")
+	if char_perks.keys().size() > 0:
+		char_perks_preview.visible = true
+		var list = char_perks.keys()
+		
+		for x in char_perks.keys().size():
+			var new = char_perk_display_0.duplicate()
+			char_perk_display_0.add_sibling(new)
+			new.visible = true
+			
+			var target : TextureRect = new.get_child(0)
+			var dict_key = list[x]
+			var index = char_perks[dict_key]["id"]
+			
+			target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
+			
+	else:
+		char_perks_preview.visible = false
+	
+		
+	
+	char_preview.visible = true
+	
+	
+	char_cards_container.size.y = 0
+	char_cards_preview_panel.size.y = char_cards_container.size.y + 15
+	
+	char_perks_container.size.y = 0
+	char_perks_preview_panel.size.y = char_perks_container.size.y + 15
+	
+	
+
+@onready var char_cards_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer
+@onready var char_perks_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer
+
+func _on_preview_hover_button_mouse_exited():
+	
+	for x in char_perks_container.get_child_count() - 1:
+		char_perks_container.get_child(1).free()
+	
+	for x in char_cards_container.get_child_count() - 1:
+		char_cards_container.get_child(1).free()
+	
+	
+	char_preview.visible = false

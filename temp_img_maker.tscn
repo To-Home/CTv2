@@ -1,17 +1,21 @@
-[gd_scene load_steps=57 format=3 uid="uid://bqgswadvt7x6p"]
+[gd_scene load_steps=67 format=3 uid="uid://bqgswadvt7x6p"]
 
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_sl7ox"]
 [ext_resource type="Script" path="res://start_screen.gd" id="2_na2re"]
 [ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="3_y8cmv"]
-[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
+[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="5_4aa8n"]
+[ext_resource type="Texture2D" uid="uid://brg77vk3a0hkc" path="res://promo/bg.png" id="5_373px"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="5_pefmr"]
+[ext_resource type="Texture2D" uid="uid://x600mpkg72c3" path="res://promo/bear.png" id="6_8by38"]
+[ext_resource type="Texture2D" uid="uid://wnl3ela3eaka" path="res://Graphics/UI/FRAMES/argf.png" id="6_bttl1"]
 [ext_resource type="Texture2D" uid="uid://bh2pibdxf7ugv" path="res://Graphics/UI/FRAMES/portrait_frame.png" id="6_ephkr"]
-[ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort0.png" id="7_8ed8x"]
+[ext_resource type="Texture2D" uid="uid://wheifbnlc68m" path="res://Graphics/UI/FRAMES/plus.png" id="7_stesl"]
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="8_t436b"]
 [ext_resource type="Texture2D" uid="uid://cgww4xf2a4qdx" path="res://Graphics/UI/Buttons/nextpage2.png" id="9_hskod"]
 [ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="10_mpi3v"]
 [ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="11_lfro0"]
+[ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort1.png" id="12_4jbre"]
 [ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="12_sgpg1"]
 [ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="13_ff71y"]
 [ext_resource type="Texture2D" uid="uid://gyufsj666l63" path="res://Graphics/UI/Buttons/togglebutton1.png" id="14_ej1hp"]
@@ -25,11 +29,12 @@
 [ext_resource type="Texture2D" uid="uid://caufw37s4f65e" path="res://Graphics/UI/start/Sprite-0003.png" id="22_crq2p"]
 [ext_resource type="Texture2D" uid="uid://dubj2opoev7wk" path="res://Graphics/UI/start/Sprite-0004.png" id="23_phjwt"]
 [ext_resource type="AudioStream" uid="uid://t6gayq6cuhhp" path="res://SFX/music/loop_bgm.wav" id="24_ygdu5"]
-[ext_resource type="Material" uid="uid://d2bk05b05hxy3" path="res://temp_img_maker.tres" id="25_t85uj"]
 [ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="26_wa6gq"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="27_aywuy"]
 [ext_resource type="AudioStream" uid="uid://ben3pte6acaxv" path="res://SFX/s2/blip4.wav" id="28_hi7yx"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="29_323tf"]
+[ext_resource type="Script" path="res://label_resizer.gd" id="31_1xikc"]
+[ext_resource type="FontFile" uid="uid://8veiaxvq2xy8" path="res://fonts/LanaPixel.ttf" id="32_33dph"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a48qn"]
 shader = ExtResource("3_y8cmv")
@@ -41,26 +46,26 @@ shader_parameter/spin_rotation = 1.44
 shader_parameter/spin_speed = 10.0
 shader_parameter/offset = Vector2(0, 0)
 shader_parameter/colour_1 = Color(0, 0.0313726, 0, 1)
-shader_parameter/colour_2 = Color(0.133333, 0.0705882, 0.101961, 1)
+shader_parameter/colour_2 = Color(0.0666667, 0.0705882, 0.258824, 1)
 shader_parameter/colour_3 = Color(0.117647, 0.188235, 0.215686, 1)
 shader_parameter/contrast = -1.5
 shader_parameter/spin_amount = 0.06
 shader_parameter/pixel_filter = 300.0
 
 [sub_resource type="Gradient" id="Gradient_i7bxi"]
-offsets = PackedFloat32Array(0, 0.292308, 0.994872)
-colors = PackedColorArray(0, 0, 0, 0.862745, 0, 0, 0, 0.862745, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0.434091, 0.884091, 0.994872)
+colors = PackedColorArray(0, 0, 0, 0.862745, 0, 0, 0, 0.136039, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_c1qeh"]
 gradient = SubResource("Gradient_i7bxi")
-fill_from = Vector2(0.527066, 0.404558)
-fill_to = Vector2(0.504274, 1)
+fill_from = Vector2(0.521368, 0.0626781)
+fill_to = Vector2(0.521368, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gkhqd"]
 texture = ExtResource("20_tsfb1")
-texture_margin_left = 288.0
+texture_margin_left = 36.0
 texture_margin_top = 41.0
-texture_margin_right = 20.0
+texture_margin_right = 33.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lfpbm"]
@@ -121,6 +126,522 @@ texture = ExtResource("13_ff71y")
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_l12vt"]
 
+[sub_resource type="Shader" id="Shader_18v31"]
+code = "/*
+Shader from Godot Shaders - the free shader library.
+godotshaders.com/shader/VHS-and-CRT-monitor-effect
+
+This shader is under CC0 license. Feel free to use, improve and 
+change this shader according to your needs and consider sharing 
+the modified result to godotshaders.com.
+*/
+
+shader_type canvas_item;
+
+//*** IMPORTANT! ***/ 
+// - If you are using this shader to affect the node it is applied to set 'overlay' to false (unchecked in the instepctor).
+// - If you are using this shader as an overlay, and want the shader to affect the nodes below in the Scene hierarchy,
+//   set 'overlay' to true (checked in the inspector).
+// On Mac there is potentially a bug causing this to not work properly. If that is the case and you want to use the shader as an overlay
+// change all \"overlay ? SCREEN_TEXTURE : TEXTURE\" to only \"SCREEN_TEXTURE\" on lines 129-140, and \"vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV);\"
+// to \"vec2 uv = warp(SCREEN_UV);\" on line 98.
+uniform bool overlay = false;
+
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+
+uniform float scanlines_opacity : hint_range(0.0, 1.0) = 0.4;
+uniform float scanlines_width : hint_range(0.0, 0.5) = 0.25;
+uniform float grille_opacity : hint_range(0.0, 1.0) = 0.3;
+uniform vec2 resolution = vec2(640.0, 480.0); // Set the number of rows and columns the texture will be divided in. Scanlines and grille will make a square based on these values
+
+uniform bool pixelate = true; // Fill each square (\"pixel\") with a sampled color, creating a pixel look and a more accurate representation of how a CRT monitor would work.
+
+uniform bool roll = true;
+uniform float roll_speed = 8.0; // Positive values are down, negative are up
+uniform float roll_size : hint_range(0.0, 100.0) = 15.0;
+uniform float roll_variation : hint_range(0.1, 5.0) = 1.8; // This valie is not an exact science. You have to play around with the value to find a look you like. How this works is explained in the code below.
+uniform float distort_intensity : hint_range(0.0, 0.2) = 0.05; // The distortion created by the rolling effect.
+
+uniform float noise_opacity : hint_range(0.0, 1.0) = 0.4;
+uniform float noise_speed = 5.0; // There is a movement in the noise pattern that can be hard to see first. This sets the speed of that movement.
+
+uniform float static_noise_intensity : hint_range(0.0, 1.0) = 0.06;
+
+uniform float aberration : hint_range(-1.0, 1.0) = 0.03; // Chromatic aberration, a distortion on each color channel.
+uniform float brightness = 1.4; // When adding scanline gaps and grille the image can get very dark. Brightness tries to compensate for that.
+uniform bool discolor = true; // Add a discolor effect simulating a VHS
+
+uniform float warp_amount :hint_range(0.0, 5.0) = 1.0; // Warp the texture edges simulating the curved glass of a CRT monitor or old TV.
+uniform bool clip_warp = false;
+
+uniform float vignette_intensity = 0.4; // Size of the vignette, how far towards the middle it should go.
+uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
+
+// Used by the noise functin to generate a pseudo random value between 0.0 and 1.0
+vec2 random(vec2 uv){
+    uv = vec2( dot(uv, vec2(127.1,311.7) ),
+               dot(uv, vec2(269.5,183.3) ) );
+    return -1.0 + 2.0 * fract(sin(uv) * 43758.5453123);
+}
+
+// Generate a Perlin noise used by the distortion effects
+float noise(vec2 uv) {
+    vec2 uv_index = floor(uv);
+    vec2 uv_fract = fract(uv);
+
+    vec2 blur = smoothstep(0.0, 1.0, uv_fract);
+
+    return mix( mix( dot( random(uv_index + vec2(0.0,0.0) ), uv_fract - vec2(0.0,0.0) ),
+                     dot( random(uv_index + vec2(1.0,0.0) ), uv_fract - vec2(1.0,0.0) ), blur.x),
+                mix( dot( random(uv_index + vec2(0.0,1.0) ), uv_fract - vec2(0.0,1.0) ),
+                     dot( random(uv_index + vec2(1.0,1.0) ), uv_fract - vec2(1.0,1.0) ), blur.x), blur.y) * 0.5 + 0.5;
+}
+
+// Takes in the UV and warps the edges, creating the spherized effect
+vec2 warp(vec2 uv){
+	vec2 delta = uv - 0.5;
+	float delta2 = dot(delta.xy, delta.xy);
+	float delta4 = delta2 * delta2;
+	float delta_offset = delta4 * warp_amount;
+	
+	return uv + delta * delta_offset;
+}
+
+// Adds a black border to hide stretched pixel created by the warp effect
+float border (vec2 uv){
+	float radius = min(warp_amount, 0.08);
+	radius = max(min(min(abs(radius * 2.0), abs(1.0)), abs(1.0)), 1e-5);
+	vec2 abs_uv = abs(uv * 2.0 - 1.0) - vec2(1.0, 1.0) + radius;
+	float dist = length(max(vec2(0.0), abs_uv)) / radius;
+	float square = smoothstep(0.96, 1.0, dist);
+	return clamp(1.0 - square, 0.0, 1.0);
+}
+
+// Adds a vignette shadow to the edges of the image
+float vignette(vec2 uv){
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * 15.0;
+	return pow(vignette, vignette_intensity * vignette_opacity);
+}
+
+void fragment()
+{
+	vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV); // Warp the uv. uv will be used in most cases instead of UV to keep the warping
+	vec2 text_uv = uv;
+	vec2 roll_uv = vec2(0.0);
+	float time = roll ? TIME : 0.0;
+	
+
+	// Pixelate the texture based on the given resolution.
+	if (pixelate)
+	{
+		text_uv = ceil(uv * resolution) / resolution;
+	}
+	
+	// Create the rolling effect. We need roll_line a bit later to make the noise effect.
+	// That is why this runs if roll is true OR noise_opacity is over 0.
+	float roll_line = 0.0;
+	if (roll || noise_opacity > 0.0)
+	{
+		// Create the areas/lines where the texture will be distorted.
+		roll_line = smoothstep(0.3, 0.9, sin(uv.y * roll_size - (time * roll_speed) ) );
+		// Create more lines of a different size and apply to the first set of lines. This creates a bit of variation.
+		roll_line *= roll_line * smoothstep(0.3, 0.9, sin(uv.y * roll_size * roll_variation - (time * roll_speed * roll_variation) ) );
+		// Distort the UV where where the lines are
+		roll_uv = vec2(( roll_line * distort_intensity * (1.-UV.x)), 0.0);
+	}
+	
+	vec4 text;
+	if (roll)
+	{
+		// If roll is true distort the texture with roll_uv. The texture is split up into RGB to 
+		// make some chromatic aberration. We apply the aberration to the red and green channels accorging to the aberration parameter
+		// and intensify it a bit in the roll distortion.
+		text.r = texture(SCREEN_TEXTURE, text_uv + roll_uv * 0.8 + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv + roll_uv * 1.2 - vec2(aberration, 0.0) * .1 ).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv + roll_uv).b;
+		text.a = 1.0;
+	}
+	else
+	{
+		// If roll is false only apply the aberration without any distorion. The aberration values are very small so the .1 is only 
+		// to make the slider in the Inspector less sensitive.
+		text.r = texture(SCREEN_TEXTURE, text_uv + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv - vec2(aberration, 0.0) * .1).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv).b;
+		text.a = 1.0;
+	}
+	
+	float r = text.r;
+	float g = text.g;
+	float b = text.b;
+	
+	uv = warp(UV);
+	
+	// CRT monitors don't have pixels but groups of red, green and blue dots or lines, called grille. We isolate the texture's color channels 
+	// and divide it up in 3 offsetted lines to show the red, green and blue colors next to each other, with a small black gap between.
+	if (grille_opacity > 0.0){
+		
+		float g_r = smoothstep(0.85, 0.95, abs(sin(uv.x * (resolution.x * 3.14159265))));
+		r = mix(r, r * g_r, grille_opacity);
+		
+		float g_g = smoothstep(0.85, 0.95, abs(sin(1.05 + uv.x * (resolution.x * 3.14159265))));
+		g = mix(g, g * g_g, grille_opacity);
+		
+		float b_b = smoothstep(0.85, 0.95, abs(sin(2.1 + uv.x * (resolution.x * 3.14159265))));
+		b = mix(b, b * b_b, grille_opacity);
+		
+	}
+	
+	// Apply the grille to the texture's color channels and apply Brightness. Since the grille and the scanlines (below) make the image very dark you
+	// can compensate by increasing the brightness.
+	text.r = clamp(r * brightness, 0.0, 1.0);
+	text.g = clamp(g * brightness, 0.0, 1.0);
+	text.b = clamp(b * brightness, 0.0, 1.0);
+	
+	// Scanlines are the horizontal lines that make up the image on a CRT monitor. 
+	// Here we are actual setting the black gap between each line, which I guess is not the right definition of the word, but you get the idea  
+	float scanlines = 0.5;
+	if (scanlines_opacity > 0.0)
+	{
+		// Same technique as above, create lines with sine and applying it to the texture. Smoothstep to allow setting the line size.
+		scanlines = smoothstep(scanlines_width, scanlines_width + 0.5, abs(sin(uv.y * (resolution.y * 3.14159265))));
+		text.rgb = mix(text.rgb, text.rgb * vec3(scanlines), scanlines_opacity);
+	}
+	
+	// Apply the banded noise.
+	if (noise_opacity > 0.0)
+	{
+		// Generate a noise pattern that is very stretched horizontally, and animate it with noise_speed
+		float noise = smoothstep(0.4, 0.5, noise(uv * vec2(2.0, 200.0) + vec2(10.0, (TIME * (noise_speed))) ) );
+		
+		// We use roll_line (set above) to define how big the noise should be vertically (multiplying cuts off all black parts).
+		// We also add in some basic noise with random() to break up the noise pattern above. The noise is sized according to 
+		// the resolution value set in the inspector. If you don't like this look you can 
+		// change \"ceil(uv * resolution) / resolution\" to only \"uv\" to make it less pixelated. Or multiply resolution with som value
+		// greater than 1.0 to make them smaller.
+		roll_line *= noise * scanlines * clamp(random((ceil(uv * resolution) / resolution) + vec2(TIME * 0.8, 0.0)).x + 0.8, 0.0, 1.0);
+		// Add it to the texture based on noise_opacity
+		text.rgb = clamp(mix(text.rgb, text.rgb + roll_line, noise_opacity), vec3(0.0), vec3(1.0));
+	}
+	
+	// Apply static noise by generating it over the whole screen in the same way as above
+	if (static_noise_intensity > 0.0)
+	{
+		text.rgb += clamp(random((ceil(uv * resolution) / resolution) + fract(TIME)).x, 0.0, 1.0) * static_noise_intensity;
+	}
+	
+	// Apply a black border to hide imperfections caused by the warping.
+	// Also apply the vignette
+	text.rgb *= border(uv);
+	text.rgb *= vignette(uv);
+	// Hides the black border and make that area transparent. Good if you want to add the the texture on top an image of a TV or monitor.
+	if (clip_warp)
+	{
+		text.a = border(uv);
+	}
+	
+	// Apply discoloration to get a VHS look (lower saturation and higher contrast)
+	// You can play with the values below or expose them in the Inspector.
+	float saturation = 0.5;
+	float contrast = 1.2;
+	if (discolor)
+	{
+		// Saturation
+		vec3 greyscale = vec3(text.r + text.g + text.b) / 3.;
+		text.rgb = mix(text.rgb, greyscale, saturation);
+		
+		// Contrast
+		float midpoint = pow(0.5, 2.2);
+		text.rgb = (text.rgb - vec3(midpoint)) * contrast + midpoint;
+	}
+	
+	COLOR = text;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_atksc"]
+resource_local_to_scene = true
+shader = SubResource("Shader_18v31")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.413
+shader_parameter/scanlines_width = 0.184
+shader_parameter/grille_opacity = 0.236
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/pixelate = false
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 2.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.1
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.229
+shader_parameter/aberration = 0.01
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 5.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 1.755
+shader_parameter/vignette_opacity = 0.261
+
+[sub_resource type="Shader" id="Shader_ehceg"]
+code = "/*
+Shader from Godot Shaders - the free shader library.
+godotshaders.com/shader/VHS-and-CRT-monitor-effect
+
+This shader is under CC0 license. Feel free to use, improve and 
+change this shader according to your needs and consider sharing 
+the modified result to godotshaders.com.
+*/
+
+shader_type canvas_item;
+
+//*** IMPORTANT! ***/ 
+// - If you are using this shader to affect the node it is applied to set 'overlay' to false (unchecked in the instepctor).
+// - If you are using this shader as an overlay, and want the shader to affect the nodes below in the Scene hierarchy,
+//   set 'overlay' to true (checked in the inspector).
+// On Mac there is potentially a bug causing this to not work properly. If that is the case and you want to use the shader as an overlay
+// change all \"overlay ? SCREEN_TEXTURE : TEXTURE\" to only \"SCREEN_TEXTURE\" on lines 129-140, and \"vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV);\"
+// to \"vec2 uv = warp(SCREEN_UV);\" on line 98.
+uniform bool overlay = false;
+
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+
+uniform float scanlines_opacity : hint_range(0.0, 1.0) = 0.4;
+uniform float scanlines_width : hint_range(0.0, 0.5) = 0.25;
+uniform float grille_opacity : hint_range(0.0, 1.0) = 0.3;
+uniform vec2 resolution = vec2(640.0, 480.0); // Set the number of rows and columns the texture will be divided in. Scanlines and grille will make a square based on these values
+
+uniform bool pixelate = true; // Fill each square (\"pixel\") with a sampled color, creating a pixel look and a more accurate representation of how a CRT monitor would work.
+
+uniform bool roll = true;
+uniform float roll_speed = 8.0; // Positive values are down, negative are up
+uniform float roll_size : hint_range(0.0, 100.0) = 15.0;
+uniform float roll_variation : hint_range(0.1, 5.0) = 1.8; // This valie is not an exact science. You have to play around with the value to find a look you like. How this works is explained in the code below.
+uniform float distort_intensity : hint_range(0.0, 0.2) = 0.05; // The distortion created by the rolling effect.
+
+uniform float noise_opacity : hint_range(0.0, 1.0) = 0.4;
+uniform float noise_speed = 5.0; // There is a movement in the noise pattern that can be hard to see first. This sets the speed of that movement.
+
+uniform float static_noise_intensity : hint_range(0.0, 1.0) = 0.06;
+
+uniform float aberration : hint_range(-1.0, 1.0) = 0.03; // Chromatic aberration, a distortion on each color channel.
+uniform float brightness = 1.4; // When adding scanline gaps and grille the image can get very dark. Brightness tries to compensate for that.
+uniform bool discolor = true; // Add a discolor effect simulating a VHS
+
+uniform float warp_amount :hint_range(0.0, 5.0) = 1.0; // Warp the texture edges simulating the curved glass of a CRT monitor or old TV.
+uniform bool clip_warp = false;
+
+uniform float vignette_intensity = 0.4; // Size of the vignette, how far towards the middle it should go.
+uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
+
+// Used by the noise functin to generate a pseudo random value between 0.0 and 1.0
+vec2 random(vec2 uv){
+    uv = vec2( dot(uv, vec2(127.1,311.7) ),
+               dot(uv, vec2(269.5,183.3) ) );
+    return -1.0 + 2.0 * fract(sin(uv) * 43758.5453123);
+}
+
+// Generate a Perlin noise used by the distortion effects
+float noise(vec2 uv) {
+    vec2 uv_index = floor(uv);
+    vec2 uv_fract = fract(uv);
+
+    vec2 blur = smoothstep(0.0, 1.0, uv_fract);
+
+    return mix( mix( dot( random(uv_index + vec2(0.0,0.0) ), uv_fract - vec2(0.0,0.0) ),
+                     dot( random(uv_index + vec2(1.0,0.0) ), uv_fract - vec2(1.0,0.0) ), blur.x),
+                mix( dot( random(uv_index + vec2(0.0,1.0) ), uv_fract - vec2(0.0,1.0) ),
+                     dot( random(uv_index + vec2(1.0,1.0) ), uv_fract - vec2(1.0,1.0) ), blur.x), blur.y) * 0.5 + 0.5;
+}
+
+// Takes in the UV and warps the edges, creating the spherized effect
+vec2 warp(vec2 uv){
+	vec2 delta = uv - 0.5;
+	float delta2 = dot(delta.xy, delta.xy);
+	float delta4 = delta2 * delta2;
+	float delta_offset = delta4 * warp_amount;
+	
+	return uv + delta * delta_offset;
+}
+
+// Adds a black border to hide stretched pixel created by the warp effect
+float border (vec2 uv){
+	float radius = min(warp_amount, 0.08);
+	radius = max(min(min(abs(radius * 2.0), abs(1.0)), abs(1.0)), 1e-5);
+	vec2 abs_uv = abs(uv * 2.0 - 1.0) - vec2(1.0, 1.0) + radius;
+	float dist = length(max(vec2(0.0), abs_uv)) / radius;
+	float square = smoothstep(0.96, 1.0, dist);
+	return clamp(1.0 - square, 0.0, 1.0);
+}
+
+// Adds a vignette shadow to the edges of the image
+float vignette(vec2 uv){
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * 15.0;
+	return pow(vignette, vignette_intensity * vignette_opacity);
+}
+
+void fragment()
+{
+	vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV); // Warp the uv. uv will be used in most cases instead of UV to keep the warping
+	vec2 text_uv = uv;
+	vec2 roll_uv = vec2(0.0);
+	float time = roll ? TIME : 0.0;
+	
+
+	// Pixelate the texture based on the given resolution.
+	if (pixelate)
+	{
+		text_uv = ceil(uv * resolution) / resolution;
+	}
+	
+	// Create the rolling effect. We need roll_line a bit later to make the noise effect.
+	// That is why this runs if roll is true OR noise_opacity is over 0.
+	float roll_line = 0.0;
+	if (roll || noise_opacity > 0.0)
+	{
+		// Create the areas/lines where the texture will be distorted.
+		roll_line = smoothstep(0.3, 0.9, sin(uv.y * roll_size - (time * roll_speed) ) );
+		// Create more lines of a different size and apply to the first set of lines. This creates a bit of variation.
+		roll_line *= roll_line * smoothstep(0.3, 0.9, sin(uv.y * roll_size * roll_variation - (time * roll_speed * roll_variation) ) );
+		// Distort the UV where where the lines are
+		roll_uv = vec2(( roll_line * distort_intensity * (1.-UV.x)), 0.0);
+	}
+	
+	vec4 text;
+	if (roll)
+	{
+		// If roll is true distort the texture with roll_uv. The texture is split up into RGB to 
+		// make some chromatic aberration. We apply the aberration to the red and green channels accorging to the aberration parameter
+		// and intensify it a bit in the roll distortion.
+		text.r = texture(SCREEN_TEXTURE, text_uv + roll_uv * 0.8 + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv + roll_uv * 1.2 - vec2(aberration, 0.0) * .1 ).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv + roll_uv).b;
+		text.a = 1.0;
+	}
+	else
+	{
+		// If roll is false only apply the aberration without any distorion. The aberration values are very small so the .1 is only 
+		// to make the slider in the Inspector less sensitive.
+		text.r = texture(SCREEN_TEXTURE, text_uv + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv - vec2(aberration, 0.0) * .1).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv).b;
+		text.a = 1.0;
+	}
+	
+	float r = text.r;
+	float g = text.g;
+	float b = text.b;
+	
+	uv = warp(UV);
+	
+	// CRT monitors don't have pixels but groups of red, green and blue dots or lines, called grille. We isolate the texture's color channels 
+	// and divide it up in 3 offsetted lines to show the red, green and blue colors next to each other, with a small black gap between.
+	if (grille_opacity > 0.0){
+		
+		float g_r = smoothstep(0.85, 0.95, abs(sin(uv.x * (resolution.x * 3.14159265))));
+		r = mix(r, r * g_r, grille_opacity);
+		
+		float g_g = smoothstep(0.85, 0.95, abs(sin(1.05 + uv.x * (resolution.x * 3.14159265))));
+		g = mix(g, g * g_g, grille_opacity);
+		
+		float b_b = smoothstep(0.85, 0.95, abs(sin(2.1 + uv.x * (resolution.x * 3.14159265))));
+		b = mix(b, b * b_b, grille_opacity);
+		
+	}
+	
+	// Apply the grille to the texture's color channels and apply Brightness. Since the grille and the scanlines (below) make the image very dark you
+	// can compensate by increasing the brightness.
+	text.r = clamp(r * brightness, 0.0, 1.0);
+	text.g = clamp(g * brightness, 0.0, 1.0);
+	text.b = clamp(b * brightness, 0.0, 1.0);
+	
+	// Scanlines are the horizontal lines that make up the image on a CRT monitor. 
+	// Here we are actual setting the black gap between each line, which I guess is not the right definition of the word, but you get the idea  
+	float scanlines = 0.5;
+	if (scanlines_opacity > 0.0)
+	{
+		// Same technique as above, create lines with sine and applying it to the texture. Smoothstep to allow setting the line size.
+		scanlines = smoothstep(scanlines_width, scanlines_width + 0.5, abs(sin(uv.y * (resolution.y * 3.14159265))));
+		text.rgb = mix(text.rgb, text.rgb * vec3(scanlines), scanlines_opacity);
+	}
+	
+	// Apply the banded noise.
+	if (noise_opacity > 0.0)
+	{
+		// Generate a noise pattern that is very stretched horizontally, and animate it with noise_speed
+		float noise = smoothstep(0.4, 0.5, noise(uv * vec2(2.0, 200.0) + vec2(10.0, (TIME * (noise_speed))) ) );
+		
+		// We use roll_line (set above) to define how big the noise should be vertically (multiplying cuts off all black parts).
+		// We also add in some basic noise with random() to break up the noise pattern above. The noise is sized according to 
+		// the resolution value set in the inspector. If you don't like this look you can 
+		// change \"ceil(uv * resolution) / resolution\" to only \"uv\" to make it less pixelated. Or multiply resolution with som value
+		// greater than 1.0 to make them smaller.
+		roll_line *= noise * scanlines * clamp(random((ceil(uv * resolution) / resolution) + vec2(TIME * 0.8, 0.0)).x + 0.8, 0.0, 1.0);
+		// Add it to the texture based on noise_opacity
+		text.rgb = clamp(mix(text.rgb, text.rgb + roll_line, noise_opacity), vec3(0.0), vec3(1.0));
+	}
+	
+	// Apply static noise by generating it over the whole screen in the same way as above
+	if (static_noise_intensity > 0.0)
+	{
+		text.rgb += clamp(random((ceil(uv * resolution) / resolution) + fract(TIME)).x, 0.0, 1.0) * static_noise_intensity;
+	}
+	
+	// Apply a black border to hide imperfections caused by the warping.
+	// Also apply the vignette
+	text.rgb *= border(uv);
+	text.rgb *= vignette(uv);
+	// Hides the black border and make that area transparent. Good if you want to add the the texture on top an image of a TV or monitor.
+	if (clip_warp)
+	{
+		text.a = border(uv);
+	}
+	
+	// Apply discoloration to get a VHS look (lower saturation and higher contrast)
+	// You can play with the values below or expose them in the Inspector.
+	float saturation = 0.5;
+	float contrast = 1.2;
+	if (discolor)
+	{
+		// Saturation
+		vec3 greyscale = vec3(text.r + text.g + text.b) / 3.;
+		text.rgb = mix(text.rgb, greyscale, saturation);
+		
+		// Contrast
+		float midpoint = pow(0.5, 2.2);
+		text.rgb = (text.rgb - vec3(midpoint)) * contrast + midpoint;
+	}
+	
+	COLOR = text;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eiwjx"]
+resource_local_to_scene = true
+shader = SubResource("Shader_ehceg")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.1
+shader_parameter/scanlines_width = 0.1
+shader_parameter/grille_opacity = 0.0
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/pixelate = false
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 2.0
+shader_parameter/roll_variation = 0.581
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.05
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.0
+shader_parameter/aberration = 0.00100005
+shader_parameter/brightness = 1.0
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 2.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
 [sub_resource type="Environment" id="Environment_3rke1"]
 background_mode = 3
 tonemap_white = 0.0
@@ -128,17 +649,24 @@ ssao_radius = 6.93
 ssao_intensity = 14.7
 ssil_intensity = 0.0
 glow_enabled = true
-glow_intensity = 3.0
+glow_intensity = 2.0
 glow_hdr_threshold = 0.28
 glow_hdr_scale = 0.25
 fog_light_color = Color(1, 1, 1, 1)
 fog_light_energy = 16.0
 fog_sun_scatter = 1.0
 adjustment_enabled = true
-adjustment_contrast = 1.1
+adjustment_contrast = 1.2
 adjustment_saturation = 1.2
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ovhop"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_isxm5"]
+texture = ExtResource("5_4aa8n")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
 [node name="StartScreen" type="Node2D"]
 material = ExtResource("1_sl7ox")
@@ -161,22 +689,12 @@ offset_right = 1364.0
 offset_bottom = 788.0
 color = Color(0, 0, 0, 0.321569)
 
-[node name="chart" type="Node2D" parent="."]
-modulate = Color(1, 1, 1, 0.862745)
-
-[node name="ChartScreen" type="TextureRect" parent="chart"]
-offset_left = 70.0
-offset_top = 198.0
-offset_right = 1222.0
-offset_bottom = 513.0
-
-[node name="Timer" type="Timer" parent="chart"]
-wait_time = 0.1
-autostart = true
-
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_right = 1280.0
-offset_bottom = 720.0
+modulate = Color(1, 1, 1, 0.666667)
+offset_left = -283.0
+offset_top = -159.0
+offset_right = 1529.0
+offset_bottom = 860.0
 texture = SubResource("GradientTexture2D_c1qeh")
 
 [node name="Title" type="RichTextLabel" parent="."]
@@ -194,34 +712,232 @@ bbcode_enabled = true
 text = "[left]>INSIDER
 [font_size=77]  [/font_size][font_size=120]TRADING"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
 visible = false
-offset_left = 615.0
-offset_top = 205.0
-offset_right = 1216.0
-offset_bottom = 509.0
+offset_left = 249.0
+offset_top = 409.0
+offset_right = 850.0
+offset_bottom = 713.0
 theme = ExtResource("4_5ry2v")
-theme_override_colors/default_color = Color(0.164706, 0.988235, 0.768627, 1)
-theme_override_font_sizes/normal_font_size = 16
+theme_override_colors/default_color = Color(0.239216, 0.670588, 0.917647, 1)
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[right]Version Demo
+text = "[right]PARTNERED WITH"
 
-GAME BY NAIIVE
-INSIDER TRADING
-TO BE RELEASED 2025"
+[node name="TextureRect20" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = -49.0
+offset_top = 278.0
+offset_right = 357.0
+offset_bottom = 874.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect19" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = 457.0
+offset_top = -83.0
+offset_right = 863.0
+offset_bottom = 513.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect18" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = 1164.0
+offset_top = 348.0
+offset_right = 1570.0
+offset_bottom = 944.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect17" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = 612.0
+offset_top = 536.0
+offset_right = 1018.0
+offset_bottom = 1132.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect16" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = 668.0
+offset_top = -83.0
+offset_right = 1074.0
+offset_bottom = 513.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect15" type="TextureRect" parent="."]
+modulate = Color(0.254902, 0.254902, 0.254902, 1)
+offset_left = 850.0
+offset_top = -53.0
+offset_right = 1256.0
+offset_bottom = 543.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect11" type="TextureRect" parent="."]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+offset_left = 100.0
+offset_top = 70.0
+offset_right = 506.0
+offset_bottom = 666.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect12" type="TextureRect" parent="."]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+offset_top = -53.0
+offset_right = 406.0
+offset_bottom = 543.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect13" type="TextureRect" parent="."]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+offset_left = 979.0
+offset_top = 226.0
+offset_right = 1385.0
+offset_bottom = 822.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect14" type="TextureRect" parent="."]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+offset_left = 1135.0
+offset_top = 502.0
+offset_right = 1541.0
+offset_bottom = 1098.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect10" type="TextureRect" parent="."]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+offset_left = 336.0
+offset_top = 327.0
+offset_right = 742.0
+offset_bottom = 923.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect8" type="TextureRect" parent="."]
+modulate = Color(0.458824, 0.458824, 0.458824, 1)
+offset_left = -13.0
+offset_top = 430.0
+offset_right = 393.0
+offset_bottom = 1026.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect9" type="TextureRect" parent="."]
+modulate = Color(0.458824, 0.458824, 0.458824, 1)
+offset_left = 986.0
+offset_top = -67.9999
+offset_right = 1392.0
+offset_bottom = 528.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+modulate = Color(0.458824, 0.458824, 0.458824, 1)
+offset_left = 186.0
+offset_top = -129.0
+offset_right = 592.0
+offset_bottom = 467.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_373px")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+modulate = Color(0.458824, 0.458824, 0.458824, 1)
+offset_left = 716.0
+offset_top = 229.0
+offset_right = 1122.0
+offset_bottom = 825.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_373px")
+
+[node name="chart" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.462745)
+
+[node name="ChartScreen" type="TextureRect" parent="chart"]
+offset_left = -76.0
+offset_top = -18.0
+offset_right = 1309.0
+offset_bottom = 737.0
+
+[node name="Timer" type="Timer" parent="chart"]
+wait_time = 0.1
+autostart = true
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = -7.0
+offset_top = -23.0
+offset_right = 1307.0
+offset_bottom = 730.0
+color = Color(0, 0.85098, 0.32549, 1)
+
+[node name="MAIN" type="TextureRect" parent="."]
+offset_left = 416.0
+offset_top = 70.0
+offset_right = 822.0
+offset_bottom = 666.0
+texture = ExtResource("6_8by38")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 429.0
+offset_top = 82.0
+offset_right = 1030.0
+offset_bottom = 386.0
+theme = ExtResource("4_5ry2v")
+theme_override_colors/default_color = Color(0.305882, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("19_howrt")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "THE BEAR"
 
 [node name="TextureRect2" type="TextureRect" parent="."]
-offset_left = 291.0
-offset_top = 237.0
-offset_right = 995.0
-offset_bottom = 593.0
+visible = false
+offset_left = 306.0
+offset_top = 177.0
+offset_right = 1010.0
+offset_bottom = 533.0
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("5_pefmr")
 
+[node name="TextureRect3" type="TextureRect" parent="."]
+visible = false
+offset_left = 401.0
+offset_top = 411.0
+offset_right = 805.0
+offset_bottom = 539.0
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_bttl1")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+visible = false
+offset_left = 591.0
+offset_top = 381.0
+offset_right = 687.0
+offset_bottom = 509.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_stesl")
+
 [node name="Panel" type="Panel" parent="."]
-offset_left = 165.0
-offset_top = 156.0
-offset_right = 585.0
-offset_bottom = 330.0
+visible = false
+offset_left = 383.0
+offset_top = 23.0
+offset_right = 857.0
+offset_bottom = 689.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_gkhqd")
+
+[node name="Panel2" type="Panel" parent="."]
+visible = false
+offset_left = 295.0
+offset_top = -53.0
+offset_right = 615.0
+offset_bottom = 267.0
 scale = Vector2(2.3, 2.3)
 theme_override_styles/panel = SubResource("StyleBoxTexture_gkhqd")
 
@@ -586,7 +1302,7 @@ offset_top = 1.0
 offset_right = -49.8
 offset_bottom = 169.0
 scale = Vector2(0.825, 0.825)
-texture = ExtResource("7_8ed8x")
+texture = ExtResource("12_4jbre")
 
 [node name="ProfilePicFrame" type="TextureRect" parent="ConfirmScreen/ConfirmNoData"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -1439,11 +2155,22 @@ offset_bottom = 788.0
 color = Color(0, 0, 0, 0)
 
 [node name="Filter2" type="ColorRect" parent="."]
-material = ExtResource("25_t85uj")
+visible = false
+material = SubResource("ShaderMaterial_atksc")
 offset_left = -87.0
 offset_top = -69.0
 offset_right = 1401.0
 offset_bottom = 788.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Filter3" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_eiwjx")
+offset_left = -286.0
+offset_top = -196.0
+offset_right = 1525.0
+offset_bottom = 847.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -1496,6 +2223,216 @@ offset_bottom = 553.0
 libraries = {
 "": SubResource("AnimationLibrary_ovhop")
 }
+
+[node name="TranslateMenu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 80.0
+
+[node name="CloseTranslationButton" type="Button" parent="TranslateMenu"]
+layout_mode = 0
+offset_left = -49.0
+offset_top = -123.0
+offset_right = 1347.0
+offset_bottom = 733.0
+
+[node name="TextureRect" type="Panel" parent="TranslateMenu"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 198.0
+offset_right = 1062.0
+offset_bottom = 490.0
+theme = ExtResource("4_5ry2v")
+theme_override_styles/panel = SubResource("StyleBoxTexture_isxm5")
+
+[node name="TextureRect" type="TextureRect" parent="TranslateMenu/TextureRect"]
+layout_mode = 0
+offset_left = 291.0
+offset_top = -21.0
+offset_right = 891.0
+offset_bottom = 179.0
+scale = Vector2(0.41, 0.29)
+theme = ExtResource("4_5ry2v")
+texture = ExtResource("18_dlpsp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TranslateMenu"]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 186.0
+offset_right = 770.0
+offset_bottom = 235.0
+theme = ExtResource("4_5ry2v")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[center]LANGUAGE"
+script = ExtResource("31_1xikc")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="TranslateMenu"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 355.0
+offset_right = 1049.0
+offset_bottom = 404.0
+theme = ExtResource("4_5ry2v")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]<TRANSLATIONS ARE IN BETA STAGE>"
+script = ExtResource("31_1xikc")
+
+[node name="GridContainer" type="GridContainer" parent="TranslateMenu"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 266.0
+offset_right = 1016.0
+offset_bottom = 326.0
+theme_override_constants/h_separation = 20
+columns = 5
+
+[node name="EnglishButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_fonts/font = ExtResource("19_howrt")
+text = "ENGLISH"
+
+[node name="KoreanButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_fonts/font = ExtResource("19_howrt")
+text = "한국어"
+
+[node name="ChnSimpButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_fonts/font = ExtResource("32_33dph")
+text = "简体中文"
+
+[node name="ChnTraButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_fonts/font = ExtResource("32_33dph")
+text = "繁體中文"
+
+[node name="JapaneseButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_fonts/font = ExtResource("32_33dph")
+text = "日本語"
+
+[node name="CustomizeBars" type="Control" parent="TranslateMenu"]
+anchors_preset = 0
+offset_top = 67.0
+offset_right = 40.0
+offset_bottom = 107.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TranslateMenu/CustomizeBars"]
+layout_mode = 0
+offset_left = 529.0
+offset_top = 332.0
+offset_right = 789.0
+offset_bottom = 372.0
+theme = ExtResource("4_5ry2v")
+bbcode_enabled = true
+text = "[center]CHART CUSTOMIZATION"
+
+[node name="ColorRect" type="ColorRect" parent="TranslateMenu/CustomizeBars"]
+visible = false
+layout_mode = 0
+offset_left = 369.0
+offset_top = 356.0
+offset_right = 399.0
+offset_bottom = 386.0
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TranslateMenu/CustomizeBars"]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 362.0
+offset_right = 1043.0
+offset_bottom = 402.0
+alignment = 1
+
+[node name="PosiColorThumbnail" type="ColorRect" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="PositiveBarColorButton" type="Button" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+text = "+POSITIVE CANDLES"
+
+[node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
+visible = false
+layout_mode = 0
+offset_left = 66524.0
+offset_top = 33331.0
+offset_right = 33530.0
+offset_bottom = 33623.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("4_5ry2v")
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+presets_visible = false
+
+[node name="Control" type="Control" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="ResetBarColor" type="Button" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+theme_override_colors/font_color = Color(0.972549, 0, 0, 1)
+text = "RESET"
+
+[node name="Control2" type="Control" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="NegaColorThumbnail" type="ColorRect" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="NegativeBarColorButton" type="Button" parent="TranslateMenu/CustomizeBars/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("4_5ry2v")
+text = " -NEGATIVE CANDLES"
+
+[node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
+visible = false
+layout_mode = 0
+offset_left = 66524.0
+offset_top = 33329.0
+offset_right = 33530.0
+offset_bottom = 33621.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("4_5ry2v")
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+presets_visible = false
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="timeout" from="chart/Timer" to="." method="_on_timer_timeout"]

@@ -172,6 +172,16 @@ var norm_ups : Dictionary = {
 		"mycolor" : "orange"
 	},	
 	
+	
+	"111": {
+		"name" : "STATIC",
+		"tagname" : "STATIC",
+		"thumbnail" : load("res://Graphics/UI/tags/tag2.png"),
+		"desc" : "THIS CARD CANNOT BE DELETED, OR TRANSFORMED.",
+		"level" : 1,
+		"mycolor" : "orange"
+	},	
+	
 	"1001": {
 		"name" : "BONUS: TOKENS",
 		"tagname" : "TOKENS",
@@ -1058,6 +1068,16 @@ func setup_desc_110(mainscreen:main, mybutton = null, level =  0) -> String:
 	
 	return mainscreen.format_text(desc)
 
+
+func setup_desc_111(mainscreen:main, mybutton = null, level =  0) -> String:
+	var desc
+	
+	desc = "THIS CARD CANNOT BE DELETED OR TRANSFORMED."
+
+	
+	return mainscreen.format_text(desc)
+	
+	
 func upgrade_1001(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 	#THIS FUNCTION WILL BE TRIGGERED, WHEN UPGRADE CHOSEN ON DAY END
 	

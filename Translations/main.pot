@@ -19,6 +19,8 @@
 # res://deck_display.gd
 # res://deck_display.tscn
 # res://items/PassiveDic.gd
+# res://history_box_0.tscn
+# res://history_box_0.gd
 #
 # FIRST AUTHOR < EMAIL @ADDRESS>, YEAR.
 #
@@ -456,6 +458,7 @@ msgid "[right]WEEK: 1/8"
 msgstr ""
 
 #: MainScreen.tscn
+#: start_screen.tscn
 msgid "PERKS"
 msgstr ""
 
@@ -524,7 +527,7 @@ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
 msgstr ""
 
 #: MainScreen.tscn
-msgid "(?)  COMBOS"
+msgid "(?) COMBOS"
 msgstr ""
 
 #: MainScreen.tscn
@@ -568,7 +571,7 @@ msgstr ""
 
 #: MainScreen.tscn
 msgid ""
-"[center]GIVE UP?\n"
+"[center]QUICK RESTART\n"
 "[font_size=20]\n"
 "THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 msgstr ""
@@ -617,7 +620,9 @@ msgid "[center]VICTORY"
 msgstr ""
 
 #: MainScreen.tscn
-msgid "[center]"THE MILLIONAIRE""
+msgid ""
+"[center]"THE MILLIONAIRE"\n"
+"DEMO 0.2.0"
 msgstr ""
 
 #: MainScreen.tscn
@@ -646,6 +651,22 @@ msgid ""
 "THANK YOU!"
 msgstr ""
 
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center]RESTARTING IN..."
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center]3.00"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+msgstr ""
+
 #: MainScreen.gd
 msgid "TEST STRING"
 msgstr ""
@@ -671,7 +692,23 @@ msgid "SLOTS: "
 msgstr ""
 
 #: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr ""
+
+#: MainScreen.gd
 msgid "AWAITING OPENING BELL..."
+msgstr ""
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
 msgstr ""
 
 #: MainScreen.gd
@@ -711,11 +748,16 @@ msgid "[center]WIN RATE: "
 msgstr ""
 
 #: MainScreen.gd
+#: start_screen.gd
 msgid " WINS "
 msgstr ""
 
 #: MainScreen.gd
 msgid " LOSSES)"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
 msgstr ""
 
 #: MainScreen.gd
@@ -1332,6 +1374,10 @@ msgstr ""
 
 #: MainScreen.gd
 msgid "[color=firebrick]DELETE[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
 msgstr ""
 
 #: MainScreen.gd
@@ -2096,6 +2142,10 @@ msgid "STATS"
 msgstr ""
 
 #: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr ""
+
+#: start_screen.tscn
 msgid "[CREDITS]"
 msgstr ""
 
@@ -2303,11 +2353,11 @@ msgid "[center]NAIIVE"
 msgstr ""
 
 #: start_screen.tscn
-msgid "[center]MADE WITH GREAT HELP FROM"
+msgid "[center]CONSULTED BY"
 msgstr ""
 
 #: start_screen.tscn
-msgid "[center]PSVM"
+msgid "[center]PSVM, SEAN BORDENCA"
 msgstr ""
 
 #: start_screen.tscn
@@ -2381,6 +2431,26 @@ msgstr ""
 
 #: start_screen.tscn
 msgid " -NEGATIVE CANDLES"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]ALL"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr ""
+
+#: start_screen.tscn
+msgid "CARDS"
 msgstr ""
 
 #: start_screen.tscn
@@ -2459,6 +2529,14 @@ msgid ""
 "PLEASE START STEAM AND RESTART THE PROGRAMME.\n"
 "\n"
 "IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+msgstr ""
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr ""
+
+#: start_screen.gd
+msgid " LOSSES"
 msgstr ""
 
 #: start_screen.gd
@@ -2671,6 +2749,16 @@ msgid ""
 "RARE\n"
 "SHOP\n"
 "("
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
 msgstr ""
 
 #: EndReports/day_end_shop.gd
@@ -3887,4 +3975,73 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid "AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE DECK."
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right]NORMAL"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right]HARD"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right]VERY HARD"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right]NIGHTMARE"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right]IMPOSSIBLE"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr ""
+
+#: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr ""
+
+#: history_box_0.tscn
+msgid ""
+"[right][color=red]DAY 14/20\n"
+""
+msgstr ""
+
+#: history_box_0.tscn
+msgid ""
+"[right][color=red]NORMAL\n"
+""
+msgstr ""
+
+#: history_box_0.tscn
+msgid ""
+"[right][color=red]2022 / 12 / 22\n"
+""
+msgstr ""
+
+#: history_box_0.tscn
+msgid ""
+"[center][color=red]2022 / 2 / 10\n"
+""
 msgstr ""

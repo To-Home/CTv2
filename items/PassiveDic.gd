@@ -2,7 +2,7 @@ extends Node
 
 class_name passivedic
 
-
+#var norm_pool : Array = ["2001","2005","2018"]
 var norm_pool : Array = ["2001","2005","2011","2012","2014","2023"]
 #var norm_pool : Array = ["2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022"]
 var rare_pool : Array = ["2006", "2007", "2008","2015","2018"]
@@ -762,6 +762,54 @@ var norm_items : Dictionary = {
 		"start_stack" : 5,
 		"spawn_week" : [3,4]
 	},
+	
+	
+	
+	"20001" : {
+		"name" : tr("THE HAND I"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort2.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
+	"20002" : {
+		"name" : tr("THE HAND II"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort2.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
+	"20003" : {
+		"name" : tr("THE HAND I"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort2.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
+	
+	"20004" : {
+		"name" : tr("APE I"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort3.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
 }
 
 func signal_passive_0(mainscreen:main, mybutton = null):
@@ -1616,7 +1664,9 @@ func setup_desc_1005(mainscreen:main, mybutton = null) -> String:
 	
 	
 	
-	
+func can_be_spawned_2001(mainscreen:main) -> bool:
+	return true
+
 func signal_passive_2001(mainscreen:main, mybutton = null):
 	mainscreen.connect("removed_card" , mybutton.reserve_passive)
 
@@ -1635,10 +1685,12 @@ func reserve_passive_2001(mainscreen:main, mybutton = null):
 
 func passive_item_2001(mainscreen:main, mybutton = null):
 	
-	if mainscreen.share_stack < 0:
-		mainscreen.asset_modifier += -(mainscreen.share_stack * 0.09)
-	else:
-		mainscreen.asset_modifier += mainscreen.share_stack * 0.09
+#	if mainscreen.share_stack < 0:
+#		mainscreen.asset_modifier += -(mainscreen.share_stack * 0.09)
+#	else:
+#		mainscreen.asset_modifier += mainscreen.share_stack * 0.09
+#
+	mainscreen.balance += 50
 	
 	#mainscreen.queued_tick += 1
 
@@ -1649,12 +1701,14 @@ func passive_item_2001(mainscreen:main, mybutton = null):
 	
 func setup_desc_2001(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, +9% MARKET VALUE")
+	var desc = tr("EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, BALANCE +$50")
 	
 	return mainscreen.format_text(desc)
 		
 	
 	
+func can_be_spawned_2002(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2002(mainscreen:main, mybutton = null):
 	mainscreen.connect("first_card_finished_trigger" , mybutton.reserve_passive)
@@ -1686,7 +1740,9 @@ func setup_desc_2002(mainscreen:main, mybutton = null) -> String:
 		
 	
 	
-
+func can_be_spawned_2003(mainscreen:main) -> bool:
+	return true
+	
 func signal_passive_2003(mainscreen:main, mybutton = null):
 	mainscreen.connect("drop_over_10p" , mybutton.reserve_passive)
 
@@ -1721,6 +1777,9 @@ func setup_desc_2003(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 		
 		
+
+func can_be_spawned_2004(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2004(mainscreen:main, mybutton = null):
 	mainscreen.connect("retriggered_3_times" , mybutton.reserve_passive)
@@ -1757,7 +1816,9 @@ func setup_desc_2004(mainscreen:main, mybutton = null) -> String:
 
 
 
-
+func can_be_spawned_2005(mainscreen:main) -> bool:
+	return mainscreen.id_pool.has(3)
+	
 func signal_passive_2005(mainscreen:main, mybutton = null):
 	mainscreen.connect("bird_type_triggered" , mybutton.reserve_passive)
 
@@ -1787,7 +1848,9 @@ func setup_desc_2005(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)	
 	
 	
-	
+func can_be_spawned_2006(mainscreen:main) -> bool:
+	return true
+		
 func signal_passive_2006(mainscreen:main, mybutton = null):
 	mainscreen.connect("bull_type_triggered" , mybutton.reserve_passive)
 	mainscreen.connect("bear_type_triggered" , mybutton.reserve_passive)
@@ -1826,6 +1889,8 @@ func setup_desc_2006(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)	
 	
 	
+func can_be_spawned_2007(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2007(mainscreen:main, mybutton = null):
 	mainscreen.connect("rise_over_5p" , mybutton.reserve_passive)
@@ -1869,6 +1934,8 @@ func setup_desc_2007(mainscreen:main, mybutton = null) -> String:
 	
 			
 	
+func can_be_spawned_2008(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2008(mainscreen:main, mybutton = null):
 	mainscreen.negative_buy_limit += 1000
@@ -1899,7 +1966,13 @@ func setup_desc_2008(mainscreen:main, mybutton = null) -> String:
 		
 	
 	
-	
+func can_be_spawned_2009(mainscreen:main) -> bool:
+	if mainscreen.all_perk_indexes.size() > 0:
+		return true
+	else:
+		return false
+		
+		
 func signal_passive_2009(mainscreen:main, mybutton = null):
 	mainscreen.connect("retriggered_5_times" , mybutton.reserve_passive)
 
@@ -1956,6 +2029,9 @@ func setup_desc_2009(mainscreen:main, mybutton = null) -> String:
 	
 	
 	
+func can_be_spawned_2010(mainscreen:main) -> bool:
+	return true
+	
 	
 func signal_passive_2010(mainscreen:main, mybutton = null):
 	mainscreen.connect("price_dropped" , mybutton.reserve_passive)
@@ -2008,7 +2084,12 @@ func setup_desc_2010(mainscreen:main, mybutton = null) -> String:
 
 
 
-
+func can_be_spawned_2011(mainscreen:main) -> bool:
+	if mainscreen.min_cards_for_combo > 2:
+		return true
+	else:
+		return false
+		
 func signal_passive_2011(mainscreen:main, mybutton = null):
 	mainscreen.min_cards_for_combo -= 1
 
@@ -2039,7 +2120,9 @@ func setup_desc_2011(mainscreen:main, mybutton = null) -> String:
 	
 
 
-
+func can_be_spawned_2012(mainscreen:main) -> bool:
+	return true
+	
 func signal_passive_2012(mainscreen:main, mybutton = null):
 	mainscreen.connect("combo_triggered" , mybutton.reserve_passive)
 
@@ -2058,13 +2141,8 @@ func reserve_passive_2012(mainscreen:main, mybutton = null):
 
 func passive_item_2012(mainscreen:main, mybutton = null):
 	
-	if mainscreen.share_stack < 0:
-		mainscreen.asset_modifier += -(mainscreen.share_stack * 0.12)
-	
-	else:
-		mainscreen.asset_modifier += mainscreen.share_stack * 0.12
 	#mainscreen.queued_tick += 1
-
+	mainscreen.balance += 150
 	mainscreen.format_new_log(tr("TRIGGERED 'STRATEGIST'!"))
 	
 	mybutton.queued_trigger = false
@@ -2072,14 +2150,16 @@ func passive_item_2012(mainscreen:main, mybutton = null):
 	
 func setup_desc_2012(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("EVERYTIME A COMBO IS TRIGGERED, +12% MARKET VALUE")
+	var desc = tr("EVERYTIME A COMBO IS TRIGGERED, BALANCE +$150.")
 	
 	return mainscreen.format_text(desc)
 		
 	
 	
 
-
+func can_be_spawned_2013(mainscreen:main) -> bool:
+	return true
+	
 func signal_passive_2013(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished_pre_sell" , mybutton.trigger_passive)
 	
@@ -2109,7 +2189,12 @@ func setup_desc_2013(mainscreen:main, mybutton = null) -> String:
 		
 	
 
-
+func can_be_spawned_2014(mainscreen:main) -> bool:
+	if SaveNum.current_char == 2:
+		return false
+	else:
+		return true
+	
 func signal_passive_2014(mainscreen:main, mybutton = null):
 	mainscreen.skip_reward += 5
 	#mainscreen.trade_reward -= 5
@@ -2145,7 +2230,11 @@ func setup_desc_2014(mainscreen:main, mybutton = null) -> String:
 		
 
 
-
+func can_be_spawned_2015(mainscreen:main) -> bool:
+	if mainscreen.id_pool.has(4):
+		return true
+	else:
+		return false
 	
 func signal_passive_2015(mainscreen:main, mybutton = null):
 	mainscreen.connect("investor_type_triggered" , mybutton.reserve_passive)
@@ -2163,10 +2252,13 @@ func reserve_passive_2015(mainscreen:main, mybutton = null):
 
 func passive_item_2015(mainscreen:main, mybutton = null):
 	
-	if mainscreen.share_stack < 0:
-		mainscreen.asset_modifier += -(mainscreen.share_stack * 0.02)
-	else:
-		mainscreen.asset_modifier += mainscreen.share_stack * 0.02
+#	if mainscreen.share_stack < 0:
+#		mainscreen.asset_modifier += -(mainscreen.share_stack * 0.02)
+#	else:
+#		mainscreen.asset_modifier += mainscreen.share_stack * 0.02
+#
+
+	mainscreen.balance += 20
 	
 	mainscreen.format_new_log(tr("TRIGGERED 'SOCIAL BUTTERFLY'!"))
 	
@@ -2175,12 +2267,13 @@ func passive_item_2015(mainscreen:main, mybutton = null):
 	
 func setup_desc_2015(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nEVERYTIME AN INVESTOR CARD IS TRIGGERED, +2% MARKET VALUE.")
+	var desc = tr("UNCOMMON\n\nEVERYTIME AN INVESTOR CARD IS TRIGGERED, BALANCE +$20.")
 	
 	return mainscreen.format_text(desc)
 		
 		
-
+func can_be_spawned_2016(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2016(mainscreen:main, mybutton = null):
 	mainscreen.connect("final_card_triggered" , mybutton.reserve_passive)
@@ -2243,7 +2336,9 @@ func setup_desc_2016(mainscreen:main, mybutton = null) -> String:
 		
 	
 
-
+func can_be_spawned_2017(mainscreen:main) -> bool:
+	return true
+	
 func signal_passive_2017(mainscreen:main, mybutton = null):
 	mainscreen.connect("card_triggered" , mybutton.reserve_passive)
 
@@ -2281,7 +2376,8 @@ func setup_desc_2017(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 		
 	
-
+func can_be_spawned_2018(mainscreen:main) -> bool:
+	return true
 
 func signal_passive_2018(mainscreen:main, mybutton = null):
 	mainscreen.connect("bull_type_triggered" , mybutton.reserve_passive)
@@ -2322,8 +2418,13 @@ func setup_desc_2018(mainscreen:main, mybutton = null) -> String:
 	
 
 
-
-	
+func can_be_spawned_2019(mainscreen:main) -> bool:
+#	if mainscreen.id_pool.has(8):
+#		return true
+#	else:
+#		return false
+#
+	return mainscreen.id_pool.has(8)
 func signal_passive_2019(mainscreen:main, mybutton = null):
 	mainscreen.connect("monkey_type_triggered" , mybutton.reserve_passive)
 
@@ -2375,6 +2476,10 @@ func setup_desc_2019(mainscreen:main, mybutton = null) -> String:
 		
 
 
+func can_be_spawned_2020(mainscreen:main) -> bool:
+	return true
+	
+
 
 func signal_passive_2020(mainscreen:main, mybutton = null):
 	mainscreen.connect("final_card_triggered" , mybutton.reserve_passive)
@@ -2419,7 +2524,8 @@ func setup_desc_2020(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 		
 	
-
+func can_be_spawned_2021(mainscreen:main) -> bool:
+	return true
 
 func signal_passive_2021(mainscreen:main, mybutton = null):
 	mainscreen.connect("final_card_triggered" , mybutton.reserve_passive)
@@ -2465,7 +2571,9 @@ func setup_desc_2021(mainscreen:main, mybutton = null) -> String:
 		
 	return mainscreen.format_text(desc)
 		
-
+func can_be_spawned_2022(mainscreen:main) -> bool:
+	return true
+	
 func signal_passive_2022(mainscreen:main, mybutton = null):
 	mainscreen.connect("trap_type_triggered" , mybutton.reserve_passive)
 
@@ -2515,7 +2623,8 @@ func setup_desc_2022(mainscreen:main, mybutton = null) -> String:
 	return mainscreen.format_text(desc)
 			
 
-
+func can_be_spawned_2023(mainscreen:main) -> bool:
+	return true
 	
 func signal_passive_2023(mainscreen:main, mybutton = null):
 	mainscreen.connect("eighth_card_finished_trigger" , mybutton.reserve_passive)
@@ -2876,7 +2985,7 @@ func passive_item_10006(mainscreen:main, mybutton = null):
 	#mainscreen.format_new_log("TRIGGERED 'CONTRARIAN'!")
 	
 	if mainscreen.current_queue_skill != null:
-		
+		mybutton.applied_nodes += [mainscreen.current_queue_skill]
 		if mainscreen.current_price > mainscreen.opening_price:
 			mainscreen.tokens -= 3
 			mybutton.show_effect(Color.FIREBRICK, tr("TOKENS -3"))
@@ -3266,7 +3375,7 @@ func passive_item_10014(mainscreen:main, mybutton = null):
 		
 		
 		
-		fintarget.animation_player.play("bounce")
+		fintarget.animation_player.play("inactive_bounce")
 		mybutton.show_effect(Color.FIREBRICK, "+" + ItemDic.norm_items[str(fintarget.myindex)]["name"])
 		
 		
@@ -3319,8 +3428,12 @@ func passive_item_10015(mainscreen:main, mybutton = null):
 	if mainscreen.current_queue_skill != null:
 		
 		if mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
-		
-			var target_index = randi_range(100, 119)
+			var target_index = randi_range(100, 110)
+			
+			if randi_range(1,2) == 1:
+				target_index = randi_range(100, 113)
+			else:
+				target_index = randi_range(200, 213)
 			
 			
 			var random_new_key = str(randi_range(1,100000))
@@ -3348,7 +3461,7 @@ func passive_item_10015(mainscreen:main, mybutton = null):
 			}
 			
 			
-			if target_index >= 110:
+			if target_index >= 200:
 				mybutton.show_effect(Color.FIREBRICK, "+" + ItemDic.norm_items[str(target_index)]["name"])
 			else:
 				mybutton.show_effect(Color.GREEN, "+" + ItemDic.norm_items[str(target_index)]["name"])
@@ -3377,3 +3490,125 @@ func setup_desc_10015(mainscreen:main, mybutton = null) -> String:
 		
 	return mainscreen.format_text(desc)	
 	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func signal_passive_20001(mainscreen:main, mybutton = null):
+	mainscreen.sell_enabled -= 1
+	
+func disconnect_passive_20001(mainscreen:main, mybutton = null):
+	mainscreen.sell_enabled += 1
+	
+func reserve_passive_20001(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mainscreen.queued_passive_list += [mybutton]
+		mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_20001(mainscreen:main, mybutton = null):
+	
+	
+	pass
+	
+	
+func setup_desc_20001(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nSHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK.")
+	
+	return mainscreen.format_text(desc)	
+	
+
+
+
+
+func signal_passive_20002(mainscreen:main, mybutton = null):
+	pass
+	
+func disconnect_passive_20002(mainscreen:main, mybutton = null):
+	pass
+	
+func reserve_passive_20002(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mainscreen.queued_passive_list += [mybutton]
+		mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_20002(mainscreen:main, mybutton = null):
+	
+	
+	pass
+	
+	
+func setup_desc_20002(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nRECESSION EVENT WILL NOT SPAWN.\n\nINSTEAD, YOU CAN ALWAYS CHOOSE TO SHORT SELL BY SPENDING TOKENS.")
+	
+	return mainscreen.format_text(desc)	
+	
+
+
+
+func signal_passive_20003(mainscreen:main, mybutton = null):
+	mainscreen.skip_reward -= 10
+	
+func disconnect_passive_20003(mainscreen:main, mybutton = null):
+	mainscreen.skip_reward += 10
+	
+func reserve_passive_20003(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mainscreen.queued_passive_list += [mybutton]
+		mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_20003(mainscreen:main, mybutton = null):
+
+	pass
+	
+	
+func setup_desc_20003(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nSKIPPING DAYS ARE DISALLOWED.")
+	
+	return mainscreen.format_text(desc)	
+
+
+
+
+
+func signal_passive_20004(mainscreen:main, mybutton = null):
+	mainscreen.add_count += 1
+	
+func disconnect_passive_20004(mainscreen:main, mybutton = null):
+	mainscreen.add_count -= 1
+	
+func reserve_passive_20004(mainscreen:main, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		mainscreen.queued_passive_list += [mybutton]
+		mainscreen.queued_passive_tick += 1
+	
+
+func passive_item_20004(mainscreen:main, mybutton = null):
+	pass
+	
+	
+func setup_desc_20004(mainscreen:main, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nYOU MUST SELECT EXTRA OPTIONS IN CARD SELECT.")
+	
+	if mybutton != null:
+		desc = tr("UNIQUE\n\nYOU MUST SELECT EXTRA OPTIONS IN CARD SELECT.")
+
+	return mainscreen.format_text(desc)	

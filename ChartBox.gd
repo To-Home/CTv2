@@ -84,10 +84,10 @@ func _ready():
 	
 	savefile.close()
 
-	if global_settings_data.has("positive_candle_color") == true:
+	if global_settings_data.has("positive_candle_color_new") == true:
 		posi_bar_col = Color.html(global_settings_data["positive_candle_color_new"])
 
-	if global_settings_data.has("negative_candle_color") == true:
+	if global_settings_data.has("negative_candle_color_new") == true:
 		nega_bar_col = Color.html(global_settings_data["negative_candle_color_new"])
 
 		
@@ -216,6 +216,7 @@ var main_bar_final_y
 var tween_time = 0.6
 
 
+var seperator_days = []
 
 func add_bar(reapeat_number, delay = false):
 	for x in reapeat_number:
@@ -307,6 +308,11 @@ func add_bar(reapeat_number, delay = false):
 		
 
 		previous_bar = new_bar
+
+	
+		if seperator_days.has(float(day)) == true:
+			main_screen.draw_line.new_day_line()
+
 		
 #		day += 1
 #		selected_day = day
@@ -330,7 +336,9 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.buy_queued_button.disabled = false
 		main_screen.discard_queued_button.disabled = false
 		main_screen.skip_round_button.disabled = false
+		main_screen.short_queued_button.disabled = false
 		
+		main_screen.short_queued_button.modulate = Color(1,1,1,1)
 		main_screen.buy_queued_button.modulate = Color(1, 1, 1, 1)
 		main_screen.skip_round_button.modulate = Color(1, 1, 1, 1)
 		
@@ -343,7 +351,11 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.save()
 		
 		main_screen.draw_line.new_day_line()
+	
+	
+	
 		
+	
 var buy_sell_list: Array
 
 
@@ -410,6 +422,15 @@ func change_bar_zoom(width_diff):
 	
 	var index_no = 0
 	var current_indi
+	
+	for x in bars.linked_lines.size():
+		current_indi = bars.linked_lines[index_no]
+
+		
+		current_indi.scale /= width_diff
+		index_no += 1
+	
+	index_no = 0
 	
 	for x in buy_sell_list.size():
 		
@@ -574,7 +595,7 @@ func update_bars():
 ##################################
 
 
-var sector_list : Array = ["UTILITY", "FINANCE", "GAMES", "ENERGY", "BIOTECH"]
+var sector_list : Array = ["UTILITY", "FINANCE", "GAMES", "ENERGY", "BIOSYSTEM"]
 var my_sector : String
 
 #EVENT FOR FORUM POSTS
@@ -594,7 +615,7 @@ var largecap_color : Array = ["gold", "Palegoldenrod", "khaki"]
 
 var rand_name_1 : Array = ["NEXUS", "QUANT", "VYRON", "BLITZ", "ZEPHYR", "CIRCA", "VORTEX", "PLUTO", "RADAR", "ZONIC", "LYRIC", "BLAZE", "MORPH", "CRISP", "OPTIX", "NYXON", "STRAT", "TITAN", "AXION", "PIXEL", "FLEXO", "QUARK", "NOVUS", "ORBIT", "SYNC", "CUBIX", "INOVA", "FLARE", "PIVOT", "IONIC", "LUMEN", "GRAVY", "ASTRO", "PRISM", "RHYTH", "SOLID", "KORUS", "ECLIP", "TERRA", "LOKUS", "MAVEN", "NEXON", "HELIX", "RAPID", "WAVIX", "PROXY", "CLYDE", "FINIX", "STRIX", "VISTA", "LEVOX", "DELTA", "QUARK", "VIRAL", "CRUX", "GLOBE", "NIMIX", "STELL", "MAGNA", "ULTRA", "PULSE", "APEX", "VORTX", "ENVOY", "FIERO", "BYTE", "TORRE", "NOMAD", "VERTX", "NEXUS", "LYNX", "VIGOR", "BLEND", "TEMPO", "PIVOT", "SOLAR", "RIVET", "FORTE", "QUOTA", "HYPER", "TYPHO", "FOCUS", "ZENIX", "MORPH", "VIGIL", "NYTRO", "TRIAD", "RADIX", "FEROX", "IONIX", "ZYLON", "SOLIX", "VORTA", "AMPEX", "DYNAM", "SYNTH", "PAXON"]
 
-var rand_name_2 : Array = ["TECH", "INC", "SYS", "CO", "LABS", "WORKS", "GROUP", "MEDIA", "PRO", "NET", "CORE", "DATA", "SOFT", "WORLD", "ZONE", "PLUS", "GLOBAL", "EDGE", "STAR", "ONE", "WEB", "SYNC", "WARE", "LTD", "MAX", "DIGI", "FIRM", "BIZ", "COM", "MART", "LINK", "NETS", "DESK", "PORT", "FLOW", "BYTE", "NODE", "LITE", "GRID", "GATE", "WAY", "SERV", "POINT", "FORCE", "TECHS", "PLAN", "CUBE", "MAP", "BITS", "MIND", "MET", "CONS", "TRADE", "VENT", "PARTS", "CHEM", "LIFT", "TOOL", "CELL", "BIO", "FLEX", "FIX", "WISE", "FIT", "SCOPE", "MOVE", "KEY", "RUSH", "TONE", "HUB", "BASE", "FIN", "GEN", "KIT", "SOURCE", "ECO", "PACT", "CART", "FUND", "MIX", "TASK", "GEAR", "CREW", "EASY", "RIDE", "FORM", "LIFT", "TRACK", "SIGHT", "SCAN", "GROW", "PEAK", "HUNT", "FUSE", "CODE", "FOCUS", "JUMP", "FLOW", "BLAST", "SPARK"]
+var rand_name_2 : Array = ["SYSTEM", "INC", "SYS", "CO", "LABS", "WORKS", "GROUP", "MEDIA", "PRO", "NET", "CORE", "DATA", "SOFT", "WORLD", "ZONE", "PLUS", "GLOBAL", "EDGE", "STAR", "ONE", "WEB", "SYNC", "WARE", "LTD", "MAX", "DIGI", "FIRM", "BIZ", "COM", "MART", "LINK", "NETS", "DESK", "PORT", "FLOW", "BYTE", "NODE", "LITE", "GRID", "GATE", "WAY", "SERV", "POINT", "FORCE", "SYSTEMS", "PLAN", "CUBE", "MAP", "BITS", "MIND", "MET", "CONS", "TRADE", "VENT", "PARTS", "CHEM", "LIFT", "TOOL", "CELL", "BIO", "FLEX", "FIX", "WISE", "FIT", "SCOPE", "MOVE", "KEY", "RUSH", "TONE", "HUB", "BASE", "FIN", "GEN", "KIT", "SOURCE", "ECO", "PACT", "CART", "FUND", "MIX", "TASK", "GEAR", "CREW", "EASY", "RIDE", "FORM", "LIFT", "TRACK", "SIGHT", "SCAN", "GROW", "PEAK", "HUNT", "FUSE", "CODE", "FOCUS", "JUMP", "FLOW", "BLAST", "SPARK"]
 
 var symbol: String = ""
 

@@ -184,7 +184,7 @@ func _on_mouse_entered():
 			tooltip_desc.text = c.call(mainscreen, self)
 			tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 			
-			if myindex > 10000:
+			if myindex > 10000 and myindex < 20000:
 				desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
 				passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
 				passive_tooltip.global_position.y = self.global_position.y - ((passive_tooltip.size.y * passive_tooltip.scale.y) + 5)

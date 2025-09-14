@@ -306,8 +306,10 @@ func setup_deck():
 func _on_tree_exited():
 	#main_screen.enable_all_skill()
 	main_screen.hand_mode_norm = true
-	main_screen.move_mode_button.disabled = false
-	main_screen.remove_mode_button.disabled = false
+	
+	if main_screen.is_archived == false:
+		main_screen.move_mode_button.disabled = false
+		main_screen.remove_mode_button.disabled = false
 
 @onready var color_rect = $ColorRect
 @onready var deck_display_frame = $DeckDisplayFrame

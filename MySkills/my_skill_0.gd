@@ -57,11 +57,18 @@ var has_triggered_for = 0:
 
 var effect_already_triggered = false
 
+#THIS WILL MAKE THE CARD IRREMOVABLE , UNTRANSFORMABLE
+var is_eternal = false
+
 #IF THIS CARD WILL BE REMOVED WHEN BEING USED
 var remove_queued = false:
 	set(value):
-		remove_queued = value
 		
+		if value == false:
+			remove_queued = value
+		elif is_eternal == false:
+			remove_queued = value
+			
 		if remove_queued == true or long_deactivate == true:
 			
 			if remove_queued == true and long_deactivate == true:
@@ -73,6 +80,10 @@ var remove_queued = false:
 			else:
 				broken_thumb.visible = true
 				self.modulate = Color(0.5, 0.5, 0.5, 1)
+				
+				if ItemDic.has_method("on_delete_" + str(myindex)) == true:
+					var c = Callable(ItemDic, "on_delete_" + str(myindex))
+					c.call(mainscreen, self)
 		else:
 			self.modulate = Color(1, 1, 1, 1)
 			broken_thumb.visible = false
@@ -85,8 +96,12 @@ var deactivate = false
 #WILL NOT RESET AUTOMATICALLY, NEED EXTERNAL CODE TO CHANGE.
 var long_deactivate = false:
 	set(value):
-		long_deactivate = value
 		
+		if value == false:
+			long_deactivate = value
+		elif is_eternal == false:
+			long_deactivate = value
+
 		if remove_queued == true or long_deactivate == true:
 			
 			if remove_queued == true and long_deactivate == true:
@@ -794,6 +809,8 @@ func _on_pressed():
 		skill_tooltip.visible = false
 		modify_cost_tooltip.visible = false
 		self.z_index = 0
+		
+		mainscreen.event_pickers_setup()
 	
 	elif shop_mode == true:
 		mainscreen._on_all_cards_button_pressed(true)
@@ -801,20 +818,24 @@ func _on_pressed():
 		
 	elif target_select_mode == true and mainscreen.edit_target_skill != null:
 		#blip.play()
-		mainscreen.edit_target_skill.myindex = self.myindex
-		mainscreen.edit_target_skill.mydictkey = self.mydictkey
-		mainscreen.edit_target_skill.stack = self.stack
-		mainscreen.edit_target_skill.level = self.level
+		if self.myindex != 1107 and self.myindex != 2106:
+			mainscreen.edit_target_skill.myindex = self.myindex
+			mainscreen.edit_target_skill.mydictkey = self.mydictkey
+			mainscreen.edit_target_skill.stack = self.stack
+			mainscreen.edit_target_skill.level = self.level
+			
+			mainscreen.edit_target_skill.setup_button()
+			mainscreen.deck_display_holder.get_child(0).queue_free()
+			
+			mainscreen.all_cards_button.disabled = false
+			mainscreen.remaining_cards_button.disabled = false
+			mainscreen.discard_cards_button.disabled = false
+			
+			mainscreen.temp_chart.visible = false
 		
-		mainscreen.edit_target_skill.setup_button()
-		mainscreen.deck_display_holder.get_child(0).queue_free()
-		
-		mainscreen.all_cards_button.disabled = false
-		mainscreen.remaining_cards_button.disabled = false
-		mainscreen.discard_cards_button.disabled = false
-		
-		mainscreen.temp_chart.visible = false
-		
+		else:
+			cant_move_audio.play()
+	
 @onready var blip = $blip
 
 @onready var popup = $Popup
@@ -846,6 +867,8 @@ func _input(event):
 
 		if event.is_action_pressed("left_click"):
 			pass
+#			animation_player.stop()
+#			animation_player.play("inactive_bount")
 #			if mouse_inside == true:
 #				pass
 #

@@ -1,10 +1,10 @@
-[gd_resource type="Theme" load_steps=16 format=3]
+[gd_resource type="Theme" load_steps=17 format=3]
 
 [ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="1_pyhb0"]
 [ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="1_x6tll"]
 [ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="2_18wyk"]
 [ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="2_so5ph"]
-[ext_resource type="FontFile" path="res://fonts/BIOSfontII.ttf" id="5_om5ur"]
+[ext_resource type="FontFile" path="res://fonts/BIOSfontII.ttf" id="5_yvx6b"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_0mtq5"]
 
@@ -14,11 +14,6 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_heeyo"]
 texture = ExtResource("1_pyhb0")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sj8c0"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gynib"]
-texture_margin_left = 5.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v4qqc"]
 texture = ExtResource("1_x6tll")
@@ -53,8 +48,14 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge1qs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06bjl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q5pxr"]
+
 [resource]
-default_font = ExtResource("5_om5ur")
+default_font = ExtResource("5_yvx6b")
 default_font_size = 20
 HSlider/icons/grabber = SubResource("ImageTexture_0mtq5")
 HSlider/icons/grabber_disabled = ExtResource("1_pyhb0")
@@ -63,8 +64,8 @@ HSlider/icons/tick = ExtResource("2_so5ph")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_71wji")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_e5s2l")
 HSlider/styles/slider = SubResource("StyleBoxTexture_heeyo")
-LineEdit/styles/focus = SubResource("StyleBoxEmpty_sj8c0")
-LineEdit/styles/normal = SubResource("StyleBoxTexture_gynib")
+LineEdit/styles/focus = null
+LineEdit/styles/normal = null
 LineEdit/styles/read_only = null
 ProgressBar/styles/background = SubResource("StyleBoxTexture_v4qqc")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_se8ti")
@@ -88,3 +89,8 @@ RichTextLabel/constants/text_highlight_v_padding = 3
 RichTextLabel/styles/focus = SubResource("StyleBoxFlat_ddkn5")
 RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_74to7")
 TooltipLabel/base_type = &"RichTextLabel"
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_ge1qs")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_06bjl")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_q5pxr")
+VScrollBar/styles/scroll = null
+VScrollBar/styles/scroll_focus = null

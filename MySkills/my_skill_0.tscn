@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
-[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
 [ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
@@ -231,7 +231,7 @@ tracks/4/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_hnxwa"]
-resource_name = "inactive_bount"
+resource_name = "inactive_bounce"
 length = 0.15
 step = 0.025
 tracks/0/type = "value"
@@ -253,19 +253,16 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"show_effect"
-}]
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
 _data = {
 "RESET": SubResource("Animation_mh30s"),
 "bounce": SubResource("Animation_xcj66"),
-"inactive_bount": SubResource("Animation_hnxwa")
+"inactive_bounce": SubResource("Animation_hnxwa")
 }
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uuloi"]
@@ -501,7 +498,8 @@ mouse_filter = 2
 theme = ExtResource("4_x0ydq")
 theme_override_colors/default_color = Color(1, 0.541176, 0.470588, 1)
 theme_override_colors/font_outline_color = Color(0.388235, 0.00784314, 0.00784314, 1)
-theme_override_constants/outline_size = 1
+theme_override_constants/outline_size = 4
+theme_override_constants/text_highlight_h_padding = 0
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[right]0"

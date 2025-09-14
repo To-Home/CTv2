@@ -1,4 +1,4 @@
-[gd_scene load_steps=459 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=478 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://cglnxsw20cjd0" path="res://Graphics/UI/shop/shop_frame.png" id="8_wnt1q"]
 [ext_resource type="Texture2D" uid="uid://cn5yhn3s0al8e" path="res://Graphics/UI/playbutton/playframe.png" id="8_ylt1g"]
 [ext_resource type="Texture2D" uid="uid://b8if4mpedi0xo" path="res://Graphics/UI/playbutton/playbutton1.png" id="9_g7rst"]
-[ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort0.png" id="9_mfu5x"]
 [ext_resource type="Texture2D" uid="uid://dih8o2cy4v4el" path="res://Graphics/UI/assets/asset_frame1.png" id="9_sihxs"]
 [ext_resource type="Texture2D" uid="uid://owebewyw20s6" path="res://Graphics/UI/assets/asset_frame2.png" id="9_vm81u"]
 [ext_resource type="Texture2D" uid="uid://6hadpp10351v" path="res://Graphics/UI/assets/asset_frame3.png" id="10_cfq30"]
@@ -32,7 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://csw1djaoys1ux" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -40,6 +39,7 @@
 [ext_resource type="Texture2D" uid="uid://630ehr0ybp7h" path="res://Graphics/UI/assets/Skillicon14_10.png" id="18_3y77q"]
 [ext_resource type="Texture2D" uid="uid://ba2smq5w34qyo" path="res://Graphics/UI/popup/popButton3.png" id="18_aa4de"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="19_3fbjs"]
+[ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort1.png" id="19_122fu"]
 [ext_resource type="Texture2D" uid="uid://d1cvgl4brw5w6" path="res://Graphics/UI/popup/popCross1.png" id="23_3h2bv"]
 [ext_resource type="Texture2D" uid="uid://qyvhtkrqeq0y" path="res://Graphics/UI/events/eventsframe.png" id="23_tcpn3"]
 [ext_resource type="Texture2D" uid="uid://75f2shxjsx00" path="res://Graphics/UI/popup/popCross2.png" id="24_oj2r2"]
@@ -196,9 +196,17 @@
 [ext_resource type="Texture2D" uid="uid://xuinr7comybe" path="res://Graphics/UI/remakeskillicons/supervisor.png" id="157_axc8a"]
 [ext_resource type="Texture2D" uid="uid://c5nwpt3pe1wrf" path="res://Graphics/UI/popup/arrow.png" id="158_gq1xv"]
 [ext_resource type="Script" path="res://TutoPortrait.gd" id="158_xmidl"]
+[ext_resource type="AudioStream" uid="uid://b0jgnt2dp07kn" path="res://SFX/BGMCuts/loop1.wav" id="164_dnkc6"]
 [ext_resource type="AudioStream" uid="uid://t6gayq6cuhhp" path="res://SFX/music/loop_bgm.wav" id="164_hsbya"]
+[ext_resource type="AudioStream" uid="uid://dog4b41b8m1cv" path="res://SFX/BGMCuts/Original_in.wav" id="164_wm6lq"]
+[ext_resource type="AudioStream" uid="uid://m4omm7btdr1s" path="res://SFX/BGMCuts/loop2.wav" id="165_d60db"]
+[ext_resource type="AudioStream" uid="uid://biixfh3omr3h8" path="res://SFX/music/Genny 3.wav" id="166_wwsmm"]
+[ext_resource type="AudioStream" uid="uid://bl6vovu1nt53b" path="res://SFX/music/Genny 4.wav" id="167_3r7pf"]
 [ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="168_0xdrv"]
+[ext_resource type="AudioStream" uid="uid://bsb1u2hdlc7ha" path="res://SFX/music/Genny 5.wav" id="168_wxm3h"]
 [ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="169_f4j4f"]
+[ext_resource type="AudioStream" uid="uid://bdc1nhkm24ih5" path="res://SFX/music/Genny 6.wav" id="169_x8y5h"]
+[ext_resource type="AudioStream" uid="uid://bq3mkw11faec0" path="res://SFX/music/Genny 7.wav" id="170_jhlnh"]
 [ext_resource type="Texture2D" uid="uid://hcnifvyfaqg" path="res://Graphics/UI/FRAMES/Sprite-0006.png" id="174_f5qmr"]
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="175_uhw2m"]
 [ext_resource type="Texture2D" uid="uid://b2utfa4p1tpvw" path="res://Graphics/UI/tipsPic/trend.png" id="178_mak3r"]
@@ -1378,6 +1386,50 @@ _data = {
 "trade_short_anim": SubResource("Animation_pik8c")
 }
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jliyt"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yymhw"]
+texture = SubResource("CompressedTexture2D_jliyt")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.368627, 1, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b2oxy"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_akj5a"]
+texture = SubResource("CompressedTexture2D_b2oxy")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.235294, 0.498039, 1, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fy54x"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obccb"]
+texture = SubResource("CompressedTexture2D_fy54x")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.266667, 0.741176, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_26eq2"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xftb1"]
+texture = SubResource("CompressedTexture2D_26eq2")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.368627, 1, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yclkd"]
 texture = ExtResource("156_0umd1")
 texture_margin_left = 2.0
@@ -1929,122 +1981,122 @@ tracks/35/keys = {
 tracks/36/type = "value"
 tracks/36/imported = false
 tracks/36/enabled = true
-tracks/36/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/36/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_opacity")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"update": 0,
+"values": [0.288]
 }
 tracks/37/type = "value"
 tracks/37/imported = false
 tracks/37/enabled = true
-tracks/37/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
+tracks/37/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_intensity")
 tracks/37/interp = 1
 tracks/37/loop_wrap = true
 tracks/37/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.4]
+"values": [0.415]
 }
 tracks/38/type = "value"
 tracks/38/imported = false
 tracks/38/enabled = true
-tracks/38/path = NodePath("TradeScreen/Filter:material:shader_parameter/overlay")
+tracks/38/path = NodePath("TradeScreen/Filter:material:shader_parameter/clip_warp")
 tracks/38/interp = 1
 tracks/38/loop_wrap = true
 tracks/38/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"update": 0,
+"values": [false]
 }
 tracks/39/type = "value"
 tracks/39/imported = false
 tracks/39/enabled = true
-tracks/39/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_opacity")
+tracks/39/path = NodePath("TradeScreen/Filter:material:shader_parameter/warp_amount")
 tracks/39/interp = 1
 tracks/39/loop_wrap = true
 tracks/39/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.2]
+"values": [0.1]
 }
 tracks/40/type = "value"
 tracks/40/imported = false
 tracks/40/enabled = true
-tracks/40/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_width")
+tracks/40/path = NodePath("TradeScreen/Filter:material:shader_parameter/discolor")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.1]
+"values": [false]
 }
 tracks/41/type = "value"
 tracks/41/imported = false
 tracks/41/enabled = true
-tracks/41/path = NodePath("TradeScreen/Filter:material:shader_parameter/grille_opacity")
+tracks/41/path = NodePath("TradeScreen/Filter:material:shader_parameter/static_noise_intensity")
 tracks/41/interp = 1
 tracks/41/loop_wrap = true
 tracks/41/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.1]
+"values": [0.06]
 }
 tracks/42/type = "value"
 tracks/42/imported = false
 tracks/42/enabled = true
-tracks/42/path = NodePath("TradeScreen/Filter:material:shader_parameter/resolution")
+tracks/42/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_speed")
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1280, 720)]
+"values": [5.0]
 }
 tracks/43/type = "value"
 tracks/43/imported = false
 tracks/43/enabled = true
-tracks/43/path = NodePath("TradeScreen/Filter:material:shader_parameter/pixelate")
+tracks/43/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_opacity")
 tracks/43/interp = 1
 tracks/43/loop_wrap = true
 tracks/43/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [0.0]
 }
 tracks/44/type = "value"
 tracks/44/imported = false
 tracks/44/enabled = true
-tracks/44/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll")
+tracks/44/path = NodePath("TradeScreen/Filter:material:shader_parameter/distort_intensity")
 tracks/44/interp = 1
 tracks/44/loop_wrap = true
 tracks/44/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [0.05]
 }
 tracks/45/type = "value"
 tracks/45/imported = false
 tracks/45/enabled = true
-tracks/45/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_speed")
+tracks/45/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_variation")
 tracks/45/interp = 1
 tracks/45/loop_wrap = true
 tracks/45/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [2.97]
+"values": [1.8]
 }
 tracks/46/type = "value"
 tracks/46/imported = false
@@ -2061,122 +2113,122 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_variation")
+tracks/47/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll_speed")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.8]
+"values": [2.97]
 }
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("TradeScreen/Filter:material:shader_parameter/distort_intensity")
+tracks/48/path = NodePath("TradeScreen/Filter:material:shader_parameter/roll")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.05]
+"values": [false]
 }
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_opacity")
+tracks/49/path = NodePath("TradeScreen/Filter:material:shader_parameter/pixelate")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [false]
 }
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("TradeScreen/Filter:material:shader_parameter/noise_speed")
+tracks/50/path = NodePath("TradeScreen/Filter:material:shader_parameter/resolution")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [5.0]
+"values": [Vector2(1280, 720)]
 }
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("TradeScreen/Filter:material:shader_parameter/static_noise_intensity")
+tracks/51/path = NodePath("TradeScreen/Filter:material:shader_parameter/grille_opacity")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.06]
+"values": [0.1]
 }
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("TradeScreen/Filter:material:shader_parameter/discolor")
+tracks/52/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_width")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [0.1]
 }
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("TradeScreen/Filter:material:shader_parameter/warp_amount")
+tracks/53/path = NodePath("TradeScreen/Filter:material:shader_parameter/scanlines_opacity")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.1]
+"values": [0.2]
 }
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("TradeScreen/Filter:material:shader_parameter/clip_warp")
+tracks/54/path = NodePath("TradeScreen/Filter:material:shader_parameter/overlay")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [true]
 }
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_intensity")
+tracks/55/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.415]
+"values": [1.4]
 }
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("TradeScreen/Filter:material:shader_parameter/vignette_opacity")
+tracks/56/path = NodePath("TradeScreen/ColorRect:visible")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.288]
+"update": 1,
+"values": [true]
 }
 tracks/57/type = "value"
 tracks/57/imported = false
@@ -2646,6 +2698,18 @@ tracks/95/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("EndMessage:visible")
+tracks/96/interp = 1
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_vw0wv"]
 resource_name = "SceneSwap_2"
@@ -2913,7 +2977,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_sxxyq"]
 resource_name = "game_over"
-length = 9.0
+length = 8.0
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -2970,7 +3034,7 @@ tracks/4/path = NodePath("GameOverScreen:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(1.7, 1.8),
+"times": PackedFloat32Array(0, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [false, true]
@@ -3032,6 +3096,18 @@ tracks/9/path = NodePath("EndVisibility:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = false
+tracks/10/path = NodePath("EndMessage:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
 "times": PackedFloat32Array(0, 6.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -3241,6 +3317,82 @@ tracks/5/keys = {
 "values": [Color(0, 0, 0, 0), Color(0.545098, 0.105882, 0.156863, 0.603922)]
 }
 
+[sub_resource type="Animation" id="Animation_l7xvk"]
+resource_name = "intro_skip"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BLACK:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BLACK/tempText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TradeScreen/ColorRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_iu1gw"]
 resource_name = "shop_trigger_off"
 length = 0.5
@@ -3399,26 +3551,26 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/4/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [1.4, 2.2, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_skhv0"]
@@ -3475,26 +3627,26 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/4/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("TradeScreen/Filter:material:shader_parameter/brightness")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [1.4, 2.2, 1.4]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_hdi2u"]
@@ -3896,81 +4048,17 @@ tracks/7/keys = {
 "update": 1,
 "values": [false, true]
 }
-
-[sub_resource type="Animation" id="Animation_l7xvk"]
-resource_name = "intro_skip"
-length = 5.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BLACK:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("BLACK/tempText:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TradeScreen/ColorRect:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = false
+tracks/8/path = NodePath("EndMessage:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5.2),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("TradeScreen/ColorRect:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
@@ -4336,6 +4424,17 @@ _data = {
 "arrowap": SubResource("Animation_dpoej")
 }
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6344c"]
+texture = ExtResource("198_b1xma")
+modulate_color = Color(0.678431, 0.678431, 0.678431, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mh122"]
+texture = ExtResource("198_b1xma")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4wsiu"]
+texture = ExtResource("198_b1xma")
+modulate_color = Color(0.317647, 0.317647, 0.317647, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qj0s2"]
 shader = ExtResource("94_7l6ec")
 shader_parameter/Line_Smoothness = 0.045
@@ -4616,7 +4715,7 @@ offset_right = 195.0
 offset_bottom = 259.0
 scale = Vector2(0.825, 0.825)
 auto_translate = false
-texture = ExtResource("9_mfu5x")
+texture = ExtResource("19_122fu")
 
 [node name="ProfilePicFrame" type="TextureRect" parent="ProfileScreen/Profile"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
@@ -8389,9 +8488,9 @@ offset_bottom = 394.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
-text = "[center]DEMO"
+text = "[center]DEMO 0.3.0"
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="TradeScreen/ChartPanel/DownChart"]
+[node name="ChartCharNameLabel" type="RichTextLabel" parent="TradeScreen/ChartPanel/DownChart"]
 layout_mode = 0
 offset_left = 777.0
 offset_top = 354.0
@@ -11494,14 +11593,14 @@ expand_mode = 1
 
 [node name="GuideCombo" type="Button" parent="TradeScreen/MySkills/MyCardsFrame"]
 layout_mode = 0
-offset_left = 807.0
-offset_top = 482.0
-offset_right = 906.0
-offset_bottom = 506.0
+offset_left = 795.0
+offset_top = 483.0
+offset_right = 905.0
+offset_bottom = 507.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 16
-text = "(?)  COMBOS"
+text = "(?) COMBOS"
 
 [node name="ButtonControls" type="Control" parent="TradeScreen/MySkills"]
 visible = false
@@ -11666,6 +11765,124 @@ root_node = NodePath("../BuyQueuedButton")
 libraries = {
 "": SubResource("AnimationLibrary_cosq0")
 }
+
+[node name="ManualStartRoundButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+modulate = Color(0.47451, 0.47451, 0.47451, 1)
+layout_mode = 0
+offset_left = -201.0
+offset_top = 40.0
+offset_right = 8.0
+offset_bottom = 116.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_styles/normal = SubResource("StyleBoxTexture_rntve")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xmchu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6yq5q")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fur13")
+disabled = true
+
+[node name="DiscardButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton"]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 208.0
+offset_bottom = 55.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.969322, 0.675938, 0.651514, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]START"
+script = ExtResource("151_hq65x")
+
+[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton"]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 43.0
+offset_right = 46.0
+offset_bottom = 83.0
+mouse_filter = 2
+
+[node name="DiscardRemainingFrame" parent="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton/Control" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.488742, 0.142571, 0.142752, 1)
+layout_mode = 0
+offset_right = 197.0
+offset_bottom = 28.0
+
+[node name="ManualStartRewardText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton/Control/DiscardRemainingFrame"]
+layout_mode = 0
+offset_top = 7.0
+offset_right = 197.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
+theme_override_fonts/normal_font = ExtResource("138_6fu47")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]+10 TOKENS"
+
+[node name="ShortQueuedButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+modulate = Color(0.47451, 0.47451, 0.47451, 1)
+layout_mode = 0
+offset_left = -92.0
+offset_top = 40.0
+offset_right = 8.0
+offset_bottom = 116.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_yymhw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_akj5a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_obccb")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xftb1")
+
+[node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 42.0
+offset_right = 46.0
+offset_bottom = 82.0
+mouse_filter = 2
+
+[node name="ShortTradeFrame" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton/Control" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.129412, 0, 0.560784, 1)
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 29.0
+
+[node name="ShortButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
+layout_mode = 0
+offset_top = 9.0
+offset_right = 100.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.658824, 0.996078, 1, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center][shake]SHORT"
+
+[node name="ShortRewardText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 50.0
+offset_right = 94.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.235294, 0.92549, 0.980392, 1)
+theme_override_fonts/normal_font = ExtResource("138_6fu47")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]-5 TOKENS"
+
+[node name="ShortButtonTooltipHolder" type="Control" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="SellQueuedButton" type="Button" parent="TradeScreen/MySkills"]
 visible = false
@@ -12100,6 +12317,7 @@ scale_amount_max = 43.25
 color = Color(1, 1, 1, 0.717647)
 
 [node name="SettingsHolderTrade" type="Control" parent="TradeScreen"]
+z_index = 5
 layout_mode = 3
 anchors_preset = 0
 offset_left = 229.0
@@ -12117,6 +12335,13 @@ offset_left = -332.0
 offset_top = -278.0
 offset_right = 1119.0
 offset_bottom = 574.0
+
+[node name="Control2" type="Control" parent="TradeScreen"]
+anchors_preset = 0
+offset_left = -139.0
+offset_top = -96.0
+offset_right = -99.0
+offset_bottom = -56.0
 
 [node name="Filter" type="ColorRect" parent="TradeScreen"]
 z_index = 3555
@@ -12154,6 +12379,46 @@ visible_characters = 0
 visible_ratio = 0.0
 
 [node name="SFX" type="Node2D" parent="."]
+
+[node name="Node" type="Node" parent="SFX"]
+
+[node name="BgmIn" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("164_wm6lq")
+bus = &"bgm"
+
+[node name="BgmOut" type="AudioStreamPlayer" parent="SFX/Node"]
+bus = &"bgm"
+
+[node name="RandBgm0" type="AudioStreamPlayer" parent="SFX/Node"]
+bus = &"bgm"
+
+[node name="RandBgm1" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("164_dnkc6")
+bus = &"bgm"
+
+[node name="RandBgm2" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("165_d60db")
+bus = &"bgm"
+
+[node name="RandBgm3" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("166_wwsmm")
+bus = &"bgm"
+
+[node name="RandBgm4" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("167_3r7pf")
+bus = &"bgm"
+
+[node name="RandBgm5" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("168_wxm3h")
+bus = &"bgm"
+
+[node name="RandBgm6" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("169_x8y5h")
+bus = &"bgm"
+
+[node name="RandBgm7" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("170_jhlnh")
+bus = &"bgm"
 
 [node name="TradeBGM" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("35_fmfaw")
@@ -12200,6 +12465,11 @@ bus = &"sfx"
 stream = ExtResource("109_131vq")
 bus = &"sfx"
 
+[node name="simple_tick" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("121_m373n")
+volume_db = 2.495
+bus = &"sfx"
+
 [node name="game_over_sfx2" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("110_hq44b")
 bus = &"sfx"
@@ -12233,11 +12503,6 @@ bus = &"sfx"
 [node name="new_message" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("122_wt1br")
 volume_db = -10.0
-bus = &"sfx"
-
-[node name="simple_tick" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("121_m373n")
-volume_db = 2.495
 bus = &"sfx"
 
 [node name="buy_sound" type="AudioStreamPlayer" parent="SFX"]
@@ -12400,7 +12665,7 @@ offset_bottom = 200.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
-text = "[center]GIVE UP?
+text = "[center]QUICK RESTART
 [font_size=20]
 THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 
@@ -12429,10 +12694,10 @@ visible = false
 z_index = 1
 layout_mode = 3
 anchors_preset = 0
-offset_left = 80.0
-offset_top = -762.0
-offset_right = 120.0
-offset_bottom = -722.0
+offset_left = 86.0
+offset_top = -749.0
+offset_right = 126.0
+offset_bottom = -709.0
 
 [node name="GameOverCover" type="ColorRect" parent="GameOverScreen"]
 layout_mode = 0
@@ -12927,6 +13192,7 @@ libraries = {
 }
 
 [node name="EndMessage" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 980.0
@@ -12934,6 +13200,13 @@ offset_top = -250.0
 offset_right = 1020.0
 offset_bottom = -210.0
 mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="EndMessage"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 4.0
+offset_right = 306.0
+offset_bottom = 74.0
 
 [node name="EndMessageLabel" type="RichTextLabel" parent="EndMessage"]
 layout_mode = 0
@@ -12944,46 +13217,29 @@ offset_bottom = 95.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "[center][shake]GAME OVER"
+text = "[center][shake]PROMOTED"
 
 [node name="EndVisibility" type="Control" parent="."]
 visible = false
 z_index = 3
 layout_mode = 3
 anchors_preset = 0
-offset_left = 83.0
-offset_top = -748.0
-offset_right = 123.0
-offset_bottom = -708.0
+offset_left = -126.0
+offset_top = -726.0
+offset_right = -86.0
+offset_bottom = -686.0
 mouse_filter = 2
 
-[node name="EndScreenVisiButton" type="Button" parent="EndVisibility"]
+[node name="end_screen_visi_button" type="Button" parent="EndVisibility"]
 layout_mode = 0
-offset_left = 543.0
-offset_top = 588.0
-offset_right = 756.0
-offset_bottom = 646.0
-mouse_filter = 2
-
-[node name="Button" type="TextureRect" parent="EndVisibility"]
-layout_mode = 0
-offset_left = 554.0
-offset_top = 597.0
-offset_right = 594.0
-offset_bottom = 637.0
-mouse_filter = 2
-texture = ExtResource("198_b1xma")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="EndVisibility"]
-layout_mode = 0
-offset_left = 601.0
-offset_top = 596.0
-offset_right = 744.0
-offset_bottom = 636.0
-mouse_filter = 2
-theme = ExtResource("15_n4605")
-bbcode_enabled = true
-text = "[center]TOGGLE VISIBILTY"
+offset_left = 466.0
+offset_top = 585.0
+offset_right = 530.0
+offset_bottom = 649.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_6344c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mh122")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4wsiu")
 
 [node name="Leverage" type="Control" parent="."]
 visible = false
@@ -13539,6 +13795,59 @@ theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
 text = "[center]1/7"
 
+[node name="RestartBlocker" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_top = -852.0
+offset_right = 68.0
+offset_bottom = -812.0
+
+[node name="ColorRect" type="ColorRect" parent="RestartBlocker"]
+layout_mode = 0
+offset_right = 1392.0
+offset_bottom = 843.0
+color = Color(0, 0, 0, 0.737255)
+
+[node name="RestartText1" type="RichTextLabel" parent="RestartBlocker"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 202.0
+offset_right = 1334.0
+offset_bottom = 699.0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[center]RESTARTING IN..."
+
+[node name="RestartTimerText" type="RichTextLabel" parent="RestartBlocker"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 320.0
+offset_right = 1334.0
+offset_bottom = 817.0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 256
+bbcode_enabled = true
+text = "[center]3.00"
+
+[node name="RestartText2" type="RichTextLabel" parent="RestartBlocker"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 572.0
+offset_right = 1334.0
+offset_bottom = 1069.0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+
+[node name="RestartTimer" type="Timer" parent="RestartBlocker"]
+
 [node name="BLACK" type="ColorRect" parent="."]
 visible = false
 modulate = Color(1, 1, 1, 0)
@@ -13765,11 +14074,24 @@ one_shot = true
 [connection signal="mouse_exited" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_mouse_exited"]
 [connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/SkipRoundButton" to="." method="_on_skip_round_button_pressed"]
+[connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton" to="." method="_on_skip_round_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/MySkills/ButtonControls/ShortQueuedButton" to="." method="_on_short_queued_button_mouse_entered"]
+[connection signal="mouse_exited" from="TradeScreen/MySkills/ButtonControls/ShortQueuedButton" to="." method="_on_short_queued_button_mouse_exited"]
+[connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/ShortQueuedButton" to="." method="_on_short_queued_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/SellQueuedButton" to="." method="_on_sell_queued_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/DiscardQueuedButton" to="." method="_on_discard_queued_button_pressed"]
 [connection signal="child_exiting_tree" from="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" to="." method="_on_queued_skills_child_exiting_tree"]
 [connection signal="pressed" from="TradeScreen/Tutorial/TutoBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
 [connection signal="pressed" from="TradeScreen/SettingsHolderTrade/setting_coverer_trade" to="." method="_on_setting_coverer_trade_pressed"]
+[connection signal="finished" from="SFX/Node/BgmIn" to="." method="_on_bgm_in_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm1" to="." method="_on_rand_bgm_1_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm2" to="." method="_on_rand_bgm_2_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm3" to="." method="_on_rand_bgm_3_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm4" to="." method="_on_rand_bgm_4_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm5" to="." method="_on_rand_bgm_5_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm6" to="." method="_on_rand_bgm_6_finished"]
+[connection signal="finished" from="SFX/Node/RandBgm7" to="." method="_on_rand_bgm_7_finished"]
+[connection signal="finished" from="SFX/TradeBGM" to="." method="_on_trade_bgm_finished"]
 [connection signal="timeout" from="SFX/TradeBGM/TradeBGMsyncer" to="." method="_on_trade_bg_msyncer_timeout"]
 [connection signal="timeout" from="SaveLoaderScript/AutoSaveTimer" to="." method="_on_auto_save_timer_timeout"]
 [connection signal="pressed" from="giveupScreen/giveupCoverer" to="." method="_on_giveup_coverer_pressed"]
@@ -13786,7 +14108,7 @@ one_shot = true
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="pressed" from="VictoryScreen/TutoBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
-[connection signal="pressed" from="EndVisibility/EndScreenVisiButton" to="." method="_on_end_screen_visi_button_pressed"]
+[connection signal="pressed" from="EndVisibility/end_screen_visi_button" to="." method="_on_end_screen_visi_button_pressed"]
 [connection signal="mouse_entered" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_entered"]
 [connection signal="mouse_exited" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_exited"]
 [connection signal="pressed" from="Leverage/LeverageButton" to="." method="_on_leverage_button_pressed"]

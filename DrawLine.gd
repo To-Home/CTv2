@@ -102,6 +102,9 @@ func _input(event):
 
 func new_day_line():
 	
+	if main_screen.selected_stock.seperator_days.has(main_screen.selected_stock.day) == false:
+		main_screen.selected_stock.seperator_days += [main_screen.selected_stock.day]
+	
 	new_line = draw_line.duplicate()
 	
 	main_screen.selected_stock.bars.add_child(new_line)
@@ -124,7 +127,7 @@ func new_day_line():
 	
 	if main_screen.toggle_day_seperator.button_pressed == false:
 		new_line.visible = false
-
+	
 func clear_lines():
 	main_screen.selected_stock.bars.delete_all_lines()
 	

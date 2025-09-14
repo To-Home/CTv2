@@ -310,10 +310,8 @@ msgstr ""
 "祝你好運！"
 
 #: MainScreen.tscn
-#, fuzzy
-#| msgid "[right] 30:29"
 msgid "[right]DEMO 0.2"
-msgstr "[right] 30:29"
+msgstr "[right]試玩版 0.2"
 
 #: MainScreen.tscn
 msgid "100"
@@ -483,7 +481,7 @@ msgstr "[right]天數: 1/40"
 msgid "[right]WEEK: 1/8"
 msgstr "[right]週數: 1/8"
 
-#: MainScreen.tscn
+#: MainScreen.tscn start_screen.tscn
 msgid "PERKS"
 msgstr "專長"
 
@@ -544,7 +542,7 @@ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
 msgstr "[center][color=red][wave amp=10]提升以獲利"
 
 #: MainScreen.tscn
-msgid "(?)  COMBOS"
+msgid "(?) COMBOS"
 msgstr "(?) 連擊"
 
 #: MainScreen.tscn MainScreen.gd
@@ -577,13 +575,13 @@ msgstr "[center]啟動中..."
 
 #: MainScreen.tscn
 msgid ""
-"[center]GIVE UP?\n"
+"[center]QUICK RESTART\n"
 "[font_size=20]\n"
 "THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 msgstr ""
-"[center]放棄？\n"
+"[center]快速重啟\n"
 "[font_size=20]\n"
-"這將增加你的生涯失敗次數。"
+"這將增加您的生涯失敗次數。"
 
 #: MainScreen.tscn
 msgid "CONFIRM"
@@ -634,8 +632,12 @@ msgid "[center]VICTORY"
 msgstr "[center]勝利"
 
 #: MainScreen.tscn
-msgid "[center]\"THE MILLIONAIRE\""
-msgstr "[center]「百萬富翁」"
+msgid ""
+"[center]\"THE MILLIONAIRE\"\n"
+"DEMO 0.2.0"
+msgstr ""
+"[center]\"百萬富翁\"\n"
+"試玩版 0.2.0"
 
 #: MainScreen.tscn
 msgid ""
@@ -674,6 +676,22 @@ msgstr ""
 "想法，以幫助改進 [color=gold]內線交易[/color]。\n"
 "謝謝！"
 
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr "[center][shake]已晉升"
+
+#: MainScreen.tscn
+msgid "[center]RESTARTING IN..."
+msgstr "[center]正在重啟…"
+
+#: MainScreen.tscn
+msgid "[center]3.00"
+msgstr "[center]3.00"
+
+#: MainScreen.tscn
+msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+msgstr "[center][color=firebrick]失敗記錄將新增至您的歷史"
+
 #: MainScreen.gd
 msgid "TEST STRING"
 msgstr "測試字串"
@@ -699,8 +717,24 @@ msgid "SLOTS: "
 msgstr "欄位: "
 
 #: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr "[shake][center]已晉升"
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr "[color=firebrick][shake][center]已解僱"
+
+#: MainScreen.gd
 msgid "AWAITING OPENING BELL..."
 msgstr "等待開盤鐘聲..."
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr "[shake][color=green]恭喜！您已獲得晉升"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr "[shake][color=firebrick]您已被解僱。"
 
 #: MainScreen.gd
 msgid "MONDAY"
@@ -738,13 +772,17 @@ msgstr "代幣: "
 msgid "[center]WIN RATE: "
 msgstr "[center]勝率: "
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid " WINS "
 msgstr " 勝 "
 
 #: MainScreen.gd
 msgid " LOSSES)"
 msgstr " 敗)"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
+msgstr "[shake][color=firebrick][center]已解僱"
 
 #: MainScreen.gd
 msgid "TOKENS:"
@@ -1360,6 +1398,10 @@ msgstr "刪除"
 #: MainScreen.gd
 msgid "[color=firebrick]DELETE[/color]"
 msgstr "[color=firebrick]刪除[/color]"
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
+msgstr "[b]連擊所需卡牌數量： "
 
 #: MainScreen.gd
 msgid ""
@@ -2314,6 +2356,10 @@ msgid "STATS"
 msgstr "統計資料"
 
 #: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr "[遊戲歷史]"
+
+#: start_screen.tscn
 msgid "[CREDITS]"
 msgstr "[製作人員]"
 
@@ -2568,12 +2614,12 @@ msgid "[center]NAIIVE"
 msgstr "[center]NAIIVE"
 
 #: start_screen.tscn
-msgid "[center]MADE WITH GREAT HELP FROM"
-msgstr "[center]特別感謝"
+msgid "[center]CONSULTED BY"
+msgstr "[center]顧問"
 
 #: start_screen.tscn
-msgid "[center]PSVM"
-msgstr "[center]PSVM"
+msgid "[center]PSVM, SEAN BORDENCA"
+msgstr "[center]PSVM, SEAN BORDENCA"
 
 #: start_screen.tscn
 msgid "[left]THEME MUSIC - FUNK MODULATOR BY"
@@ -2654,6 +2700,26 @@ msgid " -NEGATIVE CANDLES"
 msgstr "陰線"
 
 #: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr "[center]遊戲歷史"
+
+#: start_screen.tscn
+msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+msgstr "[right]10勝 49敗 (40% 勝率)"
+
+#: start_screen.tscn
+msgid "[center]ALL"
+msgstr "[center]全部"
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr "[center]<空白>"
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr "卡牌"
+
+#: start_screen.tscn
 msgid "ERROR!"
 msgstr "錯誤！"
 
@@ -2725,7 +2791,7 @@ msgstr "[center]存檔欄位 3"
 
 #: start_screen.gd
 msgid "[center]LOCKED"
-msgstr "[center]已鎖定"
+msgstr "已鎖定"
 
 #: start_screen.gd
 msgid "DELETE SAVE "
@@ -2752,6 +2818,14 @@ msgstr ""
 "請啟動 STEAM 並重新啟動程式。\n"
 "\n"
 "如果您認為這是錯誤報告，請透過 DISCORD 回報。"
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr " (勝率: "
+
+#: start_screen.gd
+msgid " LOSSES"
+msgstr "敗"
 
 #: start_screen.gd
 msgid ""
@@ -2952,6 +3026,14 @@ msgstr ""
 "稀有\n"
 "商店\n"
 "("
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr "[center]選擇 xxx 張負面卡牌"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr "[center]選擇 xxx 張正面卡牌"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]PERK SELECTED"
@@ -4308,6 +4390,61 @@ msgid ""
 "AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE "
 "DECK."
 msgstr "每天結束時，將一張隨機編號的牛市或熊市卡牌加入牌組。"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]天數 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NORMAL"
+msgstr "[right]普通"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]HARD"
+msgstr "[right]困難"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]VERY HARD"
+msgstr "[right]非常困難"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NIGHTMARE"
+msgstr "[right]惡夢"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]IMPOSSIBLE"
+msgstr "[right]不可能"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]已晉升"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]天數 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]已解僱"
+
+#: history_box_0.tscn
+msgid "[right][color=red]DAY 14/20\n"
+msgstr "[right][color=red]天數 14/20\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]NORMAL\n"
+msgstr "[right][color=red]普通\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]2022 / 12 / 22\n"
+msgstr "[right][color=red]2022 / 12 / 22\n"
+
+#: history_box_0.tscn
+msgid "[center][color=red]2022 / 2 / 10\n"
+msgstr "[center][color=red]2022 / 2 / 10\n"
+
+#~ msgid "[center]MADE WITH GREAT HELP FROM"
+#~ msgstr "[center]特別感謝"
 
 #~ msgid "TRIGGERED 'CORRECTIONS'!"
 #~ msgstr "觸發了 '修正'！"

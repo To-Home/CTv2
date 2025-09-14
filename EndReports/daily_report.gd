@@ -161,7 +161,7 @@ func aftermath():
 			mainscreen.tuto_current_step += 1
 			mainscreen.tutorial.visible = true
 	
-	elif mainscreen.balance <= 0:
+	elif mainscreen.balance < 0 and mainscreen.total_assets < 0:
 		await get_tree().create_timer(0.1).timeout
 		week_done_message.text = tr("INSUFFICIENT BALANCE. LIQUIDATED.")
 		mainscreen.fin_score = mainscreen.balance
