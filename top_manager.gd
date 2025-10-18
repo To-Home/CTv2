@@ -4,9 +4,15 @@ extends Control
 class_name the_top
 
 
-var appid = "3271420"
+var appid = "3166810"
 
 func _init():
+	if OS.has_feature("DEMO") == true:
+		appid = "3271420"
+	
+	if OS.has_feature("PLAYTEST") == true:
+		appid = "4096040"
+	
 	OS.set_environment("SteamAppID", appid)
 	OS.set_environment("SteamGameID", appid)
 	var initial = Steam.steamInit(true)

@@ -49,6 +49,7 @@ func _ready():
 #		debug = false
 		
 	#steam_check()
+	prev_difficulty.disabled = true
 	
 	SaveNum.tutorial_enabled = false
 	#SaveNum.current_char = 1
@@ -87,7 +88,11 @@ func _ready():
 			"char11_locked": global_save_data.char11_locked,
 			"char12_locked": global_save_data.char12_locked,
 			
-			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate()
+			
+			"meta1001_locked": global_save_data.meta1001_locked,
+			
+			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
+			"difficulty_status": global_save_data.difficulty_status.duplicate()
 			
 			}
 			
@@ -121,7 +126,14 @@ func _ready():
 			parsed_save["char11_locked"] = global_save_data.char11_locked
 			parsed_save["char12_locked"] = global_save_data.char12_locked
 			
-			parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate()
+			parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate(true)
+		
+		if parsed_save.has("meta1001_locked") == false:
+			parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
+			parsed_save["ach_queue_dic"][1001] = global_save_data.ach_queue_dic[1001]
+		
+		if parsed_save.has("difficulty_status") == false:
+			parsed_save["difficulty_status"] = global_save_data.difficulty_status.duplicate()
 		
 		
 		var jsonstring = JSON.stringify(parsed_save)
@@ -314,13 +326,30 @@ func _ready():
 		11 : parsed_save["char11_locked"],
 		12 : parsed_save["char12_locked"],
 	}
+	for x in parsed_save["difficulty_status"]:
+		SaveNum.all_difficulties[str(x)]["cleared_chars"] = parsed_save["difficulty_status"][str(x)]["cleared_chars"]
+		SaveNum.all_difficulties[str(x)]["lock_status"] = parsed_save["difficulty_status"][str(x)]["lock_status"]
 	
+	
+	
+	select_difficulty_text.text = "[center]NORMAL"
+	
+	if SaveNum.all_difficulties["0"]["cleared_chars"].has(float(1)):
+		select_difficulty_text.text = "[center]NORMAL   "
+		win_checkmark.visible = true
+		win_checkmark.position.x = select_difficulty_text.get_content_width() + 5
+	else:
+		win_checkmark.visible = false
 	#QUEUE UP ALL ACH ALERTS
-	var n = 1
+	var n = 0
+	
 	for x in parsed_save["ach_queue_dic"].size():
-		if parsed_save["ach_queue_dic"][str(n)]["is_queued"] == 1:
-			queued_alerts += [n]
+		var target_index = parsed_save["ach_queue_dic"].keys()[n]
+		if parsed_save["ach_queue_dic"][str(target_index)]["is_queued"] == 1:
+			queued_alerts += [target_index]
 		n += 1
+	
+	
 	
 	
 	setup_settings()
@@ -349,12 +378,15 @@ func _ready():
 	
 	popup_next_alert()
 	
+	
+	
 var queued_alerts : Array
 @onready var achievement_alert = $AchievementAlert
 @onready var achievement_desc = $AchievementAlert/AchievementDesc
 @onready var ach_animation_player = $AchievementAlert/AchAnimationPlayer
 @onready var ach_blocker = $AchBlocker
 @onready var ach_audio = $Audio/AchAudio
+@onready var win_checkmark = $ConfirmScreen/ConfirmNoData/SelectDifficultyText/WinCheckmark
 
 
 func _on_achievement_confirm_button_pressed():
@@ -362,6 +394,7 @@ func _on_achievement_confirm_button_pressed():
 	
 	var target = queued_alerts[0]
 	
+	#open global save
 	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 	
 	var parsed_save = JSON.parse_string(save_file.get_as_text())
@@ -371,12 +404,22 @@ func _on_achievement_confirm_button_pressed():
 	
 	parsed_save["ach_queue_dic"][str(target)]["is_queued"] = 2
 	
+	#remove queued message
 	queued_alerts.erase(target)
 	
+	#update parsed save info to match the unlock status
 	if parsed_save["ach_queue_dic"][str(target)]["type"] == "CHARACTER":
 		parsed_save[("char" + str(parsed_save["ach_queue_dic"][str(target)]["id"]) + "_locked")] = false
 	
+	elif parsed_save["ach_queue_dic"][str(target)]["type"] == "META":
+		parsed_save[("meta" + str(parsed_save["ach_queue_dic"][str(target)]["id"]) + "_locked")] = false
+		
+		parsed_save["difficulty_status"][str(1)]["lock_status"] = false
+		SaveNum.all_difficulties[str(1)]["lock_status"] = parsed_save["difficulty_status"][str(1)]["lock_status"]
+		
 	
+	
+	#update start screen's display
 	char_lock_status = {
 		1 : parsed_save["char1_locked"],
 		2 : parsed_save["char2_locked"],
@@ -431,7 +474,9 @@ func popup_next_alert():
 		desc = desc.replace("xxx1", parsed_save["ach_queue_dic"][str(target)]["type"])
 		desc = desc.replace("xxx2", parsed_save["ach_queue_dic"][str(target)]["name"])
 		
-		achievement_desc.text = desc
+		desc = parsed_save["ach_queue_dic"][str(target)]["unlock_message"]
+		
+		achievement_desc.text = tr(desc)
 		
 		
 
@@ -640,6 +685,9 @@ func display_save_info():
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
+		confirm_no_data_locked.visible = false
+		confirm_load.disabled = false
+		
 		confirm_load.text = tr("LOAD")
 		confirm_delete.disabled = false
 	else:
@@ -664,7 +712,7 @@ func display_save_info():
 		SaveNum.current_char = 1
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
-		confirm_no_data.visible = true
+		#confirm_no_data.visible = true
 		confirm_load.text = tr("NEW GAME")
 		confirm_delete.disabled = true
 		
@@ -726,7 +774,103 @@ func _on_prev_profile_image_pressed():
 @onready var profile_name_data_lock = $ConfirmScreen/ConfirmNoData_Locked/ProfileNameDataLock
 @onready var confirm_no_data_tut = $ConfirmScreen/ConfirmNoData/ConfirmNoDataTut
 
+func check_can_start():
+	if char_lock_status[portrait_id] == false:
+		
+		if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty)): 
+			if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
+				confirm_load.disabled = true
+				
+			else:
+				confirm_load.disabled = false
 
+#				# 1. What key are we actually trying to use?
+#				var difficulty_key = str(SaveNum.difficulty)
+#				print("Attempting to use difficulty key: '", difficulty_key, "'")
+#
+#				# 2. Does that key exist in the main dictionary?
+#				if SaveNum.all_difficulties.has(difficulty_key):
+#					# 3. If it exists, let's get the nested dictionary for that difficulty.
+#					var difficulty_data = SaveNum.all_difficulties[difficulty_key]
+#					print("Found difficulty data: ", difficulty_data)
+#
+#					# 4. Does that dictionary have the "cleared_chars" array?
+#					if difficulty_data.has("cleared_chars"):
+#						var cleared_list = difficulty_data["cleared_chars"]
+#						var char_to_find = SaveNum.current_char
+#						print("Array to check: ", cleared_list)
+#						print("Character to find: ", char_to_find, " (Type: ", typeof(char_to_find), ")")
+#
+#						# 5. NOW we do the final check on the isolated array.
+#						if cleared_list.has(char_to_find):
+#							print("SUCCESS: Character was found in the array.")
+#						else:
+#							print("FAILURE: Character was NOT found in the array.")
+#					else:
+#						print("ERROR: The dictionary for key '", difficulty_key, "' does NOT have a 'cleared_chars' key.")
+#				else:
+#					print("ERROR: The 'all_difficulties' dictionary does NOT have the key '", difficulty_key, "'")
+#
+#				# --- End of Debugging Code ---
+				
+
+				if SaveNum.all_difficulties[str(SaveNum.difficulty)]["cleared_chars"].has(float(SaveNum.current_char)):
+					#print("^^^^^^^^ 2")
+					
+					var difstring : String = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]# + "   "
+					
+					while difstring.length() < 9:
+						difstring += " "
+					
+					
+					select_difficulty_text.text = "[center]" + difstring
+					
+					win_checkmark.visible = true
+					win_checkmark.position.x = select_difficulty_text.get_content_width() + 5
+				
+				else:
+					#print("^^^^^^^^ 3")
+					win_checkmark.visible = false
+					select_difficulty_text.text = "[center]" + SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+				
+		else:
+			confirm_load.disabled = true
+	
+	else:
+		confirm_load.disabled = true
+	
+	
+	
+	if confirm_load.disabled == true or portrait_id != 1 or SaveNum.difficulty != 0:
+		tutorial_toggle_button.disabled = true
+		tutorial_toggle_button.button_pressed = false
+		
+		confirm_no_data_tut.visible = false
+		tutorial_toggle_button.visible = false
+	
+	else:
+		tutorial_toggle_button.disabled = false
+		tutorial_toggle_button.button_pressed = false
+		
+		confirm_no_data_tut.visible = true
+		tutorial_toggle_button.visible = true
+		
+		
+		if FileAccess.file_exists("user://savegame0.save"):
+	
+			var savefile = FileAccess.open("user://savegame0.save", FileAccess.READ)
+			
+			var parsed_save = JSON.parse_string(savefile.get_as_text())
+			
+			savefile.close()
+			
+			if parsed_save["tutorial_complete"] == false:
+				tutorial_toggle_button.button_pressed = true
+				
+	
+	
+		
+		
 func update_portrait():
 	
 
@@ -739,10 +883,7 @@ func update_portrait():
 		confirm_no_data_locked.visible = false
 		
 		#CHECK DIFFICULTY LOCK STATUS
-		if SaveNum.difficulty == 0:
-			confirm_load.disabled = false
-		else:
-			confirm_load.disabled = true
+		
 			
 			
 			
@@ -786,10 +927,14 @@ func update_portrait():
 	
 	
 	
+	
+	
 	SaveNum.current_char = portrait_id
 	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
 	profile_name_data_lock.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
-
+	
+	check_can_start()
+	
 
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
@@ -800,11 +945,34 @@ func _on_tutorial_toggle_button_toggled(button_pressed):
 	else:
 		SaveNum.tutorial_enabled = false
 
+@onready var next_difficulty = $ConfirmScreen/ConfirmNoData/SelectDifficultyText/NextDifficulty
+@onready var prev_difficulty = $ConfirmScreen/ConfirmNoData/SelectDifficultyText/PrevDifficulty
+
+
 func _on_next_difficulty_pressed():
-	if SaveNum.difficulty == 0:
-		SaveNum.difficulty += 1
-		select_difficulty_text.text = tr("[center]LOCKED")
-		confirm_load.disabled = true
+	SaveNum.difficulty += 1
+	prev_difficulty.disabled = false
+	if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty)): 
+		if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
+			select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+		else:
+			select_difficulty_text.text = "[center]" + SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+			
+			
+			
+		
+	else:
+		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
+		next_difficulty.disabled = true
+		win_checkmark.visible = false
+		
+	check_can_start()
+	
+	
+#	if SaveNum.difficulty == 0:
+#		SaveNum.difficulty += 1
+#		select_difficulty_text.text = tr("[center]LOCKED")
+#		confirm_load.disabled = true
 		#tutorial_toggle_button.button_pressed = false
 		#tutorial_toggle_button.disabled = true
 	
@@ -838,11 +1006,25 @@ func _on_next_difficulty_pressed():
 		
 func _on_prev_difficulty_pressed():
 	
-	if SaveNum.difficulty == 1:
-		SaveNum.difficulty -= 1
-		select_difficulty_text.text = tr("[center]NORMAL")
-		if char_lock_status[portrait_id] == false:
-			confirm_load.disabled = false
+	SaveNum.difficulty -= 1
+	next_difficulty.disabled = false
+	if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
+			select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+	else:
+		select_difficulty_text.text = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+		
+	
+	if SaveNum.difficulty == 0:
+		prev_difficulty.disabled = true
+	
+	check_can_start()
+	
+	
+#	if SaveNum.difficulty == 1:
+#		SaveNum.difficulty -= 1
+#		select_difficulty_text.text = tr("[center]NORMAL")
+#		if char_lock_status[portrait_id] == false:
+#			confirm_load.disabled = false
 		#tutorial_toggle_button.button_pressed = false
 		#tutorial_toggle_button.disabled = false
 	
@@ -956,6 +1138,8 @@ func _on_confirm_delete_pressed():
 	trigger_simple_popup(tr("DELETE SAVE ")  + str(SaveNum.save_number), tr("DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."))
 
 func _on_confirm_back_pressed():
+	#confirm_no_data.visible = true
+	#confirm_no_data_locked.visible = false
 	back_audio.play()
 	confirm_screen.visible = false
 	select_data.visible = true

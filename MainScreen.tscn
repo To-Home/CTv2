@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cvbfjdxtha1jc" path="res://Graphics/UI/assets/Skillicon14_07.png" id="4_gmt2m"]
 [ext_resource type="FontFile" uid="uid://b32w2cn8ntth6" path="res://fonts/Kubasta.ttf" id="4_rigkg"]
 [ext_resource type="Texture2D" uid="uid://b30887w70ehle" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="5_42pq1"]
-[ext_resource type="FontFile" uid="uid://bob2xby38vgxl" path="res://fonts/Stepalange-x3BLm.otf" id="5_v261q"]
 [ext_resource type="Texture2D" uid="uid://bh2pibdxf7ugv" path="res://Graphics/UI/FRAMES/portrait_frame.png" id="6_7t35i"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="6_gwig8"]
 [ext_resource type="Texture2D" uid="uid://b3vk6k40qbtye" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="6_khsdc"]
@@ -31,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -106,8 +105,6 @@
 [ext_resource type="Texture2D" uid="uid://b1l6sp0tiph8n" path="res://Graphics/UI/Buttons/settings_icon2.png" id="64_eu4rg"]
 [ext_resource type="Texture2D" uid="uid://it85xgfjrpbh" path="res://Graphics/UI/FRAMES/tooltip_narrow.png" id="64_s0wt4"]
 [ext_resource type="Texture2D" uid="uid://bdxn5lgnatoqn" path="res://Graphics/UI/Buttons/settings_icon3.png" id="65_0egg1"]
-[ext_resource type="AudioStream" uid="uid://bmci4000dl65m" path="res://SFX/negative_bass.wav" id="66_nplyd"]
-[ext_resource type="AudioStream" uid="uid://dbsd56ur2w7s6" path="res://SFX/positive1.ogg" id="66_ss77l"]
 [ext_resource type="Script" path="res://DrawLine.gd" id="69_cghdp"]
 [ext_resource type="Texture2D" uid="uid://dfgx2majn64um" path="res://Graphics/UI/Buttons/add_line1.png" id="70_0kdhi"]
 [ext_resource type="Texture2D" uid="uid://gwg7beanvh0c" path="res://Graphics/UI/Buttons/add_wishlist1.png" id="70_o4wjp"]
@@ -169,13 +166,11 @@
 [ext_resource type="AudioStream" uid="uid://bpn0n3yt5o542" path="res://SFX/s2/snareshot.wav" id="131_vlhem"]
 [ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="133_dfiof"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="133_jrokp"]
-[ext_resource type="AudioStream" uid="uid://cwb20dur1conb" path="res://SFX/s2/button/pickup.wav" id="134_3rfpf"]
 [ext_resource type="AudioStream" uid="uid://bdgbqdd8klklk" path="res://SFX/skill/sel.wav" id="134_4l5sm"]
 [ext_resource type="PackedScene" uid="uid://bt82hyx2pqgek" path="res://MySkills/my_passive_0.tscn" id="134_5cw6v"]
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="135_emq4l"]
 [ext_resource type="Texture2D" uid="uid://d1oq6e6yoe5x7" path="res://Graphics/UI/skills/stock_select_button1.png" id="136_rnjnt"]
 [ext_resource type="AudioStream" uid="uid://d3uagh84s66p5" path="res://SFX/s2/blip7.wav" id="137_4c02n"]
-[ext_resource type="FontFile" uid="uid://bdtogvppv4wfl" path="res://fonts/Stacked pixel.ttf" id="138_6fu47"]
 [ext_resource type="Texture2D" uid="uid://djm0sdaywm6il" path="res://Graphics/UI/Buttons/leverage_button.png" id="140_47qh3"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="141_6odpe"]
 [ext_resource type="Texture2D" uid="uid://ctlil2udnqccf" path="res://Graphics/UI/sector_icon/2.png" id="143_fts2i"]
@@ -204,16 +199,21 @@
 [ext_resource type="AudioStream" uid="uid://bl6vovu1nt53b" path="res://SFX/music/Genny 4.wav" id="167_3r7pf"]
 [ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="168_0xdrv"]
 [ext_resource type="AudioStream" uid="uid://bsb1u2hdlc7ha" path="res://SFX/music/Genny 5.wav" id="168_wxm3h"]
+[ext_resource type="AudioStream" uid="uid://bodx53jrxt0vx" path="res://SFX/BalancePerk 1.0.wav" id="169_5bye5"]
 [ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="169_f4j4f"]
 [ext_resource type="AudioStream" uid="uid://bdc1nhkm24ih5" path="res://SFX/music/Genny 6.wav" id="169_x8y5h"]
 [ext_resource type="AudioStream" uid="uid://bq3mkw11faec0" path="res://SFX/music/Genny 7.wav" id="170_jhlnh"]
+[ext_resource type="AudioStream" uid="uid://b5v14j04wgh3a" path="res://SFX/Combo 1.0.wav" id="170_xy1b3"]
 [ext_resource type="Texture2D" uid="uid://hcnifvyfaqg" path="res://Graphics/UI/FRAMES/Sprite-0006.png" id="174_f5qmr"]
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="175_uhw2m"]
+[ext_resource type="AudioStream" uid="uid://c638n0g64rvm5" path="res://SFX/Gain1.wav" id="176_p8tad"]
+[ext_resource type="AudioStream" uid="uid://bhr053fkn13i0" path="res://SFX/Loss.wav" id="177_hnh8s"]
 [ext_resource type="Texture2D" uid="uid://b2utfa4p1tpvw" path="res://Graphics/UI/tipsPic/trend.png" id="178_mak3r"]
 [ext_resource type="Texture2D" uid="uid://bp8m1russ3wgq" path="res://Graphics/UI/tipsPic/candle.png" id="178_wkras"]
 [ext_resource type="Texture2D" uid="uid://dloqc4gd0w5bd" path="res://Graphics/UI/tipsPic/reversal.png" id="180_ltn7s"]
 [ext_resource type="Texture2D" uid="uid://cn1haqpdh5hxq" path="res://Graphics/UI/tipsPic/breakthrough.png" id="181_d6ush"]
 [ext_resource type="AudioStream" uid="uid://dx20c32yna5is" path="res://SFX/glass (1).wav" id="191_va81j"]
+[ext_resource type="AudioStream" uid="uid://b3ythyb402fwy" path="res://SFX/buystock1.1.wav" id="195_y20ww"]
 [ext_resource type="Texture2D" uid="uid://cw5nvqq1vlmfd" path="res://Graphics/UI/skills/orcale.png" id="198_b1xma"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
@@ -4532,7 +4532,6 @@ _data = {
 
 [node name="MainScreen" type="Node2D"]
 script = ExtResource("1_bdwb2")
-myseed = "TUTO"
 love_thumbnail = ExtResource("2_18aan")
 job_thumbnail = ExtResource("32_3oa7e")
 home_thumbnail = ExtResource("33_nmvsn")
@@ -7363,6 +7362,7 @@ offset_top = -278.0
 offset_right = -133.0
 offset_bottom = -230.0
 focus_mode = 0
+theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_hehfn")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8pat6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_knx6x")
@@ -7504,7 +7504,6 @@ offset_top = -91.0
 offset_right = 668.0
 offset_bottom = -62.0
 auto_translate = false
-theme_override_fonts/normal_font = ExtResource("5_v261q")
 theme_override_font_sizes/normal_font_size = 26
 text = "9999999"
 
@@ -7520,7 +7519,6 @@ auto_translate = false
 layout_mode = 0
 auto_translate = false
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("5_v261q")
 theme_override_font_sizes/normal_font_size = 25
 text = "9999999"
 
@@ -8479,7 +8477,7 @@ points = PackedVector2Array(0, 0, 0, 20)
 width = 5.0
 default_color = Color(0.0117647, 1, 0.396078, 0.721569)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="TradeScreen/ChartPanel/DownChart"]
+[node name="VersionLabel" type="RichTextLabel" parent="TradeScreen/ChartPanel/DownChart"]
 layout_mode = 0
 offset_left = 147.0
 offset_top = 354.0
@@ -8488,7 +8486,7 @@ offset_bottom = 394.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 bbcode_enabled = true
-text = "[center]DEMO 0.3.0"
+text = "[center]TEST 0.3.0"
 
 [node name="ChartCharNameLabel" type="RichTextLabel" parent="TradeScreen/ChartPanel/DownChart"]
 layout_mode = 0
@@ -11138,28 +11136,28 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_h37b3")
 
 [node name="Consumable" type="Control" parent="TradeScreen"]
-visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 1088.0
-offset_top = 171.0
-offset_right = 1128.0
-offset_bottom = 211.0
+offset_left = 727.0
+offset_top = 78.0
+offset_right = 767.0
+offset_bottom = 118.0
 mouse_filter = 2
 
-[node name="pill0" parent="TradeScreen/Consumable" instance=ExtResource("152_cspc6")]
-layout_mode = 1
-offset_left = 60.0
-offset_top = 384.0
-offset_right = 60.0
-offset_bottom = 384.0
+[node name="PillHbox" type="HBoxContainer" parent="TradeScreen/Consumable"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 11.0
+offset_right = 165.0
+offset_bottom = 51.0
+mouse_filter = 2
+theme_override_constants/separation = 36
 
-[node name="pill1" parent="TradeScreen/Consumable" instance=ExtResource("152_cspc6")]
-layout_mode = 1
-offset_left = 60.0
-offset_top = 430.0
-offset_right = 60.0
-offset_bottom = 430.0
+[node name="pill0" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
+layout_mode = 2
+
+[node name="pill1" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
+layout_mode = 2
 
 [node name="DayEndHolder" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -11662,7 +11660,6 @@ offset_bottom = 90.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.23516, 0.926832, 0.368269, 1)
-theme_override_fonts/normal_font = ExtResource("138_6fu47")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]+0 TOKEN"
@@ -11738,7 +11735,6 @@ offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
-theme_override_fonts/normal_font = ExtResource("138_6fu47")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]+10 TOKENS"
@@ -11817,7 +11813,6 @@ offset_bottom = 47.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
-theme_override_fonts/normal_font = ExtResource("138_6fu47")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]+10 TOKENS"
@@ -11872,7 +11867,6 @@ offset_bottom = 90.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.235294, 0.92549, 0.980392, 1)
-theme_override_fonts/normal_font = ExtResource("138_6fu47")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]-5 TOKENS"
@@ -11904,6 +11898,11 @@ offset_right = 1191.0
 offset_bottom = 738.0
 focus_mode = 0
 disabled = true
+
+[node name="DeleteContainer" type="HBoxContainer" parent="TradeScreen/MySkills"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="AllSkillsBox" type="HBoxContainer" parent="TradeScreen/MySkills"]
 layout_mode = 0
@@ -11943,10 +11942,14 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MySkill9" parent="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" instance=ExtResource("133_jrokp")]
+visible = false
 layout_mode = 2
+view_only = true
 
 [node name="MySkill10" parent="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" instance=ExtResource("133_jrokp")]
+visible = false
 layout_mode = 2
+view_only = true
 
 [node name="ActiveMySkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
 modulate = Color(0.670588, 0.670588, 0.670588, 1)
@@ -11964,7 +11967,7 @@ mouse_filter = 2
 script = ExtResource("153_3dlmq")
 mainscreen = NodePath("../..")
 
-[node name="ColorRect" type="ColorRect" parent="TradeScreen/Tutorial"]
+[node name="TutColorRect" type="ColorRect" parent="TradeScreen/Tutorial"]
 layout_mode = 0
 offset_left = -57.0
 offset_top = -33.0
@@ -11980,10 +11983,10 @@ offset_bottom = 40.0
 [node name="TutoBody" type="Control" parent="TradeScreen/Tutorial"]
 z_index = 3
 anchors_preset = 0
-offset_left = 234.0
-offset_top = 376.0
-offset_right = 274.0
-offset_bottom = 416.0
+offset_left = 476.0
+offset_top = 372.0
+offset_right = 516.0
+offset_bottom = 412.0
 mouse_filter = 2
 
 [node name="TutoMessage" type="Control" parent="TradeScreen/Tutorial/TutoBody"]
@@ -12420,6 +12423,14 @@ bus = &"bgm"
 stream = ExtResource("170_jhlnh")
 bus = &"bgm"
 
+[node name="CashPerkSfx" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("169_5bye5")
+volume_db = 4.0
+
+[node name="ComboSfx" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("170_xy1b3")
+volume_db = -2.0
+
 [node name="TradeBGM" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("35_fmfaw")
 volume_db = -5.0
@@ -12453,12 +12464,11 @@ volume_db = 10.495
 bus = &"sfx"
 
 [node name="sell_positive" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("66_ss77l")
+stream = ExtResource("176_p8tad")
 bus = &"sfx"
 
 [node name="sell_negative" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("66_nplyd")
-volume_db = 10.0
+stream = ExtResource("177_hnh8s")
 bus = &"sfx"
 
 [node name="game_over_sfx" type="AudioStreamPlayer" parent="SFX"]
@@ -12561,8 +12571,7 @@ stream = ExtResource("130_kpag3")
 bus = &"sfx"
 
 [node name="buyStockAudio" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("134_3rfpf")
-volume_db = 5.0
+stream = ExtResource("195_y20ww")
 bus = &"sfx"
 
 [node name="ddddAudio" type="AudioStreamPlayer" parent="SFX"]

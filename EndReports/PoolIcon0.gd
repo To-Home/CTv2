@@ -14,7 +14,7 @@ var mainscreen : main
 
 func setup_self():
 	self.pivot_offset = Vector2(16,16)
-	var temp = "xxx TYPE CARDS MAY SPAWN IN THE SELECTION"
+	var temp = "xxx TYPE CARDS MAY SPAWN"
 	temp = temp.replace("xxx", ItemDic.type_data[str(myid)]["short_name"])
 	
 	current_pool_tooltip_desc.text = mainscreen.format_text(temp)

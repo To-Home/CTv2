@@ -1865,6 +1865,374 @@ func trigger_next_tutorial():
 #
 				
 		
+@onready var tut_color_rect = $TutColorRect
+
+
+func trigger_alt_start_1():
+	if mainscreen.alt_start_1_current_step == 1:
+		
+		tween_position()
+		
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("WE MEET AGAIN, INTERN!")
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		
+		mainscreen.tuto_next.visible = false
+		#arrow.visible = false
+		
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+
+	
+	
+	elif mainscreen.alt_start_1_current_step == 2:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("OR PERHAPS, I SHOULDN'T BE CALLING YOU THAT ANYMORE.")
+		mainscreen.tuto_desc_text.text += tr("\nYOU ARE NOW FULLY ONE OF US, AFTER ALL.")
+	
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+	
+	
+	elif mainscreen.alt_start_1_current_step == 3:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("ANYHOW...\nI HAD A NEWS TO DELIVER.")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+	
+	
+	elif mainscreen.alt_start_1_current_step == 4:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("AS YOU'VE GAINED SOME EXPERIENCE NOW, THE TEAM EXPECTS A SLIGHT MORE FROM YOU.")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+	elif mainscreen.alt_start_1_current_step == 5:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("THIS MEANS HIGHER TARGET, AND LOWER TOKENS.")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
 	
 	
 	
+	elif mainscreen.alt_start_1_current_step == 6:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("BUT THAT'S NOT ALL!")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+	
+	elif mainscreen.alt_start_1_current_step == 7:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("YOU SEE, A FEW OF OUR CLIENTS HAS TAKEN NOTICE OF YOUR RECENT SUCCESS.")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+	
+	
+	elif mainscreen.alt_start_1_current_step == 8:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("THEY'D LIKE TO GET TO KNOW YOU BETTER.")
+	
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+	
+	elif mainscreen.alt_start_1_current_step == 9:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("YOU'LL BE STARTING WITH AN EXTRA CONNECTION FROM NOW ON.")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+		
+		mainscreen.load_day_end_shop()
+		mainscreen.shop_loaded = true
+		
+		tween_position(Vector2(476,372))
+	
+	
+	elif mainscreen.alt_start_1_current_step == 10:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("NO NEED TO BE SHY.\nI'M SURE THIS WILL LEAD TO... GREAT OPPORTUNITIES.")
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+
+	
+	elif mainscreen.alt_start_1_current_step == 11:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("YOU KNOW, WE WON'T HAVE MUCH CARDS ON THE TABLE IF IT WEREN'T FOR THEM.")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+	
+	
+	elif mainscreen.alt_start_1_current_step == 12:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("...")
+
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+		
+		
+	elif mainscreen.alt_start_1_current_step == 13:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("WELL, THAT'S ALL I HAD TO SAY FOR NOW.")
+		mainscreen.tuto_desc_text.text += tr("\n\nBE SAFE, TIL WE MEET AGAIN!")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		#unhighlight_nodes()
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+
+	
+	
+	elif mainscreen.alt_start_1_current_step == 14:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		mainscreen.next_month_good.play()
+		mainscreen.ap.play("shop_trigger_off")
+		
+		unhighlight_nodes()
+		
+		self.visible = false
+		
+		mainscreen.alt_start_1_current_step = 0
+		mainscreen.start_day_button.disabled = true
+
+

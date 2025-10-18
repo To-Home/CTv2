@@ -971,7 +971,7 @@ func gen_next_price_data_specific():
 			change_amount = 1
 		elif main_screen.current_price * change_amount < 0.0000001 and change_amount < 1:
 			change_amount = 0.0000001/main_screen.current_price
-		
+			
 		if base_volatility < 0.1:
 			next_volume = randi_range(5000,200000)
 		elif base_volatility < 0.3:

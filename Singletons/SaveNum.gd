@@ -9,6 +9,26 @@ var tutorial_enabled = false
 var difficulty = 0
 
 
+var all_difficulties = {
+	
+	"0" : {
+		"name": tr("NORMAL"),
+		"perks": [],
+		"cleared_chars": [],
+		"lock_status": false
+	},
+	
+	
+	"1" : {
+		"name": tr("HARD"),
+		"perks": ["30001","30002","30003"],
+		"cleared_chars": [],
+		"lock_status": true
+	}
+	
+	
+}
+
 ############
 ### CHAR ###
 ############
@@ -23,7 +43,7 @@ var locked_char = 4
 
 var prof_names : Dictionary ={
 	1 : {
-			"name": tr("INTERN"),
+			"name": tr("INSIDER"),
 			"lock_desc": tr("NONE"),
 			"starting_pool": [0,1,4]
 		},

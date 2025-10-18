@@ -14,6 +14,10 @@ func save_game():
 	save_data.tutorial_enabled = main_screen.tutorial_enabled
 	save_data.difficulty = main_screen.difficulty
 	
+	#ALT STARTS
+	save_data.alt_start_current_step = main_screen.alt_start_current_step
+	
+	
 	#VARIABLES TO SAVE
 	
 	#BALANCE RELATED
@@ -374,6 +378,16 @@ func save_game():
 			save_data.shopindex5 = main_screen.end_day_shop.index5
 			save_data.shopindex6 = main_screen.end_day_shop.index6
 			
+			save_data.shoppillindex1 = main_screen.end_day_shop.indexpill1
+			save_data.shoppillindex2 = main_screen.end_day_shop.indexpill2
+			
+			save_data.pill1_already_selected = main_screen.end_day_shop.pill_button_1.disabled
+			save_data.pill2_already_selected = main_screen.end_day_shop.pill_button_2.disabled
+			
+			save_data.perk1_already_selected = main_screen.end_day_shop.slot_p_1_button.disabled
+			save_data.perk2_already_selected = main_screen.end_day_shop.slot_p_2_button.disabled
+			
+			
 			save_data.shopindexp1 = main_screen.end_day_shop.indexp1
 			save_data.shopindexp2 = main_screen.end_day_shop.indexp2
 			save_data.shopindexp3 = main_screen.end_day_shop.indexp3
@@ -389,6 +403,7 @@ func save_game():
 			
 			
 			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
+			save_data.realshop_reroll_cost = main_screen.end_day_shop.realshop_reroll_cost
 			
 			if main_screen.end_day_shop.buy_perk_button.disabled == true: 
 				save_data.card_already_selected = true
@@ -401,7 +416,7 @@ func save_game():
 			save_data.pool_already_sel = main_screen.end_day_shop.pool_already_sel
 			
 			
-			if main_screen.end_day_shop.real_shop.visible == true or main_screen.end_day_shop.passive_slot_1.visible == true:
+			if main_screen.end_day_shop.real_shop.visible == true or main_screen.end_day_shop.passives_panel.visible == true:
 				save_data.shop_path_selected = true
 				save_data.card_path_selected = false
 				if main_screen.end_day_shop.select_upgrade_card.mydictkey != null and main_screen.end_day_shop.select_upgrade_card.mydictkey != "":
@@ -423,12 +438,12 @@ func save_game():
 				save_data.shop_path_selected = false
 			
 			
-			if main_screen.end_day_shop.passive_slot_1.visible == true and main_screen.end_day_shop.slot_p_1_button.disabled == false:
+			if main_screen.end_day_shop.passives_panel.visible == true and main_screen.end_day_shop.slot_p_1_button.disabled == false:
 				save_data.passive_screen_open = true
 	#TARGET
 	
 	save_data.week_due_debt = main_screen.week_due_debt
-	
+	save_data.week_debt_mult = main_screen.week_debt_mult
 		
 	#DECK
 	save_data.full_deck = main_screen.full_deck
@@ -520,6 +535,7 @@ func save_game():
 	save_data.max_pill = main_screen.max_pill
 	save_data.perk_cd = main_screen.perk_cd
 	save_data.next_perk_cd = main_screen.next_perk_cd
+	save_data.pill_sell_price = main_screen.pill_sell_price
 	
 	#STOCK CHOICE
 	save_data.div_min = main_screen.div_min
@@ -560,6 +576,7 @@ func save_game():
 	save_data.card_removal_cost = main_screen.card_removal_cost
 	save_data.card_upgrade_cost = main_screen.card_upgrade_cost
 	save_data.perk_buy_cost = main_screen.perk_buy_cost
+	save_data.pill_buy_cost = main_screen.pill_buy_cost
 	
 	save_data.min_cards_for_combo = main_screen.min_cards_for_combo
 	save_data.skip_reward = main_screen.skip_reward
@@ -578,6 +595,7 @@ func save_game():
 	save_data.seperator_days = main_screen.selected_stock.seperator_days
 	
 	save_data.id_pool = main_screen.id_pool
+	save_data.type_pool = main_screen.type_pool
 	
 	
 	#ARCHIVE
@@ -602,7 +620,10 @@ func actual_save(data : SaveLoader):
 	var testsavedata = {
 		"tutorial_enabled": data.tutorial_enabled,
 	  "difficulty": data.difficulty,
-
+	  
+	  "alt_start_current_step": data.alt_start_current_step,
+		
+		
 	  "balance": data.balance,
 	  "total_value": data.total_value,
 	  "prev_total_value": data.prev_total_value,
@@ -816,6 +837,12 @@ func actual_save(data : SaveLoader):
 		"shopindex4": data.shopindex4,
 		"shopindex5": data.shopindex5,
 		"shopindex6": data.shopindex6,
+		"shoppillindex1": data.shoppillindex1,
+		"shoppillindex2": data.shoppillindex2,
+		"pill1_already_selected": data.pill1_already_selected,
+		"pill2_already_selected": data.pill2_already_selected,
+		"perk1_already_selected": data.perk1_already_selected,
+		"perk2_already_selected": data.perk2_already_selected,
 		"shopindexp1": data.shopindexp1,
 		"shopindexp2": data.shopindexp2,
 		"shopindexp3": data.shopindexp3,
@@ -826,6 +853,7 @@ func actual_save(data : SaveLoader):
 		"pool_index1": data.pool_index1,
 		"pool_index2": data.pool_index2,
 		"reroll_cost": data.reroll_cost,
+		"realshop_reroll_cost": data.realshop_reroll_cost,
 
 		"card_already_selected": data.card_already_selected,
 		"event_already_selected": data.event_already_selected,
@@ -839,6 +867,7 @@ func actual_save(data : SaveLoader):
 		"card_already_upgraded": data.card_already_upgraded,
 
 		"week_due_debt": data.week_due_debt,
+		"week_debt_mult": data.week_debt_mult,
 
 		"full_deck": data.full_deck,
 		"current_remaining_deck": data.current_remaining_deck,
@@ -865,6 +894,7 @@ func actual_save(data : SaveLoader):
 		"max_pill": data.max_pill,
 		"perk_cd": data.perk_cd,
 		"next_perk_cd": data.next_perk_cd,
+		"pill_sell_price": data.pill_sell_price,
 
 		"div_min": data.div_min,
 		"div_max": data.div_max,
@@ -897,6 +927,7 @@ func actual_save(data : SaveLoader):
 		"card_removal_cost": data.card_removal_cost,
 		"card_upgrade_cost": data.card_upgrade_cost,
 		"perk_buy_cost": data.perk_buy_cost,
+		"pill_buy_cost": data.pill_buy_cost,
 
 		"min_cards_for_combo": data.min_cards_for_combo,
 		"skip_reward": data.skip_reward,
@@ -916,6 +947,7 @@ func actual_save(data : SaveLoader):
 		"seperator_days": data.seperator_days,
 		
 		"id_pool": data.id_pool,
+		"type_pool": data.type_pool,
 		
 		
 		"has_won": data.has_won,
@@ -983,17 +1015,21 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		
 		savefile.close()
 		
+		main_screen.is_new_save = false
 		main_screen.saveload_finished = false
 		#main_screen.start_day_button.visible = false
 		main_screen.start_button_contro.visible = false
 		main_screen.color_rect.visible = false
 		main_screen.button_controls.visible = true
-	
+		
 		#VARIABLES TO LOAD
 
 			
 		main_screen.tutorial_enabled = parsed_save["tutorial_enabled"]
 		main_screen.difficulty = parsed_save["difficulty"]
+		
+		if parsed_save.has("alt_start_current_step") == true:
+			main_screen.alt_start_current_step = parsed_save["alt_start_current_step"]
 		
 		if parsed_save.has("is_archived"):
 			main_screen.is_archived = parsed_save["is_archived"]
@@ -1339,7 +1375,31 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 
 		#TARGET
 		main_screen.week_due_debt = parsed_save["week_due_debt"]
-
+		if parsed_save.has("week_debt_mult"):
+			main_screen.week_debt_mult = parsed_save["week_debt_mult"]
+		
+		
+		#PASSIVE SKILLS	
+		main_screen.passive_slot = parsed_save["passive_slot"]
+		var xxx = "0"
+		var current_passive_button : MyPassiveButton
+		for x in parsed_save["all_passive_indexes"].size():
+			main_screen.add_new_passive_button(parsed_save["all_passive_indexes"][int(xxx)], false)
+			current_passive_button = main_screen.all_passive_buttons[int(xxx)]
+			
+			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
+			current_passive_button.alt_stack = parsed_save["passive_data"][xxx]["alt_stack"]
+			current_passive_button.sellprice = parsed_save["passive_data"][xxx]["sellprice"]
+			
+			#var curstack = parsed_save["passive_data"][xxx]["stack"]
+			
+			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
+			
+			xxx = str(int(xxx) + 1)
+		
+		main_screen.prev_event_index = parsed_save["prev_event_index"]
+		
+		
 		#DECK
 		main_screen.full_deck = parsed_save["full_deck"]
 		main_screen.current_remaining_deck = parsed_save["current_remaining_deck"]
@@ -1351,7 +1411,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.discard_cards_button.disabled = false 
 
 		main_screen.current_hand = parsed_save["current_hand"]
-
+		
+		
+		
 		#ACTIVE SKILLS
 		main_screen.character_skill_id = parsed_save["character_skill_id"]
 		main_screen.skill_slot = parsed_save["skill_slot"]
@@ -1394,25 +1456,6 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			xx += 1
 		
 		
-		#PASSIVE SKILLS	
-		main_screen.passive_slot = parsed_save["passive_slot"]
-		var xxx = "0"
-		var current_passive_button : MyPassiveButton
-		for x in parsed_save["all_passive_indexes"].size():
-			main_screen.add_new_passive_button(parsed_save["all_passive_indexes"][int(xxx)], false)
-			current_passive_button = main_screen.all_passive_buttons[int(xxx)]
-			
-			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
-			current_passive_button.alt_stack = parsed_save["passive_data"][xxx]["alt_stack"]
-			current_passive_button.sellprice = parsed_save["passive_data"][xxx]["sellprice"]
-			
-			#var curstack = parsed_save["passive_data"][xxx]["stack"]
-			
-			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
-			
-			xxx = str(int(xxx) + 1)
-		
-		main_screen.prev_event_index = parsed_save["prev_event_index"]
 		
 		#PILL PERK
 	
@@ -1420,6 +1463,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.max_pill = parsed_save["max_pill"]
 		main_screen.perk_cd = parsed_save["perk_cd"]
 		main_screen.next_perk_cd = parsed_save["next_perk_cd"]
+		
+		if parsed_save.has("pill_sell_price") == true:
+			main_screen.pill_sell_price = parsed_save["pill_sell_price"]
 
 		var pix = 0
 		for x in parsed_save["all_perk_indexes"].size():
@@ -1460,6 +1506,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		if parsed_save.has("id_pool"):
 			for x in parsed_save["id_pool"]:
 				main_screen.id_pool += [int(x)]
+				
+			ItemDic.type_pool = parsed_save["type_pool"].duplicate()
+			
 			#main_screen.id_pool = parsed_save["id_pool"]
 		
 		
@@ -1479,10 +1528,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				if parsed_save.has("pool_index1") == false:
 					main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"])
 				else:
-					main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"], parsed_save["pool_index1"], parsed_save["pool_index2"])
+					main_screen.load_day_end_shop(parsed_save["shopindex1"], parsed_save["shopindex2"], parsed_save["shopindex3"], parsed_save["shopindex4"], parsed_save["shopindex5"], parsed_save["shopindex6"], parsed_save["shopindexp1"], parsed_save["shopindexp2"], parsed_save["shopindexp3"], parsed_save["shopindup1"], parsed_save["shopindup2"], parsed_save["shopindup3"], parsed_save["shopindexevent"], parsed_save["pool_index1"], parsed_save["pool_index2"], parsed_save["shoppillindex1"], parsed_save["shoppillindex2"])
 			
 			else:	
 				main_screen.load_day_end_shop()
+			
+			if parsed_save.has("pill1_already_selected") == true:
+				main_screen.end_day_shop.pill_button_1.disabled = parsed_save["pill1_already_selected"]
+				main_screen.end_day_shop.pill_button_2.disabled = parsed_save["pill2_already_selected"]
+				main_screen.end_day_shop.slot_p_1_button.disabled = parsed_save["perk1_already_selected"]
+				main_screen.end_day_shop.slot_p_2_button.disabled = parsed_save["perk2_already_selected"]
+				
 			
 			main_screen.end_day_shop.already_upgraded = parsed_save["already_upgraded"]
 			
@@ -1566,19 +1622,31 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				
 				var pool_sel_array = [2,4]
 				
-				if parsed_save["pool_already_sel"] == false and (main_screen.today_rework_week == 4 or main_screen.today_rework_week == 2):# and pool_sel_array.has(main_screen.today_rework_week):
-					print("POOL REWORK WEEK", main_screen.today_rework_week)
-					main_screen.end_day_shop.load_card_pool_selection()
+				if parsed_save["pool_already_sel"] == false:
+					if (int(main_screen.today_rework_week)%2 == 0):# and pool_sel_array.has(main_screen.today_rework_week):
+						print("POOL REWORK WEEK", main_screen.today_rework_week)
+						main_screen.end_day_shop.load_card_pool_selection()
+					else:
+						print("POOL REWORK WEEK", main_screen.today_rework_week)
+						main_screen.end_day_shop.load_delete_pool_screen()
 				else:
 					print("POOL REWORK WEEK", main_screen.today_rework_week)
 					main_screen.end_day_shop.pool_already_sel = true
 				
 			main_screen.end_day_shop.reroll_cost = parsed_save["reroll_cost"]
 			
+			if parsed_save.has("realshop_reroll_cost") == true:
+				main_screen.end_day_shop.realshop_reroll_cost = parsed_save["realshop_reroll_cost"]
+			
 		else:
 			#main_screen.start_day_button.visible = false
-			main_screen.start_button_contro.visible = false
-			main_screen.button_controls.visible = true
+			if main_screen.queued_skills.get_child(0).myindex != null:
+				main_screen.start_button_contro.visible = false
+				main_screen.button_controls.visible = true
+			else:
+				main_screen.start_button_contro.visible = true
+				main_screen.button_controls.visible = false
+				
 			main_screen.buy_queued_button.disabled = false
 			main_screen.buy_queued_button.modulate = Color(1, 1, 1, 1)
 			main_screen.discard_queued_button.disabled = false
@@ -1616,6 +1684,8 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.card_removal_cost = parsed_save["card_removal_cost"]
 		main_screen.card_upgrade_cost = parsed_save["card_upgrade_cost"]
 		main_screen.perk_buy_cost = parsed_save["perk_buy_cost"]
+		if parsed_save.has("pill_buy_cost"):
+			main_screen.pill_buy_cost = parsed_save["pill_buy_cost"]
 		
 		main_screen.min_cards_for_combo = parsed_save["min_cards_for_combo"]
 		main_screen.skip_reward = parsed_save["skip_reward"]
@@ -1641,7 +1711,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.end_day_shop.card_remove_cost_text.text = "[center]" + str(parsed_save["card_removal_cost"]) + " TOKENS"
 			main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
 		
-		
+			if parsed_save.has("pill_buy_cost"):
+				main_screen.end_day_shop.pill_price_1.text = tr("[center]xxx TOKENS")
+				main_screen.end_day_shop.pill_price_1.text = main_screen.end_day_shop.pill_price_1.text.replace("xxx", str(main_screen.pill_buy_cost))
+				main_screen.end_day_shop.pill_price_2.text = tr("[center]xxx TOKENS")
+				main_screen.end_day_shop.pill_price_2.text = main_screen.end_day_shop.pill_price_2.text.replace("xxx", str(main_screen.pill_buy_cost))
+	
 		
 		
 		main_screen.stock_list.visible = true

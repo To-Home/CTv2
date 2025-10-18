@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
-[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
 [ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
@@ -337,6 +337,7 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 74.0
 offset_bottom = 74.0
+mouse_filter = 2
 texture = ExtResource("3_bs7tx")
 
 [node name="skillmodeThumb" type="TextureRect" parent="."]

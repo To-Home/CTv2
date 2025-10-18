@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b87its6nli624"]
 
-[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
+[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
 [ext_resource type="Script" path="res://top_manager.gd" id="2_s63ka"]
 
 [node name="TopManager" type="Control"]

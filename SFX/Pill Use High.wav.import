@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4wn0lgq663w"
+path="res://.godot/imported/Pill Use High.wav-7485d980ac746890ce39820ec46ffeff.sample"
+
+[deps]
+
+source_file="res://SFX/Pill Use High.wav"
+dest_files=["res://.godot/imported/Pill Use High.wav-7485d980ac746890ce39820ec46ffeff.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

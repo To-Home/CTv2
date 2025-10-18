@@ -238,7 +238,12 @@ func setup_button(internal = false, only_visuals = false):
 		print("///BRAND IS", brand)
 		
 		#price_modifier_add = mainscreen.card_modif_add
-		#price_modifier_mult = mainscreen.card_modif_mult
+		price_modifier_mult = mainscreen.card_modif_mult
+		
+		print("%%%%%", mainscreen.card_modif_mult)
+		
+		print("%%%%%", price_modifier_mult)
+		
 		maxtags = mainscreen.upgrade_per_card
 		
 		
@@ -315,9 +320,9 @@ func setup_button(internal = false, only_visuals = false):
 	
 	
 		
-		if only_visuals == false:
-			starting_repeat_count += level
-			remaining_repeat_count = starting_repeat_count
+#		if only_visuals == false:
+#			starting_repeat_count += level
+#			remaining_repeat_count = starting_repeat_count
 		
 		
 		
@@ -876,53 +881,56 @@ func _input(event):
 #				mainscreen.mode_move_target_1
 #				mainscreen.mode_move_target_2
 #
-		
+
 		#FOR DRAG AND ORDER SWITCH
-#		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
-#			if self.disabled == false:
-#				is_pressed = true
-#				drag_check_timer.start(0.15)
-#
-#		if event.is_action_released("left_click"):
-#			is_pressed = false
-#				#interact_button.visible = true
-#			if is_dragging == true:
-#				var numb = -1
-#				var reorder = 0
-#
-#				for x in myparent.get_child_count():
-#					numb += 1
-#
-#					var sib = myparent.get_child(numb)
-#
-#					if get_global_mouse_position().x > sib.global_position.x + 40:
-#						reorder = sib.get_index() + 1
-#
-#
-#
-#				self.reparent(myparent)
-#				myparent.move_child(self, reorder)
-#				is_dragging = false
-#				set_physics_process(false)
-#				drag_check_timer.stop()
-#				dummy.queue_free()
-#				dummy = null
-#				_on_mouse_exited()
-#
-#			if mouse_inside == true:
-#				pass
-#
-#
-#			elif self.scale > Vector2(1,1):
-#
-#				var tween = self.create_tween()
-#				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-#
-#				self.z_index = 0
-#
-#				grey_block.visible = true
-#				interact_button.visible = false
-#
+		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
+			if self.disabled == false:
+				is_pressed = true
+				drag_check_timer.start(0.01 * Engine.time_scale)
+
+		if event.is_action_released("left_click"):
+			is_pressed = false
+				#interact_button.visible = true
+			if is_dragging == true:
+				var numb = -1
+				var reorder = 0
+
+				for x in myparent.get_child_count():
+					numb += 1
+
+					var sib = myparent.get_child(numb)
+
+					if get_global_mouse_position().x > sib.global_position.x + 40:
+						reorder = sib.get_index() + 1
+
+
+
+				self.reparent(myparent)
+				myparent.move_child(self, reorder)
+				is_dragging = false
+				set_physics_process(false)
+				drag_check_timer.stop()
+				if dummy != null:
+					dummy.queue_free()
+				if old_dummy != null:
+					old_dummy.queue_free()
+				dummy = null
+				_on_mouse_exited()
+
+			if mouse_inside == true:
+				pass
+
+
+			elif self.scale > Vector2(1,1):
+
+				var tween = self.create_tween()
+				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+
+				self.z_index = 0
+
+				grey_block.visible = true
+				interact_button.visible = false
+
 
 			
 			
@@ -955,18 +963,31 @@ var prev_target_order : int
 func move_dummy(target_order : int):
 	if dummy != null:
 		#running_dummy = true
-
 		
+		if old_dummy == null:
+			old_dummy = dummy.duplicate()
+	
+		old_dummy.custom_minimum_size.x = 0
+		dummy.add_sibling(old_dummy)
+		
+		myparent.move_child(old_dummy, dummy.get_index())
 		myparent.move_child(dummy, target_order)
 #		var sizetween = self.create_tween()
 #		sizetween.tween_property(dummy, "custom_minimum_size:x", 0, 0.1)
 #		await get_tree().create_timer(0.1).timeout
-
 		
-
+		old_dummy.custom_minimum_size.x = 80
+		
+		var sizetween3 = self.create_tween()
+		sizetween3.tween_property(old_dummy, "custom_minimum_size:x", 0, 0.1)
+		
+		
+		dummy.custom_minimum_size.x = 0
 		var sizetween2 = self.create_tween()
 		sizetween2.tween_property(dummy, "custom_minimum_size:x", 80, 0.1)
-		await get_tree().create_timer(0.1).timeout
+		
+		await get_tree().create_timer(0.1*Engine.time_scale).timeout
+		#old_dummy.queue_free()
 		running_dummy = false
 		
 var is_dragging = false
@@ -1032,16 +1053,20 @@ func _on_info_button_pressed():
 var is_pressed = false
 
 var dummy : TextureRect
-
+var old_dummy : TextureRect
 func _on_drag_check_timer_timeout():
 	if is_pressed == true:
-		is_dragging = true
 		
+		skill_tooltip.visible = false
+		
+		is_dragging = true
+		self.scale *= 1.1
 		dummy = mainscreen.dummy_texture.duplicate()
 		self.add_sibling(dummy)
 		get_parent().move_child(dummy, self.get_index())
 		
 		
+
 		self.reparent(mainscreen.my_skills)
 		#print("DRAGGING")
 		set_physics_process(true)

@@ -22,7 +22,7 @@ var seedtouse
 var difficulty = 0
 
 var start_time : float = 0
-var total_play_time : float = 0 
+var total_play_time : float = 0
 
 
 var fin_score: float = 0
@@ -36,6 +36,7 @@ var fin_score: float = 0
 @onready var end_message = $EndMessage
 @onready var end_message_label = $EndMessage/EndMessageLabel
 
+@onready var version_label = $TradeScreen/ChartPanel/DownChart/VersionLabel
 @onready var chart_char_name_label = $TradeScreen/ChartPanel/DownChart/ChartCharNameLabel
 @onready var manual_start_round_button = $TradeScreen/MySkills/ButtonControls/ManualStartRoundButton
 
@@ -46,23 +47,26 @@ var fin_score: float = 0
 @onready var short_reward_text = $TradeScreen/MySkills/ButtonControls/ShortQueuedButton/ShortRewardText
 @onready var short_button_tooltip_holder = $TradeScreen/MySkills/ButtonControls/ShortQueuedButton/ShortButtonTooltipHolder
 
+@onready var consumable = $TradeScreen/Consumable
 
 
 
-var cur_version = "DEMO 0.3.0"
+var cur_version = "TEST 0.3.1"
 
 func _ready():
+	ItemDic.type_pool = ["0", "1", "2", "3", "4", "7", "8", "9"]
+	
 	
 	debug = true
 	
-	end_alt_data = 2
-	victory_day = 20
+	end_alt_data = 4
+	victory_day = 40
 		
 	if OS.has_feature("DEMO") == true:
 		
 		end_alt_data = 2
 		victory_day = 20
-		debug = true
+		debug = false
 		
 	
 	
@@ -78,7 +82,7 @@ func _ready():
 	if TranslationServer.get_locale() == "ja":
 		trade_reward_text.add_theme_font_override("normal_font", load("res://fonts/LanaPixel.ttf"))
 		skip_reward_text.add_theme_font_override("normal_font", load("res://fonts/LanaPixel.ttf"))
-	if TranslationServer.get_locale() == "zh_TW":	
+	if TranslationServer.get_locale() == "zh_TW":
 		trade_reward_text.add_theme_font_override("normal_font", load("res://fonts/LanaPixel.ttf"))
 		skip_reward_text.add_theme_font_override("normal_font", load("res://fonts/LanaPixel.ttf"))
 	
@@ -121,6 +125,7 @@ func _ready():
 	phase = 1
 	
 
+	all_pill_buttons = [pill_0, pill_1]
 	
 	sl_script.load_game()
 	#sl_script.load_global()
@@ -148,7 +153,7 @@ func _ready():
 		portrait_id = 1
 		
 	chart_char_name_label.text = "[center]" + str(SaveNum.prof_names[temem]["name"])
-	
+	version_label.text = "[center]" + cur_version
 	
 	hand_modify_cost = base_hand_modify_cost
 	
@@ -230,7 +235,7 @@ func _ready():
 			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 	
 
-			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)	
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
 			var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 			
 
@@ -246,7 +251,7 @@ func _ready():
 			Steam.setStatInt("win_count", testsavedata["win_count"])
 			Steam.setStatInt("lose_count", testsavedata["lose_count"])
 			Steam.setStatFloat("win_rate", testsavedata["win_rate"])
-			Steam.storeStats()	
+			Steam.storeStats()
 			
 			var jsonstring = JSON.stringify(testsavedata)
 			
@@ -320,11 +325,61 @@ func _ready():
 				
 	await get_tree().create_timer(2* Engine.time_scale).timeout
 	
+	
+	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	
+	var parsed_save = JSON.parse_string(save_file.get_as_text())
+	
+	save_file.close()
+	
+	var ori_volume = 0
+	
 	if tutorial_enabled == true:
 		tutorial.visible = true
 		new_message_arrival.play()
 		tuto_message_frame.bounce()
 		tuto_current_step += 1
+		
+	#IF TUT IS DISABLED, DIFFICULTY EVENTS MAY HAPPEN
+	else:
+		#IN DIF LV.2
+		if difficulty == 1:
+			#WHEN 1001(DIF LV.2) WAS JUST ACHIEVED
+			if parsed_save["meta1001_locked"] == false and is_new_save == true:
+				parsed_save["meta1001_locked"] = true
+				tutorial.visible = true
+				new_message_arrival.play()
+				tuto_message_frame.bounce()
+				alt_start_1_current_step += 1
+			
+			
+			
+			#EVERY GAME AFTER 1001 WAS ACHIEVED, EXCEPT TUTORIAL
+			elif parsed_save["ach_queue_dic"]["1001"]["is_queued"] == 2 and is_new_save == true:
+				if alt_start_current_step == 0:
+					alt_1001_start = true
+					
+	
+	if is_new_save == true:
+		for x in SaveNum.all_difficulties[str(difficulty)]["perks"]:
+			add_new_passive_button(x)
+			
+			
+		
+		week_due_debt *= week_debt_mult
+		
+	
+	SaveNum.difficulty = difficulty
+	SaveNum.current_char = portrait_id
+	
+	var jsonstring = JSON.stringify(parsed_save)
+
+	var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+	new_save_file.store_string(jsonstring)  # Writes your clean JSON
+	new_save_file.close()
+	
+	
 #	else:
 #		show_message("WELCOME TO THE TEAM","HELLO INTERN!\nCONGRATULATIONS ON BECOMING A PART OF THE [b]©THE INSIDERS[/b].\nBUT REMEMBER. YOUR TIME WITH US IS ONLY TEMPORARY. YOU MUST PROVE YOUR WORTH IF YOU WISH TO STAY WITH US.\nHIT THE WEEKLY TARGETS FOR 8 WEEKS, AND ONLY THEN WILL YOUR SEAT BE ENTIRELY YOURS.\n\nGOOD LUCK.", "SUPERVISOR", load("res://Graphics/UI/remakeskillicons/supervisor.png"))
 	#SOUND
@@ -368,15 +423,20 @@ func _ready():
 #		show_message("NEW BEGINNINGS", "THANK YOU FOR JOINING OUR TRADING SERVICES.\n\nYOUR GOAL IS TO GET RICH, BEAT INFLATION, AND SURVIVE.\nWATCH OUT FOR YOUR STAT BARS, AS ANY ONE REACHING BELOW ZERO WILL MEAN DEATH.\n\nWE WISH YOU BEST OF LUCK.", "TRADEBOT")
 	
 	self.connect("removed_card", card_delete_audio.play)
-	
+	AudioServer.set_bus_volume_db(1, ori_volume)
 	
 	play_time.start()
 	enable_all_skill()
 	event_pickers_setup()
 	
 	GodotLogger.info("MAINSCREEN BOOTED", self)
-
 	
+	
+
+var disable_ap = false
+var alt_1001_start = false
+var is_new_save = true
+
 @onready var bgm_in = $SFX/Node/BgmIn
 @onready var bgm_out = $SFX/Node/BgmOut
 @onready var rand_bgm_1 = $SFX/Node/RandBgm1
@@ -575,14 +635,14 @@ func _input(event):
 #			play_button.button_pressed = true
 #
 	if event.is_action_pressed("left_click"):
-			spin_box_buy.get_line_edit().release_focus()
-			spin_box_sell.get_line_edit().release_focus()
+		spin_box_buy.get_line_edit().release_focus()
+		spin_box_sell.get_line_edit().release_focus()
 			
-			set_mouse_price()
+		set_mouse_price()
 	
 	if event.is_action_pressed("right_click"):
 		hand_mode_norm = true
-	
+
 	var replay_pressed = false
 	var replay_timer_tween
 	
@@ -595,18 +655,53 @@ func _input(event):
 		
 		if event.is_action_pressed("ui_up"):
 			#week_due_debt += 10000
-			tokens += 1000000
+			tokens += 100
 		
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance += 100000
+			balance *= 10
 		
 		if event.is_action_pressed("ui_right"):
-			ap.play("shop_trigger_on_blackout")
+			pass
+#			#ap.play("shop_trigger_on_blackout")
+#			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+#
+#			var parsed_save = JSON.parse_string(save_file.get_as_text())
+#
+#			save_file.close()
+#
+#			parsed_save["ach_queue_dic"]["1001"]["is_queued"] = 1
+#
+#			ap.play("shop_trigger_on_blackout_off")
+#
+#			var jsonstring = JSON.stringify(parsed_save)
+#
+#			var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+#			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+#			new_save_file.close()
+	
+			
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
-			ap.play("shop_trigger_on_blackout_off")
+			pass
+#			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+#
+#			var parsed_save = JSON.parse_string(save_file.get_as_text())
+#
+#			save_file.close()
+#
+#			parsed_save["ach_queue_dic"]["1001"]["is_queued"] = 0
+#
+#			ap.play("shop_trigger_on_blackout_off")
+#
+#			var jsonstring = JSON.stringify(parsed_save)
+#
+#			var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+#			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+#			new_save_file.close()
+			#ap.play("shop_trigger_on_blackout_off")
+		
 		
 		if event.is_action_pressed("Play"):
 			if Engine.time_scale == 1:
@@ -943,7 +1038,7 @@ var current_price = 0 :
 			price_var_text.text = "[right]$" + str(current_price)
 			
 		if current_price >= 99.98 and current_price <= 100.02:
-				price_var_text.text = "[right]$100"
+			price_var_text.text = "[right]$100"
 		
 		
 		
@@ -959,25 +1054,25 @@ var current_price = 0 :
 		
 		if current_price >= 1000:
 			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79)) 
+			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
 			price_warning_text.text = tr("PRICE IS HIGHER THAN $1,000!
 YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS")
 		
 		elif current_price >= 500:
 			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,1,0,0.79)) 
+			price_var_text.add_theme_color_override("default_color", Color(1,1,0,0.79))
 			price_warning_text.text = tr("PRICE IS HIGHER THAN $500!
 YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE")
-		
+			
 		elif current_price <= 0.0000001001:
 			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79)) 
+			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
 			price_warning_text.text = tr("PRICE IS TOO LOW!
-YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
-			
+	YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
+				
 		else:
 			price_warning.visible = false
-			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79)) 
+			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
 
 func _on_price_warning_mouse_entered():
 	price_warning_tooltip.visible = true
@@ -994,7 +1089,7 @@ func _on_price_warning_mouse_exited():
 
 var asset_modifier : float = 0:
 	set(value):
-		asset_modifier = value	
+		asset_modifier = value
 		
 		if asset_modifier < 0:
 			asset_modifier *= -1
@@ -1027,7 +1122,7 @@ func update_price_data():
 	var high_txt = "high: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["High"], 0.01))
 	var low_txt = "low: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Low"],0.01))
 	
-	var current_txt = "CURRENT PRICE: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Close"],0.01)) 
+	var current_txt = "CURRENT PRICE: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Close"],0.01))
 	
 
 	if current_price < 0.001:
@@ -1063,7 +1158,7 @@ func count_in_label(target_numb : float, target_label : RichTextLabel):
 
 @onready var balance_text = $ProfileScreen/Profile/BalanceText
 
-func count_balance(target_numb):
+func count_balance(target_numb : float):
 	balance_desc.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
 	balance_text.text = "BALANCE: $" + str(format_number_big(snapped(target_numb, 0.01)))
 	
@@ -1090,6 +1185,7 @@ func count_balance(target_numb):
 		setup_spinbox_buy()
 		update_total_value()
 		
+		print("balance is ", balance)
 			
 		
 #var shares = 0
@@ -1112,7 +1208,7 @@ func count_balance(target_numb):
 
 ########UNDO TIL HERE
 
-func update_balance_data():	
+func update_balance_data():
 	var shares_txt = "SHARES: " + str(selected_stock.shares)
 	
 	selected_stock.equity = selected_stock.shares * current_price
@@ -1137,7 +1233,9 @@ func update_balance_data():
 	
 
 
-func format_number_vanilla(n: int) -> String:
+func format_number_vanilla(n: float) -> String:
+	n = snapped(n, 1.0)
+	
 	var formatted_number := "-" if sign(n) == -1 else ""
 	var index := 0
 	var number_string := str(abs(n))
@@ -1156,8 +1254,63 @@ func format_number_vanilla(n: int) -> String:
 	
 	return formatted_number
 
-func format_number_big(n: int) -> String:
-	if n >= 1_000_000_000_000:
+func format_number_big(n: float) -> String:
+	var inf : float = 1_000_000_000_000_000_000_000_000_000_000_000_000.00
+	var dec : float = 1_000_000_000_000_000_000_000_000_000_000_000.00
+	var non : float = 1_000_000_000_000_000_000_000_000_000_000.00
+	var oct : float = 1_000_000_000_000_000_000_000_000_000.00
+	var sept : float = 1_000_000_000_000_000_000_000_000.00
+	var sex : float = 1_000_000_000_000_000_000_000.00
+	var qi : float = 1_000_000_000_000_000_000
+	
+#	if n > inf:
+#		# ran for every number <n> greater or equal to a trillion
+#
+#		var i:float = snapped(float(n)/inf, .01)
+#		return str(i).replace(",", ".") + "..?"
+#
+	
+	if n > dec:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/dec, .01)
+		return str(i).replace(",", ".") + "D"
+	
+	
+	elif n > non:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/non, .01)
+		return str(i).replace(",", ".") + "N"
+	
+	
+	elif n > oct:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/oct, .01)
+		return str(i).replace(",", ".") + "o"
+	
+	
+	elif n > sept:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/sept, .01)
+		return str(i).replace(",", ".") + "Sp"
+	
+	
+	elif n >= sex:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/sex, .01)
+		return str(i).replace(",", ".") + "S"
+		
+	elif n >= qi:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/qi, .01)
+		return str(i).replace(",", ".") + "Qi"
+	
+	
+	elif n >= 1_000_000_000_000_000:
+		# ran for every number <n> greater or equal to a trillion
+		var i:float = snapped(float(n)/1_000_000_000_000_000, .01)
+		return str(i).replace(",", ".") + "Q"
+	
+	elif n >= 1_000_000_000_000:
 		# ran for every number <n> greater or equal to a trillion
 		var i:float = snapped(float(n)/1_000_000_000_000, .01)
 		return str(i).replace(",", ".") + "T"
@@ -1173,6 +1326,8 @@ func format_number_big(n: int) -> String:
 		return str(i).replace(",", ".") + "M"
 	
 	elif n < 1_000_000 and n > -1_000_000:
+		n = snapped(n, 1.0)
+		
 		var formatted_number := "-" if sign(n) == -1 else ""
 		var index := 0
 		var number_string := str(abs(n))
@@ -1295,7 +1450,7 @@ var phase_start_value =5000
 var prev_total_value = 5000
 var total_value_percent = 0
 
-var total_value = 5000:
+var total_value : float = 5000:
 	set(value):
 		total_value_percent = ((value - phase_start_value)/phase_start_value)*100
 
@@ -1854,10 +2009,10 @@ func newphase_sound():
 			pass
 		elif phase == 1:
 			
-			if year_objective_amount != 0:	
-				show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month) + ".\n\nYOU MUST ACCUMULATE A TOTAL NET WORTH OF $" + str(format_number_big_with_k(year_objective_amount)) + " THIS YEAR.\nFAILURE TO MEET THIS TARGET WILL DECREASE ALL YOUR MAX STATS.", "TRADEBOT") 
+			if year_objective_amount != 0:
+				show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month) + ".\n\nYOU MUST ACCUMULATE A TOTAL NET WORTH OF $" + str(format_number_big_with_k(year_objective_amount)) + " THIS YEAR.\nFAILURE TO MEET THIS TARGET WILL DECREASE ALL YOUR MAX STATS.", "TRADEBOT")
 			else:
-				show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month) + ".", "TRADEBOT") 	
+				show_message("NEW QUARTER", "NEW QUARTER HAS BEGUN.\nIT IS NOW MONTH " + str(today_month) + ".", "TRADEBOT")
 		
 		elif phase != 1 and last_mail_month != today_month and today_month != 1:
 			if today_age <= 22 and crit_counter <= 24 and rush_skill_enabled == false:
@@ -1973,6 +2128,8 @@ func _on_play_speed_2_pressed():
 
 var play_next_skill_is_no_new_day = false
 
+var pill_tick = false
+
 func _on_new_day_timer_timeout():
 	if game_over_triggered == false:
 		
@@ -1992,8 +2149,12 @@ func _on_new_day_timer_timeout():
 			new_day()
 			queued_tick -= 1
 			new_day_timer.wait_time = queued_time
-
-			if resetting_intrinsic == 0:
+			
+			if pill_tick == true:
+				pill_tick = false
+				play_next_skill(true)
+			
+			elif resetting_intrinsic == 0:
 				#SETS UP THE NEXT BAR INFO (RELOAD)
 				play_next_skill()
 			else:
@@ -2007,6 +2168,7 @@ func _on_new_day_timer_timeout():
 			print("STOOPED TIMER")
 			new_day_timer.stop()
 			is_play_queued = false
+			enable_all_skill()
 #			if remaining_tick > 0:
 #				enable_all_skill()
 			
@@ -2199,7 +2361,7 @@ var consecutive_play_speed_stack: float = 0
 
 var changeamount = 0
 
-func new_day(play_sound = true): 
+func new_day(play_sound = true):
 	var current_stock: stock
 	var current_stock_numb = 0
 	
@@ -2401,7 +2563,7 @@ func update_game_time():
 		end_day_button.visible = true
 			
 			
-		play_stop.visible = false	
+		play_stop.visible = false
 		play_button.button_pressed = false
 					
 					
@@ -2458,8 +2620,8 @@ func end_day():
 	unplayable = true
 	
 	
-	end_day_button.visible = true	
-	play_stop.visible = false	
+	end_day_button.visible = true
+	play_stop.visible = false
 	play_button.button_pressed = false
 	#tick_text.visible = false
 	disable_all_skill()
@@ -2649,7 +2811,7 @@ func new_year_message():
 			var popup_desc_1 = "DEMO GAMEPLAY ENDS HERE(2 YEARS PASSED)."
 			var popup_desc_2 = "THANK YOU FOR PLAYING.\nLEAVE A REVIEW ON YOUR EXPERIENCE IN THE STEAM DEMO PAGE."
 			var popup_desc_3 = "YOUR FEEDBACK TRULY MATTERS."
-			var popup_desc_4 = "YOU MAY REPLAY THE DEMO AS MUCH AS YOU WISH." 
+			var popup_desc_4 = "YOU MAY REPLAY THE DEMO AS MUCH AS YOU WISH."
 			var popup_desc_5 = "CHOOSING DIFFERENT 'PATH SKILLS' ON FIRST LEVEL UP WILL OFFER YOU A COMPLETELY DIFFERENT GAMEPLAY."
 			
 			var popup_desc_AIO = popup_desc_1 + "\n\n" + popup_desc_2 + "\n" + popup_desc_3
@@ -3302,13 +3464,13 @@ var preset_max_health = 50
 var health_warned_date = 0
 var health_warned_month = 0
 
-var health = 50 : 
+var health = 50 :
 	set(value):
 		
 		if value > max_health:
 			value = max_health
 		if value <= 0:
-			value = 0	
+			value = 0
 			print("ZERO")
 			game_over("MALADY TOOK YOUR FATE")
 		
@@ -3366,13 +3528,13 @@ var sanity_warned_date = 0
 var sanity_warned_month = 0
 
 
-var sanity : float = 50 : 
+var sanity : float = 50 :
 	set(value):
 		
 		if value > max_sanity:
 			value = max_sanity
 		if value <= 0:
-			value = 0	
+			value = 0
 			game_over("YOU DROVE YOURSELF INSANE")
 			
 		sanity = value
@@ -3429,13 +3591,13 @@ var reputation_warned_date = 0
 var reputation_warned_month = 0
 
 
-var reputation = 50 : 
+var reputation = 50 :
 	set(value):
 		
 		if value > max_reputation:
 			value = max_reputation
 		if value <= 0:
-			value = 0	
+			value = 0
 			game_over("YOU WERE FORGOTTEN BY ALL MEN")
 			
 		reputation = value
@@ -3496,13 +3658,13 @@ var excitement_warned_date = 0
 var excitement_warned_month = 0
 
 
-var excitement = 50 : 
+var excitement = 50 :
 	set(value):
 		
 		if value > max_excitement:
 			value = max_excitement
 		if value <= 0:
-			value = 0	
+			value = 0
 			game_over("YOU WERE BORED OUT OF YOUR MIND")
 		
 		excitement = value
@@ -3788,6 +3950,8 @@ func victory(vic_cond : String):
 	set_achievement("ACH_DEMOEND")
 	Steam.uploadLeaderboardScore(fin_score)
 	
+	ach_unlocked(1001)
+	
 	if full_deck.keys().size() >= 30:
 		ach_unlocked(3)
 	
@@ -3820,6 +3984,17 @@ func victory(vic_cond : String):
 		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
 		global_save_data.close()
+		
+		if parsed_save.has("difficulty_status") == true:
+			if parsed_save["difficulty_status"].has(str(difficulty)) == true:
+				if parsed_save["difficulty_status"][str(difficulty)]["cleared_chars"].has(SaveNum.current_char) == false:
+					parsed_save["difficulty_status"][str(difficulty)]["cleared_chars"] += [float(portrait_id)]
+		
+			for x in parsed_save["difficulty_status"]:
+				SaveNum.all_difficulties[str(x)]["cleared_chars"] = parsed_save["difficulty_status"][str(x)]["cleared_chars"]
+				SaveNum.all_difficulties[str(x)]["lock_status"] = parsed_save["difficulty_status"][str(x)]["lock_status"]
+				
+			
 		
 		if has_won == false:
 			
@@ -3897,7 +4072,7 @@ func victory(vic_cond : String):
 		new_rate = snapped(new_rate, 0.01)
 		
 		if parsed_save["lose_count"] + parsed_save["win_count"] + 1== 0:
-				new_rate = 0
+			new_rate = 0
 		var desc3_line1 = tr("[center]WIN RATE: ") + str(new_rate) + "%"
 		var desc3_line2 = "(" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES)")
 		
@@ -4028,7 +4203,7 @@ func victory(vic_cond : String):
 		new_rate = snapped(new_rate, 0.01)
 		
 		if parsed_save["lose_count"] + parsed_save["win_count"] + 1 == 0:
-				new_rate = 0
+			new_rate = 0
 		var desc3_line1 = tr("[center]WIN RATE: ") + str(new_rate) + "%"
 		var desc3_line2 = "(" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES)")
 		
@@ -4393,7 +4568,7 @@ func update_income():
 	
 	net_income = (income * income_mult) - expense
 	net_income_text.text = "INCOME: $" + str(format_number_big_with_k(net_income))
-	income_text.text = "[right] INCOME:(" + str(income*income_mult) + ") \n- EXPENSE: (" + str(expense) + ")" 
+	income_text.text = "[right] INCOME:(" + str(income*income_mult) + ") \n- EXPENSE: (" + str(expense) + ")"
 
 func count_income(target_numb):
 	net_income_text.text = "INCOME: $" + str(snapped(target_numb, 0.01))
@@ -5899,7 +6074,7 @@ func setup_settings():
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		var data = global_settings.new()
-		var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)	
+		var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)
 		var settingsavedata = {
 			"master_vol" : data.master_vol,
 			"sfx_vol" : data.sfx_vol,
@@ -6033,7 +6208,7 @@ func setup_settings():
 	if global_settings_data["glow"] == true:
 		world_environment.environment.glow_enabled = true
 	else:
-		world_environment.environment.glow_enabled = false	
+		world_environment.environment.glow_enabled = false
 	
 	if global_settings_data["advanced_chart_options"] == true:
 		draw_line.visible = true
@@ -6051,7 +6226,7 @@ func setup_settings():
 
 	
 	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
-	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"])) 
+	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"]))
 	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
 	
 
@@ -6087,7 +6262,7 @@ func db_convert(value : float) -> float:
 
 func save_settings():
 	
-	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)	
+	var savefile = FileAccess.open("user://settings_demo.save", FileAccess.READ_WRITE)
 	var global_settings_data = JSON.parse_string(savefile.get_as_text())
 	savefile.close()
 	#print("?????? SAVE SETTINGS 1")
@@ -6351,7 +6526,7 @@ func _on_leverage_button_20x_pressed():
 
 
 
-func forced_liquidation_check():	
+func forced_liquidation_check():
 	
 	var current_stock
 	var current_stock_numb = 0
@@ -6432,7 +6607,7 @@ var current_upgrade_page = 1:
 			upgrade_page_2.visible = true
 		elif current_upgrade_page == 2:
 			upgrade_page_1.visible = true
-		elif current_upgrade_page == 3: 
+		elif current_upgrade_page == 3:
 			upgrade_page_3.visible = true
 			
 		exp_page_numb.text = "[center]" + str(current_upgrade_page)
@@ -7176,7 +7351,7 @@ func profit_boost():
 		
 func profit_boost_income():
 	
-	var message 
+	var message
 	message = "YOU HAVE MADE MORE THAN 20% RETURN FROM A TRADE."
 	
 	if profit_income_boost != 0:
@@ -7216,7 +7391,7 @@ func second_wind():
 			
 			for x in all_stocks.size():
 						
-				current_stock = all_stocks[index] 
+				current_stock = all_stocks[index]
 				
 				print(current_stock)
 				
@@ -7236,9 +7411,9 @@ func second_wind():
 			var message
 			
 			if best_gain > 0:
-				message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MINDS CLARIFY AFTER SUCH LOSS.\n[color=" + str(best_stock_color) + "]`" + str(best_stock_name) + "'[/color] IS GOING TO GAIN [color=green]" + str(best_gain) + "%[/color] OVER THE NEXT " + str(second_wind_distance) + " DAYS.\nNOTE, 'SECOND WIND' TRIGGERS ONLY ONCE A MONTH." 
+				message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MINDS CLARIFY AFTER SUCH LOSS.\n[color=" + str(best_stock_color) + "]`" + str(best_stock_name) + "'[/color] IS GOING TO GAIN [color=green]" + str(best_gain) + "%[/color] OVER THE NEXT " + str(second_wind_distance) + " DAYS.\nNOTE, 'SECOND WIND' TRIGGERS ONLY ONCE A MONTH."
 			else:
-				message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MINDS CLARIFY AFTER SUCH LOSS.\n[color=" + str(best_stock_color) + "]`" + str(best_stock_name) + "'[/color] IS GOING TO LOSE [color=firebrick]" + str(best_gain) + "%[/color] OVER THE NEXT " + str(second_wind_distance) + " DAYS.\nNOTE, 'SECOND WIND' TRIGGERS ONLY ONCE A MONTH." 
+				message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MINDS CLARIFY AFTER SUCH LOSS.\n[color=" + str(best_stock_color) + "]`" + str(best_stock_name) + "'[/color] IS GOING TO LOSE [color=firebrick]" + str(best_gain) + "%[/color] OVER THE NEXT " + str(second_wind_distance) + " DAYS.\nNOTE, 'SECOND WIND' TRIGGERS ONLY ONCE A MONTH."
 				
 			show_message("SECOND WIND" , message, "YOUR INTUITION")
 			
@@ -7246,7 +7421,7 @@ func second_wind():
 			second_wind_year = today_age
 		
 		else:
-			var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MIND FAILS TO CLARIFY. \nYOU NEED SOME TIME FOR 'SECOND WIND' TO TRIGGER AGAIN." 
+			var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'SECOND WIND' SKILL EFFECT)\n\nYOUR MIND FAILS TO CLARIFY. \nYOU NEED SOME TIME FOR 'SECOND WIND' TO TRIGGER AGAIN."
 			show_message("SECOND WIND" , message, "YOUR INTUITION")
 	
 var luck : float = 1
@@ -7297,13 +7472,13 @@ func extra_new_day_checker():
 		
 		for x in all_stocks.size():
 			
-			current_stock = all_stocks[index] 
+			current_stock = all_stocks[index]
 			
 			print(current_stock)
 			
 			if current_stock.delist_warning == false:
 				if current_stock.my_data[str(current_stock.day)]["Close"] * (1-skill_bullet_dodge_rate) >= current_stock.my_data[str(current_stock.day + 1)]["Close"] : #and current_stock.bullet_dodge_1_warning == false:
-					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'BULLET DODGED I' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED TO DROP HEAVLY [color=firebrick](" + str(skill_bullet_dodge_rate*100) + "+%)[/color] TOMORROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "." 
+					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'BULLET DODGED I' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED TO DROP HEAVLY [color=firebrick](" + str(skill_bullet_dodge_rate*100) + "+%)[/color] TOMORROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "."
 					show_message("INSIDER WARNING" , message, "NAMELESS INSIDER")
 
 			index += 1
@@ -7315,13 +7490,13 @@ func extra_new_day_checker():
 		
 		for x in all_stocks.size():
 			
-			current_stock = all_stocks[index] 
+			current_stock = all_stocks[index]
 			
 			print(current_stock)
 			
 			if current_stock.delist_warning == false:
 				if current_stock.my_data[str(current_stock.day)]["Volume"] * (skill_volatile_rate) <= current_stock.my_data[str(current_stock.day + 1)]["Volume"] : #and current_stock.bullet_dodge_1_warning == false:
-					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'VOLATILE' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED TO GAIN HIGH VOLUME [color=green](" + str(skill_volatile_rate*100) + "+%)[/color] TOMORROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "." 
+					var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'VOLATILE' SKILL EFFECT)\n\n" + str(current_stock.full_name) + " IS FORECASTED TO GAIN HIGH VOLUME [color=green](" + str(skill_volatile_rate*100) + "+%)[/color] TOMORROW. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "."
 					show_message("VOLATILITY WARNING" , message, "NAMELESS INSIDER")
 
 			index += 1
@@ -7350,7 +7525,7 @@ func extra_new_day_checker():
 			
 			for x in all_stocks.size():
 				
-				current_stock = all_stocks[index] 
+				current_stock = all_stocks[index]
 				
 				print(current_stock)
 				
@@ -7363,7 +7538,7 @@ func extra_new_day_checker():
 						
 				index += 1
 				
-			var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE BEARS' SKILL EFFECT)\n\n[color=" + str(worst_stock_color) + "]`" + str(worst_stock) + "'[/color] IS FORECASTED TO BE THE BIGGEST LOSER NEXT MONTH. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(worst_stock) + "." 
+			var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE BEARS' SKILL EFFECT)\n\n[color=" + str(worst_stock_color) + "]`" + str(worst_stock) + "'[/color] IS FORECASTED TO BE THE BIGGEST LOSER NEXT MONTH. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(worst_stock) + "."
 			show_message("PATH OF THE BEARS" , message, "FRIENDLY BEAR")
 			if worst_stock_stock != null:
 				worst_stock_stock.my_connected_button.add_tooltip_text("PATH OF THE BEARS", "THIS STOCK IS EXPECTED TO BE THE MOST BEARISH AMONG YOUR WISHLISTS THIS MONTH.")
@@ -7401,12 +7576,12 @@ func extra_new_day_checker():
 				
 				var message
 				if gain >= 0:
-					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO GAIN AROUND [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS." 
+					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO GAIN AROUND [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS."
 					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "ORACLE PREDICTS THIS STOCK TO GAIN AROUND +" + str(gain) + "% THIS MONTH.\nNOTE THAT ORACLE CANNOT BE FULLY TRUSTED.")
 					
 				
 				else:
-					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO LOSE AROUND [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS." 
+					message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE ORACLE' SKILL EFFECT)\n\nORACLE MESSAGED YOU [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] IS GOING TO LOSE AROUND [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nWHILE ORACLE HAS A HIGH ACCURACY, IT CANNOT ALWAYS BE TRUSTED. \nIT IS ADVICED TO USE ORACLE WITH YOUR OWN ANALYSIS."
 					current_stock.my_connected_button.add_tooltip_text("PATH OF THE ORACLE", "ORACLE PREDICTS THIS STOCK TO GAIN AROUND " + str(gain) + "% THIS MONTH.\nNOTE THAT ORACLE CANNOT BE FULLY TRUSTED.")
 				show_message("PATH OF THE ORACLE" , message, "THE ORACLE")
 
@@ -7447,12 +7622,12 @@ func extra_new_day_checker():
 						var message
 						
 						if gain >= 0:
-							message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE SPECIALIST' SKILL EFFECT)\n\nYOU EXPECT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] TO GAIN [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM YOUR EXPERIENCE WITH THIS STOCK, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH THE HOLDING PERIOD (" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK." 
+							message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE SPECIALIST' SKILL EFFECT)\n\nYOU EXPECT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] TO GAIN [color=green]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM YOUR EXPERIENCE WITH THIS STOCK, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH THE HOLDING PERIOD (" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK."
 							current_stock.my_connected_button.add_tooltip_text("PATH OF THE SPECIALIST", "THIS STOCK IS EXPECTED TO GAIN AROUND +" + str(gain) + "% THIS MONTH.\nPREDICTION ACCURACY IS AT " + str(chance) + "%.")
 							
 						
 						else:
-							message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE SPECIALIST' SKILL EFFECT)\n\nYOU EXPECT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] TO LOSE [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM YOUR EXPERIENCE WITH THIS STOCK, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH THE HOLDING PERIOD OF THIS STOCK." 
+							message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE SPECIALIST' SKILL EFFECT)\n\nYOU EXPECT [color=" + str(current_stock.my_color) + "]`" + str(current_stock.full_name) + "'[/color] TO LOSE [color=firebrick]" + str(gain) + "%[/color] NEXT MONTH. \nNOTE, THIS NUMBER COMES FROM YOUR EXPERIENCE WITH THIS STOCK, AND HAS ONLY " + str(chance) + "% CHANCE TO BE ACCURATE. \nACCURACY IS SCALED WITH THE HOLDING PERIOD OF THIS STOCK."
 							current_stock.my_connected_button.add_tooltip_text("PATH OF THE SPECIALIST", "THIS STOCK IS EXPECTED TO LOSE AROUND " + str(gain) + "% THIS MONTH.\nPREDICTION ACCURACY IS AT " + str(chance) + "%.")
 					
 						show_message("PATH OF THE SPECIALIST" , message, "ANALYSIS")
@@ -7490,10 +7665,10 @@ func extra_new_day_checker():
 					var message
 					
 					if current_stock.owned_dur > 0:
-						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU EARNED[color=green] $" + str(format_number_big(gain)) + "[/color] AS DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color]. \nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "% A MONTH.\nDIVIDEND YIELD SCALED WITH YOUR HOLDING PERIOD\n(" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK." 
+						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU EARNED[color=green] $" + str(format_number_big(gain)) + "[/color] AS DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color]. \nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "% A MONTH.\nDIVIDEND YIELD SCALED WITH YOUR HOLDING PERIOD\n(" + str(current_stock.owned_dur) + " MONTHES) OF THIS STOCK."
 						current_stock.my_connected_button.add_tooltip_text("PATH OF STABILITY", "YOU HAVE GAINED +$" + str(format_number_big(gain)) + " AS DIVIDENDS THIS MONTH.\nCURRENT DIVIDEND YIELD IS AT " + str(gain_percent*100) + "%.")
 					else:
-						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU FAILED TO EARN DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color] DUE TO INSIGNIFICANT OWNERSHIP. \nAT LEAST A QUARTER OF YOUR TOTAL VALUE MUST BE INVESTED IN THE FOLLOWING STOCK TO RECIEVE DIVIDENDS." 
+						message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF STABILITY' SKILL EFFECT)\n\nYOU FAILED TO EARN DIVIDENDS FROM [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color] DUE TO INSIGNIFICANT OWNERSHIP. \nAT LEAST A QUARTER OF YOUR TOTAL VALUE MUST BE INVESTED IN THE FOLLOWING STOCK TO RECIEVE DIVIDENDS."
 						current_stock.my_connected_button.add_tooltip_text("PATH OF STABILITY", "YOU FAILED TO GAIN DIVIDENDS DUE TO INSIGNIFICANT OWNERSHIP.\nAT LEAST A QUARTER OF YOUR TOTAL VALUE MUST BE INVESTED IN THE FOLLOWING STOCK.")
 					balance += gain
 					
@@ -7519,17 +7694,17 @@ func extra_new_day_checker():
 			
 			for x in all_stocks.size():
 				
-				current_stock = all_stocks[index] 
+				current_stock = all_stocks[index]
 				
 				print(current_stock)
 				
 				if current_stock.my_data.has(str(current_stock.day + 30)) == true:
 					if current_stock.my_data[str(current_stock.day)]["Close"] * (1 - insider_rate) >= current_stock.my_data[str(current_stock.day + 30)]["Close"] or current_stock.my_data[str(current_stock.day)]["Close"] * (1 + insider_rate) <= current_stock.my_data[str(current_stock.day + 30)]["Close"]: #and current_stock.bullet_dodge_1_warning == false:
-						var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE INSIDER' SKILL EFFECT)\n\n[color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + " [/color]IS FORECASTED TO FLUCTUATE +/-(" + str(insider_rate*100) + "%) HEAVILY NEXT MONTH. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "." 
+						var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE INSIDER' SKILL EFFECT)\n\n[color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + " [/color]IS FORECASTED TO FLUCTUATE +/-(" + str(insider_rate*100) + "%) HEAVILY NEXT MONTH. \nIT IS ADVISED TO MANAGE YOUR POSITION ON " + str(current_stock.full_name) + "."
 						current_stock.my_connected_button.add_tooltip_text("PATH OF THE INSIDER", "THIS STOCK IS PREDICTED TO FLUCTUATE " + str(insider_rate*100) + "% THIS MONTH.\nFLUCTUATIONS MAY HAPPEN IN EITHER DIRECTION.")
 						show_message("PATH OF THE INSIDER" , message, "NAMELESS INSIDER")
 					else:
-						var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE INSIDER' SKILL EFFECT)\n\nLOW LEVEL OF FLUCTUATION IS EXPECTED FOR [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color] IN THE UPCOMING MONTH.\nPRICES WILL ONLY CHANGE FOR A SLIGHT AMOUNT." 
+						var message = "(YOU ARE RECIEVING THIS MESSAGE AS 'PATH OF THE INSIDER' SKILL EFFECT)\n\nLOW LEVEL OF FLUCTUATION IS EXPECTED FOR [color=" + str(current_stock.my_color) + "]" + str(current_stock.full_name) + "[/color] IN THE UPCOMING MONTH.\nPRICES WILL ONLY CHANGE FOR A SLIGHT AMOUNT."
 						current_stock.my_connected_button.add_tooltip_text("PATH OF THE INSIDER", "LOW LEVEL OF FLUCTUATION IS EXPECTED WITH THIS STOCK.")
 						show_message("PATH OF THE INSIDER" , message, "NAMELESS INSIDER")
 				index += 1
@@ -7551,22 +7726,22 @@ func extra_new_day_checker():
 		
 		for x in all_stocks.size():
 				
-				current_stock = all_stocks[index] 
-				var desc_temp : String
+			current_stock = all_stocks[index]
+			var desc_temp : String
 					
-				if current_stock.my_data[str(current_stock.day)]["Close"] >= current_stock.my_data[str(current_stock.day - 30)]["Close"] :
-					desc_temp = "[color=green]" + str(current_stock.full_name) + " HAS GAINED " + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "% OVER THE PAST 30 DAYS.\n"
-					current_stock.my_connected_button.add_tooltip_text("MONTH " + str(today_month) + " REPORT", "THIS STOCK HAS GAINED [color=green]+" + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "%[/color] IN THE PAST MONTH.")
-				else:
-					desc_temp = "[color=firebrick]" +  str(current_stock.full_name) + " HAS LOST " + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "% OVER THE PAST 30 DAYS.\n"
-					current_stock.my_connected_button.add_tooltip_text("MONTH " + str(today_month) + " REPORT", "THIS STOCK HAS LOST [color=firebrick]" + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "%[/color] IN THE PAST MONTH.")
+			if current_stock.my_data[str(current_stock.day)]["Close"] >= current_stock.my_data[str(current_stock.day - 30)]["Close"] :
+				desc_temp = "[color=green]" + str(current_stock.full_name) + " HAS GAINED " + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "% OVER THE PAST 30 DAYS.\n"
+				current_stock.my_connected_button.add_tooltip_text("MONTH " + str(today_month) + " REPORT", "THIS STOCK HAS GAINED [color=green]+" + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "%[/color] IN THE PAST MONTH.")
+			else:
+				desc_temp = "[color=firebrick]" +  str(current_stock.full_name) + " HAS LOST " + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "% OVER THE PAST 30 DAYS.\n"
+				current_stock.my_connected_button.add_tooltip_text("MONTH " + str(today_month) + " REPORT", "THIS STOCK HAS LOST [color=firebrick]" + str(snapped(((current_stock.my_data[str(current_stock.day)]["Close"]-current_stock.my_data[str(current_stock.day-30)]["Close"])*100)/current_stock.my_data[str(current_stock.day-30)]["Close"],0.01)) + "%[/color] IN THE PAST MONTH.")
 				
 				
 				
 				
-				stock_desc += desc_temp
+			stock_desc += desc_temp
 						
-				index += 1
+			index += 1
 		
 			
 		show_message("MONTH " + str(today_month) + " REVIEW" , stock_desc, "NEWSBOT")
@@ -8078,7 +8253,7 @@ func price_change_checker(check_cutline = 3, days_checked_for_percent_change : f
 							loopcheck += 1
 					
 					else:
-						loopcheck += 1	
+						loopcheck += 1
 					
 				else:
 					loop = false
@@ -8123,7 +8298,7 @@ var modify_stock_price_cooldown = 0
 
 
 func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_dur: int, save_day_index = target_stock.day + 1):
-	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save" 
+	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save"
 	
 	if modify_stock_price_cooldown == 0 and FileAccess.file_exists(file_name) == true:
 		var stocksavefile = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.READ)
@@ -8149,20 +8324,20 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 			if target_data[str(save_day_index)]["Close"] > target_data[str(save_day_index)]["Open"]:
 				
 				target_data[str(save_day_index)] = {
-					 "Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
-					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
-					 "Open": target_data[str(save_day_index-1)]["Close"],
-					 "High": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
-					 "Low": target_data[str(save_day_index-1)]["Close"] * randf_range(0.93,1.0)
+					"Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
+					"Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
+					"Open": target_data[str(save_day_index-1)]["Close"],
+					"High": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
+					"Low": target_data[str(save_day_index-1)]["Close"] * randf_range(0.93,1.0)
 				}
 			
 			else:
 				target_data[str(save_day_index)] = {
-					 "Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
-					 "Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
-					 "Open": target_data[str(save_day_index-1)]["Close"],
-					 "High": target_data[str(save_day_index-1)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
-					 "Low": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(0.93,1.0)
+					"Close": target_data[str(save_day_index)]["Close"] * modifier_fixed,
+					"Volume": target_data[str(save_day_index)]["Volume"] * modifier_fixed * randf_range(0.8, 2.0),
+					"Open": target_data[str(save_day_index-1)]["Close"],
+					"High": target_data[str(save_day_index-1)]["Close"] * modifier_fixed * randf_range(1.0, 1.07),
+					"Low": target_data[str(save_day_index)]["Close"] * modifier_fixed * randf_range(0.93,1.0)
 				}
 			
 			save_day_index += 1
@@ -8196,11 +8371,11 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 			
 		
 		target_data[str(save_day_index)] = {
-				 "Close": target_data[str(save_day_index+1)]["Open"],
-				 "Volume": target_data[str(save_day_index)]["Volume"],
-				 "Open": target_data[str(save_day_index-1)]["Close"],
-				 "High": target_data[str(save_day_index)]["High"],
-				 "Low": target_data[str(save_day_index)]["Low"]
+			"Close": target_data[str(save_day_index+1)]["Open"],
+			"Volume": target_data[str(save_day_index)]["Volume"],
+			"Open": target_data[str(save_day_index-1)]["Close"],
+			"High": target_data[str(save_day_index)]["High"],
+			"Low": target_data[str(save_day_index)]["Low"]
 			}
 		
 		
@@ -8211,7 +8386,7 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
 			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
 		
-		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)	
+		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)
 		
 		var stocksavedata = {
 			"stock_data_dic": targetfile.stock_data_dic,
@@ -8227,7 +8402,7 @@ func modify_stock_price(target_stock: stock, modify_multiplier: float, modify_du
 		save_file.close()
 		
 func add_stock_data(target_stock: stock, add_amont: int):
-	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save" 
+	var file_name = "user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save"
 	
 	if modify_stock_price_cooldown == 0 and FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save") == true:
 		
@@ -8271,11 +8446,11 @@ func add_stock_data(target_stock: stock, add_amont: int):
 					modifier = randf_range(0.90,1.09)
 				
 			target_data[str(save_day_index)] = {
-				 "Close": target_data[str(save_day_index-1)]["Close"] * modifier,
-				 "Volume": target_data[str(save_day_index-1)]["Volume"] * modifier,
-				 "Open": target_data[str(save_day_index-1)]["Close"] ,
-				 "High": target_data[str(save_day_index-1)]["High"] * modifier,
-				 "Low": target_data[str(save_day_index-1)]["Low"] * modifier
+				"Close": target_data[str(save_day_index-1)]["Close"] * modifier,
+				"Volume": target_data[str(save_day_index-1)]["Volume"] * modifier,
+				"Open": target_data[str(save_day_index-1)]["Close"] ,
+				"High": target_data[str(save_day_index-1)]["High"] * modifier,
+				"Low": target_data[str(save_day_index-1)]["Low"] * modifier
 			}
 			
 			save_day_index += 1
@@ -8289,7 +8464,7 @@ func add_stock_data(target_stock: stock, add_amont: int):
 				if trend_is_positive == true:
 					trend_is_positive = false
 				else:
-					trend_is_positive = true	
+					trend_is_positive = true
 				
 				remaining_trend_date = randi_range(1,30)
 			
@@ -8302,7 +8477,7 @@ func add_stock_data(target_stock: stock, add_amont: int):
 		if DirAccess.dir_exists_absolute("user://save" + str(SaveNum.save_number)) == false:
 			DirAccess.make_dir_absolute("user://save" + str(SaveNum.save_number))
 		
-		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)	
+		var save_file = FileAccess.open("user://save" + str(SaveNum.save_number) + "/" + str(target_stock.rand_id) + ".save", FileAccess.WRITE)
 		
 		var stocksavedata = {
 			"stock_data_dic": targetfile.stock_data_dic,
@@ -8387,6 +8562,9 @@ func on_day_start():
 		shop_loaded = false
 		new_day_started_complete.emit()
 	
+	
+	if today_rework_day == 1:
+		save()
 
 
 var game_just_started = true
@@ -8405,18 +8583,24 @@ func _on_start_day_button_pressed():
 	rand_bgm_6.volume_db = 0
 	rand_bgm_7.volume_db = 0
 	
-	if alt_data < end_alt_data and today_rework_day < (victory_day +1):
+	
+	if alt_1001_start == true:
+		alt_1001_start = false
+		start_day_button.disabled = true
+		alt_start_current_step += 1
+		#ori_volume = AudioServer.get_bus_volume_db(1)
+		#AudioServer.set_bus_volume_db(1, -80)
+		#disable_ap = true
+		shop_loaded = true
+		start_day_button.disabled = true
+		load_day_end_shop()
+		disable_ap = false
+		
+	
+	#ON NORMAL CIRCUMSTANCES
+	elif alt_data < end_alt_data and today_rework_day < (victory_day +1):
 		#start_day_button.visible = false
 		start_button_contro.visible = false
-		
-		
-			
-		
-		
-		
-		
-		
-		
 		
 		if shop_loaded == true or game_just_started == true:
 			
@@ -8484,7 +8668,7 @@ func _on_start_day_button_pressed():
 			if tutorial_enabled == true and tuto_current_step == 32:
 				tutorial.visible = true
 				tutorial.unhighlight_nodes()
-				tuto_current_step += 1	
+				tuto_current_step += 1
 			
 			
 			await get_tree().create_timer(0.2).timeout
@@ -8551,6 +8735,8 @@ func _on_start_day_button_pressed():
 		var logdesc = tr("MARKET OPEN. AWAITING ACTION.")
 		format_new_log(logdesc)
 	
+	
+	
 	if share_stack == 0:
 		day_start_grand_total = balance
 	
@@ -8600,26 +8786,40 @@ func _on_reroll_hand():
 var shop_loaded = false
 
 func _on_next_button_pressed():
-	shop_loaded = true
 	
-	if tutorial_enabled == true and tuto_current_step == 17:
+	
+	if (today_rework_day-1)%5 != 0 or daily_report.cur_page == 2:
+		shop_loaded = true
+		if tutorial_enabled == true and tuto_current_step == 17:
+			
+			await get_tree().create_timer(0.2).timeout
+			tuto_current_step += 1
+			load_day_end_shop("113","2002","2008","1001","1005","1002","2002","2023","2018")
 		
-		await get_tree().create_timer(0.2).timeout
-		tuto_current_step += 1
-		load_day_end_shop("113","2002","2008","1001","1005","1002","2002","2023","2018")
-	
-	elif tutorial_enabled == true and tuto_current_step == 32:
+		elif tutorial_enabled == true and tuto_current_step == 32:
+			
+			await get_tree().create_timer(0.2).timeout
+			tutorial.visible = false
+			load_day_end_shop("2002","2004","2018","103","1003","1008","2005","2014","2012")
 		
-		await get_tree().create_timer(0.2).timeout
-		tutorial.visible = false
-		load_day_end_shop("2002","2004","2018","103","1003","1008","2005","2014","2012")
-	
+		else:
+			generic_button_audio.play()
+			await get_tree().create_timer(0.1 * Engine.time_scale).timeout
+			if (today_rework_day-1)%5 == 0:
+				skill_sel_audio.play()
+			load_day_end_shop()
+			
 	else:
-		load_day_end_shop()
-	
+		
+		next_button.disabled = true
+		next_button_shine.visible = false
+		
+		daily_report.inflation_display()
+		
+		
 @onready var day_infos = $TradeScreen/TodayStatus/day_infos
 
-func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = null, index5 = null, index6 = null, indexp1 = null, indexp2 = null, indexp3 = null, indup1 = null, indup2 = null, indup3 = null, indexevent = null, pool_index1 = null, pool_index2 = null):
+func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = null, index5 = null, index6 = null, indexp1 = null, indexp2 = null, indexp3 = null, indup1 = null, indup2 = null, indup3 = null, indexevent = null, pool_index1 = null, pool_index2 = null, indexpill1 = null, indexpill2 = null):
 	next_button_control.visible = false
 	#start_day_button.visible =true
 	start_button_contro.visible = true
@@ -8640,7 +8840,10 @@ func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = nul
 	if daily_report != null:
 		daily_report.queue_free()
 	
-	ap.play("shop_trigger_on")
+	if disable_ap == false:
+		ap.play("shop_trigger_on")
+	else:
+		ap.play("intro_skip")
 	if end_day_shop == null:
 		var new = load("res://EndReports/day_end_shop.tscn")
 		end_day_shop = new.instantiate()
@@ -8670,13 +8873,20 @@ func load_day_end_shop(index1 = null, index2 = null, index3 = null, index4 = nul
 			end_day_shop.pool_index1 = pool_index1
 		if pool_index2 != null:
 			end_day_shop.pool_index2 = pool_index2
+		if indexpill1 != null:
+			end_day_shop.indexpill1 = indexpill1
+		if indexpill2 != null:
+			end_day_shop.indexpill2 = indexpill2
 			
 		end_day_shop.mainscreen = self
 
 		day_end_holder.add_child(end_day_shop)
 	
-	ap.play("shop_trigger_on")
 	
+	if disable_ap == false:
+		ap.play("shop_trigger_on")
+	else:
+		ap.play("intro_skip")
 	
 	await get_tree().create_timer(1).timeout
 	
@@ -8815,6 +9025,7 @@ func count_debt(target_numb):
 	due_amount_label.shake()
 
 
+var week_debt_mult: float = 1.0
 var week_due_debt = 1200:
 	set(value):
 		
@@ -8918,7 +9129,7 @@ func _on_debt_proceed_pressed():
 			start_button_contro.visible = true
 			
 	else:
-		game_over("FAILED TO PAY BILL ON WEEK" + str(today_week))	
+		game_over("FAILED TO PAY BILL ON WEEK" + str(today_week))
 	
 
 func _on_debt_cancel_pressed():
@@ -8997,7 +9208,7 @@ var prev_event_index : Array = [10000]
 @onready var passive_module_count = $TradeScreen/MySkills/PassiveModuleCount
 
 
-var skill_slot = 10:
+var skill_slot = 8:
 	set(value):
 		var repeatcount = value - skill_slot
 		skill_slot = value
@@ -9005,20 +9216,25 @@ var skill_slot = 10:
 		if target == null:
 			for dd in repeatcount:
 				var x = load("res://MySkills/my_skill_0.tscn")
+				#x = queued_skills.get_child(0)
 				target = x.instantiate()
+				
 				queued_skills.add_child(target)
 				queued_skills.move_child(target, queued_skills.get_child_count())
+				
+				target.setup_button()
 				target.name = "my_skill_" + str(skill_slot)
 				queued_skills.add_theme_constant_override("separation", 0)
 				#print(active_my_skills.size.x)
 				
+				
 				var seperation = 0
 				
-				while active_my_skills.size.x >= 401:
+				while queued_skills.size.x >= 810:
 					#print("updating seperation")
-					active_my_skills.add_theme_constant_override("separation", seperation)
+					queued_skills.add_theme_constant_override("separation", seperation)
 					seperation -= 1
-					active_my_skills.size.x = 400
+					queued_skills.size.x = 809
 	
 		#active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
 
@@ -9104,13 +9320,10 @@ func reroll_hand(how_many = queued_skills.get_child_count(), target_replace = 0)
 
 signal drawn_command
 
-
 var monkey_add = 0
 var monkey_mult = 1
 
 func add_new_skill_button(dict_key: String, emit_draw_signal = true):
-	
-	
 	var n = 0
 	var target: MySkillButton
 	
@@ -9142,6 +9355,7 @@ func add_new_skill_button(dict_key: String, emit_draw_signal = true):
 		
 		target.mainscreen = self
 		target.setup_button()
+		target.remaining_repeat_count = target.level
 		if target.id.has(8) == true:
 			target.price_modifier_mult *= monkey_mult
 			print("MONKEY MULTED")
@@ -9304,6 +9518,7 @@ signal remove_skill_done
 
 var base_skill_repeat_count = 0
 
+
 func remove_skill(target: MySkillButton, draw_new = true):
 	disable_all_skill()
 	
@@ -9436,25 +9651,25 @@ var full_deck : Dictionary = {
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	}, 
+	},
 	"2": {
 		"index": 101,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	}, 
+	},
 	"3": {
 		"index": 102,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	}, 
+	},
 	"4": {
 		"index": 102,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	}, 
+	},
 	"5": {
 		"index": 103,
 		"stack": 0,
@@ -9466,44 +9681,44 @@ var full_deck : Dictionary = {
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	}, 
+	},
 
 	"11": {
 		"index": 111,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 	"12": {
 		"index": 111,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 	"13": {
 		"index": 112,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 	"14": {
 		"index": 112,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 	"15": {
 		"index": 113,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 	"16": {
 		"index": 113,
 		"stack": 0,
 		"tags": {},
 		"level": 0
-	},   
+	},
 
 	}:
 	set(value):
@@ -9550,7 +9765,7 @@ func starting_hand():
 				var target = tuto_hand[n]
 				add_new_skill_button(str(target), false)
 			
-			n += 1		
+			n += 1
 	
 	if tutorial_enabled == true and tuto_current_step == 32:
 		current_trash_deck.clear()
@@ -9608,7 +9823,9 @@ func starting_hand():
 					add_new_skill_button(str(target), false)
 				else:
 					print("add new NULL CARD")
-					add_new_skill_button("NULL")	
+					add_new_skill_button("NULL")
+	
+	hand_fully_drawn.emit()
 	
 var skill_triggered = false
 
@@ -10269,24 +10486,26 @@ var lev_stack : float = 1:
 
 		
 
-			lev_var_frame.bounce()
+		lev_var_frame.bounce()
 
-			lev_stack = snappedf(value, 0.01)
-			lev_var_text.text = "[right]x" + str(lev_stack)
+		lev_stack = snappedf(value, 0.01)
+		lev_var_text.text = "[right]x" + str(lev_stack)
 
 
 			
-var base_share_stack = 0	
-var share_stack : int = 0:
+var base_share_stack = 0
+var share_stack : float = 0:
 	set(value):
 		
 		
 
 		share_var_frame.bounce()
 
-		share_stack = value
+		share_stack = snappedf(value, 1.0)
 		share_var_text.text = "[right]" + str(share_stack)
 		
+		if share_stack > 1_000_000:
+			share_var_text.text = "[right]" + format_number_big(share_stack)
 		
 		
 		if share_stack != 0:
@@ -10378,7 +10597,7 @@ func sell_stack2():
 	await get_tree().create_timer(0.5).timeout
 	cashtobeadded *= lev_stack
 	lev_stack = 1
-	await get_tree().create_timer(0.5).timeout 
+	await get_tree().create_timer(0.5).timeout
 	cashtobeadded *= share_stack
 	share_stack = 0
 	await get_tree().create_timer(1).timeout
@@ -10412,7 +10631,7 @@ func sell_stack2():
 		
 	else:
 		
-		game_over(tr("FAILED DAY ") + str(today_rework_day)) 
+		game_over(tr("FAILED DAY ") + str(today_rework_day))
 	
 	day_over.emit()
 	
@@ -10427,7 +10646,7 @@ var tokens: int = 5:
 			tokens = 0
 		token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens))
 
-var base_token_reward = 3
+var base_token_reward = 5
 var max_token_interest = 10
 
 
@@ -10539,32 +10758,45 @@ func add_new_perk(index: int):
 #############
 ### PILLS ###
 #############
+@onready var pill_hbox = $TradeScreen/Consumable/PillHbox
+@onready var pill_0 = $TradeScreen/Consumable/PillHbox/pill0
+@onready var pill_1 = $TradeScreen/Consumable/PillHbox/pill1
 
-@onready var pill_0 = $TradeScreen/Consumable/pill0
-@onready var pill_1 = $TradeScreen/Consumable/pill1
 
 var all_pill_indexes : Array[int]
+var all_pill_buttons : Array[pill] = [pill_0, pill_1]
 
-var max_pill = 2
-
-
-func add_new_pill(index: int):
-	pill_0.mainscreen = self
-	pill_1.mainscreen = self
-	
-	if pill_0.myindex == null:
-		pill_0.myindex = index
-		all_pill_indexes += [index]
-		pill_0.setup()
-		print("PILL 0")
+var max_pill = 2:
+	set(value):
+		if value > max_pill:
+			for x in value - max_pill:
+				var new = load("res://etcContent/pill_0.tscn")
+				var newpill = new.instantiate()
+				newpill.mainscreen = self
+				
+				pill_hbox.add_child(newpill)
+				all_pill_buttons += [newpill]
+				
+				pill_hbox.move_child(newpill,0)
+				pill_hbox.position.x -= 36
+				
 		
-	elif pill_1.myindex == null:
-		pill_1.myindex = index
-		all_pill_indexes += [index]
-		pill_1.setup()
-		print("pill_1")	
-	else:
-		print("NO SLOT")
+		max_pill = value
+		
+func add_new_pill(index: int):
+	var done = false
+	
+	for x in pill_hbox.get_children():
+		if x.myindex == null and done == false:
+			done = true
+			x.mainscreen = self
+			x.myindex = index
+			all_pill_indexes += [index]
+			x.setup()
+			pill_hbox.move_child(x, pill_hbox.get_child_count()-1)
+			
+		else:
+			print("NO SLOT IN ", x)
 
 
 var delete_next_skill = false
@@ -10618,13 +10850,17 @@ var total_assets : float:
 	set(value):
 		total_assets = snappedf(value, 0.1)
 		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets)) + "\n"
+		
+		if total_assets > 1_000_000_000:
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+		
 		if gain_percent < 9999999999:
 			if gain_percent >= 0:
 				total_assets_text.text += "[color=darkgreen](+" + str(gain_percent) + "%)"
 			else:
 				total_assets_text.text += "[color=firebrick](" + str(gain_percent) + "%)"
 		else:
-				total_assets_text.text += "[color=darkgreen](+0%)"
+			total_assets_text.text += "[color=darkgreen](+0%)"
 
 
 var gain_percent : float:
@@ -10637,6 +10873,11 @@ var gain_percent : float:
 			gain_percent = 0
 			
 		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets)) + "\n"
+		
+		if total_assets > 1_000_000_000:
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+		
+		
 		if gain_percent < 999999999999:
 			if gain_percent >= 0:
 				total_assets_text.text += "[color=green](+" + str(gain_percent) + "%)"
@@ -10736,10 +10977,10 @@ func _on_buy_queued_button_mouse_entered():
 	if shop_loaded == false and queued_skills.get_child_count() > 0 and buy_queued_button.disabled == false:
 		if queued_skills.get_child_count() <= max_card_count:
 			
-			var amount = "[color=green]+" + format_number_big(floori((balance + negative_buy_limit) / current_price))
+			var amount = "[color=green]+" + format_number_big(snappedf((balance + negative_buy_limit) / current_price, 1.0))
 			
 			if short_sell_is >= 1:
-				amount = "[color=firebrick]" + format_number_big(-floori(((balance * short_sell_lev) + negative_buy_limit) / current_price))
+				amount = "[color=firebrick]" + format_number_big(-snappedf(((balance * short_sell_lev) + negative_buy_limit) / current_price, 1.0))
 				
 				var x = load("res://UIScripts/basic_tooltip.tscn")
 				var xx : basic_tooltip = x.instantiate()
@@ -10942,7 +11183,7 @@ func _on_short_queued_button_mouse_entered():
 			var xx : basic_tooltip = x.instantiate()
 			xx.mainscreen = self
 			short_button_tooltip_holder.add_child(xx)
-			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS!")
+			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS!\n\n(THIS ACTION CAN BE DONE EVEN WITH INSUFFICIENT TOKENS)")
 			var pos = Vector2(short_queued_button.global_position.x + (short_queued_button.size.x/2), short_queued_button.global_position.y)
 			xx.setup_tooltip(desc, pos)
 
@@ -11030,12 +11271,12 @@ var trade_reward = 0:
 			if trade_reward <= 1 and trade_reward >= -1:
 				trade_reward_text.text = "[center]+" + str(trade_reward) + tr(" TOKEN")
 			else:
-					trade_reward_text.text = "[center]+" + str(trade_reward) + tr(" TOKENS")
+				trade_reward_text.text = "[center]+" + str(trade_reward) + tr(" TOKENS")
 		else:
 			if trade_reward >= -1:
 				trade_reward_text.text = "[center]" + str(trade_reward) + tr(" TOKEN")
 			else:
-					trade_reward_text.text = "[center]" + str(trade_reward) + tr(" TOKENS")
+				trade_reward_text.text = "[center]" + str(trade_reward) + tr(" TOKENS")
 
 
 @onready var manual_start_reward_text = $TradeScreen/MySkills/ButtonControls/ManualStartRoundButton/Control/DiscardRemainingFrame/ManualStartRewardText
@@ -11167,11 +11408,15 @@ func format_new_log(text: String, bold = false):
 		prev_log = ""
 	
 
+@onready var cash_perk_sfx = $SFX/Node/CashPerkSfx
+@onready var combo_sfx = $SFX/Node/ComboSfx
 
 
-func play_next_skill():
+func play_next_skill(not_skill = false):
 	#LOAD 1ST BAR
-	if current_queue_skill == null:
+	if not_skill == true:
+		pass
+	elif current_queue_skill == null:
 		current_queue_skill = queued_skills.get_child(0)
 		current_queue_skill_set.emit()
 		current_queue_skill._on_pressed_gen_chart()
@@ -11211,11 +11456,11 @@ func play_next_skill():
 							if sum == 4:
 								five_row.emit()
 								
-							if sum >= min_cards_for_combo: 
+							if sum >= min_cards_for_combo:
 							#if n-2 >= min_cards_for_combo: 
 								current_queue_skill.has_repeated = true
 								combo_triggered.emit()
-								
+								combo_sfx.play()
 								n -= 1
 							
 								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
@@ -11235,7 +11480,7 @@ func play_next_skill():
 				n = 2
 				var sum : int = 0
 				
-				if current_queue_skill.id.size() > idindex:		
+				if current_queue_skill.id.size() > idindex:
 					if current_queue_skill.has_repeated == false:
 						
 						
@@ -11251,7 +11496,7 @@ func play_next_skill():
 						if sum >= min_cards_for_combo:
 							current_queue_skill.has_repeated = true
 							combo_triggered.emit()
-							
+							combo_sfx.play()
 							n -= 1
 							
 							#already_triggered_skill = current_queue_skill
@@ -11260,7 +11505,7 @@ func play_next_skill():
 							current_queue_skill.remaining_repeat_count += 1
 							break
 							
-					idindex += 1	
+					idindex += 1
 		
 		card_triggered.emit()
 			
@@ -11299,6 +11544,18 @@ func play_next_skill():
 		if current_queue_skill.get_index() == 9:
 			if current_queue_skill.remaining_repeat_count == 0:
 				tenth_card_finished_trigger.emit()
+		
+		
+		if current_queue_skill.get_index() == skill_slot - 2:
+			if current_queue_skill.remaining_repeat_count == 0:
+				sec_last_card_finished_trigger.emit()
+				
+		if current_queue_skill.get_index() == skill_slot - 1:
+			if current_queue_skill.remaining_repeat_count == 0:
+				last_card_finished_trigger.emit()
+		
+		
+		
 		
 		
 		if current_queue_skill.get_index() == 9:
@@ -11558,8 +11815,8 @@ func show_combos_visually():
 							target_skill.skill_shine.visible = true
 							
 							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
-									queued_skills.get_child(index-n).skill_shine.visible = true
-									n += 1
+								queued_skills.get_child(index-n).skill_shine.visible = true
+								n += 1
 					
 					idindex += 1
 					
@@ -11584,12 +11841,12 @@ var short_sell_is = 0:
 			if shop_loaded == true:
 				short_transition_queued = true
 			else:
-				button_animation_player.play("trade_short_anim")	
+				button_animation_player.play("trade_short_anim")
 		elif short_sell_is > 0 and value == 0:
 			if shop_loaded == true:
 				short_transition_queued = true
 			else:
-				button_animation_player.play("trade_short_anim")	
+				button_animation_player.play("trade_short_anim")
 			
 		short_sell_is = value
 		
@@ -11633,62 +11890,62 @@ func event_pickers_setup():
 	#save()
 
 func short_sell_transition():
-		if short_sell_is > 0:
+	if short_sell_is > 0:
 
-			deal_button_text.text = tr("[center][shake]SHORT")
-			total_value_title.text = tr("SHORT POSITION")
+		deal_button_text.text = tr("[center][shake]SHORT")
+		total_value_title.text = tr("SHORT POSITION")
 			
 			
-			shorts_tooltip.global_position.x = total_value_title.global_position.x + total_value_title.get_content_width() + 15
-			shorts_tooltip.visible = true
+		shorts_tooltip.global_position.x = total_value_title.global_position.x + total_value_title.get_content_width() + 15
+		shorts_tooltip.visible = true
 			
-			total_value_title.add_theme_color_override("default_color", Color.html("80adff"))
-			asset_frame_bone.default_color = Color.html("80adff")
+		total_value_title.add_theme_color_override("default_color", Color.html("80adff"))
+		asset_frame_bone.default_color = Color.html("80adff")
 			
 			
-			var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
-			new1.modulate_color = Color.html("005eff")
+		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
+		new1.modulate_color = Color.html("005eff")
 			
-			var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
-			new2.modulate_color = Color.html("3c7fff")
+		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
+		new2.modulate_color = Color.html("3c7fff")
 			
-			var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
-			new3.modulate_color = Color.html("0044bd")
+		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
+		new3.modulate_color = Color.html("0044bd")
 			
-			var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
-			new4.modulate_color = Color.html("005eff")
+		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
+		new4.modulate_color = Color.html("005eff")
 		
 		
-			deal_button_text.add_theme_color_override("default_color", Color.html("a8feff"))
-			trade_reward_text.add_theme_color_override("default_color", Color.html("3cecfa"))
-			deal_remaining_frame.self_modulate = Color.html("21008f")
+		deal_button_text.add_theme_color_override("default_color", Color.html("a8feff"))
+		trade_reward_text.add_theme_color_override("default_color", Color.html("3cecfa"))
+		deal_remaining_frame.self_modulate = Color.html("21008f")
 			
 			
-		else:
+	else:
 
-			deal_button_text.text = tr("[center]TRADE")
-			total_value_title.text = tr("ASSETS")
-			shorts_tooltip.visible = false
+		deal_button_text.text = tr("[center]TRADE")
+		total_value_title.text = tr("ASSETS")
+		shorts_tooltip.visible = false
 			
-			total_value_title.add_theme_color_override("default_color", Color.html("8eff65"))
-			asset_frame_bone.default_color = Color.html("4fc978")
+		total_value_title.add_theme_color_override("default_color", Color.html("8eff65"))
+		asset_frame_bone.default_color = Color.html("4fc978")
 			
-			var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
-			new1.modulate_color = Color.html("009f3c")
+		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
+		new1.modulate_color = Color.html("009f3c")
 			
-			var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
-			new2.modulate_color = Color.html("00cb4f")
+		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
+		new2.modulate_color = Color.html("00cb4f")
 			
-			var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
-			new3.modulate_color = Color.html("006322")
+		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
+		new3.modulate_color = Color.html("006322")
 			
-			var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
-			new4.modulate_color = Color.html("009f3c")
+		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
+		new4.modulate_color = Color.html("009f3c")
 		
 		
-			deal_button_text.add_theme_color_override("default_color", Color.html("a8feae"))
-			trade_reward_text.add_theme_color_override("default_color", Color.html("3cec5e"))
-			deal_remaining_frame.self_modulate = Color.html("20772f")
+		deal_button_text.add_theme_color_override("default_color", Color.html("a8feae"))
+		trade_reward_text.add_theme_color_override("default_color", Color.html("3cec5e"))
+		deal_remaining_frame.self_modulate = Color.html("20772f")
 			
 
 func _on_shorts_tooltip_mouse_entered():
@@ -11707,17 +11964,17 @@ func _on_shorts_tooltip_mouse_exited():
 			shorts_tooltip.get_child(x).queue_free()
 
 
-var short_sell_lev : float = 0 
+var short_sell_lev : float = 0
 
 func immediate_buy_trigger(temp_shorting_now = false):
 	disable_all_skill()
 	await get_tree().create_timer(0.5).timeout
 	
-	var amount = floori((balance + negative_buy_limit) / current_price)
+	var amount : float = floorf((balance + negative_buy_limit) / current_price)
 	
 
 	if short_sell_is >= 1 or temp_shorting_now == true:
-		amount = -floori(((balance * short_sell_lev) + negative_buy_limit) / current_price)
+		amount = -floorf(((balance * short_sell_lev) + negative_buy_limit) / current_price)
 
 
 	
@@ -11732,7 +11989,7 @@ func immediate_buy_trigger(temp_shorting_now = false):
 	gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 
 	newday_animation.play("NewPhase")
-	buy_sfx.play()
+	buy_stock_audio.play()
 	
 	var temla = tr("BOUGHT XXX SHARES!")
 	temla = temla.replace("XXX", str(amount))
@@ -11747,7 +12004,7 @@ func buy_trigger():
 	disable_all_skill()
 	await get_tree().create_timer(0.5).timeout
 	
-	var amount = floori(balance / current_price)
+	var amount : float = floorf(balance / current_price)
 	
 	share_stack += amount
 	balance -= amount * current_price
@@ -11790,7 +12047,7 @@ func sell_trigger():
 			temp = tr("TRADED FOR +XXX%!!!")
 		
 		temp = temp.replace("XXX", str(gain_percent))
-		format_new_log(temp, true)	
+		format_new_log(temp, true)
 	else:
 		var temp = tr("SOLD FOR XXX% !!!")
 		
@@ -11798,19 +12055,19 @@ func sell_trigger():
 			temp = tr("TRADED FOR XXX%!!!")
 			
 		temp = temp.replace("XXX", str(gain_percent))
-		format_new_log(temp, true)	
+		format_new_log(temp, true)
 		
 	balance += (total_assets)
 	day_start_grand_total = balance
 	
-	var addedcash = balance - day_start_cash
+	var addedcash : float = balance - day_start_cash
 	
 	addedcash = snappedf(addedcash, 0.01)
 	
 	if addedcash > 0:
-		cash_title.text = "+$" + format_number_big_with_k(addedcash)
+		cash_title.text = "+$" + format_number_big(addedcash)
 	else:
-		cash_title.text = "-$" + format_number_big_with_k(addedcash*-1)
+		cash_title.text = "-$" + format_number_big(addedcash*-1)
 	
 	if gain_percent >= 0:
 		newday_animation.play("ScreenShake_Green")
@@ -11851,11 +12108,16 @@ func sell_trigger():
 
 	end_skill_play()
 
+#exists to check for events only
+var is_ending_skills = false
+
 func end_skill_play():
 	consecutive_play_speed_stack = 0
 	queued_time = 1.067/2 * queued_time_mult
-
+	
+	is_ending_skills = true
 	skill_play_finished.emit()
+	is_ending_skills = false
 	print("SKILLPLAY_FIN EMITTED!")
 	my_cards_frame.modulate = Color(1,1,1,1)
 	await get_tree().create_timer(1).timeout
@@ -12005,7 +12267,7 @@ var resetting_intrinsic = 0:
 				
 				await get_tree().create_timer(0.5).timeout
 				if phase_is_buy == true and remaining_sells == 0:
-					game_over(tr("FIRED ON DAY: ") + str(today_rework_day)) 
+					game_over(tr("FIRED ON DAY: ") + str(today_rework_day))
 				
 				save()
 				reset_all_flags()
@@ -12054,7 +12316,7 @@ func reset_all_flags():
 	
 	hand_modify_cost = base_hand_modify_cost
 	#day_start_grand_total = balance
-	changeamount = 0 
+	changeamount = 0
 	
 	all_cards_button.disabled = false
 	discard_cards_button.disabled = false
@@ -12178,7 +12440,7 @@ var card_modif_mult : float = 1:
 		for x in queued_skills.get_child_count():
 			var target = queued_skills.get_child(n)
 			if target is MySkillButton:
-				target.setup_button()
+				target.setup_button(false, true)
 
 			n += 1
 			
@@ -12389,6 +12651,13 @@ func format_text(target: String):
 	target = target.replace(tr("MODIFYING"), tr("[color=gold]MODIFYING[/color]"))
 	target = target.replace(tr("MODIFY"), tr("[color=gold]MODIFY[/color]"))
 	
+	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
+	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
+	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
+	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
+	
+	target = target.replace(tr("PILLS"), tr("[color=gold]PILLS[/color]"))
+	target = target.replace(tr("PILL"), tr("[color=gold]PILL[/color]"))
 	
 	target = target.replace(tr("COMBOS"), tr("[color=gold]COMBOS[/color]"))
 	target = target.replace(tr("COMBO"), tr("[color=gold]COMBO[/color]"))
@@ -12455,7 +12724,7 @@ func format_text(target: String):
 	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
 	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
 	target = target.replace("BIRDS", tr("[color=Dodgerblue]BIRDS[/color]"))
-	target = target.replace("SYSTEMS", tr("[color=Papayawhip]SYSTEMS[/color]"))
+	target = target.replace("SYSTEMS", tr("[color=Peachpuff]SYSTEMS[/color]"))
 	target = target.replace("INVESTORS", tr("[color=Lightsalmon]INVESTORS[/color]"))
 	target = target.replace("TRAPS", tr("[color=Orchid]TRAPS[/color]"))
 	target = target.replace("???", "[color=Lightcyan]???[/color]")
@@ -12526,12 +12795,15 @@ var card_removal_cost : int = 5
 var card_upgrade_cost : int = 5
 	
 var perk_buy_cost : int = 10
+var pill_buy_cost : int = 5
+
 
 var event_reroll_cost : int = 50
 
 
 #TRIGGER CODES ON DAY END / DAY START
 signal new_day_signal
+signal hand_fully_drawn
 
 signal monday_started
 signal tuesday_started
@@ -12560,6 +12832,20 @@ signal first_card_finished_trigger
 signal eighth_card_finished_trigger
 signal ninth_card_finished_trigger
 signal tenth_card_finished_trigger
+
+signal sec_last_card_finished_trigger
+signal last_card_finished_trigger
+
+
+#EMITTED BEFORE THE CARD TRIGGERS, AFTER IT IS LOADED - THIS WILL SEND OUT A SIGNAL BEFORE THE CARD IS DELETED FROM ITS OWN EFFECT
+signal pre_first_card_trigger
+signal pre_card_the_police_trigger
+
+#SPECIFIC CARDS
+
+
+
+
 #EMITTED WHEN SINGLE TICK CHANGES PRICE FOR +/-X%
 signal price_dropped
 signal price_raised
@@ -12600,6 +12886,8 @@ signal skill_play_finished
 
 #EMITTED ON COMBO
 signal combo_triggered
+
+
 
 func _on_drawn_command():
 	pass
@@ -12691,6 +12979,20 @@ var tuto_current_step : float = 0:
 		
 		tutorial.trigger_next_tutorial()
 		
+var alt_start_1_current_step : float = 0:
+	set(value):
+		alt_start_1_current_step = value
+		
+		tutorial.trigger_alt_start_1()
+
+var alt_start_current_step : float = 0:
+	set(value):
+		alt_start_current_step = value
+		
+		
+		
+
+
 
 func _on_tutorial_next_button_pressed():
 	tuto_next.visible = false
@@ -12700,14 +13002,16 @@ func _on_tutorial_next_button_pressed():
 	
 	arrow.visible = false
 	
-	if tuto_current_step == 4:
-		tuto_current_step += 0.1
-	elif tuto_current_step == 4.1:
-		tuto_current_step += 0.9
+	if tuto_current_step >= 1:
+		if tuto_current_step == 4:
+			tuto_current_step += 0.1
+		elif tuto_current_step == 4.1:
+			tuto_current_step += 0.9
 
-	else:
-		tuto_current_step += 1
-	
+		else:
+			tuto_current_step += 1
+	elif alt_start_1_current_step >= 1:
+		alt_start_1_current_step += 1
 	
 	
 var tuto_nega_dictkey : String
@@ -12935,7 +13239,7 @@ func _on_trade_bgm_finished():
 
 
 func ach_unlocked(target: int):
-	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)
 	
 	var parsed_save = JSON.parse_string(save_file.get_as_text())
 	
@@ -12959,34 +13263,44 @@ func ach_unlocked(target: int):
 var id_pool : Array = []:
 	set(value):
 		
-		ItemDic.norm_posi_pool.clear()
-		ItemDic.rare_posi_pool.clear()
-		ItemDic.legend_posi_pool.clear()
-		ItemDic.norm_nega_pool.clear()
-		ItemDic.rare_nega_pool.clear()
-		ItemDic.legend_nega_pool.clear()
-
-		
-		if value.has(0):
-			add_type_0()
-		if value.has(1):
-			add_type_1()
-		if value.has(2):
-			add_type_2()
-		if value.has(3):
-			add_type_3()
-		if value.has(4):
-			add_type_4()
-		if value.has(7):
-			add_type_7()
-		if value.has(8):
-			add_type_8()
-		if value.has(9):
-			add_type_9()
-			
 		id_pool = value
+		rebuild_pool()
 
-
+			
+		
+func rebuild_pool():
+	ItemDic.norm_posi_pool.clear()
+	ItemDic.rare_posi_pool.clear()
+	ItemDic.legend_posi_pool.clear()
+	ItemDic.norm_nega_pool.clear()
+	ItemDic.rare_nega_pool.clear()
+	ItemDic.legend_nega_pool.clear()
+	
+	
+	
+	print("::::::: NORM POSI ", ItemDic.norm_posi_pool)
+	print(":::::::", id_pool)
+	
+	if id_pool.has(0):
+		add_type_0()
+	if id_pool.has(1):
+		add_type_1()
+	if id_pool.has(2):
+		add_type_2()
+	if id_pool.has(3):
+		add_type_3()
+	if id_pool.has(4):
+		add_type_4()
+	if id_pool.has(7):
+		add_type_7()
+	if id_pool.has(8):
+		add_type_8()
+	if id_pool.has(9):
+		add_type_9()
+	
+	
+	
+	
 var type_pool = []
 
 #BULL
@@ -13044,7 +13358,7 @@ func add_type_4():
 	ItemDic.rare_posi_pool += ["1104",]
 	ItemDic.legend_posi_pool += ["1105","1106"]
 	
-	ItemDic.norm_nega_pool += ["2102",]
+	ItemDic.norm_nega_pool += ["2102","2131"]
 	ItemDic.rare_nega_pool += ["2104","2105"]
 	ItemDic.legend_nega_pool += []
 	
@@ -13052,17 +13366,28 @@ func add_type_4():
 	if id_pool.has(9):
 		if ItemDic.rare_nega_pool.has("2103") == false:
 			ItemDic.rare_nega_pool += ["2103"]
-
+	
+	if id_pool.has(8):
+		if ItemDic.rare_nega_pool.has("2115") == false:
+			ItemDic.rare_nega_pool += ["2115"]
+			
 
 
 #GLITCH
 func add_type_7():
 	type_pool.erase("7")
-
+	
+	ItemDic.norm_posi_pool += ["1132"]
+	
+	ItemDic.norm_nega_pool += ["2018"]
+	
 	ItemDic.legend_posi_pool += ["1128","1129","1130"]
 	
 	ItemDic.legend_nega_pool += ["2128","2129","2130"]
-
+	
+	if id_pool.has(2):
+		if ItemDic.rare_nega_pool.has("2111") == false:
+			ItemDic.rare_nega_pool += ["2111"]
 
 
 #MONKEY
@@ -13073,12 +13398,12 @@ func add_type_8():
 	ItemDic.rare_posi_pool += ["1115","1116",]
 	ItemDic.legend_posi_pool += ["1117"]
 	
-	ItemDic.norm_nega_pool += ["2113",]
+	ItemDic.norm_nega_pool += ["2113","2132"]
 	ItemDic.rare_nega_pool += ["2114"]
 	ItemDic.legend_nega_pool += ["2116"]
 	
 	
-	if id_pool.has(9):
+	if id_pool.has(4):
 		if ItemDic.rare_nega_pool.has("2115") == false:
 			ItemDic.rare_nega_pool += ["2115"]
 
@@ -13099,5 +13424,12 @@ func add_type_9():
 	if id_pool.has(3):
 		if ItemDic.legend_nega_pool.has("2127") == false:
 			ItemDic.legend_nega_pool += ["2127"]
+	
+	if id_pool.has(4):
+		if ItemDic.rare_nega_pool.has("2103") == false:
+			ItemDic.rare_nega_pool += ["2103"]
+			
 
 
+var on_pill = false
+var pill_sell_price = 2

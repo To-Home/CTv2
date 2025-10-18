@@ -4,6 +4,9 @@ class_name SaveLoader
 #TUTORIAL
 @export var tutorial_enabled = false
 
+#ALT START
+@export var alt_start_current_step = 0
+
 #DIFFICULTY
 @export var difficulty = 0
 
@@ -297,6 +300,8 @@ class_name SaveLoader
 @export var shopindex4 : int
 @export var shopindex5 : int
 @export var shopindex6 : int
+@export var shoppillindex1 : int
+@export var shoppillindex2 : int
 @export var shopindexp1 : int
 @export var shopindexp2 : int
 @export var shopindexp3 : int
@@ -308,6 +313,13 @@ class_name SaveLoader
 @export var pool_index2 : String
 
 @export var reroll_cost : int
+@export var realshop_reroll_cost : int
+
+@export var pill1_already_selected : bool
+@export var pill2_already_selected : bool
+
+@export var perk1_already_selected : bool
+@export var perk2_already_selected : bool
 
 @export var card_already_selected : bool
 @export var event_already_selected : bool
@@ -323,7 +335,7 @@ class_name SaveLoader
 
 #TARGET
 @export var week_due_debt: int
-
+@export var week_debt_mult: float = 1.0
 #DECK
 @export var full_deck : Dictionary
 @export var current_remaining_deck : Dictionary
@@ -354,6 +366,7 @@ class_name SaveLoader
 @export var max_pill : int
 @export var perk_cd : int
 @export var next_perk_cd : int
+@export var pill_sell_price : int
 
 #STOCK CHOICE
 @export var div_min : int
@@ -395,7 +408,7 @@ class_name SaveLoader
 @export var card_removal_cost : int
 @export var card_upgrade_cost : int
 @export var perk_buy_cost : int
-
+@export var pill_buy_cost : int
 @export var min_cards_for_combo : int
 
 @export var skip_reward : int
@@ -415,6 +428,8 @@ class_name SaveLoader
 @export var seperator_days = []
 
 @export var id_pool : Array
+
+@export var type_pool : Array
 
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool

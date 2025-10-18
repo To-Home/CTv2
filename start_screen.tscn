@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://hwixvi6th34v" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -34,9 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://djuho05yopn7m" path="res://Graphics/UI/Buttons/qtogglebutton2.png" id="22_34ppg"]
 [ext_resource type="Script" path="res://label_resizer.gd" id="23_di2t0"]
 [ext_resource type="Texture2D" uid="uid://br5f77sjss17f" path="res://Graphics/UI/remakeskillicons/qmark.png" id="23_so4ug"]
+[ext_resource type="Texture2D" uid="uid://b0lg3i3o0lmxq" path="res://Graphics/UI/Buttons/checkmark.png" id="27_k26jl"]
 [ext_resource type="Texture2D" uid="uid://dcwm65l5ame6e" path="res://Graphics/UI/Buttons/translate_icon.png" id="28_28lki"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="29_2bdu5"]
-[ext_resource type="FontFile" uid="uid://8veiaxvq2xy8" path="res://fonts/LanaPixel.ttf" id="29_dcg0t"]
 [ext_resource type="Script" path="res://Translation.gd" id="31_3ka8i"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="34_jtrrp"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="36_u3gai"]
@@ -1410,7 +1410,7 @@ mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center]INTERN
+text = "[center]INSIDER
 "
 
 [node name="ConfirmNoDataTut" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
@@ -1484,6 +1484,7 @@ offset_left = 281.0
 offset_top = 69.0
 offset_right = 301.0
 offset_bottom = 89.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ity0h")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vomri")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jpxhn")
@@ -1591,22 +1592,22 @@ texture = ExtResource("39_xq1my")
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-offset_left = 142.0
+offset_left = 162.0
 offset_top = 93.0
-offset_right = 301.0
+offset_right = 274.0
 offset_bottom = 133.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center]NORMAL"
+text = "[center]NORMAL  "
 
 [node name="NextDifficulty" type="Button" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-offset_left = 143.0
+offset_left = 119.0
 offset_top = -1.0
-offset_right = 163.0
+offset_right = 139.0
 offset_bottom = 19.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_pwdlg")
@@ -1617,15 +1618,24 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_w5mmx")
 [node name="PrevDifficulty" type="Button" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-offset_left = -3.0
+offset_left = -27.0
 offset_top = -1.0
-offset_right = 17.0
+offset_right = -7.0
 offset_bottom = 19.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_3mjs3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nhp3e")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6tkpk")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xsgov")
+
+[node name="WinCheckmark" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
+self_modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_top = -1.0
+offset_right = 20.0
+offset_bottom = 19.0
+pivot_offset = Vector2(10, 10)
+texture = ExtResource("27_k26jl")
 
 [node name="ConfirmTooltip0" type="Control" parent="ConfirmScreen"]
 visible = false
@@ -2366,7 +2376,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.164706, 0.988235, 0.768627, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]Version Demo
+text = "[right]Version Playtest
 
  GAME BY NAIIVE
 INSIDER TRADING
@@ -2541,7 +2551,6 @@ layout_mode = 2
 auto_translate = false
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
-theme_override_fonts/font = ExtResource("29_dcg0t")
 text = "简体中文"
 
 [node name="ChnTraButton" type="Button" parent="TranslateMenu/GridContainer"]
@@ -2550,7 +2559,6 @@ layout_mode = 2
 auto_translate = false
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
-theme_override_fonts/font = ExtResource("29_dcg0t")
 text = "繁體中文"
 
 [node name="JapaneseButton" type="Button" parent="TranslateMenu/GridContainer"]
@@ -2559,7 +2567,6 @@ layout_mode = 2
 auto_translate = false
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
-theme_override_fonts/font = ExtResource("29_dcg0t")
 text = "日本語"
 
 [node name="CustomizeBars" type="Control" parent="TranslateMenu"]
@@ -2608,10 +2615,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 96012.0
-offset_top = 48075.0
-offset_right = 48274.0
-offset_bottom = 48367.0
+offset_left = 121564.0
+offset_top = 60851.0
+offset_right = 61050.0
+offset_bottom = 61143.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -2648,10 +2655,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 96012.0
-offset_top = 48073.0
-offset_right = 48274.0
-offset_bottom = 48365.0
+offset_left = 121564.0
+offset_top = 60849.0
+offset_right = 61050.0
+offset_bottom = 61141.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false

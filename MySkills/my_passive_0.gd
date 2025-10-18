@@ -215,7 +215,6 @@ func _on_mouse_exited():
 var mouse_inside = false
 
 
-@onready var popup = $Popup
 @onready var grey_block = $GreyBlock
 @onready var interact_button = $InteractButton
 @onready var info_button = $InteractButton/InfoButton

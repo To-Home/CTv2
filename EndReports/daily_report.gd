@@ -32,6 +32,10 @@ var mainscreen : main
 var totalt
 var base_daily = 3
 
+
+var cur_page = 1
+
+
 func _ready():
 	
 	interest.text = tr("INTEREST (MAX ") + str(mainscreen.max_token_interest) + "):"
@@ -53,10 +57,14 @@ func _ready():
 			else:
 				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKENS"
 				
+			overachieve_bonus_tag.text = tr("[right]+10 TOKENS")
+			
 		else:
 				overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS(+0%):")
 				overachieve_bonus_tag.text = tr("[right]+0 TOKEN")
-				
+		
+		overachieve_bonus.text = tr("WEEKLY BONUS:")
+			
 	var week = floori(mainscreen.today_rework_day/5)
 
 	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" GOLD")
@@ -91,9 +99,14 @@ func _ready():
 	
 	
 	
-	
+	#IF OVERACHIEVEMENT BONUS IS KEPT
 	totalt = fin_interest + snappedi(percent/10,1)
-	
+	#IF FLAT BONUS
+	if mainscreen.today_rework_day%5 != 0:
+		totalt = fin_interest
+	else:
+		totalt = fin_interest + 10
+		
 	total.text = "[right]+" + str(totalt) + tr(" TOKENS")
 
 
@@ -127,13 +140,29 @@ func _ready():
 	
 @onready var week_done_message = $Report/DayProgressUI/WeekDoneMessage
 
+signal inflation_notice_done
+
+
+func inflation_display():
 	
+	animation_player.play("inflation_notice")
+	await inflation_notice_done
+	
+	mainscreen.perk_buy_cost += 5
+	mainscreen.pill_buy_cost += 3
+	
+	cur_page = 2
+		
+	mainscreen.next_button.disabled = false
+	mainscreen.next_button_shine.visible = true
+		
+
 func aftermath():
 	#mainscreen.shop_loaded = true
 	
 	
 			
-	mainscreen.tokens += totalt + mainscreen.max_token_interest
+	mainscreen.tokens += totalt + mainscreen.base_token_reward
 	
 	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0:
 		mainscreen.today_rework_day += 1
@@ -220,7 +249,7 @@ func aftermath():
 	
 	if (mainscreen.today_rework_day - 1)%5 == 0:
 		if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
-			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)]
+			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
 		else:
 			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 	

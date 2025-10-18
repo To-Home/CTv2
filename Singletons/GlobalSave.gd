@@ -38,32 +38,77 @@ func update_win_rate():
 @export var char11_locked = true
 @export var char12_locked = true
 
+#PERK LOCKS
+@export var perk101_locked = false
+
+#CARD LOCKS
+@export var card501_locked = false
+
+#META LOCKS
+@export var meta1001_locked = true
+
 
 #ACHIEVEMENT ALERT QUEUED
+
+#ach queue dic 1~100 = char
+#ach queue dic 101~999 = item
+#ach queue dic 1000~2000 = META
+#ach queue dic 2000+ = difficulty
 
 @export var ach_queue_dic = {
 	
 	1 : {
 		"type" : "CHARACTER",
-		"name" : "INTERN",
+		"name" : "INSIDER",
 		#0 = false, 1 = true, 2 = already completed
 		"is_queued" : 2,
-		"id" : 1
+		"id" : 1,
+		"unlock_message": tr("[center]NEW CHARACTER 'INSIDER' HAS BEEN UNLOCKED!")
 	},
 	
 	2 : {
 		"type" : "CHARACTER",
 		"name" : "THE HAND",
 		"is_queued" : 0,
-		"id" : 2
+		"id" : 2,
+		"unlock_message": tr("[center]NEW CHARACTER 'THE HAND' HAS BEEN UNLOCKED!")
 	},
 	
 	3 : {
 		"type" : "CHARACTER",
 		"name" : "APE",
 		"is_queued" : 0,
-		"id" : 3
+		"id" : 3,
+		"unlock_message": tr("[center]NEW CHARACTER 'APE' HAS BEEN UNLOCKED!")
 	},
+	
+	
+	1001 : {
+		"type" : "META",
+		"name" : "HARD MODE",
+		"is_queued" : 0,
+		"id" : 1001,
+		"unlock_message": "[center]NEW DIFFICULTY UNLOCKED."
+	},
+	
+
+	
+	
+}
+
+
+var difficulty_status = {
+	
+	"0" : {
+		"lock_status": false,
+		"cleared_chars": []
+	},
+	
+	"1" : {
+		"lock_status": true,
+		"cleared_chars": []
+	},
+	
 }
 
 
