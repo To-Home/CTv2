@@ -48,7 +48,7 @@ var myindex :
 #COUNTER FOR HOW MANY SAME PERKS WE HAVE
 @onready var counter_text = $CounterText
 
-var perk_count : int = 0:
+var perk_count : int = 1:
 	set(value):
 		
 		perk_count = value
