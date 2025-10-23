@@ -1,0 +1,342 @@
+[gd_scene load_steps=28 format=3 uid="uid://dg2rw0gxpy1nu"]
+
+[ext_resource type="Script" path="res://etcContent/pill_0.gd" id="1_04pk1"]
+[ext_resource type="Texture2D" uid="uid://bu1arh6xqd0yw" path="res://Graphics/UI/consumable/empty1.png" id="2_jvull"]
+[ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="3_ep0kv"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="4_8g2hw"]
+[ext_resource type="AudioStream" uid="uid://b4wn0lgq663w" path="res://SFX/Pill Use High.wav" id="7_84ruv"]
+[ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="8_5e8eq"]
+[ext_resource type="AudioStream" uid="uid://b6x6n0mu3nhj0" path="res://SFX/Pill Discard.wav" id="8_r216y"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="9_24htg"]
+[ext_resource type="AudioStream" uid="uid://j05drji43v64" path="res://SFX/Click.wav" id="9_q2wug"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1gho"]
+texture = ExtResource("3_ep0kv")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d1oiw"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hduev"]
+texture = SubResource("CompressedTexture2D_d1oiw")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.713726, 0.27451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tgwy0"]
+load_path = "res://.godot/imported/panellikebutton2.png-97e56c9939255cf5b975e434042d164b.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j8hen"]
+texture = SubResource("CompressedTexture2D_tgwy0")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.0117647, 1, 0.396078, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3rj3"]
+load_path = "res://.godot/imported/panellikebutton3.png-25fc15e61e160eeb05189c63b0c38401.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8dp62"]
+texture = SubResource("CompressedTexture2D_e3rj3")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.517897, 0.1894, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nkexd"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5wmnm"]
+texture = SubResource("CompressedTexture2D_nkexd")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.784314, 0, 0.00392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y248j"]
+load_path = "res://.godot/imported/panellikebutton2.png-97e56c9939255cf5b975e434042d164b.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayib2"]
+texture = SubResource("CompressedTexture2D_y248j")
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+modulate_color = Color(1, 0.407843, 0.341176, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cy01g"]
+load_path = "res://.godot/imported/panellikebutton3.png-25fc15e61e160eeb05189c63b0c38401.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_viuaj"]
+texture = SubResource("CompressedTexture2D_cy01g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.572549, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y3vkl"]
+texture = ExtResource("8_5e8eq")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u3xaj"]
+texture = ExtResource("8_5e8eq")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="Animation" id="Animation_2u8vh"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_se3rj"]
+resource_name = "Shake"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PillImage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-15, -17), Vector2(-15, -5), Vector2(-15, -23), Vector2(-15, -14), Vector2(-15, -17)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i4834"]
+_data = {
+"RESET": SubResource("Animation_2u8vh"),
+"Shake": SubResource("Animation_se3rj")
+}
+
+[node name="pill0" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+auto_translate = false
+mouse_filter = 2
+script = ExtResource("1_04pk1")
+
+[node name="PillImage" type="TextureRect" parent="."]
+clip_children = 2
+layout_mode = 0
+offset_left = -15.0
+offset_top = -17.0
+offset_right = 25.0
+offset_bottom = 23.0
+scale = Vector2(0.8, 0.8)
+auto_translate = false
+texture = ExtResource("2_jvull")
+
+[node name="ImageClip" type="ColorRect" parent="PillImage"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+auto_translate = false
+mouse_filter = 2
+color = Color(0.466667, 0.466667, 0.466667, 0.321569)
+
+[node name="InteractButton" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0, 0, 0, 0.376471)
+z_index = 4
+layout_mode = 0
+offset_left = -62.0
+offset_top = 25.0
+offset_right = 63.0
+offset_bottom = 99.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_t1gho")
+
+[node name="UseButton" type="Button" parent="InteractButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 121.0
+offset_bottom = 35.0
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_8g2hw")
+theme_override_colors/font_color = Color(0.733333, 1, 0.764706, 0.772549)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_hduev")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j8hen")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8dp62")
+text = "USE"
+
+[node name="SellButton" type="Button" parent="InteractButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 39.0
+offset_right = 120.0
+offset_bottom = 71.0
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("4_8g2hw")
+theme_override_colors/font_color = Color(1, 0.823529, 0.792157, 0.760784)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_5wmnm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ayib2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_viuaj")
+text = "DISCARD"
+
+[node name="PillTooltip" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0, 0.309804, 0.00392157, 0.462745)
+z_index = 1
+layout_mode = 0
+offset_left = 36.0
+offset_top = -17.0
+offset_right = 315.0
+offset_bottom = 136.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_y3vkl")
+
+[node name="TooltipTitleHolder" type="Control" parent="PillTooltip"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+auto_translate = false
+
+[node name="NameTooltip" type="Panel" parent="PillTooltip/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 272.0
+offset_bottom = 42.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_u3xaj")
+
+[node name="PillDescTooltipFrame" type="Panel" parent="PillTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 271.0
+offset_bottom = 145.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_u3xaj")
+
+[node name="TextureRect" type="Panel" parent="PillTooltip/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 222.0
+offset_top = 11.0
+offset_right = 264.0
+offset_bottom = 37.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_u3xaj")
+
+[node name="TextureRect3" type="Panel" parent="PillTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 221.0
+offset_top = 54.0
+offset_right = 264.0
+offset_bottom = 80.0
+auto_translate = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_u3xaj")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="PillTooltip"]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 17.0
+offset_right = 433.0
+offset_bottom = 113.0
+auto_translate = false
+mouse_filter = 2
+theme = ExtResource("4_8g2hw")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_24htg")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="PillTooltip"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 59.0
+offset_right = 434.0
+offset_bottom = 155.0
+auto_translate = false
+mouse_filter = 2
+theme = ExtResource("4_8g2hw")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_24htg")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="PillTooltipName" type="RichTextLabel" parent="PillTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 219.0
+offset_bottom = 153.0
+auto_translate = false
+mouse_filter = 2
+theme = ExtResource("4_8g2hw")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_24htg")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]CAFFEINE"
+
+[node name="PillTooltipDesc" type="RichTextLabel" parent="PillTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 59.0
+offset_right = 213.0
+offset_bottom = 366.0
+auto_translate = false
+mouse_filter = 2
+theme = ExtResource("4_8g2hw")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_24htg")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "+1 [color=gold]TICK[/color]"
+
+[node name="AudioPillUse" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_84ruv")
+volume_db = 10.0
+bus = &"sfx"
+
+[node name="AudioPillDelete" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_r216y")
+volume_db = 10.0
+bus = &"sfx"
+
+[node name="AudioPillClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_q2wug")
+volume_db = 10.0
+bus = &"sfx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_i4834")
+}
+
+[connection signal="mouse_entered" from="PillImage" to="." method="_on_pill_image_mouse_entered"]
+[connection signal="mouse_exited" from="PillImage" to="." method="_on_pill_image_mouse_exited"]
+[connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
+[connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed"]

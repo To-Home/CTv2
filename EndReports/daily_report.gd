@@ -3,71 +3,337 @@ extends Control
 class_name dayend_report
 
 
+
 var mainscreen : main
 
 @onready var fail_audio = $FailAudio
 @onready var pass_sfx = $PassSFX
 
-@onready var day_tag = $Report/ReportTexts/DayText/DayTag
-@onready var today_target = $Report/ReportTexts/TodayTargetText/TodayTarget
-@onready var total_value = $Report/ReportTexts/TotalValueText/TotalValue
-@onready var bonus_tag = $Report/ReportTexts/BonusText/BonusTag
 
-func _ready():
-	day_tag.text = "[right]" + str(mainscreen.today_rework_day) + "/" + str(mainscreen.victory_day)
-	today_target.text = "[right]$" + str(mainscreen.format_number_big(mainscreen.week_due_debt))
-	total_value.text =  "[right]$" + str(mainscreen.format_number_big(mainscreen.total_value))
-	bonus_tag.text = "[right][color=green]+$" + str(mainscreen.format_number_big((mainscreen.selected_stock.amount_bought * mainscreen.selected_stock.dividend/100)+mainscreen.bonus))
-
-func add_bonus():
-	mainscreen.balance += mainscreen.bonus
-	mainscreen.balance += mainscreen.selected_stock.amount_bought * mainscreen.selected_stock.dividend/100
-	mainscreen.bonus = 0
-	total_value.text =  "[right]$" + str(mainscreen.format_number_big(mainscreen.total_value))
+@onready var base_reward_tag = $Report/ReportTexts/BaseReward/BaseRewardTag
+@onready var bonus_tag = $Report/ReportTexts/RemaingBonus/BonusTag
+@onready var total = $Report/ReportTexts/Total
+@onready var remaing_bonus = $Report/ReportTexts/RemaingBonus
+@onready var interest = $Report/ReportTexts/Interest
 
 
-func target_check():
-	if mainscreen.total_value >= mainscreen.week_due_debt:
-		target_passed()
-	else:
-		target_failed()
+@onready var day_text = $Report/DayProgressUI/DayText
+
+@onready var overachieve_bonus = $Report/DayProgressUI/OverachieveBonus
+@onready var overachieve_bonus_tag = $Report/DayProgressUI/OverachieveBonus/OverachieveBonusTag
 
 
-@onready var pass_fail = $Report/ReportTexts/PassFail
+@onready var interest_bonus = $Report/DayProgressUI/InterestBonus
+@onready var interest_tag = $Report/DayProgressUI/InterestBonus/InterestTag
+@onready var day_bonus_tag = $Report/DayProgressUI/DayText/DayBonusTag
+
 @onready var animation_player = $AnimationPlayer
 
-#@onready var today_target = $Report/ReportTexts/TodayTargetText/TodayTarget
-@onready var new_due_fee = $Report/ReportTexts/DueFee/NewDueFee
-@onready var due_fee = $Report/ReportTexts/DueFee
-
-func target_passed():
-	pass_sfx.play()
-	mainscreen.newday_animation.play("ScreenShake_Green")
-	#pass_audio.play()
-	
-	
-	if mainscreen.today_rework_day != mainscreen.victory_day:
-		new_due_fee.text = "[right]$" + mainscreen.format_number_big(mainscreen.week_due_debt * 1.5)
-		due_fee.text = "NEW TARGET:"
-	elif mainscreen.today_rework_day == mainscreen.victory_day:
-		due_fee.text = "[color=green]INVALID NEW TARGET:"
-		new_due_fee.text = "[right][color=green]FINAL TARGET COMPLETED"
-	await get_tree().create_timer(1.6).timeout
-	mainscreen.shop_loaded = true
-	mainscreen.week_due_debt *= 1.5
-	mainscreen.next_button.visible = true
-	if mainscreen.today_rework_day == mainscreen.victory_day:
-		mainscreen.victory("FINAL TARGET COMPLETED")
-	
+var totalt
+var base_daily = 3
 
 
-func target_failed():
-	fail_audio.play()
-	mainscreen.newday_animation.play("ScreenShake")
-	pass_fail.text = "[right][color=firebrick]TARGET UNMET"
-	mainscreen.next_button.disabled = true
+var cur_page = 1
+
+
+func _ready():
+	var ttttt = tr("INTEREST(MAX XXX):")
+	ttttt = ttttt.replace("XXX", str(mainscreen.max_token_interest))
+	
+	interest_bonus.text = ttttt
+	
+	interest.text = tr("INTEREST (MAX ") + str(mainscreen.max_token_interest) + "):"
+	var percent = 0 
+	if mainscreen.today_rework_day%5 != 0:
+		animation_player.play("ready5")
+	else:
+		animation_player.play("ready5_FRIDAY")
+		
+		
+		if mainscreen.balance - mainscreen.week_due_debt > 0:
+			percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			if percent >= 1000:
+				percent = 999
+				
+			overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS (+") + str(percent) + "%):"
+			if snappedi(percent/10,1) < 2:
+				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKEN"
+			else:
+				overachieve_bonus_tag.text = "[right]+" + str(snappedi(percent/10,1)) + " TOKENS"
+				
+			overachieve_bonus_tag.text = tr("[right]+10 TOKENS")
+			
+		else:
+				overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS(+0%):")
+				overachieve_bonus_tag.text = tr("[right]+0 TOKEN")
+		
+		overachieve_bonus.text = tr("WEEKLY BONUS:")
+			
+	var week = floori(mainscreen.today_rework_day/5)
+
+	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" GOLD")
+	day_bonus_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" TOKENS")
+	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
+	bonus = snapped(bonus, 1)
+	
+	var fin_bonus = floor(bonus/100)
+	var fin_interest = floor(mainscreen.tokens/5)
+	
+	if fin_bonus > 5:
+		fin_bonus = 5
+		
+	if fin_interest > mainscreen.max_token_interest:
+		fin_interest = mainscreen.max_token_interest
+	
+	if fin_bonus > 0:
+		mainscreen.target_beaten_100.emit()
+	
+	
+	
+	remaing_bonus.text = tr("OUTPERFORMED TARGET (+") + str(bonus) + "%)"
+	bonus_tag.text = "[right]+" + str(fin_bonus) + tr(" GOLD")
+	interest_tag.text =  "[right]+" + str(fin_interest) + tr(" TOKEN(S)")
+	
+	var tempte = tr("DAY XXX COMPLETE!")
+	tempte = tempte.replace("XXX", str(mainscreen.today_rework_day))
+	
+	day_text.text = tempte
+	
+	
+	
+	
+	
+	#IF OVERACHIEVEMENT BONUS IS KEPT
+	totalt = fin_interest + snappedi(percent/10,1)
+	#IF FLAT BONUS
+	if mainscreen.today_rework_day%5 != 0:
+		totalt = fin_interest
+	else:
+		totalt = fin_interest + 10
+		
+	total.text = "[right]+" + str(totalt) + tr(" TOKENS")
+
+
+#	if mainscreen.today_rework_day == 1:
+#		progress_bar.value = 0
+#	elif mainscreen.today_rework_day == 2:
+#		progress_bar.value = 1
+#	elif mainscreen.today_rework_day == 3:
+#		progress_bar.value = 2
+#	elif mainscreen.today_rework_day == 4:
+#		progress_bar.value = 3
+#	elif mainscreen.today_rework_day == 5:
+#		progress_bar.value = 0
+#	elif (mainscreen.today_rework_day-2)%4 == 0:
+#		progress_bar.value = 1
+#
+	if mainscreen.today_rework_day%5 == 0:
+		progress_bar.value = 4
+	elif (mainscreen.today_rework_day+1)%5 == 0:
+		progress_bar.value = 3
+	elif (mainscreen.today_rework_day+2)%5 == 0:
+		progress_bar.value = 2
+	elif (mainscreen.today_rework_day+3)%5 == 0:
+		progress_bar.value = 1
+	elif (mainscreen.today_rework_day+4)%5 == 0:
+		progress_bar.value = 0
+	
+	
+	GodotLogger.info("DAILY REPORT LOADED", self)
+	
+	
+@onready var week_done_message = $Report/DayProgressUI/WeekDoneMessage
+
+signal inflation_notice_done
+
+
+func inflation_display():
+	
+	animation_player.play("inflation_notice")
+	await inflation_notice_done
+	
+	mainscreen.perk_buy_cost += 5
+	mainscreen.pill_buy_cost += 3
+	
+	cur_page = 2
+		
+	mainscreen.next_button.disabled = false
+	mainscreen.next_button_shine.visible = true
+		
+
+func aftermath():
+	#mainscreen.shop_loaded = true
+	
+	
+			
+	mainscreen.tokens += totalt + mainscreen.base_token_reward
+	
+	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0:
+		mainscreen.today_rework_day += 1
+		mainscreen.alt_data += 0.1
+		
+		mainscreen.next_button_control.visible = true
+		
+		mainscreen.button_controls.visible = false
+		
+		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 15:
+			mainscreen.next_button.disabled = true
+			mainscreen.next_button_shine.visible = false
+			await get_tree().create_timer(0.5).timeout
+			
+			mainscreen.tuto_current_step += 1
+			mainscreen.tutorial.visible = true
+		
+		
+		
+		if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 29:
+			mainscreen.next_button.disabled = true
+			mainscreen.next_button_shine.visible = false
+			await get_tree().create_timer(0.5).timeout
+			
+			mainscreen.tuto_current_step += 1
+			mainscreen.tutorial.visible = true
+	
+	elif mainscreen.balance < 0 and mainscreen.total_assets < 0:
+		await get_tree().create_timer(0.1).timeout
+		week_done_message.text = tr("INSUFFICIENT BALANCE. LIQUIDATED.")
+		mainscreen.fin_score = mainscreen.balance
+		week_done_message.visible = true
+		audio.play()
+		await get_tree().create_timer(0.3).timeout
+		mainscreen.game_over(tr("LIQUIDATED ON DAY: ") + str(mainscreen.today_rework_day))
+
+	else:
+		#GAME OVER
+		if mainscreen.week_due_debt > mainscreen.balance:
+			await get_tree().create_timer(0.1).timeout
+			week_done_message.text = tr("FAILURE. TARGET UNMET.")
+			mainscreen.fin_score = mainscreen.balance
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.game_over(tr("FIRED ON DAY: ") + str(mainscreen.today_rework_day))
+		
+		#PASS
+		elif mainscreen.today_rework_day != mainscreen.victory_day: 
+			
+			await get_tree().create_timer(0.1).timeout
+			
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			
+			pass_sfx.play()
+			mainscreen.newday_animation.play("ScreenShake_Green")
+			mainscreen.balance = 1000
+			
+			mainscreen.today_rework_day += 1
+			mainscreen.alt_data += 0.1
+			mainscreen.next_button_control.visible = true
+			mainscreen.button_controls.visible = false
+			
+			
+			
+			
+		#VICTORY
+		else:
+			await get_tree().create_timer(0.1).timeout
+			week_done_message.text = tr("DEMO COMPLETE.")
+			week_done_message.visible = true
+			audio.play()
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.fin_score = mainscreen.balance
+			mainscreen.balance = 1000
+			mainscreen.victory(tr("END OF DEMO"))
+	
 	await get_tree().create_timer(0.1).timeout
-	animation_player.pause()
-	await get_tree().create_timer(0.8).timeout
-	mainscreen.game_over("UNMET TARGET")
 	
+	
+	
+	
+	if (mainscreen.today_rework_day - 1)%5 == 0:
+		if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
+			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+		else:
+			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
+	
+		
+	
+
+	
+@onready var progress_bar = $Report/DayProgressUI/Control/TextureProgressBar
+
+
+@onready var audio = $Audio
+
+func progressbar_tween():
+	var tween = self.create_tween()
+	var value = progress_bar.value
+	if progress_bar.value != 4:
+		tween.tween_property(progress_bar, "value", value+1, 0.25).from(value)
+	else:
+		tween.tween_property(progress_bar, "value", 0, 0.25).from(value)
+
+	
+	
+	
+
+@onready var day_1_target = $Report/DayProgressUI/Control/Control2/day1target
+@onready var day_2_target = $Report/DayProgressUI/Control/Control2/day2target
+@onready var day_3_target = $Report/DayProgressUI/Control/Control2/day3target
+@onready var day_4_target = $Report/DayProgressUI/Control/Control2/day4target
+@onready var day_5_target = $Report/DayProgressUI/Control/Control2/day5target
+
+#FRIDAY ON 4, 9, 14
+var debt_days : Dictionary = {
+	"0" : 1600,
+	"5" : 2600,
+	"10" : 4000,
+	"15" : 8000,
+	"20" : 20000,
+	"25" : 60000,
+	"30" : 200000,
+	"36" : 800000,
+	"41" : 5000000,
+	"46" : 50000000,
+	"51" : 100000000,
+	"56" : 8000,
+	"61" : 8000,
+	"66" : 8000,
+	"71" : 8000,
+	"76" : 8000,
+	"81" : 8000,
+	"86" : 8000,
+	"91" : 8000,
+	"96" : 8000,
+	"101" : 999999999,
+	"106" : 9999999999,
+}
+#var debt_days : Dictionary = {
+#	"0" : 1200,
+#	"5" : 1800,
+#	"10" : 2500,
+#	"15" : 4000,
+#	"20" : 10000,
+#	"25" : 50000,
+#	"30" : 120000,
+#	"36" : 300000,
+#	"41" : 1000000,
+#	"46" : 5000000,
+#	"51" : 10000000,
+#	"56" : 8000,
+#	"61" : 8000,
+#	"66" : 8000,
+#	"71" : 8000,
+#	"76" : 8000,
+#	"81" : 8000,
+#	"86" : 8000,
+#	"91" : 8000,
+#	"96" : 8000,
+#	"101" : 999999999,
+#	"106" : 9999999999,
+#}
+
+
+func _on_tree_exiting():
+	GodotLogger.info("DAILY REPORT EXITED ", self)

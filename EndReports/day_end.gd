@@ -1,6 +1,6 @@
 extends Control
 
-class_name dayend_report
+class_name dayend_report0
 
 var mainscreen : main
 
@@ -29,6 +29,7 @@ func _ready():
 	else:
 		pay_loan.visible = false
 		next_button.visible = true
+		
 		
 	current_balance.text = "[right]BALANCE: $" + str(mainscreen.format_number_big(mainscreen.balance))
 	due_amount.text = "[right]DUE THIS WEEK: $" + str(mainscreen.format_number_big(mainscreen.week_due_debt))

@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Chart Trader"
-run/main_scene="res://start_screen.tscn"
+config/name="Insider Trading"
+run/main_scene="res://top_manager.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="NaiiveGames/Chart Trading Simulator"
+config/custom_user_dir_name="NaiiveGames/Insider Trading/Demo"
 config/features=PackedStringArray("4.1", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
@@ -29,16 +29,27 @@ StockData="*res://Singletons/stock_data.gd"
 ItemDic="*res://items/ItemDic.gd"
 PassiveDic="*res://items/PassiveDic.gd"
 StockTraits="*res://items/StockTraitDic.gd"
+PerkDic="*res://items/PerkDic.gd"
+PillsDic="*res://items/PillsDic.gd"
+UpgradeDic="*res://items/UpgradeDic.gd"
+Events="*res://Singletons/events.gd"
+GodotLogger="*res://addons/logger/logger.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=3
+window/size/initial_position_type=3
 window/stretch/mode="canvas_items"
 
 [dotnet]
 
 project/assembly_name="Chart Trader"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/logger/plugin.cfg")
 
 [input]
 
@@ -62,12 +73,32 @@ REPLAY={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":82,"echo":false,"script":null)
 ]
 }
+k={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"echo":false,"script":null)
+]
+}
+scroll_up={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":4,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+scroll_down={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":16,"position":Vector2(299, 19),"global_position":Vector2(305, 82),"factor":1.0,"button_index":5,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://Translations/Translation.en.translation", "res://Translations/Translation.kr.translation", "res://Translations/en.po", "res://Translations/ko.po")
-locale/translations_pot_files=PackedStringArray("res://MainScreen.tscn")
+locale/translation_remaps={
+"res://fonts/Kubasta.ttf": PackedStringArray("res://fonts/BIOSfontII.ttf:ko")
+}
+locale/translations=PackedStringArray("res://Translations/ko.po", "res://Translations/zh_CN.po", "res://Translations/zh_TW.po", "res://Translations/ja.po")
+locale/translations_pot_files=PackedStringArray("res://MainScreen.tscn", "res://MainScreen.gd", "res://items/ItemDic.gd", "res://start_screen.tscn", "res://start_screen.gd", "res://Singletons/SaveNum.gd", "res://Tutorial.gd", "res://EndReports/daily_report.tscn", "res://EndReports/daily_report.gd", "res://EndReports/day_end_shop.gd", "res://EndReports/day_end_shop.tscn", "res://MySkills/my_passive_0.tscn", "res://MySkills/my_passive_0.gd", "res://MySkills/my_skill_0.tscn", "res://MySkills/my_skill_0.gd", "res://settings.tscn", "res://settings.gd", "res://deck_display.gd", "res://deck_display.tscn", "res://items/PassiveDic.gd", "res://history_box_0.tscn", "res://history_box_0.gd")
+locale/include_text_server_data=true
 locale/test="en"
+locale/locale_filter_mode=0
 
 [rendering]
 

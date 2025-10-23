@@ -1,19 +1,110 @@
-[gd_scene load_steps=22 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=36 format=3 uid="uid://ba7ochpm4eltk"]
 
-[ext_resource type="Texture2D" uid="uid://dp75d3458lru8" path="res://Graphics/UI/FRAMES/itemframe.png" id="1_024mq"]
+[ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
-[ext_resource type="Texture2D" uid="uid://bqomma07va3ce" path="res://Graphics/UI/Buttons/surrender_flag1.png" id="3_yfhwo"]
-[ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_ehf5i"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
+[ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
+[ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
+[ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
 [ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_ck00j"]
+[ext_resource type="AudioStream" uid="uid://d4nxwh5vb2k12" path="res://SFX/glass-shatter-3-100155.mp3" id="9_kphvh"]
 [ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_bhmly"]
 [ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
+[ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="13_wr82m"]
+[ext_resource type="FontFile" uid="uid://b32w2cn8ntth6" path="res://fonts/Kubasta.ttf" id="14_fklut"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="15_ek6lf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
-texture = ExtResource("1_024mq")
+texture = ExtResource("1_57aun")
+
+[sub_resource type="Shader" id="Shader_2cq3b"]
+code = "shader_type canvas_item;
+render_mode blend_premul_alpha;
+
+uniform float Line_Smoothness : hint_range(0, 0.1) = 0.045;
+uniform float Line_Width : hint_range(0, 0.2) = 0.09;
+uniform float Brightness = 3.0;
+uniform float Rotation_deg : hint_range(-90, 90) = 30;
+uniform float Distortion : hint_range(1, 2) = 1.8;
+uniform float Speed = 0.7;
+uniform float Position : hint_range(0, 1) = 0;
+uniform float Position_Min = 0.25;
+uniform float Position_Max = 0.5;
+uniform float Alpha : hint_range(0, 1) = 1;
+
+vec2 rotate_uv(vec2 uv, vec2 center, float rotation, bool use_degrees){
+		float _angle = rotation;
+		if(use_degrees){
+			_angle = rotation * (3.1415926/180.0);
+		}
+		mat2 _rotation = mat2(
+			vec2(cos(_angle), -sin(_angle)),
+			vec2(sin(_angle), cos(_angle))
+		);
+		vec2 _delta = uv - center;
+		_delta = _rotation * _delta;
+		return _delta + center;
+	}
+
+void fragment() {
+	
+	vec2 center_uv = UV - vec2(0.5, 0.5);
+	float gradient_to_edge = max(abs(center_uv.x), abs(center_uv.y));
+	gradient_to_edge = gradient_to_edge * Distortion;
+	gradient_to_edge = 1.0 - gradient_to_edge;
+	vec2 rotaded_uv = rotate_uv(UV, vec2(0.5, 0.5), Rotation_deg, true);
+	
+	float remapped_position;
+	{
+		float output_range = Position_Max - Position_Min;
+		remapped_position = Position_Min + output_range * Position;
+	}
+	
+	float remapped_time = fma(TIME, Speed, remapped_position);
+	remapped_time = fract(remapped_time);
+	{
+		float output_range = 2.0 - (-2.0);
+		remapped_time = -2.0 + output_range * remapped_time;
+	}
+	
+	vec2 offset_uv = vec2(rotaded_uv.xy) + vec2(remapped_time, 0.0);
+	float line = vec3(offset_uv, 0.0).x;
+	line = abs(line);
+	line = gradient_to_edge * line;
+	line = sqrt(line);
+	
+	float line_smoothness = clamp(Line_Smoothness, 0.001, 1.0);
+	float offset_plus = Line_Width + line_smoothness;
+	float offset_minus = Line_Width - line_smoothness;
+	
+	float remapped_line;
+	{
+		float input_range = offset_minus - offset_plus;
+		remapped_line = (line - offset_plus) / input_range;
+	}
+	remapped_line = remapped_line * Brightness;
+	remapped_line = min(remapped_line, Alpha);
+	COLOR.rgb = vec3(COLOR.xyz) * vec3(remapped_line);
+	COLOR.a = remapped_line;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dv4yn"]
+shader = SubResource("Shader_2cq3b")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.15
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 30.0
+shader_parameter/Distortion = 1.8
+shader_parameter/Speed = 0.7
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxsso"]
 bg_color = Color(0, 0, 0, 0.45098)
@@ -35,11 +126,47 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EffectUI:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectUI/EffectText:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectUI/GPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_xcj66"]
 resource_name = "bounce"
-length = 0.6
-step = 0.05
+length = 0.15
+step = 0.025
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -47,16 +174,95 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_effect"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectUI:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.523599, -0.261799, 0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectUI/EffectText:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EffectUI/GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_hnxwa"]
+resource_name = "inactive_bounce"
+length = 0.15
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
 _data = {
 "RESET": SubResource("Animation_mh30s"),
-"bounce": SubResource("Animation_xcj66")
+"bounce": SubResource("Animation_xcj66"),
+"inactive_bounce": SubResource("Animation_hnxwa")
 }
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uuloi"]
@@ -71,6 +277,41 @@ texture = ExtResource("10_bhmly")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ghb3f"]
 texture = ExtResource("11_dpnkk")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r06dk"]
+texture = ExtResource("13_wr82m")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdph4"]
+texture = ExtResource("13_wr82m")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="Gradient" id="Gradient_tnjnl"]
+offsets = PackedFloat32Array(0.524444, 1)
+colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ci0v8"]
+gradient = SubResource("Gradient_tnjnl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qjw4t"]
+particle_flag_disable_z = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 60.0
+angular_velocity_max = 100.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+angle_min = -30.0
+angle_max = 30.0
+scale_min = 40.0
+scale_max = 40.0
+color_ramp = SubResource("GradientTexture1D_ci0v8")
+
 [node name="MySkill0" type="Button"]
 custom_minimum_size = Vector2(80, 80)
 offset_right = 80.0
@@ -79,25 +320,69 @@ pivot_offset = Vector2(40, 40)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
 script = ExtResource("2_ks1l8")
+metadata/_edit_horizontal_guides_ = []
 
 [node name="SkillThumbnail" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 78.0
-offset_bottom = 78.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
 mouse_filter = 2
-texture = ExtResource("3_yfhwo")
+
+[node name="BrokenThumb" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("3_bs7tx")
+
+[node name="skillmodeThumb" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("4_3v77a")
+
+[node name="TagIcon0" type="TextureRect" parent="."]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+offset_left = 57.0
+offset_top = 7.0
+offset_right = 73.0
+offset_bottom = 23.0
+mouse_filter = 2
+texture = ExtResource("3_ct62i")
+
+[node name="TagIcons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 7.0
+offset_right = 73.0
+offset_bottom = 29.0
+mouse_filter = 2
+theme_override_constants/separation = -12
 
 [node name="SkillShine" type="ColorRect" parent="."]
+process_thread_group = 2
+process_thread_group_order = 0
+process_thread_messages = 0
 visible = false
-material = ExtResource("4_ehf5i")
+material = SubResource("ShaderMaterial_dv4yn")
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 78.0
 offset_bottom = 78.0
 mouse_filter = 2
+color = Color(0.741176, 1, 0.611765, 1)
 
 [node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine"]
 visible = false
@@ -113,6 +398,18 @@ bbcode_enabled = true
 text = "[center]8"
 
 [node name="NoSkillSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_58g8a")
+bus = &"sfx"
+
+[node name="blip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_yvvqa")
+bus = &"sfx"
+
+[node name="DeletedAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_kphvh")
+bus = &"sfx"
+
+[node name="CantMoveAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_58g8a")
 bus = &"sfx"
 
@@ -191,9 +488,522 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_lgmnb")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jv06q")
 text = "INFO"
 
+[node name="StackDisplay" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 59.0
+offset_right = 72.0
+offset_bottom = 99.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 0.541176, 0.470588, 1)
+theme_override_colors/font_outline_color = Color(0.388235, 0.00784314, 0.00784314, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/text_highlight_h_padding = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[right]0"
+
+[node name="LevelDisplay" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 48.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 1)
+theme_override_colors/font_outline_color = Color(0, 0.623529, 0.235294, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/normal_font = ExtResource("14_fklut")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "+"
+
+[node name="SkillTooltip" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+z_index = 1
+layout_mode = 0
+offset_top = -205.0
+offset_right = 330.0
+offset_bottom = -7.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_r06dk")
+
+[node name="TooltipTitleHolder" type="Control" parent="SkillTooltip"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 322.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect5" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.137255, 0, 0, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="UpgradeTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 92.0
+offset_right = 292.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 274.0
+offset_top = 11.0
+offset_right = 316.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect2" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.258824, 0.0509804, 0.0588235, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 223.0
+offset_top = 55.0
+offset_right = 285.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="UpTagFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.0980392, 0.168627, 0.0980392, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 99.0
+offset_right = 285.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect3" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 274.0
+offset_top = 100.0
+offset_right = 316.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="DescTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 95.0
+offset_right = 322.0
+offset_bottom = 134.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 17.0
+offset_right = 316.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]NAME
+"
+
+[node name="TooltipUpTag" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 208.0
+offset_top = 104.0
+offset_right = 416.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADES
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 227.0
+offset_top = 55.0
+offset_right = 435.0
+offset_bottom = 151.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=red]TICK ⧖"
+
+[node name="TooltipName" type="RichTextLabel" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 260.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]BUY"
+
+[node name="TooltipCost" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 61.0
+offset_right = 220.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "3 TICKS x [color=green](+5%)"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 105.0
+offset_right = 316.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]DESC"
+
+[node name="TooltipDesc" type="RichTextLabel" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 106.0
+offset_right = 260.0
+offset_bottom = 413.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "STOCK PRICE +10 "
+
+[node name="TooltipUp" type="RichTextLabel" parent="SkillTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 104.0
+offset_right = 191.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "UPGRADE X+1"
+
+[node name="Tag0" type="Panel" parent="SkillTooltip"]
+visible = false
+self_modulate = Color(0.0784314, 0.0784314, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 114.425)
+layout_mode = 2
+offset_left = 308.0
+offset_top = 84.0
+offset_right = 568.0
+offset_bottom = 198.425
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="Tag0Title" type="RichTextLabel" parent="SkillTooltip/Tag0"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 249.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]PANIC"
+
+[node name="Tag0Desc" type="RichTextLabel" parent="SkillTooltip/Tag0"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 38.0
+offset_right = 250.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "MULTIPLY PRICE CHANGE BY 2. 
+
+ADD A SINGLEUSE PANIC CARD TO DECK."
+
+[node name="TagDescContainer" type="VBoxContainer" parent="SkillTooltip"]
+layout_mode = 0
+offset_left = 308.0
+offset_top = -802.0
+offset_right = 568.0
+offset_bottom = 198.0
+pivot_offset = Vector2(0, 1000)
+alignment = 2
+
+[node name="Type" type="Control" parent="SkillTooltip"]
+anchors_preset = 0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 84.0
+
+[node name="TypePanel" type="Panel" parent="SkillTooltip/Type"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 322.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TextureRect" type="Panel" parent="SkillTooltip/Type"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 274.0
+offset_top = 11.0
+offset_right = 316.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
+
+[node name="TypeTag" type="RichTextLabel" parent="SkillTooltip/Type"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 16.0
+offset_right = 323.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]TYPE
+"
+
+[node name="TypeDesc1" type="RichTextLabel" parent="SkillTooltip/Type"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 260.0
+offset_bottom = 324.0
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "BULL"
+
+[node name="DragCheckTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ModifyCostTooltip" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 7.0
+offset_right = 133.0
+offset_bottom = 47.0
+
+[node name="ModifyTooltipFrame" parent="ModifyCostTooltip" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.247059, 0.247059, 0.65098)
+layout_mode = 0
+offset_bottom = 72.0
+
+[node name="Control2" type="Control" parent="ModifyCostTooltip/ModifyTooltipFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/ModifyTooltipFrame/Control2" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.313726, 0.00392157, 0.0156863, 1)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 28.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/ModifyTooltipFrame/Control2/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 4.0
+offset_right = 169.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/ModifyTooltipFrame/Control2/PriceVarFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.317647, 0.317647, 1)
+layout_mode = 0
+offset_right = 116.0
+offset_bottom = 20.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/ModifyTooltipFrame"]
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 38.0
+offset_right = 45.0
+offset_bottom = 78.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/ModifyTooltipFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.45098, 0.0117647, 0.0117647, 1)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 28.0
+
+[node name="Control" type="Control" parent="ModifyCostTooltip/ModifyTooltipFrame/Control/PriceVarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 186.0
+offset_top = 4.0
+offset_right = 226.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ModifyCostTooltip/ModifyTooltipFrame/Control/PriceVarFrame/Control" instance=ExtResource("15_ek6lf")]
+self_modulate = Color(0.54902, 0.317647, 0.317647, 1)
+layout_mode = 0
+offset_right = 59.0
+offset_bottom = 20.0
+
+[node name="ModifyTypeText" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 177.0
+offset_bottom = 38.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.878431, 0.137255, 0.152941, 0.827451)
+text = "MOVE"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 11.0
+offset_right = 250.0
+offset_bottom = 39.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.996078, 0.694118, 0.658824, 0.827451)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]ACTION TYPE"
+
+[node name="ModifyCostText" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 43.0
+offset_right = 177.0
+offset_bottom = 71.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.992157, 0.282353, 0.231373, 0.827451)
+text = "6 TOKENS"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ModifyCostTooltip"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 44.0
+offset_right = 250.0
+offset_bottom = 72.0
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(0.805985, 0.560019, 0.555924, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]COST"
+
+[node name="EffectUI" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="EffectUI"]
+visible = false
+modulate = Color(0, 0, 0, 0.52549)
+anchors_preset = 0
+offset_left = -33.0
+offset_top = -73.0
+offset_right = 7.0
+offset_bottom = -33.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="EffectUI/Control" instance=ExtResource("15_ek6lf")]
+layout_mode = 0
+offset_right = 67.0
+offset_bottom = 30.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="EffectUI"]
+position = Vector2(0, -57)
+emitting = false
+amount = 2
+process_material = SubResource("ParticleProcessMaterial_qjw4t")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+
+[node name="EffectText" type="RichTextLabel" parent="EffectUI"]
+layout_mode = 0
+offset_left = -75.0
+offset_top = -74.0
+offset_right = 75.0
+offset_bottom = -14.0
+pivot_offset = Vector2(75, 30)
+mouse_filter = 2
+theme = ExtResource("4_x0ydq")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.847059)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center][color=green]+5%"
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="visibility_changed" from="SkillShine" to="." method="_on_skill_shine_visibility_changed"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
 [connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="pressed" from="InteractButton/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="timeout" from="DragCheckTimer" to="." method="_on_drag_check_timer_timeout"]

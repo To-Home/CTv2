@@ -1,0 +1,362 @@
+[gd_scene load_steps=24 format=3 uid="uid://cv03gn73vnb12"]
+
+[ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_bf31n"]
+[ext_resource type="Texture2D" uid="uid://febf601cs5fl" path="res://Graphics/UI/advisors/empty.png" id="2_l7noh"]
+[ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="3_350sp"]
+[ext_resource type="Theme" uid="uid://c5yrf2ydywhwo" path="res://UIScripts/BasicUiTheme.tres" id="4_1hndi"]
+[ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="5_x8di3"]
+[ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="6_t72wv"]
+[ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="7_dp52s"]
+[ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="8_df64i"]
+[ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="9_do4bq"]
+[ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="10_ewii8"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="11_7jlmd"]
+[ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="12_lx720"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
+texture = ExtResource("1_bf31n")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxsso"]
+bg_color = Color(0, 0, 0, 0.45098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es6fd"]
+bg_color = Color(0, 0, 0, 0.694118)
+
+[sub_resource type="Animation" id="Animation_mh30s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xcj66"]
+resource_name = "bounce"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
+_data = {
+"RESET": SubResource("Animation_mh30s"),
+"bounce": SubResource("Animation_xcj66")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58yd7"]
+texture = ExtResource("7_dp52s")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tifon"]
+texture = ExtResource("8_df64i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r5ugx"]
+texture = ExtResource("9_do4bq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_63inf"]
+texture = ExtResource("10_ewii8")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4sbg"]
+texture = ExtResource("10_ewii8")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[node name="MyPassive0" type="Button"]
+custom_minimum_size = Vector2(80, 80)
+offset_right = 80.0
+offset_bottom = 80.0
+pivot_offset = Vector2(40, 40)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
+
+[node name="SkillThumbnail" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 73.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = ExtResource("2_l7noh")
+
+[node name="TextureRect" type="TextureRect" parent="SkillThumbnail"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="SkillShine" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("3_350sp")
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.0117647, 1, 0.396078, 1)
+
+[node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine"]
+visible = false
+layout_mode = 0
+offset_left = 19.0
+offset_top = 27.0
+offset_right = 59.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+bbcode_enabled = true
+text = "[center]8"
+
+[node name="NoSkillSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_x8di3")
+bus = &"sfx"
+
+[node name="CooldownProgressBar" type="ProgressBar" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qxsso")
+theme_override_styles/fill = SubResource("StyleBoxFlat_es6fd")
+max_value = 11.0
+step = 0.1
+value = 1.0
+fill_mode = 3
+show_percentage = false
+
+[node name="CooldownDisplay" type="RichTextLabel" parent="CooldownProgressBar"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 27.0
+offset_right = 59.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+bbcode_enabled = true
+text = "[center]8"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_frreb")
+}
+
+[node name="GreyBlock" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 81.0
+offset_bottom = 81.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.247059)
+
+[node name="InteractButton" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -31.0
+offset_top = -115.0
+offset_right = 113.0
+offset_bottom = -9.0
+texture = ExtResource("6_t72wv")
+
+[node name="SellButton" type="Button" parent="InteractButton"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 60.0
+offset_right = 131.0
+offset_bottom = 92.0
+theme = ExtResource("4_1hndi")
+theme_override_styles/normal = SubResource("StyleBoxTexture_58yd7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tifon")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_r5ugx")
+text = "FIRE"
+
+[node name="PassiveTooltip" type="Panel" parent="."]
+self_modulate = Color(0.384314, 0.180392, 0.121569, 0.694118)
+z_index = 1
+layout_mode = 0
+offset_left = -117.0
+offset_top = -202.0
+offset_right = 183.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_63inf")
+
+[node name="TooltipTitleHolder" type="Control" parent="PassiveTooltip"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect5" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.207843, 0.176471, 0.0588235, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 47.0
+offset_right = 292.0
+offset_bottom = 85.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="DescTooltipFrame" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 105.0
+offset_right = 220.0
+offset_bottom = 187.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 231.0
+offset_top = 11.0
+offset_right = 285.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect2" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.140995, 0.117569, 0.0303549, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 223.0
+offset_top = 53.0
+offset_right = 285.0
+offset_bottom = 79.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect3" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 242.0
+offset_top = 110.0
+offset_right = 285.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 17.0
+offset_right = 442.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "INFO I
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 115.0
+offset_right = 454.0
+offset_bottom = 211.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 59.0
+offset_right = 435.0
+offset_bottom = 155.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "INFO II"
+
+[node name="TooltipName" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]MINOR GAIN"
+
+[node name="TooltipName2" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 57.0
+offset_right = 221.0
+offset_bottom = 196.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]+(5 - 10)%"
+
+[node name="TooltipDesc" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 115.0
+offset_right = 221.0
+offset_bottom = 424.0
+mouse_filter = 2
+theme = ExtResource("4_1hndi")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("11_7jlmd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "X2 LEVERAGE ON SELL."
+
+[node name="traitsfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_lx720")
+volume_db = -4.0
+
+[connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed" flags=18]

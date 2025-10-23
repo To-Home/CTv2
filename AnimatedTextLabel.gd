@@ -3,3 +3,7 @@ extends RichTextLabel
 
 func shake():
 	animation_player.play("shake_vertical")
+
+
+func shake_hori():
+	animation_player.play("shake_horizontal")

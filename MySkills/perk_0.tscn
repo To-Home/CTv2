@@ -1,0 +1,209 @@
+[gd_scene load_steps=16 format=3 uid="uid://dm6b74uiolqoe"]
+
+[ext_resource type="Texture2D" uid="uid://gyufsj666l63" path="res://Graphics/UI/Buttons/togglebutton1.png" id="1_ggcwx"]
+[ext_resource type="Texture2D" uid="uid://di3v70ro80aly" path="res://Graphics/UI/Buttons/togglebutton2.png" id="2_cl856"]
+[ext_resource type="Texture2D" uid="uid://dvkh55btx86rd" path="res://Graphics/UI/Buttons/togglebutton3.png" id="3_hojob"]
+[ext_resource type="Script" path="res://MySkills/perk_0.gd" id="4_fn4fa"]
+[ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_56ax1"]
+[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="6_d1lrc"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="7_lmxml"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c4nb1"]
+texture = ExtResource("1_ggcwx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y3e7h"]
+texture = ExtResource("2_cl856")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_walsm"]
+texture = ExtResource("3_hojob")
+
+[sub_resource type="Animation" id="Animation_ytj5k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dnjp0"]
+resource_name = "wiggle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 6), Vector2(0, -4), Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ajws"]
+_data = {
+"RESET": SubResource("Animation_ytj5k"),
+"wiggle": SubResource("Animation_dnjp0")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xbavl"]
+texture = ExtResource("5_56ax1")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nlq8y"]
+texture = ExtResource("5_56ax1")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[node name="perk_0" type="Button"]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_c4nb1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y3e7h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_walsm")
+script = ExtResource("4_fn4fa")
+
+[node name="PerkThumbnail" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 25.0
+offset_bottom = 25.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_4ajws")
+}
+
+[node name="PerkTooltip" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0.843137, 0.0196078, 0.0196078, 0.462745)
+z_index = 1
+layout_mode = 0
+offset_left = -233.0
+offset_top = -1.0
+offset_right = -7.0
+offset_bottom = 152.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xbavl")
+
+[node name="TooltipTitleHolder" type="Control" parent="PerkTooltip"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="PerkTooltip/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nlq8y")
+
+[node name="PerkDescTooltipFrame" type="Panel" parent="PerkTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 220.0
+offset_bottom = 145.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nlq8y")
+
+[node name="TextureRect" type="Panel" parent="PerkTooltip/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 174.0
+offset_top = 11.0
+offset_right = 216.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nlq8y")
+
+[node name="TextureRect3" type="Panel" parent="PerkTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 173.0
+offset_top = 54.0
+offset_right = 216.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nlq8y")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="PerkTooltip"]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 17.0
+offset_right = 385.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("6_d1lrc")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("7_lmxml")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="PerkTooltip"]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 59.0
+offset_right = 385.0
+offset_bottom = 155.0
+mouse_filter = 2
+theme = ExtResource("6_d1lrc")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("7_lmxml")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="PerkTooltipName" type="RichTextLabel" parent="PerkTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("6_d1lrc")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("7_lmxml")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]CRISIS"
+
+[node name="PerkTooltipDesc" type="RichTextLabel" parent="PerkTooltip"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 171.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme = ExtResource("6_d1lrc")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("7_lmxml")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "+5 [color=gold]TICKS⧗[/color]
+
+DELETE [color=gold]FIRST CARD[/color] PLAYED EVERY DAY."
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

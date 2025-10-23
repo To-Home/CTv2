@@ -6,7 +6,7 @@
 shader = ExtResource("1_qrsbr")
 shader_parameter/polar_coordinates = false
 shader_parameter/polar_center = Vector2(0.5, 0.5)
-shader_parameter/polar_zoom = -2.4
+shader_parameter/polar_zoom = 3.335
 shader_parameter/polar_repeat = 1.0
 shader_parameter/spin_rotation = 1.44
 shader_parameter/spin_speed = 10.0

@@ -1,6 +1,16 @@
 extends Resource
 class_name SaveLoader
 
+#TUTORIAL
+@export var tutorial_enabled = false
+
+#ALT START
+@export var alt_start_current_step = 0
+
+#DIFFICULTY
+@export var difficulty = 0
+
+
 #BALANCE RELATED
 @export var balance: float
 
@@ -59,6 +69,12 @@ class_name SaveLoader
 @export var today_minute : int
 @export var day_end_hour : int
 
+@export var start_tick : int
+@export var remaining_tick : float
+@export var temp_tick : int
+
+@export var total_play_time : float
+
 #INFLATION RELATED
 @export var age_effects_updated : bool
 @export var inflation = 0
@@ -69,6 +85,7 @@ class_name SaveLoader
 #STOCK RELATED
 @export var stock_data : Dictionary
 @export var stocktooltip_dic : Dictionary
+@export var alt_data : float
 
 #EVENTS RELATED
 @export var events_data : Dictionary
@@ -77,7 +94,7 @@ class_name SaveLoader
 
 #SHOP RELATED
 @export var bought_array: Array[int]
-@export var has_won : bool
+
 
 #STATS RELATED
 
@@ -255,23 +272,82 @@ class_name SaveLoader
 @export var charge_lv_max = 100000
 
 
+
+#ROUND STAT
+
+@export var game_just_started = true
+@export var bought_amount : float
+@export var base_remaining_sells : int
+@export var base_remaining_discards : int
+@export var start_balance : int
+@export var total_assets : float
+@export var gain_percent : float
+@export var remaining_sells : int
+@export var remaining_discards : int
+@export var phase_is_buy : bool
+@export var remaining_rare_reroll : int
+@export var base_max_card_count : int
+@export var max_card_count : int
+@export var card_modif_mult : float
+@export var card_modif_add : float
+
 #DAY END SHOP
 @export var shop_loaded: bool
+@export var already_upgraded : bool
 @export var shopindex1 : int
 @export var shopindex2 : int
 @export var shopindex3 : int
 @export var shopindex4 : int
 @export var shopindex5 : int
 @export var shopindex6 : int
+@export var shoppillindex1 : int
+@export var shoppillindex2 : int
+@export var shopindexp1 : int
+@export var shopindexp2 : int
+@export var shopindexp3 : int
+@export var shopindexevent : int
+@export var shopindup1 : int
+@export var shopindup2 : int
+@export var shopindup3 : int
+@export var pool_index1 : String
+@export var pool_index2 : String
+
+@export var reroll_cost : int
+@export var realshop_reroll_cost : int
+
+@export var pill1_already_selected : bool
+@export var pill2_already_selected : bool
+
+@export var perk1_already_selected : bool
+@export var perk2_already_selected : bool
+
+@export var card_already_selected : bool
+@export var event_already_selected : bool
+@export var pool_already_sel : bool
+@export var shop_path_selected : bool
+@export var card_path_selected : bool
+@export var passive_screen_open : bool
+
+@export var select_upgrade_card_dictkey : String
+@export var select_upgrade_myindex : int
+@export var card_already_upgraded : bool
+
 
 #TARGET
 @export var week_due_debt: int
+@export var week_debt_mult: float = 1.0
+#DECK
+@export var full_deck : Dictionary
+@export var current_remaining_deck : Dictionary
+@export var current_trash_deck : Dictionary
+@export var current_hand : Dictionary
 
 #ACTIVE SKILLS
 @export var character_skill_id : int
 
 @export var all_skill_buttons : Array[MySkillButton]
 @export var all_skill_indexes : Array
+@export var all_skill_dickeys : Array
 @export var skill_slot : int
 @export var active_skills_data : Dictionary
 
@@ -280,6 +356,17 @@ class_name SaveLoader
 @export var all_passive_indexes : Array
 @export var passive_slot : int
 @export var passive_data : Dictionary
+@export var prev_event_index : Array
+
+#PERK AND PILL
+
+@export var all_perk_indexes : Array
+@export var max_perk : int
+@export var all_pill_indexes : Array
+@export var max_pill : int
+@export var perk_cd : int
+@export var next_perk_cd : int
+@export var pill_sell_price : int
 
 #STOCK CHOICE
 @export var div_min : int
@@ -289,10 +376,64 @@ class_name SaveLoader
 @export var color3 : String
 @export var stock_choice_dic : Dictionary
 
+
+#TYPE VARS
+@export var monkey_add: float
+@export var monkey_mult: float
+
+
 #ETC
 @export var bonus: int
+@export var lev_stack : float
+@export var share_stack : int
+@export var asset_modifier : int
 
-#TUTORIAL
+@export var tokens: int
+@export var base_token_reward : int
+@export var base_lev_stack : float
+@export var base_share_stack : int
+@export var day_start_grand_total : float
+@export var last_used_skill : int
+@export var start_reroll_cost : int
+@export var rare_reroll_cost : int
 
-@export var buy_sell_tutorial_done = false
-@export var tips_seen = false
+@export var rare_shop_chance : int
+@export var base_hand_modify_cost : int
+@export var hand_modify_cost : int
+
+@export var negative_buy_limit : int
+@export var short_sell_is : int
+@export var short_sell_lev: float
+
+@export var card_removal_cost : int
+@export var card_upgrade_cost : int
+@export var perk_buy_cost : int
+@export var pill_buy_cost : int
+@export var min_cards_for_combo : int
+
+@export var skip_reward : int
+@export var trade_reward : int
+
+@export var base_skill_repeat_count : int
+
+@export var sell_enabled : int
+
+@export var opening_price : float
+@export var week_start_price : float
+@export var shorts_spawned_count : int
+
+@export var add_count : int
+
+
+@export var seperator_days = []
+
+@export var id_pool : Array
+
+@export var type_pool : Array
+
+### ARCHIVE RELATED
+@export var game_over_triggered : bool
+@export var has_won : bool
+@export var is_archived : bool
+@export var archive_id : int
+@export var cur_version : String

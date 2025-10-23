@@ -1,18 +1,43 @@
-[gd_scene load_steps=20 format=3 uid="uid://bt82hyx2pqgek"]
+[gd_scene load_steps=36 format=3 uid="uid://bt82hyx2pqgek"]
 
-[ext_resource type="Texture2D" uid="uid://dp75d3458lru8" path="res://Graphics/UI/FRAMES/itemframe.png" id="1_uxmy8"]
+[ext_resource type="Texture2D" uid="uid://bg6d5kppl81a5" path="res://Graphics/UI/remakeperkicons/perkbutton1.png" id="1_aa580"]
 [ext_resource type="Script" path="res://MySkills/my_passive_0.gd" id="2_fw42l"]
-[ext_resource type="Texture2D" uid="uid://bqomma07va3ce" path="res://Graphics/UI/Buttons/surrender_flag1.png" id="3_571el"]
+[ext_resource type="Texture2D" uid="uid://deop73wqqwiql" path="res://Graphics/UI/remakeperkicons/perkbutton2.png" id="2_x0m02"]
+[ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="3_uis4f"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
-[ext_resource type="Theme" uid="uid://6nrakxvjqsqb" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]
 [ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_w20is"]
 [ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_d8l43"]
+[ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="11_vy117"]
+[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="12_71pna"]
+[ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="13_fyhut"]
+[ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="16_4swq6"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
-texture = ExtResource("1_uxmy8")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwk0w"]
+texture = ExtResource("1_aa580")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hx72w"]
+texture = ExtResource("2_x0m02")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yau83"]
+texture = ExtResource("3_uis4f")
+
+[sub_resource type="Curve" id="Curve_m552o"]
+_data = [Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_8ricv"]
+colors = PackedColorArray(1, 0.643137, 0.396078, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_h4mnf"]
+min_value = -1.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -0.768421), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxsso"]
 bg_color = Color(0, 0, 0, 0.45098)
@@ -34,10 +59,34 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D2:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_xcj66"]
 resource_name = "bounce"
-length = 0.6
+length = 0.3
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -50,6 +99,30 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D2:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.8, 1.8), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
@@ -67,23 +140,93 @@ texture = ExtResource("9_w20is")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r5ugx"]
 texture = ExtResource("10_d8l43")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_63inf"]
+texture = ExtResource("11_vy117")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g4sbg"]
+texture = ExtResource("11_vy117")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="Gradient" id="Gradient_wka6q"]
+offsets = PackedFloat32Array(0.524444, 1)
+colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lc0fh"]
+gradient = SubResource("Gradient_wka6q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ncryk"]
+particle_flag_disable_z = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 60.0
+angular_velocity_max = 100.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+angle_min = -30.0
+angle_max = 30.0
+scale_min = 40.0
+scale_max = 40.0
+color_ramp = SubResource("GradientTexture1D_lc0fh")
+
 [node name="MyPassive0" type="Button"]
-custom_minimum_size = Vector2(80, 80)
-offset_right = 80.0
-offset_bottom = 80.0
-pivot_offset = Vector2(40, 40)
+self_modulate = Color(0.517647, 0.0901961, 0, 0)
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+pivot_offset = Vector2(15, 15)
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_kwk0w")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hx72w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yau83")
 script = ExtResource("2_fw42l")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+z_as_relative = false
+position = Vector2(15, 15)
+emitting = false
+amount = 5
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_m552o")
+color = Color(1, 0.831373, 0.396078, 1)
+color_ramp = SubResource("Gradient_8ricv")
+hue_variation_min = -0.5
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_h4mnf")
 
 [node name="SkillThumbnail" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
-offset_right = 78.0
-offset_bottom = 78.0
+offset_right = 66.0
+offset_bottom = 66.0
+scale = Vector2(0.4, 0.4)
 mouse_filter = 2
-texture = ExtResource("3_571el")
+texture = ExtResource("5_7rcdv")
+
+[node name="TextureRect" type="TextureRect" parent="SkillThumbnail"]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
 
 [node name="SkillShine" type="ColorRect" parent="."]
 visible = false
@@ -94,6 +237,7 @@ offset_top = 2.0
 offset_right = 78.0
 offset_bottom = 78.0
 mouse_filter = 2
+color = Color(0.0117647, 1, 0.396078, 1)
 
 [node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine"]
 visible = false
@@ -149,8 +293,8 @@ libraries = {
 
 [node name="GreyBlock" type="ColorRect" parent="."]
 layout_mode = 0
-offset_right = 81.0
-offset_bottom = 81.0
+offset_right = 30.0
+offset_bottom = 30.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.247059)
 
@@ -163,7 +307,7 @@ offset_right = 113.0
 offset_bottom = -9.0
 texture = ExtResource("7_fm42t")
 
-[node name="InfoButton" type="Button" parent="InteractButton"]
+[node name="SellButton" type="Button" parent="InteractButton"]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 60.0
@@ -173,9 +317,263 @@ theme = ExtResource("5_ktc4x")
 theme_override_styles/normal = SubResource("StyleBoxTexture_58yd7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_tifon")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_r5ugx")
-text = "INFO"
+text = "FIRE"
+
+[node name="PassiveTooltip" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0.384314, 0.180392, 0.121569, 0.694118)
+top_level = true
+z_index = 1
+layout_mode = 0
+offset_left = -136.0
+offset_top = -202.0
+offset_right = 164.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_63inf")
+
+[node name="TooltipTitleHolder" type="Control" parent="PassiveTooltip"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameTooltip" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0, 0.0901961, 0.0784314, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 220.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect5" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.207843, 0.176471, 0.0588235, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 47.0
+offset_right = 220.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="DescTooltipFrame" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
+custom_minimum_size = Vector2(285, 20)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 49.0
+offset_right = 292.0
+offset_bottom = 131.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.036, 0.168, 0.18, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 243.0
+offset_top = 11.0
+offset_right = 285.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect2" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+visible = false
+modulate = Color(0.140995, 0.117569, 0.0303549, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 55.0
+offset_right = 285.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TextureRect3" type="Panel" parent="PassiveTooltip/TooltipTitleHolder"]
+modulate = Color(0.12549, 0.14902, 0.156863, 1)
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 0
+offset_left = 242.0
+offset_top = 54.0
+offset_right = 285.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
+
+[node name="TooltipNameTag" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 17.0
+offset_right = 283.0
+offset_bottom = 113.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "NAME
+"
+
+[node name="TooltipDescTag" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 59.0
+offset_right = 283.0
+offset_bottom = 155.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DESC
+"
+
+[node name="TooltipCostTag" type="RichTextLabel" parent="PassiveTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 237.0
+offset_top = 61.0
+offset_right = 445.0
+offset_bottom = 157.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_71pna")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TRAIT"
+
+[node name="TooltipName" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 221.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_71pna")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[left][color=white][b]RISK TAKER"
+
+[node name="TooltipTrait" type="RichTextLabel" parent="PassiveTooltip"]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 58.0
+offset_right = 221.0
+offset_bottom = 197.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_71pna")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=darkgoldenrod]NONE[/color]
+EARNED IN 3 DAY(S)"
+
+[node name="TooltipDesc" type="RichTextLabel" parent="PassiveTooltip"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 59.0
+offset_right = 221.0
+offset_bottom = 368.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+
+[node name="traitsfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_fyhut")
+volume_db = -4.0
+bus = &"sfx"
+
+[node name="EffectUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="EffectUI"]
+visible = false
+layout_mode = 0
+offset_left = -141.0
+offset_top = -80.0
+offset_right = 91.0
+offset_bottom = -40.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.258824)
+
+[node name="Control" type="Control" parent="EffectUI"]
+visible = false
+modulate = Color(0, 0, 0, 0.52549)
+anchors_preset = 0
+offset_left = -33.0
+offset_top = -73.0
+offset_right = 7.0
+offset_bottom = -33.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="EffectUI/Control" instance=ExtResource("16_4swq6")]
+layout_mode = 0
+offset_right = 67.0
+offset_bottom = 30.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="EffectUI"]
+position = Vector2(-25, -47)
+emitting = false
+amount = 2
+process_material = SubResource("ParticleProcessMaterial_ncryk")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+
+[node name="EffectText" type="RichTextLabel" parent="EffectUI"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+offset_left = -142.0
+offset_top = -93.0
+offset_right = 90.0
+offset_bottom = -43.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.847059)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center][color=green]+5%"
+
+[node name="EffectTextVbox" type="VBoxContainer" parent="EffectUI"]
+z_index = 2
+layout_mode = 0
+offset_left = -142.0
+offset_top = -93.0
+offset_right = 90.0
+offset_bottom = -93.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="CounterText" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -32.0
+offset_top = -3.0
+offset_right = 34.0
+offset_bottom = 37.0
+mouse_filter = 2
+theme = ExtResource("5_ktc4x")
+theme_override_colors/default_color = Color(1, 0.756863, 0.396078, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[right]60"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
-[connection signal="pressed" from="InteractButton/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed"]

@@ -72,12 +72,25 @@ func _on_buy_button_pressed():
 		
 		#mainscreen.add_new_skill_button(item_index)
 		
-		if mainscreen.all_skill_buttons.size() - 1 < mainscreen.skill_slot:
-			mainscreen.add_new_skill_button(item_index)
-			mainscreen.balance -= ItemDic.norm_items[str(item_index)]["price"] * mainscreen.shop_price_mult
-		else:
-			print("NOT ENOUGH SKILL SLOTS")
-			
+#		if mainscreen.all_skill_buttons.size() - 1 < mainscreen.skill_slot:
+#			mainscreen.add_new_skill_button(item_index)
+#			mainscreen.balance -= ItemDic.norm_items[str(item_index)]["price"] * mainscreen.shop_price_mult
+#		else:
+#			print("NOT ENOUGH SKILL SLOTS")
+		var random_new_key = str(randi_range(1,100000))
+		
+		while mainscreen.full_deck.has(random_new_key) == true:
+			random_new_key = str(randi_range(1,100000))
+		
+		
+		mainscreen.full_deck[random_new_key] = {
+			"index": item_index,
+			"stack": 0
+		}
+		
+		#mainscreen.current_remaining_deck = mainscreen.full_deck
+		mainscreen.balance -= ItemDic.norm_items[str(item_index)]["price"] * mainscreen.shop_price_mult
+		
 		self.queue_free()
 
 func _on_cancel_button_pressed():
