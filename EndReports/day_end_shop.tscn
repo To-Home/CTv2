@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Script" path="res://EndReports/PoolIcon0.gd" id="6_ji8a1"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -1866,9 +1866,9 @@ visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 layout_mode = 0
-offset_left = 113.0
+offset_left = 90.0
 offset_top = 1.0
-offset_right = 413.0
+offset_right = 420.0
 offset_bottom = 154.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -1883,7 +1883,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 323.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -1891,9 +1891,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.8
+offset_left = 275.0
 offset_top = 11.0
-offset_right = 285.8
+offset_right = 317.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -1903,7 +1903,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 94.0
-offset_right = 292.0
+offset_right = 323.0
 offset_bottom = 190.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -1911,17 +1911,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 242.8
+offset_left = 275.0
 offset_top = 99.0
-offset_right = 285.8
+offset_right = 318.0
 offset_bottom = 125.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 275.2
 offset_top = 17.0
-offset_right = 286.0
+offset_right = 317.2
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -1933,9 +1933,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1"]
 layout_mode = 0
-offset_left = 243.0
+offset_left = 275.2
 offset_top = 104.0
-offset_right = 286.0
+offset_right = 318.2
 offset_bottom = 200.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -1949,7 +1949,7 @@ text = "[center]DESC
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -1962,7 +1962,7 @@ text = "[left][color=white][b]BUY"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 103.0
-offset_right = 229.0
+offset_right = 262.0
 offset_bottom = 410.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2034,7 +2034,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 323.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -2042,17 +2042,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 275.0
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 317.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/Type"]
 layout_mode = 0
-offset_left = 242.0
+offset_left = 274.0
 offset_top = 16.0
-offset_right = 285.0
+offset_right = 317.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2066,7 +2066,7 @@ text = "[center]TYPE
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2128,8 +2128,8 @@ self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
-offset_left = 112.6
-offset_right = 338.6
+offset_left = 90.0
+offset_right = 420.0
 offset_bottom = 199.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -2144,7 +2144,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2154,7 +2154,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 95.0
-offset_right = 292.0
+offset_right = 324.0
 offset_bottom = 191.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2162,9 +2162,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 245.4
+offset_left = 276.0
 offset_top = 11.0
-offset_right = 287.4
+offset_right = 318.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2172,17 +2172,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 244.4
+offset_left = 276.4
 offset_top = 100.0
-offset_right = 287.4
+offset_right = 319.4
 offset_bottom = 126.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
-offset_left = 246.0
+offset_left = 276.6
 offset_top = 17.0
-offset_right = 287.0
+offset_right = 317.6
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2194,9 +2194,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 276.0
 offset_top = 105.0
-offset_right = 287.0
+offset_right = 319.0
 offset_bottom = 201.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2210,7 +2210,7 @@ text = "[center]DESC
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2223,7 +2223,7 @@ text = "[left][color=white][b]BUY"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 104.0
-offset_right = 233.0
+offset_right = 262.0
 offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2295,7 +2295,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -2303,17 +2303,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 277.0
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 319.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/Type"]
 layout_mode = 0
-offset_left = 243.0
+offset_left = 277.0
 offset_top = 16.0
-offset_right = 285.0
+offset_right = 319.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2327,7 +2327,7 @@ text = "[center]TYPE
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2389,8 +2389,8 @@ self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
-offset_left = 112.6
-offset_right = 338.6
+offset_left = 90.0
+offset_right = 420.0
 offset_bottom = 199.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -2405,7 +2405,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2426,7 +2426,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 93.0
-offset_right = 292.0
+offset_right = 323.0
 offset_bottom = 189.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2434,9 +2434,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 245.4
+offset_left = 277.0
 offset_top = 11.0
-offset_right = 287.4
+offset_right = 319.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2455,17 +2455,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 244.4
+offset_left = 275.0
 offset_top = 98.0
-offset_right = 287.4
+offset_right = 318.0
 offset_bottom = 124.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
 layout_mode = 0
-offset_left = 246.0
+offset_left = 277.6
 offset_top = 17.0
-offset_right = 287.0
+offset_right = 318.6
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2477,9 +2477,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3"]
 layout_mode = 0
-offset_left = 245.0
+offset_left = 275.6
 offset_top = 103.0
-offset_right = 286.0
+offset_right = 316.6
 offset_bottom = 199.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2507,7 +2507,7 @@ text = "[color=red]TICK ⧖"
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2534,7 +2534,7 @@ text = "3 TICKS x [color=green](+5%)"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 102.0
-offset_right = 223.0
+offset_right = 262.0
 offset_bottom = 409.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2556,7 +2556,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -2564,17 +2564,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 277.0
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 319.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/Type"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 278.0
 offset_top = 16.0
-offset_right = 286.0
+offset_right = 320.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2588,7 +2588,7 @@ text = "[center]TYPE
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2671,7 +2671,7 @@ z_index = 1
 layout_mode = 0
 offset_left = 89.2
 offset_top = 0.999998
-offset_right = 389.2
+offset_right = 419.2
 offset_bottom = 200.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -2686,7 +2686,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 323.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2707,7 +2707,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 95.0
-offset_right = 292.0
+offset_right = 322.0
 offset_bottom = 132.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2715,9 +2715,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.8
+offset_left = 274.8
 offset_top = 11.0
-offset_right = 285.8
+offset_right = 316.8
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2736,9 +2736,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 242.0
+offset_left = 270.8
 offset_top = 100.0
-offset_right = 286.0
+offset_right = 314.8
 offset_bottom = 126.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -2766,9 +2766,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 275.0
 offset_top = 17.0
-offset_right = 286.0
+offset_right = 317.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2780,9 +2780,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4"]
 layout_mode = 0
-offset_left = 242.0
+offset_left = 270.8
 offset_top = 105.0
-offset_right = 285.0
+offset_right = 313.8
 offset_bottom = 201.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2810,7 +2810,7 @@ text = "[color=red]TICK ⧖"
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2837,7 +2837,7 @@ text = "3 TICKS x [color=green](+5%)"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 104.0
-offset_right = 210.0
+offset_right = 262.0
 offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2937,7 +2937,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 322.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -2945,17 +2945,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 273.8
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 315.8
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Type"]
 layout_mode = 0
-offset_left = 243.0
+offset_left = 273.8
 offset_top = 16.0
-offset_right = 285.0
+offset_right = 315.8
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -2969,7 +2969,7 @@ text = "[center]TYPE
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3048,8 +3048,8 @@ self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
-offset_left = 88.6
-offset_right = 388.6
+offset_left = 90.0
+offset_right = 420.0
 offset_bottom = 199.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -3064,7 +3064,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 323.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3085,7 +3085,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 93.0
-offset_right = 292.0
+offset_right = 323.0
 offset_bottom = 128.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3093,9 +3093,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 245.4
+offset_left = 275.4
 offset_top = 11.0
-offset_right = 287.4
+offset_right = 317.4
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3114,9 +3114,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 246.0
+offset_left = 276.0
 offset_top = 98.0
-offset_right = 287.0
+offset_right = 317.0
 offset_bottom = 124.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3144,9 +3144,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_5c1ge")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
 layout_mode = 0
-offset_left = 245.0
+offset_left = 275.0
 offset_top = 17.0
-offset_right = 287.0
+offset_right = 317.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3158,9 +3158,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5"]
 layout_mode = 0
-offset_left = 247.0
+offset_left = 277.0
 offset_top = 103.0
-offset_right = 288.0
+offset_right = 318.0
 offset_bottom = 199.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3187,7 +3187,7 @@ text = "[color=red]TICK ⧖"
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3214,7 +3214,7 @@ text = "3 TICKS x [color=green](+5%)"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 102.0
-offset_right = 209.0
+offset_right = 262.0
 offset_bottom = 409.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3272,7 +3272,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 323.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -3280,17 +3280,17 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 275.0
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 317.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 276.0
 offset_top = 16.0
-offset_right = 285.0
+offset_right = 317.0
 offset_bottom = 112.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3304,7 +3304,7 @@ text = "[center]TYPE
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3383,8 +3383,8 @@ self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
-offset_left = 88.6
-offset_right = 388.6
+offset_left = 90.0
+offset_right = 420.0
 offset_bottom = 199.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_0105d")
 
@@ -3399,7 +3399,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 220.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3420,7 +3420,7 @@ custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 95.0
-offset_right = 292.0
+offset_right = 324.0
 offset_bottom = 131.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3428,9 +3428,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 245.4
+offset_left = 276.8
 offset_top = 11.0
-offset_right = 287.4
+offset_right = 318.8
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3449,9 +3449,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 245.0
+offset_left = 276.4
 offset_top = 100.0
-offset_right = 287.0
+offset_right = 318.4
 offset_bottom = 126.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_f43us")
 
@@ -3495,7 +3495,7 @@ text = "[color=red]TICK ⧖"
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 264.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3522,7 +3522,7 @@ text = "3 TICKS x [color=green](+5%)"
 layout_mode = 0
 offset_left = 12.0
 offset_top = 104.0
-offset_right = 210.0
+offset_right = 262.0
 offset_bottom = 411.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3580,7 +3580,7 @@ custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
-offset_right = 292.0
+offset_right = 324.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -3588,9 +3588,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
-offset_left = 243.0
+offset_left = 277.4
 offset_top = 11.0
-offset_right = 285.0
+offset_right = 319.4
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 
@@ -3598,7 +3598,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_b31xs")
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
-offset_right = 215.0
+offset_right = 263.0
 offset_bottom = 324.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3609,9 +3609,9 @@ text = "BULL"
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
 layout_mode = 0
-offset_left = 245.0
+offset_left = 276.4
 offset_top = 17.0
-offset_right = 287.0
+offset_right = 318.4
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3623,9 +3623,9 @@ text = "[center]NAME
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
 layout_mode = 0
-offset_left = 246.0
+offset_left = 277.4
 offset_top = 105.0
-offset_right = 287.0
+offset_right = 318.4
 offset_bottom = 201.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
@@ -3636,9 +3636,9 @@ text = "[center]DESC"
 
 [node name="TypeTag" type="RichTextLabel" parent="Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6"]
 layout_mode = 0
-offset_left = 244.0
+offset_left = 278.4
 offset_top = 60.0
-offset_right = 285.0
+offset_right = 319.4
 offset_bottom = 156.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")

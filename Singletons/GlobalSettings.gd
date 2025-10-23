@@ -43,3 +43,5 @@ class_name global_settings
 @export var positive_candle_color_new = Color.GREEN.to_html()
 @export var negative_candle_color_new = Color.FIREBRICK.to_html()
 
+
+@export var old_bgm = false

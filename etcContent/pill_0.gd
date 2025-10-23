@@ -98,10 +98,12 @@ func _input(event):
 					interact_button.visible = false
 					image_clip.visible = true
 					
-			elif self.scale > Vector2(1,1):
+			else:
 				
-				var tween = self.create_tween()
-				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+				if self.scale > Vector2(1,1):
+				
+					var tween = self.create_tween()
+					tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
 
 				self.z_index = 0
 				interact_button.visible = false

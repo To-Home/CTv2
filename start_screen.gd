@@ -42,7 +42,7 @@ var nega_bar_col : String = Color.FIREBRICK.to_html()
 
 func _ready():
 	print("??? START SCREEN READY")
-		
+	f_xap.play("RESET")
 	#title_info.add_theme_font_override("normal_font", load("res://fonts/Kubasta.ttf"))
 	#title_info.get_theme()
 #	if OS.has_feature("DEMO") == true:
@@ -92,7 +92,9 @@ func _ready():
 			"meta1001_locked": global_save_data.meta1001_locked,
 			
 			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
-			"difficulty_status": global_save_data.difficulty_status.duplicate()
+			"difficulty_status": global_save_data.difficulty_status.duplicate(),
+			
+			
 			
 			}
 			
@@ -172,7 +174,8 @@ func _ready():
 			"advanced_chart_options" : data.advanced_chart_options,
 			"day_separator" : data.day_separator,
 			
-			"desaturate" : data.desaturate
+			"desaturate" : data.desaturate,
+			"old_bgm" : data.old_bgm
 			}
 		
 		var jsonstring = JSON.stringify(settingsavedata)
@@ -238,7 +241,11 @@ func _ready():
 		if global_settings_data.has("desaturate") == false:
 			global_settings_data["desaturate"] = preset_data.desaturate
 			
-
+		
+		if global_settings_data.has("old_bgm") == false:
+			global_settings_data["old_bgm"] = preset_data.old_bgm
+			
+			
 		if global_settings_data.has("master_vol") == false:
 			global_settings_data["master_vol"] = preset_data.master_vol
 
@@ -371,7 +378,7 @@ func _ready():
 	
 	
 	var lowpass = AudioServer.get_bus_effect(2,0)
-	lowpass.cutoff_hz = 2000
+	lowpass.cutoff_hz = 1500
 	var tween = self.create_tween()
 	tween.tween_property(bgm, "volume_db", 0, 3).from(-3)
 	

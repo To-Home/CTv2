@@ -295,7 +295,7 @@ func _ready():
 	
 	if index1 == null:
 		if mainscreen.rare_shop_chance < randi_range(1,100):
-		
+			loopbreaker = 0
 			index1 = ItemDic.norm_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
@@ -317,7 +317,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index1 == null:
-				index1 = 1000
+				loopbreaker = 0
+				index1 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index1) == true):
+					index1 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index1 == null:
+					index1 = 1000
+
 			
 			loopbreaker = 0
 			
@@ -330,7 +339,19 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index1 == null:
-				index1 = 1000
+				loopbreaker = 0
+				index1 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index1) == true):
+					index1 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index1 == null:
+					index1 = 1000
+				
+				
+				
+				
 			
 			loopbreaker = 0
 			
@@ -358,7 +379,15 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index2 == null:
-				index2 = 1000
+				loopbreaker = 0
+				index2 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+					index2 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index2 == null:
+					index2 = 1000
 			
 			loopbreaker = 0
 			
@@ -371,7 +400,15 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index2 == null:
-				index2 = 1000
+				loopbreaker = 0
+				index2 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+					index2 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index2 == null:
+					index2 = 1000
 			
 			loopbreaker = 0
 			
@@ -400,7 +437,15 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index3 == null:
-				index3 = 1000
+				loopbreaker = 0
+				index3 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+					index3 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index3 == null:
+					index3 = 1000
 			
 			loopbreaker = 0
 			
@@ -413,7 +458,15 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index3 == null:
-				index3 = 1000
+				loopbreaker = 0
+				index3 = ItemDic.norm_nega_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+					index3 = ItemDic.norm_nega_pool.pick_random()
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index3 == null:
+					index3 = 1000
 			
 			loopbreaker = 0
 			
@@ -445,7 +498,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index4 == null:
-				index4 = 1000
+				loopbreaker = 0
+				index4 = ItemDic.norm_posi_pool.pick_random()
+			
+				while loopbreaker <= 999 and (current_indexes.has(index4) == true):
+					index4 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index4 == null:
+					index4 = 1000
 			
 			
 			#slot4index = mainscreen.full_deck[str(index4)]["index"]
@@ -462,7 +524,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index4 == null:
-				index4 = 1000
+				loopbreaker = 0
+				index4 = ItemDic.norm_posi_pool.pick_random()
+			
+				while loopbreaker <= 999 and (current_indexes.has(index4) == true):
+					index4 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index4 == null:
+					index4 = 1000
 				
 			
 			
@@ -496,7 +567,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index5 == null:
-				index5 = 1000
+				loopbreaker = 0
+				index5 = ItemDic.norm_posi_pool.pick_random()
+			
+				while loopbreaker <= 999 and (current_indexes.has(index5) == true):
+					index5 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index5 == null:
+					index5 = 1000
 			
 			#slot5index = mainscreen.full_deck[str(index5)]["index"]
 			loopbreaker = 0
@@ -511,7 +591,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index5 == null:
-				index5 = 1000
+				loopbreaker = 0
+				index5 = ItemDic.norm_posi_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index5) == true):
+					index5 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index5 == null:
+					index5 = 1000
 			
 			#slot5index = mainscreen.full_deck[str(index5)]["index"]
 			loopbreaker = 0
@@ -543,7 +632,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index6 == null:
-				index6 = 1000
+				loopbreaker = 0
+				index6 = ItemDic.norm_posi_pool.pick_random()
+				
+				while loopbreaker <= 999 and (current_indexes.has(index6) == true):
+					index6 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index6 == null:
+					index6 = 1000
 			
 			#slot6index = mainscreen.full_deck[str(index6)]["index"]
 			loopbreaker = 0
@@ -558,7 +656,16 @@ func _ready():
 				loopbreaker += 1
 			
 			if loopbreaker == 1000 or index6 == null:
-				index6 = 1000
+				loopbreaker = 0
+				index6 = ItemDic.norm_posi_pool.pick_random()
+			
+				while loopbreaker <= 999 and (current_indexes.has(index6) == true):
+					index6 = ItemDic.norm_posi_pool.pick_random()
+					
+					loopbreaker += 1
+				
+				if loopbreaker == 1000 or index6 == null:
+					index6 = 1000
 			
 			#slot6index = mainscreen.full_deck[str(index6)]["index"]
 			loopbreaker = 0
@@ -2022,7 +2129,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index1 == null:
-					index1 = 1000
+					loopbreaker = 0
+					index1 = ItemDic.norm_nega_pool.pick_random()
+					
+					while loopbreaker <= 999 and ((current_indexes.has(index1) == true)):
+						index1 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index1 == null:
+						index1 = 1000
 				
 				loopbreaker = 0
 				
@@ -2035,7 +2150,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index1 == null:
-					index1 = 1000
+					loopbreaker = 0
+					index1 = ItemDic.norm_nega_pool.pick_random()
+					
+					while loopbreaker <= 999 and ((current_indexes.has(index1) == true)):
+						index1 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index1 == null:
+						index1 = 1000
 				
 				loopbreaker = 0
 				
@@ -2062,7 +2185,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index2 == null:
-					index2 = 1000
+					loopbreaker = 0
+					index2 = ItemDic.norm_nega_pool.pick_random()
+					
+					while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+						index2 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index2 == null:
+						index2 = 1000
 				
 				loopbreaker = 0
 				
@@ -2075,7 +2206,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index2 == null:
-					index2 = 1000
+					loopbreaker = 0
+					index2 = ItemDic.norm_nega_pool.pick_random()
+					
+					while loopbreaker <= 999 and (current_indexes.has(index2) == true):
+						index2 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index2 == null:
+						index2 = 1000
 				
 				loopbreaker = 0
 				
@@ -2103,7 +2242,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index3 == null:
-					index3 = 1000
+					loopbreaker = 0
+					index3 = ItemDic.norm_nega_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+						index3 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index3 == null:
+						index3 = 1000
 				
 				loopbreaker = 0
 				
@@ -2116,7 +2263,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index3 == null:
-					index3 = 1000
+					loopbreaker = 0
+					index3 = ItemDic.norm_nega_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index3) == true):
+						index3 = ItemDic.norm_nega_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index3 == null:
+						index3 = 1000
 				
 				loopbreaker = 0
 				
@@ -2144,7 +2299,16 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index4 == null:
-					index4 = 1000
+					
+					loopbreaker = 0
+					index4 = ItemDic.norm_posi_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index4) == true):
+						index4 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index4 == null:
+						index4 = 1000
 				
 				loopbreaker = 0
 				
@@ -2157,7 +2321,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index4 == null:
-					index4 = 1000
+					loopbreaker = 0
+					index4 = ItemDic.norm_posi_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index4) == true):
+						index4 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index4 == null:
+						index4 = 1000
 				
 				loopbreaker = 0
 				
@@ -2186,7 +2358,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index5 == null:
-					index5 = 1000
+					loopbreaker = 0
+					index5 = ItemDic.norm_posi_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index5) == true):
+						index5 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index5 == null:
+						index5 = 1000
 				
 				loopbreaker = 0
 				
@@ -2200,7 +2380,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index5 == null:
-					index5 = 1000
+					loopbreaker = 0
+					index5 = ItemDic.norm_posi_pool.pick_random()
+				
+					while loopbreaker <= 999 and (current_indexes.has(index5) == true):
+						index5 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index5 == null:
+						index5 = 1000
 				
 				loopbreaker = 0
 				
@@ -2227,7 +2415,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index6 == null:
-					index6 = 1000
+					loopbreaker = 0
+					index6 = ItemDic.norm_posi_pool.pick_random()
+					
+					while loopbreaker <= 999 and (current_indexes.has(index6) == true):
+						index6 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index6 == null:
+						index6 = 1000
 				
 				loopbreaker = 0
 				
@@ -2240,7 +2436,15 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 					loopbreaker += 1
 				
 				if loopbreaker == 1000 or index6 == null:
-					index6 = 1000
+					loopbreaker = 0
+					index6 = ItemDic.norm_posi_pool.pick_random()
+					
+					while loopbreaker <= 999 and (current_indexes.has(index6) == true):
+						index6 = ItemDic.norm_posi_pool.pick_random()
+						loopbreaker += 1
+					
+					if loopbreaker == 1000 or index6 == null:
+						index6 = 1000
 				
 				loopbreaker = 0
 				

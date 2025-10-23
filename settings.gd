@@ -45,7 +45,9 @@ func save_settings_as_json(data):
 		"advanced_chart_options" : data.advanced_chart_options,
 		"day_separator" : data.day_separator,
 		
-		"desaturate" : data.desaturate
+		"desaturate" : data.desaturate,
+		
+		"old_bgm" : data.old_bgm
 		}
 	
 	var jsonstring = JSON.stringify(settingsavedata)
@@ -116,6 +118,9 @@ func update_settings_load():
 	if global_settings_data["glow"] == true:
 		glow_button.button_pressed = true
 	
+	if global_settings_data["old_bgm"] == true:
+		legacy_bgm_button.button_pressed = true
+	
 	if global_settings_data["desaturate"] == false:
 		desaturate_button.button_pressed = true
 	
@@ -155,7 +160,8 @@ func update_settings_load():
 		
 	if global_settings_data["advanced_chart_options"] == true:
 		chart_option_button.button_pressed = true
-		
+	
+	
 	master_volume_bar.value = global_settings_data["master_vol"]
 	sfx_volume_bar.value = global_settings_data["sfx_vol"]
 	music_volume_button.value = global_settings_data["bgm_vol"]
@@ -262,6 +268,13 @@ func update_settings_save():
 		global_settings_data["queued_time_mult"] = 2
 	else:
 		global_settings_data["queued_time_mult"] = 1
+	
+	
+	if legacy_bgm_button.button_pressed == true:
+		global_settings_data["old_bgm"] = true
+	else:
+		global_settings_data["old_bgm"] = false
+	
 	
 	
 	if card_popup_button.button_pressed == true:
@@ -655,3 +668,18 @@ func _on_desaturate_button_mouse_entered():
 
 func _on_desaturate_button_mouse_exited():
 	tooltip.visible = false
+
+
+@onready var legacy_bgm_button = $Sound/LegacyBgmMode/LegacyBgmButton
+
+
+func _on_legacy_bgm_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, ONLY THE MAIN THEME WILL PLAY IN THE BACKGROUND.\nYOU MUST RELOAD THE SAVE TO APPLY THIS CHANGE."), legacy_bgm_button.global_position)
+
+
+func _on_legacy_bgm_button_mouse_exited():
+	tooltip.visible = false
+
+
+func _on_legacy_bgm_button_pressed():
+	update_settings_save()

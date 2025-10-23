@@ -1,6 +1,6 @@
-[gd_scene load_steps=38 format=3 uid="uid://crh2bqmjqss4q"]
+[gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -12,6 +12,15 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="10_1hg83"]
 [ext_resource type="Script" path="res://label_resizer.gd" id="10_xnsd4"]
 [ext_resource type="Texture2D" uid="uid://bnk1o7gsxlb6k" path="res://Graphics/UI/popup/message_dir.png" id="11_ee15n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ph1a"]
+texture = ExtResource("7_e5foq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a1uoj"]
+texture = ExtResource("8_uo40h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcnmd"]
+texture = ExtResource("9_nmgf8")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dgu2m"]
 texture = ExtResource("7_e5foq")
@@ -149,9 +158,9 @@ text = "[SOUND]"
 [node name="MasterSound" type="Control" parent="Sound"]
 layout_mode = 3
 anchors_preset = 0
-offset_top = 14.0
+offset_top = 26.0
 offset_right = 40.0
-offset_bottom = 54.0
+offset_bottom = 66.0
 mouse_filter = 2
 
 [node name="MasterVolumeBar" type="TextureProgressBar" parent="Sound/MasterSound"]
@@ -193,9 +202,9 @@ text = "[right]10%"
 
 [node name="SFX" type="Control" parent="Sound"]
 anchors_preset = 0
-offset_top = 64.0
+offset_top = 76.0
 offset_right = 40.0
-offset_bottom = 104.0
+offset_bottom = 116.0
 mouse_filter = 2
 
 [node name="SfxVolumeBar" type="TextureProgressBar" parent="Sound/SFX"]
@@ -238,9 +247,9 @@ text = "[right]10%"
 [node name="MUSIC" type="Control" parent="Sound"]
 anchors_preset = 0
 offset_left = -34.0
-offset_top = 11.0
+offset_top = 23.0
 offset_right = 6.0
-offset_bottom = 51.0
+offset_bottom = 63.0
 mouse_filter = 2
 
 [node name="MusicVolumeButton" type="TextureProgressBar" parent="Sound/MUSIC"]
@@ -279,6 +288,39 @@ theme = ExtResource("1_mnliy")
 theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
 bbcode_enabled = true
 text = "[right]10%"
+
+[node name="LegacyBgmMode" type="Control" parent="Sound"]
+anchors_preset = 0
+offset_top = -152.0
+offset_right = 40.0
+offset_bottom = -112.0
+
+[node name="LegacyBgmButton" type="Button" parent="Sound/LegacyBgmMode"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 0
+offset_left = 264.0
+offset_top = 249.0
+offset_right = 283.0
+offset_bottom = 268.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_4ph1a")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a1uoj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gcnmd")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Sound/LegacyBgmMode"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 252.0
+offset_right = 256.0
+offset_bottom = 275.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "SIMPLE BGM"
+script = ExtResource("10_xnsd4")
 
 [node name="Display" type="Control" parent="."]
 anchors_preset = 0
@@ -900,6 +942,9 @@ scale = Vector2(0.8, 0.8)
 mouse_filter = 2
 texture = ExtResource("11_ee15n")
 
+[connection signal="mouse_entered" from="Sound/LegacyBgmMode/LegacyBgmButton" to="." method="_on_legacy_bgm_button_mouse_entered"]
+[connection signal="mouse_exited" from="Sound/LegacyBgmMode/LegacyBgmButton" to="." method="_on_legacy_bgm_button_mouse_exited"]
+[connection signal="pressed" from="Sound/LegacyBgmMode/LegacyBgmButton" to="." method="_on_legacy_bgm_button_pressed"]
 [connection signal="mouse_entered" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_entered"]
 [connection signal="mouse_exited" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_mouse_exited"]
 [connection signal="pressed" from="Display/VBoxContainer/DisplayMode/DisplayModeButton" to="." method="_on_display_mode_button_pressed"]

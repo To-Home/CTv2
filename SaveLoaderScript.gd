@@ -1501,7 +1501,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.card_modif_mult = parsed_save["card_modif_mult"]
 		main_screen.card_modif_add = parsed_save["card_modif_add"]
 		
+		
 		#DAY END SHOP
+		
+		main_screen.perk_buy_cost = parsed_save["perk_buy_cost"]
 		
 		if parsed_save.has("id_pool"):
 			for x in parsed_save["id_pool"]:
@@ -1683,7 +1686,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		
 		main_screen.card_removal_cost = parsed_save["card_removal_cost"]
 		main_screen.card_upgrade_cost = parsed_save["card_upgrade_cost"]
-		main_screen.perk_buy_cost = parsed_save["perk_buy_cost"]
+		
 		if parsed_save.has("pill_buy_cost"):
 			main_screen.pill_buy_cost = parsed_save["pill_buy_cost"]
 		

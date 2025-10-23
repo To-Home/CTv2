@@ -44,7 +44,30 @@ var myindex :
 			myindex = int(value)
 		else:
 			myindex = value	
-			
+
+#COUNTER FOR HOW MANY SAME PERKS WE HAVE
+@onready var counter_text = $CounterText
+
+var perk_count : int = 0:
+	set(value):
+		
+		perk_count = value
+		
+		counter_text.text = "[right]+" + str(perk_count)
+		
+		if perk_count >= 100:
+			counter_text.add_theme_font_size_override("normal_font_size", 12)
+		else:
+			counter_text.add_theme_font_size_override("normal_font_size", 16)
+	
+		if perk_count > 1:
+			counter_text.visible = true
+		else:
+			counter_text.visible = false
+		
+		
+		
+
 func connect_signal():
 	print("///ADDING PASSIVE: " +  str(myindex) + "myindex")
 	var c = Callable(PassiveDic, "signal_passive_" + str(myindex))
@@ -175,8 +198,12 @@ func _on_mouse_entered():
 		
 		if myindex != null:
 			passive_tooltip.visible = true
+			
+			
 			tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(myindex)]["name"]))
 			
+			if perk_count > 1:
+				tooltip_name.text += " (" + str(perk_count) + ")"
 
 			
 			

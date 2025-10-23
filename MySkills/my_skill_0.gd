@@ -42,6 +42,9 @@ var price_modifier_add : float = 0
 
 var maxtags = 3
 
+
+var mycolor: String = "NULL"
+
 	
 #HOW MANY TIMES THIS CARD HAS BEEN TRIGGERED TODAY
 var has_triggered_for = 0:
@@ -226,6 +229,8 @@ func setup_button(internal = false, only_visuals = false):
 	if myindex != null:
 		if internal == false:
 			skill_thumbnail.texture = ItemDic.norm_items[str(myindex)]["thumbnail"]
+		
+		ItemDic.set_skill_color(mainscreen, self)
 		
 		cooldown_progress_bar.max_value = ItemDic.norm_items[str(myindex)]["cooldown_s"]
 		cooldown_display.text = "[center]" + str(cooldown_progress_bar.value)
@@ -626,10 +631,12 @@ func _on_mouse_entered():
 #				if view_only == false:
 #					skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
 #				else:
-				skill_tooltip.global_position.x = self.global_position.x + 90
+				skill_tooltip.global_position.x = self.global_position.x# + 90
 				skill_tooltip.global_position.y = self.global_position.y - (desc_tooltip_frame.size.y) - 32
+				skill_tooltip.global_position.y = self.global_position.y - skill_tooltip.size.y - (8 * skill_tooltip.scale.y)
 				
 				if view_only == true:
+					skill_tooltip.global_position.x = self.global_position.x + 90
 					skill_tooltip.global_position.y = self.global_position.y
 				
 				tag_desc_container.position = Vector2(308, -802)
@@ -658,7 +665,7 @@ func _on_mouse_entered():
 				skillmode_thumb.texture = load("res://Graphics/UI/skills/move.png")
 				skillmode_thumb.visible = true
 				
-				modify_cost_tooltip.visible = true
+				#modify_cost_tooltip.visible = true
 				modify_type_text.text = tr("MOVE")
 				
 				if mainscreen.hand_modify_cost <= 1:
@@ -667,7 +674,7 @@ func _on_mouse_entered():
 					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
 				
 				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
-				skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
+				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
 				
 			elif mainscreen.hand_mode_remove == true:
 				
@@ -677,7 +684,7 @@ func _on_mouse_entered():
 				skillmode_thumb.visible = true
 				
 				
-				modify_cost_tooltip.visible = true
+				#modify_cost_tooltip.visible = true
 				modify_type_text.text = tr("REPLACE")
 				
 				if mainscreen.hand_modify_cost <= 1:
@@ -686,7 +693,7 @@ func _on_mouse_entered():
 					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
 				
 				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
-				skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
+				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
 
 	
 @onready var tag_0 = $SkillTooltip/Tag0
@@ -711,7 +718,7 @@ func _on_mouse_exited():
 			self.z_index = 0
 			
 			skill_tooltip.visible = false
-			modify_cost_tooltip.visible = false
+			#modify_cost_tooltip.visible = false
 			
 			for x in tag_desc_container.get_children():
 				tag_desc_container.remove_child(x)
@@ -747,6 +754,7 @@ func _on_pressed():
 				blip.play()
 				
 			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self:
+				mainscreen.moved_card.emit()
 				var parent = self.get_parent()
 				var myplace = self.get_index()
 				var targetplace = mainscreen.mode_move_target_1.get_index()
@@ -812,7 +820,7 @@ func _on_pressed():
 		
 		
 		skill_tooltip.visible = false
-		modify_cost_tooltip.visible = false
+		#modify_cost_tooltip.visible = false
 		self.z_index = 0
 		
 		mainscreen.event_pickers_setup()
@@ -883,53 +891,53 @@ func _input(event):
 #
 
 		#FOR DRAG AND ORDER SWITCH
-		if Input.is_action_just_pressed("left_click") and mouse_inside == true:
-			if self.disabled == false:
-				is_pressed = true
-				drag_check_timer.start(0.01 * Engine.time_scale)
-
-		if event.is_action_released("left_click"):
-			is_pressed = false
-				#interact_button.visible = true
-			if is_dragging == true:
-				var numb = -1
-				var reorder = 0
-
-				for x in myparent.get_child_count():
-					numb += 1
-
-					var sib = myparent.get_child(numb)
-
-					if get_global_mouse_position().x > sib.global_position.x + 40:
-						reorder = sib.get_index() + 1
-
-
-
-				self.reparent(myparent)
-				myparent.move_child(self, reorder)
-				is_dragging = false
-				set_physics_process(false)
-				drag_check_timer.stop()
-				if dummy != null:
-					dummy.queue_free()
-				if old_dummy != null:
-					old_dummy.queue_free()
-				dummy = null
-				_on_mouse_exited()
-
-			if mouse_inside == true:
-				pass
-
-
-			elif self.scale > Vector2(1,1):
-
-				var tween = self.create_tween()
-				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-
-				self.z_index = 0
-
-				grey_block.visible = true
-				interact_button.visible = false
+#		if Input.is_action_just_pressed("left_click") and mouse_inside == true and mainscreen.hand_mode_remove == false:
+#			if self.disabled == false:
+#				is_pressed = true
+#				drag_check_timer.start(0.01 * Engine.time_scale)
+#
+#		if event.is_action_released("left_click"):
+#			is_pressed = false
+#				#interact_button.visible = true
+#			if is_dragging == true:
+#				var numb = -1
+#				var reorder = 0
+#
+#				for x in myparent.get_child_count():
+#					numb += 1
+#
+#					var sib = myparent.get_child(numb)
+#
+#					if get_global_mouse_position().x > sib.global_position.x + 40:
+#						reorder = sib.get_index() + 1
+#
+#
+#
+#				self.reparent(myparent)
+#				myparent.move_child(self, reorder)
+#				is_dragging = false
+#				set_physics_process(false)
+#				drag_check_timer.stop()
+#				if dummy != null:
+#					dummy.queue_free()
+#				if old_dummy != null:
+#					old_dummy.queue_free()
+#				dummy = null
+#				_on_mouse_exited()
+#
+#			if mouse_inside == true:
+#				pass
+#
+#
+#			elif self.scale > Vector2(1,1):
+#
+#				var tween = self.create_tween()
+#				tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+#
+#				self.z_index = 0
+#
+#				grey_block.visible = true
+#				interact_button.visible = false
 
 
 			

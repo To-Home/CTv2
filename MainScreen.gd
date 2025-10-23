@@ -51,7 +51,7 @@ var fin_score: float = 0
 
 
 
-var cur_version = "TEST 0.3.1"
+var cur_version = "TEST 0.3.2"
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "7", "8", "9"]
@@ -393,10 +393,14 @@ func _ready():
 		format_new_log(tr("[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"))
 	else:
 		format_new_log(tr("[shake][color=firebrick]YOU HAVE BEEN FIRED."))
-		
-	#trade_bgm.play()
 	
-	bgm_in.play()
+	
+	if old_bgm == true:
+		trade_bgm.play()
+	
+	else:
+		bgm_in.play()
+	
 	
 	#trade_bgm_2.play()
 	if phase == 1:
@@ -1255,60 +1259,86 @@ func format_number_vanilla(n: float) -> String:
 	return formatted_number
 
 func format_number_big(n: float) -> String:
-	var inf : float = 1_000_000_000_000_000_000_000_000_000_000_000_000.00
-	var dec : float = 1_000_000_000_000_000_000_000_000_000_000_000.00
-	var non : float = 1_000_000_000_000_000_000_000_000_000_000.00
-	var oct : float = 1_000_000_000_000_000_000_000_000_000.00
-	var sept : float = 1_000_000_000_000_000_000_000_000.00
-	var sex : float = 1_000_000_000_000_000_000_000.00
-	var qi : float = 1_000_000_000_000_000_000
-	
-#	if n > inf:
+#	var inf : float = 1_000_000_000_000_000_000_000_000_000_000_000_000.00
+#	var dec : float = 1_000_000_000_000_000_000_000_000_000_000_000.00
+#	var non : float = 1_000_000_000_000_000_000_000_000_000_000.00
+#	var oct : float = 1_000_000_000_000_000_000_000_000_000.00
+#	var sept : float = 1_000_000_000_000_000_000_000_000.00
+#	var sex : float = 1_000_000_000_000_000_000_000.00
+#	var qi : float = 1_000_000_000_000_000_000
+#
+##	if n > inf:
+##		# ran for every number <n> greater or equal to a trillion
+##
+##		var i:float = snapped(float(n)/inf, .01)
+##		return str(i).replace(",", ".") + "..?"
+##
+#
+#	if n > dec:
 #		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/dec, .01)
+#		return str(i).replace(",", ".") + "D"
 #
-#		var i:float = snapped(float(n)/inf, .01)
-#		return str(i).replace(",", ".") + "..?"
 #
+#	elif n > non:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/non, .01)
+#		return str(i).replace(",", ".") + "N"
+#
+#
+#	elif n > oct:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/oct, .01)
+#		return str(i).replace(",", ".") + "o"
+#
+#
+#	elif n > sept:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/sept, .01)
+#		return str(i).replace(",", ".") + "Sp"
+#
+#
+#	elif n >= sex:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/sex, .01)
+#		return str(i).replace(",", ".") + "S"
+#
+#	elif n >= qi:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/qi, .01)
+#		return str(i).replace(",", ".") + "Qi"
+#
+#
+#	elif n >= 1_000_000_000_000_000:
+#		# ran for every number <n> greater or equal to a trillion
+#		var i:float = snapped(float(n)/1_000_000_000_000_000, .01)
+#		return str(i).replace(",", ".") + "Q"
 	
-	if n > dec:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/dec, .01)
-		return str(i).replace(",", ".") + "D"
-	
-	
-	elif n > non:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/non, .01)
-		return str(i).replace(",", ".") + "N"
-	
-	
-	elif n > oct:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/oct, .01)
-		return str(i).replace(",", ".") + "o"
-	
-	
-	elif n > sept:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/sept, .01)
-		return str(i).replace(",", ".") + "Sp"
-	
-	
-	elif n >= sex:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/sex, .01)
-		return str(i).replace(",", ".") + "S"
+	if n >= 1_000_000_000_000_000.0:
+		var digits = str(n).length() - 1
+		var roundby = 1
+
+		for x in digits - 3:
+			roundby *= 10
+
+		var rounded_numb = snappedf(n, roundby)
+
+		print("nnnnnnnnnn " , n)
 		
-	elif n >= qi:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/qi, .01)
-		return str(i).replace(",", ".") + "Qi"
+		var firstpart = str(n).left(1)
+		print("firstpart 1 " , n)
+		
+		if str(n)[1] != "0" or str(n)[2] != "0":
+			firstpart += "."
+			firstpart += str(n)[1]
+			print("firstpart 2 " , str(n)[2])
+			
+			if str(n)[2] != "0":
+				firstpart += str(n)[2]
+				print("firstpart 3 " , str(n)[3])
+			
+		return firstpart + "E" + str(digits)
 	
-	
-	elif n >= 1_000_000_000_000_000:
-		# ran for every number <n> greater or equal to a trillion
-		var i:float = snapped(float(n)/1_000_000_000_000_000, .01)
-		return str(i).replace(",", ".") + "Q"
 	
 	elif n >= 1_000_000_000_000:
 		# ran for every number <n> greater or equal to a trillion
@@ -1346,11 +1376,52 @@ func format_number_big(n: float) -> String:
 		
 		return formatted_number
 	
-	elif n <= -1_000_000:
+	elif n <= -1_000_000 and n > -1_000_000_000:
 		# ran for every number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000, .01)
 		return str(i).replace(",", ".") + "M"
+	
+	elif n <= -1_000_000_000 and n > -1_000_000_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000_000, .01)
+		return str(i).replace(",", ".") + "B"
+	
+	elif n <= -1_000_000_000_000 and n > -1_000_000_000_000_000:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var i:float = snapped(float(n)/1_000_000_000_000, .01)
+		return str(i).replace(",", ".") + "T"
+		
+	elif n <= -1_000_000_000_000_000.0:
+		# ran for every number <n> smaller than 1 trillion BUT
+		# still greater or equal to 1 million
+		var digits = str(-n).length() - 1
+		var roundby = 1
+
+		for x in digits - 3:
+			roundby *= 10
+
+		var rounded_numb = snappedf(-n, roundby)
+
+		var firstpart = str(-n).left(1)
+		
+		if str(n)[-1] != "0" or str(-n)[2] != "0":
+			firstpart += "."
+			firstpart += str(-n)[1]
+			
+			if str(-n)[2] != "0":
+				firstpart += str(-n)[2]
+			
+		return "-" + firstpart + "E" + str(digits)
+	
+	
+	
+	
+	
+	
+	
 	else:
 		# ran otherwise
 		return str(n)
@@ -1902,6 +1973,8 @@ func _on_trade_bg_msyncer_timeout():
 				#print("_on_trade_bg_msyncer_timeout")			
 		else:
 			new_day_timer.stop()
+			is_play_queued = false
+			enable_all_skill()
 #			if remaining_tick > 0:
 #				enable_all_skill()
 			
@@ -2131,6 +2204,7 @@ var play_next_skill_is_no_new_day = false
 var pill_tick = false
 
 func _on_new_day_timer_timeout():
+	print("$$$$$$ timeout ! ")
 	if game_over_triggered == false:
 		
 		if queued_passive_tick > 0:
@@ -2882,7 +2956,7 @@ var level = 0:
 			required_exp = 150
 		
 		elif level == 1:
-			required_exp = 1500
+			required_exp = 1400
 		elif level == 2:
 			required_exp = 8000
 		elif level == 3:
@@ -3729,6 +3803,7 @@ var game_over_triggered = false:
 
 
 @onready var game_over_text = $GameOverScreen/GameOverText
+@onready var game_over_sfx_1 = $SFX/gameOverSfx1
 
 
 func game_over_text_tween():
@@ -3861,7 +3936,7 @@ func game_over(reason_of_death:String):
 		rand_bgm_7.stream_paused = true
 		
 		await get_tree().create_timer(0.1).timeout
-		sell_negative.play()
+		game_over_sfx_1.play()
 		#game_over_sfx_2.play()
 		await get_tree().create_timer(1.6).timeout
 		
@@ -6069,7 +6144,10 @@ var bigger_tooltips = false:
 		if deck_display_holder.get_child_count() > 0:
 			var tar : deckdis = deck_display_holder.get_child(0)
 			tar.set_all_scales(bigger_tooltips)
-		
+
+
+var old_bgm = false
+
 func setup_settings():
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
@@ -6101,7 +6179,8 @@ func setup_settings():
 			"advanced_chart_options" : data.advanced_chart_options,
 			"day_separator" : data.day_separator,
 			
-			"desaturate" : data.desaturate
+			"desaturate" : data.desaturate,
+			"old_bgm" : data.old_bgm
 			}
 		
 		var jsonstring = JSON.stringify(settingsavedata)
@@ -6223,7 +6302,12 @@ func setup_settings():
 		world_environment.environment.adjustment_saturation = 0.8
 	else:
 		world_environment.environment.adjustment_saturation = 1.2
-
+	
+	
+	if global_settings_data["old_bgm"] == true:
+		old_bgm = true
+	else:
+		old_bgm = false
 	
 	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
 	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"]))
@@ -9026,7 +9110,7 @@ func count_debt(target_numb):
 
 
 var week_debt_mult: float = 1.0
-var week_due_debt = 1200:
+var week_due_debt = 1600:
 	set(value):
 		
 		var balance_tween = self.create_tween()
@@ -9208,7 +9292,7 @@ var prev_event_index : Array = [10000]
 @onready var passive_module_count = $TradeScreen/MySkills/PassiveModuleCount
 
 
-var skill_slot = 8:
+var skill_slot = 10:
 	set(value):
 		var repeatcount = value - skill_slot
 		skill_slot = value
@@ -9356,6 +9440,8 @@ func add_new_skill_button(dict_key: String, emit_draw_signal = true):
 		target.mainscreen = self
 		target.setup_button()
 		target.remaining_repeat_count = target.level
+		target.remaining_repeat_count += base_skill_repeat_count
+		
 		if target.id.has(8) == true:
 			target.price_modifier_mult *= monkey_mult
 			print("MONKEY MULTED")
@@ -9412,65 +9498,88 @@ func add_new_passive_button(skill_index, temp_disabled = false):
 		add_new_weekly_passive_button(skill_index, temp_disabled)
 	else:
 		
-		var index = all_passive_buttons.size()
-		var target: MyPassiveButton
+		var is_dup = false
+		var dup_target :MyPassiveButton
 		
-	#	if index == 0:
-	#		target = my_skill_0
-	#	else:
-	#		target = active_my_skills.get_child(index-1)
-		if all_passive_buttons.size() >= passive_my_skills.get_child_count():
-			for dd in 5:
-				var x = load("res://MySkills/my_passive_0.tscn")
-				var new = x.instantiate()
-				passive_my_skills.add_child(new)
-				passive_my_skills.move_child(new, passive_my_skills.get_child_count())
-				passive_my_skills.add_theme_constant_override("v_separation", 0)
-				
-				passive_my_skills.position.x = -7
-				passive_my_skills.position.y = -5
-				
-				var seperation = 0
-					
-				while passive_my_skills.size.y > 81:
-					#("updating seperation")
-					passive_my_skills.add_theme_constant_override("v_separation", seperation)
-					seperation -= 1
-					passive_my_skills.size.y = 80
-					
+		for passives in all_passive_buttons:
+			if passives.myindex == int(skill_index):
+				is_dup = true
+				dup_target = passives
 		
-		for x in all_passive_buttons.size():
-			if all_passive_buttons[x].myindex > int(10000) and all_passive_buttons[x].myindex < int(20000):
-				index -= 1
 		
-		target = passive_my_skills.get_child(index)
-		
-		#print(target)
-		
-		if target != null:
-			target.visible = true
-			if temp_disabled == true:
-				target.temp_disabled = true
-				
-			target.myindex = skill_index
+		if is_dup == false:
 			
+			var index = all_passive_buttons.size()
+			var target: MyPassiveButton
+			
+		#	if index == 0:
+		#		target = my_skill_0
+		#	else:
+		#		target = active_my_skills.get_child(index-1)
+			var total_size = 0
+			
+			for x in all_passive_buttons:
+				if x.myindex < 10000 or x.myindex > 19999:
+					total_size += 1
+			
+			if total_size >= passive_my_skills.get_child_count():
+				for dd in 5:
+					var x = load("res://MySkills/my_passive_0.tscn")
+					var new = x.instantiate()
+					passive_my_skills.add_child(new)
+					passive_my_skills.move_child(new, passive_my_skills.get_child_count())
+					passive_my_skills.add_theme_constant_override("v_separation", 0)
+					
+					passive_my_skills.position.x = -7
+					passive_my_skills.position.y = -5
+					
+					var seperation = 0
+						
+					while passive_my_skills.size.y > 81:
+						#("updating seperation")
+						passive_my_skills.add_theme_constant_override("v_separation", seperation)
+						seperation -= 1
+						passive_my_skills.size.y = 80
+						
+			
+			for x in all_passive_buttons.size():
+				if all_passive_buttons[x].myindex != null:
+					if all_passive_buttons[x].myindex > int(10000) and all_passive_buttons[x].myindex < int(20000):
+						index -= 1
+			
+			target = passive_my_skills.get_child(index)
+			
+			#print(target)
+			
+			if target != null:
+				target.visible = true
+				if temp_disabled == true:
+					target.temp_disabled = true
+					
+				target.myindex = skill_index
+				
 
+					
+				all_passive_indexes += [int(skill_index)]
+				all_passive_buttons += [target]
+				target.setup_button()
+				target.mainscreen = self
 				
-			all_passive_indexes += [int(skill_index)]
-			all_passive_buttons += [target]
-			target.setup_button()
-			target.mainscreen = self
+				
+				
+				target.connect_signal()
+				
+				
+				if int(skill_index) >= 10000 and int(skill_index) < 20000:
+					passive_my_skills.move_child(target, 0)
 			
-			
-			
-			target.connect_signal()
-			
-			
-			if int(skill_index) >= 10000 and int(skill_index) < 20000:
-				passive_my_skills.move_child(target, 0)
+			else:
+				print("NO NEW PASSIVE BUTTON TARGET")
 			
 		else:
-			print("NO NEW PASSIVE BUTTON TARGET")
+			dup_target.perk_count += 1
+			
+		
 
 @onready var weekly_passive_button = $TradeScreen/TodayStatus/WeeklyPassive/WeeklyPassiveButton
 
@@ -9545,12 +9654,13 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	target.price_modifier_mult = 1
 	target.price_modifier_add = 0
 	target.starting_repeat_count = base_skill_repeat_count
-	target.remaining_repeat_count = target.starting_repeat_count
+	target.remaining_repeat_count = 0#target.starting_repeat_count
 	target.stack = 0
 	target.temp_stack = 0
 	target.effect_already_triggered = false
 	target.level = 0
 	target.myindex = null
+	target.mycolor = "NULL"
 	target.skill_thumbnail.texture = null
 	target.cooldown_progress_bar.visible = false
 	target.skill_shine.visible = false
@@ -10402,6 +10512,7 @@ func _on_view_deck_next_button_pressed():
 		all_cards_button.visible = false
 		remaining_cards_button.visible = true
 		if deck_display_holder.get_child_count() > 0:
+			deck_display_holder.get_child(0).current_page = 1
 			deck_display_holder.get_child(0).change_to_remaining()
 			
 	elif remaining_cards_button.visible == true:
@@ -10409,6 +10520,7 @@ func _on_view_deck_next_button_pressed():
 		discard_cards_button.visible = true
 		
 		if deck_display_holder.get_child_count() > 0:
+			deck_display_holder.get_child(0).current_page = 1
 			deck_display_holder.get_child(0).change_to_discard()
 		
 	elif discard_cards_button.visible == true:
@@ -10416,6 +10528,7 @@ func _on_view_deck_next_button_pressed():
 		all_cards_button.visible = true
 		
 		if deck_display_holder.get_child_count() > 0:
+			deck_display_holder.get_child(0).current_page = 1
 			deck_display_holder.get_child(0).change_to_full()
 	
 	
@@ -10456,9 +10569,12 @@ func enable_all_skill():
 	
 	
 	if remaining_tick > 0:
+		
+		print("$$$$$$$$ 1:", randi_range(1,9))
 		var xx = 0
 		
 		for x in all_skill_buttons.size():
+			print("$$$$$$$$ 2")
 			all_skill_buttons[xx].disabled = false
 			var index = all_skill_buttons[xx].myindex
 			
@@ -10506,7 +10622,8 @@ var share_stack : float = 0:
 		
 		if share_stack > 1_000_000:
 			share_var_text.text = "[right]" + format_number_big(share_stack)
-		
+		elif share_stack < -1_000_000:
+			share_var_text.text = "[right]" + format_number_big(share_stack)
 		
 		if share_stack != 0:
 			share_changed.emit()
@@ -10647,7 +10764,7 @@ var tokens: int = 5:
 		token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens))
 
 var base_token_reward = 5
-var max_token_interest = 10
+var max_token_interest = 5
 
 
 @onready var remaining_tick_symbol = $TradeScreen/TickCounter/RemainingTickSymbol
@@ -10853,6 +10970,8 @@ var total_assets : float:
 		
 		if total_assets > 1_000_000_000:
 			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+		elif total_assets <= -1_000_000_000:
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
 		
 		if gain_percent < 9999999999:
 			if gain_percent >= 0:
@@ -10876,9 +10995,10 @@ var gain_percent : float:
 		
 		if total_assets > 1_000_000_000:
 			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+		elif total_assets <= 1_000_000_000_000:
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
 		
-		
-		if gain_percent < 999999999999:
+		if gain_percent < 9999999999999:
 			if gain_percent >= 0:
 				total_assets_text.text += "[color=green](+" + str(gain_percent) + "%)"
 			else:
@@ -10980,7 +11100,7 @@ func _on_buy_queued_button_mouse_entered():
 			var amount = "[color=green]+" + format_number_big(snappedf((balance + negative_buy_limit) / current_price, 1.0))
 			
 			if short_sell_is >= 1:
-				amount = "[color=firebrick]" + format_number_big(-snappedf(((balance * short_sell_lev) + negative_buy_limit) / current_price, 1.0))
+				amount = "[color=firebrick]" + format_number_big(-1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0))
 				
 				var x = load("res://UIScripts/basic_tooltip.tscn")
 				var xx : basic_tooltip = x.instantiate()
@@ -11107,67 +11227,74 @@ func _on_buy_queued_button_pressed():
 
 
 
-var short_reward = -5
+var short_reward = -5:
+	set(value):
+		short_reward = value
+		short_reward_text.text = "[center]" + str(short_reward) + tr(" TOKENS")
 
 func _on_short_queued_button_pressed():
-	if shop_loaded == false and queued_skills.get_child_count() > 0:
-		if deck_display_holder.get_child_count() > 0:
-			print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
-			deck_display_holder.get_child(0).queue_free()
-			temp_chart.visible = false
-		
-		
-		if queued_skills.get_child_count() <= max_card_count:
+	if tokens + short_reward >= 0:
+		if shop_loaded == false and queued_skills.get_child_count() > 0:
+			if deck_display_holder.get_child_count() > 0:
+				print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
+				deck_display_holder.get_child(0).queue_free()
+				temp_chart.visible = false
 			
-			if tutorial_enabled == true and tuto_current_step == 15:
-				tutorial.unhighlight_nodes()
-				#tutorial.highlighted_nodes.clear()
+			
+			if queued_skills.get_child_count() <= max_card_count:
 				
-				tutorial.visible = false
-			
-			
-			#opening_price = current_price
-
-			
-			
-			my_cards_frame.modulate = Color(1,1,1,0.2)
-			discard_queued_button.disabled = true
-			skip_round_button.disabled = true
-			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			buy_queued_button.disabled = true
-			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			sell_queued_button.disabled = true
-			short_queued_button.disabled = true
-			short_queued_button.modulate = Color(0.5,0.5,0.5,1)
-			
-			all_cards_button.disabled = true
-			discard_cards_button.disabled = true
-			remaining_cards_button.disabled = true
+				if tutorial_enabled == true and tuto_current_step == 15:
+					tutorial.unhighlight_nodes()
+					#tutorial.highlighted_nodes.clear()
+					
+					tutorial.visible = false
 				
-			hand_mode_norm = true
-			move_mode_button.disabled = true
-			remove_mode_button.disabled = true
-			
-			if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
-				day_start_cash = balance
-				day_start_grand_total = balance
-			else:
-				day_start_grand_total = (share_stack * current_price) + balance
-			
-			
-			tokens += short_reward
-#			buy_queued_button.visible = false
-#			sell_queued_button.visible = true
-			disable_all_skill()
-			
-			
-			
-			immediate_buy_trigger(true)
-			
-			await immediate_buy_end
-			
-			play_queued_cards()
+				
+				#opening_price = current_price
 
+				
+				
+				my_cards_frame.modulate = Color(1,1,1,0.2)
+				discard_queued_button.disabled = true
+				skip_round_button.disabled = true
+				skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				buy_queued_button.disabled = true
+				buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				sell_queued_button.disabled = true
+				short_queued_button.disabled = true
+				short_queued_button.modulate = Color(0.5,0.5,0.5,1)
+				
+				all_cards_button.disabled = true
+				discard_cards_button.disabled = true
+				remaining_cards_button.disabled = true
+					
+				hand_mode_norm = true
+				move_mode_button.disabled = true
+				remove_mode_button.disabled = true
+				
+				if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+					day_start_cash = balance
+					day_start_grand_total = balance
+				else:
+					day_start_grand_total = (share_stack * current_price) + balance
+				
+				
+				tokens += short_reward
+	#			buy_queued_button.visible = false
+	#			sell_queued_button.visible = true
+				disable_all_skill()
+				
+				
+				
+				immediate_buy_trigger(true)
+				
+				await immediate_buy_end
+				
+				play_queued_cards()
+	
+	else:
+		nobuy_sfx.play()
+		token_text.shake_hori()
 
 
 
@@ -11346,7 +11473,7 @@ func play_queued_cards():
 	var tickstoadd = 0
 	var prev_id = 0
 	
-
+	trade_phase_start.emit()
 		
 	for x in queued_skills.get_child_count():
 		var target = queued_skills.get_child(n)
@@ -11436,76 +11563,135 @@ func play_next_skill(not_skill = false):
 		
 		if queued_skills.get_child_count() >= index + 1:
 			if current_queue_skill.get_index() != 0:
-				var idindex = 0
-				#FOR EVERY TAG THE CARD HAS:
-				for v in current_queue_skill.id.size():
+				#BELOW IS FOR COMBO BASED ON COLOR
+				var sum : int = 0
+				#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
+				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != current_queue_skill.mycolor and current_queue_skill.has_repeated == false:
 					n = 2
-					var sum : int = 0
-					if current_queue_skill.id.size() > idindex:
-						
-						#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
-						if queued_skills.get_child(index).id.has(current_queue_skill.id[idindex]) == false and current_queue_skill.has_repeated == false:
-							
-							
-							#SUM = HOW MANY CARDS ARE IN COMBO
-							while queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true and n <= index:
-								n+=1
-								sum += 1
-								#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
-								#print("///CURRENTLY CHECKING 2 " + str(sum))
-							if sum == 4:
-								five_row.emit()
-								
-							if sum >= min_cards_for_combo:
-							#if n-2 >= min_cards_for_combo: 
-								current_queue_skill.has_repeated = true
-								combo_triggered.emit()
-								combo_sfx.play()
-								n -= 1
-							
-								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
-								#queued_tick += sum
-								queued_tick += n-1
-								current_queue_skill = queued_skills.get_child(index-n)
-								current_queue_skill.remaining_repeat_count += 1
-								break
-								
-						idindex += 1
+					#SUM = HOW MANY CARDS ARE IN COMBO
+					while queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
+						n+=1
+						sum += 1
+						#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
+						#print("///CURRENTLY CHECKING 2 " + str(sum))
+					if sum == 4:
+						five_row.emit()
+
+					if sum >= min_cards_for_combo:
+					#if n-2 >= min_cards_for_combo: 
+						current_queue_skill.has_repeated = true
+						combo_triggered.emit()
+						combo_sfx.play()
+						n -= 1
+
+						#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
+						#queued_tick += sum
+						queued_tick += n-1
+						current_queue_skill = queued_skills.get_child(index-n)
+						current_queue_skill.remaining_repeat_count += 1
+				
+				
+				
+				#BELOW IS COMBO BASED ON TYPE
+#				#FOR EVERY TAG THE CARD HAS:
+#				for v in current_queue_skill.id.size():
+#					n = 2
+#					var sum : int = 0
+#					if current_queue_skill.id.size() > idindex:
+#
+#						#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
+#						if queued_skills.get_child(index).id.has(current_queue_skill.id[idindex]) == false and current_queue_skill.has_repeated == false:
+#
+#
+#							#SUM = HOW MANY CARDS ARE IN COMBO
+#							while queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true and n <= index:
+#								n+=1
+#								sum += 1
+#								#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
+#								#print("///CURRENTLY CHECKING 2 " + str(sum))
+#							if sum == 4:
+#								five_row.emit()
+#
+#							if sum >= min_cards_for_combo:
+#							#if n-2 >= min_cards_for_combo: 
+#								current_queue_skill.has_repeated = true
+#								combo_triggered.emit()
+#								combo_sfx.play()
+#								n -= 1
+#
+#								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
+#								#queued_tick += sum
+#								queued_tick += n-1
+#								current_queue_skill = queued_skills.get_child(index-n)
+#								current_queue_skill.remaining_repeat_count += 1
+#								break
+#
+#						idindex += 1
 		
 		else:
 			n = 2
+			#BELOW FOR COLOR BASED COMBO
 			var idindex = 0
-			for v in current_queue_skill.id.size():
+
+			var sum : int = 0
 				
-				n = 2
-				var sum : int = 0
+			if current_queue_skill.has_repeated == false:
+					
+					
+				while index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
+					n+=1
+					sum += 1
+					print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
 				
-				if current_queue_skill.id.size() > idindex:
-					if current_queue_skill.has_repeated == false:
-						
-						
-						while index-n >= 0 and queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true:
-							n+=1
-							sum += 1
-							print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
-						
-						if sum == 4:
-							five_row.emit()
-						
-						#COMBO IF 3 OR MORE CARDS ARE IN A ROW
-						if sum >= min_cards_for_combo:
-							current_queue_skill.has_repeated = true
-							combo_triggered.emit()
-							combo_sfx.play()
-							n -= 1
-							
-							#already_triggered_skill = current_queue_skill
-							queued_tick += sum
-							current_queue_skill = queued_skills.get_child(index-n)
-							current_queue_skill.remaining_repeat_count += 1
-							break
-							
-					idindex += 1
+				if sum == 4:
+					five_row.emit()
+				
+				#COMBO IF 3 OR MORE CARDS ARE IN A ROW
+				if sum >= min_cards_for_combo:
+					current_queue_skill.has_repeated = true
+					combo_triggered.emit()
+					combo_sfx.play()
+					n -= 1
+					
+					#already_triggered_skill = current_queue_skill
+					queued_tick += sum
+					current_queue_skill = queued_skills.get_child(index-n)
+					current_queue_skill.remaining_repeat_count += 1
+					
+
+			#BELOW FOR TYPE BASED COMBO
+#			var idindex = 0
+#			for v in current_queue_skill.id.size():
+#
+#				n = 2
+#				var sum : int = 0
+#
+#				if current_queue_skill.id.size() > idindex:
+#					if current_queue_skill.has_repeated == false:
+#
+#
+#						while index-n >= 0 and queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true:
+#							n+=1
+#							sum += 1
+#							print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
+#
+#						if sum == 4:
+#							five_row.emit()
+#
+#						#COMBO IF 3 OR MORE CARDS ARE IN A ROW
+#						if sum >= min_cards_for_combo:
+#							current_queue_skill.has_repeated = true
+#							combo_triggered.emit()
+#							combo_sfx.play()
+#							n -= 1
+#
+#							#already_triggered_skill = current_queue_skill
+#							queued_tick += sum
+#							current_queue_skill = queued_skills.get_child(index-n)
+#							current_queue_skill.remaining_repeat_count += 1
+#							break
+#
+#					idindex += 1
 		
 		card_triggered.emit()
 			
@@ -11756,7 +11942,7 @@ func show_combos_visually():
 			
 			var index = target_skill.get_index() + 1
 			
-			
+			#FOR COLOR BASED COMBO
 			#CHECKING COMBO IN GENERAL
 			
 			target_skill.skill_shine
@@ -11764,38 +11950,62 @@ func show_combos_visually():
 			var shine_shader = target_skill.skill_shine
 			shine_shader.set("shader_parameter/speed" , 0.7/Engine.time_scale)
 			
-			
 			if queued_skills.get_child_count() >= index + 1:
-				#CHECK FOR EACH typeID
-				var idindex = 0
-				for v in target_skill.id.size():
-					#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
-					if queued_skills.get_child(index).id.has(target_skill.id[idindex]) == false:
-						var n = 2
+				#FOR COLOR BASED COMBO
+				#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
+				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != target_skill.mycolor:
+					var n = 2
+					
+					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+					if target_skill.get_index() != 0:
+						var sum : int = 0
+						#SUM = HOW MANY CARDS ARE IN COMBO
+						#WHILE PREV CARD HAS THE CHECKING TYPE
+						while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
+							#queued_skills.get_child(index-n).skill_shine.visible = true
+							sum += 1
+							n += 1
 						
-						#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
-						if target_skill.get_index() != 0:
-							var sum : int = 0
-							#SUM = HOW MANY CARDS ARE IN COMBO
-							#WHILE PREV CARD HAS THE CHECKING TYPE
-							while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
-								#queued_skills.get_child(index-n).skill_shine.visible = true
-								sum += 1
+						n = 2
+						
+						if sum >= min_cards_for_combo:
+							target_skill.skill_shine.visible = true
+							
+							while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
+								queued_skills.get_child(index-n).skill_shine.visible = true
 								n += 1
-							
-							n = 2
-							
-							if sum >= min_cards_for_combo:
-								target_skill.skill_shine.visible = true
-								
-								while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
-									queued_skills.get_child(index-n).skill_shine.visible = true
-									n += 1
-				
-					idindex += 1
+			
+			
+				#FOR TYPE BASED COMBO
+				#CHECK FOR EACH typeID
+#				var idindex = 0
+#				for v in target_skill.id.size():
+#					#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
+#					if queued_skills.get_child(index).id.has(target_skill.id[idindex]) == false:
+#						var n = 2
+#
+#						#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+#						if target_skill.get_index() != 0:
+#							var sum : int = 0
+#							#SUM = HOW MANY CARDS ARE IN COMBO
+#							#WHILE PREV CARD HAS THE CHECKING TYPE
+#							while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+#								#queued_skills.get_child(index-n).skill_shine.visible = true
+#								sum += 1
+#								n += 1
+#
+#							n = 2
+#
+#							if sum >= min_cards_for_combo:
+#								target_skill.skill_shine.visible = true
+#
+#								while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+#									queued_skills.get_child(index-n).skill_shine.visible = true
+#									n += 1
+#
+#					idindex += 1
 			
 			else:
-				
 				var idindex = 0
 				
 				for v in target_skill.id.size():
@@ -11805,7 +12015,7 @@ func show_combos_visually():
 					if target_skill.get_index() != 0:
 						var sum : int = 0
 						#SUM = HOW MANY CARDS ARE IN COMBO
-						while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+						while queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
 							#queued_skills.get_child(index-n).skill_shine.visible = true
 							sum += 1
 							n += 1
@@ -11814,11 +12024,36 @@ func show_combos_visually():
 						if sum >= min_cards_for_combo:
 							target_skill.skill_shine.visible = true
 							
-							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
+							while queued_skills.get_child(index-n).mycolor != "NULL" and n <= index and queued_skills.get_child(index-n).mycolor == target_skill.mycolor:
 								queued_skills.get_child(index-n).skill_shine.visible = true
 								n += 1
 					
 					idindex += 1
+				
+				#TYPE BASED COMBO
+#				var idindex = 0
+#
+#				for v in target_skill.id.size():
+#					var n = 2
+#
+#					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+#					if target_skill.get_index() != 0:
+#						var sum : int = 0
+#						#SUM = HOW MANY CARDS ARE IN COMBO
+#						while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+#							#queued_skills.get_child(index-n).skill_shine.visible = true
+#							sum += 1
+#							n += 1
+#
+#						n = 2
+#						if sum >= min_cards_for_combo:
+#							target_skill.skill_shine.visible = true
+#
+#							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
+#								queued_skills.get_child(index-n).skill_shine.visible = true
+#								n += 1
+#
+#					idindex += 1
 					
 			qq += 1
 			
@@ -11974,25 +12209,24 @@ func immediate_buy_trigger(temp_shorting_now = false):
 	
 
 	if short_sell_is >= 1 or temp_shorting_now == true:
-		amount = -floorf(((balance * short_sell_lev) + negative_buy_limit) / current_price)
-
-
+		amount = -1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0)
+		print("ammmmmount ", amount)
 	
-	share_stack += amount
-	balance -= amount * current_price
+	share_stack += float(amount)
+	balance -= float(amount) * float(current_price)
 	
-	total_assets = ((asset_modifier + share_stack) * current_price)
-	buy_price = current_price
-	bought_amount = amount * current_price
+	total_assets = float(((float(asset_modifier) + float(share_stack)) * float(current_price)))
+	buy_price = float(current_price)
+	bought_amount = float(amount) * float(current_price)
 	
-	var current_total = total_assets + balance
-	gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
+	var current_total : float = float(total_assets) + float(balance)
+	gain_percent = ((float(current_total) - float(day_start_grand_total)) / float(day_start_grand_total)) * 100.0
 
 	newday_animation.play("NewPhase")
 	buy_stock_audio.play()
 	
 	var temla = tr("BOUGHT XXX SHARES!")
-	temla = temla.replace("XXX", str(amount))
+	temla = temla.replace("XXX", str(format_number_big(float(amount))))
 	format_new_log(temla, true) # TRANSLATORS: CONTEXT HERE IS 'BOUGHT XXX NUMBER OF SHARES'
 	
 	
@@ -12327,7 +12561,7 @@ func reset_all_flags():
 	for x in queued_skills.get_child_count():
 		var target = queued_skills.get_child(n)
 		if target is MySkillButton:
-			target.remaining_repeat_count = target.starting_repeat_count
+			target.remaining_repeat_count = 0#target.starting_repeat_count
 			target.has_repeated = false
 			target.skill_triggered = false
 			
@@ -12805,6 +13039,9 @@ var event_reroll_cost : int = 50
 signal new_day_signal
 signal hand_fully_drawn
 
+#after initial trade/skip button press
+signal trade_phase_start
+
 signal monday_started
 signal tuesday_started
 signal wednesday_started
@@ -12840,6 +13077,10 @@ signal last_card_finished_trigger
 #EMITTED BEFORE THE CARD TRIGGERS, AFTER IT IS LOADED - THIS WILL SEND OUT A SIGNAL BEFORE THE CARD IS DELETED FROM ITS OWN EFFECT
 signal pre_first_card_trigger
 signal pre_card_the_police_trigger
+
+#MOVE/REMOVE CARDS
+signal moved_card
+signal replaced_card
 
 #SPECIFIC CARDS
 

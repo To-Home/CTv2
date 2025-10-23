@@ -1239,7 +1239,7 @@ var norm_items : Dictionary = {
 	
 	"1101" : {
 		"name" : tr("THE INSIDER"),
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/insider_alt2.png"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/insider.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -2211,7 +2211,7 @@ var norm_items : Dictionary = {
 	
 	"2101" : {
 		"name" : tr("THE OUTSIDER"),
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/outsider_alt2.png"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/outsider.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -2832,6 +2832,36 @@ func check_signal(mainscreen : main, mybutton: MySkillButton):
 
 
 
+func set_skill_color(mainscreen: main, mybutton: MySkillButton):
+	#SETUP BASIC
+	if mybutton.myindex > 1000:
+		if mybutton.myindex <= 1999:
+			mybutton.mycolor = "GREEN"
+		else:
+			mybutton.mycolor = "RED"
+	else:
+		if mybutton.myindex <= 199:
+			mybutton.mycolor = "GREEN"
+		else:
+			mybutton.mycolor = "RED"
+	
+	#OTHER SPECIAL CARDS THAT HAVE WRONG ID OR ADAPTIVE COLOR
+	
+	if mybutton.myindex == 1000:
+		mybutton.mycolor = "BLACK"
+	
+	if mybutton.myindex == 1112:
+		mybutton.mycolor = "RED"
+	
+	if mybutton.myindex == 1104:
+		if mybutton.stack < 0:
+			mybutton.mycolor = "RED"
+	
+	if mybutton.myindex == 2110:
+		if mybutton.stack > 0:
+			mybutton.mycolor = "GREEN"
+	
+	
 func setup_desc_0(mainscreen:main, mybutton = null) -> String:
 	var desc = "THERE USED TO BE A CARD HERE..."
 	
@@ -3612,7 +3642,7 @@ func setup_desc_112(mainscreen:main, mybutton = null) -> String:
 			n += 1
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
 			desc = desc.replace("+xxx", str(vol*100))
@@ -4267,7 +4297,7 @@ func setup_desc_212(mainscreen:main, mybutton = null) -> String:
 			n += 1
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-xxx", str(vol*100))
 		else:
@@ -6935,7 +6965,7 @@ func on_visible_trigger_2017(mainscreen:main, mybutton:MySkillButton):
 				"level": mybutton.level
 			}	
 			
-			mainscreen.current_remaining_deck[str(newkey)] = {
+			mainscreen.current_trash_deck[str(newkey)] = {
 				"index": 2017,
 				"stack": mybutton.stack,
 				"tags": {},
@@ -6970,7 +7000,7 @@ func setup_desc_2018(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("-5% PRICE.\n\nTHIS CARD IS CONSIDERED TO HAVE ALL TYPES.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
 			desc = desc.replace("-5", str(vol*100))
@@ -7344,7 +7374,7 @@ func setup_desc_1102(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("+5% PRICE.")
 	if mybutton != null:
 		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
 			desc = desc.replace("+5%", str(vol*100) + "%")
@@ -7394,7 +7424,7 @@ func setup_desc_1103(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("IF PRICE IS OVER $100, -10% PRICE.\n\nIF PRICE IS UNDER $100, +10% PRICE.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 
 		desc = desc.replace("10%", str(abs(vol*100)) + "%")
 
@@ -7436,12 +7466,12 @@ func active_item_1104(mainscreen:main, mybutton = null):
 		
 func setup_desc_1104(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\n+0% PRICE.\n\nIF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1%.\n\nOTHERWISE, MODIFY EFFECT BY -2% INSTEAD.")
+	var desc = tr("UNCOMMON\n\n+0% PRICE.\n\nIF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1%.\n\nOTHERWISE, MODIFY EFFECT BY -1% INSTEAD.")
 	if mybutton != null:
 		
 		var vol = (mybutton.stack)/100
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+0%", str(vol*100) + "%")
 		else:
@@ -7460,13 +7490,16 @@ func on_visible_trigger_1104(mainscreen:main, mybutton:MySkillButton):
 		if mainscreen.current_price >= 100:
 			mybutton.stack += 1
 		else:
-			mybutton.stack -= 2
+			mybutton.stack -= 1
 		
 		if mybutton.stack < 0:
 			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer_nega.png")
+			mybutton.mycolor = "RED"
 		else:
 			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer.png")
-
+			mybutton.mycolor = "GREEN"
+			
+			
 	if mybutton.scale.x < 3:
 		mybutton.scale *= 1.1
 	mybutton.animation_player.play("bounce")
@@ -7571,10 +7604,10 @@ func active_item_1106(mainscreen:main, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		
 		
-		var vol = 0.02
+		var vol = mybutton.stack/100
 			
-		for x in mybutton.stack:
-			vol *= 2
+#		for x in mybutton.stack:
+#			vol *= 2
 				
 
 		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -7590,22 +7623,28 @@ func active_item_1106(mainscreen:main, mybutton = null):
 		
 func setup_desc_1106(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n+2% PRICE.\n\nIF PRICE IS UNDER $10 AFTER TRIGGERING, PERMANENTLY DOUBLE THIS CARD'S EFFECT.")
+	var desc = tr("RARE\n\n+xxx% PRICE.\n\nIF PRICE IS UNDER $10 AFTER TRIGGERING, PERMANENTLY INCREASE THIS CARD'S EFFECT BY +3%.")
 	
 	if mybutton != null:
 		
-		var vol = 0.02
+		var vol = mybutton.stack / 100
 		
-		for x in mybutton.stack:
-			vol *= 2
+#		for x in mybutton.stack:
+#			vol *= 2
 				
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
+		
+		
 		if vol < 0:
-			desc = desc.replace("+2", str(vol*100))
+			desc = desc.replace("+xxx", str(vol*100))
 		else:
-			desc = desc.replace("2", str(vol*100))
-	
+			desc = desc.replace("xxx", str(vol*100))
+
+	else:
+		desc = desc.replace("xxx", str(0))
+		
+		
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -7616,7 +7655,7 @@ func on_visible_trigger_1106(mainscreen:main, mybutton:MySkillButton):
 	check_signal(mainscreen,mybutton)
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		if mainscreen.current_price < 10:
-			mybutton.stack += 1
+			mybutton.stack += 3
 		
 	if mybutton.scale.x < 3:
 		mybutton.scale *= 1.1
@@ -7650,7 +7689,7 @@ func setup_desc_1107(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc_text = desc_text.replace("+10", str(vol*100))
 		else:
@@ -7728,7 +7767,7 @@ func setup_desc_1108(mainscreen:main, mybutton = null) -> String:
 	var desc_text = tr("IF QUEUED IN FIRST SLOT, PRICE +10%.\n\nOTHERWISE, DOES NOTHING.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc_text = desc_text.replace("+10", str(vol*100))
 		else:
@@ -7816,15 +7855,15 @@ func active_item_1110(mainscreen:main, mybutton = null):
 		var index = mybutton.get_index()
 		var vol = 0.01
 		
-		if mybutton.get_index() != 0:
-			if mainscreen.queued_skills.get_child(index-1).id.has(0) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
-				mainscreen.queued_skills.get_child(index-1).deactivate = true
-			
-		
-		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:	
-			if mainscreen.queued_skills.get_child(index+1).id.has(0) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
-				mainscreen.queued_skills.get_child(index+1).deactivate = true
-			
+#		if mybutton.get_index() != 0:
+#			if mainscreen.queued_skills.get_child(index-1).id.has(0) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+#				mainscreen.queued_skills.get_child(index-1).deactivate = true
+#
+#
+#		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:	
+#			if mainscreen.queued_skills.get_child(index+1).id.has(0) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+#				mainscreen.queued_skills.get_child(index+1).deactivate = true
+#
 
 			
 		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -7847,7 +7886,7 @@ func setup_desc_1110(mainscreen:main, mybutton = null) -> String:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
 		
 		var vol = (0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+1", str(vol*100))
 		else:
@@ -7896,9 +7935,9 @@ func active_item_1111(mainscreen:main, mybutton = null):
 		
 		var index = mybutton.get_index()
 		
-		if index + 1 != mainscreen.queued_skills.get_child_count():
-			mainscreen.queued_skills.get_child(index+1).deactivate = true
-			
+#		if index + 1 != mainscreen.queued_skills.get_child_count():
+#			mainscreen.queued_skills.get_child(index+1).deactivate = true
+#
 			
 			
 	else:
@@ -7913,7 +7952,7 @@ func setup_desc_1111(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc_text = desc_text.replace("+10", str(vol*100))
 		else:
@@ -7995,7 +8034,7 @@ func setup_desc_1112(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("UNIQUE\n\n-3% PRICE.\n\nTRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD")
 	if mybutton != null:
 		var vol = (-0.03 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-3", str(vol*100))
 		else:
@@ -8084,7 +8123,7 @@ func setup_desc_1113(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+?", str(vol*100))
 		else:
@@ -8140,7 +8179,7 @@ func setup_desc_1114(mainscreen:main, mybutton = null) -> String:
 
 	if mybutton != null:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 				desc = desc.replace("+1", str(vol*100))
 		else:
@@ -8180,7 +8219,7 @@ func on_visible_trigger_1114(mainscreen:main, mybutton:MySkillButton):
 						"level": mybutton.level
 					}	
 					
-					mainscreen.current_remaining_deck[str(newkey)] = {
+					mainscreen.current_trash_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
 						"tags": {},
@@ -8207,7 +8246,7 @@ func on_visible_trigger_1114(mainscreen:main, mybutton:MySkillButton):
 						"level": mybutton.level
 					}	
 					
-					mainscreen.current_remaining_deck[str(newkey)] = {
+					mainscreen.current_trash_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
 						"tags": {},
@@ -8554,7 +8593,7 @@ func setup_desc_1118(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("+2% PRICE.\nGAIN +2 TOKENS.")
 	if mybutton != null:
 		var vol = (0.02 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+2%", str(vol*100) + "%")
 		else:
@@ -8602,7 +8641,7 @@ func setup_desc_1119(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("IF HOLDING 10 OR LESS TOKENS, PRICE +10%. OTHERWISE, DOES NOTHING.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+10", str(vol*100))
 		else:
@@ -8651,7 +8690,7 @@ func setup_desc_1120(mainscreen:main, mybutton = null) -> String:
 		var vol = (mybutton.stack)/100
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol <= 0:
 			desc = desc.replace("+xxx", str(vol*100))
 			desc = desc.replace("yyy", str(vol*100))
@@ -8811,7 +8850,7 @@ func setup_desc_1122(mainscreen:main, mybutton = null) -> String:
 	if mybutton != null:
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+xxx", str(vol*100))
 		else:
@@ -8870,7 +8909,7 @@ func setup_desc_1124(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+7", str(vol*100))
 			desc = desc.replace("3", str(mybutton.stack))
@@ -8926,7 +8965,7 @@ func setup_desc_1125(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+7", str(vol*100))
 			desc = desc.replace("3", str(mybutton.stack))
@@ -9064,7 +9103,7 @@ func setup_desc_1127(mainscreen:main, mybutton = null) -> String:
 		
 
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+10", str(vol*100))
 		else:
@@ -9491,7 +9530,7 @@ func setup_desc_2102(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("-5% PRICE.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-5%", str(vol*100) + "%")
 			desc = desc.replace("-6%", str(vol*200) + "%")
@@ -9793,7 +9832,7 @@ func setup_desc_2106(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc_text = desc_text.replace("+10", str(vol*100))
 		else:
@@ -9876,7 +9915,7 @@ func setup_desc_2107(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("IF QUEUED IN THE LAST SLOT, PRICE -10%.\n\nDOES NOTHING OTHERWISE.")
 	if mybutton != null:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-10", str(vol*100))
 		else:
@@ -9929,7 +9968,7 @@ func setup_desc_2108(mainscreen:main, mybutton = null) -> String:
 		vol = -0.01 * ((mainscreen.queued_skills.get_child_count() - 1) - mybutton.get_index())
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-xxx", str(vol*100))
 		else:
@@ -10011,7 +10050,7 @@ func setup_desc_2109(mainscreen:main, mybutton = null) -> String:
 		var vol : float = -0.05
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-5", str(vol*100))
 		else:
@@ -10089,7 +10128,7 @@ func setup_desc_2110(mainscreen:main, mybutton = null) -> String:
 		
 			
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-10", str(vol*100))
 		else:
@@ -10124,7 +10163,7 @@ func on_visible_trigger_2110(mainscreen:main, mybutton:MySkillButton):
 		
 		if mybutton.stack > 0:
 			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/scale_in_pos.png")
-			
+			mybutton.mycolor = "GREEN"
 			
 	if mybutton.scale.x < 3:
 		mybutton.scale *= 1.1
@@ -10301,7 +10340,7 @@ func setup_desc_2113(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-?", str(vol*100))
 		else:
@@ -10373,7 +10412,7 @@ func setup_desc_2114(mainscreen:main, mybutton = null) -> String:
 		var vol : float = -0.1
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		var total_boost: float = 0.0
 		for x in mainscreen.queued_skills.get_child_count():
 			var target = mainscreen.queued_skills.get_child(n)
@@ -10451,7 +10490,7 @@ func setup_desc_2115(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nIF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-5", str(vol*100))
 		else:
@@ -10544,7 +10583,7 @@ func setup_desc_2116(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-5", str(vol*100))
 		else:
@@ -10606,7 +10645,7 @@ func setup_desc_2117(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("-2% PRICE.\nGAIN +2 TOKENS.")
 	if mybutton != null:
 		var vol = (-0.02 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-2", str(vol*100))
 		else:
@@ -10657,7 +10696,7 @@ func setup_desc_2118(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("IF HOLDING 10 OR MORE TOKENS, -10% PRICE. OTHERWISE, DOES NOTHING.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-10", str(vol*100))
 		else:
@@ -10704,7 +10743,7 @@ func setup_desc_2119(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nGAIN +0 TOKEN(S) WHEN THIS CARD IS DELETED IN QUEUE.\n\nREWARD INCREASES BY +3 ON TRIGGER.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("0", str(mybutton.stack))
 			desc = desc.replace("-5", str(vol*100))
@@ -10758,7 +10797,7 @@ func setup_desc_2120(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("+7", str(vol*100))
 			desc = desc.replace("3", str(mybutton.stack))
@@ -10792,7 +10831,7 @@ func on_visible_trigger_2120(mainscreen:main, mybutton:MySkillButton):
 					"level": 0
 				}	
 				
-				mainscreen.current_remaining_deck[str(newkey)] = {
+				mainscreen.current_trash_deck[str(newkey)] = {
 					"index": 2119,
 					"stack": 0,
 					"tags": {},
@@ -10841,7 +10880,7 @@ func setup_desc_2121(mainscreen:main, mybutton = null) -> String:
 		
 
 		var vol = (-0.3 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-30", str(vol*100))
 		else:
@@ -10905,7 +10944,7 @@ func setup_desc_2122(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("-7% PRICE.\n\nDELETED FROM DECK AFTER 3 TRIGGER(S)")
 	if mybutton != null:
 		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-7", str(vol*100))
 			desc = desc.replace("3", str(mybutton.stack))
@@ -10964,7 +11003,7 @@ func setup_desc_2123(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nINCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS BY +30%.\n\nTHIS CARD IS DELETED AFTER 2 TRIGGER(S). WHEN THIS CARD IS DELETED IN QUEUE, SET UNCOMMON AND RARE CARD SPAWN CHANCE TO 0%.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("2", str(mybutton.stack))
 			desc = desc.replace("-5", str(vol*100))
@@ -11116,7 +11155,7 @@ func setup_desc_2125(mainscreen:main, mybutton = null) -> String:
 
 			n += 1
 			
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
 			desc = desc.replace("-2", str(vol*100))
@@ -11241,7 +11280,7 @@ func setup_desc_2127(mainscreen:main, mybutton = null) -> String:
 	var desc = tr("RARE\n\n-10% PRICE.\nGAIN +25 TOKENS.\n\nDELETED FROM DECK AFTER 2 TRIGGER(S).\nLOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE.")
 	if mybutton != null:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-10", str(vol*100))
 			desc = desc.replace("2", str(mybutton.stack))
@@ -11649,7 +11688,7 @@ func setup_desc_2132(mainscreen:main, mybutton = null) -> String:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
 		
 		var vol = (-0.02 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		vol = snappedf(vol, 0.01)
+		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("-2", str(vol*100))
 		else:

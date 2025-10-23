@@ -51,7 +51,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"6" : {
-		"name" : "PSYCHIDELIC",
+		"name" : "PSYCHEDELIC",
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_psy.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -655,7 +655,7 @@ func active_pill_10(mainscreen:main, mybutton = null):
 
 	var action_done = 0
 	
-	while action_done < 10:
+	while action_done < mainscreen.skill_slot:
 		var target = mainscreen.queued_skills.get_child(0)
 		if target is MySkillButton:
 			target.animation_player.play("inactive_bounce")

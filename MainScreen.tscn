@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://hlc6ebk1315o" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -11458,11 +11458,12 @@ offset_bottom = 653.0
 mouse_filter = 2
 
 [node name="move_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(150, 35)
 layout_mode = 2
-offset_left = -102.0
-offset_right = 58.0
-offset_bottom = 40.0
+offset_left = -86.0
+offset_top = -2.0
+offset_right = 64.0
+offset_bottom = 33.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_iw8w1")
@@ -11476,17 +11477,18 @@ text = "MOVE"
 visible = false
 material = ExtResource("28_nrjhp")
 layout_mode = 0
-offset_right = 160.0
+offset_right = 150.0
 offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.47451, 0.780392, 0.980392, 1)
 
 [node name="remove_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(150, 35)
 layout_mode = 2
-offset_left = 61.0
-offset_right = 221.0
-offset_bottom = 41.0
+offset_left = 72.0
+offset_top = -3.0
+offset_right = 222.0
+offset_bottom = 32.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_styles/normal = SubResource("StyleBoxTexture_arbvb")
@@ -11500,8 +11502,8 @@ text = "REMOVE"
 visible = false
 material = ExtResource("28_nrjhp")
 layout_mode = 0
-offset_right = 160.0
-offset_bottom = 40.0
+offset_right = 150.0
+offset_bottom = 35.0
 mouse_filter = 2
 color = Color(1, 0.721569, 0.678431, 1)
 
@@ -11592,9 +11594,9 @@ expand_mode = 1
 [node name="GuideCombo" type="Button" parent="TradeScreen/MySkills/MyCardsFrame"]
 layout_mode = 0
 offset_left = 795.0
-offset_top = 483.0
+offset_top = 481.0
 offset_right = 905.0
-offset_bottom = 507.0
+offset_bottom = 505.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 16
@@ -11899,16 +11901,11 @@ offset_bottom = 738.0
 focus_mode = 0
 disabled = true
 
-[node name="DeleteContainer" type="HBoxContainer" parent="TradeScreen/MySkills"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="AllSkillsBox" type="HBoxContainer" parent="TradeScreen/MySkills"]
 layout_mode = 0
 offset_left = 99.0
 offset_top = 656.0
-offset_right = 1079.0
+offset_right = 846.0
 offset_bottom = 736.0
 mouse_filter = 2
 theme_override_constants/separation = 100
@@ -11942,14 +11939,10 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MySkill9" parent="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" instance=ExtResource("133_jrokp")]
-visible = false
 layout_mode = 2
-view_only = true
 
 [node name="MySkill10" parent="TradeScreen/MySkills/AllSkillsBox/QueuedSkills" instance=ExtResource("133_jrokp")]
-visible = false
 layout_mode = 2
-view_only = true
 
 [node name="ActiveMySkills" type="HBoxContainer" parent="TradeScreen/MySkills/AllSkillsBox"]
 modulate = Color(0.670588, 0.670588, 0.670588, 1)
@@ -12471,6 +12464,9 @@ bus = &"sfx"
 stream = ExtResource("177_hnh8s")
 bus = &"sfx"
 
+[node name="gameOverSfx1" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("110_hq44b")
+
 [node name="game_over_sfx" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("109_131vq")
 bus = &"sfx"
@@ -12643,7 +12639,7 @@ autostart = true
 
 [node name="giveupScreen" type="Control" parent="."]
 visible = false
-z_index = 1
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_left = 431.0
@@ -12700,7 +12696,7 @@ text = "BACK"
 
 [node name="GameOverScreen" type="Control" parent="."]
 visible = false
-z_index = 1
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_left = 86.0
@@ -12850,6 +12846,7 @@ text = "MAIN MENU"
 
 [node name="VictoryScreen" type="Control" parent="."]
 visible = false
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_left = 87.0
@@ -13230,7 +13227,7 @@ text = "[center][shake]PROMOTED"
 
 [node name="EndVisibility" type="Control" parent="."]
 visible = false
-z_index = 3
+z_index = 100
 layout_mode = 3
 anchors_preset = 0
 offset_left = -126.0
