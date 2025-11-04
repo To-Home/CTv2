@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="3_uis4f"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
 [ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
-[ext_resource type="Theme" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]
@@ -573,7 +573,12 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[right]60"
 
+[node name="VisualTrigger" type="Timer" parent="."]
+wait_time = 0.267
+autostart = true
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
 [connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed"]
+[connection signal="timeout" from="VisualTrigger" to="." method="_on_visual_trigger_timeout"]

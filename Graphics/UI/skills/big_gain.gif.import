@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://7kc34pi6hst"
+path="res://.godot/imported/big_gain.gif-d62586322084ef23327c623a682d5596.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/big_gain.gif"
+dest_files=["res://.godot/imported/big_gain.gif-d62586322084ef23327c623a682d5596.tres"]
+
+[params]
+
+frames_per_second=30

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="3_chihl"]
 [ext_resource type="Script" path="res://CardThumbButton0.gd" id="4_fcu8y"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_ovuh5"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="7_222hi"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="8_lg1yy"]
 [ext_resource type="Texture2D" uid="uid://b3d5p50a8u1tb" path="res://Graphics/UI/FRAMES/downarrow.png" id="9_pcd5l"]
@@ -149,18 +149,18 @@ script = ExtResource("1_sqlof")
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 0
 offset_left = -416.0
-offset_top = -493.0
+offset_top = -477.0
 offset_right = 388.0
-offset_bottom = -260.0
+offset_bottom = -244.0
 color = Color(0, 0, 0, 1)
 
 [node name="DeckDisplayFrame" type="Panel" parent="."]
 custom_minimum_size = Vector2(822, 328)
 layout_mode = 0
 offset_left = -421.0
-offset_top = -530.0
+offset_top = -514.0
 offset_right = 401.0
-offset_bottom = -202.0
+offset_bottom = -186.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_tj8af")
 
@@ -386,10 +386,6 @@ text = "[right]Buy [color=gold]1[/color] share [color=gold] (-$10)[/color]
 [node name="MySkill0" parent="DeckDisplayFrame" instance=ExtResource("8_lg1yy")]
 visible = false
 layout_mode = 2
-offset_left = 30.0
-offset_top = 90.0
-offset_right = 110.0
-offset_bottom = 170.0
 view_only = true
 
 [node name="HBoxCards" type="GridContainer" parent="DeckDisplayFrame"]
@@ -434,6 +430,7 @@ bbcode_enabled = true
 text = "[center]1/1"
 
 [node name="PrevPageButton" type="Button" parent="DeckDisplayFrame/Control"]
+modulate = Color(0.356863, 1, 0.627451, 1)
 layout_mode = 0
 offset_left = 331.0
 offset_top = 238.0
@@ -449,6 +446,7 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_2s74f")
 disabled = true
 
 [node name="NextPageButton" type="Button" parent="DeckDisplayFrame/Control"]
+modulate = Color(0.356863, 1, 0.627451, 1)
 layout_mode = 0
 offset_left = 447.0
 offset_top = 239.0
@@ -551,9 +549,9 @@ text = "REMAINING CARDS"
 [node name="CloseButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 338.0
-offset_top = -481.0
+offset_top = -465.0
 offset_right = 378.0
-offset_bottom = -449.0
+offset_bottom = -433.0
 focus_mode = 0
 theme = ExtResource("6_c134k")
 theme_override_font_sizes/font_size = 24

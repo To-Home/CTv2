@@ -1,6 +1,6 @@
 [gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -296,6 +296,7 @@ offset_right = 40.0
 offset_bottom = -112.0
 
 [node name="LegacyBgmButton" type="Button" parent="Sound/LegacyBgmMode"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 0
 offset_left = 264.0
@@ -355,6 +356,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="DisplayModeButton" type="Button" parent="Display/VBoxContainer/DisplayMode"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -388,6 +390,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="MouseButton" type="Button" parent="Display/VBoxContainer/MouseMovement"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -434,6 +437,7 @@ text = "NOISE FILTER"
 script = ExtResource("10_xnsd4")
 
 [node name="NoiseButton" type="Button" parent="Display/VBoxContainer/NoiseFilter"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -453,6 +457,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="CrtButton" type="Button" parent="Display/VBoxContainer/CrtEffect"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -486,6 +491,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="GlowButton" type="Button" parent="Display/VBoxContainer/GlowEffect"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 142.0
@@ -531,6 +537,7 @@ text = "SATURATED COLORS"
 script = ExtResource("10_xnsd4")
 
 [node name="DesaturateButton" type="Button" parent="Display/VBoxContainer/Control"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -588,6 +595,7 @@ text = "SLOWER CARD TRIGGER"
 script = ExtResource("10_xnsd4")
 
 [node name="card_speed_button" type="Button" parent="Gameplay/VBoxContainer/DisplayMode"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -621,6 +629,7 @@ text = "CARD POPUPS ON TRIGGER"
 script = ExtResource("10_xnsd4")
 
 [node name="CardPopupButton" type="Button" parent="Gameplay/VBoxContainer/DisplayMode2"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -640,6 +649,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="FovButton" type="Button" parent="Gameplay/VBoxContainer/FovEffect"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 141.0
@@ -687,6 +697,7 @@ text = "BIGGER TOOLTIP DESC."
 script = ExtResource("10_xnsd4")
 
 [node name="BigTooltipButton" type="Button" parent="Gameplay/VBoxContainer/DisplayMode4"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0
@@ -719,6 +730,7 @@ text = "ADVANCED CHART OPTIONS"
 script = ExtResource("10_xnsd4")
 
 [node name="ChartOptionButton" type="Button" parent="Gameplay/VBoxContainer/ChartOptions"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 layout_mode = 0
 offset_left = 233.0
 offset_top = 141.0
@@ -736,6 +748,7 @@ custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 
 [node name="GameSpeedButton1" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 178.0
@@ -765,6 +778,7 @@ text = "[center]1x"
 script = ExtResource("10_xnsd4")
 
 [node name="GameSpeedButton2" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 206.0
@@ -794,6 +808,7 @@ text = "[center]2x"
 script = ExtResource("10_xnsd4")
 
 [node name="GameSpeedButton4" type="Button" parent="Gameplay/VBoxContainer/GameSpeed"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
 offset_left = 233.0

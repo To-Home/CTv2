@@ -1,9 +1,9 @@
-[gd_scene load_steps=86 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=148 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -14,21 +14,30 @@
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="7_5ekwx"]
 [ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="7_rd5t5"]
 [ext_resource type="Texture2D" uid="uid://bvdjge0svvy4h" path="res://Graphics/UI/start/frame.png" id="8_4nr4h"]
+[ext_resource type="Texture2D" uid="uid://r65oyhpp7gw0" path="res://Graphics/UI/start/load_frame.png" id="8_ptijq"]
 [ext_resource type="Texture2D" uid="uid://cgww4xf2a4qdx" path="res://Graphics/UI/Buttons/nextpage2.png" id="8_ryp1j"]
 [ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="9_1tll2"]
 [ext_resource type="Texture2D" uid="uid://caufw37s4f65e" path="res://Graphics/UI/start/Sprite-0003.png" id="9_ua1mo"]
 [ext_resource type="Texture2D" uid="uid://dbgsnapm7apt6" path="res://Graphics/UI/Buttons/prevpage1.png" id="10_0nd2q"]
 [ext_resource type="Texture2D" uid="uid://dubj2opoev7wk" path="res://Graphics/UI/start/Sprite-0004.png" id="10_3dft3"]
 [ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort1.png" id="10_8wt2h"]
+[ext_resource type="Texture2D" uid="uid://b3br33se8spas" path="res://Graphics/Portraits/hand.gif" id="10_f5mbk"]
 [ext_resource type="Texture2D" uid="uid://bhh1tqx1jkp4y" path="res://Graphics/UI/start/Skillicon5_32.png" id="10_ssxgv"]
 [ext_resource type="Texture2D" uid="uid://2ooitfeqf8vx" path="res://Graphics/UI/Buttons/prevpage2.png" id="11_au034"]
 [ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="12_fgdo2"]
+[ext_resource type="Texture2D" uid="uid://bqigj882obpet" path="res://Graphics/Portraits/port2.png" id="13_0aorw"]
+[ext_resource type="StyleBox" uid="uid://c52j7goabyifw" path="res://Graphics/Portraits/lockbox_norm.tres" id="14_74ebb"]
 [ext_resource type="Texture2D" uid="uid://gyufsj666l63" path="res://Graphics/UI/Buttons/togglebutton1.png" id="14_fm3kg"]
 [ext_resource type="Texture2D" uid="uid://di3v70ro80aly" path="res://Graphics/UI/Buttons/togglebutton2.png" id="15_2uqie"]
+[ext_resource type="StyleBox" uid="uid://sr80xqcy1vb4" path="res://Graphics/Portraits/lockbox_hover.tres" id="15_cscky"]
 [ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="15_dxkhb"]
+[ext_resource type="Texture2D" uid="uid://soqynqfwuw86" path="res://Graphics/Portraits/port3.png" id="15_yxfoa"]
 [ext_resource type="Texture2D" uid="uid://dvkh55btx86rd" path="res://Graphics/UI/Buttons/togglebutton3.png" id="16_0j0j4"]
+[ext_resource type="StyleBox" uid="uid://cwcakbhbmermd" path="res://Graphics/Portraits/lockbox_press.tres" id="16_8ssmn"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="16_joe8k"]
+[ext_resource type="Texture2D" uid="uid://b56vxgfcmydig" path="res://Graphics/Portraits/TempPort4.png" id="17_npp7x"]
 [ext_resource type="AudioStream" uid="uid://ben3pte6acaxv" path="res://SFX/s2/blip4.wav" id="17_rnkm2"]
+[ext_resource type="StyleBox" uid="uid://8hir5f7yro62" path="res://Graphics/Portraits/lockbox_disable.tres" id="19_61auo"]
 [ext_resource type="Texture2D" uid="uid://2e3ekeaoaoka" path="res://Graphics/UI/Buttons/qtogglebutton1.png" id="21_jl8a0"]
 [ext_resource type="AudioStream" uid="uid://t6gayq6cuhhp" path="res://SFX/music/loop_bgm.wav" id="21_kdgxk"]
 [ext_resource type="Texture2D" uid="uid://djuho05yopn7m" path="res://Graphics/UI/Buttons/qtogglebutton2.png" id="22_34ppg"]
@@ -37,13 +46,73 @@
 [ext_resource type="Texture2D" uid="uid://b0lg3i3o0lmxq" path="res://Graphics/UI/Buttons/checkmark.png" id="27_k26jl"]
 [ext_resource type="Texture2D" uid="uid://dcwm65l5ame6e" path="res://Graphics/UI/Buttons/translate_icon.png" id="28_28lki"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="29_2bdu5"]
+[ext_resource type="Texture2D" uid="uid://j4812q3efmnb" path="res://Graphics/Portraits/char_sel_button1.png" id="30_cvuwp"]
+[ext_resource type="Texture2D" uid="uid://c1luk3oe27jkp" path="res://Graphics/Portraits/close_button1.png" id="30_w3jyn"]
 [ext_resource type="Script" path="res://Translation.gd" id="31_3ka8i"]
+[ext_resource type="Texture2D" uid="uid://c8rk05wxvjrji" path="res://Graphics/Portraits/close_button2.png" id="31_k61m2"]
+[ext_resource type="Texture2D" uid="uid://3tl8awmxorma" path="res://Graphics/Portraits/char_sel_button2.png" id="31_mbi17"]
+[ext_resource type="Texture2D" uid="uid://bchbq0sk7vmmo" path="res://Graphics/Portraits/close_button3.png" id="32_q485u"]
+[ext_resource type="Texture2D" uid="uid://u03g517vdwm6" path="res://Graphics/Portraits/char_sel_button3.png" id="32_xekw1"]
+[ext_resource type="Texture2D" uid="uid://dn8l4pr6atlve" path="res://Graphics/Portraits/char_del_button1.png" id="33_0fap1"]
+[ext_resource type="Texture2D" uid="uid://crkfb71qvdpi0" path="res://Graphics/Portraits/back_button1.png" id="33_gvfwc"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="34_jtrrp"]
+[ext_resource type="Texture2D" uid="uid://blv5qgkbvmaa3" path="res://Graphics/Portraits/char_del_button2.png" id="34_n0pnv"]
+[ext_resource type="Texture2D" uid="uid://cc4yrp6n25j31" path="res://Graphics/Portraits/back_button2.png" id="34_pimlr"]
+[ext_resource type="Texture2D" uid="uid://d3k1nxbn23dk" path="res://Graphics/Portraits/insider.png" id="35_h5rmx"]
+[ext_resource type="Texture2D" uid="uid://bn3e55ja7velu" path="res://Graphics/Portraits/back_button3.png" id="35_s5gqq"]
+[ext_resource type="Texture2D" uid="uid://qd54nr80qi2u" path="res://Graphics/Portraits/hand.png" id="36_e0kbx"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="36_u3gai"]
 [ext_resource type="Texture2D" uid="uid://1idvpvik8vm6" path="res://Graphics/UI/tutorial/panelbutton_temp.tres" id="37_c7clw"]
+[ext_resource type="Texture2D" uid="uid://tr64e8x8tvsr" path="res://Graphics/Portraits/ape.png" id="37_cmdh8"]
 [ext_resource type="AudioStream" uid="uid://dgl8b1w2jjoj" path="res://SFX/click2.wav" id="37_kos76"]
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="38_oqrp5"]
 [ext_resource type="Texture2D" uid="uid://dm8hunbn1rc17" path="res://Graphics/UI/remakeskillicons/beartrap.png" id="39_xq1my"]
+[ext_resource type="Texture2D" uid="uid://dx5ajvgwtmk33" path="res://Graphics/Portraits/char_del_button3.png" id="45_sat8k"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8waou"]
+texture = ExtResource("35_h5rmx")
+modulate_color = Color(0.321569, 0.321569, 0.321569, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5n1sw"]
+texture = ExtResource("35_h5rmx")
+modulate_color = Color(0.713726, 0.713726, 0.713726, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aihnc"]
+texture = ExtResource("35_h5rmx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d5fbe"]
+texture = ExtResource("35_h5rmx")
+modulate_color = Color(0.152941, 0.152941, 0.152941, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2t3c"]
+texture = ExtResource("36_e0kbx")
+modulate_color = Color(0.415686, 0.415686, 0.415686, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fk2at"]
+texture = ExtResource("36_e0kbx")
+modulate_color = Color(0.733333, 0.733333, 0.733333, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g3dcu"]
+texture = ExtResource("36_e0kbx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4lj1l"]
+texture = ExtResource("13_0aorw")
+modulate_color = Color(0.156863, 0.156863, 0.156863, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yltc8"]
+texture = ExtResource("37_cmdh8")
+modulate_color = Color(0.333333, 0.333333, 0.333333, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tcrq8"]
+texture = ExtResource("37_cmdh8")
+modulate_color = Color(0.733333, 0.733333, 0.733333, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_747y3"]
+texture = ExtResource("37_cmdh8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gd2d8"]
+texture = ExtResource("15_yxfoa")
+modulate_color = Color(0.180392, 0.180392, 0.180392, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53na2"]
 texture = ExtResource("10_0nd2q")
@@ -127,12 +196,123 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frrgi"]
+texture = ExtResource("30_w3jyn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c6rrl"]
+texture = ExtResource("31_k61m2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mq1f4"]
+texture = ExtResource("32_q485u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3vq07"]
+texture = ExtResource("33_gvfwc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7rdhf"]
+texture = ExtResource("34_pimlr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0gved"]
+texture = ExtResource("35_s5gqq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_leqj7"]
+texture = ExtResource("30_cvuwp")
+modulate_color = Color(0.780392, 0.780392, 0.780392, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbl6t"]
+texture = ExtResource("31_mbi17")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jm2q5"]
+texture = ExtResource("32_xekw1")
+modulate_color = Color(0.329412, 0.329412, 0.329412, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4e1nb"]
+texture = ExtResource("32_xekw1")
+modulate_color = Color(0.254902, 0.254902, 0.254902, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m542g"]
+texture = ExtResource("33_0fap1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uedeq"]
+texture = ExtResource("34_n0pnv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3v4sa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0jr26"]
+texture = ExtResource("45_sat8k")
+modulate_color = Color(0.333333, 0.333333, 0.333333, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8o3p"]
 texture = ExtResource("4_ax8rj")
 texture_margin_left = 14.0
 texture_margin_top = 14.0
 texture_margin_right = 14.0
 texture_margin_bottom = 14.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0umqi"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o5hai"]
+texture = SubResource("CompressedTexture2D_0umqi")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g34s3"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nr4vs"]
+texture = SubResource("CompressedTexture2D_g34s3")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.996078, 0.411765, 0.345098, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lps5e"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ocnpr"]
+texture = SubResource("CompressedTexture2D_lps5e")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.207843, 0.00392157, 0.00392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ac8cs"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uqqbj"]
+texture = SubResource("CompressedTexture2D_ac8cs")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(2.52686e-07, 0.423268, 0.149617, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jf0oh"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ovgk2"]
+texture = SubResource("CompressedTexture2D_jf0oh")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.729412, 0.278431, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_adkqn"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8s8uh"]
+texture = SubResource("CompressedTexture2D_adkqn")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.247059, 0.0745098, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ap0lp"]
 texture = ExtResource("4_ax8rj")
@@ -880,9 +1060,9 @@ offset_bottom = 58.0
 [node name="VBoxContainer" type="VBoxContainer" parent="MainButtons"]
 layout_mode = 0
 offset_left = 166.0
-offset_top = 440.0
+offset_top = 412.0
 offset_right = 666.0
-offset_bottom = 706.0
+offset_bottom = 678.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
@@ -893,6 +1073,15 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/font_size = 25
 text = "[PLAY]"
+alignment = 0
+
+[node name="UpdateLogButton" type="Button" parent="MainButtons/VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.679828, 1, 0.782477, 1)
+theme_override_font_sizes/font_size = 25
+text = "[MAJOR UPDATE NOTES!]"
 alignment = 0
 
 [node name="StatsButton" type="Button" parent="MainButtons/VBoxContainer"]
@@ -922,6 +1111,10 @@ theme_override_font_sizes/font_size = 25
 text = "[CREDITS]"
 alignment = 0
 
+[node name="Control" type="Control" parent="MainButtons/VBoxContainer"]
+custom_minimum_size = Vector2(0, 9.875)
+layout_mode = 2
+
 [node name="ExitButton" type="Button" parent="MainButtons/VBoxContainer"]
 layout_mode = 2
 focus_mode = 0
@@ -931,30 +1124,26 @@ theme_override_font_sizes/font_size = 25
 text = "[EXIT]"
 alignment = 0
 
-[node name="Control" type="Control" parent="MainButtons/VBoxContainer"]
-custom_minimum_size = Vector2(0, 9.875)
-layout_mode = 2
-
 [node name="Links" type="Control" parent="MainButtons"]
 anchors_preset = 0
-offset_top = 22.0
+offset_top = 41.0
 offset_right = 40.0
-offset_bottom = 62.0
+offset_bottom = 81.0
 
 [node name="SteamIcon" type="TextureRect" parent="MainButtons/Links"]
 layout_mode = 0
 offset_left = 1163.0
-offset_top = 378.0
+offset_top = 387.0
 offset_right = 1203.0
-offset_bottom = 418.0
+offset_bottom = 427.0
 texture = ExtResource("6_purmn")
 
 [node name="SteamLink" type="LinkButton" parent="MainButtons/Links"]
 layout_mode = 0
 offset_left = 1163.0
-offset_top = 378.0
+offset_top = 387.0
 offset_right = 1203.0
-offset_bottom = 418.0
+offset_bottom = 427.0
 uri = "https://store.steampowered.com/app/3271420/Insider_Trading_Demo/"
 
 [node name="DiscordIcon" type="TextureRect" parent="MainButtons/Links"]
@@ -977,38 +1166,63 @@ uri = "https://discord.com/invite/AxcWFHCDn5"
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = -13.0
-offset_top = 18.0
-offset_right = 27.0
-offset_bottom = 58.0
+offset_left = 152.0
+offset_top = 122.0
+offset_right = 192.0
+offset_bottom = 162.0
+
+[node name="TextureRect" type="TextureRect" parent="SelectData"]
+visible = false
+layout_mode = 0
+offset_left = 374.0
+offset_top = 84.0
+offset_right = 944.0
+offset_bottom = 486.0
+texture = ExtResource("8_ptijq")
+
+[node name="SelectBack" type="Button" parent="SelectData"]
+layout_mode = 2
+offset_left = 363.0
+offset_top = 415.0
+offset_right = 663.0
+offset_bottom = 471.0
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(4.90934e-06, 0.671381, 0.53137, 1)
+theme_override_font_sizes/font_size = 32
+text = "RETURN TO MENU"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SelectData"]
 layout_mode = 0
-offset_left = 478.0
-offset_top = 228.0
-offset_right = 820.0
-offset_bottom = 644.0
-theme_override_constants/separation = 20
+offset_left = 310.0
+offset_top = 92.0
+offset_right = 710.0
+offset_bottom = 716.0
+mouse_filter = 2
+theme_override_constants/separation = 15
 
 [node name="Save1" type="Button" parent="SelectData/VBoxContainer"]
-custom_minimum_size = Vector2(342, 59)
+custom_minimum_size = Vector2(340, 70)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 32
 
 [node name="Save1Info" type="Control" parent="SelectData/VBoxContainer/Save1"]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 17.0
+offset_top = 25.3333
+offset_right = 57.0
+offset_bottom = 65.3333
 mouse_filter = 2
+theme = ExtResource("2_qlwv4")
 
 [node name="SaveNumber1" type="RichTextLabel" parent="SelectData/VBoxContainer/Save1/Save1Info"]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 10.0
-offset_right = 209.0
-offset_bottom = 58.0
+offset_left = -3.0
+offset_top = -8.33334
+offset_right = 183.0
+offset_bottom = 39.6667
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -1018,10 +1232,10 @@ script = ExtResource("23_di2t0")
 
 [node name="SaveInfo1" type="RichTextLabel" parent="SelectData/VBoxContainer/Save1/Save1Info"]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 10.0
-offset_right = 314.0
-offset_bottom = 72.0
+offset_left = -122.0
+offset_top = -8.33334
+offset_right = 365.0
+offset_bottom = 53.6667
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 40
@@ -1030,7 +1244,7 @@ text = "[right][EMPTY]"
 script = ExtResource("23_di2t0")
 
 [node name="Save2" type="Button" parent="SelectData/VBoxContainer"]
-custom_minimum_size = Vector2(342, 59)
+custom_minimum_size = Vector2(340, 70)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
@@ -1039,16 +1253,19 @@ theme_override_font_sizes/font_size = 50
 [node name="Save2Info" type="Control" parent="SelectData/VBoxContainer/Save2"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 17.0
+offset_top = -3.66666
+offset_right = 57.0
+offset_bottom = 36.3333
 mouse_filter = 2
+theme = ExtResource("2_qlwv4")
 
 [node name="SaveNumber2" type="RichTextLabel" parent="SelectData/VBoxContainer/Save2/Save2Info"]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 10.0
-offset_right = 209.0
-offset_bottom = 58.0
+offset_left = -5.0
+offset_top = 19.6667
+offset_right = 181.0
+offset_bottom = 67.6667
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -1058,10 +1275,10 @@ script = ExtResource("23_di2t0")
 
 [node name="SaveInfo2" type="RichTextLabel" parent="SelectData/VBoxContainer/Save2/Save2Info"]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 10.0
-offset_right = 314.0
-offset_bottom = 72.0
+offset_left = -121.0
+offset_top = 20.6667
+offset_right = 365.0
+offset_bottom = 82.6667
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 40
@@ -1070,7 +1287,7 @@ text = "[right][EMPTY]"
 script = ExtResource("23_di2t0")
 
 [node name="Save3" type="Button" parent="SelectData/VBoxContainer"]
-custom_minimum_size = Vector2(342, 59)
+custom_minimum_size = Vector2(340, 70)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
@@ -1079,16 +1296,19 @@ theme_override_font_sizes/font_size = 50
 [node name="Save3Info" type="Control" parent="SelectData/VBoxContainer/Save3"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 17.0
+offset_top = -35.3333
+offset_right = 57.0
+offset_bottom = 4.66666
 mouse_filter = 2
+theme = ExtResource("2_qlwv4")
 
 [node name="SaveNumber3" type="RichTextLabel" parent="SelectData/VBoxContainer/Save3/Save3Info"]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 10.0
-offset_right = 209.0
-offset_bottom = 58.0
+offset_left = -3.0
+offset_top = 52.3333
+offset_right = 183.0
+offset_bottom = 100.333
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -1098,10 +1318,10 @@ script = ExtResource("23_di2t0")
 
 [node name="SaveInfo3" type="RichTextLabel" parent="SelectData/VBoxContainer/Save3/Save3Info"]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 10.0
-offset_right = 314.0
-offset_bottom = 72.0
+offset_left = -121.0
+offset_top = 51.3333
+offset_right = 365.0
+offset_bottom = 113.333
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 40
@@ -1110,40 +1330,141 @@ text = "[right][EMPTY]"
 script = ExtResource("23_di2t0")
 
 [node name="Control" type="Control" parent="SelectData/VBoxContainer"]
-custom_minimum_size = Vector2(0, 100)
+visible = false
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 
-[node name="SelectBack" type="Button" parent="SelectData/VBoxContainer"]
-layout_mode = 2
-focus_mode = 0
+[node name="RichTextLabel" type="RichTextLabel" parent="SelectData"]
+visible = false
+layout_mode = 0
+offset_left = 390.667
+offset_top = 105.333
+offset_right = 675.667
+offset_bottom = 202.333
+mouse_filter = 2
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/font_size = 30
-text = "BACK TO TITLE"
+theme_override_colors/default_color = Color(0.490196, 0.654902, 1, 1)
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "[center]SELECT SAVE"
 
 [node name="ConfirmScreen" type="Control" parent="."]
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 336.0
-offset_top = 177.0
-offset_right = 376.0
-offset_bottom = 217.0
+offset_left = 399.0
+offset_top = 170.0
+offset_right = 439.0
+offset_bottom = 210.0
 
 [node name="ConfirmFrame" type="TextureRect" parent="ConfirmScreen"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("4_ax8rj")
 
+[node name="ConfirmReworkFrame" type="TextureRect" parent="ConfirmScreen"]
+layout_mode = 0
+offset_left = -323.0
+offset_top = -43.0
+offset_right = 678.0
+offset_bottom = 408.0
+texture = ExtResource("10_f5mbk")
+
 [node name="ConfirmTitle" type="RichTextLabel" parent="ConfirmScreen"]
 layout_mode = 0
-offset_top = 25.0
-offset_right = 600.0
-offset_bottom = 110.0
+offset_left = -186.0
+offset_top = -19.0
+offset_right = 116.0
+offset_bottom = 66.0
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "[center]SAVE SLOT 1"
+text = "[center]SAVE 1 - <EMPTY>"
+
+[node name="CharContainer" type="VBoxContainer" parent="ConfirmScreen"]
+layout_mode = 0
+offset_left = -190.0
+offset_top = 28.0
+offset_right = -110.0
+offset_bottom = 470.0
+theme_override_constants/separation = 15
+
+[node name="Char1" type="Button" parent="ConfirmScreen/CharContainer"]
+custom_minimum_size = Vector2(5, 80)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8waou")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5n1sw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_aihnc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_d5fbe")
+toggle_mode = true
+button_pressed = true
+
+[node name="Char2" type="Button" parent="ConfirmScreen/CharContainer"]
+custom_minimum_size = Vector2(5, 80)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_f2t3c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fk2at")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g3dcu")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4lj1l")
+toggle_mode = true
+
+[node name="Char3" type="Button" parent="ConfirmScreen/CharContainer"]
+custom_minimum_size = Vector2(5, 80)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_yltc8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tcrq8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_747y3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_gd2d8")
+toggle_mode = true
+
+[node name="Char4" type="Button" parent="ConfirmScreen/CharContainer"]
+custom_minimum_size = Vector2(5, 80)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("14_74ebb")
+theme_override_styles/hover = ExtResource("15_cscky")
+theme_override_styles/pressed = ExtResource("16_8ssmn")
+theme_override_styles/disabled = ExtResource("19_61auo")
+toggle_mode = true
+
+[node name="HBoxContainer2" type="VBoxContainer" parent="ConfirmScreen"]
+visible = false
+layout_mode = 2
+offset_left = -186.0
+offset_top = 32.0
+offset_right = -111.0
+offset_bottom = 377.0
+theme_override_constants/separation = 15
+
+[node name="Char1Lock" type="TextureRect" parent="ConfirmScreen/HBoxContainer2"]
+modulate = Color(0.517647, 0.517647, 0.517647, 0.862745)
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("17_npp7x")
+
+[node name="Char2Lock" type="TextureRect" parent="ConfirmScreen/HBoxContainer2"]
+modulate = Color(0.517647, 0.517647, 0.517647, 0.862745)
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("17_npp7x")
+
+[node name="Char3Lock" type="TextureRect" parent="ConfirmScreen/HBoxContainer2"]
+modulate = Color(0.517647, 0.517647, 0.517647, 0.862745)
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("17_npp7x")
+
+[node name="Char4Lock" type="TextureRect" parent="ConfirmScreen/HBoxContainer2"]
+modulate = Color(0.517647, 0.517647, 0.517647, 0.862745)
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("17_npp7x")
 
 [node name="ConfirmData" type="Control" parent="ConfirmScreen"]
 visible = false
@@ -1153,10 +1474,10 @@ offset_bottom = 40.0
 
 [node name="ConfirmTimeLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
-offset_left = 265.0
-offset_top = 79.0
-offset_right = 565.0
-offset_bottom = 183.0
+offset_left = 216.0
+offset_top = 172.0
+offset_right = 516.0
+offset_bottom = 276.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.68, 0.68, 0.68, 1)
@@ -1166,10 +1487,10 @@ text = "[left]PLAY TIME :"
 
 [node name="ConfirmTimeData" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
-offset_left = 279.0
-offset_top = 79.0
-offset_right = 579.0
-offset_bottom = 168.0
+offset_left = 318.0
+offset_top = 171.0
+offset_right = 618.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.68, 0.68, 0.68, 1)
@@ -1177,30 +1498,48 @@ theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
 text = "[right] 30:29"
 
-[node name="ConfirmTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
+[node name="ConfirmTextLabel2" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
-offset_left = 265.0
-offset_top = 115.0
-offset_right = 565.0
-offset_bottom = 219.0
+offset_left = 219.0
+offset_top = 232.0
+offset_right = 616.0
+offset_bottom = 336.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 25
+theme_override_colors/default_color = Color(1, 0.419608, 0.439216, 1)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[left]DAY :
-TOKENS :
-DIFFICULTY :
+text = "[center]------------
+------------
+------------
+"
+
+[node name="ConfirmTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 232.0
+offset_right = 518.0
+offset_bottom = 336.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.419608, 0.439216, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[left]DAY
+TOKENS
+DIFFICULTY
 "
 
 [node name="ConfirmTextData" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
 layout_mode = 0
-offset_left = 279.0
-offset_top = 115.0
-offset_right = 579.0
-offset_bottom = 204.0
+offset_left = 318.0
+offset_top = 232.0
+offset_right = 618.0
+offset_bottom = 321.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 25
+theme_override_colors/default_color = Color(1, 0.419608, 0.439216, 1)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[right]DISABLED
 NORMAL"
@@ -1216,6 +1555,7 @@ offset_bottom = 247.0
 texture = ExtResource("10_8wt2h")
 
 [node name="ProfilePic" type="TextureRect" parent="ConfirmScreen/ConfirmData"]
+visible = false
 modulate = Color(0.776471, 0.776471, 0.776471, 1)
 texture_filter = 1
 layout_mode = 0
@@ -1235,6 +1575,21 @@ offset_right = 223.0
 offset_bottom = 255.0
 texture = ExtResource("5_gp1nd")
 
+[node name="ConfirmNameData" type="RichTextLabel" parent="ConfirmScreen/ConfirmData"]
+clip_contents = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_left = -16.0
+offset_top = 363.0
+offset_right = 136.0
+offset_bottom = 409.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]INSIDER
+"
+
 [node name="ConfirmNoData_Locked" type="RichTextLabel" parent="ConfirmScreen"]
 visible = false
 clip_contents = false
@@ -1253,9 +1608,9 @@ clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
 offset_left = -4.0
-offset_top = 17.0
+offset_top = 104.0
 offset_right = 318.0
-offset_bottom = 72.0
+offset_bottom = 159.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 48
@@ -1267,9 +1622,9 @@ clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
 offset_left = -4.0
-offset_top = 79.0
+offset_top = 166.0
 offset_right = 318.0
-offset_bottom = 155.0
+offset_bottom = 242.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 20
@@ -1289,6 +1644,7 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_gp1nd")
 
 [node name="SelectProfilePicLock" type="TextureRect" parent="ConfirmScreen/ConfirmNoData_Locked"]
+visible = false
 modulate = Color(0.776471, 0.776471, 0.776471, 1)
 custom_minimum_size = Vector2(132, 132)
 layout_mode = 0
@@ -1298,26 +1654,28 @@ offset_right = -76.0
 offset_bottom = 135.0
 texture = ExtResource("10_8wt2h")
 
-[node name="PrevProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData_Locked"]
+[node name="PrevProfileImageLock" type="Button" parent="ConfirmScreen/ConfirmNoData_Locked"]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -221.0
-offset_top = 149.0
-offset_right = -189.0
-offset_bottom = 181.0
+offset_left = -317.0
+offset_top = 276.0
+offset_right = -285.0
+offset_bottom = 308.0
 scale = Vector2(1, 0.8)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_53na2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0r1go")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_afl56")
 
-[node name="NextProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData_Locked"]
+[node name="NextProfileImageLock" type="Button" parent="ConfirmScreen/ConfirmNoData_Locked"]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -96.0
-offset_top = 149.0
-offset_right = -64.0
-offset_bottom = 181.0
+offset_left = -127.0
+offset_top = 276.0
+offset_right = -95.0
+offset_bottom = 308.0
 scale = Vector2(1, 0.8)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_1ljtr")
@@ -1342,15 +1700,15 @@ text = "TUTORIAL:"
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
-offset_left = -216.0
-offset_top = 153.0
-offset_right = -70.0
-offset_bottom = 199.0
+offset_left = -281.0
+offset_top = 280.0
+offset_right = -129.0
+offset_bottom = 326.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center]INTERN
+text = "[center]INSIDER
 "
 
 [node name="ConfirmNoData3" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData_Locked"]
@@ -1411,29 +1769,18 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_xsgov")
 [node name="ConfirmNoData" type="RichTextLabel" parent="ConfirmScreen"]
 clip_contents = false
 layout_mode = 0
-offset_left = 265.0
-offset_top = 83.0
-offset_right = 566.0
-offset_bottom = 168.0
+offset_left = 320.0
+offset_top = 180.0
+offset_right = 621.0
+offset_bottom = 265.0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "[right]<EMPTY>"
 
-[node name="ConfirmNoData4" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
-clip_contents = false
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 0
-offset_right = 800.0
-offset_bottom = 37.0
-mouse_filter = 2
-theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "PLAY TIME:"
-
 [node name="SelectProfilePic" type="TextureRect" parent="ConfirmScreen/ConfirmNoData"]
+visible = false
 modulate = Color(0.776471, 0.776471, 0.776471, 1)
 custom_minimum_size = Vector2(132, 132)
 layout_mode = 0
@@ -1455,25 +1802,45 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_gp1nd")
 
 [node name="PrevProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData"]
+visible = false
+self_modulate = Color(1, 0.623529, 0.368627, 1)
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -221.0
-offset_top = 149.0
-offset_right = -189.0
-offset_bottom = 181.0
+offset_left = -372.0
+offset_top = 179.0
+offset_right = -340.0
+offset_bottom = 211.0
 scale = Vector2(1, 0.8)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_53na2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0r1go")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_afl56")
 
+[node name="ProfileNameData" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
+clip_contents = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 0
+offset_left = -333.0
+offset_top = 183.0
+offset_right = -187.0
+offset_bottom = 229.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]INSIDER
+"
+
 [node name="NextProfileImage" type="Button" parent="ConfirmScreen/ConfirmNoData"]
+visible = false
+self_modulate = Color(1, 0.623529, 0.368627, 1)
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = -96.0
-offset_top = 149.0
-offset_right = -64.0
-offset_bottom = 181.0
+offset_left = -182.0
+offset_top = 179.0
+offset_right = -150.0
+offset_bottom = 211.0
 scale = Vector2(1, 0.8)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_1ljtr")
@@ -1494,41 +1861,42 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "STARTING DECK:"
 
-[node name="ProfileNameData" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
+[node name="ConfirmNoData4" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
-offset_left = -216.0
-offset_top = 153.0
-offset_right = -70.0
-offset_bottom = 199.0
+offset_left = -108.0
+offset_right = 692.0
+offset_bottom = 37.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 20
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[center]INSIDER
-"
+text = "PLAY TIME:"
 
 [node name="ConfirmNoDataTut" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-offset_top = 43.0
-offset_right = 800.0
-offset_bottom = 80.0
+offset_left = -109.0
+offset_top = 51.0
+offset_right = 691.0
+offset_bottom = 88.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "TUTORIAL:"
+text = "TUTORIAL"
 
 [node name="TutorialToggleButton" type="Button" parent="ConfirmScreen/ConfirmNoData"]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-offset_left = 281.0
-offset_top = 43.0
-offset_right = 301.0
-offset_bottom = 63.0
+offset_left = 280.0
+offset_top = 48.0
+offset_right = 300.0
+offset_bottom = 68.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_l6huy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7iaew")
@@ -1536,31 +1904,47 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_tftqk")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_iacla")
 toggle_mode = true
 
+[node name="dashTut" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 50.0
+offset_right = 287.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+bbcode_enabled = true
+text = "[center]-----------------"
+
 [node name="ConfirmNoData3" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-offset_top = 92.0
-offset_right = 800.0
-offset_bottom = 125.0
+offset_left = -108.0
+offset_top = 110.0
+offset_right = 692.0
+offset_bottom = 143.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "DIFFICULTY:"
+text = "DIFFICULTY"
 
 [node name="ConfirmNoData5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 0
-offset_top = 67.0
-offset_right = 800.0
-offset_bottom = 100.0
+offset_left = -107.0
+offset_top = 80.0
+offset_right = 693.0
+offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "DECK PREVIEW:"
+text = "DECK PREVIEW"
 
 [node name="StartDeckPreviewButton" type="Button" parent="ConfirmScreen/ConfirmNoData"]
 visible = false
@@ -1576,10 +1960,10 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_lwu8h")
 
 [node name="PreviewHoverButton" type="Button" parent="ConfirmScreen/ConfirmNoData"]
 layout_mode = 0
-offset_left = 281.0
-offset_top = 69.0
-offset_right = 301.0
-offset_bottom = 89.0
+offset_left = 280.0
+offset_top = 78.0
+offset_right = 300.0
+offset_bottom = 98.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ity0h")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vomri")
@@ -1590,10 +1974,10 @@ visible = false
 top_level = true
 z_index = 2
 layout_mode = 0
-offset_left = 412.0
-offset_top = 329.0
-offset_right = 877.0
-offset_bottom = 544.0
+offset_left = 554.0
+offset_top = 204.0
+offset_right = 1019.0
+offset_bottom = 419.0
 
 [node name="CharCardsPreview" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview"]
 self_modulate = Color(0, 0.0627451, 0, 1)
@@ -1607,6 +1991,19 @@ offset_right = 465.0
 offset_bottom = 129.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_6gau2")
 
+[node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel"]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+
+[node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/Control" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0, 0.196078, 0.0509804, 0.631373)
+layout_mode = 0
+offset_right = 457.0
+offset_bottom = 24.0
+
 [node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel"]
 layout_mode = 0
 offset_left = 8.0
@@ -1614,6 +2011,7 @@ offset_top = 7.0
 offset_right = 279.0
 offset_bottom = 47.0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.392157, 0.960784, 0.533333, 1)
 bbcode_enabled = true
 text = "CARDS"
 
@@ -1651,6 +2049,20 @@ offset_right = 465.0
 offset_bottom = 82.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_6gau2")
 
+[node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+
+[node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/Control" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0, 0.196078, 0.0509804, 0.631373)
+layout_mode = 0
+offset_right = 457.0
+offset_bottom = 24.0
+
 [node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel"]
 layout_mode = 0
 offset_left = 8.0
@@ -1658,6 +2070,7 @@ offset_top = 7.0
 offset_right = 279.0
 offset_bottom = 47.0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.3936, 0.96, 0.5352, 1)
 bbcode_enabled = true
 text = "PERKS"
 
@@ -1684,26 +2097,39 @@ offset_right = 51.0
 offset_bottom = 51.0
 texture = ExtResource("39_xq1my")
 
+[node name="DashPreview" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 81.0
+offset_right = 287.0
+offset_bottom = 121.0
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+bbcode_enabled = true
+text = "[center]-----------------"
+
 [node name="SelectDifficultyText" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
 clip_contents = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-offset_left = 162.0
-offset_top = 93.0
-offset_right = 274.0
-offset_bottom = 133.0
+offset_left = 146.0
+offset_top = 111.0
+offset_right = 286.0
+offset_bottom = 151.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center]NORMAL  "
+text = "[center]NORMAL"
 
 [node name="NextDifficulty" type="Button" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
+self_modulate = Color(1, 0.623529, 0.368627, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-offset_left = 119.0
+offset_left = 133.0
 offset_top = -1.0
-offset_right = 139.0
+offset_right = 153.0
 offset_bottom = 19.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_pwdlg")
@@ -1712,11 +2138,12 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ivdp3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_w5mmx")
 
 [node name="PrevDifficulty" type="Button" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
+self_modulate = Color(1, 0.623529, 0.368627, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-offset_left = -27.0
+offset_left = -13.0
 offset_top = -1.0
-offset_right = -7.0
+offset_right = 7.0
 offset_bottom = 19.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_3mjs3")
@@ -1725,13 +2152,26 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_6tkpk")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xsgov")
 
 [node name="WinCheckmark" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/SelectDifficultyText"]
-self_modulate = Color(0.0117647, 1, 0.396078, 1)
+visible = false
+self_modulate = Color(1, 0.623529, 0.368627, 1)
 layout_mode = 0
 offset_top = -1.0
 offset_right = 20.0
 offset_bottom = 19.0
 pivot_offset = Vector2(10, 10)
 texture = ExtResource("27_k26jl")
+
+[node name="DashDiff" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData"]
+layout_mode = 0
+offset_left = -69.0
+offset_top = 112.0
+offset_right = 197.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
+bbcode_enabled = true
+text = "[center]-------"
 
 [node name="ConfirmTooltip0" type="Control" parent="ConfirmScreen"]
 visible = false
@@ -1800,36 +2240,63 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ConfirmBack" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+[node name="ConfirmClose" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+self_modulate = Color(1, 0.623529, 0.368627, 1)
+custom_minimum_size = Vector2(35, 35)
 layout_mode = 0
-offset_left = 503.0
-offset_top = 225.0
-offset_right = 583.0
-offset_bottom = 267.0
+offset_left = 619.0
+offset_top = -22.0
+offset_right = 654.0
+offset_bottom = 13.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_frrgi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c6rrl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mq1f4")
+
+[node name="ConfirmBack" type="Button" parent="ConfirmScreen/ConfirmButtons"]
+self_modulate = Color(1, 0.623529, 0.368627, 1)
+layout_mode = 0
+offset_left = 577.0
+offset_top = -22.0
+offset_right = 612.0
+offset_bottom = 13.0
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
-text = "BACK"
+theme_override_styles/normal = SubResource("StyleBoxTexture_3vq07")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7rdhf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0gved")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ConfirmScreen/ConfirmButtons"]
 layout_mode = 0
-offset_left = 261.0
-offset_top = 225.0
-offset_right = 426.0
-offset_bottom = 267.0
-theme_override_constants/separation = 10
+offset_left = 187.0
+offset_top = 349.0
+offset_right = 687.0
+offset_bottom = 391.0
+theme_override_constants/separation = 12
 
 [node name="ConfirmLoad" type="Button" parent="ConfirmScreen/ConfirmButtons/HBoxContainer"]
-custom_minimum_size = Vector2(93, 42)
+custom_minimum_size = Vector2(230, 42)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.560784, 1, 0.529412, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_leqj7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hbl6t")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jm2q5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4e1nb")
 text = "NEW GAME"
 
 [node name="ConfirmDelete" type="Button" parent="ConfirmScreen/ConfirmButtons/HBoxContainer"]
-custom_minimum_size = Vector2(70, 42)
+custom_minimum_size = Vector2(230, 42)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(1, 0.760784, 0.721569, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_m542g")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uedeq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3v4sa")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0jr26")
 text = "DELETE"
 
 [node name="HistoryScreen" type="Control" parent="."]
@@ -2014,36 +2481,70 @@ text = "CLOSE"
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 339.0
+offset_top = 275.0
+offset_right = 379.0
+offset_bottom = 315.0
 
-[node name="SimplePopUpBox" type="TextureRect" parent="ProfilePopUpWindow"]
+[node name="SimplePopUpBox" parent="ProfilePopUpWindow" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0.160784, 0, 0, 1)
 layout_mode = 0
-offset_left = 377.0
-offset_top = 208.0
-offset_right = 977.0
-offset_bottom = 424.0
-texture = ExtResource("5_6p7mm")
+offset_right = 600.0
+offset_bottom = 216.0
 
-[node name="PopUpTitle" type="RichTextLabel" parent="ProfilePopUpWindow/SimplePopUpBox"]
+[node name="Control" type="Control" parent="ProfilePopUpWindow/SimplePopUpBox"]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 5.0
+offset_right = 44.0
+offset_bottom = 45.0
+
+[node name="PriceVarFrame" parent="ProfilePopUpWindow/SimplePopUpBox/Control" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0.45098, 0.0117647, 0.0117647, 1)
 layout_mode = 0
-offset_left = 39.0
-offset_top = 21.0
-offset_right = 567.0
-offset_bottom = 70.0
+offset_right = 593.0
+offset_bottom = 26.0
+
+[node name="Control2" type="Control" parent="ProfilePopUpWindow/SimplePopUpBox"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 38.0
+offset_right = 43.0
+offset_bottom = 78.0
+
+[node name="PriceVarFrame" parent="ProfilePopUpWindow/SimplePopUpBox/Control2" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0, 0.0627451, 0.00392157, 0.717647)
+layout_mode = 0
+offset_right = 593.0
+offset_bottom = 173.0
+
+[node name="Control3" type="Control" parent="ProfilePopUpWindow/SimplePopUpBox"]
+anchors_preset = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 47.0
+offset_bottom = 48.0
+
+[node name="PopUpTitle" type="RichTextLabel" parent="ProfilePopUpWindow/SimplePopUpBox/Control3"]
+layout_mode = 0
+offset_right = 528.0
+offset_bottom = 49.0
 theme = ExtResource("2_qlwv4")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_colors/default_color = Color(1, 0.631373, 0.631373, 1)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center] CONFIRM DELETE SAVE"
+text = "[left]CONFIRM DELETE SAVE"
 script = ExtResource("23_di2t0")
 
 [node name="PopUpDesc" type="RichTextLabel" parent="ProfilePopUpWindow/SimplePopUpBox"]
 layout_mode = 0
-offset_left = 39.0
-offset_top = 74.0
-offset_right = 559.0
-offset_bottom = 173.0
+offset_left = 28.0
+offset_top = 76.0
+offset_right = 548.0
+offset_bottom = 175.0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.65, 1, 0.795833, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA
@@ -2052,23 +2553,39 @@ IN THE FOLLOWING SLOT
 
 [node name="PopUpClearButton" type="Button" parent="ProfilePopUpWindow/SimplePopUpBox"]
 layout_mode = 0
-offset_left = 111.0
-offset_top = 162.0
-offset_right = 288.0
-offset_bottom = 192.0
+offset_left = 100.0
+offset_top = 164.0
+offset_right = 277.0
+offset_bottom = 194.0
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.998958, 0.689034, 0.642031, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_o5hai")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nr4vs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ocnpr")
 text = "DELETE"
 
 [node name="PopUpClearButton2" type="Button" parent="ProfilePopUpWindow/SimplePopUpBox"]
 layout_mode = 0
-offset_left = 312.0
-offset_top = 162.0
-offset_right = 489.0
-offset_bottom = 192.0
+offset_left = 301.0
+offset_top = 164.0
+offset_right = 478.0
+offset_bottom = 194.0
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_uqqbj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ovgk2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8s8uh")
 text = "BACK"
+
+[node name="SimplePopUpBox2" type="TextureRect" parent="ProfilePopUpWindow"]
+visible = false
+layout_mode = 0
+offset_left = 377.0
+offset_top = 208.0
+offset_right = 977.0
+offset_bottom = 424.0
+texture = ExtResource("5_6p7mm")
 
 [node name="Credits" type="Control" parent="."]
 visible = false
@@ -2434,11 +2951,11 @@ texture = ExtResource("10_ssxgv")
 
 [node name="SettingsButton" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 1101.0
-offset_top = 546.0
-offset_right = 1141.0
-offset_bottom = 586.0
-scale = Vector2(2.71, 2.71)
+offset_left = 1118.0
+offset_top = 561.0
+offset_right = 1158.0
+offset_bottom = 601.0
+scale = Vector2(2.2, 2.2)
 focus_mode = 0
 icon = ExtResource("10_ssxgv")
 
@@ -2480,11 +2997,11 @@ TO BE RELEASED"
 
 [node name="TranslateButton" type="Button" parent="Control"]
 layout_mode = 0
-offset_left = 970.0
-offset_top = 546.0
-offset_right = 1010.0
-offset_bottom = 586.0
-scale = Vector2(2.71, 2.71)
+offset_left = 1014.0
+offset_top = 561.0
+offset_right = 1054.0
+offset_bottom = 601.0
+scale = Vector2(2.2, 2.2)
 focus_mode = 0
 icon = ExtResource("28_28lki")
 
@@ -2711,10 +3228,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 122924.0
-offset_top = 61531.0
-offset_right = 61730.0
-offset_bottom = 61823.0
+offset_left = 148988.0
+offset_top = 74563.0
+offset_right = 74762.0
+offset_bottom = 74855.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -2751,10 +3268,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 122924.0
-offset_top = 61529.0
-offset_right = 61730.0
-offset_bottom = 61821.0
+offset_left = 148988.0
+offset_top = 74561.0
+offset_right = 74762.0
+offset_bottom = 74853.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -3046,6 +3563,7 @@ offset_left = 213.0
 offset_top = 237.0
 offset_right = 253.0
 offset_bottom = 277.0
+mouse_filter = 2
 
 [node name="SettingCoverer" type="Button" parent="SettingHolder"]
 visible = false
@@ -3071,8 +3589,9 @@ script = ExtResource("31_3ka8i")
 visible = false
 layout_mode = 3
 anchors_preset = 0
+offset_top = -13.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 27.0
 mouse_filter = 2
 
 [node name="CloseButton" type="Button" parent="CrashError"]
@@ -3082,18 +3601,18 @@ offset_bottom = 720.0
 
 [node name="Control" type="Control" parent="CrashError"]
 anchors_preset = 0
-offset_left = 463.0
-offset_top = 237.0
-offset_right = 503.0
-offset_bottom = 277.0
+offset_left = 322.0
+offset_top = 203.0
+offset_right = 362.0
+offset_bottom = 243.0
 
-[node name="TutoMessageFrame" parent="CrashError/Control" instance=ExtResource("34_jtrrp")]
+[node name="ErrorFrame" parent="CrashError/Control" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0.305882, 0, 0.0117647, 0.521569)
 layout_mode = 0
-offset_right = 358.0
-offset_bottom = 237.0
+offset_right = 633.0
+offset_bottom = 248.0
 
-[node name="TutoSender" type="Control" parent="CrashError/Control/TutoMessageFrame"]
+[node name="TutoSender" type="Control" parent="CrashError/Control/ErrorFrame"]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 6.0
@@ -3101,26 +3620,26 @@ offset_top = 8.0
 offset_right = 46.0
 offset_bottom = 48.0
 
-[node name="PriceVarFrame2" parent="CrashError/Control/TutoMessageFrame/TutoSender" instance=ExtResource("34_jtrrp")]
+[node name="ErrorTitleFrame" parent="CrashError/Control/ErrorFrame/TutoSender" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0.45098, 0.0117647, 0.0117647, 1)
 layout_mode = 0
-offset_right = 347.0
+offset_right = 620.0
 offset_bottom = 28.0
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="CrashError/Control/TutoMessageFrame/TutoSender/PriceVarFrame2"]
+[node name="ErrorTitle" type="RichTextLabel" parent="CrashError/Control/ErrorFrame/TutoSender/ErrorTitleFrame"]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 5.0
-offset_right = 400.0
+offset_right = 545.0
 offset_bottom = 185.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "ERROR!"
+text = "IMPORTANT NOTE FOR RETURNING USERS!"
 
-[node name="TutoDesc" type="Control" parent="CrashError/Control/TutoMessageFrame"]
+[node name="TutoDesc" type="Control" parent="CrashError/Control/ErrorFrame"]
 anchors_preset = 0
 offset_left = 6.0
 offset_top = 42.0
@@ -3128,31 +3647,36 @@ offset_right = 46.0
 offset_bottom = 82.0
 mouse_filter = 2
 
-[node name="TutoDescFrame" parent="CrashError/Control/TutoMessageFrame/TutoDesc" instance=ExtResource("34_jtrrp")]
+[node name="ErrorMessageFrame" parent="CrashError/Control/ErrorFrame/TutoDesc" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0, 0.0821772, 0.0125024, 1)
 layout_mode = 0
-offset_right = 347.0
-offset_bottom = 189.0
+offset_right = 617.0
+offset_bottom = 196.0
 
-[node name="ErrorMessage" type="RichTextLabel" parent="CrashError/Control/TutoMessageFrame/TutoDesc/TutoDescFrame"]
+[node name="ErrorMessage" type="RichTextLabel" parent="CrashError/Control/ErrorFrame/TutoDesc/ErrorMessageFrame"]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 7.0
-offset_right = 341.0
-offset_bottom = 221.0
+offset_right = 609.0
+offset_bottom = 232.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_constants/line_separation = 2
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "ERROR: GAME IS NOT FOUND IN STEAM LIBRARY.
+text = "PLEASE BE AWARE OF THE FOLLOWING CHANGES TO REDUCE CONFUSION:
 
+-DEMO NOW HOLDS 3 CHARACTERS AND 2 DIFFICULTIES
 
+-LOTS OF CARDS AND PERKS HAVE ADDED OR REWORKED
 
-IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+-COMBOS NOW FORM OFF COLORS, AND GIVE TOKENS.
+
+-SHOP HAS BEEN REWORKED. CONSUMABLES HAVE BEEN ADDED."
 
 [node name="Links" type="Control" parent="CrashError"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -566.0
@@ -3196,6 +3720,7 @@ uri = "https://discord.com/invite/AxcWFHCDn5"
 [connection signal="timeout" from="chart/Timer" to="." method="_on_timer_timeout"]
 [connection signal="mouse_entered" from="MainButtons/VBoxContainer/PlayButton" to="." method="_on_play_button_mouse_entered"]
 [connection signal="pressed" from="MainButtons/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainButtons/VBoxContainer/UpdateLogButton" to="." method="_on_update_log_button_pressed"]
 [connection signal="mouse_entered" from="MainButtons/VBoxContainer/StatsButton" to="." method="_on_stats_button_mouse_entered"]
 [connection signal="pressed" from="MainButtons/VBoxContainer/StatsButton" to="." method="_on_stats_button_pressed"]
 [connection signal="pressed" from="MainButtons/VBoxContainer/HistoryButton" to="." method="_on_history_button_pressed"]
@@ -3203,20 +3728,24 @@ uri = "https://discord.com/invite/AxcWFHCDn5"
 [connection signal="pressed" from="MainButtons/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="mouse_entered" from="MainButtons/VBoxContainer/ExitButton" to="." method="_on_exit_button_mouse_entered"]
 [connection signal="pressed" from="MainButtons/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="mouse_entered" from="SelectData/SelectBack" to="." method="_on_select_back_mouse_entered"]
+[connection signal="pressed" from="SelectData/SelectBack" to="." method="_on_select_back_pressed"]
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/Save1" to="." method="_on_save_1_mouse_entered"]
 [connection signal="pressed" from="SelectData/VBoxContainer/Save1" to="." method="_on_save_1_pressed"]
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/Save2" to="." method="_on_save_2_mouse_entered"]
 [connection signal="pressed" from="SelectData/VBoxContainer/Save2" to="." method="_on_save_2_pressed"]
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_mouse_entered"]
 [connection signal="pressed" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_pressed"]
-[connection signal="mouse_entered" from="SelectData/VBoxContainer/SelectBack" to="." method="_on_select_back_mouse_entered"]
-[connection signal="pressed" from="SelectData/VBoxContainer/SelectBack" to="." method="_on_select_back_pressed"]
+[connection signal="pressed" from="ConfirmScreen/CharContainer/Char1" to="." method="_on_char_1_pressed"]
+[connection signal="pressed" from="ConfirmScreen/CharContainer/Char2" to="." method="_on_char_2_pressed"]
+[connection signal="pressed" from="ConfirmScreen/CharContainer/Char3" to="." method="_on_char_3_pressed"]
+[connection signal="pressed" from="ConfirmScreen/CharContainer/Char4" to="." method="_on_char_4_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_entered"]
 [connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_exited"]
-[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImage" to="." method="_on_prev_profile_image_mouse_entered"]
-[connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImage" to="." method="_on_prev_profile_image_pressed"]
-[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/NextProfileImage" to="." method="_on_next_profile_image_mouse_entered"]
-[connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/NextProfileImage" to="." method="_on_next_profile_image_pressed"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImageLock" to="." method="_on_prev_profile_image_mouse_entered"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImageLock" to="." method="_on_prev_profile_image_pressed"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/NextProfileImageLock" to="." method="_on_next_profile_image_mouse_entered"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/NextProfileImageLock" to="." method="_on_next_profile_image_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/SelectDifficultyText/NextDifficulty" to="." method="_on_next_difficulty_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData_Locked/SelectDifficultyText/PrevDifficulty" to="." method="_on_prev_difficulty_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_entered"]
@@ -3230,6 +3759,7 @@ uri = "https://discord.com/invite/AxcWFHCDn5"
 [connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton" to="." method="_on_preview_hover_button_mouse_exited"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/SelectDifficultyText/NextDifficulty" to="." method="_on_next_difficulty_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/SelectDifficultyText/PrevDifficulty" to="." method="_on_prev_difficulty_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmButtons/ConfirmClose" to="." method="_on_confirm_close_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmButtons/ConfirmBack" to="." method="_on_confirm_back_mouse_entered"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmButtons/ConfirmBack" to="." method="_on_confirm_back_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmButtons/HBoxContainer/ConfirmLoad" to="." method="_on_confirm_load_mouse_entered"]

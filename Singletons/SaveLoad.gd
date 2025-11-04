@@ -292,6 +292,7 @@ class_name SaveLoader
 @export var card_modif_add : float
 
 #DAY END SHOP
+@export var start_pool : bool
 @export var shop_loaded: bool
 @export var already_upgraded : bool
 @export var shopindex1 : int

@@ -55,6 +55,7 @@ func _ready():
 	#SaveNum.current_char = 1
 	
 	
+	setup_error()
 	
 	var global_save_data : global_save
 	var global_setting_data : global_settings
@@ -94,7 +95,7 @@ func _ready():
 			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
 			"difficulty_status": global_save_data.difficulty_status.duplicate(),
 			
-			
+			"update_036_booted": global_save_data.update_036_booted
 			
 			}
 			
@@ -136,6 +137,10 @@ func _ready():
 		
 		if parsed_save.has("difficulty_status") == false:
 			parsed_save["difficulty_status"] = global_save_data.difficulty_status.duplicate()
+		
+		if parsed_save.has("update_036_booted") == false:
+			parsed_save["update_036_booted"] = global_save_data.update_036_booted
+		
 		
 		
 		var jsonstring = JSON.stringify(parsed_save)
@@ -342,9 +347,12 @@ func _ready():
 	select_difficulty_text.text = "[center]NORMAL"
 	
 	if SaveNum.all_difficulties["0"]["cleared_chars"].has(float(1)):
-		select_difficulty_text.text = "[center]NORMAL   "
+		select_difficulty_text.text = "[center]NORMAL"
+		while select_difficulty_text.text.length() < 9:
+			select_difficulty_text.text += " "
+		
 		win_checkmark.visible = true
-		win_checkmark.position.x = select_difficulty_text.get_content_width() + 5
+		win_checkmark.position.x = select_difficulty_text.get_content_width() + 20
 	else:
 		win_checkmark.visible = false
 	#QUEUE UP ALL ACH ALERTS
@@ -357,6 +365,8 @@ func _ready():
 		n += 1
 	
 	
+	if parsed_save["update_036_booted"] == false:
+		crash_error.visible = true
 	
 	
 	setup_settings()
@@ -551,12 +561,15 @@ func _on_stats_button_pressed():
 @onready var confirm_delete = $ConfirmScreen/ConfirmButtons/HBoxContainer/ConfirmDelete
 
 
+
+
 @onready var save_number_1 = $SelectData/VBoxContainer/Save1/Save1Info/SaveNumber1
 @onready var save_info_1 = $SelectData/VBoxContainer/Save1/Save1Info/SaveInfo1
 @onready var save_number_2 = $SelectData/VBoxContainer/Save2/Save2Info/SaveNumber2
 @onready var save_info_2 = $SelectData/VBoxContainer/Save2/Save2Info/SaveInfo2
 @onready var save_number_3 = $SelectData/VBoxContainer/Save3/Save3Info/SaveNumber3
 @onready var save_info_3 = $SelectData/VBoxContainer/Save3/Save3Info/SaveInfo3
+
 
 
 func save_info_refresh():
@@ -586,7 +599,7 @@ func save_info_refresh():
 		if int(total_play_sec) < 10:
 			total_play_sec = "0" + total_play_sec
 		
-		save_info_1.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
+		save_info_1.text = tr("[right]") + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
 		save_info_1.text = tr("[right][EMPTY]")
@@ -610,7 +623,7 @@ func save_info_refresh():
 		if int(total_play_sec) < 10:
 			total_play_sec = "0" + total_play_sec
 		
-		save_info_2.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
+		save_info_2.text = tr("[right]") + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
 		save_info_2.text = tr("[right][EMPTY]")
@@ -633,20 +646,25 @@ func save_info_refresh():
 		if int(total_play_sec) < 10:
 			total_play_sec = "0" + total_play_sec
 		
-		save_info_3.text = "[right]" + str(total_play_min) + ":" + str(total_play_sec) 
+		save_info_3.text = tr("[right]") + str(total_play_min) + ":" + str(total_play_sec) 
 	
 	else:
 		save_info_3.text = tr("[right][EMPTY]")
 	
-			
+	
+
+@onready var control = $Control
+
 func _on_save_1_pressed():
 	click_audio.play()
 	SaveNum.save_number = 1
 	confirm_screen.visible = true
 	select_data.visible = false
+	control.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 1")
 	update_portrait()
 	display_save_info()
+	
 	
 func display_save_info():
 	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
@@ -661,7 +679,21 @@ func display_save_info():
 		savefile.close()
 		
 		SaveNum.current_char = int(parsed_save["portrait_id"])
-		profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(parsed_save["portrait_id"]) + ".png")
+		portrait_id = int(parsed_save["portrait_id"])
+		
+		
+		for x in char_container.get_children():
+
+			var targetchild = portrait_id - 1
+			
+			if x.get_index() != targetchild:
+				x.disabled = true
+			else:
+				x.disabled = false
+			
+				
+		
+		profile_pic.texture = load("res://Graphics/Portraits/port" + str(parsed_save["portrait_id"]) + ".png")
 		
 		var total_play_min : String = str(floori(parsed_save["total_play_time"]/60))
 		if int(total_play_min) < 10:
@@ -689,6 +721,7 @@ func display_save_info():
 			confirm_text_data.text += tr("\n[right]IMPOSSIBLE")
 		
 			
+		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + str(total_play_min) + ":" + str(total_play_sec) 
 		
 		confirm_data.visible = true
 		confirm_no_data.visible = false
@@ -716,12 +749,21 @@ func display_save_info():
 			else:
 				tutorial_toggle_button.button_pressed = false
 		
+		for x in char_container.get_children():
+			x.disabled = false
+			
 		SaveNum.current_char = 1
+		portrait_id = 1
+		
+		
+
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
 		#confirm_no_data.visible = true
 		confirm_load.text = tr("NEW GAME")
 		confirm_delete.disabled = true
+		
+		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + tr("<EMPTY>")
 		
 
 func _on_save_2_pressed():
@@ -730,6 +772,7 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 2")
+	control.visible = false
 	update_portrait()
 	display_save_info()
 	
@@ -740,14 +783,38 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 3")
+	control.visible = false
 	update_portrait()
 	display_save_info()
 	
 
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
 
-var portrait_id : int = 1
-var max_portrait_id = 2
+@onready var char_container = $ConfirmScreen/CharContainer
+
+
+var portrait_id : int = 1:
+	set(value):
+		portrait_id = value
+		
+		for x in char_container.get_children():
+		
+			var targetchild = portrait_id - 1
+			
+			if x.get_index() != targetchild:
+				x.button_pressed = false
+			else:
+				x.button_pressed = true
+		
+		
+		
+			
+		update_portrait()
+	
+		
+		
+		
+var max_portrait_id = 4
 
 var char_lock_status : Dictionary
 
@@ -833,7 +900,7 @@ func check_can_start():
 					select_difficulty_text.text = "[center]" + difstring
 					
 					win_checkmark.visible = true
-					win_checkmark.position.x = select_difficulty_text.get_content_width() + 5
+					win_checkmark.position.x = select_difficulty_text.get_content_width() + 20
 				
 				else:
 					#print("^^^^^^^^ 3")
@@ -854,6 +921,7 @@ func check_can_start():
 		
 		confirm_no_data_tut.visible = false
 		tutorial_toggle_button.visible = false
+		dash_tut.visible = false
 	
 	else:
 		tutorial_toggle_button.disabled = false
@@ -861,6 +929,7 @@ func check_can_start():
 		
 		confirm_no_data_tut.visible = true
 		tutorial_toggle_button.visible = true
+		dash_tut.visible = true
 		
 		
 		if FileAccess.file_exists("user://savegame0.save"):
@@ -877,14 +946,21 @@ func check_can_start():
 	
 	
 		
-		
+	
+@onready var confirm_rework_frame = $ConfirmScreen/ConfirmReworkFrame
+
+
 func update_portrait():
 	
 
 	if char_lock_status[portrait_id] == false:
 		print("$$$$$$ UNLOCKED")
 		#IF SEL CHAR IS NOT LOCKED
-		select_profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(portrait_id) + ".png")
+		select_profile_pic.texture = load("res://Graphics/Portraits/port" + str(portrait_id) + ".png")
+		
+		confirm_rework_frame.texture = SaveNum.char_info[str(portrait_id)]["ui_img"]
+		
+		
 		
 		confirm_no_data.visible = true
 		confirm_no_data_locked.visible = false
@@ -897,7 +973,9 @@ func update_portrait():
 	else:
 		#IF SEL CHAR IS LOCKED
 		print("$$$$$$ LOCKED", portrait_id)
-		select_profile_pic_lock.texture = load("res://Graphics/Portraits/TempPortLocked.png")
+		select_profile_pic_lock.texture = load("res://Graphics/Portraits/port4.png")
+		confirm_rework_frame.texture = load("res://Graphics/Portraits/locked.gif")
+		
 		confirm_load.disabled = true
 		
 		confirm_no_data.visible = false
@@ -912,7 +990,7 @@ func update_portrait():
 		
 		confirm_no_data_tut.visible = false
 		tutorial_toggle_button.visible = false
-		
+		dash_tut.visible = false
 		
 		
 	else:
@@ -920,6 +998,7 @@ func update_portrait():
 		
 		confirm_no_data_tut.visible = true
 		tutorial_toggle_button.visible = true
+		dash_tut.visible = true
 		
 		
 		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
@@ -939,10 +1018,104 @@ func update_portrait():
 	SaveNum.current_char = portrait_id
 	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
 	profile_name_data_lock.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
+	confirm_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
 	
 	check_can_start()
 	
+	update_colors()
+	#display_save_info()
 
+
+@onready var confirm_text_label_2 = $ConfirmScreen/ConfirmData/ConfirmTextLabel2
+@onready var confirm_text_label = $ConfirmScreen/ConfirmData/ConfirmTextLabel
+@onready var confirm_no_data_lock_text = $ConfirmScreen/ConfirmNoData_Locked/ConfirmNoData_LockText
+
+@onready var prev_profile_image_lock = $ConfirmScreen/ConfirmNoData_Locked/PrevProfileImageLock
+@onready var next_profile_image_lock = $ConfirmScreen/ConfirmNoData_Locked/NextProfileImageLock
+
+@onready var prev_profile_image = $ConfirmScreen/ConfirmNoData/PrevProfileImage
+@onready var next_profile_image = $ConfirmScreen/ConfirmNoData/NextProfileImage
+
+@onready var preview_hover_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton
+
+@onready var confirm_no_data_4 = $ConfirmScreen/ConfirmNoData/ConfirmNoData4
+@onready var confirm_no_data_3 = $ConfirmScreen/ConfirmNoData/ConfirmNoData3
+@onready var confirm_no_data_5 = $ConfirmScreen/ConfirmNoData/ConfirmNoData5
+
+@onready var dash_tut = $ConfirmScreen/ConfirmNoData/dashTut
+@onready var dash_preview = $ConfirmScreen/ConfirmNoData/DashPreview
+@onready var dash_diff = $ConfirmScreen/ConfirmNoData/DashDiff
+
+@onready var confirm_close = $ConfirmScreen/ConfirmButtons/ConfirmClose
+@onready var confirm_back = $ConfirmScreen/ConfirmButtons/ConfirmBack
+
+@onready var char_1 = $ConfirmScreen/CharContainer/Char1
+@onready var char_2 = $ConfirmScreen/CharContainer/Char2
+@onready var char_3 = $ConfirmScreen/CharContainer/Char3
+@onready var char_4 = $ConfirmScreen/CharContainer/Char4
+
+@onready var confirm_name_data = $ConfirmScreen/ConfirmData/ConfirmNameData
+
+func update_colors():
+	
+	
+	var mycolor = SaveNum.char_info[str(portrait_id)]["text_color"]
+	if char_lock_status[portrait_id] == true:
+		mycolor = Color.html("2bfd7d")
+	
+	confirm_title.add_theme_color_override("default_color", mycolor)
+	
+	confirm_text_label.add_theme_color_override("default_color", mycolor)
+	confirm_text_label_2.add_theme_color_override("default_color", mycolor)
+	confirm_text_data.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_lock_desc.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_lock_text.add_theme_color_override("default_color", mycolor)
+	profile_name_data_lock.add_theme_color_override("default_color", mycolor)
+	profile_name_data.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_4.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_3.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_5.add_theme_color_override("default_color", mycolor)
+	confirm_no_data.add_theme_color_override("default_color", mycolor)
+	confirm_no_data_tut.add_theme_color_override("default_color", mycolor)
+	select_difficulty_text.add_theme_color_override("default_color", mycolor)
+	dash_tut.add_theme_color_override("default_color", mycolor)
+	dash_preview.add_theme_color_override("default_color", mycolor)
+	dash_diff.add_theme_color_override("default_color", mycolor)
+	confirm_name_data.add_theme_color_override("default_color", mycolor)
+	
+	prev_profile_image_lock.self_modulate = mycolor
+	next_profile_image_lock.self_modulate = mycolor
+	prev_profile_image.self_modulate = mycolor
+	next_profile_image.self_modulate = mycolor
+	preview_hover_button.self_modulate = mycolor
+	tutorial_toggle_button.self_modulate = mycolor
+	next_difficulty.self_modulate = mycolor
+	prev_difficulty.self_modulate = mycolor
+	win_checkmark.self_modulate = mycolor
+	confirm_close.self_modulate = mycolor
+	confirm_back.self_modulate = mycolor
+	
+	
+	if char_lock_status[1] == true:
+		char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_1.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_1.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+	
+	if char_lock_status[2] == true:
+		char_2.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_2.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_2.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_2.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
+	
+	if char_lock_status[3] == true:
+		char_3.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_3.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_3.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_3.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
+	
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
 
@@ -1071,7 +1244,7 @@ func _on_select_back_pressed():
 	title_img.visible = true
 	
 	main_buttons.visible = true
-
+	control.visible = true
 
 
 func _on_profile_pic_frame_mouse_entered():
@@ -1466,17 +1639,17 @@ func delete_save(delete_link : String):
 	save_info_refresh()
 		
 		
-@onready var pop_up_title = $ProfilePopUpWindow/SimplePopUpBox/PopUpTitle
 @onready var pop_up_desc = $ProfilePopUpWindow/SimplePopUpBox/PopUpDesc
 @onready var pop_up_clear_button = $ProfilePopUpWindow/SimplePopUpBox/PopUpClearButton
 @onready var profile_pop_up_window = $ProfilePopUpWindow
 @onready var button_coverer = $ButtonCoverer
 
+@onready var pop_up_title = $ProfilePopUpWindow/SimplePopUpBox/Control3/PopUpTitle
 
 		
 func trigger_simple_popup(title_text:String, desc_text:String):
 	
-	pop_up_title.text = "[center]" + tr(title_text)
+	pop_up_title.text = "[left]" + tr(title_text)
 	pop_up_desc.text = "[center]" + tr(desc_text)
 	
 	var popup_desc_tween = pop_up_desc.create_tween()
@@ -1494,11 +1667,14 @@ func _on_pop_up_clear_button_pressed():
 	#title.visible = true
 	title_img.visible = true
 	main_buttons.visible = true
+	control.visible = true
+	
 	
 func _on_pop_up_clear_button_2_pressed():
 	click_audio.play()
 	profile_pop_up_window.visible = false
 	select_data.visible = true
+	control.visible = true
 
 
 
@@ -1785,7 +1961,6 @@ func _on_bgm_finished():
 
 
 @onready var crash_error = $CrashError
-@onready var error_message = $CrashError/Control/TutoMessageFrame/TutoDesc/TutoDescFrame/ErrorMessage
 
 func steam_check():
 	if debug == false:
@@ -1817,8 +1992,22 @@ IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD.")
 
 
 func _on_close_button_pressed():
-	get_tree().quit()
+	crash_error.visible = false
+	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	
+	var parsed_save = JSON.parse_string(save_file.get_as_text())
+	
+	save_file.close()
+	
+	parsed_save["update_036_booted"] = true
+	
+	var jsonstring = JSON.stringify(parsed_save)
 
+	var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+	new_save_file.store_string(jsonstring)  # Writes your clean JSON
+	new_save_file.close()
+	
 
 func _on_start_screen_tree_exiting():
 	_on_tree_exiting()
@@ -2165,6 +2354,9 @@ func _on_preview_hover_button_mouse_entered():
 	var char_cards : Dictionary = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
 	var char_perks : Dictionary = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
 	
+	if SaveNum.tutorial_enabled == true:
+		char_cards = SaveNum.deck_tuto.duplicate()
+		char_perks = SaveNum.passives_tuto.duplicate()
 	if char_cards.keys().size() > 0:
 		char_cards_preview.visible = true
 		var key = char_cards.keys()
@@ -2214,8 +2406,11 @@ func _on_preview_hover_button_mouse_entered():
 	char_cards_preview_panel.size.y = char_cards_container.size.y + 15
 	
 	char_perks_container.size.y = 0
-	char_perks_preview_panel.size.y = char_perks_container.size.y + 15
+	char_perks_preview_panel.size.y = char_perks_container.size.y + 25
 	
+	char_preview.size.y = 0
+	
+	char_preview.global_position.y = preview_hover_button.global_position.y - (char_preview.size.y + 10)
 	
 
 @onready var char_cards_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer
@@ -2231,3 +2426,82 @@ func _on_preview_hover_button_mouse_exited():
 	
 	
 	char_preview.visible = false
+
+
+func _on_char_1_pressed():
+	portrait_id = 1
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+
+func _on_char_2_pressed():
+	portrait_id = 2
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+			
+			
+	update_portrait()
+
+
+func _on_char_3_pressed():
+	portrait_id = 3
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+			
+	
+	update_portrait()
+
+
+func _on_char_4_pressed():
+	portrait_id = 4
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+
+
+func _on_confirm_close_pressed():
+	back_audio.play()
+	select_data.visible = false
+	#title.visible = true
+	title_img.visible = true
+	
+	main_buttons.visible = true
+	back_audio.play()
+	confirm_screen.visible = false
+	control.visible = true
+
+
+func _on_update_log_button_pressed():
+	crash_error.visible = true
+
+@onready var error_frame = $CrashError/Control/ErrorFrame
+@onready var error_title_frame = $CrashError/Control/ErrorFrame/TutoSender/ErrorTitleFrame
+@onready var error_title = $CrashError/Control/ErrorFrame/TutoSender/ErrorTitleFrame/ErrorTitle
+@onready var error_message_frame = $CrashError/Control/ErrorFrame/TutoDesc/ErrorMessageFrame
+@onready var error_message = $CrashError/Control/ErrorFrame/TutoDesc/ErrorMessageFrame/ErrorMessage
+
+func setup_error():
+	error_message_frame.size.y = error_message.get_content_height() + 7
+	error_frame.size.y = 30 + error_title_frame.size.y + error_message_frame.size.y 

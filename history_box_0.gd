@@ -288,7 +288,7 @@ func setup_save(myid : String):
 	if port_id == 0:
 		port_id = 1
 		
-	portrait.texture = load("res://Graphics/Portraits/TempPort" + str(port_id) + ".png")
+	portrait.texture = load("res://Graphics/Portraits/port" + str(port_id) + ".png")
 	
 	
 	if parsed_save["has_won"] == true:

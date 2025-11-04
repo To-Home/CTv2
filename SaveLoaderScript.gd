@@ -366,6 +366,7 @@ func save_game():
 	save_data.card_modif_add = main_screen.card_modif_add
 	
 	#DAY END SHOP
+	save_data.start_pool = main_screen.start_pool
 	
 	if main_screen.shop_loaded == true:
 		save_data.shop_loaded = main_screen.shop_loaded
@@ -519,7 +520,7 @@ func save_game():
 			  "stack": current_passive_button.stack,
 			  "alt_stack": current_passive_button.alt_stack,
 			  "sellprice": current_passive_button.sellprice,
-
+			  "perk_count": current_passive_button.perk_count
 	   		}
 			
 		index += 1
@@ -828,7 +829,9 @@ func actual_save(data : SaveLoader):
 		"max_card_count": data.max_card_count,
 		"card_modif_mult": data.card_modif_mult,
 		"card_modif_add": data.card_modif_add,
-
+		
+		
+		"start_pool": data.start_pool,
 		"shop_loaded": data.shop_loaded,
 		"already_upgraded": data.already_upgraded,
 		"shopindex1": data.shopindex1,
@@ -1110,7 +1113,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 
 		main_screen.start_tick = parsed_save["start_tick"]
 		main_screen.remaining_tick = parsed_save["remaining_tick"]
-
+		
+		if parsed_save.has("start_pool"):
+			main_screen.start_pool = parsed_save["start_pool"]
+		
 		if main_screen.day_end_hour == main_screen.today_hour and parsed_save["shop_loaded"] == false:
 			#main_screen.start_day_button.visible = false
 			main_screen.start_button_contro.visible = false
@@ -1390,6 +1396,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			current_passive_button.stack = parsed_save["passive_data"][xxx]["stack"]
 			current_passive_button.alt_stack = parsed_save["passive_data"][xxx]["alt_stack"]
 			current_passive_button.sellprice = parsed_save["passive_data"][xxx]["sellprice"]
+			current_passive_button.perk_count = parsed_save["passive_data"][xxx]["perk_count"]
 			
 			#var curstack = parsed_save["passive_data"][xxx]["stack"]
 			
@@ -1419,7 +1426,34 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.skill_slot = parsed_save["skill_slot"]
 
 		
+		var skillbutton_count = 0
+		for x in main_screen.queued_skills.get_children():
+			if x is MySkillButton:
+				skillbutton_count += 1
 		
+		if skillbutton_count > main_screen.skill_slot:
+			for x in skillbutton_count - main_screen.skill_slot:
+				#if queued_skills.get_child(0) is MySkillButton:
+				var tar
+				
+				tar = main_screen.queued_skills.get_children().pick_random()
+				
+				while !(tar is MySkillButton):
+					tar = main_screen.queued_skills.get_children().pick_random()
+				
+				tar.free()
+		
+		var seperation = 0
+		
+		main_screen.queued_skills.add_theme_constant_override("separation", seperation)
+		main_screen.queued_skills.size.x = 809
+		
+		while main_screen.queued_skills.size.x >= 810:
+			#print("updating seperation")
+			main_screen.queued_skills.add_theme_constant_override("separation", seperation)
+			seperation -= 1
+			main_screen.queued_skills.size.x = 809
+
 		var current_skill_button : MySkillButton
 
 		#CHARACTER SKILL
@@ -1460,7 +1494,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		#PILL PERK
 	
 		main_screen.max_perk = parsed_save["max_perk"]
-		main_screen.max_pill = parsed_save["max_pill"]
+		
+		if main_screen.max_pill != parsed_save["max_pill"]:
+			main_screen.max_pill = parsed_save["max_pill"]
 		main_screen.perk_cd = parsed_save["perk_cd"]
 		main_screen.next_perk_cd = parsed_save["next_perk_cd"]
 		
@@ -1729,8 +1765,15 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 	else:
 		
 		main_screen.portrait_id = SaveNum.current_char
-
-		main_screen.full_deck = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
+		PassiveDic.event_pool = PassiveDic.all_event_pool.duplicate()
+		
+		if SaveNum.current_char == 2:
+			PassiveDic.event_pool.erase("10001") 
+		
+		if SaveNum.tutorial_enabled == true:
+			main_screen.full_deck = SaveNum.deck_tuto.duplicate()
+		else:
+			main_screen.full_deck = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
 		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.current_char) + ".png")
 		main_screen.id_pool = SaveNum.prof_names[SaveNum.current_char]["starting_pool"]
 		

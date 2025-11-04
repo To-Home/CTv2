@@ -51,6 +51,10 @@ project/assembly_name="Chart Trader"
 
 enabled=PackedStringArray("res://addons/logger/plugin.cfg")
 
+[importer_defaults]
+
+import_gif_to_animated_texture={}
+
 [input]
 
 left_click={

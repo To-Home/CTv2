@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bnhtnwdw60b58"
+path="res://.godot/imported/downarrow.gif-1faab1088f6ba74c73944f936e46ce09.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/FRAMES/downarrow.gif"
+dest_files=["res://.godot/imported/downarrow.gif-1faab1088f6ba74c73944f936e46ce09.tres"]
+
+[params]
+
+frames_per_second=30

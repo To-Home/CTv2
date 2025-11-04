@@ -2,6 +2,9 @@ extends Resource
 class_name global_save
 
 
+#UPDATE NOTE
+@export var update_036_booted = false
+
 
 #TUTORIAL
 @export var tutorial_complete = false

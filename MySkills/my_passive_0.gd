@@ -48,12 +48,12 @@ var myindex :
 #COUNTER FOR HOW MANY SAME PERKS WE HAVE
 @onready var counter_text = $CounterText
 
-var perk_count : int = 1:
+var perk_count : float = 0:
 	set(value):
-		
+		connect_signal()
 		perk_count = value
 		
-		counter_text.text = "[right]+" + str(perk_count)
+		counter_text.text = "[right]x" + str(perk_count)
 		
 		if perk_count >= 100:
 			counter_text.add_theme_font_size_override("normal_font_size", 12)
@@ -91,7 +91,27 @@ func reserve_passive():
 func trigger_passive():
 	var c = Callable(PassiveDic, "passive_item_" + str(myindex))
 	c.call(mainscreen, self)
-			
+
+
+func alt_trigger_passive():
+
+	var c = Callable(PassiveDic, "alt_trigger_" + str(myindex))
+	c.call(mainscreen, self)
+
+var queued_visual_trigger = 0
+
+
+func _on_visual_trigger_timeout():
+	if queued_visual_trigger > 0:
+		queued_visual_trigger -= 1
+		animation_player.stop()
+		animation_player.play("bounce")
+		mainscreen.click_audio.play()
+
+
+
+@onready var visual_trigger = $VisualTrigger
+
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
 @onready var animation_player = $AnimationPlayer
@@ -203,7 +223,7 @@ func _on_mouse_entered():
 			tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(myindex)]["name"]))
 			
 			if perk_count > 1:
-				tooltip_name.text += " (" + str(perk_count) + ")"
+				tooltip_name.text += " (x" + str(perk_count) + ")"
 
 			
 			

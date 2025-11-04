@@ -774,7 +774,7 @@ func _ready():
 
 			current_passive_indexes += [indexp1]
 			
-		elif randi_range(1,3) != 1: 
+		elif randi_range(1,4) != 1: 
 			indexp1 = PassiveDic.rare_pool.pick_random()
 			
 			
@@ -829,7 +829,7 @@ func _ready():
 
 			current_passive_indexes += [indexp2]
 			
-		elif randi_range(1,3) != 1: 
+		elif randi_range(1,4) != 1: 
 			indexp2 = PassiveDic.rare_pool.pick_random()
 			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
 			approved = c.call(mainscreen)
@@ -881,7 +881,7 @@ func _ready():
 			loopbreaker = 0
 
 			current_passive_indexes += [indexp3]
-		elif randi_range(1,3) != 1: 
+		elif randi_range(1,4) != 1: 
 			indexp3 = PassiveDic.rare_pool.pick_random()
 			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
 			approved = c.call(mainscreen)
@@ -917,38 +917,41 @@ func _ready():
 	
 	if indexevent == null:
 		
+		
 		if mainscreen.prev_event_index.has(10008) == false and mainscreen.tuto_current_step > 0:
 			indexevent = "10008"
 		
-		elif mainscreen.tuto_current_step > 0 and mainscreen.prev_event_index.has(10001) == false:
-			indexevent = "10001"
+#		elif mainscreen.tuto_current_step > 0 and mainscreen.prev_event_index.has(10001) == false:
+#			indexevent = "10001"
 			
 		else:
 			
-			if randi_range(1,100) > mainscreen.shorts_spawn_chance() or SaveNum.current_char == 2:
-				
+#			if randi_range(1,100) > mainscreen.shorts_spawn_chance() or SaveNum.current_char == 2:
+#
+			indexevent = PassiveDic.event_pool.pick_random()
+			
+
+		
+			while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
 				indexevent = PassiveDic.event_pool.pick_random()
-				
-				while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
-						indexevent = PassiveDic.event_pool.pick_random()
-						loopbreaker += 1
+				loopbreaker += 1
 
-				if loopbreaker == 1000:
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
+			
+			while loopbreaker <= 999 and (PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or mainscreen.prev_event_index.has(int(indexevent)) == true):
 					indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker = 0
-				
-				while loopbreaker <= 999 and mainscreen.prev_event_index.has(int(indexevent)) == true:
-						indexevent = PassiveDic.event_pool.pick_random()
-						loopbreaker += 1
+					loopbreaker += 1
 
-				if loopbreaker == 1000:
-					indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker = 0
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
 				
 				
-			else:
-				#SPAWN SHORT
-				indexevent = "10001"
+#			else:
+#				#SPAWN SHORT
+#				indexevent = "10001"
 		
 		current_passive_indexes += [indexevent]
 			
@@ -1271,16 +1274,21 @@ func setup_card_pool_display():
 
 
 func setup_unique_event():
-	#IF EVENT = SHORT SELL
-	if int(indexevent) == 10001:
-		perk_frame_desc.visible = false
-		perk_unique_desc.visible = true
-		event_frame_title.text = "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
-
-	else:
-		perk_frame_desc.visible = true
-		perk_unique_desc.visible = false
-		event_frame_title.text = "[center]NEW WEEKLY EVENT"
+#	pass
+#	#IF EVENT = SHORT SELL
+#	if int(indexevent) == 10001:
+#		perk_frame_desc.visible = false
+#		perk_unique_desc.visible = true
+#		event_frame_title.text = "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+#
+#	else:
+#		perk_frame_desc.visible = true
+#		perk_unique_desc.visible = false
+#		event_frame_title.text = "[center]NEW WEEKLY EVENT"
+#
+	perk_frame_desc.visible = true
+	perk_unique_desc.visible = false
+	event_frame_title.text = "[center]NEW WEEKLY EVENT"
 		
 
 func spin_new_event():
@@ -3451,6 +3459,7 @@ func update_my_slots():
 			numb+=1
 
 
+@onready var real_shop_reroll_button = $Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton
 
 
 func _on_confirm_button_pressed():
@@ -4284,7 +4293,7 @@ func reroll_real_shop():
 
 		current_passive_indexes += [indexp1]
 		
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp1 = PassiveDic.rare_pool.pick_random()
 		
 		
@@ -4338,7 +4347,7 @@ func reroll_real_shop():
 
 		current_passive_indexes += [indexp2]
 		
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp2 = PassiveDic.rare_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
 		approved = c.call(mainscreen)
@@ -4389,7 +4398,7 @@ func reroll_real_shop():
 		loopbreaker = 0
 
 		current_passive_indexes += [indexp3]
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp3 = PassiveDic.rare_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
 		approved = c.call(mainscreen)
@@ -4723,9 +4732,13 @@ func _on_confirm_event_button_pressed():
 	mainscreen.add_new_passive_button(indexevent)
 	
 	mainscreen.prev_event_index += [int(indexevent)]
-	
-	if str(indexevent) == "10001":
-		mainscreen.shorts_spawned_count += 1
+	PassiveDic.event_pool.erase(str(indexevent))
+	if PassiveDic.event_pool.size() == 0:
+		PassiveDic.event_pool = PassiveDic.all_event_pool.duplicate()
+		
+		
+#	if str(indexevent) == "10001":
+#		mainscreen.shorts_spawned_count += 1
 		
 	confirm_event_button.disabled = true
 	reroll_event_button.disabled = true
@@ -4766,36 +4779,38 @@ func _on_reroll_event_button_pressed(free = false):
 		if free == false:
 			mainscreen.tokens -= mainscreen.event_reroll_cost
 		
-		if randi_range(1,100) > mainscreen.shorts_spawn_chance() or current_passive_indexes.has("10001") == true or SaveNum.current_char == 2:
-			
-			
+#		if randi_range(1,100) > mainscreen.shorts_spawn_chance() or current_passive_indexes.has("10001") == true or SaveNum.current_char == 2:
+#
+#
+		indexevent = PassiveDic.event_pool.pick_random()
+		
+		var loopbreaker = 0
+		
+		#LOOP REROLL EVENT WHILE CURRENT EVENT IS NOT 'RIGHT'
+		while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
+		#while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true):
 			indexevent = PassiveDic.event_pool.pick_random()
-			
-			var loopbreaker = 0
-			
-			#LOOP REROLL EVENT WHILE CURRENT EVENT IS NOT 'RIGHT'
-			while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
-				indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker += 1
+			loopbreaker += 1
 
-			if loopbreaker == 1000:
-				indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker = 0
+		if loopbreaker == 1000:
+			indexevent = PassiveDic.event_pool.pick_random()
+		
+		loopbreaker = 0
+		
+		while loopbreaker <= 999 and (PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true):
+			indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker += 1
 			
-			while loopbreaker <= 999 and current_passive_indexes.has(indexevent) == true:
-				indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker += 1
-				
-			if loopbreaker == 1000:
-				indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker = 0
+		if loopbreaker == 1000:
+			indexevent = PassiveDic.event_pool.pick_random()
+		loopbreaker = 0
+		
+		
+		if current_passive_indexes.size() == PassiveDic.event_pool.size():
+			current_passive_indexes.clear()
 			
-			
-			if current_passive_indexes.size() == PassiveDic.event_pool.size():
-				current_passive_indexes.clear()
-			
-		else:
-			indexevent = "10001"
+#		else:
+#			indexevent = "10001"
 		
 		current_passive_indexes += [indexevent]
 		
@@ -4888,14 +4903,36 @@ func _on_tree_exiting():
 
 
 func _on_real_shop_reroll_button_pressed():
-	if mainscreen.tokens >= realshop_reroll_cost:
-		animation_player.play("reroll_shop")
-		skill_reroll_audio.play()
-		mainscreen.tokens -= realshop_reroll_cost
-		reroll_real_shop()
-		
-		realshop_reroll_cost += 5
-		
+	if mainscreen.tutorial_enabled != true:
+		if mainscreen.tokens >= realshop_reroll_cost:
+			animation_player.play("reroll_shop")
+			skill_reroll_audio.play()
+			mainscreen.tokens -= realshop_reroll_cost
+			reroll_real_shop()
+			
+			realshop_reroll_cost += 5
+			
+		else:
+			nobuy_sfx.play()
+	
 	else:
 		nobuy_sfx.play()
+
+
+func _on_real_shop_reroll_button_mouse_entered():
+	if mainscreen.tutorial_enabled == true:
+		var x = load("res://UIScripts/basic_tooltip.tscn")
+		var xx : basic_tooltip = x.instantiate()
+		xx.mainscreen = mainscreen
+		real_shop_reroll_button.add_child(xx)
+		
+		var desc = tr("REROLLING IS DISABLED IN TUTORIAL.")
+		var pos = Vector2(real_shop_reroll_button.global_position.x + (real_shop_reroll_button.size.x/2), real_shop_reroll_button.global_position.y)
+		xx.setup_tooltip(desc, pos)
+
+
+func _on_real_shop_reroll_button_mouse_exited():
+	if real_shop_reroll_button.get_child_count() > 0:
+		for x in real_shop_reroll_button.get_child_count():
+			real_shop_reroll_button.get_child(x).queue_free()
 

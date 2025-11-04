@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://etcContent/pill_0.gd" id="1_04pk1"]
 [ext_resource type="Texture2D" uid="uid://bu1arh6xqd0yw" path="res://Graphics/UI/consumable/empty1.png" id="2_jvull"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="3_ep0kv"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="4_8g2hw"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="4_8g2hw"]
 [ext_resource type="AudioStream" uid="uid://b4wn0lgq663w" path="res://SFX/Pill Use High.wav" id="7_84ruv"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="8_5e8eq"]
 [ext_resource type="AudioStream" uid="uid://b6x6n0mu3nhj0" path="res://SFX/Pill Discard.wav" id="8_r216y"]

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Script" path="res://EndReports/PoolIcon0.gd" id="6_ji8a1"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -1376,9 +1376,9 @@ color = Color(0, 0, 0, 0.803922)
 [node name="Shop" type="Control" parent="."]
 anchors_preset = 0
 offset_left = -131.0
-offset_top = -313.0
+offset_top = -295.0
 offset_right = -91.0
-offset_bottom = -273.0
+offset_bottom = -255.0
 mouse_filter = 2
 
 [node name="ColorRect2" type="ColorRect" parent="Shop"]
@@ -4367,6 +4367,7 @@ offset_left = 192.0
 offset_top = 231.0
 offset_right = 508.0
 offset_bottom = 274.0
+mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
@@ -8231,6 +8232,8 @@ bus = &"sfx"
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_pressed"]
+[connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_pressed"]
 [connection signal="mouse_entered" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_exited"]

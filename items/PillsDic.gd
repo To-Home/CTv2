@@ -3,6 +3,7 @@ extends Node
 class_name pilldic
 
 var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
+#var norm_item_pool : Array = ["2",]
 var norm_items : Dictionary = {
 	"0" : {
 		"name" : "WHITE POWDER",
@@ -150,7 +151,7 @@ func can_use_0(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_0(mainscreen:main, mybutton = null) -> String:
 
-	var desc = tr("IF USED WHEN MARKET IS OPEN, PERMENANTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.")
+	var desc = tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.")
 	
 	return mainscreen.format_text(desc)
 	
@@ -397,7 +398,7 @@ func can_use_5(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_5(mainscreen:main, mybutton = null) -> String:
 
-	var desc = tr("IF USED WHILE MARKET IS OPEN, PERMANENTLY GIVE +1 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.")
+	var desc = tr("IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.")
 	
 	return mainscreen.format_text(desc)
 	
@@ -627,7 +628,7 @@ func can_use_9(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_9(mainscreen:main, mybutton = null) -> String:
 
-	var desc = tr("IF USED WHEN MARKET IS OPEN, PERMENANTLY DELETE FIRST TWO CARDS IN QUEUE AND REDRAW THEM.")
+	var desc = tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND REDRAW THEM.")
 	
 	return mainscreen.format_text(desc)
 

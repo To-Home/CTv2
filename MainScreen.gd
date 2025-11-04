@@ -51,7 +51,7 @@ var fin_score: float = 0
 
 
 
-var cur_version = "TEST 0.3.2"
+var cur_version = "TEST 0.3.6"
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "7", "8", "9"]
@@ -322,7 +322,11 @@ func _ready():
 	
 		
 		zoomout_limit = 0
-				
+		
+		
+	
+	
+	
 	await get_tree().create_timer(2* Engine.time_scale).timeout
 	
 	
@@ -342,23 +346,23 @@ func _ready():
 		tuto_current_step += 1
 		
 	#IF TUT IS DISABLED, DIFFICULTY EVENTS MAY HAPPEN
-	else:
-		#IN DIF LV.2
-		if difficulty == 1:
-			#WHEN 1001(DIF LV.2) WAS JUST ACHIEVED
-			if parsed_save["meta1001_locked"] == false and is_new_save == true:
-				parsed_save["meta1001_locked"] = true
-				tutorial.visible = true
-				new_message_arrival.play()
-				tuto_message_frame.bounce()
-				alt_start_1_current_step += 1
-			
-			
-			
-			#EVERY GAME AFTER 1001 WAS ACHIEVED, EXCEPT TUTORIAL
-			elif parsed_save["ach_queue_dic"]["1001"]["is_queued"] == 2 and is_new_save == true:
-				if alt_start_current_step == 0:
-					alt_1001_start = true
+#	else:
+#		#IN DIF LV.2
+#		if difficulty == 1:
+#			#WHEN 1001(DIF LV.2) WAS JUST ACHIEVED
+#			if parsed_save["meta1001_locked"] == false and is_new_save == true:
+#				parsed_save["meta1001_locked"] = true
+#				tutorial.visible = true
+#				new_message_arrival.play()
+#				tuto_message_frame.bounce()
+#				alt_start_1_current_step += 1
+#
+#
+#
+#			#EVERY GAME AFTER 1001 WAS ACHIEVED, EXCEPT TUTORIAL
+#			elif parsed_save["ach_queue_dic"]["1001"]["is_queued"] == 2 and is_new_save == true:
+#				if alt_start_current_step == 0:
+#					alt_1001_start = true
 					
 	
 	if is_new_save == true:
@@ -385,7 +389,11 @@ func _ready():
 	#SOUND
 	
 	
+	
+	
 	await get_tree().create_timer(Engine.time_scale).timeout
+	
+	setup_pill_ui()		
 	
 	if is_archived == false:
 		format_new_log(tr("AWAITING OPENING BELL..."))
@@ -432,6 +440,7 @@ func _ready():
 	play_time.start()
 	enable_all_skill()
 	event_pickers_setup()
+	
 	
 	GodotLogger.info("MAINSCREEN BOOTED", self)
 	
@@ -659,14 +668,17 @@ func _input(event):
 		
 		if event.is_action_pressed("ui_up"):
 			#week_due_debt += 10000
-			tokens += 100
+			tokens += 1000
 		
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance *= 10
+			balance *= 1000000000
 		
 		if event.is_action_pressed("ui_right"):
-			pass
+			tutorial_enabled = false
+			tuto_current_step = 0
+			tutorial.unhighlight_nodes()
+			tutorial.visible = false
 #			#ap.play("shop_trigger_on_blackout")
 #			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 #
@@ -688,7 +700,7 @@ func _input(event):
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
-			pass
+			max_pill += 1
 #			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 #
 #			var parsed_save = JSON.parse_string(save_file.get_as_text())
@@ -1961,17 +1973,19 @@ var daily_excitement_modifier = 0
 
 var queued_tick = 0
 var queued_passive_tick = 0
+var combo_tick = 0
 
 
 func _on_trade_bg_msyncer_timeout():
 	new_day_timer.wait_time = queued_time
 	
 	if is_play_queued == true:
-		if queued_tick > 0 or queued_passive_tick > 0:
+		if combo_tick > 0 or queued_tick > 0 or queued_passive_tick > 0:
 			if new_day_timer.is_stopped() == true:
 				new_day_timer.start()
 				#print("_on_trade_bg_msyncer_timeout")			
 		else:
+			print("STOOOEPED BGM")
 			new_day_timer.stop()
 			is_play_queued = false
 			enable_all_skill()
@@ -2203,10 +2217,66 @@ var play_next_skill_is_no_new_day = false
 
 var pill_tick = false
 
+@onready var effect_ui = $TradeScreen/MySkills/EffectUI
+var effect_tween
+@onready var effect_text = $TradeScreen/MySkills/EffectUI/EffectText
+@onready var marker_2 = $TradeScreen/MySkills/marker2
+@onready var marker_1 = $TradeScreen/MySkills/marker1
+
+
+func comboanim():
+	combo_tick -= 1
+	#remaining_tick += combo_count
+	
+	var startpos = 999999
+	var endpos = -99999999
+	
+	for x in combo_cards:
+		if x.global_position.x < startpos:
+			startpos = x.global_position.x
+		if x.global_position.x > endpos:
+			endpos = x.global_position.x
+			
+		x.animation_player.play("comboBounce")
+		#await get_tree().create_timer(queued_time / combo_cards.size()).timeout
+		
+	
+	marker_1.global_position.x = startpos
+	marker_2.global_position.x = endpos
+	
+	effect_ui.global_position.x = (30 + startpos + endpos + (queued_skills.get_child(0).size.x/2)) / 2
+	tokens += 2
+	
+	
+	combo_sfx.play()
+						
+	
+	if effect_tween == null:
+		effect_tween = self.create_tween()
+	else:
+		effect_tween.stop()
+	
+	effect_tween = self.create_tween()
+	effect_tween.set_trans(Tween.TRANS_EXPO)
+	
+	effect_ui.modulate = Color(1,1,1,0)
+	effect_ui.modulate = Color(1,1,1,1)
+	
+	effect_text.text = "[center][shake][color=green]x" + str(combo_cards.size()) + tr("COMBO!")
+	
+	effect_tween.tween_property(effect_ui, "modulate:a", 0, 2*Engine.time_scale)
+	effect_tween.play()
+	
+	
+	
 func _on_new_day_timer_timeout():
 	print("$$$$$$ timeout ! ")
 	if game_over_triggered == false:
 		
+		
+			
+				
+			
 		if queued_passive_tick > 0:
 			disable_all_skill()
 
@@ -2214,7 +2284,10 @@ func _on_new_day_timer_timeout():
 
 			new_day_timer.wait_time = queued_time
 			queued_passive_tick -= 1
-			
+		
+		elif combo_tick > 0 and combo_cards.size() > 0:
+			comboanim()
+		
 		elif queued_tick > 0:
 			disable_all_skill()
 			#GENERATES THE NEXT BAR (SHOOT)
@@ -2435,6 +2508,9 @@ var consecutive_play_speed_stack: float = 0
 
 var changeamount = 0
 
+@onready var mid_frame_sprite = $TradeScreen/vfx/MidFrameSprite
+@onready var vfx_ap = $TradeScreen/vfx/VfxAp
+
 func new_day(play_sound = true):
 	var current_stock: stock
 	var current_stock_numb = 0
@@ -2451,13 +2527,19 @@ func new_day(play_sound = true):
 			if play_sound == true:
 				if selected_stock != null:
 					changeamount = snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01)
-					if 0 > changeamount:
-						new_day_low.play()
-						price_dropped.emit()
-
-					elif 0 <= changeamount:
-						new_day_high.play()
-						price_raised.emit()
+#					if 0 > changeamount:
+#
+#
+#						new_day_low.play()
+#						price_dropped.emit()
+#
+#					elif 0 <= changeamount:
+#
+#						if changeamount > 5:
+#							vfx_ap.play("highgain")
+#
+#						new_day_high.play()
+#						price_raised.emit()
 					
 					if (changeamount >= 20 or changeamount <= -20) and queued_skills.get_child_count() > 0:
 						change_over_20p.emit()
@@ -2487,6 +2569,8 @@ func new_day(play_sound = true):
 							new_day_low.play()
 
 						elif 0 <= snapped(((selected_stock.my_data[str(selected_stock.selected_day)]["Close"] - selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])/selected_stock.my_data[str(selected_stock.selected_day - 1)]["Close"])*100 , 0.01):
+							
+							
 							new_day_high.play()
 						
 						new_day_low.pitch_scale += 0.05
@@ -3813,6 +3897,10 @@ func game_over_text_tween():
 func game_over(reason_of_death:String):
 	var current_speed = Engine.time_scale
 	
+	for x in all_pill_buttons:
+		x.is_disabled = true
+		x.interact_button.visible = false
+		
 	Engine.time_scale = 1
 	ap.speed_scale = 1
 	newday_animation.speed_scale = 1
@@ -4022,6 +4110,10 @@ var victory_sequence = false
 
 func victory(vic_cond : String):
 	
+	for x in all_pill_buttons:
+		x.is_disabled = true
+		x.interact_button.visible = false
+		
 	set_achievement("ACH_DEMOEND")
 	Steam.uploadLeaderboardScore(fin_score)
 	
@@ -8655,9 +8747,12 @@ var game_just_started = true
 
 @onready var draw_line = $TradeScreen/ChartPanel/DrawLine
 
+var start_pool = true
 
 func _on_start_day_button_pressed():
+	hand_mode_norm = true
 	
+	trade_bgm.volume_db = 0
 	bgm_in.volume_db = 0
 	rand_bgm_1.volume_db  = 0
 	rand_bgm_2.volume_db  = 0
@@ -8668,8 +8763,9 @@ func _on_start_day_button_pressed():
 	rand_bgm_7.volume_db = 0
 	
 	
-	if alt_1001_start == true:
+	if today_rework_day == 1 and tutorial_enabled == false and start_pool == true:
 		alt_1001_start = false
+		start_pool = false
 		start_day_button.disabled = true
 		alt_start_current_step += 1
 		#ori_volume = AudioServer.get_bus_volume_db(1)
@@ -8722,6 +8818,24 @@ func _on_start_day_button_pressed():
 				print("***thu")
 			
 			reset_all_flags()
+			
+			var skillbutton_count = 0
+			for x in queued_skills.get_children():
+				if x is MySkillButton:
+					skillbutton_count += 1
+			
+			if skillbutton_count > skill_slot:
+				for x in skillbutton_count - skill_slot:
+					#if queued_skills.get_child(0) is MySkillButton:
+					var tar
+					
+					tar = queued_skills.get_children().pick_random()
+					
+					while !(tar is MySkillButton):
+						tar = queued_skills.get_children().pick_random()
+					
+					tar.free()
+				
 			starting_hand()
 			
 			
@@ -8744,7 +8858,7 @@ func _on_start_day_button_pressed():
 				tuto_current_step += 1
 
 			if tutorial_enabled == true and tuto_current_step == 23:
-				tutorial.visible = true
+				#tutorial.visible = true
 				tutorial.unhighlight_nodes()
 				tuto_current_step += 1
 
@@ -8828,7 +8942,7 @@ func _on_start_day_button_pressed():
 func _on_reroll_hand():
 
 	#play_button.button_pressed = true
-	trade_bgm.volume_db -= 10
+	trade_bgm.volume_db -= 5
 	bgm_in.volume_db -= 5
 	rand_bgm_1.volume_db -= 5
 	rand_bgm_2.volume_db -= 5
@@ -8877,14 +8991,16 @@ func _on_next_button_pressed():
 		if tutorial_enabled == true and tuto_current_step == 17:
 			
 			await get_tree().create_timer(0.2).timeout
+			
 			tuto_current_step += 1
-			load_day_end_shop("113","2002","2008","1001","1005","1002","2002","2023","2018")
+			tutorial.visible = true
+			load_day_end_shop("211","2102","203","112","1104","1102","2002","2026","2018",null,null,null,null,null,null,3)
 		
 		elif tutorial_enabled == true and tuto_current_step == 32:
 			
 			await get_tree().create_timer(0.2).timeout
 			tutorial.visible = false
-			load_day_end_shop("2002","2004","2018","103","1003","1008","2005","2014","2012")
+			load_day_end_shop("212","2131","2104","1103","103","111","2029","2011","2018",null,null,null,null,null,null,5)
 		
 		else:
 			generic_button_audio.play()
@@ -9295,6 +9411,14 @@ var prev_event_index : Array = [10000]
 var skill_slot = 10:
 	set(value):
 		var repeatcount = value - skill_slot
+		
+#		var skillbutton_count = 0
+#		for x in queued_skills.get_children():
+#			if x is MySkillButton:
+#				skillbutton_count += 1
+#
+#		repeatcount = value - skillbutton_count
+		
 		skill_slot = value
 		var target: MySkillButton = get("my_skill_" + str(skill_slot))
 		if target == null:
@@ -9308,13 +9432,13 @@ var skill_slot = 10:
 				
 				target.setup_button()
 				target.name = "my_skill_" + str(skill_slot)
-				queued_skills.add_theme_constant_override("separation", 0)
+				queued_skills.add_theme_constant_override("separation", 1)
 				#print(active_my_skills.size.x)
 				
 				
-				var seperation = 0
+				var seperation = 1
 				
-				while queued_skills.size.x >= 810:
+				while queued_skills.size.x > 810:
 					#print("updating seperation")
 					queued_skills.add_theme_constant_override("separation", seperation)
 					seperation -= 1
@@ -9565,14 +9689,15 @@ func add_new_passive_button(skill_index, temp_disabled = false):
 				target.setup_button()
 				target.mainscreen = self
 				
+				target.perk_count += 1
 				
 				
-				target.connect_signal()
+				#target.connect_signal()
 				
 				
 				if int(skill_index) >= 10000 and int(skill_index) < 20000:
 					passive_my_skills.move_child(target, 0)
-			
+				
 			else:
 				print("NO NEW PASSIVE BUTTON TARGET")
 			
@@ -9842,6 +9967,7 @@ var full_deck : Dictionary = {
 var current_remaining_deck : Dictionary
 var current_trash_deck : Dictionary
 var current_hand : Dictionary
+@onready var asset_vars = $TradeScreen/Control/AssetVars
 
 func starting_hand():
 #	current_remaining_deck.clear()
@@ -9852,7 +9978,7 @@ func starting_hand():
 		current_remaining_deck.merge(full_deck)
 	
 	if tutorial_enabled == true and tuto_current_step == 6:
-		var tuto_hand = ["1","3","11","12","5","2","13","16","4","14"]
+		var tuto_hand = ["1","3","11","12","5","2","13","6","4","14"]
 		var n = 0
 		for x in skill_slot:
 			
@@ -9862,12 +9988,12 @@ func starting_hand():
 			
 			n += 1
 			
-	if tutorial_enabled == true and tuto_current_step == 23:
+	elif tutorial_enabled == true and tuto_current_step == 23:
 		current_trash_deck.clear()
 		current_remaining_deck.clear()
 		current_remaining_deck.merge(full_deck)
 		
-		var tuto_hand = ["14","16","11","2",tuto_nega_dictkey,"1","13","4","12","15"]
+		var tuto_hand = ["2","6",tuto_posi_dictkey,"3","1","11","13","5",tuto_nega_dictkey,"4"]
 		var n = 0
 		for x in skill_slot:
 			
@@ -9877,39 +10003,105 @@ func starting_hand():
 			
 			n += 1
 	
-	if tutorial_enabled == true and tuto_current_step == 32:
+	elif tutorial_enabled == true and tuto_current_step == 32:
 		current_trash_deck.clear()
 		current_remaining_deck.clear()
 		current_remaining_deck.merge(full_deck)
 		
 		var tuto_hand = []
-		if full_deck.keys().has("1"):
-			tuto_hand += ["1"]
-		if full_deck.keys().has("3"):
-			tuto_hand += ["3"]
-		if full_deck.keys().has("6"):
-			tuto_hand += ["6"]
-		if full_deck.keys().has("2"):
-			tuto_hand += ["2"]
-		if full_deck.keys().has("5"):
-			tuto_hand += ["5"]
 		
-		if tuto_hand.size() != 5:
-			tuto_hand += ["4"]
+		var lpbreaker = 0
 		
-		if full_deck.keys().has("11"):
-			tuto_hand += ["11"]
-		if full_deck.keys().has("13"):
-			tuto_hand += ["13"]
-		if full_deck.keys().has(tuto_nega_dictkey):
-			tuto_hand += [tuto_nega_dictkey]
-		if full_deck.keys().has("12"):
-			tuto_hand += ["12"]
-		if full_deck.keys().has("15"):
-			tuto_hand += ["15"]
+		while tuto_hand.size() <5 and lpbreaker < 1000:
+			var new = full_deck.keys().pick_random()
+			var index = full_deck[new]["index"]
+			
+			if ItemDic.check_skill_color(self, str(index)) == "RED":
+				if tuto_hand.has(new) == false:
+					tuto_hand += [new]
+			
+			lpbreaker += 1
 		
-		if tuto_hand.size() < 10:
-			tuto_hand += [tuto_posi_dictkey]
+		lpbreaker =0
+		
+		while tuto_hand.size() == 5 and lpbreaker < 1000:
+			var new = full_deck.keys().pick_random()
+			var index = full_deck[new]["index"]
+			
+			if ItemDic.check_skill_color(self, str(index)) == "GREEN":
+				if tuto_hand.has(new) == false:
+					tuto_hand += [new]
+			
+			lpbreaker += 1
+		lpbreaker = 0
+			
+		while tuto_hand.size() == 6 and lpbreaker < 1000:
+			var new = full_deck.keys().pick_random()
+			var index = full_deck[new]["index"]
+			
+			if ItemDic.check_skill_color(self, str(index)) == "RED":
+				if tuto_hand.has(new) == false:
+					tuto_hand += [new]
+			lpbreaker += 1
+		lpbreaker = 0
+		
+		while tuto_hand.size() == 7 and lpbreaker < 1000:
+			var new = full_deck.keys().pick_random()
+			var index = full_deck[new]["index"]
+			
+			if ItemDic.check_skill_color(self, str(index)) == "RED":
+				if tuto_hand.has(new) == false:
+					tuto_hand += [new]
+			lpbreaker += 1
+		lpbreaker = 0
+		
+		while tuto_hand.size() < 10 and lpbreaker < 1000:
+			var new = full_deck.keys().pick_random()
+			var index = full_deck[new]["index"]
+			
+			if ItemDic.check_skill_color(self, str(index)) == "GREEN":
+				if tuto_hand.has(new) == false:
+					tuto_hand += [new]
+			
+			lpbreaker += 1
+		lpbreaker = 1000
+				
+		while tuto_hand.size() <10:
+			var new = full_deck.keys().pick_random()
+			if tuto_hand.has(new) == false:
+				tuto_hand += [new]
+					
+#		if full_deck.keys().has("11"):
+#			tuto_hand += ["11"]
+#		if full_deck.keys().has("13"):
+#			tuto_hand += ["13"]
+#		if full_deck.keys().has("15"):
+#			tuto_hand += ["15"]
+#		if full_deck.keys().has(tuto_nega_dictkey):
+#			tuto_hand += [tuto_nega_dictkey]
+#		if full_deck.keys().has("16"):
+#			tuto_hand += ["16"]
+#
+#		if tuto_hand.size() != 5:
+#			if full_deck.keys().has("12"):
+#				tuto_hand += ["12"]
+#			if full_deck.keys().has("14"):
+#				tuto_hand += ["14"]
+#
+#
+#		if full_deck.keys().has("11"):
+#			tuto_hand += ["11"]
+#		if full_deck.keys().has("13"):
+#			tuto_hand += ["13"]
+#		if full_deck.keys().has(tuto_nega_dictkey):
+#			tuto_hand += [tuto_nega_dictkey]
+#		if full_deck.keys().has("12"):
+#			tuto_hand += ["12"]
+#		if full_deck.keys().has("15"):
+#			tuto_hand += ["15"]
+#
+#		if tuto_hand.size() < 10:
+#			tuto_hand += [tuto_posi_dictkey]
 			
 		var n = 0
 		for x in skill_slot:
@@ -10434,50 +10626,54 @@ var edit_target_skill : MySkillButton
 
 func _on_all_cards_button_pressed(card_select_mode = false):
 	
-	if card_select_mode == false:
-		if deck_display_holder.get_child_count() == 0:
-			var new = load("res://deck_display.tscn")
-			var deckdisplay : deckdis = new.instantiate()
-			deck_display_holder.add_child(deckdisplay)
-			deckdisplay.main_screen = self
-			deckdisplay.setup_deck()
-			
-			temp_chart.visible = true
-			
-	#		all_cards_button.disabled = true
-	#		discard_cards_button.disabled = true
-	#		remaining_cards_button.disabled = true
-	#
-	#		await get_tree().create_timer(0.5).timeout
-	#
-	#		all_cards_button.disabled = false
-	#		discard_cards_button.disabled = false
-	#		remaining_cards_button.disabled = false
-			print("LOG: DECK DISPLAY CLOSED")
-		else:
-			print("LOG: DECK DISPLAY CLOSED")
-			deck_display_holder.get_child(0).queue_free()
-			temp_chart.visible = false
-	else:
-		
-		print("LOG: DECK DISPLAY OPENED FOR CARD SELECT")
-		if deck_display_holder.get_child_count() != 0:
-			deck_display_holder.get_child(0).queue_free()
-		
-		
+	if deck_display_holder.get_child_count() == 0:
 		var new = load("res://deck_display.tscn")
 		var deckdisplay : deckdis = new.instantiate()
-		deckdisplay.target_select_mode = true
 		deck_display_holder.add_child(deckdisplay)
+		print("LOG: DECK DISPLAY OPENED")
 		deckdisplay.main_screen = self
 		deckdisplay.setup_deck()
+
+	else:
+		deck_display_holder.get_child(0).queue_free()
+		print("LOG: DECK DISPLAY CLOSED")
+		temp_chart.visible = false
 		
-		temp_chart.visible = true
-		
-		
-		all_cards_button.disabled = true
-		remaining_cards_button.disabled = true
-		discard_cards_button.disabled = true
+#	if card_select_mode == false:
+#		if deck_display_holder.get_child_count() == 0:
+#			var new = load("res://deck_display.tscn")
+#			var deckdisplay : deckdis = new.instantiate()
+#			deck_display_holder.add_child(deckdisplay)
+#			deckdisplay.main_screen = self
+#			deckdisplay.setup_deck()
+#
+#			temp_chart.visible = true
+#
+#			print("LOG: DECK DISPLAY CLOSED")
+#		else:
+#			print("LOG: DECK DISPLAY CLOSED")
+#			deck_display_holder.get_child(0).queue_free()
+#			temp_chart.visible = false
+#	else:
+#
+#		print("LOG: DECK DISPLAY OPENED FOR CARD SELECT")
+#		if deck_display_holder.get_child_count() != 0:
+#			deck_display_holder.get_child(0).queue_free()
+#
+#
+#		var new = load("res://deck_display.tscn")
+#		var deckdisplay : deckdis = new.instantiate()
+#		deckdisplay.target_select_mode = true
+#		deck_display_holder.add_child(deckdisplay)
+#		deckdisplay.main_screen = self
+#		deckdisplay.setup_deck()
+#
+#		temp_chart.visible = true
+#
+#
+#		all_cards_button.disabled = true
+#		remaining_cards_button.disabled = true
+#		discard_cards_button.disabled = true
 
 
 func _on_view_deck_prev_button_pressed():
@@ -10555,12 +10751,16 @@ func disable_all_skill():
 	
 	for x in all_skill_buttons.size():
 		all_skill_buttons[xx].disabled = true
+		if all_skill_buttons[xx] is MySkillButton:
+			all_skill_buttons[xx].conditional_viewer.visible = false
 		xx += 1
 	
 	xx = 0
 	
 	for x in queued_skill_buttons.size():
 		queued_skill_buttons[xx].disabled = true
+		if all_skill_buttons[xx] is MySkillButton:
+			all_skill_buttons[xx].conditional_viewer.visible = false
 		xx += 1
 		
 func enable_all_skill():
@@ -10659,11 +10859,11 @@ var cashtobeadded = 0:
 		
 		
 
-		count_cash_added(value)
-			
-		var add_tween = self.create_tween()
-		add_tween.tween_method(self.count_cash_added, snapped(cashtobeadded, 0.1), snapped(value, 0.01), 0.3)
-	
+#		count_cash_added(value)
+#
+#		var add_tween = self.create_tween()
+#		add_tween.tween_method(self.count_cash_added, snapped(cashtobeadded, 0.1), snapped(value, 0.01), 0.3)
+#
 		
 		
 			
@@ -10895,11 +11095,32 @@ var max_pill = 2:
 				all_pill_buttons += [newpill]
 				
 				pill_hbox.move_child(newpill,0)
-				pill_hbox.position.x -= 36
+				#pill_hbox.position.x -= 36
 				
-		
+			
+				setup_pill_ui()
+				
+				#var dif = (max_pill-1)*(ori_size - pill_hbox.get_theme_constant("separation"))
+				
+				#pill_hbox.position.x = 91 + pill_hbox.size.x
+					
+					
+					
 		max_pill = value
+
+func setup_pill_ui():
+	var seperation = 36
+				
+	#var ori_size = pill_hbox.get_theme_constant("separation")
+	
+	while pill_hbox.size.x > 501:
+		#("updating seperation")
+		pill_hbox.add_theme_constant_override("separation", seperation)
+		seperation -= 1
 		
+		passive_my_skills.size.x = 0
+
+
 func add_new_pill(index: int):
 	var done = false
 	
@@ -11099,16 +11320,16 @@ func _on_buy_queued_button_mouse_entered():
 			
 			var amount = "[color=green]+" + format_number_big(snappedf((balance + negative_buy_limit) / current_price, 1.0))
 			
-			if short_sell_is >= 1:
-				amount = "[color=firebrick]" + format_number_big(-1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0))
-				
-				var x = load("res://UIScripts/basic_tooltip.tscn")
-				var xx : basic_tooltip = x.instantiate()
-				xx.mainscreen = self
-				buy_button_tooltip_holder.add_child(xx)
-				var desc = tr("SHORT SELLING IS ENABLED!\n\nTHIS WEEK, BET ONLY WHEN YOU EXPECT THE PRICE TO FALL!")
-				var pos = Vector2(buy_queued_button.global_position.x + (buy_queued_button.size.x/2), buy_queued_button.global_position.y)
-				xx.setup_tooltip(desc, pos)
+#			if short_sell_is >= 1:
+#				amount = "[color=firebrick]" + format_number_big(-1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0))
+#
+#				var x = load("res://UIScripts/basic_tooltip.tscn")
+#				var xx : basic_tooltip = x.instantiate()
+#				xx.mainscreen = self
+#				buy_button_tooltip_holder.add_child(xx)
+#				var desc = tr("SHORT SELLING IS ENABLED!\n\nTHIS WEEK, BET ONLY WHEN YOU EXPECT THE PRICE TO FALL!")
+#				var pos = Vector2(buy_queued_button.global_position.x + (buy_queued_button.size.x/2), buy_queued_button.global_position.y)
+#				xx.setup_tooltip(desc, pos)
 				
 				
 			share_var_text.text = "[right]" + str(share_stack) + "(" + str(amount) + ")"
@@ -11173,58 +11394,65 @@ func shorts_spawn_chance() -> float:
 	return fin
 	
 func _on_buy_queued_button_pressed():
-	if shop_loaded == false and queued_skills.get_child_count() > 0:
-		if deck_display_holder.get_child_count() > 0:
-			print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
-			deck_display_holder.get_child(0).queue_free()
-			temp_chart.visible = false
-		
-		
-		if queued_skills.get_child_count() <= max_card_count:
+	if tokens + trade_reward >= 0:
+		if shop_loaded == false and queued_skills.get_child_count() > 0:
+			if deck_display_holder.get_child_count() > 0:
+				print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
+				deck_display_holder.get_child(0).queue_free()
+				temp_chart.visible = false
 			
-			if tutorial_enabled == true and tuto_current_step == 15:
-				tutorial.unhighlight_nodes()
-				#tutorial.highlighted_nodes.clear()
+			
+			if queued_skills.get_child_count() <= max_card_count:
 				
-				tutorial.visible = false
-			
-			
-			#opening_price = current_price
-			
-			my_cards_frame.modulate = Color(1,1,1,0.2)
-			discard_queued_button.disabled = true
-			skip_round_button.disabled = true
-			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			buy_queued_button.disabled = true
-			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			sell_queued_button.disabled = true
-			short_queued_button.disabled = true
-			short_queued_button.modulate = Color(0.5,0.5,0.5,1)
-			
-			all_cards_button.disabled = true
-			discard_cards_button.disabled = true
-			remaining_cards_button.disabled = true
 				
-			hand_mode_norm = true
-			move_mode_button.disabled = true
-			remove_mode_button.disabled = true
-			
-			if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+				
+				queued_tick = 0
+				queued_passive_tick = 0
+				combo_tick = 0
+				queued_passive_list.clear()
+				#opening_price = current_price
+				
+				my_cards_frame.modulate = Color(1,1,1,0.2)
+				discard_queued_button.disabled = true
+				skip_round_button.disabled = true
+				skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				buy_queued_button.disabled = true
+				buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				sell_queued_button.disabled = true
+				short_queued_button.disabled = true
+				short_queued_button.modulate = Color(0.5,0.5,0.5,1)
+				
+				all_cards_button.disabled = true
+				discard_cards_button.disabled = true
+				remaining_cards_button.disabled = true
+					
+				hand_mode_norm = true
+				move_mode_button.disabled = true
+				remove_mode_button.disabled = true
 				day_start_cash = balance
-				day_start_grand_total = balance
-			else:
-				day_start_grand_total = (share_stack * current_price) + balance
-			tokens += trade_reward
-#			buy_queued_button.visible = false
-#			sell_queued_button.visible = true
-			disable_all_skill()
-			
-			immediate_buy_trigger()
-			
-			await immediate_buy_end
-			
-			play_queued_cards()
+				if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+					day_start_cash = balance
+					day_start_grand_total = balance
+				else:
+					day_start_grand_total = (share_stack * current_price) + balance
+				tokens += trade_reward
+	#			buy_queued_button.visible = false
+	#			sell_queued_button.visible = true
+				disable_all_skill()
+				
+				immediate_buy_trigger()
+				
+				
+				
+				if tutorial_enabled == true and tuto_current_step <= 13:
+					pass
 
+				else:
+					await immediate_buy_end
+					play_queued_cards()
+	
+	else:
+		nobuy_sfx.play()
 
 
 var short_reward = -5:
@@ -11253,6 +11481,8 @@ func _on_short_queued_button_pressed():
 				#opening_price = current_price
 
 				
+				#total_value_title.text = tr("SHORT POSITION")
+				
 				
 				my_cards_frame.modulate = Color(1,1,1,0.2)
 				discard_queued_button.disabled = true
@@ -11271,7 +11501,7 @@ func _on_short_queued_button_pressed():
 				hand_mode_norm = true
 				move_mode_button.disabled = true
 				remove_mode_button.disabled = true
-				
+				day_start_cash = balance
 				if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
 					day_start_cash = balance
 					day_start_grand_total = balance
@@ -11288,9 +11518,13 @@ func _on_short_queued_button_pressed():
 				
 				immediate_buy_trigger(true)
 				
-				await immediate_buy_end
+				if tutorial_enabled == true and (tuto_current_step == 11 or tuto_current_step == 12):
+					pass
 				
-				play_queued_cards()
+				else:
+					await immediate_buy_end
+				
+					play_queued_cards()
 	
 	else:
 		nobuy_sfx.play()
@@ -11310,9 +11544,9 @@ func _on_short_queued_button_mouse_entered():
 			var xx : basic_tooltip = x.instantiate()
 			xx.mainscreen = self
 			short_button_tooltip_holder.add_child(xx)
-			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS!\n\n(THIS ACTION CAN BE DONE EVEN WITH INSUFFICIENT TOKENS)")
-			var pos = Vector2(short_queued_button.global_position.x + (short_queued_button.size.x/2), short_queued_button.global_position.y)
-			xx.setup_tooltip(desc, pos)
+			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS.\n\nSHORT SELLING WILL PROFIT YOU BY THE PERCENTAGE THE PRICE FALLS.")
+			var pos = Vector2(short_queued_button.global_position.x, short_queued_button.global_position.y + (short_queued_button.size.y/2))
+			xx.setup_tooltip_left(desc, pos)
 
 
 			share_var_text.text = "[right]" + str(share_stack) + "(" + str(amount) + ")"
@@ -11443,6 +11677,12 @@ func _on_skip_round_button_pressed():
 			tutorial.visible = false
 			
 		
+		queued_tick = 0
+		queued_passive_tick = 0
+		combo_tick = 0
+		combo_cards.clear()
+		queued_passive_list.clear()
+		
 		my_cards_frame.modulate = Color(1,1,1,0.2)
 		
 		format_new_log(tr("SKIPPING DAY..."))
@@ -11474,7 +11714,12 @@ func play_queued_cards():
 	var prev_id = 0
 	
 	trade_phase_start.emit()
-		
+	
+#	queued_tick = 0
+#	queued_passive_tick = 0
+#	queued_passive_list.clear()
+#	current_queue_skill = null
+	
 	for x in queued_skills.get_child_count():
 		var target = queued_skills.get_child(n)
 		if target is MySkillButton:
@@ -11538,19 +11783,27 @@ func format_new_log(text: String, bold = false):
 @onready var cash_perk_sfx = $SFX/Node/CashPerkSfx
 @onready var combo_sfx = $SFX/Node/ComboSfx
 
+var combo_cards : Array[MySkillButton]
+var combo_count = 0
 
 func play_next_skill(not_skill = false):
 	#LOAD 1ST BAR
 	if not_skill == true:
 		pass
 	elif current_queue_skill == null:
+#		queued_tick = 0
+#		queued_passive_tick = 0
+#		queued_passive_list.clear()
+#		current_queue_skill = null
+	
+		print("&&&&&& NULL")
 		current_queue_skill = queued_skills.get_child(0)
 		current_queue_skill_set.emit()
 		current_queue_skill._on_pressed_gen_chart()
 	else:
 		#TRIGGER FIRST OR LATER BAR
 		
-		
+		print("&&&&&& ", current_queue_skill)
 		var c = Callable(ItemDic, "on_visible_trigger_" + str(current_queue_skill.myindex))
 		#THIS IS FOR BUTTON ANIMATION, STACK UPDATE, ETC.
 		c.call(self, current_queue_skill)
@@ -11569,9 +11822,15 @@ func play_next_skill(not_skill = false):
 				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != current_queue_skill.mycolor and current_queue_skill.has_repeated == false:
 					n = 2
 					#SUM = HOW MANY CARDS ARE IN COMBO
+					combo_cards.clear()
+					
 					while queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
+						if queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
+							combo_cards += [queued_skills.get_child(index-n)]
+							
 						n+=1
 						sum += 1
+						
 						#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
 						#print("///CURRENTLY CHECKING 2 " + str(sum))
 					if sum == 4:
@@ -11579,19 +11838,32 @@ func play_next_skill(not_skill = false):
 
 					if sum >= min_cards_for_combo:
 					#if n-2 >= min_cards_for_combo: 
+						combo_cards += [current_queue_skill]
 						current_queue_skill.has_repeated = true
-						combo_triggered.emit()
-						combo_sfx.play()
+#						combo_triggered.emit()
+#						combo_sfx.play()
 						n -= 1
-
+						
+						#RETRIGGER COMBO
 						#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
 						#queued_tick += sum
+						combo_triggered.emit()
 						queued_tick += n-1
 						current_queue_skill = queued_skills.get_child(index-n)
 						current_queue_skill.remaining_repeat_count += 1
-				
-				
-				
+						
+						combo_tick += 1
+						
+						
+						
+
+						#TOKEN COMBO
+#						combo_triggered.emit()
+#						combo_tick += 1
+						
+						
+					else:
+						combo_cards.clear()
 				#BELOW IS COMBO BASED ON TYPE
 #				#FOR EVERY TAG THE CARD HAS:
 #				for v in current_queue_skill.id.size():
@@ -11637,8 +11909,12 @@ func play_next_skill(not_skill = false):
 				
 			if current_queue_skill.has_repeated == false:
 					
-					
+				combo_cards.clear()
+				
 				while index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
+					if index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
+						combo_cards += [queued_skills.get_child(index-n)]
+							
 					n+=1
 					sum += 1
 					print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
@@ -11648,17 +11924,24 @@ func play_next_skill(not_skill = false):
 				
 				#COMBO IF 3 OR MORE CARDS ARE IN A ROW
 				if sum >= min_cards_for_combo:
+					combo_cards += [current_queue_skill]
 					current_queue_skill.has_repeated = true
+					
+					
+					
+					
 					combo_triggered.emit()
-					combo_sfx.play()
+#					combo_sfx.play()
 					n -= 1
 					
 					#already_triggered_skill = current_queue_skill
 					queued_tick += sum
 					current_queue_skill = queued_skills.get_child(index-n)
 					current_queue_skill.remaining_repeat_count += 1
+					combo_tick += 1
 					
-
+				else:
+					combo_cards.clear()
 			#BELOW FOR TYPE BASED COMBO
 #			var idindex = 0
 #			for v in current_queue_skill.id.size():
@@ -11696,22 +11979,27 @@ func play_next_skill(not_skill = false):
 		card_triggered.emit()
 			
 		if current_queue_skill.id.has(0):
-			bull_type_triggered.emit()
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				bull_type_triggered.emit()
 		
 		if current_queue_skill.id.has(1):
-			bear_type_triggered.emit()
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				bear_type_triggered.emit()
 
 		if current_queue_skill.id.has(3):
-			bird_type_triggered.emit()
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				bird_type_triggered.emit()
 		
 		if current_queue_skill.id.has(4):
-			investor_type_triggered.emit()
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				investor_type_triggered.emit()
 		
 		if current_queue_skill.id.has(6):
 			trap_type_triggered.emit()
 			
 		if current_queue_skill.id.has(8):
-			monkey_type_triggered.emit()
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				monkey_type_triggered.emit()
 			
 		if queued_skills.get_child_count() == 1:
 			one_card_played.emit()
@@ -11900,22 +12188,34 @@ func play_next_skill2():
 #			#...OR ALTERNATIVELY, SELLING
 #			sell_trigger()
 		
+		if short_sell_is > 0:
+
+			total_value_title.text = tr("ASSETS / SHORT POSITION")
+				
+		else:
+			total_value_title.text = tr("ASSETS")
 		
-		#PHASES UNITED IN ONE AFTER REWORK
-		#NOW, SELL ONLY AS BUY HAPPENS ON BUTTON CLICK
-		if share_stack != 0 and sell_enabled == 1:
-			await get_tree().create_timer(1.0).timeout
-			sell_trigger()
-			
-		#THIS ELIF EXISTS FOR ONESHOT EVENT ONLY
-		elif sell_enabled == 0 and today_rework_day%5 == 0:
-			await get_tree().create_timer(1.0).timeout
-			sell_trigger()
+		if tutorial_enabled == true and tuto_current_step == 14:
+			tuto_current_step += 1
+			tuto_next.visible = true
+			#tuto_body.visible = true
 			
 		else:
-			await get_tree().create_timer(0.25).timeout
-			end_skill_play()
-			is_skipping = false
+			#PHASES UNITED IN ONE AFTER REWORK
+			#NOW, SELL ONLY AS BUY HAPPENS ON BUTTON CLICK
+			if share_stack != 0 and sell_enabled == 1:
+				await get_tree().create_timer(1.0).timeout
+				sell_trigger()
+				
+			#THIS ELIF EXISTS FOR ONESHOT EVENT ONLY
+			elif sell_enabled == 0 and today_rework_day%5 == 0:
+				await get_tree().create_timer(1.0).timeout
+				sell_trigger()
+				
+			else:
+				await get_tree().create_timer(0.25).timeout
+				end_skill_play()
+				is_skipping = false
 
 
 #1 = true
@@ -12122,66 +12422,85 @@ func event_pickers_setup():
 			
 			n += 1
 	
+	
+
+	for x in queued_skills.get_children():
+		if x is MySkillButton:
+			#x.conditional_viewer.visible = true
+			if ItemDic.check_condition(self, x) == true:
+				x.conditional_viewer.visible = true
+			else:
+				x.conditional_viewer.visible = false
+
+
 	#save()
 
 func short_sell_transition():
 	if short_sell_is > 0:
 
-		deal_button_text.text = tr("[center][shake]SHORT")
-		total_value_title.text = tr("SHORT POSITION")
+		#deal_button_text.text = tr("[center][shake]SHORT")
+		total_value_title.text = tr("ASSETS / SHORT POSITION")
 			
 			
 		shorts_tooltip.global_position.x = total_value_title.global_position.x + total_value_title.get_content_width() + 15
 		shorts_tooltip.visible = true
-			
-		total_value_title.add_theme_color_override("default_color", Color.html("80adff"))
-		asset_frame_bone.default_color = Color.html("80adff")
-			
-			
-		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
-		new1.modulate_color = Color.html("005eff")
-			
-		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
-		new2.modulate_color = Color.html("3c7fff")
-			
-		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
-		new3.modulate_color = Color.html("0044bd")
-			
-		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
-		new4.modulate_color = Color.html("005eff")
 		
+		short_queued_button.visible = true
+		skip_round_button.visible = false
 		
-		deal_button_text.add_theme_color_override("default_color", Color.html("a8feff"))
-		trade_reward_text.add_theme_color_override("default_color", Color.html("3cecfa"))
-		deal_remaining_frame.self_modulate = Color.html("21008f")
-			
+#
+#		total_value_title.add_theme_color_override("default_color", Color.html("80adff"))
+#		asset_frame_bone.default_color = Color.html("80adff")
+#
+#
+#		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
+#		new1.modulate_color = Color.html("005eff")
+#
+#		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
+#		new2.modulate_color = Color.html("3c7fff")
+#
+#		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
+#		new3.modulate_color = Color.html("0044bd")
+#
+#		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
+#		new4.modulate_color = Color.html("005eff")
+#
+#
+#		deal_button_text.add_theme_color_override("default_color", Color.html("a8feff"))
+#		trade_reward_text.add_theme_color_override("default_color", Color.html("3cecfa"))
+#		deal_remaining_frame.self_modulate = Color.html("21008f")
+#
 			
 	else:
 
 		deal_button_text.text = tr("[center]TRADE")
 		total_value_title.text = tr("ASSETS")
 		shorts_tooltip.visible = false
-			
-		total_value_title.add_theme_color_override("default_color", Color.html("8eff65"))
-		asset_frame_bone.default_color = Color.html("4fc978")
-			
-		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
-		new1.modulate_color = Color.html("009f3c")
-			
-		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
-		new2.modulate_color = Color.html("00cb4f")
-			
-		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
-		new3.modulate_color = Color.html("006322")
-			
-		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
-		new4.modulate_color = Color.html("009f3c")
 		
 		
-		deal_button_text.add_theme_color_override("default_color", Color.html("a8feae"))
-		trade_reward_text.add_theme_color_override("default_color", Color.html("3cec5e"))
-		deal_remaining_frame.self_modulate = Color.html("20772f")
-			
+		short_queued_button.visible = false
+		skip_round_button.visible = true
+		
+#		total_value_title.add_theme_color_override("default_color", Color.html("8eff65"))
+#		asset_frame_bone.default_color = Color.html("4fc978")
+#
+#		var new1 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/normal")
+#		new1.modulate_color = Color.html("009f3c")
+#
+#		var new2 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/hover")
+#		new2.modulate_color = Color.html("00cb4f")
+#
+#		var new3 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/pressed")
+#		new3.modulate_color = Color.html("006322")
+#
+#		var new4 : StyleBoxTexture = buy_queued_button.get("theme_override_styles/disabled")
+#		new4.modulate_color = Color.html("009f3c")
+#
+#
+#		deal_button_text.add_theme_color_override("default_color", Color.html("a8feae"))
+#		trade_reward_text.add_theme_color_override("default_color", Color.html("3cec5e"))
+#		deal_remaining_frame.self_modulate = Color.html("20772f")
+#
 
 func _on_shorts_tooltip_mouse_entered():
 	var x = load("res://UIScripts/basic_tooltip.tscn")
@@ -12202,37 +12521,80 @@ func _on_shorts_tooltip_mouse_exited():
 var short_sell_lev : float = 0
 
 func immediate_buy_trigger(temp_shorting_now = false):
-	disable_all_skill()
-	await get_tree().create_timer(0.5).timeout
+	
 	
 	var amount : float = floorf((balance + negative_buy_limit) / current_price)
+	if tutorial_enabled == true and tuto_current_step == 11:
+		disable_all_skill()
+		await get_tree().create_timer(0.5).timeout
+		newday_animation.play("NewPhase")
+		buy_stock_audio.play()
+		tuto_current_step += 1
 	
+	else:
+		if tutorial_enabled == true and tuto_current_step == 12:
 
-	if short_sell_is >= 1 or temp_shorting_now == true:
-		amount = -1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0)
-		print("ammmmmount ", amount)
-	
-	share_stack += float(amount)
-	balance -= float(amount) * float(current_price)
-	
-	total_assets = float(((float(asset_modifier) + float(share_stack)) * float(current_price)))
-	buy_price = float(current_price)
-	bought_amount = float(amount) * float(current_price)
-	
-	var current_total : float = float(total_assets) + float(balance)
-	gain_percent = ((float(current_total) - float(day_start_grand_total)) / float(day_start_grand_total)) * 100.0
+			#tutorial.highlighted_nodes.clear()
+			
+			tuto_body.visible = false
+			var timeforbuy = 1.1
+			while balance >= current_price:
+				await get_tree().create_timer(timeforbuy * Engine.time_scale).timeout
+				
+				share_stack += 1
+				balance -= current_price
+				
+				total_assets = float(((float(asset_modifier) + float(share_stack)) * float(current_price)))
+			
+				buy_price = float(current_price)
+				bought_amount = float(amount) * float(current_price)
+				
+				var current_total : float = float(total_assets) + float(balance)
+				gain_percent = ((float(current_total) - float(day_start_grand_total)) / float(day_start_grand_total)) * 100.0
+				
+				timeforbuy -= 0.1
+			
+			
+			
+		else:
+			
+			disable_all_skill()
+			await get_tree().create_timer(0.5).timeout
+			newday_animation.play("NewPhase")
+			buy_stock_audio.play()
+			
+			
 
-	newday_animation.play("NewPhase")
-	buy_stock_audio.play()
-	
-	var temla = tr("BOUGHT XXX SHARES!")
-	temla = temla.replace("XXX", str(format_number_big(float(amount))))
-	format_new_log(temla, true) # TRANSLATORS: CONTEXT HERE IS 'BOUGHT XXX NUMBER OF SHARES'
-	
-	
-	queued_time = 1.067/2 * queued_time_mult
-	
-	immediate_buy_end.emit()
+			if temp_shorting_now == true:
+				amount = -1.0 * snappedf(float((float((float(balance) * float(short_sell_lev))) + float(negative_buy_limit)) / current_price), 1.0)
+				print("ammmmmount ", amount)
+			
+			share_stack += float(amount)
+			balance -= float(amount) * float(current_price)
+			
+			total_assets = float(((float(asset_modifier) + float(share_stack)) * float(current_price)))
+			
+			buy_price = float(current_price)
+			bought_amount = float(amount) * float(current_price)
+			
+			var current_total : float = float(total_assets) + float(balance)
+			gain_percent = ((float(current_total) - float(day_start_grand_total)) / float(day_start_grand_total)) * 100.0
+
+		
+		
+		var temla = tr("BOUGHT XXX SHARES!")
+		temla = temla.replace("XXX", str(format_number_big(float(amount))))
+		format_new_log(temla, true) # TRANSLATORS: CONTEXT HERE IS 'BOUGHT XXX NUMBER OF SHARES'
+		
+		
+		queued_time = 1.067/2 * queued_time_mult
+		
+		if tutorial_enabled == true and tuto_current_step == 12:
+			tuto_current_step += 1
+			tuto_next.visible = true 
+			
+		else:
+			immediate_buy_end.emit()
 	
 func buy_trigger():
 	disable_all_skill()
@@ -12339,8 +12701,18 @@ func sell_trigger():
 	
 	queued_time = 1.067/2 * queued_time_mult
 	
-
-	end_skill_play()
+	
+		
+		
+	if tutorial_enabled == true and tuto_current_step == 15:
+		await get_tree().create_timer(1.5).timeout
+		tuto_body.visible = true
+		tuto_current_step += 1
+		
+	
+	else:
+		end_skill_play()
+		vfx_ap.play("RESET")
 
 #exists to check for events only
 var is_ending_skills = false
@@ -12428,11 +12800,13 @@ func sort_queue_passives():
 		play_next_skill2()
 	#OTHERWISE, EXIT LOOP AND AWAIT NEXT TIME QUE
 	
+@onready var frame_sprite_gain = $TradeScreen/vfx/FrameSpriteGain
 		
 func trigger_next_passive_rework():
 	if queued_passive_list.size() > 0:
 		var target = queued_passive_list[0]
 		simple_tick.play()
+		target.animation_player.stop()
 		target.animation_player.play("bounce")
 		target.trigger_passive()
 		
@@ -12561,6 +12935,8 @@ func reset_all_flags():
 	for x in queued_skills.get_child_count():
 		var target = queued_skills.get_child(n)
 		if target is MySkillButton:
+			target.combo_effect.visible = false
+			target.big_bounce_effect.visible = false
 			target.remaining_repeat_count = 0#target.starting_repeat_count
 			target.has_repeated = false
 			target.skill_triggered = false
@@ -12646,7 +13022,12 @@ func end_full_turn():
 		reset_all_flags()
 		end_day()
 		_on_reroll_hand()
-		
+	
+	
+	if tutorial_enabled == true and tuto_current_step == 18:
+		tuto_body.visible = true
+		#_on_tutorial_next_button_pressed()
+		tuto_current_step += 1
 		
 func reset_to_intrinsic():
 	
@@ -12666,9 +13047,23 @@ func reset_to_intrinsic():
 	
 	
 
+@onready var boost_display = $TradeScreen/MySkills/MyCardsFrame/BoostDisplay
+@onready var boost_display_frame = $TradeScreen/MySkills/MyCardsFrame/BoostDisplay/BoostDisplayFrame
+@onready var boost_text = $TradeScreen/MySkills/MyCardsFrame/BoostDisplay/BoostDisplayFrame/BoostText
+@onready var cards_title = $TradeScreen/MySkills/MyCardsFrame/FrameBone/CardsTitle
+
+
 var card_modif_mult : float = 1:
 	set(value):
+		
+		if card_modif_mult == 1 and value > 1:
+			boost_display.global_position.x = cards_title.global_position.x + cards_title.get_content_width() + 5
+			boost_display.visible = true
+			boost_display_frame.bounce()
+			
+			
 		card_modif_mult = value
+		
 		
 		var n = 0
 		for x in queued_skills.get_child_count():
@@ -12678,6 +13073,20 @@ var card_modif_mult : float = 1:
 
 			n += 1
 			
+		
+		if card_modif_mult > 1.0:
+			boost_display.visible = true
+			var displayed_numb : String = str(card_modif_mult - 1)
+			if displayed_numb.length() == 1:
+				displayed_numb += "."
+			
+			while displayed_numb.length() < 4:
+				displayed_numb += "0"
+			
+			boost_text.text = "[center]BOOST +" + displayed_numb + "X"
+			
+		else:
+			boost_display.visible = false
 		
 			
 			
@@ -12797,6 +13206,7 @@ func format_text(target: String):
 	target = target.replace(tr("LEVERAGE RATIO"), tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
 	target = target.replace(tr("LEVERAGE"), tr("[color=Darkorange]LEVERAGE[/color]"))
 	
+	target = target.replace(tr("PRICES"), tr("[color=Royalblue]PRICES[/color]"))
 	target = target.replace(tr("PRICE"), tr("[color=Royalblue]PRICE[/color]"))
 	
 	target = target.replace(tr("QUEUED COMMANDS"), tr("[color=gold]QUEUED COMMANDS[/color]"))
@@ -12965,7 +13375,9 @@ func format_text(target: String):
 	target = target.replace("MONKEYS", tr("[color=chocolate]MONKEYS[/color]"))
 	target = target.replace("GLITCHES", tr("[color=magenta]GLITCHES[/color]"))
 
+	target = target.replace("BULLISH", tr("[color=Lime]BULLISH[/color]"))
 	target = target.replace("BULL", tr("[color=Lime]BULL[/color]"))
+	target = target.replace("BEARISH", tr("[color=firebrick]BEARISH[/color]"))
 	target = target.replace("BEAR", tr("[color=firebrick]BEAR[/color]"))
 	target = target.replace("BIRD", tr("[color=Dodgerblue]BIRD[/color]"))
 	target = target.replace("SYSTEM", tr("[color=Peachpuff]SYSTEM[/color]"))
@@ -13076,7 +13488,10 @@ signal last_card_finished_trigger
 
 #EMITTED BEFORE THE CARD TRIGGERS, AFTER IT IS LOADED - THIS WILL SEND OUT A SIGNAL BEFORE THE CARD IS DELETED FROM ITS OWN EFFECT
 signal pre_first_card_trigger
+signal pre_last_card_trigger
 signal pre_card_the_police_trigger
+
+
 
 #MOVE/REMOVE CARDS
 signal moved_card
@@ -13218,6 +13633,8 @@ var tuto_current_step : float = 0:
 	set(value):
 		tuto_current_step = value
 		
+		
+
 		tutorial.trigger_next_tutorial()
 		
 var alt_start_1_current_step : float = 0:
@@ -13233,9 +13650,12 @@ var alt_start_current_step : float = 0:
 		
 		
 
-
+signal tuto_next_pressed
+@onready var tut_color_rect = $TradeScreen/Tutorial/TutColorRect
 
 func _on_tutorial_next_button_pressed():
+	tuto_next_pressed.emit()
+	
 	tuto_next.visible = false
 	
 	tuto_message_frame.bounce()
@@ -13244,13 +13664,59 @@ func _on_tutorial_next_button_pressed():
 	arrow.visible = false
 	
 	if tuto_current_step >= 1:
-		if tuto_current_step == 4:
+#		if tuto_current_step == 4:
+#			tuto_current_step += 0.1
+#		elif tuto_current_step == 4.1:
+#			tuto_current_step += 0.9
+#
+		if tuto_current_step == 12:
+			#tutorial.visible = false
+			if share_stack == 0:
+				tuto_next.visible = false
+				immediate_buy_trigger()
+#			else:
+#				tuto_current_step += 1
+				
+		elif tuto_current_step == 14:
+			#tutorial.visible = false
+			tuto_next.visible = false
+			tutorial.highlight_node(chart_panel)
+			tuto_body.visible = false
+			play_queued_cards()
+			
+		elif tuto_current_step == 15:
+			tuto_body.visible = false
+			#tuto_next.visible = false
+			sell_trigger()
+			
+		elif tuto_current_step == 17:
+			tutorial.visible = false
+			#tuto_next.visible = false
+			end_skill_play()
+			
+		elif tuto_current_step == 22:
 			tuto_current_step += 0.1
-		elif tuto_current_step == 4.1:
+		
+		elif tuto_current_step == 22.1:
 			tuto_current_step += 0.9
-
+			
+		elif tuto_current_step == 23:
+			tutorial.unhighlight_nodes()
+			tutorial.visible = false
+			tutorial.tut_mouse_blocker.visible = false
+			start_day_button.disabled = false
+			#tuto_next.visible = false
+			#end_skill_play()
+		
+		elif tuto_current_step == 32:
+			tutorial.unhighlight_nodes()
+			tutorial.visible = false
+			buy_queued_button.disabled = false
+			
+			
 		else:
 			tuto_current_step += 1
+		
 	elif alt_start_1_current_step >= 1:
 		alt_start_1_current_step += 1
 	
@@ -13365,7 +13831,7 @@ func _on_guide_combo_mouse_entered():
 	xx.mainscreen = self
 	guide_combo.add_child(xx)
 	var needs = tr("[b]CARDS NEEDED FOR COMBO: ") + str(min_cards_for_combo+1) + "\n\n[/b]"
-	var desc = tr("COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]TYPE[/color] ARE SET IN A ROW.
+	var desc = tr("COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]COLOR[/color] ARE SET IN A ROW.
 ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE.")
 	var pos = Vector2(guide_combo.global_position.x + (guide_combo.size.x/2), guide_combo.global_position.y)
 	xx.setup_tooltip(needs + desc, pos)
@@ -13489,7 +13955,9 @@ func ach_unlocked(target: int):
 	
 	if parsed_save["ach_queue_dic"][str(target)]["is_queued"] != 2:
 		parsed_save["ach_queue_dic"][str(target)]["is_queued"] = 1
-
+		
+		
+		
 	var jsonstring = JSON.stringify(parsed_save)
 
 
@@ -13674,3 +14142,16 @@ func add_type_9():
 
 var on_pill = false
 var pill_sell_price = 2
+
+var card_sfx_level = 1
+var card_sfx_low_level = 1
+
+@onready var card_sfx_1 = $SFX/CardPlay/CardSfx1
+@onready var card_sfx_2 = $SFX/CardPlay/CardSfx2
+@onready var card_sfx_3 = $SFX/CardPlay/CardSfx3
+@onready var card_sfx_4 = $SFX/CardPlay/CardSfx4
+
+@onready var card_sfx_low_1 = $SFX/CardPlay/CardSfxLow1
+@onready var card_sfx_low_2 = $SFX/CardPlay/CardSfxLow2
+@onready var card_sfx_low_3 = $SFX/CardPlay/CardSfxLow3
+@onready var card_sfx_low_4 = $SFX/CardPlay/CardSfxLow4

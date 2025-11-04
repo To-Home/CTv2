@@ -36,4 +36,38 @@ func setup_tooltip(desc: String = "", newposition: Vector2 = Vector2.ZERO):
 	
 	self.visible = true
 	
+@onready var tooltip_arrow_left = $Control/TooltipOutsideFrame/tooltipArrowLeft
+
+func setup_tooltip_left(desc: String = "", newposition: Vector2 = Vector2.ZERO):
+	if mainscreen.bigger_tooltips == true:
+		self.scale.x = 1.2
+		self.scale.y = 1.2
 	
+	tooltip_arrow.visible = false
+	tooltip_arrow_left.visible = true
+	self.global_position = newposition
+	self.global_position.x -= tooltip_outside_frame.size.x/2 + 40
+	
+	
+	desc = mainscreen.format_text(desc)
+	tooltip_desc.text = desc
+
+	tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
+	
+	
+	
+	desc_frame.size.y = tooltip_desc.get_content_height() + 10
+	tooltip_outside_frame.size.y = tooltip_desc.get_content_height() + 22
+	
+	
+	#tooltip_outside_frame.position.y = 0 - (tooltip_outside_frame.size.y + 35)
+	#tooltip_arrow.position.y = (tooltip_outside_frame.size.y)
+	
+	
+	
+	self.global_position.y = newposition.y - (tooltip_outside_frame.size.y/2)
+	
+	tooltip_arrow_left.position.y = tooltip_outside_frame.size.y/2
+	
+	
+	self.visible = true

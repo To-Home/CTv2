@@ -504,6 +504,13 @@ func update_cooldown():
 
 
 func _on_mouse_entered():
+	
+	if mainscreen != null:
+		if mainscreen.tutorial_enabled == true:
+			if mainscreen.tuto_current_step == 8:
+				mainscreen.tuto_next.visible = true
+	
+	
 	if self.scale == Vector2(1,1) and mainscreen != null:
 		
 		if self.disabled == false and view_only == false and shop_mode == false and target_select_mode == false:
@@ -772,7 +779,7 @@ func _on_pressed():
 				mainscreen.hand_modify_cost += 2
 				blip.play()
 				
-				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
 					mainscreen.tuto_current_step += 1
@@ -803,10 +810,10 @@ func _on_pressed():
 				
 				blip.play()
 				
-				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
-					mainscreen.tutorial.unhighlight_nodes()
-					await get_tree().create_timer(1).timeout
-					mainscreen.tuto_current_step += 1
+#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+#					mainscreen.tutorial.unhighlight_nodes()
+#					await get_tree().create_timer(1).timeout
+#					mainscreen.tuto_current_step += 1
 				
 				#mainscreen.event_pickers_setup()
 				
@@ -1129,6 +1136,78 @@ var skill_triggered = false
 @onready var effect_text = $EffectUI/EffectText
 
 var effect_tween
+
+func play_bounce():
+	if mainscreen.changeamount < 0:
+		
+#		if mainscreen.changeamount < -10:
+#			mainscreen.vfx_ap.play("highloss")
+#
+#
+#		elif mainscreen.changeamount < -5:
+#			mainscreen.vfx_ap.play("midloss")
+		
+		
+		if mainscreen.changeamount < -5:
+			if mainscreen.card_sfx_low_level == 1:
+				mainscreen.card_sfx_low_1.play()
+			elif mainscreen.card_sfx_low_level == 2:
+				mainscreen.card_sfx_low_2.play()
+			elif mainscreen.card_sfx_low_level == 3:
+				mainscreen.card_sfx_low_3.play()
+			else:
+				mainscreen.card_sfx_low_4.play()
+#				if mainscreen.card_sfx_level > 4:
+#					mainscreen.card_sfx_4.pitch_scale += 0.1
+				
+			mainscreen.card_sfx_low_level += 1
+			
+			
+		mainscreen.new_day_low.play()
+		mainscreen.price_dropped.emit()
+
+	elif mainscreen.changeamount >= 0:
+		
+		if mainscreen.changeamount > 5:
+			#mainscreen.vfx_ap.play("midgain")
+			if mainscreen.frame_sprite_gain.visible == true:
+				if mainscreen.frame_sprite_gain.frame != 5 and mainscreen.gain_percent > 50:
+					mainscreen.vfx_ap.play("highgain")
+				else:
+					pass
+			else:
+				if mainscreen.gain_percent > 10:
+					mainscreen.vfx_ap.play("midgain")
+			
+
+			if mainscreen.card_sfx_level == 1:
+				mainscreen.card_sfx_1.play()
+			elif mainscreen.card_sfx_level == 2:
+				mainscreen.card_sfx_2.play()
+			elif mainscreen.card_sfx_level == 3:
+				mainscreen.card_sfx_3.play()
+			else:
+				mainscreen.card_sfx_4.play()
+	#				if mainscreen.card_sfx_level > 4:
+	#					mainscreen.card_sfx_4.pitch_scale += 0.1
+					
+			mainscreen.card_sfx_level += 1
+			
+#
+#		elif mainscreen.changeamount > 5:
+#			mainscreen.vfx_ap.play("midgain")
+		
+		
+		mainscreen.new_day_high.play()
+		mainscreen.price_raised.emit()
+	
+	if mainscreen.changeamount >= 5 or mainscreen.changeamount <= -5:
+		animation_player.stop()
+		animation_player.play("megaBounce")
+	else:
+		animation_player.play("bounce")	
+	
+
 func show_effect():
 	if mainscreen.card_popup == true:
 		if effect_tween == null:
@@ -1149,3 +1228,10 @@ func show_effect():
 		
 		effect_tween.tween_property(effect_ui, "modulate:a", 0, 1*Engine.time_scale)
 		effect_tween.play()
+	
+
+@onready var conditional_viewer = $ConditionalViewer
+@onready var combo_effect = $ComboEffect
+@onready var big_bounce_effect = $BigBounceEffect
+
+
