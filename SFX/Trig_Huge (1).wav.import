@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://des63y12p7b66"
+path="res://.godot/imported/Trig_Huge (1).wav-aff8095a574c36b130ecde30b84337fc.sample"
+
+[deps]
+
+source_file="res://SFX/Trig_Huge (1).wav"
+dest_files=["res://.godot/imported/Trig_Huge (1).wav-aff8095a574c36b130ecde30b84337fc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

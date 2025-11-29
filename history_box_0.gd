@@ -157,7 +157,7 @@ func setup_preview(parsed_save):
 		if mouse_in == true:
 			n += 1
 	
-	if n == 5:
+	if n == 5 and parsed_save != null:
 		
 		var key = parsed_save["full_deck"].keys()
 		
@@ -361,7 +361,7 @@ func setup_save(myid : String):
 		if parsed_save.has("cur_version"):
 			log_text_3.text = "[right][color=red]" + parsed_save["cur_version"]
 		else:
-			log_text_3.text = "[right][color=red]DEMO 0.2.0"
+			log_text_3.text = "[right][color=red]OVERFLOW"
 			
 		history_date_text.text = "[center][color=red]" + total_date
 		

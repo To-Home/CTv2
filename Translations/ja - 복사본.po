@@ -330,10 +330,8 @@ msgstr ""
 "幸運を祈る！"
 
 #: MainScreen.tscn
-#, fuzzy
-#| msgid "[right] 30:29"
 msgid "[right]DEMO 0.2"
-msgstr "[right] 30:29"
+msgstr "[right]デモ 0.2"
 
 #: MainScreen.tscn
 msgid "100"
@@ -503,7 +501,7 @@ msgstr "[right]日: 1/40"
 msgid "[right]WEEK: 1/8"
 msgstr "[right]週: 1/8"
 
-#: MainScreen.tscn
+#: MainScreen.tscn start_screen.tscn
 msgid "PERKS"
 msgstr "パーク"
 
@@ -564,7 +562,7 @@ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
 msgstr "[center][color=red][wave amp=10]上げて稼ぐ"
 
 #: MainScreen.tscn
-msgid "(?)  COMBOS"
+msgid "(?) COMBOS"
 msgstr "(?) コンボ"
 
 #: MainScreen.tscn MainScreen.gd
@@ -597,13 +595,13 @@ msgstr "[center]起動中..."
 
 #: MainScreen.tscn
 msgid ""
-"[center]GIVE UP?\n"
+"[center]QUICK RESTART\n"
 "[font_size=20]\n"
 "THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 msgstr ""
-"[center]諦めますか？\n"
+"[center]クイックリスタート\n"
 "[font_size=20]\n"
-"生涯敗北数が増加します。"
+"生涯の敗北数が増加します。"
 
 #: MainScreen.tscn
 msgid "CONFIRM"
@@ -654,8 +652,12 @@ msgid "[center]VICTORY"
 msgstr "[center]勝利"
 
 #: MainScreen.tscn
-msgid "[center]\"THE MILLIONAIRE\""
-msgstr "[center]「百万長者」"
+msgid ""
+"[center]\"THE MILLIONAIRE\"\n"
+"DEMO 0.2.0"
+msgstr ""
+"[center]\"ザ・ミリオネア\"\n"
+"デモ 0.2.0"
 
 #: MainScreen.tscn
 msgid ""
@@ -694,6 +696,22 @@ msgstr ""
 "または[color=green]Steamページ[/color]にご意見をお寄せください。\n"
 "ありがとうございました！"
 
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr "[center][shake]昇進"
+
+#: MainScreen.tscn
+msgid "[center]RESTARTING IN..."
+msgstr "[center]再起動まで..."
+
+#: MainScreen.tscn
+msgid "[center]3.00"
+msgstr "[center]3.00"
+
+#: MainScreen.tscn
+msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+msgstr "[center][color=firebrick]敗北が履歴に追加されます"
+
 #: MainScreen.gd
 msgid "TEST STRING"
 msgstr "テスト文字列"
@@ -719,8 +737,24 @@ msgid "SLOTS: "
 msgstr "スロット: "
 
 #: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr "[shake][center]昇進"
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr "[color=firebrick][shake][center]解雇"
+
+#: MainScreen.gd
 msgid "AWAITING OPENING BELL..."
 msgstr "開始のゴングを待っています..."
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr "[shake][color=green]おめでとうございます。あなたは昇進しました"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr "[shake][color=firebrick]あなたは解雇されました。"
 
 #: MainScreen.gd
 msgid "MONDAY"
@@ -758,13 +792,17 @@ msgstr "トークン: "
 msgid "[center]WIN RATE: "
 msgstr "[center]勝率: "
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid " WINS "
 msgstr "勝"
 
 #: MainScreen.gd
 msgid " LOSSES)"
 msgstr "敗)"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
+msgstr "[shake][color=firebrick][center]解雇"
 
 #: MainScreen.gd
 msgid "TOKENS:"
@@ -1380,6 +1418,10 @@ msgstr "削除"
 #: MainScreen.gd
 msgid "[color=firebrick]DELETE[/color]"
 msgstr "[color=firebrick]削除[/color]"
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
+msgstr "[b]コンボに必要なカード数: "
 
 #: MainScreen.gd
 msgid ""
@@ -2337,6 +2379,10 @@ msgid "STATS"
 msgstr "統計"
 
 #: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr "[ゲーム履歴]"
+
+#: start_screen.tscn
 msgid "[CREDITS]"
 msgstr "[クレジット]"
 
@@ -2591,12 +2637,12 @@ msgid "[center]NAIIVE"
 msgstr "[center]NAIIVE"
 
 #: start_screen.tscn
-msgid "[center]MADE WITH GREAT HELP FROM"
-msgstr "[center]多大なる協力"
+msgid "[center]CONSULTED BY"
+msgstr "[center]コンサルタント"
 
 #: start_screen.tscn
-msgid "[center]PSVM"
-msgstr "[center]PSVM"
+msgid "[center]PSVM, SEAN BORDENCA"
+msgstr "[center]PSVM, SEAN BORDENCA"
 
 #: start_screen.tscn
 msgid "[left]THEME MUSIC - FUNK MODULATOR BY"
@@ -2675,6 +2721,26 @@ msgstr "陽線"
 #: start_screen.tscn
 msgid " -NEGATIVE CANDLES"
 msgstr "陰線"
+
+#: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr "[center]ゲーム履歴"
+
+#: start_screen.tscn
+msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+msgstr "[right]10勝 49敗 (勝率40%)"
+
+#: start_screen.tscn
+msgid "[center]ALL"
+msgstr "[center]すべて"
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr "[center]<空>"
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr "カード"
 
 #: start_screen.tscn
 msgid "ERROR!"
@@ -2775,6 +2841,14 @@ msgstr ""
 "Steamを起動してプログラムを再起動してください。\n"
 "\n"
 "これが誤報だと思われる場合は、Discordを通じて報告してください。"
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr " (勝率: "
+
+#: start_screen.gd
+msgid " LOSSES"
+msgstr "敗"
 
 #: start_screen.gd
 msgid ""
@@ -2975,6 +3049,14 @@ msgstr ""
 "レア\n"
 "ショップ\n"
 "("
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr "[center]ネガティブカードをxxx枚選択"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr "[center]ポジティブカードをxxx枚選択"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]PERK SELECTED"
@@ -4340,6 +4422,61 @@ msgid ""
 msgstr ""
 "毎日の終わりに、ランダムな番号付きの強気または弱気カードを1枚デッキに追加しま"
 "す。"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]日目 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NORMAL"
+msgstr "[right]ノーマル"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]HARD"
+msgstr "[right]ハード"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]VERY HARD"
+msgstr "[right]ベリーハード"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NIGHTMARE"
+msgstr "[right]ナイトメア"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]IMPOSSIBLE"
+msgstr "[right]インポッシブル"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]昇進"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]日目 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]解雇"
+
+#: history_box_0.tscn
+msgid "[right][color=red]DAY 14/20\n"
+msgstr "[right][color=red]14/20日目\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]NORMAL\n"
+msgstr "[right][color=red]ノーマル\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]2022 / 12 / 22\n"
+msgstr "[right][color=red]2022 / 12 / 22\n"
+
+#: history_box_0.tscn
+msgid "[center][color=red]2022 / 2 / 10\n"
+msgstr "[center][color=red]2022 / 2 / 10\n"
+
+#~ msgid "[center]MADE WITH GREAT HELP FROM"
+#~ msgstr "[center]多大なる協力"
 
 #~ msgid "TRIGGERED 'CORRECTIONS'!"
 #~ msgstr "「修正」が発動しました！"

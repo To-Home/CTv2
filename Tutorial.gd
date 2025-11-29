@@ -283,7 +283,7 @@ func trigger_next_tutorial():
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOU OWN AT LEAST THE TARGET AMOUNT.")
+		mainscreen.tuto_desc_text.text = tr("AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOUR BALANCE AT LEAST MEETS THE TARGET AMOUNT.")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -311,7 +311,7 @@ func trigger_next_tutorial():
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("IF YOU FAIL TO MEET THE TARGET, YOUR CONTRACT WILL BE TERMINATED - IN OTHER WORDS, YOU'LL BE [color=firebrick]FIRED[/color].")
+		mainscreen.tuto_desc_text.text = tr("IF YOU FAIL TO REACH THE TARGET, YOU'LL BE [color=firebrick]FIRED[/color], IMMEDIATELY.")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -369,7 +369,7 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_desc_text.text = ""
 		#mainscreen.tuto_desc_text.text = "SURVIVE FOR 8 WEEKS, OR 40 DAYS, AND YOU'LL EARN A WELL-DESERVED [color=green]PROMOTION[/color]."
-		mainscreen.tuto_desc_text.text = tr("FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE FOR 4 WEEKS, OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
+		mainscreen.tuto_desc_text.text = tr("FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 4 WEEKS, OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -505,7 +505,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO SEE EACH THEIR EFFECTS.")
+		mainscreen.tuto_desc_text.text = tr("WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO SEE EACH OF THEIR EFFECTS")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -557,7 +557,7 @@ func trigger_next_tutorial():
 		
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("THESE CARDS WILL TRIGGER FROM LEFT TO RIGHT, ONCE THE MARKET OPENS.")
+		mainscreen.tuto_desc_text.text = tr("CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -666,7 +666,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("NOW WATCH HOW THESE NUMBERS MOVE, AS YOU BUY SHARES...")
+		mainscreen.tuto_desc_text.text = tr("NOW WATCH HOW THESE NUMBERS MOVE, AS YOU MAKE YOUR PURCHASE...")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -709,7 +709,7 @@ func trigger_next_tutorial():
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AS SUCH, CLICKING `TRADE' WILL GET YOU AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE.")
+		mainscreen.tuto_desc_text.text = tr("CLICKING 'TRADE' WILL BUY AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -749,7 +749,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S SEE THEM IN ACTION.")
+		mainscreen.tuto_desc_text.text = tr("AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S SEE THEM GO!")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -835,7 +835,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("SPLENDID.\nHONEST PAY, FOR HONEST WORK.\nYOU MADE [color=gold]$60[/color], JUST LIKE THAT.")
+		mainscreen.tuto_desc_text.text = tr("SPLENDID!\nHONEST PAY, FOR HONEST WORK.\nYOU MADE [color=gold]$60[/color], JUST LIKE THAT.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -871,7 +871,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("OK, NOW LET'S HEAD ON OVER TO AFTERMARKET.")
+		mainscreen.tuto_desc_text.text = tr("OK, NOW LET'S HEAD OVER TO THE AFTERMARKET.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -909,7 +909,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AFTER EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR DECK.")
+		mainscreen.tuto_desc_text.text = tr("WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR DECK.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1242,7 +1242,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT?\nTHOSE [color=gold][shake]SHINING CARDS!")
+		mainscreen.tuto_desc_text.text = tr("SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT? THOSE CARDS ARE [color=gold][shake]SHINY!")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1326,7 +1326,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("ALL CARDS IN A COMBO WILL TRIGGER TWICE.")
+		mainscreen.tuto_desc_text.text = tr("ALL CARDS IN A COMBO WILL TRIGGER TWICE, AND GIVE YOU +2 TOKENS AS A BONUS.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1407,7 +1407,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("NOW, BEFORE YOU JUMP INTO CLICKING THAT TRADE BUTTON, I'D ADVICE YOU TO PUSH THIS COMBO EVEN FURTHER.")
+		mainscreen.tuto_desc_text.text = tr("NOW, BEFORE YOU CLICK THAT TRADE BUTTON, I'D ADVISE YOU TO PUSH THIS COMBO EVEN FURTHER.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1452,7 +1452,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("YOU CAN MOVE OR REMOVE CARDS IN YOUR HAND BY USING TOKENS.")
+		mainscreen.tuto_desc_text.text = tr("YOU CAN MOVE OR DISCARD CARDS IN YOUR HAND BY USING TOKENS.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1650,7 +1650,7 @@ func trigger_next_tutorial():
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("BUT WAIT, YOUR CARDS SEEM TO BE ON THE BEARISH SIDE TODAY.")
+		mainscreen.tuto_desc_text.text = tr("BUT WAIT, YOUR CARDS SEEM TO BE ON THE [color=firebrick]BEARISH[/color] SIDE TODAY.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1687,7 +1687,7 @@ func trigger_next_tutorial():
 		#set_arrow_pos(Vector2(228,67))
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("WELL, THIS IS NOTHING TO WORRY ABOUT!\nWE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
+		mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1761,7 +1761,7 @@ func trigger_next_tutorial():
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("YOU SEE, THERE'S NO BONUS FOR OVERACHIEVING THE TARGET.\nFURTHERMORE, YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK.")
+		mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T NEED TO TRADE EVERY DAY.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1802,7 +1802,7 @@ func trigger_next_tutorial():
 		
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("SO MY ADVICE IS TO SKIP AGGRESSIVELY WHEN YOU CAN.\nDOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS.")
+		mainscreen.tuto_desc_text.text = tr("MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1840,7 +1840,7 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AND AS A TIP... IT'S ACTUALLY BETTER TO LOWER THE PRICE WHEN YOU ARE SKIPPING.")
+		mainscreen.tuto_desc_text.text = tr("AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1874,12 +1874,12 @@ func trigger_next_tutorial():
 		#SETUP TEXT + HIGHLIGHTS
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 		
-		tween_position(Vector2(772,76))
+		tween_position(Vector2(772,120))
 		await tween_position_finished
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("YOUR PREDECESSOR WENT NUTS AND MADE THE STOCK MORE EXPANSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT THIS TO HAPPEN, DO YOU?")
+		mainscreen.tuto_desc_text.text = tr("THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPANSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT TO BE IN THAT POSITION, DO YOU?")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1915,7 +1915,7 @@ func trigger_next_tutorial():
 		#tween_position(Vector2(466,220))
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T.")
+		mainscreen.tuto_desc_text.text = tr("REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T.")
 
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1948,7 +1948,7 @@ func trigger_next_tutorial():
 		#tween_position(Vector2(466,220))
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\nYOU WILL COME TO SENSE IN NO TIME.")
+		mainscreen.tuto_desc_text.text = tr("DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\nALL WILL MAKE SENSE IN TIME.")
 
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -2084,7 +2084,10 @@ func trigger_next_tutorial():
 		mainscreen.tutorial_enabled = false
 		
 		mainscreen.next_month_good.play()
-		mainscreen.ap.play("shop_trigger_off")
+		if mainscreen.enable_flash == true:
+			mainscreen.ap.play("shop_trigger_off")
+		else:
+			mainscreen.ap.play("shop_trigger_off_noflash")
 		
 		unhighlight_nodes()
 		
@@ -2468,7 +2471,10 @@ func trigger_alt_start_1():
 		#mainscreen.tuto_desc_text.visible_ratio = 0
 		
 		mainscreen.next_month_good.play()
-		mainscreen.ap.play("shop_trigger_off")
+		if mainscreen.enable_flash == true:
+			mainscreen.ap.play("shop_trigger_off")
+		else:
+			mainscreen.ap.play("shop_trigger_off_noflash")
 		
 		unhighlight_nodes()
 		

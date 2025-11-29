@@ -78,6 +78,7 @@ func setup_remain():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
+	main_screen.merge_mode_button.disabled = true
 	var index = 0
 
 	
@@ -152,7 +153,8 @@ func setup_discard():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
-
+	main_screen.merge_mode_button.disabled = true
+	
 	var index = 0
 	deck_name.text = tr("DISCARDED")
 	
@@ -224,6 +226,7 @@ func setup_deck():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
+	main_screen.merge_mode_button.disabled = true
 	
 	var index = 0
 	deck_name.text = tr("FULL DECK")
@@ -310,7 +313,8 @@ func _on_tree_exited():
 	if main_screen.is_archived == false:
 		main_screen.move_mode_button.disabled = false
 		main_screen.remove_mode_button.disabled = false
-
+		main_screen.merge_mode_button.disabled = false
+		
 @onready var color_rect = $ColorRect
 @onready var deck_display_frame = $DeckDisplayFrame
 @onready var expand_button = $ExpandButton

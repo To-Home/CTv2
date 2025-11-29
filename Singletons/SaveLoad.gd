@@ -352,12 +352,15 @@ class_name SaveLoader
 @export var skill_slot : int
 @export var active_skills_data : Dictionary
 
+@export var prev_played_cards : Array
+
+
 #PASSIVE SKILLS
 @export var all_passive_buttons : Array[MyPassiveButton]
 @export var all_passive_indexes : Array
 @export var passive_slot : int
 @export var passive_data : Dictionary
-@export var prev_event_index : Array
+@export var prev_event_index : Array[int]
 
 #PERK AND PILL
 

@@ -1,26 +1,26 @@
 extends Node
 
 class_name pilldic
-
+#var norm_item_pool : Array = ["1","11",]
 var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
 #var norm_item_pool : Array = ["2",]
 var norm_items : Dictionary = {
 	"0" : {
-		"name" : "WHITE POWDER",
+		"name" : tr("WHITE POWDER"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_whitepowder.png"),
 		"desc" : "INCREASE CURRENT TICK BY 1",
 		"cost" : 2,
 		"sellcost" : 1
 	},
 	"1" : {
-		"name" : "SLEEPING PILL",
+		"name" : tr("SLEEPING PILL"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_sleepingpill.png"),
 		"desc" : "DELETE NEXT CARD USED",
 		"cost" : 2,
 		"sellcost" : 1
 	},
 	"2" : {
-		"name" : "PAINKILLER",
+		"name" : tr("PAINKILLER"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill1.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -28,7 +28,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"3" : {
-		"name" : "ANTI-DEPRESSANT",
+		"name" : tr("ANTI-DEPRESSANT"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_antidepr.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -36,7 +36,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"4" : {
-		"name" : "RELAXANT",
+		"name" : tr("RELAXANT"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_relax.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -44,7 +44,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"5" : {
-		"name" : "STIMULANT",
+		"name" : tr("STIMULANT"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_stimulant.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -52,7 +52,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"6" : {
-		"name" : "PSYCHEDELIC",
+		"name" : tr("PSYCHEDELIC"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_psy.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -60,7 +60,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"7" : {
-		"name" : "COCKTAIL",
+		"name" : tr("COCKTAIL"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_cock.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -68,7 +68,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"8" : {
-		"name" : "VITAMINS",
+		"name" : tr("VITAMINS"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_vitamin.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -76,7 +76,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"9" : {
-		"name" : "DEWORMER",
+		"name" : tr("DEWORMER"),
 		"thumbnail" : load("res://Graphics/UI/consumable/dewormer.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -84,7 +84,15 @@ var norm_items : Dictionary = {
 	},
 	
 	"10" : {
-		"name" : "DIGESTIVE",
+		"name" : tr("DIGESTIVE"),
+		"thumbnail" : load("res://Graphics/UI/consumable/pill_digest.png"),
+		"desc" : "DUPLICATE NEXT CARD USED",
+		"cost" : 2,
+		"sellcost" : 1
+	},
+	
+	"11" : {
+		"name" : tr("BRAINWASHER"),
 		"thumbnail" : load("res://Graphics/UI/consumable/pill_digest.png"),
 		"desc" : "DUPLICATE NEXT CARD USED",
 		"cost" : 2,
@@ -103,7 +111,7 @@ func active_pill_0(mainscreen:main, mybutton = null):
 	mainscreen.hand_mode_norm = true
 	mainscreen.remove_mode_button.disabled = true
 	mainscreen.move_mode_button.disabled = true
-	
+	mainscreen.merge_mode_button.disabled = true
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = true
 		x.interact_button.visible = false
@@ -133,6 +141,7 @@ func active_pill_0(mainscreen:main, mybutton = null):
 	mainscreen.skip_round_button.disabled = false
 	mainscreen.remove_mode_button.disabled = false
 	mainscreen.move_mode_button.disabled = false
+	mainscreen.merge_mode_button.disabled = false
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = false
@@ -210,7 +219,7 @@ func active_pill_1(mainscreen:main, mybutton = null):
 
 func can_use_1(mainscreen:main, mybutton = null) -> bool:
 	if mainscreen.on_pill == false and mainscreen.queued_skills.get_child(0) is MySkillButton:
-		if mainscreen.queued_skills.get_child(0).myindex != null and mainscreen.buy_queued_button.disabled == false:
+		if mainscreen.queued_tick == 0 and mainscreen.queued_skills.get_child(0).myindex != null and mainscreen.buy_queued_button.disabled == false:
 			return true
 		else:
 			return false
@@ -580,6 +589,7 @@ func active_pill_9(mainscreen:main, mybutton = null):
 	mainscreen.hand_mode_norm = true
 	mainscreen.remove_mode_button.disabled = true
 	mainscreen.move_mode_button.disabled = true
+	mainscreen.merge_mode_button.disabled = true
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = true
@@ -610,6 +620,8 @@ func active_pill_9(mainscreen:main, mybutton = null):
 	mainscreen.skip_round_button.disabled = false
 	mainscreen.remove_mode_button.disabled = false
 	mainscreen.move_mode_button.disabled = false
+	mainscreen.merge_mode_button.disabled = false
+	
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = false
@@ -649,6 +661,7 @@ func active_pill_10(mainscreen:main, mybutton = null):
 	mainscreen.hand_mode_norm = true
 	mainscreen.remove_mode_button.disabled = true
 	mainscreen.move_mode_button.disabled = true
+	mainscreen.merge_mode_button.disabled = true
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = true
@@ -659,22 +672,23 @@ func active_pill_10(mainscreen:main, mybutton = null):
 	while action_done < mainscreen.skill_slot:
 		var target = mainscreen.queued_skills.get_child(0)
 		if target is MySkillButton:
-			target.animation_player.play("inactive_bounce")
-			mainscreen.full_deck.erase(str(target.mydictkey))
+			if target.is_locked == false:
+				target.animation_player.play("inactive_bounce")
+				await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
+				target.grey_block.visible = true
+				target.skillmode_thumb.visible = false
+				mainscreen.remove_skill(target)
+				mainscreen.generic_button_audio.play()
+				await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
+			
 			action_done += 1
-			await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
-			target.grey_block.visible = true
-			target.skillmode_thumb.visible = false
-			mainscreen.remove_skill(target)
-			mainscreen.generic_button_audio.play()
-			await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
-		
 	
 	
 	mainscreen.buy_queued_button.disabled = false
 	mainscreen.skip_round_button.disabled = false
 	mainscreen.remove_mode_button.disabled = false
 	mainscreen.move_mode_button.disabled = false
+	mainscreen.merge_mode_button.disabled = false
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = false
@@ -694,6 +708,66 @@ func can_use_10(mainscreen:main, mybutton = null) -> bool:
 func setup_desc_10(mainscreen:main, mybutton = null) -> String:
 
 	var desc = tr("IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE.")
+	
+	return mainscreen.format_text(desc)
+	
+
+
+
+func can_be_spawned_11(mainscreen:main, mybutton = null):
+	return true
+	
+func active_pill_11(mainscreen:main, mybutton = null):
+	mainscreen.on_pill = true
+	mainscreen.buy_queued_button.disabled = true
+	mainscreen.skip_round_button.disabled = true
+	mainscreen.hand_mode_norm = true
+	mainscreen.remove_mode_button.disabled = true
+	mainscreen.move_mode_button.disabled = true
+	mainscreen.merge_mode_button.disabled = true
+	
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = true
+		x.interact_button.visible = false
+
+	var action_done = 0
+	
+	while action_done < 2:
+		var target = mainscreen.queued_skills.get_child(action_done)
+		if target is MySkillButton:
+			target.is_locked = true
+			target.animation_player.play("inactive_bounce")
+			action_done += 1
+			await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
+			target.grey_block.visible = true
+			target.skillmode_thumb.visible = false
+			await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
+		
+	
+	
+	mainscreen.buy_queued_button.disabled = false
+	mainscreen.skip_round_button.disabled = false
+	mainscreen.remove_mode_button.disabled = false
+	mainscreen.move_mode_button.disabled = false
+	mainscreen.merge_mode_button.disabled = false
+	
+	
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = false
+	
+	mainscreen.on_pill = false
+
+func can_use_11(mainscreen:main, mybutton = null) -> bool:
+	if mainscreen.on_pill == false and mainscreen.queued_skills.get_child(0) is MySkillButton:
+		if mainscreen.queued_skills.get_child(0).myindex != null and mainscreen.buy_queued_button.disabled == false:
+			return true
+		else:
+			return false
+	else:
+		return false
+func setup_desc_11(mainscreen:main, mybutton = null) -> String:
+
+	var desc = tr("IF USED WHEN MARKET IS OPEN, LOCK FIRST TWO CARDS.")
 	
 	return mainscreen.format_text(desc)
 	

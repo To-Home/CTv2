@@ -62,7 +62,7 @@ func update_win_rate():
 	
 	1 : {
 		"type" : "CHARACTER",
-		"name" : "INSIDER",
+		"name" : tr("INSIDER"),
 		#0 = false, 1 = true, 2 = already completed
 		"is_queued" : 2,
 		"id" : 1,
@@ -71,7 +71,7 @@ func update_win_rate():
 	
 	2 : {
 		"type" : "CHARACTER",
-		"name" : "THE HAND",
+		"name" : tr("THE HAND"),
 		"is_queued" : 0,
 		"id" : 2,
 		"unlock_message": tr("[center]NEW CHARACTER 'THE HAND' HAS BEEN UNLOCKED!")
@@ -79,7 +79,7 @@ func update_win_rate():
 	
 	3 : {
 		"type" : "CHARACTER",
-		"name" : "APE",
+		"name" : tr("APE"),
 		"is_queued" : 0,
 		"id" : 3,
 		"unlock_message": tr("[center]NEW CHARACTER 'APE' HAS BEEN UNLOCKED!")
@@ -88,10 +88,10 @@ func update_win_rate():
 	
 	1001 : {
 		"type" : "META",
-		"name" : "HARD MODE",
+		"name" : tr("HARD MODE"),
 		"is_queued" : 0,
 		"id" : 1001,
-		"unlock_message": "[center]NEW DIFFICULTY UNLOCKED."
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
 	},
 	
 

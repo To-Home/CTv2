@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
 [ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
-[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
+[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
 [ext_resource type="AudioStream" uid="uid://xursr12en5vm" path="res://SFX/button_hover.wav" id="3_fn617"]
 [ext_resource type="AudioStream" uid="uid://b7104gbq7ssa3" path="res://SFX/button_press.wav" id="4_chl6g"]
 [ext_resource type="Texture2D" uid="uid://dhm0hyw7cc2q" path="res://Graphics/UI/Buttons/BuyButton1.png" id="4_ni1iu"]
@@ -2095,11 +2095,11 @@ visible = false
 layout_mode = 0
 offset_left = 75.0
 offset_top = 159.0
-offset_right = 836.0
+offset_right = 850.0
 offset_bottom = 352.0
 mouse_filter = 2
 theme = ExtResource("2_igiru")
-theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/normal_font_size = 45
 bbcode_enabled = true
 text = "INFLATION HITS THE MARKET..."
 

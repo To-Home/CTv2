@@ -1,4 +1,4 @@
-[gd_scene load_steps=500 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=533 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -177,7 +177,10 @@
 [ext_resource type="Texture2D" uid="uid://0enr3qgvgb73" path="res://Graphics/UI/skills/stock_select_frame.png" id="144_whfru"]
 [ext_resource type="Texture2D" uid="uid://cmhdxwar07c0" path="res://Graphics/UI/popup/popupblue.png" id="144_wjlre"]
 [ext_resource type="Texture2D" uid="uid://dddid2iwkg86w" path="res://Graphics/UI/skills/excite+.png" id="145_8f1um"]
+[ext_resource type="Texture2D" uid="uid://ddvk60u3giuvw" path="res://Graphics/UI/popup/frame_outline.png" id="145_xrrtp"]
+[ext_resource type="Texture2D" uid="uid://c136qbdhdky5n" path="res://Graphics/UI/popup/frame_outline2.png" id="146_7tavw"]
 [ext_resource type="Texture2D" uid="uid://bbynf6yl2mjqs" path="res://Graphics/UI/popup/popSquareBlue.png" id="146_imn7o"]
+[ext_resource type="Texture2D" uid="uid://bmlb880oerngn" path="res://Graphics/UI/popup/frame_outline.gif" id="147_3lr2r"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="149_ydcmc"]
 [ext_resource type="Texture2D" uid="uid://d3d85la5x5hrk" path="res://Graphics/UI/popup/tootip_small.png" id="150_lu17b"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="150_psjrk"]
@@ -200,15 +203,20 @@
 [ext_resource type="AudioStream" uid="uid://m4omm7btdr1s" path="res://SFX/BGMCuts/loop2.wav" id="165_d60db"]
 [ext_resource type="AudioStream" uid="uid://biixfh3omr3h8" path="res://SFX/music/Genny 3.wav" id="166_wwsmm"]
 [ext_resource type="AudioStream" uid="uid://bl6vovu1nt53b" path="res://SFX/music/Genny 4.wav" id="167_3r7pf"]
+[ext_resource type="Texture2D" uid="uid://cj0ahvm5vqmsv" path="res://Graphics/UI/FRAMES/hourglass.gif" id="167_kag6p"]
 [ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="168_0xdrv"]
+[ext_resource type="Texture2D" uid="uid://cr5i7njytnrwg" path="res://Graphics/UI/FRAMES/loadingbar.gif" id="168_vt0bu"]
 [ext_resource type="AudioStream" uid="uid://bsb1u2hdlc7ha" path="res://SFX/music/Genny 5.wav" id="168_wxm3h"]
 [ext_resource type="AudioStream" uid="uid://bodx53jrxt0vx" path="res://SFX/BalancePerk 1.0.wav" id="169_5bye5"]
 [ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="169_f4j4f"]
 [ext_resource type="AudioStream" uid="uid://bdc1nhkm24ih5" path="res://SFX/music/Genny 6.wav" id="169_x8y5h"]
 [ext_resource type="AudioStream" uid="uid://bq3mkw11faec0" path="res://SFX/music/Genny 7.wav" id="170_jhlnh"]
 [ext_resource type="AudioStream" uid="uid://b5v14j04wgh3a" path="res://SFX/Combo 1.0.wav" id="170_xy1b3"]
+[ext_resource type="AudioStream" uid="uid://ivwf0oj0m6cd" path="res://SFX/Combo3.wav" id="173_ujess"]
 [ext_resource type="Texture2D" uid="uid://hcnifvyfaqg" path="res://Graphics/UI/FRAMES/Sprite-0006.png" id="174_f5qmr"]
+[ext_resource type="AudioStream" uid="uid://dt88tpvtdyxvh" path="res://SFX/Combo2.wav" id="174_rjt2d"]
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="175_uhw2m"]
+[ext_resource type="AudioStream" uid="uid://d4nju4kmwjrqk" path="res://SFX/Ambience.wav" id="176_dp6sm"]
 [ext_resource type="AudioStream" uid="uid://c638n0g64rvm5" path="res://SFX/Gain1.wav" id="176_p8tad"]
 [ext_resource type="AudioStream" uid="uid://bhr053fkn13i0" path="res://SFX/Loss.wav" id="177_hnh8s"]
 [ext_resource type="Texture2D" uid="uid://b2utfa4p1tpvw" path="res://Graphics/UI/tipsPic/trend.png" id="178_mak3r"]
@@ -218,14 +226,21 @@
 [ext_resource type="AudioStream" uid="uid://dx20c32yna5is" path="res://SFX/glass (1).wav" id="191_va81j"]
 [ext_resource type="AudioStream" uid="uid://b3ythyb402fwy" path="res://SFX/buystock1.1.wav" id="195_y20ww"]
 [ext_resource type="Texture2D" uid="uid://cw5nvqq1vlmfd" path="res://Graphics/UI/skills/orcale.png" id="198_b1xma"]
-[ext_resource type="AudioStream" uid="uid://cji02juafismh" path="res://SFX/Trig1.wav" id="204_sxm02"]
-[ext_resource type="AudioStream" uid="uid://bc8864m8760i4" path="res://SFX/Trig2.wav" id="205_44lym"]
-[ext_resource type="AudioStream" uid="uid://saagptlp3f7" path="res://SFX/Trig3.wav" id="206_6fmks"]
-[ext_resource type="AudioStream" uid="uid://cymoc2wjjbfbt" path="res://SFX/Trig4.wav" id="206_tudp0"]
 [ext_resource type="AudioStream" uid="uid://c3clavfwnu4oq" path="res://SFX/Trig_Negative_1.wav" id="208_tqwg3"]
 [ext_resource type="AudioStream" uid="uid://cnmafgl6wcrg4" path="res://SFX/Trig_Negative_2.wav" id="209_setxf"]
 [ext_resource type="AudioStream" uid="uid://m5xrivh2g7vr" path="res://SFX/Trig_Negative_3.wav" id="210_efeca"]
 [ext_resource type="AudioStream" uid="uid://cxhuinajs8qb5" path="res://SFX/Trig_Negative_4.wav" id="211_y0evv"]
+[ext_resource type="AudioStream" uid="uid://bo7sk1g2o6sp7" path="res://SFX/Trig_Positive_2.wav" id="213_kliwv"]
+[ext_resource type="AudioStream" uid="uid://cgsqlx22urdru" path="res://SFX/Trig_Positive_3.wav" id="214_5ypqy"]
+[ext_resource type="AudioStream" uid="uid://d3wyi2jollrf2" path="res://SFX/Trig_Positive_4.wav" id="215_n83eb"]
+[ext_resource type="AudioStream" uid="uid://bu3o5ty1ird0s" path="res://SFX/Trig_Positive_5.wav" id="216_5kth6"]
+[ext_resource type="AudioStream" uid="uid://bvoe4r3a6ml1j" path="res://SFX/Trig_Positive_6.wav" id="217_puqx3"]
+[ext_resource type="AudioStream" uid="uid://dqh6dli45pxxj" path="res://SFX/Trig_Positive_7.wav" id="218_jqxci"]
+[ext_resource type="AudioStream" uid="uid://b0qnwfm3i0u2s" path="res://SFX/Trig_Positive_8.wav" id="219_5t4ks"]
+[ext_resource type="AudioStream" uid="uid://bgnfi6fqbxc14" path="res://SFX/Trig_Positive_9.wav" id="220_sb0iu"]
+[ext_resource type="AudioStream" uid="uid://c752bm3phek3g" path="res://SFX/Trig_Positive_10.wav" id="221_wobvm"]
+[ext_resource type="AudioStream" uid="uid://6b1dv5pgyek" path="res://SFX/Trig_Positive_11.wav" id="222_yu5ve"]
+[ext_resource type="AudioStream" uid="uid://c8s7klgdoy6cp" path="res://SFX/Trig_Positive_12.wav" id="223_p8o5n"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
 texture = ExtResource("60_wwkoa")
@@ -1145,6 +1160,50 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0, 0, 0.352941)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eiear"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bcq7q"]
+texture = SubResource("CompressedTexture2D_eiear")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.333333, 0.654902, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yf4pp"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aqpnm"]
+texture = SubResource("CompressedTexture2D_yf4pp")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.443137, 0.858824, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v8mnf"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uw7d8"]
+texture = SubResource("CompressedTexture2D_v8mnf")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.223529, 0.45098, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p76cp"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p6p5h"]
+texture = SubResource("CompressedTexture2D_p76cp")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.14902, 0.321569, 0, 1)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lhfjm"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
 
@@ -1670,6 +1729,62 @@ tracks/1/keys = {
 "values": [3, 2, 4]
 }
 
+[sub_resource type="Animation" id="Animation_a1ob0"]
+resource_name = "megagain"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../FrameSpriteGain:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../FrameSpriteGain:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 6, 7, 8, 6]
+}
+
+[sub_resource type="Animation" id="Animation_oplwn"]
+resource_name = "megagain_flash"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../FrameSpriteGain:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../FrameSpriteGain:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 6]
+}
+
 [sub_resource type="Animation" id="Animation_f4f67"]
 resource_name = "midgain"
 length = 0.4
@@ -1697,6 +1812,36 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 3, 1, 3]
+}
+
+[sub_resource type="Animation" id="Animation_qo8al"]
+resource_name = "midgain_loop"
+length = 0.3
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../FrameSpriteGain:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../FrameSpriteGain:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 3]
 }
 
 [sub_resource type="Animation" id="Animation_bxcw5"]
@@ -1733,7 +1878,10 @@ _data = {
 "RESET": SubResource("Animation_yd43j"),
 "highgain": SubResource("Animation_lkvb4"),
 "highloss": SubResource("Animation_r6ng2"),
+"megagain": SubResource("Animation_a1ob0"),
+"megagain_flash": SubResource("Animation_oplwn"),
 "midgain": SubResource("Animation_f4f67"),
+"midgain_loop": SubResource("Animation_qo8al"),
 "midloss": SubResource("Animation_bxcw5")
 }
 
@@ -2945,6 +3093,66 @@ tracks/96/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("TradeScreen/ColorRect/temtxt2:visible_ratio")
+tracks/97/interp = 1
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("TradeScreen/ColorRect/TextureRect:visible")
+tracks/98/interp = 1
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("TradeScreen/ColorRect/TextureRect2:visible")
+tracks/99/interp = 1
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("TradeScreen/ColorRect/TextureRect:self_modulate")
+tracks/100/interp = 1
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("TradeScreen/ColorRect/TextureRect2:self_modulate")
+tracks/101/interp = 1
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_vw0wv"]
 resource_name = "SceneSwap_2"
@@ -2999,7 +3207,7 @@ tracks/3/keys = {
 }
 tracks/4/type = "method"
 tracks/4/imported = false
-tracks/4/enabled = true
+tracks/4/enabled = false
 tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
@@ -3037,6 +3245,66 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TradeScreen/ColorRect/temtxt2:visible_ratio")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.1, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("TradeScreen/ColorRect/TextureRect:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("TradeScreen/ColorRect/TextureRect2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("TradeScreen/ColorRect/TextureRect:self_modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("TradeScreen/ColorRect/TextureRect2:self_modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_k6q0c"]
@@ -3668,6 +3936,46 @@ tracks/2/keys = {
 "values": [4.75e-08, 0.125, 4.75e-08]
 }
 
+[sub_resource type="Animation" id="Animation_xsxaj"]
+resource_name = "shop_trigger_off_noflash"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TradeScreen/DayEndHolder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(46, -21), Vector2(95, -21), Vector2(12, -21), Vector2(46, -21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.152941, 0.0823529, 0.117647, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TradeScreen/Filter:material:shader_parameter/aberration")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [4.75e-08, 0.125, 4.75e-08]
+}
+
 [sub_resource type="Animation" id="Animation_w3twa"]
 resource_name = "shop_trigger_on"
 length = 0.5
@@ -3878,6 +4186,70 @@ tracks/5/path = NodePath("TradeScreen/ColorRect:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_26y7t"]
+resource_name = "shop_trigger_on_noflash"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TradeScreen/DayEndHolder:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(46, -21), Vector2(95, -21), Vector2(12, -21), Vector2(46, -21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.2, 0.113725, 0.156863, 1), Color(0.0196078, 0.117647, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TradeScreen/Filter:material:shader_parameter/aberration")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [4.75e-08, 0.125, 4.75e-08]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -4310,9 +4682,11 @@ _data = {
 "gameover_rework": SubResource("Animation_rpt25"),
 "intro_skip": SubResource("Animation_l7xvk"),
 "shop_trigger_off": SubResource("Animation_iu1gw"),
+"shop_trigger_off_noflash": SubResource("Animation_xsxaj"),
 "shop_trigger_on": SubResource("Animation_w3twa"),
 "shop_trigger_on_blackout": SubResource("Animation_jli7f"),
 "shop_trigger_on_blackout_off": SubResource("Animation_skhv0"),
+"shop_trigger_on_noflash": SubResource("Animation_26y7t"),
 "skill_sel": SubResource("Animation_hdi2u"),
 "skill_show": SubResource("Animation_fabis"),
 "victory": SubResource("Animation_1cbv1")
@@ -4399,11 +4773,39 @@ tracks/1/keys = {
 "values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.415686, 0.662745, 0.164706, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_lq6q6"]
+resource_name = "ScreenShake_Green_lessflash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -30), Vector2(0, 25), Vector2(0, -10), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.0627451, 0.223529, 0.00784314, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v12sf"]
 _data = {
 "RESET": SubResource("Animation_pp5x6"),
 "ScreenShake": SubResource("Animation_7501v"),
-"ScreenShake_Green": SubResource("Animation_attow")
+"ScreenShake_Green": SubResource("Animation_attow"),
+"ScreenShake_Green_lessflash": SubResource("Animation_lq6q6")
 }
 
 [sub_resource type="Animation" id="Animation_hjr8h"]
@@ -4493,6 +4895,23 @@ tracks/1/keys = {
 "values": [Vector2(0, 0), Vector2(0, -12), Vector2(0, 12), Vector2(0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_b30os"]
+resource_name = "NewBar_noflash"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5), Vector2(0, 5), Vector2(0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_n82d2"]
 resource_name = "NewPhase"
 length = 0.5
@@ -4507,6 +4926,34 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.411765, 0.258824, 0.341176, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainCamera:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 10), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fqlq3"]
+resource_name = "NewPhase_noflash"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TradeScreen/BG:material:shader_parameter/colour_2")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.207843, 0.117647, 0.168627, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -4577,6 +5024,62 @@ tracks/1/keys = {
 "values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.415686, 0.662745, 0.164706, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_kiixh"]
+resource_name = "ScreenShake_Green_lessflash"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -30), Vector2(0, 25), Vector2(0, -10), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.10142, 0.181201, 0.0245918, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wp21c"]
+resource_name = "ScreenShake_lessflash"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, 0), Vector2(25, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.223529, 0.0431373, 0.0705882, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_87aie"]
 resource_name = "ScreenShake_weak"
 length = 0.4
@@ -4610,9 +5113,13 @@ _data = {
 "NewBar": SubResource("Animation_hjr8h"),
 "NewBar_lv2": SubResource("Animation_0o651"),
 "NewBar_lv3": SubResource("Animation_6yf7e"),
+"NewBar_noflash": SubResource("Animation_b30os"),
 "NewPhase": SubResource("Animation_n82d2"),
+"NewPhase_noflash": SubResource("Animation_fqlq3"),
 "ScreenShake": SubResource("Animation_dyxjo"),
 "ScreenShake_Green": SubResource("Animation_qwk0a"),
+"ScreenShake_Green_lessflash": SubResource("Animation_kiixh"),
+"ScreenShake_lessflash": SubResource("Animation_wp21c"),
 "ScreenShake_weak": SubResource("Animation_87aie")
 }
 
@@ -10602,9 +11109,9 @@ offset_bottom = 690.0
 [node name="Control" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
-offset_top = 14.0
+offset_top = 12.0
 offset_right = 40.0
-offset_bottom = 54.0
+offset_bottom = 52.0
 mouse_filter = 2
 
 [node name="AssetFrameBone" type="Line2D" parent="TradeScreen/Control"]
@@ -10896,6 +11403,33 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[right]$819,000
 (+5.4%)"
+
+[node name="valueOutline2" type="TextureRect" parent="TradeScreen/Control/AssetVars/TotalAssetsVar"]
+visible = false
+layout_mode = 0
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 450.0
+offset_bottom = 104.0
+texture = ExtResource("146_7tavw")
+
+[node name="valueOutline1" type="TextureRect" parent="TradeScreen/Control/AssetVars/TotalAssetsVar"]
+visible = false
+layout_mode = 0
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 450.0
+offset_bottom = 104.0
+texture = ExtResource("145_xrrtp")
+
+[node name="ValueOutlineHighlight" type="TextureRect" parent="TradeScreen/Control/AssetVars/TotalAssetsVar/valueOutline1"]
+visible = false
+modulate = Color(1, 1, 1, 0.470588)
+layout_mode = 0
+offset_left = -1.0
+offset_right = 463.0
+offset_bottom = 118.0
+texture = ExtResource("147_3lr2r")
 
 [node name="LevVar" type="Control" parent="TradeScreen/Control/AssetVars"]
 visible = false
@@ -11322,9 +11856,9 @@ offset_bottom = 43.0
 [node name="WeeklyPassiveButton" parent="TradeScreen/TodayStatus/WeeklyPassive" instance=ExtResource("134_5cw6v")]
 layout_mode = 0
 offset_left = 279.0
-offset_top = 580.0
+offset_top = 573.233
 offset_right = 309.0
-offset_bottom = 610.0
+offset_bottom = 603.233
 
 [node name="RichTextLabel" type="RichTextLabel" parent="TradeScreen/TodayStatus/WeeklyPassive"]
 visible = false
@@ -11400,7 +11934,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_left = 46.0
 offset_top = -21.0
-offset_right = 86.0002
+offset_right = 86.0003
 offset_bottom = 19.0
 metadata/_edit_use_anchors_ = true
 
@@ -11684,20 +12218,48 @@ text = ">"
 [node name="CardModes" type="Control" parent="TradeScreen/MySkills"]
 anchors_preset = 0
 offset_left = 687.0
-offset_top = 613.0
+offset_top = 617.0
 offset_right = 727.0
-offset_bottom = 653.0
+offset_bottom = 657.0
 mouse_filter = 2
 
-[node name="move_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-custom_minimum_size = Vector2(150, 35)
-layout_mode = 2
-offset_left = -86.0
-offset_top = -4.0
-offset_right = 64.0
+[node name="merge_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
+visible = false
+custom_minimum_size = Vector2(120, 35)
+layout_mode = 0
+offset_left = -154.0
+offset_top = 1.0
+offset_right = -34.0
 offset_bottom = 36.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_bcq7q")
+theme_override_styles/hover = SubResource("StyleBoxTexture_aqpnm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uw7d8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_p6p5h")
+disabled = true
+text = "MERGE"
+
+[node name="MergeModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/merge_mode_button"]
+visible = false
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 35.0
+mouse_filter = 2
+color = Color(1, 0.721569, 0.678431, 1)
+
+[node name="move_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
+custom_minimum_size = Vector2(140, 35)
+layout_mode = 2
+offset_left = -66.0
+offset_top = 1.0
+offset_right = 74.0
+offset_bottom = 36.0
+focus_mode = 0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_iw8w1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ka5ls")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_exasq")
@@ -11709,33 +12271,34 @@ text = "MOVE"
 visible = false
 material = ExtResource("28_nrjhp")
 layout_mode = 0
-offset_right = 150.0
-offset_bottom = 40.0
+offset_right = 140.0
+offset_bottom = 35.0
 mouse_filter = 2
 color = Color(0.47451, 0.780392, 0.980392, 1)
 
 [node name="remove_mode_button" type="Button" parent="TradeScreen/MySkills/CardModes"]
-custom_minimum_size = Vector2(150, 35)
+custom_minimum_size = Vector2(140, 35)
 layout_mode = 2
-offset_left = 72.0
-offset_top = -5.0
-offset_right = 222.0
+offset_left = 81.0
+offset_top = 1.0
+offset_right = 221.0
 offset_bottom = 36.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_arbvb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_g16uk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jxpvm")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_icmil")
 disabled = true
-text = "REMOVE"
+text = "DISCARD"
 
 [node name="DiscardModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/remove_mode_button"]
 visible = false
 material = ExtResource("28_nrjhp")
 layout_mode = 0
-offset_right = 150.0
-offset_bottom = 40.0
+offset_right = 140.0
+offset_bottom = 35.0
 mouse_filter = 2
 color = Color(1, 0.721569, 0.678431, 1)
 
@@ -11765,9 +12328,9 @@ mouse_filter = 2
 [node name="FrameBone" type="TextureRect" parent="TradeScreen/MySkills/MyCardsFrame"]
 layout_mode = 0
 offset_left = 95.0
-offset_top = 361.0
+offset_top = 368.0
 offset_right = 103.0
-offset_bottom = 385.0
+offset_bottom = 392.0
 mouse_filter = 2
 texture = ExtResource("26_c0egn")
 expand_mode = 1
@@ -11838,9 +12401,9 @@ text = "(?) COMBOS"
 visible = false
 anchors_preset = 0
 offset_left = 346.0
-offset_top = 360.0
+offset_top = 366.0
 offset_right = 386.0
-offset_bottom = 400.0
+offset_bottom = 406.0
 mouse_filter = 2
 
 [node name="BoostDisplayFrame" parent="TradeScreen/MySkills/MyCardsFrame/BoostDisplay" instance=ExtResource("149_ydcmc")]
@@ -12760,14 +13323,26 @@ offset_right = 1266.0
 offset_bottom = 690.0
 texture = ExtResource("162_geh5g")
 
+[node name="FilterNoanim" type="ColorRect" parent="TradeScreen"]
+z_index = 3555
+material = ExtResource("4_aopvp")
+layout_mode = 0
+offset_left = -56.0
+offset_top = -36.0
+offset_right = 1338.0
+offset_bottom = 803.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Filter" type="ColorRect" parent="TradeScreen"]
+visible = false
 z_index = 3555
 material = ExtResource("4_aopvp")
 layout_mode = 0
 offset_left = -59.0
-offset_top = -40.0
+offset_top = -34.0
 offset_right = 1335.0
-offset_bottom = 799.0
+offset_bottom = 805.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -12784,16 +13359,37 @@ color = Color(0, 0, 0, 1)
 [node name="temtxt2" type="RichTextLabel" parent="TradeScreen/ColorRect"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 137.0
-offset_top = 387.0
-offset_right = 1417.0
-offset_bottom = 658.0
+offset_left = 10.0
+offset_top = 433.0
+offset_right = 1290.0
+offset_bottom = 704.0
 theme = ExtResource("15_n4605")
-theme_override_font_sizes/normal_font_size = 120
+theme_override_colors/default_color = Color(0, 0.623529, 0.239216, 1)
+theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
 text = "[center]BOOTING..."
 visible_characters = 0
 visible_ratio = 0.0
+
+[node name="TextureRect" type="TextureRect" parent="TradeScreen/ColorRect"]
+visible = false
+modulate = Color(0, 0.623529, 0.239216, 1)
+layout_mode = 0
+offset_left = 963.0
+offset_top = 402.0
+offset_right = 1053.0
+offset_bottom = 490.0
+texture = ExtResource("167_kag6p")
+
+[node name="TextureRect2" type="TextureRect" parent="TradeScreen/ColorRect"]
+visible = false
+layout_mode = 0
+offset_left = 1047.0
+offset_top = 507.0
+offset_right = 1093.0
+offset_bottom = 1064.0
+rotation = 1.5708
+texture = ExtResource("168_vt0bu")
 
 [node name="SFX" type="Node2D" parent="."]
 
@@ -12841,9 +13437,21 @@ bus = &"bgm"
 stream = ExtResource("169_5bye5")
 volume_db = 4.0
 
+[node name="ComboSfx3" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("173_ujess")
+volume_db = -2.0
+
+[node name="ComboSfx2" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("174_rjt2d")
+volume_db = -2.0
+
 [node name="ComboSfx" type="AudioStreamPlayer" parent="SFX/Node"]
 stream = ExtResource("170_xy1b3")
 volume_db = -2.0
+
+[node name="HighGainAmbience" type="AudioStreamPlayer" parent="SFX/Node"]
+stream = ExtResource("176_dp6sm")
+volume_db = -6.0
 
 [node name="TradeBGM" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("35_fmfaw")
@@ -12969,12 +13577,11 @@ bus = &"sfx"
 
 [node name="genericButtonAudio" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("131_f1a4c")
-volume_db = -80.0
+volume_db = 7.0
 bus = &"sfx"
 
 [node name="genericButtonLowAudio" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("131_f1a4c")
-volume_db = -80.0
 pitch_scale = 0.8
 bus = &"sfx"
 
@@ -13026,16 +13633,20 @@ bus = &"sfx"
 [node name="CardPlay" type="Node" parent="SFX"]
 
 [node name="CardSfx1" type="AudioStreamPlayer" parent="SFX/CardPlay"]
-stream = ExtResource("204_sxm02")
+stream = ExtResource("208_tqwg3")
+volume_db = 5.0
 
 [node name="CardSfx2" type="AudioStreamPlayer" parent="SFX/CardPlay"]
-stream = ExtResource("205_44lym")
+stream = ExtResource("213_kliwv")
+volume_db = 5.0
 
 [node name="CardSfx3" type="AudioStreamPlayer" parent="SFX/CardPlay"]
-stream = ExtResource("206_6fmks")
+stream = ExtResource("214_5ypqy")
+volume_db = 5.0
 
 [node name="CardSfx4" type="AudioStreamPlayer" parent="SFX/CardPlay"]
-stream = ExtResource("206_tudp0")
+stream = ExtResource("215_n83eb")
+volume_db = 5.0
 
 [node name="CardSfxLow1" type="AudioStreamPlayer" parent="SFX/CardPlay"]
 stream = ExtResource("208_tqwg3")
@@ -13048,6 +13659,46 @@ stream = ExtResource("210_efeca")
 
 [node name="CardSfxLow4" type="AudioStreamPlayer" parent="SFX/CardPlay"]
 stream = ExtResource("211_y0evv")
+
+[node name="CardSfx5" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("216_5kth6")
+volume_db = 5.0
+
+[node name="CardSfx6" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("217_puqx3")
+volume_db = 5.0
+
+[node name="CardSfx7" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("218_jqxci")
+volume_db = 5.0
+
+[node name="CardSfx8" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("219_5t4ks")
+volume_db = 5.0
+
+[node name="CardSfx9" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("220_sb0iu")
+volume_db = 5.0
+
+[node name="CardSfx10" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("221_wobvm")
+volume_db = -6.0
+
+[node name="CardSfx11" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("222_yu5ve")
+volume_db = -6.0
+
+[node name="CardSfx12" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+stream = ExtResource("223_p8o5n")
+volume_db = -6.0
+
+[node name="PercentPluck1" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+
+[node name="PercentPluck2" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+
+[node name="PercentPluck4" type="AudioStreamPlayer" parent="SFX/CardPlay"]
+
+[node name="PercentPluck3" type="AudioStreamPlayer" parent="SFX/CardPlay"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_nmgbj")
@@ -13481,7 +14132,7 @@ layout_mode = 0
 offset_right = 347.0
 offset_bottom = 28.0
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoSender/PriceVarFrame2"]
+[node name="VicSender" type="RichTextLabel" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoSender/PriceVarFrame2"]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 5.0
@@ -14519,6 +15170,9 @@ one_shot = true
 [connection signal="pressed" from="TradeScreen/MySkills/DiscardCardsButton" to="." method="_on_discard_cards_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/ViewDeckPrevButton" to="." method="_on_view_deck_prev_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/ViewDeckNextButton" to="." method="_on_view_deck_next_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/MySkills/CardModes/merge_mode_button" to="." method="_on_merge_mode_button_mouse_entered"]
+[connection signal="mouse_exited" from="TradeScreen/MySkills/CardModes/merge_mode_button" to="." method="_on_merge_mode_button_mouse_exited"]
+[connection signal="pressed" from="TradeScreen/MySkills/CardModes/merge_mode_button" to="." method="_on_merge_mode_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/CardModes/move_mode_button" to="." method="_on_move_mode_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/CardModes/remove_mode_button" to="." method="_on_remove_mode_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/MySkills/MyCardsFrame/GuideCombo" to="." method="_on_guide_combo_mouse_entered"]
@@ -14544,6 +15198,7 @@ one_shot = true
 [connection signal="finished" from="SFX/Node/RandBgm5" to="." method="_on_rand_bgm_5_finished"]
 [connection signal="finished" from="SFX/Node/RandBgm6" to="." method="_on_rand_bgm_6_finished"]
 [connection signal="finished" from="SFX/Node/RandBgm7" to="." method="_on_rand_bgm_7_finished"]
+[connection signal="finished" from="SFX/Node/HighGainAmbience" to="." method="_on_high_gain_ambience_finished"]
 [connection signal="finished" from="SFX/TradeBGM" to="." method="_on_trade_bgm_finished"]
 [connection signal="timeout" from="SFX/TradeBGM/TradeBGMsyncer" to="." method="_on_trade_bg_msyncer_timeout"]
 [connection signal="timeout" from="SaveLoaderScript/AutoSaveTimer" to="." method="_on_auto_save_timer_timeout"]

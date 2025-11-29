@@ -21,14 +21,19 @@ func save_game():
 	#VARIABLES TO SAVE
 	
 	#BALANCE RELATED
-	save_data.balance = main_screen.balance
-	
+	if main_screen.balance != INF and main_screen.balance < pow(10,308) and main_screen.balance != NAN:
+		save_data.balance = main_screen.balance
+	else:
+		save_data.balance = pow(10,300)
+		
 	save_data.total_value = main_screen.total_value
 	save_data.prev_total_value = main_screen.prev_total_value
 	save_data.phase_start_value = main_screen.phase_start_value
-	save_data.today_value_change = main_screen.today_value_change
 	
-	
+	if main_screen.today_value_change != INF:
+		save_data.today_value_change = main_screen.today_value_change
+	else:
+		save_data.today_value_change = 0
 	
 	#PLAYER RELATED
 	save_data.health = main_screen.health
@@ -447,6 +452,7 @@ func save_game():
 	save_data.week_debt_mult = main_screen.week_debt_mult
 		
 	#DECK
+	save_data.prev_played_cards = main_screen.prev_played_cards
 	save_data.full_deck = main_screen.full_deck
 
 	save_data.current_remaining_deck = main_screen.full_deck
@@ -500,7 +506,10 @@ func save_game():
 			  "temp_stack": current_skill_button.temp_stack,
 			  "level": current_skill_button.level,
 			  "myindex": current_skill_button.myindex,
-			  "id": current_skill_button.id
+			  "id": current_skill_button.id,
+			  "last_trigger_day": current_skill_button.last_trigger_day,
+			  "is_locked": current_skill_button.is_locked,
+			  "already_drawn": current_skill_button.already_drawn
 	   		}
 			
 		index += 1
@@ -877,7 +886,7 @@ func actual_save(data : SaveLoader):
 		"current_trash_deck": data.current_trash_deck,
 		"current_hand": data.current_hand,
 		
-
+		"prev_played_cards": data.prev_played_cards,
 		"character_skill_id": data.character_skill_id,
 		"all_skill_buttons": data.all_skill_buttons,
 		"all_skill_indexes": data.all_skill_indexes,
@@ -1404,7 +1413,8 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			
 			xxx = str(int(xxx) + 1)
 		
-		main_screen.prev_event_index = parsed_save["prev_event_index"]
+		for x in parsed_save["prev_event_index"]:
+			main_screen.prev_event_index += [int(x)]
 		
 		
 		#DECK
@@ -1475,9 +1485,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		current_skill_button.temp_stack = parsed_save["active_skills_data"]["0"]["temp_stack"]
 		current_skill_button.level = parsed_save["active_skills_data"]["0"]["level"]
 		
+		if parsed_save["active_skills_data"]["0"].has("last_trigger_day"):
+			current_skill_button.last_trigger_day = parsed_save["active_skills_data"]["0"]["last_trigger_day"]
+			current_skill_button.is_locked = parsed_save["active_skills_data"]["0"]["is_locked"]
+			current_skill_button.already_drawn = parsed_save["active_skills_data"]["0"]["already_drawn"]
 		#ALL ACTIVE SKILLS
 		var xx = 1
 		var idnsf = 0
+		
+		if parsed_save.has("prev_played_cards"):
+			main_screen.prev_played_cards = parsed_save.prev_played_cards
+		
 		for x in parsed_save["all_skill_indexes"].size():
 			main_screen.add_new_skill_button(parsed_save["all_skill_dickeys"][idnsf])
 			current_skill_button = main_screen.all_skill_buttons[xx]
@@ -1485,6 +1503,13 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			current_skill_button.stack = parsed_save["active_skills_data"][str(xx)]["stack"]
 			current_skill_button.temp_stack = parsed_save["active_skills_data"][str(xx)]["temp_stack"]
 			current_skill_button.level = parsed_save["active_skills_data"][str(xx)]["level"]
+			
+			if parsed_save["active_skills_data"][str(xx)].has("last_trigger_day"):
+				current_skill_button.last_trigger_day = parsed_save["active_skills_data"][str(xx)]["last_trigger_day"]
+				current_skill_button.is_locked = parsed_save["active_skills_data"][str(xx)]["is_locked"]
+				current_skill_button.already_drawn = parsed_save["active_skills_data"][str(xx)]["already_drawn"]
+			
+			current_skill_button.setup_button()
 			
 			idnsf += 1
 			xx += 1
@@ -1698,7 +1723,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.hand_mode_norm = true
 			main_screen.move_mode_button.disabled = false
 			main_screen.remove_mode_button.disabled = false
-		
+			main_screen.merge_mode_button.disabled = false
 		#ETC
 		main_screen.lev_stack = parsed_save["lev_stack"]
 		main_screen.share_stack = parsed_save["share_stack"]

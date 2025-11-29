@@ -51,7 +51,7 @@ var all_difficulties = {
 	
 	"1" : {
 		"name": tr("HARD"),
-		"perks": ["30001","30002","30003"],
+		"perks": ["30001","30002"],
 		"cleared_chars": [],
 		"lock_status": true
 	}
@@ -199,8 +199,103 @@ var passives_tuto = {
 
 
 #INTERN
+#var deck_1 : Dictionary = {
+#
+#	"1": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"2": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"3": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"4": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"5": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},
+#	"6": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#
+#	"11": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"12": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"13": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"14": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"15": {
+#		"index": 1111,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"16": {
+#		"index": 1000,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#
+#	"17": {
+#		"index": 1000,
+#		"stack": 3,
+#		"tags": {},
+#		"level": 0
+#	},   
+#
+#	"18": {
+#		"index": 1000,
+#		"stack": 3,
+#		"tags": {},
+#		"level": 0
+#	},   
+#
+#
+#
+#	}
+
+
 var deck_1 : Dictionary = {
-	
+
 	"1": {
 		"index": 101,
 		"stack": 0,
@@ -274,23 +369,23 @@ var deck_1 : Dictionary = {
 		"tags": {},
 		"level": 0
 	},   
-	
+
 	"17": {
 		"index": 1101,
 		"stack": 3,
 		"tags": {},
 		"level": 0
 	},   
-	
+
 	"18": {
 		"index": 2101,
 		"stack": 3,
 		"tags": {},
 		"level": 0
 	},   
-	
-	
-	
+
+
+
 	}
 
 var passives_1 = {	

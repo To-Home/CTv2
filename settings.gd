@@ -31,6 +31,7 @@ func save_settings_as_json(data):
 		"glow" : data.glow,
 		"mouse_move" : data.mouse_move,
 		"screenshake" : data.screenshake,
+		"flash" : data.flash,
 		"game_speed" : data.game_speed,
 		"screen_res_x" : data.screen_res_x,
 		"screen_res_y" : data.screen_res_y,
@@ -114,7 +115,11 @@ func update_settings_load():
 	
 	if global_settings_data["screenshake"] == true:
 		fov_button.button_pressed = true
-		
+	
+	if global_settings_data["flash"] == true:
+		flash_button.button_pressed = true
+	
+	
 	if global_settings_data["glow"] == true:
 		glow_button.button_pressed = true
 	
@@ -225,6 +230,12 @@ func update_settings_save():
 	else:
 		global_settings_data["screenshake"] = false
 	
+	if flash_button.button_pressed  == true:
+		global_settings_data["flash"] = true
+	else:
+		global_settings_data["flash"] = false
+		
+		
 	if glow_button.button_pressed  == true:
 		global_settings_data["glow"] = true
 	else:
@@ -683,3 +694,18 @@ func _on_legacy_bgm_button_mouse_exited():
 
 func _on_legacy_bgm_button_pressed():
 	update_settings_save()
+
+
+@onready var flash_button = $Gameplay/VBoxContainer/FovEffect2/FlashButton
+
+
+func _on_flash_button_pressed():
+	update_settings_save()
+
+
+func _on_flash_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."), flash_button.global_position)
+
+
+func _on_flash_button_mouse_exited():
+	tooltip.visible = false

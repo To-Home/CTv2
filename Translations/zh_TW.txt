@@ -1,0 +1,7387 @@
+LANGUAGE translation for Insider Trading for the following files:
+
+res://MainScreen.tscn
+
+res://MainScreen.gd
+
+res://items/ItemDic.gd
+
+res://start_screen.tscn
+
+res://start_screen.gd
+
+res://Singletons/SaveNum.gd
+
+res://Tutorial.gd
+
+res://EndReports/daily_report.tscn
+
+res://EndReports/daily_report.gd
+
+res://EndReports/day_end_shop.gd
+
+res://EndReports/day_end_shop.tscn
+
+res://MySkills/my_passive_0.tscn
+
+res://MySkills/my_passive_0.gd
+
+res://MySkills/my_skill_0.tscn
+
+res://MySkills/my_skill_0.gd
+
+res://settings.tscn
+
+res://settings.gd
+
+res://deck_display.gd
+
+res://deck_display.tscn
+
+res://items/PassiveDic.gd
+
+FIRST AUTHOR < EMAIL @ADDRESS>, YEAR.
+
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Insider Trading\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "HELLO, INTERN!"
+msgstr "哈囉，實習生！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"WELCOME TO THE TEAM."
+msgstr ""
+"\n"
+"歡迎加入團隊。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"I'M YOUR SUPERVISOR, AND I'LL GUIDE YOU THROUGH YOUR JOB."
+msgstr ""
+"\n"
+"我是你的主管，我會指導你完成工作。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOUR GOAL IS TO MAKE MONEY OFF THE MARKET BY TRADING STOCKS."
+msgstr "你的目標是透過交易股票在市場上賺錢。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid ""
+#| "AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOU OWN AT LEAST THE TARGET "
+#| "AMOUNT."
+msgid ""
+"AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOUR BALANCE AT LEAST MEETS THE "
+"TARGET AMOUNT."
+msgstr "在每個星期五結束時，我們會檢查你的餘額是否至少達到目標金額。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid ""
+#| "IF YOU FAIL TO MEET THE TARGET, YOUR CONTRACT WILL BE TERMINATED - IN "
+#| "OTHER WORDS, YOU'LL BE [color=firebrick]KICKED OUT[/color]."
+msgid ""
+"IF YOU FAIL TO REACH THE TARGET, YOU'LL BE [color=firebrick]FIRED[/color], "
+"IMMEDIATELY."
+msgstr "如果你未能達到目標，你將立即被[color=firebrick]解僱[/color]。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"YOUR BALANCE WILL RESET TO $1000 EVERY WEEK; STILL, YOU'LL BE GIVEN A BONUS "
+"BASED ON YOUR OVERACHIEVEMENT."
+msgstr "你的餘額每週會重設為 $1000；不過，你將根據超額完成的部分獲得獎金。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid ""
+#| "FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE FOR 4 WEEKS, "
+#| "OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
+msgid ""
+"FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 4 WEEKS, OR 20 "
+"DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
+msgstr "在[color=gold]試玩版[/color]中，你必須存活 4 週（即 20 天），才能贏得[color=green]晉升[/color]。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "ENOUGH SAID, LET'S GET INTO WORK. CLICK START TO BEGIN YOUR DAY."
+msgstr "話不多說，我們開始工作吧。點擊「開始」以開始你的一天。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid ""
+#| "AT THE START OF EACH DAY, TEN CARDS WILL BE QUEUED, READY TO TRIGGER."
+msgid "AT THE START OF EACH DAY, TEN CARDS WILL BE DRAWN FROM YOUR DECK."
+msgstr "每天開始時，將從你的牌組中抽出十張卡牌。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO "
+"SEE EACH OF THEIR EFFECTS"
+msgstr "我們透過這些卡牌控制每日股價。懸停在它們上面，查看各自的效果。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS."
+msgstr "市場開盤後，卡牌將從左到右觸發。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"GENERALLY, YOU'D WANT TO TRADE' WHEN THE PRICE IS EXPECTED TO RISE, AND " "SKIP' IF NOT."
+msgstr "一般來說，當預期股價上漲時，你會想要交易，否則就跳過。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AS WE ARE SEEING A LOT OF BULLS TODAY, LET'S GIVE TRADE' A TRY." msgstr "今天我們看到了很多牛市，讓我們試試交易`吧。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "NOW WATCH HOW THESE NUMBERS MOVE, AS YOU MAKE YOUR PURCHASE..."
+msgstr "現在，在你購買時，觀察這些數字的變動..."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"CLICKING 'TRADE' WILL BUY AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE."
+msgstr "點擊「交易」將用你的餘額購買盡可能多的股票。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S "
+"SEE THEM GO!"
+msgstr "之後，你的卡牌將一張張觸發，影響股價。讓我們看看它們的表現！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"ONCE THE CARDS FINISH TRIGGERING, ALL YOUR SHARES WILL BE SOLD AT A NEW "
+"PRICE. LOOK!"
+msgstr "一旦卡牌觸發完畢，你所有的持股將以新的股價售出。看！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"SPLENDID!\n"
+"HONEST PAY, FOR HONEST WORK.\n"
+"YOU MADE [color=gold]$60[/color], JUST LIKE THAT."
+msgstr ""
+"太棒了！\n"
+"誠實的勞動，誠實的報酬。\n"
+"你就這樣賺了 [color=gold]$60[/color]。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid "PRESS NEXT TO PROCEED TO AFTERMARKET."
+msgid "OK, NOW LET'S HEAD OVER TO THE AFTERMARKET."
+msgstr "好了，現在我們去盤後市場吧。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR "
+"DECK."
+msgstr "每天結束後，你將可以選擇兩張新卡牌加入你的牌組。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid "MAKE YOUR CHOICE, AND PRESS CONFIRM TO CONTINUE."
+msgid ""
+"SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
+"THEN, PRESS CONFIRM TO CONTINUE."
+msgstr ""
+"選擇一張紅色卡牌和一張綠色卡牌。\n"
+"然後，按下「確認」繼續。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "NEXT, WE HAVE THE SHOP."
+msgstr "接下來是商店。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "HERE, YOU CAN BUY UPGRADES USING TOKENS."
+msgstr "在這裡，你可以使用代幣購買升級。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "PILLS OVER HERE ARE SINGLE USE..."
+msgstr "這邊的藥丸是一次性使用的..."
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AND PERKS HERE, LAST FOREVER."
+msgstr "而這邊的專長，則是永久持續的。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"I'LL GIVE YOU A FEW TOKENS, SO YOU CAN GET A FEEL FOR THINGS.\n"
+"WHEN YOU ARE READY, HEAD ON OVER TO THE NEXT DAY."
+msgstr ""
+"我會給你一些代幣，這樣你就可以體驗一下。\n"
+"準備好後，就前往第二天吧。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WELCOME TO YET ANOTHER WONDERFUL DAY!"
+msgstr "歡迎來到又一個美好的一天！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT? THOSE CARDS ARE "
+"[color=gold][shake]SHINY!"
+msgstr "今天似乎有點不一樣，對吧？那些卡牌[color=gold][shake]閃閃發光！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WHEN FIVE OR MORE CARDS WITH THE SAME COLORS CONNECT, THEY FORM A COMBO."
+msgstr "當五張或更多相同顏色的卡牌連在一起時，它們會形成一個連擊。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"ALL CARDS IN A COMBO WILL TRIGGER TWICE, AND GIVE YOU +2 TOKENS AS A BONUS."
+msgstr "連擊中的所有卡牌都會觸發兩次，並額外給你 +2 代幣。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"USE THESE COMBOS TO YOUR ADVANTAGE!\n"
+"MARKET IS ALL ABOUT RIDING THAT MOMENTUM."
+msgstr ""
+"利用這些連擊來獲取優勢！\n"
+"市場就是乘勢而上。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"NOW, BEFORE YOU CLICK THAT TRADE BUTTON, I'D ADVISE YOU TO PUSH THIS COMBO "
+"EVEN FURTHER."
+msgstr "現在，在你點擊「交易」按鈕之前，我建議你將這個連擊再擴大一點。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU CAN MOVE OR DISCARD CARDS IN YOUR HAND BY USING TOKENS."
+msgstr "你可以使用代幣來移動或棄掉手中的卡牌。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"FIRST ACTION EACH DAY IS FREE.\n"
+"[color=gold]MOVE[/color] THE HIGHLIGHTED CARDS TO EXTEND THE COMBO."
+msgstr ""
+"每天的第一次行動是免費的。\n"
+"[color=gold]移動[/color]反白的卡牌以擴大連擊。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WONDERFUL!\n"
+"NOW, CLICK TRADE WHEN YOU ARE READY, AND GO THROUGH THE REST OF THE DAY "
+"ALONE.\n"
+"I'LL COME SEE YOU TOMORROW."
+msgstr ""
+"太棒了！\n"
+"現在，準備好後就點擊「交易」，然後獨自完成剩下的一天。\n"
+"我明天會來見你。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU SEEM TO BEING DOING WELL SO FAR."
+msgstr "到目前為止，你似乎做得不錯。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"BUT WAIT, YOUR CARDS SEEM TO BE ON THE [color=firebrick]BEARISH[/color] SIDE "
+"TODAY."
+msgstr "但是等等，你今天的卡牌似乎偏向[color=firebrick]熊市[/color]。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
+"THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
+msgstr "嗯，這沒什麼好擔心的！我們這週還有幾天時間，目標似乎近在咫尺。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND SKIP' TRADING." msgstr "這是個放鬆一下、跳過`交易的絕佳機會。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T "
+"NEED TO TRADE EVERY DAY."
+msgstr "你的餘額每週末會重設為 $1000，這意味著你不需要每天都交易。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA "
+"TOKENS."
+msgstr "我的建議是盡可能地跳過。這樣做甚至會給你額外的 10 個代幣。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING."
+msgstr "給你個提示... 在你跳過的時候，最好降低股價。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPANSIVE "
+"THAN THEY COULD AFFORD!\n"
+"YOU DON'T WANT TO BE IN THAT POSITION, DO YOU?"
+msgstr ""
+"曾經有個實習生發了瘋，把股票弄得比他們能負擔的還要貴！\n"
+"你不想陷入那種境地，對吧？"
+
+Example translation:
+#: MainScreen.tscn Tutorial.gd
+msgid "REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T."
+msgstr "記住，你的餘額每週都會重設，但股價不會。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\n"
+"ALL WILL MAKE SENSE IN TIME."
+msgstr ""
+"如果目前聽起來很混亂，請不要擔心。\n"
+"一切總有水落石出的一天。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid "I'LL LEAVE THE REST FOR YOU TO DISCOVER ON YOUR OWN."
+msgid ""
+"WELL THEN, THAT'S ALL I HAD TO SAY FOR NOW.\n"
+"I'LL LEAVE THE REST FOR YOU TO FIGURE OUT ON YOUR OWN."
+msgstr ""
+"好吧，這就是我現在要說的。\n"
+"剩下的就留給你自己去摸索了。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THANKS FOR HEARING ME OUT."
+msgstr "謝謝你聽我說完。"
+
+#: MainScreen.tscn Tutorial.gd
+#| msgid ""
+#| "I HOPE TO SEE YOU FOR A LONG TIME.\n"
+#| "I WISH YOU THE BEST OF LUCK!"
+msgid ""
+"PLEASE TRY NOT TO GET FIRED.\n"
+"I WISH YOU THE BEST OF LUCK!"
+msgstr ""
+"請盡量不要被解僱。\n"
+"祝你好運！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WE MEET AGAIN, INTERN!"
+msgstr "我們又見面了，實習生！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "OR PERHAPS, I SHOULDN'T BE CALLING YOU THAT ANYMORE."
+msgstr "或者，也許我不該再這麼叫你了。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"YOU ARE NOW FULLY ONE OF US, AFTER ALL."
+msgstr ""
+"\n"
+"畢竟，你現在已經完全是我們的一份子了。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"ANYHOW...\n"
+"I HAD A NEWS TO DELIVER."
+msgstr ""
+"總之...\n"
+"我有一個消息要宣布。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AS YOU'VE GAINED SOME EXPERIENCE NOW, THE TEAM EXPECTS A SLIGHT MORE FROM "
+"YOU."
+msgstr "既然你現在已經有了一些經驗，團隊對你的期望也更高了。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THIS MEANS HIGHER TARGET, AND LOWER TOKENS."
+msgstr "這意味著更高的目標和更少的代幣。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "BUT THAT'S NOT ALL!"
+msgstr "但這還不是全部！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU SEE, A FEW OF OUR CLIENTS HAS TAKEN NOTICE OF YOUR RECENT SUCCESS."
+msgstr "你知道嗎，我們有幾個客戶已經注意到了你最近的成功。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THEY'D LIKE TO GET TO KNOW YOU BETTER."
+msgstr "他們希望能更了解你。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU'LL BE STARTING WITH AN EXTRA CONNECTION FROM NOW ON."
+msgstr "從現在開始，你將會多一個額外的人脈。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"NO NEED TO BE SHY.\n"
+"I'M SURE THIS WILL LEAD TO... GREAT OPPORTUNITIES."
+msgstr ""
+"別害羞。\n"
+"我相信這將帶來... 絕佳的機會。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU KNOW, WE WON'T HAVE MUCH CARDS ON THE TABLE IF IT WEREN'T FOR THEM."
+msgstr "你知道的，如果沒有他們，我們桌上可沒這麼多牌可打。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "..."
+msgstr "..."
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WELL, THAT'S ALL I HAD TO SAY FOR NOW."
+msgstr "好吧，這就是我現在要說的。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"\n"
+"BE SAFE, TIL WE MEET AGAIN!"
+msgstr ""
+"\n"
+"\n"
+"保重，直到我們再次相見！"
+
+#: MainScreen.tscn
+msgid "[right]DEMO 0.2"
+msgstr "[right]試玩版 0.2"
+
+#: MainScreen.tscn
+msgid "100"
+msgstr "100"
+
+#: MainScreen.tscn
+msgid "[center]AVG."
+msgstr "[center]平均"
+
+#: MainScreen.tscn
+msgid "[center]$99,9.99"
+msgstr "[center]$99,9.99"
+
+#: MainScreen.tscn EndReports/daily_report.tscn
+msgid "START"
+msgstr "開始"
+
+#: MainScreen.tscn
+msgid "END DAY"
+msgstr "結束一天"
+
+#: MainScreen.tscn EndReports/daily_report.tscn
+msgid "PAY BILL"
+msgstr "支付帳單"
+
+#: MainScreen.tscn
+msgid "NEXT"
+msgstr "下一步"
+
+#: MainScreen.tscn
+msgid "BUY"
+msgstr "購買"
+
+#: MainScreen.tscn
+msgid "PASS"
+msgstr "通過"
+
+#: MainScreen.tscn
+msgid "SELL"
+msgstr "賣出"
+
+#: MainScreen.tscn
+msgid "DAY SEPARATORS"
+msgstr "日期分隔符"
+
+#: MainScreen.tscn
+msgid "CHART"
+msgstr "圖表"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "BALANCE"
+msgstr "餘額"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "TARGET"
+msgstr "目標"
+
+#: MainScreen.tscn
+msgid "[right]+$29 (8.2%)"
+msgstr "[right]+$29 (8.2%)"
+
+#: MainScreen.tscn
+msgid "[left]AVAILABLE"
+msgstr "[left]可用"
+
+#: MainScreen.tscn
+msgid "[left]THIS WEEK'S TARGET"
+msgstr "[left]本週目標"
+
+#: MainScreen.tscn
+msgid "LARGE"
+msgstr "大型"
+
+#: MainScreen.tscn
+msgid "4.5%"
+msgstr "4.5%"
+
+#: MainScreen.tscn
+msgid "JETLAG"
+msgstr "時差"
+
+#: MainScreen.tscn
+msgid "▼ NAME"
+msgstr "▼ 名稱"
+
+#: MainScreen.tscn
+msgid "▼ % CHNAGE"
+msgstr "▼ % 變動"
+
+#: MainScreen.tscn
+msgid "▼ PRICE"
+msgstr "▼ 股價"
+
+#: MainScreen.tscn
+msgid "▼CAP"
+msgstr "▼ 市值"
+
+#: MainScreen.tscn
+msgid "▼DIV."
+msgstr "▼ 股息"
+
+#: MainScreen.tscn
+msgid "▼TRAIT"
+msgstr "▼ 特性"
+
+#: MainScreen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "+"
+msgstr "+"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "ASSETS"
+msgstr "資產"
+
+#: MainScreen.tscn
+msgid "?"
+msgstr "?"
+
+#: MainScreen.tscn
+msgid "[center]PRICE"
+msgstr "[center]股價"
+
+#: MainScreen.tscn
+msgid "[right]$0.0000001[color=red]font_size=16"
+msgstr "[right]$0.0000001[color=red]font_size=16"
+
+#: MainScreen.tscn
+msgid "!"
+msgstr "！"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $1,000!\n"
+"YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS"
+msgstr ""
+"股價高於 $1,000！\n"
+"你可能無法購買額外的股票"
+
+#: MainScreen.tscn
+msgid "[center]SHARES"
+msgstr "[center]持股"
+
+#: MainScreen.tscn
+msgid "[right]190,131"
+msgstr "[right]190,131"
+
+#: MainScreen.tscn
+msgid "[center]MARKET VALUE"
+msgstr "[center]市值"
+
+#: MainScreen.tscn
+msgid ""
+"[right]$819,000\n"
+"(+5.4%)"
+msgstr ""
+"[right]$819,000\n"
+"(+5.4%)"
+
+#: MainScreen.tscn EndReports/daily_report.tscn
+msgid "[center]MON"
+msgstr "[center]星期一"
+
+#: MainScreen.tscn
+msgid "[right]DAY: 1/40"
+msgstr "[right]天數: 1/40"
+
+#: MainScreen.tscn
+msgid "[right]WEEK: 1/8"
+msgstr "[right]週數: 1/8"
+
+#: MainScreen.tscn start_screen.tscn
+msgid "PERKS"
+msgstr "專長"
+
+#: MainScreen.tscn
+msgid "[right] - WEEKLY MODIFIER"
+msgstr "[right] - 本週修正"
+
+#: MainScreen.tscn
+msgid "[right]QUEUED CARDS:  0/5"
+msgstr "[right]序列卡牌: 0/5"
+
+#: MainScreen.tscn
+msgid "[left]OPEN ACTIVE MODULE INFO"
+msgstr "[left]打開活動模組資訊"
+
+#: MainScreen.tscn
+msgid "[right]ADVISOR SLOTS:  0/5"
+msgstr "[right]顧問欄位: 0/5"
+
+#: MainScreen.tscn
+msgid "VIEW DECK"
+msgstr "查看牌組"
+
+#: MainScreen.tscn MainScreen.gd deck_display.gd deck_display.tscn
+msgid "REMAINING"
+msgstr "剩餘"
+
+#: MainScreen.tscn MainScreen.gd deck_display.gd deck_display.tscn
+msgid "DISCARDED"
+msgstr "已棄"
+
+#: MainScreen.tscn
+msgid "<"
+msgstr "<"
+
+#: MainScreen.tscn
+msgid ">"
+msgstr ">"
+
+#: MainScreen.tscn MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "MOVE"
+msgstr "移動"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "DISCARD"
+msgstr "棄牌"
+
+#: MainScreen.tscn
+msgid "[right](MODIFY COST: "
+msgstr "[right](修改成本:"
+
+#: MainScreen.tscn
+msgid "QUEUED CARDS"
+msgstr "序列卡牌"
+
+#: MainScreen.tscn
+msgid "[center][color=red][wave amp=10]RAISE TO EARN"
+msgstr "[center][color=red][wave amp=10]提升以獲利"
+
+#: MainScreen.tscn
+msgid "(?) COMBOS"
+msgstr "(?) 連擊"
+
+#: MainScreen.tscn
+#| msgid "[center]COST"
+msgid "[center]BOOST +0.01X"
+msgstr "[center]推進 +0.01X"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "[center]TRADE"
+msgstr "[center]交易"
+
+#: MainScreen.tscn
+msgid "[center]+0 TOKEN"
+msgstr "[center]+0 代幣"
+
+#: MainScreen.tscn
+msgid "[center]SKIP"
+msgstr "[center]跳過"
+
+#: MainScreen.tscn
+msgid "[center]+10 TOKENS"
+msgstr "[center]+10 代幣"
+
+#: MainScreen.tscn
+#| msgid "[center]SHARES"
+msgid "[center]START"
+msgstr "[center]開始"
+
+#: MainScreen.tscn
+msgid "[center][shake]SHORT"
+msgstr "[center][shake]放空"
+
+#: MainScreen.tscn
+#| msgid "[center]5 TOKENS"
+msgid "[center]-5 TOKENS"
+msgstr "[center]-5 代幣"
+
+#: MainScreen.tscn MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center][color=green]+5%"
+msgstr "[center][color=green]+5%"
+
+#: MainScreen.tscn
+#| msgid "[center]5 TOKENS"
+msgid "[center]+5 TOKENS!"
+msgstr "[center]+5 代幣！"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "SUPERVISOR"
+msgstr "主管"
+
+#: MainScreen.tscn
+msgid "[center]NEXT"
+msgstr "[center]下一步"
+
+#: MainScreen.tscn
+msgid "[center]BOOTING..."
+msgstr "[center]啟動中..."
+
+#: MainScreen.tscn
+msgid ""
+"[center]QUICK RESTART\n"
+"[font_size=20]\n"
+"THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
+msgstr ""
+"[center]快速重啟\n"
+"[font_size=20]\n"
+"這將增加您的生涯失敗次數。"
+
+#: MainScreen.tscn start_screen.tscn
+msgid "CONFIRM"
+msgstr "確認"
+
+#: MainScreen.tscn start_screen.tscn
+msgid "BACK"
+msgstr "返回"
+
+#: MainScreen.tscn
+msgid "[center]GAME OVER"
+msgstr "[center]遊戲結束"
+
+#: MainScreen.tscn
+msgid "[center]MALADY TOOK YOUR LIFE"
+msgstr "[center]疾病奪去了你的生命"
+
+#: MainScreen.tscn
+msgid ""
+"[center]PLAY TIME: 30:29\n"
+"AGE: 23\n"
+"BALANCE: $20,392\n"
+"LEVEL: 5"
+msgstr ""
+"[center]遊戲時間: 30:29\n"
+"年齡: 23\n"
+"餘額: $20,392\n"
+"等級: 5"
+
+#: MainScreen.tscn
+msgid ""
+"[center]CLEAR RATE: 0.0%\n"
+"(O WINS 10 LOSSES)"
+msgstr ""
+"[center]通關率: 0.0%\n"
+"(0 勝 10 敗)"
+
+#: MainScreen.tscn
+msgid "REPLAY"
+msgstr "重玩"
+
+#: MainScreen.tscn
+msgid "MAIN MENU"
+msgstr "主選單"
+
+#: MainScreen.tscn
+msgid "[center]VICTORY"
+msgstr "[center]勝利"
+
+#: MainScreen.tscn
+msgid ""
+"[center]"THE MILLIONAIRE"\n"
+"DEMO 0.2.0"
+msgstr ""
+"[center]"百萬富翁"\n"
+"試玩版 0.2.0"
+
+#: MainScreen.tscn
+msgid ""
+"[center]PLAY TIME: 30:29\n"
+"AGE: 23\n"
+"BALANCE: $20,392\n"
+"LEVEL: 10\n"
+msgstr ""
+"[center]遊戲時間: 30:29\n"
+"年齡: 23\n"
+"餘額: $20,392\n"
+"等級: 10\n"
+
+#: MainScreen.tscn
+msgid "ENDLESS"
+msgstr "無盡模式"
+
+#: MainScreen.tscn
+msgid "DEVELOPER"
+msgstr "開發者"
+
+#: MainScreen.tscn
+msgid ""
+"THANK YOU FOR PLAYING!\n"
+"YOU'VE COMPLETED THE DEMO.\n"
+"\n"
+"PLEASE LEAVE YOUR THOUGHTS IN [color=green]DISCORD[/color] OR "
+"[color=green]STEAMPAGE[/color] TO HELP IMPROVE [color=gold]INSIDER TRADING[/"
+"color].\n"
+"THANK YOU!"
+msgstr ""
+"感謝您的遊玩！\n"
+"您已完成試玩版。\n"
+"\n"
+"請在 [color=green]DISCORD[/color] 或 [color=green]STEAM頁面[/color] 留下您的"
+"想法，以幫助改進 [color=gold]內線交易[/color]。\n"
+"謝謝！"
+
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr "[center][shake]已晉升"
+
+#: MainScreen.tscn
+msgid "[center]RESTARTING IN..."
+msgstr "[center]正在重啟…"
+
+#: MainScreen.tscn
+msgid "[center]3.00"
+msgstr "[center]3.00"
+
+#: MainScreen.tscn
+msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+msgstr "[center][color=firebrick]失敗記錄將新增至您的歷史"
+
+#: MainScreen.gd
+msgid "[right]TOKENS: "
+msgstr "[right]代幣: "
+
+#: MainScreen.gd
+msgid "[right]WEEK: "
+msgstr "[right]週數: "
+
+#: MainScreen.gd
+msgid "[right]DAY: "
+msgstr "[right]天數: "
+
+#: MainScreen.gd
+msgid "SLOTS: "
+msgstr "欄位: "
+
+#: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr "[shake][center]已晉升"
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr "[color=firebrick][shake][center]已解僱"
+
+#: MainScreen.gd
+msgid "AWAITING OPENING BELL..."
+msgstr "等待開盤鐘聲..."
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr "[shake][color=green]恭喜！您已獲得晉升"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr "[shake][color=firebrick]您已被解僱。"
+
+#: MainScreen.gd
+#| msgid "COMBO"
+msgid "COMBO!"
+msgstr "連擊！"
+
+#: MainScreen.gd
+msgid "MONDAY"
+msgstr "星期一"
+
+#: MainScreen.gd
+msgid ""
+" HAS BEEN DELISTED. \n"
+" ALL STOCKS HELD FOR "
+msgstr ""
+" 已下市。\n"
+" 所有持股將以 "
+
+#: MainScreen.gd EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "END OF DEMO"
+msgstr "試玩結束"
+
+#: MainScreen.gd
+msgid "[center]PLAY TIME: "
+msgstr "[center]遊戲時間: "
+
+#: MainScreen.gd
+msgid "DAY: "
+msgstr "天數: "
+
+#: MainScreen.gd
+msgid "BALANCE: "
+msgstr "餘額: "
+
+#: MainScreen.gd
+msgid "TOKENS: "
+msgstr "代幣: "
+
+#: MainScreen.gd
+msgid "[center]WIN RATE: "
+msgstr "[center]勝率: "
+
+#: MainScreen.gd start_screen.gd
+msgid " WINS "
+msgstr " 勝 "
+
+#: MainScreen.gd
+msgid " LOSSES)"
+msgstr " 敗)"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
+msgstr "[shake][color=firebrick][center]已解僱"
+
+#: MainScreen.gd
+msgid "THANK YOU FOR PLAYING!"
+msgstr "感謝您的遊玩！"
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"YOU'VE BEATEN THE DEMO."
+msgstr ""
+"\n"
+"您已通關試玩版。"
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"GAME WILL LAST FOR 8 WEEKS ON THE FULL VERSION."
+msgstr ""
+"\n"
+"完整版遊戲將持續 8 週。"
+
+#: MainScreen.gd
+msgid "TOKENS:"
+msgstr "代幣:"
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"\n"
+"IF YOU'VE ENJOYED INSIDER TRADING, LEAVE YOUR THOUGHTS ON STEAM OR OUR "
+"DISCORD!"
+msgstr ""
+"\n"
+"\n"
+"如果您喜歡《內線交易》，請在 STEAM 或我們的 DISCORD 上留下您的想法！"
+
+#: MainScreen.gd
+msgid "[center]END OF DEMO"
+msgstr "[center]試玩結束"
+
+#: MainScreen.gd
+msgid "AVAILABLE"
+msgstr "可用"
+
+#: MainScreen.gd
+msgid "MARKET OPEN. AWAITING ACTION."
+msgstr "市場開盤。等待行動。"
+
+#: MainScreen.gd
+msgid "GAME CLEAR"
+msgstr "遊戲通關"
+
+#: MainScreen.gd
+msgid "FAILED DAY "
+msgstr "第 天失敗"
+
+#: MainScreen.gd
+msgid "SKIPPING DAY..."
+msgstr "跳過一天..."
+
+#: MainScreen.gd
+#| msgid "SHORT POSITION"
+msgid "ASSETS / SHORT POSITION"
+msgstr "資產 / 空頭部位"
+
+#: MainScreen.gd
+msgid ""
+"[b]HOW SHORT SELLING WORKS:[/b]\n"
+"\n"
+"SHORT SELLING FLIPS AROUND TRADING ORDER.\n"
+"\n"
+"YOU SELL THE SHARES FIRST, AND BUY THEM BACK AFTER THE CARDS TRIGGER.\n"
+"IF THE PRICE FALLS IN BETWEEN, THAT BECOMES YOUR PROFIT."
+msgstr ""
+"[b]放空原理：[/b]\n"
+"\n"
+"放空會顛倒交易的順序。\n"
+"\n"
+"您先賣出股票，在卡牌觸發後再將其買回。\n"
+"如果在此期間價格下跌，即為您的利潤。"
+
+#: MainScreen.gd
+msgid "BOUGHT XXX SHARES!"
+msgstr "購買了 XXX 股！"
+
+#: MainScreen.gd
+msgid "SOLD FOR +XXX% !!!"
+msgstr "以 +XXX% 賣出！！！"
+
+#: MainScreen.gd
+msgid "TRADED FOR +XXX%!!!"
+msgstr "以 +XXX% 交易！！！"
+
+#: MainScreen.gd
+msgid "SOLD FOR XXX% !!!"
+msgstr "以 XXX% 賣出！！！"
+
+#: MainScreen.gd
+msgid "TRADED FOR XXX%!!!"
+msgstr "以 XXX% 交易！！！"
+
+#: MainScreen.gd
+msgid "[right][color=red]QUEUED CARDS: "
+msgstr "[right][color=red]序列卡牌: "
+
+#: MainScreen.gd
+msgid "[right][color=green]QUEUED CARDS: "
+msgstr "[right][color=green]序列卡牌: "
+
+#: MainScreen.gd
+msgid "CORRECTING TO INTRINSIC VALUE..."
+msgstr "校正至內在價值..."
+
+#: MainScreen.gd
+msgid "SHARES"
+msgstr "持股"
+
+#: MainScreen.gd
+msgid "[color=Mediumaquamarine]SHARES[/color]"
+msgstr "[color=Mediumaquamarine]持股[/color]"
+
+#: MainScreen.gd
+msgid "SHARE"
+msgstr "股"
+
+#: MainScreen.gd
+msgid "[color=Mediumaquamarine]SHARE[/color]"
+msgstr "[color=Mediumaquamarine]股[/color]"
+
+#: MainScreen.gd
+msgid "LEVERAGE RATIO"
+msgstr "槓桿比率"
+
+#: MainScreen.gd
+msgid "[color=Darkorange]LEVERAGE RATIO[/color]"
+msgstr "[color=Darkorange]槓桿比率[/color]"
+
+#: MainScreen.gd
+msgid "LEVERAGE"
+msgstr "槓桿"
+
+#: MainScreen.gd
+msgid "[color=Darkorange]LEVERAGE[/color]"
+msgstr "[color=Darkorange]槓桿[/color]"
+
+#: MainScreen.gd
+#| msgid "PRICE"
+msgid "PRICES"
+msgstr "股價"
+
+#: MainScreen.gd
+#| msgid "[color=Royalblue]PRICE[/color]"
+msgid "[color=Royalblue]PRICES[/color]"
+msgstr "[color=Royalblue]股價[/color]"
+
+#: MainScreen.gd
+msgid "PRICE"
+msgstr "股價"
+
+#: MainScreen.gd
+msgid "[color=Royalblue]PRICE[/color]"
+msgstr "[color=Royalblue]股價[/color]"
+
+#: MainScreen.gd
+msgid "QUEUED COMMANDS"
+msgstr "序列指令"
+
+#: MainScreen.gd
+msgid "[color=gold]QUEUED COMMANDS[/color]"
+msgstr "[color=gold]序列指令[/color]"
+
+#: MainScreen.gd
+msgid "COMMANDS"
+msgstr "指令"
+
+#: MainScreen.gd
+msgid "[color=gold]COMMANDS[/color]"
+msgstr "[color=gold]指令[/color]"
+
+Read:
+#: MainScreen.gd
+msgid "COMMAND"
+msgstr "指令"
+
+#: MainScreen.gd
+msgid "[color=gold]COMMAND[/color]"
+msgstr "[color=gold]指令[/color]"
+
+#: MainScreen.gd
+msgid "GOLD"
+msgstr "金幣"
+
+#: MainScreen.gd
+msgid "[color=gold]GOLD[/color]"
+msgstr "[color=gold]金幣[/color]"
+
+#: MainScreen.gd
+msgid "DISCARD PILE"
+msgstr "棄牌堆"
+
+#: MainScreen.gd
+msgid "[color=gold]DISCARD PILE[/color]"
+msgstr "[color=gold]棄牌堆[/color]"
+
+#: MainScreen.gd
+msgid "[color=gold]DISCARDED[/color]"
+msgstr "[color=gold]已棄"
+
+#: MainScreen.gd
+msgid "[color=gold]DISCARD[/color]"
+msgstr "[color=gold]棄牌"
+
+#: MainScreen.gd
+msgid "DECK"
+msgstr "牌組"
+
+#: MainScreen.gd
+msgid "[color=gold]DECK[/color]"
+msgstr "[color=gold]牌組[/color]"
+
+#: MainScreen.gd
+msgid "[color=gold]REMAINING[/color]"
+msgstr "[color=gold]剩餘"
+
+#: MainScreen.gd
+msgid "REROLLING"
+msgstr "重抽中"
+
+#: MainScreen.gd
+msgid "[color=gold]REROLLING[/color]"
+msgstr "[color=gold]重抽中[/color]"
+
+#: MainScreen.gd
+msgid "REROLLED"
+msgstr "已重抽"
+
+#: MainScreen.gd
+msgid "[color=gold]REROLLED[/color]"
+msgstr "[color=gold]已重抽[/color]"
+
+#: MainScreen.gd
+msgid "REROLLS"
+msgstr "重抽"
+
+#: MainScreen.gd
+msgid "[color=gold]REROLLS[/color]"
+msgstr "[color=gold]重抽[/color]"
+
+#: MainScreen.gd
+msgid "REROLL"
+msgstr "重抽"
+
+#: MainScreen.gd
+msgid "[color=gold]REROLL[/color]"
+msgstr "[color=gold]重抽[/color]"
+
+#: MainScreen.gd
+msgid "SHORT SELLING"
+msgstr "賣空"
+
+#: MainScreen.gd
+msgid "[color=gold]SHORT SELLING[/color]"
+msgstr "[color=gold]賣空[/color]"
+
+#: MainScreen.gd
+msgid "SHORT SELLS"
+msgstr "賣空"
+
+#: MainScreen.gd
+msgid "[color=gold]SHORT SELL[/color]"
+msgstr "[color=gold]賣空[/color]"
+
+#: MainScreen.gd
+msgid "SHORT SELL"
+msgstr "賣空"
+
+#: MainScreen.gd
+msgid "STACKS"
+msgstr "疊層"
+
+#: MainScreen.gd
+msgid "[color=gold]STACKS[/color]"
+msgstr "[color=gold]疊層[/color]"
+
+#: MainScreen.gd
+msgid "STACK"
+msgstr "疊層"
+
+#: MainScreen.gd
+msgid "[color=gold]STACK[/color]"
+msgstr "[color=gold]疊層[/color]"
+
+#: MainScreen.gd
+msgid "SHOP"
+msgstr "商店"
+
+#: MainScreen.gd
+msgid "[color=gold]SHOP[/color]"
+msgstr "[color=gold]商店[/color]"
+
+#: MainScreen.gd
+msgid "CONSUMABLES"
+msgstr "消耗品"
+
+#: MainScreen.gd
+msgid "[color=gold]CONSUMABLES[/color]"
+msgstr "[color=gold]消耗品[/color]"
+
+#: MainScreen.gd
+msgid "CONSUMABLE"
+msgstr "消耗品"
+
+#: MainScreen.gd
+msgid "[color=gold]CONSUMABLE[/color]"
+msgstr "[color=gold]消耗品[/color]"
+
+#: MainScreen.gd
+msgid "TOKENS"
+msgstr "代幣"
+
+#: MainScreen.gd
+msgid "[color=gold]TOKENS[/color]"
+msgstr "[color=gold]代幣[/color]"
+
+#: MainScreen.gd
+msgid "TOKEN"
+msgstr "代幣"
+
+#: MainScreen.gd
+msgid "[color=gold]TOKEN[/color]"
+msgstr "[color=gold]代幣[/color]"
+
+#: MainScreen.gd
+msgid "UNCOMMON"
+msgstr "罕見"
+
+#: MainScreen.gd
+msgid "[color=Paleturquoise][b]UNCOMMON[/b][/color]"
+msgstr "[color=Paleturquoise][b]罕見[/b][/color]"
+
+#: MainScreen.gd
+msgid "RARE"
+msgstr "稀有"
+
+#: MainScreen.gd
+msgid "[color=goldenrod][b]RARE[/b][/color]"
+msgstr "[color=goldenrod][b]稀有[/b][/color]"
+
+#: MainScreen.gd
+msgid "BULLS"
+msgstr "公牛"
+
+#: MainScreen.gd
+msgid "[color=Lime]BULLS[/color]"
+msgstr "[color=Lime]公牛[/color]"
+
+#: MainScreen.gd
+msgid "BEARS"
+msgstr "熊"
+
+#: MainScreen.gd
+msgid "[color=firebrick]BEARS[/color]"
+msgstr "[color=firebrick]熊[/color]"
+
+#: MainScreen.gd
+msgid "BIRDS"
+msgstr "鳥類"
+
+#: MainScreen.gd
+msgid "[color=Dodgerblue]BIRDS[/color]"
+msgstr "[color=Dodgerblue]鳥類[/color]"
+
+#: MainScreen.gd
+msgid "DISRUPTIONS"
+msgstr "干擾"
+
+#: MainScreen.gd
+msgid "[color=Indianred]DISRUPTIONS[/color]"
+msgstr "[color=Indianred]干擾[/color]"
+
+#: MainScreen.gd
+msgid "INVESTORS"
+msgstr "投資者"
+
+#: MainScreen.gd
+msgid "[color=Lightsalmon]INVESTORS[/color]"
+msgstr "[color=Lightsalmon]投資者[/color]"
+
+#: MainScreen.gd
+msgid "TRAPS"
+msgstr "陷阱"
+
+#: MainScreen.gd
+msgid "[color=Orchid]TRAPS[/color]"
+msgstr "[color=Orchid]陷阱[/color]"
+
+#: MainScreen.gd
+msgid "MONKEYS"
+msgstr "猴子"
+
+#: MainScreen.gd
+msgid "[color=chocolate]MONKEYS[/color]"
+msgstr "[color=chocolate]猴子[/color]"
+
+#: MainScreen.gd
+msgid "GLITCHES"
+msgstr "故障"
+
+#: MainScreen.gd
+msgid "[color=magenta]GLITCHES[/color]"
+msgstr "[color=magenta]故障[/color]"
+
+#: MainScreen.gd items/ItemDic.gd EndReports/day_end_shop.tscn
+#: MySkills/my_skill_0.tscn
+msgid "BULL"
+msgstr "牛市"
+
+#: MainScreen.gd
+msgid "[color=Lime]BULL[/color]"
+msgstr "[color=Lime]牛市[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "BEAR"
+msgstr "熊市"
+
+#: MainScreen.gd
+msgid "[color=firebrick]BEAR[/color]"
+msgstr "[color=firebrick]熊市[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "BIRD"
+msgstr "鳥類"
+
+#: MainScreen.gd
+msgid "[color=Dodgerblue]BIRD[/color]"
+msgstr "[color=Dodgerblue]鳥類[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "DISRUPTION"
+msgstr "干擾"
+
+#: MainScreen.gd
+msgid "[color=Indianred]DISRUPTION[/color]"
+msgstr "[color=Indianred]干擾[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "INVESTOR"
+msgstr "投資者"
+
+#: MainScreen.gd
+msgid "[color=Lightsalmon]INVESTOR[/color]"
+msgstr "[color=Lightsalmon]投資者[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "JUNK"
+msgstr "垃圾"
+
+#: MainScreen.gd
+#| msgid "[color=Dodgerblue]BIRD[/color]"
+msgid "[color=Cornflowerblue]JUNK[/color]"
+msgstr "[color=Cornflowerblue]垃圾[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "MONKEY"
+msgstr "猴子"
+
+#: MainScreen.gd
+msgid "[color=chocolate]MONKEY[/color]"
+msgstr "[color=chocolate]猴子[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "GLITCH"
+msgstr "故障"
+
+#: MainScreen.gd
+msgid "[color=magenta]GLITCH[/color]"
+msgstr "[color=magenta]故障[/color]"
+
+#: MainScreen.gd
+msgid "INTERN"
+msgstr "實習生"
+
+#: MainScreen.gd
+msgid "[color=gold]INTERN[/color]"
+msgstr "[color=gold]實習生[/color]"
+
+#: MainScreen.gd
+msgid "[color=gold]SUPERVISOR[/color]"
+msgstr "[color=gold]主管[/color]"
+
+#: MainScreen.gd
+msgid "[color=firebrick]TARGET[/color]"
+msgstr "[color=firebrick]目標[/color]"
+
+#: MainScreen.gd
+msgid "[color=green]BALANCE[/color]"
+msgstr "[color=green]餘額[/color]"
+
+#: MainScreen.gd
+msgid "TRADING"
+msgstr "交易"
+
+#: MainScreen.gd
+msgid "[color=gold]TRADING[/color]"
+msgstr "[color=gold]交易[/color]"
+
+#: MainScreen.gd
+msgid "TRADES"
+msgstr "交易"
+
+#: MainScreen.gd
+msgid "[color=gold]TRADES[/color]"
+msgstr "[color=gold]交易[/color]"
+
+#: MainScreen.gd
+msgid "TRADE"
+msgstr "交易"
+
+#: MainScreen.gd
+msgid "[color=gold]TRADE[/color]"
+msgstr "[color=gold]交易[/color]"
+
+#: MainScreen.gd
+msgid "SKIPPING"
+msgstr "跳過"
+
+#: MainScreen.gd
+msgid "[color=gold]SKIPPING[/color]"
+msgstr "[color=gold]跳過[/color]"
+
+#: MainScreen.gd
+msgid "SKIPS"
+msgstr "跳過"
+
+#: MainScreen.gd
+msgid "[color=gold]SKIPS[/color]"
+msgstr "[color=gold]跳過[/color]"
+
+#: MainScreen.gd
+msgid "SKIP"
+msgstr "跳過"
+
+#: MainScreen.gd
+msgid "[color=gold]SKIP[/color]"
+msgstr "[color=gold]跳過[/color]"
+
+#: MainScreen.gd
+msgid "MODIFICATIONS"
+msgstr "修改"
+
+#: MainScreen.gd
+msgid "[color=gold]MODIFICATIONS[/color]"
+msgstr "[color=gold]修改[/color]"
+
+#: MainScreen.gd
+msgid "MODIFICATION"
+msgstr "修改"
+
+#: MainScreen.gd
+msgid "[color=gold]MODIFICATION[/color]"
+msgstr "[color=gold]修改[/color]"
+
+#: MainScreen.gd
+msgid "MODIFIED"
+msgstr "已修正"
+
+#: MainScreen.gd
+msgid "[color=gold]MODIFIED[/color]"
+msgstr "[color=gold]已修正[/color]"
+
+#: MainScreen.gd
+msgid "MODIFYING"
+msgstr "修改中"
+
+#: MainScreen.gd
+msgid "[color=gold]MODIFYING[/color]"
+msgstr "[color=gold]修改中[/color]"
+
+Monitor:
+#: MainScreen.gd
+msgid "MODIFY"
+msgstr "修改"
+
+#: MainScreen.gd
+msgid "[color=gold]MODIFY[/color]"
+msgstr "[color=gold]修改[/color]"
+
+#: MainScreen.gd
+msgid "BOOSTER"
+msgstr "推進器"
+
+#: MainScreen.gd
+#| msgid "[color=gold]INTERN[/color]"
+msgid "[color=gold]BOOSTER[/color]"
+msgstr "[color=gold]推進器[/color]"
+
+#: MainScreen.gd
+msgid "BOOSTED"
+msgstr "已推進"
+
+#: MainScreen.gd
+#| msgid "[color=gold]COMBOS[/color]"
+msgid "[color=gold]BOOSTED[/color]"
+msgstr "[color=gold]已推進[/color]"
+
+#: MainScreen.gd
+msgid "BOOSTS"
+msgstr "推進"
+
+#: MainScreen.gd
+#| msgid "[color=gold]STACKS[/color]"
+msgid "[color=gold]BOOSTS[/color]"
+msgstr "[color=gold]推進[/color]"
+
+#: MainScreen.gd
+msgid "BOOST"
+msgstr "推進"
+
+#: MainScreen.gd
+#| msgid "[color=gold]COMBOS[/color]"
+msgid "[color=gold]BOOST[/color]"
+msgstr "[color=gold]推進[/color]"
+
+#: MainScreen.gd
+msgid "PILLS"
+msgstr "藥丸"
+
+#: MainScreen.gd
+#| msgid "[color=gold]REROLLS[/color]"
+msgid "[color=gold]PILLS[/color]"
+msgstr "[color=gold]藥丸[/color]"
+
+#: MainScreen.gd
+msgid "PILL"
+msgstr "藥丸"
+
+#: MainScreen.gd
+#| msgid "[color=gold]REROLL[/color]"
+msgid "[color=gold]PILL[/color]"
+msgstr "[color=gold]藥丸[/color]"
+
+#: MainScreen.gd
+msgid "COMBOS"
+msgstr "連擊"
+
+#: MainScreen.gd
+msgid "[color=gold]COMBOS[/color]"
+msgstr "[color=gold]連擊[/color]"
+
+#: MainScreen.gd
+msgid "COMBO"
+msgstr "連擊"
+
+#: MainScreen.gd
+msgid "[color=gold]COMBO[/color]"
+msgstr "[color=gold]連擊[/color]"
+
+#: MainScreen.gd
+msgid "TOTAL ASSETS"
+msgstr "總資產"
+
+#: MainScreen.gd
+msgid "[color=gold]TOTAL ASSETS[/color]"
+msgstr "[color=gold]總資產[/color]"
+
+#: MainScreen.gd
+msgid "TOTAL ASSET"
+msgstr "總資產"
+
+#: MainScreen.gd
+msgid "[color=gold]TOTAL ASSET[/color]"
+msgstr "[color=gold]總資產[/color]"
+
+#: MainScreen.gd
+msgid "DELETED"
+msgstr "已刪除"
+
+#: MainScreen.gd
+msgid "[color=firebrick]DELETED[/color]"
+msgstr "[color=firebrick]已刪除[/color]"
+
+#: MainScreen.gd
+msgid "DELETES"
+msgstr "刪除"
+
+#: MainScreen.gd
+msgid "[color=firebrick]DELETES[/color]"
+msgstr "[color=firebrick]刪除[/color]"
+
+#: MainScreen.gd start_screen.tscn
+msgid "DELETE"
+msgstr "刪除"
+
+#: MainScreen.gd
+msgid "[color=firebrick]DELETE[/color]"
+msgstr "[color=firebrick]刪除[/color]"
+
+#: MainScreen.gd
+#| msgid "[color=Paleturquoise][b]UNCOMMON[/b][/color]"
+msgid "[color=aqua][b]UNIQUE[/b][/color]"
+msgstr "[color=aqua][b]獨特[/b][/color]"
+
+#: MainScreen.gd
+#| msgid "[color=Orchid]TRAPS[/color]"
+msgid "[color=Peachpuff]SYSTEMS[/color]"
+msgstr "[color=Peachpuff]系統[/color]"
+
+#: MainScreen.gd
+#| msgid "[color=Lime]BULLS[/color]"
+msgid "[color=Lime]BULLISH[/color]"
+msgstr "[color=Lime]牛市[/color]"
+
+#: MainScreen.gd
+#| msgid "[color=firebrick]BEARS[/color]"
+msgid "[color=firebrick]BEARISH[/color]"
+msgstr "[color=firebrick]熊市[/color]"
+
+Identify:
+#: MainScreen.gd
+#| msgid "[color=Orchid]TRAP[/color]"
+msgid "[color=Peachpuff]SYSTEM[/color]"
+msgstr "[color=Peachpuff]系統[/color]"
+
+#: MainScreen.gd
+msgid "[color=Orchid]TRAP[/color]"
+msgstr "[color=Orchid]陷阱[/color]"
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
+msgstr "[b]連擊所需卡牌數量： "
+
+#: MainScreen.gd
+#| msgid ""
+#| "COMBOS ARE CREATED WHEN FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/"
+#| "color] ARE SET IN A ROW.\n"
+#| "ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
+msgid ""
+"COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]COLOR[/color] ARE SET "
+"IN A ROW.\n"
+"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE, AND +2 TOKENS WILL BE GIVEN AS "
+"A BONUS."
+msgstr ""
+"當相同[color=gold]顏色[/color]的卡牌連成一排時，就會產生連擊。\n"
+"連擊中的所有卡牌將額外觸發一次，並額外獎勵 +2 代幣。"
+
+#: MainScreen.gd
+#| msgid "[color=gold]REROLLING[/color]"
+msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
+msgstr "[color=gold]已解鎖以下內容：[/color]"
+
+#: MainScreen.gd items/ItemDic.gd
+msgid "SYSTEM"
+msgstr "系統"
+
+#: MainScreen.gd
+msgid "10000"
+msgstr "10000"
+
+#: MainScreen.gd
+msgid "[right]$100"
+msgstr "[right]$100"
+
+#: MainScreen.gd
+msgid "0"
+msgstr "0"
+
+#: MainScreen.gd
+msgid "CONTINUE"
+msgstr "繼續"
+
+#: MainScreen.gd
+msgid "MAX"
+msgstr "最大"
+
+#: MainScreen.gd
+msgid "[color=lightblue]SMALL"
+msgstr "[color=lightblue]小型"
+
+#: MainScreen.gd
+msgid "[color=lightyellow]LARGE"
+msgstr "[color=lightyellow]大型"
+
+#: items/ItemDic.gd
+msgid "MISSING"
+msgstr "缺失"
+
+#: items/ItemDic.gd
+msgid "NOTHING"
+msgstr "無"
+
+#: items/ItemDic.gd
+#| msgid "BULL"
+msgid "THE BULL"
+msgstr "公牛"
+
+#: items/ItemDic.gd
+msgid ""
+"BULL CARDS SPECIALIZE IN:\n"
+"LIFTING STOCK PRICES"
+msgstr ""
+"牛市卡牌專精於：\n"
+"提升股價"
+
+#: items/ItemDic.gd
+#| msgid "MOTHER BEAR"
+msgid "THE BEAR"
+msgstr "母熊"
+
+#: items/ItemDic.gd
+msgid ""
+"BEAR CARDS SPECIALIZE IN:\n"
+"\n"
+"LOWERING STOCK PRICES"
+msgstr ""
+"熊市卡牌專精於：\n"
+"\n"
+"降低股價"
+
+#: items/ItemDic.gd
+msgid "HAND"
+msgstr "手"
+
+#: items/ItemDic.gd
+msgid ""
+"SYSTEM CARDS SPECIALIZE IN:\n"
+"\n"
+"+ORDER BASED CARDS\n"
+"+BUFFS"
+msgstr ""
+"系統卡牌專精於：\n"
+"\n"
+"+基於順序的卡牌\n"
+"+增益效果"
+
+#: items/ItemDic.gd
+#| msgid "ENG"
+msgid "EGG"
+msgstr "蛋"
+
+#: items/ItemDic.gd
+msgid ""
+"BIRD CARDS SPECIALIZE IN:\n"
+"\n"
+"+TOKEN MANIPULATION"
+msgstr ""
+"鳥類卡牌專精於：\n"
+"\n"
+"+代幣操控"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "INSIDER"
+msgstr "內線人士"
+
+#: items/ItemDic.gd
+msgid ""
+"INVESTOR CARDS SPECIALIZE IN:\n"
+"\n"
+"+PRICE CONTROL"
+msgstr ""
+"投資者卡牌專精於：\n"
+"\n"
+"+股價控制"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+#| msgid "APES"
+msgid "APE"
+msgstr "猿"
+
+#: items/ItemDic.gd
+msgid ""
+"MONKEY CARDS SPECIALIZE IN:\n"
+"\n"
+"+DECK THICKENING\n"
+"+MONKEY DUPLICATION"
+msgstr ""
+"猴子卡牌專精於：\n"
+"\n"
+"+牌組填充\n"
+"+猴子複製"
+
+#: items/ItemDic.gd
+msgid "FLY"
+msgstr "蒼蠅"
+
+#: items/ItemDic.gd
+msgid ""
+"JUNK CARDS SPECIALIZE IN:\n"
+"\n"
+"+LIMITED-USE CARDS\n"
+"+CARD DELETES"
+msgstr ""
+"垃圾卡牌專精於：\n"
+"\n"
+"+有限次數使用卡牌\n"
+"+卡牌刪除"
+
+#: items/ItemDic.gd
+msgid "VIRUS"
+msgstr "病毒"
+
+#: items/ItemDic.gd
+msgid ""
+"GLITCH CARDS SPECIALIZE IN:\n"
+"\n"
+"+RARE CARDS"
+msgstr ""
+"故障卡牌專精於：\n"
+"\n"
+"+稀有卡牌"
+
+#: items/ItemDic.gd
+msgid "BULL: 0"
+msgstr "牛市: 0"
+
+#: items/ItemDic.gd
+msgid "BULL: I"
+msgstr "牛市: I"
+
+#: items/ItemDic.gd
+msgid "BULL: II"
+msgstr "牛市: II"
+
+#: items/ItemDic.gd
+msgid "BULL: III"
+msgstr "牛市: III"
+
+#: items/ItemDic.gd
+msgid "BULL: IV"
+msgstr "牛市: IV"
+
+#: items/ItemDic.gd
+msgid "BULL: V"
+msgstr "牛市: V"
+
+#: items/ItemDic.gd
+msgid "BULL: VI"
+msgstr "牛市: VI"
+
+#: items/ItemDic.gd
+msgid "BULL: VII"
+msgstr "牛市: VII"
+
+#: items/ItemDic.gd
+msgid "BULL: VIII"
+msgstr "牛市: VIII"
+
+#: items/ItemDic.gd
+msgid "BULL: IX"
+msgstr "牛市: IX"
+
+#: items/ItemDic.gd
+#| msgid "BULL: IX"
+msgid "BULL: X"
+msgstr "牛市: X"
+
+#: items/ItemDic.gd
+msgid "BULLTRAP"
+msgstr "牛市陷阱"
+
+#: items/ItemDic.gd
+msgid "CALF"
+msgstr "牛犢"
+
+#: items/ItemDic.gd
+#| msgid "BULLTRAP"
+msgid "BULL STATUE"
+msgstr "公牛雕像"
+
+#: items/ItemDic.gd
+msgid "BEAR: 0"
+msgstr "熊市: 0"
+
+#: items/ItemDic.gd
+msgid "BEAR: I"
+msgstr "熊市: I"
+
+#: items/ItemDic.gd
+msgid "BEAR: II"
+msgstr "熊市: II"
+
+#: items/ItemDic.gd
+msgid "BEAR: III"
+msgstr "熊市: III"
+
+#: items/ItemDic.gd
+msgid "BEAR: IV"
+msgstr "熊市: IV"
+
+#: items/ItemDic.gd
+msgid "BEAR: V"
+msgstr "熊市: V"
+
+#: items/ItemDic.gd
+msgid "BEAR: VI"
+msgstr "熊市: VI"
+
+#: items/ItemDic.gd
+msgid "BEAR: VII"
+msgstr "熊市: VII"
+
+#: items/ItemDic.gd
+msgid "BEAR: VIII"
+msgstr "熊市: VIII"
+
+#: items/ItemDic.gd
+msgid "BEAR: IX"
+msgstr "熊市: IX"
+
+#: items/ItemDic.gd
+#| msgid "BEAR: IX"
+msgid "BEAR: X"
+msgstr "熊市: X"
+
+#: items/ItemDic.gd
+msgid "BEARTRAP"
+msgstr "熊市陷阱"
+
+#: items/ItemDic.gd
+msgid "CUB"
+msgstr "熊崽"
+
+#: items/ItemDic.gd
+#| msgid "BEARTRAP"
+msgid "BEAR STATUE"
+msgstr "熊雕像"
+
+#: items/ItemDic.gd
+msgid "REPEATER"
+msgstr "複誦者"
+
+#: items/ItemDic.gd
+msgid "20: ADAPTIVE"
+msgstr "20: 適應性"
+
+#: items/ItemDic.gd
+msgid "NULL"
+msgstr "無效"
+
+#: items/ItemDic.gd
+msgid "EARLY BIRD"
+msgstr "早鳥"
+
+#: items/ItemDic.gd
+msgid "DOVE"
+msgstr "鴿子"
+
+#: items/ItemDic.gd
+msgid "THE EXPERT"
+msgstr "專家"
+
+#: items/ItemDic.gd
+msgid "DEMAND SHOCK"
+msgstr "需求衝擊"
+
+#: items/ItemDic.gd
+msgid "THE WHALE"
+msgstr "巨鯨"
+
+#: items/ItemDic.gd
+msgid "THE FLOCK"
+msgstr "鳥群"
+
+#: items/ItemDic.gd
+msgid "TRAP"
+msgstr "陷阱"
+
+#: items/ItemDic.gd
+msgid "COWBOY"
+msgstr "牛仔"
+
+#: items/ItemDic.gd
+msgid "CHAMP"
+msgstr "昌普"
+
+#: items/ItemDic.gd
+msgid "OPTIMIST"
+msgstr "樂觀主義者"
+
+#: items/ItemDic.gd
+msgid "Q/E"
+msgstr "量化寬鬆"
+
+#: items/ItemDic.gd
+msgid "BIRDMAN"
+msgstr "鳥人"
+
+#: items/ItemDic.gd
+msgid "THE TRIBE"
+msgstr "部落"
+
+#: items/ItemDic.gd
+msgid "THE MINOTAUR"
+msgstr "牛頭怪"
+
+#: items/ItemDic.gd
+msgid "PHISHING"
+msgstr "網路釣魚"
+
+#: items/ItemDic.gd
+msgid "GHOST TRADES"
+msgstr "幽靈交易"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "NONE"
+msgstr "無"
+
+#: items/ItemDic.gd
+msgid "PANIC BUY"
+msgstr "恐慌性購買"
+
+#: items/ItemDic.gd
+msgid "THE ORACLE"
+msgstr "神諭"
+
+#: items/ItemDic.gd
+msgid "OVERCHARGE"
+msgstr "超載"
+
+#: items/ItemDic.gd
+msgid "WHITE SWAN"
+msgstr "白天鵝"
+
+#: items/ItemDic.gd
+#| msgid "THE MINOTAUR"
+msgid "THE INSIDER"
+msgstr "內線人士"
+
+#: items/ItemDic.gd
+#| msgid "THE TRIBE"
+msgid "THE GREEDY"
+msgstr "貪婪者"
+
+#: items/ItemDic.gd
+msgid "THE OPPORTUNIST"
+msgstr "機會主義者"
+
+#: items/ItemDic.gd
+msgid "SURFER"
+msgstr "衝浪者"
+
+#: items/ItemDic.gd
+msgid "BUY LIMIT ORDER"
+msgstr "限價買單"
+
+#: items/ItemDic.gd
+msgid "OPENING TRADE"
+msgstr "開盤交易"
+
+#: items/ItemDic.gd
+#| msgid "LEVERAGE"
+msgid "1.1X LEVERAGE"
+msgstr "1.1倍槓桿"
+
+#: items/ItemDic.gd
+msgid "HIGH FREQUENCY"
+msgstr "高頻交易"
+
+#: items/ItemDic.gd
+#| msgid "LEVERAGE"
+msgid "2X LEVERAGE"
+msgstr "2倍槓桿"
+
+#: items/ItemDic.gd
+#| msgid "THE WHALE"
+msgid "THE APE"
+msgstr "猿"
+
+#: items/ItemDic.gd
+msgid "MATING SEASON"
+msgstr "繁殖季節"
+
+#: items/ItemDic.gd
+msgid "HOST"
+msgstr "宿主"
+
+#: items/ItemDic.gd
+#| msgid "THE TRIBE"
+msgid "TRIBE"
+msgstr "部落"
+
+#: items/ItemDic.gd
+#| msgid "DISRUPTION"
+msgid "DEVOLUTION"
+msgstr "退化"
+
+#: items/ItemDic.gd
+#| msgid "CROWLIKE"
+msgid "CROW"
+msgstr "烏鴉"
+
+#: items/ItemDic.gd
+msgid "PELICAN"
+msgstr "鵜鶘"
+
+#: items/ItemDic.gd
+msgid "DINOSAUR"
+msgstr "恐龍"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid "RECYCLER"
+msgstr "回收者"
+
+#: items/ItemDic.gd
+#| msgid "NEW GAME"
+msgid "NEW MEDIA"
+msgstr "新媒體"
+
+#: items/ItemDic.gd
+msgid "LOTTERY TICKET"
+msgstr "樂透彩票"
+
+#: items/ItemDic.gd
+msgid "FUEL"
+msgstr "燃料"
+
+#: items/ItemDic.gd
+msgid "BUBBLES"
+msgstr "泡沫"
+
+#: items/ItemDic.gd
+msgid "LEVEL UP"
+msgstr "升級"
+
+#: items/ItemDic.gd
+msgid "INVISIBLE HAND"
+msgstr "看不見的手"
+
+#: items/ItemDic.gd
+msgid "SLEEPING OWL"
+msgstr "沉睡的貓頭鷹"
+
+#: items/ItemDic.gd
+msgid "HAWK"
+msgstr "老鷹"
+
+#: items/ItemDic.gd
+msgid "SUPPLY SHOCK"
+msgstr "供給衝擊"
+
+#: items/ItemDic.gd
+msgid "BAGHOLDER"
+msgstr "套牢者"
+
+#: items/ItemDic.gd
+msgid "INFLATION"
+msgstr "通貨膨脹"
+
+#: items/ItemDic.gd
+msgid "NEW NORMAL"
+msgstr "新常態"
+
+#: items/ItemDic.gd
+msgid "APES"
+msgstr "猿類"
+
+#: items/ItemDic.gd start_screen.tscn
+msgid "RESET"
+msgstr "重置"
+
+#: items/ItemDic.gd
+msgid "CHIMP"
+msgstr "沉普"
+
+#: items/ItemDic.gd
+msgid "PESSIMIST"
+msgstr "悲觀主義者"
+
+#: items/ItemDic.gd
+msgid "Q/T"
+msgstr "量化緊縮"
+
+#: items/ItemDic.gd
+msgid "TRADE GURU"
+msgstr "交易大師"
+
+#: items/ItemDic.gd
+msgid "MOTHER BEAR"
+msgstr "母熊"
+
+#: items/ItemDic.gd
+msgid "MONKEY BUSINESS"
+msgstr "猴市交易"
+
+#: items/ItemDic.gd
+msgid "SPAM CALLS"
+msgstr "垃圾電話"
+
+#: items/ItemDic.gd
+msgid "CHAOS"
+msgstr "混亂"
+
+#: items/ItemDic.gd
+msgid "ALL"
+msgstr "所有"
+
+#: items/ItemDic.gd
+msgid "PANIC SELL"
+msgstr "恐慌性賣出"
+
+#: items/ItemDic.gd
+msgid "THE MIRROR"
+msgstr "鏡子"
+
+#: items/ItemDic.gd
+msgid "BLACK SWAN"
+msgstr "黑天鵝"
+
+#: items/ItemDic.gd
+#| msgid "THE TRIBE"
+msgid "THE OUTSIDER"
+msgstr "局外人"
+
+#: items/ItemDic.gd
+#| msgid "THE FLOCK"
+msgid "THE FEARFUL"
+msgstr "恐懼者"
+
+Do:
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid "BOTTOM FISHER"
+msgstr "抄底者"
+
+#: items/ItemDic.gd
+#| msgid "THE ORACLE"
+msgid "THE POLICE"
+msgstr "警察"
+
+#: items/ItemDic.gd
+#| msgid "THE TRIBE"
+msgid "THE REBEL"
+msgstr "反叛者"
+
+#: items/ItemDic.gd
+msgid "SELL LIMIT ORDER"
+msgstr "限價賣單"
+
+#: items/ItemDic.gd
+#| msgid "GHOST TRADES"
+msgid "CLOSING TRADE"
+msgstr "收盤交易"
+
+#: items/ItemDic.gd
+msgid "NOISE"
+msgstr "噪音"
+
+#: items/ItemDic.gd
+#| msgid "MANIPULATION"
+msgid "REVALUATION"
+msgstr "重估"
+
+#: items/ItemDic.gd
+msgid "SCALE IN"
+msgstr "分批買入"
+
+#: items/ItemDic.gd
+#| msgid "BUY"
+msgid "BUG"
+msgstr "錯誤"
+
+#: items/ItemDic.gd
+#| msgid "INFLATION"
+msgid "FLATTENING"
+msgstr "平坦化"
+
+#: items/ItemDic.gd
+#| msgid "MONKEYS"
+msgid "MONKEY'S PAW"
+msgstr "猴爪"
+
+#: items/ItemDic.gd
+msgid "RAVEN"
+msgstr "渡鴉"
+
+#: items/ItemDic.gd
+msgid "GOOSE"
+msgstr "鵝"
+
+#: items/ItemDic.gd
+msgid "OLD MEDIA"
+msgstr "舊媒體"
+
+#: items/ItemDic.gd
+msgid "COUNTERFEIT BILL"
+msgstr "偽鈔"
+
+#: items/ItemDic.gd
+msgid "BANANA PEEL"
+msgstr "香蕉皮"
+
+#: items/ItemDic.gd
+msgid "FLIES"
+msgstr "蒼蠅（複數）"
+
+#: items/ItemDic.gd
+msgid "LOOTBOX"
+msgstr "戰利品箱"
+
+#: items/ItemDic.gd
+msgid "TAXIDERMIED BIRD"
+msgstr "鳥類標本"
+
+#: items/ItemDic.gd
+#| msgid "THE MIRROR"
+msgid "MIRROR"
+msgstr "鏡子"
+
+#: items/ItemDic.gd
+msgid "NEGATE"
+msgstr "否定"
+
+#: items/ItemDic.gd
+#| msgid "THE ORACLE"
+msgid "THE CONTROLLER"
+msgstr "控制者"
+
+#: items/ItemDic.gd
+msgid "LONER"
+msgstr "獨行者"
+
+#: items/ItemDic.gd
+msgid "DUMMY DATA"
+msgstr "虛擬數據"
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"THIS CARD WILL BE DELETED UPON TRIGGERING."
+msgstr ""
+"無任何效果。\n"
+"此卡牌在觸發後將被刪除。"
+
+#: items/ItemDic.gd
+msgid "+0% PRICE"
+msgstr "+0% 股價"
+
+#: items/ItemDic.gd
+msgid ""
+"\n"
+"\n"
+"(TRIGGER COUNT +"
+msgstr ""
+"\n"
+"\n"
+"(觸發次數 +"
+
+#: items/ItemDic.gd
+msgid "+1% PRICE"
+msgstr "+1% 股價"
+
+#: items/ItemDic.gd
+msgid "+2% PRICE"
+msgstr "+2% 股價"
+
+#: items/ItemDic.gd
+msgid "+3% PRICE"
+msgstr "+3% 股價"
+
+#: items/ItemDic.gd
+msgid "+4% PRICE"
+msgstr "+4% 股價"
+
+#: items/ItemDic.gd
+#| msgid "+5% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+5% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"+5% 股價"
+
+#: items/ItemDic.gd
+#| msgid "+6% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+6% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"+6% 股價"
+
+#: items/ItemDic.gd
+#| msgid "+7% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+7% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"+7% 股價"
+
+#: items/ItemDic.gd
+#| msgid "+8% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+8% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"+8% 股價"
+
+#: items/ItemDic.gd
+#| msgid "+9% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+9% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"+9% 股價"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"+10% 股價。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid "IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL."
+msgid "IF ADJACENT TO BULL CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr "如果與牛市卡牌相鄰，則將其刪除，同時也刪除此卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% FOR EVERY BULL CARD QUEUED."
+msgstr ""
+"股價 +xxx%。\n"
+"\n"
+"序列中每有一張牛市卡牌，效果增加 +1%。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
+msgstr ""
+"稀有\n"
+"\n"
+"將相鄰的卡牌轉換為隨機的牛市卡牌。"
+
+#: items/ItemDic.gd
+msgid "-0% PRICE"
+msgstr "-0% 股價"
+
+#: items/ItemDic.gd
+msgid "-1% PRICE"
+msgstr "-1% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-2% PRICE"
+msgid "-2% PRICE."
+msgstr "-2% 股價。"
+
+#: items/ItemDic.gd
+msgid "-3% PRICE"
+msgstr "-3% 股價"
+
+#: items/ItemDic.gd
+msgid "-4% PRICE"
+msgstr "-4% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-5% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"-5% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-6% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-6% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"-6% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-7% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-7% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"-7% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-8% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-8% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"-8% 股價"
+
+#: items/ItemDic.gd
+#| msgid "-9% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-9% PRICE"
+msgstr ""
+"罕見\n"
+"\n"
+"-9% 股價"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"-10% 股價。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid "IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL."
+msgid "IF ADJACENT TO BEAR CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr "如果與熊市卡牌相鄰，則將其刪除，同時也刪除此卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -1% FOR EVERY BEAR CARD QUEUED."
+msgstr ""
+"股價 -xxx%。\n"
+"\n"
+"序列中每有一張熊市卡牌，效果修正 -1%。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
+msgstr ""
+"稀有\n"
+"\n"
+"將相鄰的卡牌轉換為隨機的熊市卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE IF QUEUED IN FIRST SLOT.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"若在序列第一格，股價 +10%。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid "+5% PRICE"
+msgstr "+5% 股價"
+
+#: items/ItemDic.gd
+msgid ""
+"+7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGERS"
+msgstr ""
+"股價 +7%。\n"
+"\n"
+"觸發 3 次後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+0% PRICE.\n"
+"\n"
+"DELETE ALL INVESTORS IN QUEUE.\n"
+"FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY "
+"+1%."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +0%。\n"
+"\n"
+"刪除序列中所有投資者卡牌。\n"
+"每以此方式刪除一張卡牌，此卡牌的效果永久增加 +1%。"
+
+Stop:
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"IF ADJACENT TO A BIRD, DELETE IT.\n"
+"FOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%"
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +xxx%。\n"
+"\n"
+"如果與鳥類卡牌相鄰，則將其刪除。\n"
+"每以此方式刪除5張牌，此效果增加+10%。"
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL."
+msgstr "如果與熊市卡牌相鄰，則將其刪除，同時也刪除此卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DOES NOT AFFECT THE PRICE.\n"
+"\n"
+"IF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)"
+msgstr ""
+"稀有\n"
+"\n"
+"不影響股價。\n"
+"\n"
+"如果與帶有編號的牛市卡牌相鄰，則其效果提升 +1%（最高 9）。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+"80% CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"重複此卡牌左側所有卡牌的效果。\n"
+"觸發後有 80% 的機率被刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"+?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +10% UPON DRAWING."
+msgstr ""
+"股價 +?%。\n"
+"\n"
+"此卡牌的效果在抽取時隨機決定，範圍在 +0% 到 +10% 之間。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE IF PRICE IS UNDER $100.\n"
+"\n"
+"DOES NOTHING OTHERWISE."
+msgstr ""
+"如果股價低於 $100，則股價 +10%。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"+$5 TO PRICE.\n"
+"\n"
+"THIS CARD HAS NO EFFECT IF PRICE IS UNDER $10."
+msgstr ""
+"股價 +$5。\n"
+"\n"
+"如果股價低於 $10，此卡牌無效。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+3% PRICE.\n"
+"\n"
+"IF ADJACENT TO AN INVESTOR OR A BIRD, PRICE +7% INSTEAD."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +3%。\n"
+"\n"
+"如果與投資者或鳥類卡牌相鄰，則改為股價 +7%。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +xxx%。\n"
+"\n"
+"牌組中每有一張猴子卡牌，效果增加 +1%。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DOES NOT AFFECT THE PRICE.\n"
+"\n"
+"TRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS."
+msgstr ""
+"罕見\n"
+"\n"
+"不影響股價。\n"
+"\n"
+"將相鄰的投資者卡牌轉變為牛市[color=green]:V[/color]卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+3% PRICE.\n"
+"\n"
+"GAIN +1 TRIGGER COUNT FOR EACH DISRUPTION CARD QUEUED"
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +3%。\n"
+"\n"
+"序列中每有一張干擾卡牌，獲得 +1 觸發次數。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+7% PRICE. THIS CARD HAS NO TYPE."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +7%。此卡牌沒有類型。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+20% PRICE.\n"
+"\n"
+"HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 +20%。\n"
+"\n"
+"觸發後有 1/2 的機率被刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"IF CURRENT PRICE IS BELOW $50, https://www.google.com/search?q=%2B5%25 PRICE.\n"
+"\n"
+"EFFECT IS PERMENANTLY DOUBLED EVERYTIME THIS CARD IS TRIGGERED."
+msgstr ""
+"稀有\n"
+"\n"
+"如果當前股價低於 $50，則股價 https://www.google.com/search?q=%2B5%25。\n"
+"\n"
+"每次觸發此卡牌，其效果將永久加倍。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 5 TRIGGERS."
+msgstr ""
+"稀有\n"
+"\n"
+"給予右側卡牌 +2 觸發次數。\n"
+"\n"
+"此卡牌在觸發 5 次後刪除。"
+
+#: items/ItemDic.gd
+#| msgid "+0% PRICE"
+msgid ""
+"RARE\n"
+"\n"
+"+10% PRICE."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 +10%。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"DOES NOTHING IF QUEUED IN FIRST SLOT."
+msgstr ""
+"股價 -10%。\n"
+"\n"
+"若在序列第一格，則無任何效果。"
+
+#: items/ItemDic.gd
+msgid "-5% PRICE"
+msgstr "-5% 股價"
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL."
+msgstr "如果與牛市卡牌相鄰，則將其刪除，同時也刪除此卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"-7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)"
+msgstr ""
+"股價 -7%。\n"
+"\n"
+"觸發 3 次後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"PERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -5%。\n"
+"\n"
+"觸發時永久增加找到罕見和稀有卡牌的機率。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n"
+"(MAX -20%)\n"
+"\n"
+"GAIN A TOKEN ON TRIGGER."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -xxx%。\n"
+"\n"
+"每持有一個代幣，效果修正 -0.5%。\n"
+"（最大 -20%）\n"
+"\n"
+"觸發時獲得一個代幣。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"EFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"觸發後效果永久修正 +1%。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-3% PRICE.\n"
+"\n"
+"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -3%。\n"
+"\n"
+"將左側的卡牌轉變為此卡牌的複製品。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"SET PRICE TO $100.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"將股價設定為 $100。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"-?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -10% UPON DRAWING."
+msgstr ""
+"股價 -?%。\n"
+"\n"
+"此卡牌的效果在抽取時隨機決定，範圍在 -0% 到 -10% 之間。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE IF PRICE IS OVER $150.\n"
+"\n"
+"DOES NOTHING OTHERWISE."
+msgstr ""
+"如果股價高於 $150，則股價 -10%。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"-$5 TO PRICE.\n"
+"\n"
+"THIS CARD HAS NO EFFECT IF PRICE IS UNDER $20."
+msgstr ""
+"股價 -$5。\n"
+"\n"
+"如果股價低於 $20，此卡牌無效。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -5%。\n"
+"\n"
+"如果與猴子卡牌相鄰，則將其刪除，並改為使股價修正 +10%。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-15% PRICE.\n"
+"\n"
+"DELETE ADJACENT BEAR CARDS FROM DECK.\n"
+"IF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -15%。\n"
+"\n"
+"從牌組中刪除相鄰的熊市卡牌。\n"
+"如果沒有相鄰的熊市卡牌，則刪除自身。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-7.5% PRICE.\n"
+"\n"
+"ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
+"THEIR EFFECTS."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -7.5%。\n"
+"\n"
+"每次觸發時，佇列中的所有猴子都會獲得臨時的+1.5倍效果增益。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n"
+"\n"
+"OTHERWISE, DO NOTHING."
+msgstr ""
+"罕見\n"
+"\n"
+"如果與投資者卡牌相鄰，則將此卡牌的複製品加入牌組。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-5% PRICE.\n"
+#| "\n"
+#| "THIS CARD HAS ALL TYPES."
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"THIS CARD IS CONSIDERED TO HAVE ALL TYPES."
+msgstr ""
+"股價 -5%。\n"
+"\n"
+"此卡牌被視為擁有所有類型。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-20% PRICE.\n"
+"\n"
+"HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -20%。\n"
+"\n"
+"觸發後有 1/2 的機率被刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"第 5 次觸發時，刪除此卡牌並複製一個隨機專長。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE "
+"IN xxx TRIGGERS)"
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"第 5 次觸發時，刪除此卡牌並複製一個隨機專長。（將在 xxx 次觸發後啟動）"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"AFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT"
+msgstr ""
+"稀有\n"
+"\n"
+"觸發後，永久轉變為左側的卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-30% PRICE.\n"
+"\n"
+"HAS 1 IN 3 CHANCE TO TRANSFORM INTO SWAN BEFORE TRIGGERING.\n"
+"SWAN MODIFIES PRICE BY +10%"
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -30%。\n"
+"\n"
+"觸發前有 1/3 的機率轉變為天鵝。\n"
+"天鵝會使股價修正 +10%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"UNIQUE\n"
+"\n"
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"獨特\n"
+"\n"
+"股價修正 +$10。\n"
+"\n"
+"此卡牌在 3 次觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"股價修正 +$10。\n"
+"\n"
+"此卡牌在 3 次觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid "https://www.google.com/search?q=%2B5%25 PRICE"
+msgid "https://www.google.com/search?q=%2B5%25 PRICE."
+msgstr ""
+"股價 https://www.google.com/search?q=%2B5%25。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF PRICE IS OVER $100, -10% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $100, +10% PRICE."
+msgstr ""
+"如果股價高於 $100，則股價 -10%。\n"
+"\n"
+"如果股價低於 $100，則股價 +10%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+0% PRICE.\n"
+#| "\n"
+#| "DELETE ALL INVESTORS IN QUEUE.\n"
+#| "FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT "
+#| "BY +1%."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
+"EFFECT BY -1%.\n"
+"(MAX: -30%)"
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +10%。\n"
+"\n"
+"觸發後若股價高於 $100，此卡牌的效果永久修正 -1%。\n"
+"（最大：-30%）"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+0% PRICE.\n"
+#| "\n"
+#| "DELETE ALL INVESTORS IN QUEUE.\n"
+#| "FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT "
+#| "BY +1%."
+msgid ""
+"RARE\n"
+"\n"
+"+1% PRICE.\n"
+"\n"
+"DELETE ALL INVESTORS IN QUEUE, AND DOUBLE THIS CARD'S EFFECT FOR EVERY CARD "
+"DELETED THIS WAY."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 +1%。\n"
+"\n"
+"刪除佇列中的所有投資者卡牌，每因此方式刪除一張卡牌，便使此卡牌的效果加倍。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-7.5% PRICE.\n"
+#| "\n"
+#| "ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
+#| "THEIR EFFECTS."
+msgid ""
+"RARE\n"
+"\n"
+"+1% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $10 AFTER TRIGGERING, GIVE ALL QUEUED CARDS A TEMPORARY "
+"+0.5X BOOST TO THEIR EFFECTS."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 +1%。\n"
+"\n"
+"觸發後若股價低於 $10，給予佇列中所有卡牌 +0.5 倍的臨時效果增益。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"BUY MAXIMUM AMOUNT OF SHARES POSSIBLE. IF OWNING NEGATIVE AMOUNT OF SHARES, "
+"BUY THEM BACK INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+"獨特\n"
+"\n"
+"購買可能的最大股數。若持有空頭部位，則改為買回。\n"
+"\n"
+"（此卡牌無法被刪除或轉變）"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "+10% PRICE IF QUEUED IN FIRST SLOT.\n"
+#| "\n"
+#| "OTHERWISE, DOES NOTHING."
+msgid ""
+"IF QUEUED IN FIRST SLOT, PRICE +10%.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"若在序列第一格，則股價 +10%。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"BUY EXTRA SHARES EQUAL TO 10% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+"額外購買持有股數 10% 的股。\n"
+"\n"
+"即使餘額不足，仍會購買。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+3% PRICE.\n"
+#| "\n"
+#| "IF ADJACENT TO AN INVESTOR OR A BIRD, PRICE +7% INSTEAD."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"PRICE +xxx%\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, GIVE +1 TRIGGER COUNT TO THE CARD ON THE RIGHT."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +xxx%\n"
+"\n"
+"如果與系統卡牌相鄰，給予右側卡牌 +1 觸發次數。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"BUY EXTRA SHARES EQUAL TO THE SHARE AMOUNT HELD, EVEN IF BALANCE IS "
+"INSUFFICIENT.\n"
+"\n"
+"THEN, SHUFFLE ALL OTHER CARD'S POSITIONS."
+msgstr ""
+"稀有\n"
+"\n"
+"額外購買等同持有股數的股，即使餘額不足。\n"
+"\n"
+"然後，隨機排列所有其他卡牌的位置。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "-3% PRICE.\n"
+#| "\n"
+#| "TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
+msgid ""
+"UNIQUE\n"
+"\n"
+"-3% PRICE.\n"
+"\n"
+"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
+msgstr ""
+"獨特\n"
+"\n"
+"股價 -3%。\n"
+"\n"
+"將左側的卡牌轉變為此卡牌的複製品。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "+?% PRICE.\n"
+#| "\n"
+#| "THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +10% UPON DRAWING."
+msgid ""
+"+?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO https://www.google.com/search?q=%2B5%25 UPON DRAWING."
+msgstr ""
+"股價 +?%。\n"
+"\n"
+"此卡牌的效果在抽取時隨機決定，範圍在 +0% 到 https://www.google.com/search?q=%2B5%25 之間。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1% PRICE.\n"
+"\n"
+"ADD A COPY OF ADJACENT MONKEY CARDS INTO THE DECK."
+msgstr ""
+"股價 +1%。\n"
+"\n"
+"將相鄰猴子卡牌的複製品加入牌組。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"TRANSFORM ADJACENT NON-MONKEY CARDS INTO RANDOM COMMON OR UNCOMMON MONKEY "
+"CARDS."
+msgstr ""
+"罕見\n"
+"\n"
+"將相鄰的非猴子卡牌轉變為隨機的普通或罕見猴子卡牌。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+xxx% PRICE.\n"
+#| "\n"
+#| "EFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.1% FOR EACH CARD IN WHOLE DECK.\n"
+"\n"
+"DELETE A RANDOM CARD IN QUEUE AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +xxx%。\n"
+"\n"
+"整個牌組中每有一張卡牌，效果增加 +0.1%。\n"
+"\n"
+"觸發後刪除佇列中一張隨機卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
+"CARDS."
+msgstr ""
+"稀有\n"
+"\n"
+"將佇列中所有非猴子卡牌轉變為隨機的普通和罕見猴子卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"GAIN +2 TOKENS."
+msgstr ""
+"股價 +2%。\n"
+"獲得 +2 代幣。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR LESS TOKENS, PRICE +10%. OTHERWISE, DOES NOTHING."
+msgstr ""
+"若持有 10 或更少代幣，則股價 +10%。否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF HOLDING MORE THAN yyy TOKENS, +xxx% PRICE AND LOSE yyy TOKENS.\n"
+"\n"
+"THEN INCREASE THIS CARDS EFFECT BY +2% AND TOKEN COST BY +2."
+msgstr ""
+"罕見\n"
+"\n"
+"若持有超過 yyy 代幣，則股價 +xxx% 並失去 yyy 代幣。\n"
+"\n"
+"然後此卡牌的效果增加 +2% 且代幣成本 +2。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DELETE ADJACENT BIRDS.\n"
+"GAIN +5 TOKENS FOR EACH BIRD DELETED THIS WAY."
+msgstr ""
+"罕見\n"
+"\n"
+"刪除相鄰的鳥類卡牌。\n"
+"每因此方式刪除一隻鳥類，獲得 +5 代幣。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+xxx% PRICE.\n"
+#| "\n"
+#| "EFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.5% FOR EACH TOKEN.\n"
+"\n"
+"LOSE HALF THE TOKENS AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +xxx%。\n"
+"\n"
+"每持有一個代幣，效果增加 +0.5%。\n"
+"\n"
+"觸發後失去一半代幣。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "-7% PRICE.\n"
+#| "\n"
+#| "DELETED FROM DECK AFTER 3 TRIGGER(S)"
+msgid ""
+"+7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"股價 +7%。\n"
+"\n"
+"觸發 3 次後從牌組中刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "+7% PRICE.\n"
+#| "\n"
+#| "DELETED FROM DECK AFTER 3 TRIGGERS"
+msgid ""
+"DOES NOTHING.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"無任何效果。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER 5 TRIGGERS."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+"\n"
+"DELETE THIS CARD AND THE CARD TO THE LEFT AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"給予右側卡牌 +2 觸發次數。\n"
+"\n"
+"觸發後刪除此卡牌及左側的卡牌。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-5% PRICE.\n"
+#| "\n"
+#| "IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"1 IN xxx CHANCE FOR THIS CARD TO DELETE ITSELF AND MODIFY PRICE BY -50% "
+"INSTEAD.\n"
+"\n"
+"CHANCE INCREASES EVERY TRIGGER."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 +10%。\n"
+"\n"
+"有 xxx 分之 1 的機率，此卡牌會自我刪除，並改為使股價修正 -50%。\n"
+"\n"
+"機率每次觸發都會增加。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+#| "80% CHANCE TO BE DELETED AFTER TRIGGERING."
+msgid ""
+"RARE\n"
+"\n"
+"REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"重複此卡牌左側所有卡牌的效果。\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER 5 TRIGGERS."
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM RARE CARDS OF ANY TYPE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"將相鄰的卡牌轉變為隨機的任何類型的稀有卡牌。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER 5 TRIGGERS."
+msgid ""
+"RARE\n"
+"\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"永久給予佇列中一張隨機卡牌 +1 觸發次數。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"UNIQUE\n"
+"\n"
+"MODIFY PRICE BY -$10.\n"
+"THIS CARD CANNOT SET PRICE TO BELOW $1.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"獨特\n"
+"\n"
+"股價修正 -$10。\n"
+"此卡牌無法將股價設定至 $1 以下。\n"
+"\n"
+"此卡牌在 3 次觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"MODIFY PRICE BY -$10.\n"
+"THIS CARD CANNOT SET PRICE TO BELOW $1.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"股價修正 -$10。\n"
+"此卡牌無法將股價設定至 $1 以下。\n"
+"\n"
+"此卡牌在 3 次觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid "-5% PRICE"
+msgid "-5% PRICE."
+msgstr ""
+"股價 -5%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+0% PRICE.\n"
+#| "\n"
+#| "DELETE ALL INVESTORS IN QUEUE.\n"
+#| "FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT "
+#| "BY +1%."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
+"EFFECT BY +1%."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"觸發後若股價低於 $100，此卡牌的效果永久修正 +1%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-15% PRICE.\n"
+#| "\n"
+#| "DELETE ADJACENT BEAR CARDS FROM DECK.\n"
+#| "IF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DELETE ADJACENT INVESTORS. IF THERE ARE NO ADJACENT INVESTORS, THIS CARD IS "
+"DELETED INSTEAD."
+msgstr ""
+"罕見\n"
+"\n"
+"刪除相鄰的投資者卡牌。如果沒有相鄰的投資者卡牌，則改為刪除此卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, RETRIGGER UP TO FIVE TIMES PER DAY."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -5%。\n"
+"\n"
+"觸發後若股價高於 $100，每天最多再次觸發五次。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SELL ALL SHARES.\n"
+"\n"
+"IF HOLDING NO SHARES, SHORT SELL MAX AMOUNT INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+"獨特\n"
+"\n"
+"賣出所有股。\n"
+"\n"
+"若未持有任何股，則改為放空最大數量。\n"
+"\n"
+"（此卡牌無法被刪除或轉變）"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "-10% PRICE IF PRICE IS OVER $150.\n"
+#| "\n"
+#| "DOES NOTHING OTHERWISE."
+msgid ""
+"IF QUEUED IN THE LAST SLOT, PRICE -10%.\n"
+"\n"
+"DOES NOTHING OTHERWISE."
+msgstr ""
+"若在序列最後一格，則股價 -10%。\n"
+"\n"
+"否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"FOR EACH QUEUED CARD TO THE RIGHT OF THIS CARD, EFFECT INCREASES BY -1%."
+msgstr ""
+"股價 -xxx%。\n"
+"\n"
+"佇列中每有一張位於此卡牌右側的卡牌，效果增加 -1%。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF THERE ARE THREE OR MORE CARDS QUEUED TO THE LEFT OF THIS CARD, DELETE A "
+"RANDOM CARD TO THE LEFT."
+msgstr ""
+"罕見\n"
+"\n"
+"如果佇列中此卡牌左側有三張或更多卡牌，則刪除左側一張隨機卡牌。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-10% PRICE.\n"
+#| "\n"
+#| "EFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1% "
+"AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"如果與系統卡牌相鄰，觸發後此卡牌的效果永久修正 +1%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "IF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n"
+#| "\n"
+#| "OTHERWISE, DO NOTHING."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, TRANSFORM THIS CARD INTO A RANDOM GLITCH CARD."
+msgstr ""
+"罕見\n"
+"\n"
+"如果與系統卡牌相鄰，將此卡牌轉變為一張隨機的故障卡牌。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"RARE\n"
+"\n"
+"RESET THE PRICE BACK TO TODAY'S OPENING PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"將股價重設回今日開盤價。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"RARE\n"
+"\n"
+"RESET THE PRICE BACK TO THE DAY'S OPENING PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"將股價重設回當日開盤價。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "-?% PRICE.\n"
+#| "\n"
+#| "THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -10% UPON DRAWING."
+msgid ""
+"-?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -5% UPON DRAWING."
+msgstr ""
+"股價 -?%。\n"
+"\n"
+"此卡牌的效果在抽取時隨機決定，範圍在 -0% 到 -5% 之間。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "-7.5% PRICE.\n"
+#| "\n"
+#| "ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
+#| "THEIR EFFECTS."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"GIVE ALL QUEUED CARDS A TEMPORARY +1.1X BOOST TO THEIR EFFECTS.\n"
+"\n"
+"BOOST INCREASES BY +0.1X FOR EACH MONKEY IN QUEUE."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -10%。\n"
+"\n"
+"給予佇列中所有卡牌 +1.1 倍的臨時效果增益。\n"
+"\n"
+"佇列中每有一隻猴子，增益增加 +0.1 倍。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DELETE ALL MONKEYS IN QUEUE.\n"
+"\n"
+"MODIFY PRICE BY -5% FOR EACH MONKEY DELETED THIS WAY."
+msgstr ""
+"稀有\n"
+"\n"
+"刪除佇列中的所有猴子。\n"
+"\n"
+"每因此方式刪除一隻猴子，股價修正 -5%。"
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"GAIN +2 TOKENS."
+msgstr ""
+"股價 -2%。\n"
+"獲得 +2 代幣。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR MORE TOKENS, -10% PRICE. OTHERWISE, DOES NOTHING."
+msgstr ""
+"若持有 10 或更多代幣，則股價 -10%。否則無任何效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"GAIN +0 TOKEN(S) WHEN THIS CARD IS DELETED IN QUEUE.\n"
+"\n"
+"REWARD INCREASES BY +3 ON TRIGGER."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -5%。\n"
+"\n"
+"當此卡牌在佇列中被刪除時，獲得 +0 代幣。\n"
+"\n"
+"每次觸發，獎勵增加 +3。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"ADD AN EGG TO THE DECK."
+msgstr ""
+"稀有\n"
+"\n"
+"將一顆蛋加入牌組。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"IF HOLDING LESS THAN 10 TOKENS, -30%.\n"
+"\n"
+"OTHERWISE, MODIFY PRICE BY +15% INSTEAD AND TRANSFORM INTO A WHITE SWAN."
+msgstr ""
+"稀有\n"
+"\n"
+"若持有少於 10 代幣，則股價 -30%。\n"
+"\n"
+"否則，改為使股價修正 +15% 並轉變為一隻白天鵝。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS BY +30%.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 2 TRIGGER(S). WHEN THIS CARD IS DELETED IN QUEUE, "
+"SET UNCOMMON AND RARE CARD SPAWN CHANCE TO 0%."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -5%。\n"
+"\n"
+"增加找到罕見和稀有卡牌的機率 +30%。\n"
+"\n"
+"此卡牌在觸發 2 次後刪除。當此卡牌在佇列中被刪除時，將罕見和稀有卡牌的出現機率設定為 0%。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DEACTIVATE ADJACENT CARDS JUST FOR TODAY.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"停用相鄰的卡牌，僅在今天有效。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+xxx% PRICE.\n"
+#| "\n"
+#| "EFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-2% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY -5% FOR EVERY DELETED CARD IN QUEUE."
+msgstr ""
+"罕見\n"
+"\n"
+"股價 -2%。\n"
+"\n"
+"佇列中每有一張被刪除的卡牌，效果增加 -5%。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN TOKENS, PILLS, OR PERKS ON TRIGGER. EFFECT RANDOMLY CHANGES EVERY TIME "
+"THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"觸發時獲得代幣、藥丸或專長。每次抽取此卡牌時，其效果都會隨機改變。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DUPLICATE A PERK.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"複製一個專長。\n"
+"每次抽取此卡牌時，其效果都會隨機改變。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN +10 TOKENS.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"獲得 +10 代幣。\n"
+"每次抽取此卡牌時，其效果都會隨機改變。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN A RANDOM PILL.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"獲得一顆隨機藥丸。\n"
+"每次抽取此卡牌時，其效果都會隨機改變。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DOES NOTHING.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"無任何效果。\n"
+"每次抽取此卡牌時，其效果都會隨機改變。\n"
+"\n"
+"觸發後從牌組中刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-10% PRICE.\n"
+"GAIN +25 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 2 TRIGGER(S).\n"
+"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+msgstr ""
+"稀有\n"
+"\n"
+"股價 -10%。\n"
+"獲得 +25 代幣。\n"
+"\n"
+"觸發 2 次後從牌組中刪除。\n"
+"當此卡牌在佇列中被刪除時，失去所有代幣。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "AFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT"
+msgid ""
+"RARE\n"
+"\n"
+"AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
+msgstr ""
+"稀有\n"
+"\n"
+"觸發後，永久轉變為左側的卡牌。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"RARE\n"
+"REMOVE CURRENT EVENT.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"移除當前事件。\n"
+"\n"
+"此卡牌在觸發後刪除。"
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"+1 TOKEN."
+msgstr ""
+"獨特\n"
+"\n"
+"+1 代幣。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "+$5 TO PRICE.\n"
+#| "\n"
+#| "THIS CARD HAS NO EFFECT IF PRICE IS UNDER $10."
+msgid ""
+"MODIFY PRICE BY -$1.\n"
+"THIS CARD CANNOT SET PRICE UNDER $10."
+msgstr ""
+"股價修正 -$1。\n"
+"此卡牌無法將股價設定低於 $10。"
+
+#: items/ItemDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "SET PRICE TO $100.\n"
+#| "\n"
+#| "THIS CARD IS DELETED AFTER TRIGGERING."
+msgid ""
+"-3% PRICE.\n"
+"IF ADJACENT TO A MONKEY CARD, THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"股價 -3%。\n"
+"如果與猴子卡牌相鄰，此卡牌在觸發後刪除。"
+
+#: start_screen.tscn
+msgid ""
+"[left]> INSIDER\n"
+"[font_size=120]  TRADING"
+msgstr ""
+"[left]> 內線\n"
+"[font_size=120]  交易"
+
+#: start_screen.tscn
+msgid "[PLAY]"
+msgstr "[開始遊戲]"
+
+#: start_screen.tscn
+msgid "[MAJOR UPDATE NOTES!]"
+msgstr "[重大更新說明！]"
+
+#: start_screen.tscn
+msgid "STATS"
+msgstr "統計資料"
+
+#: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr "[遊戲歷史]"
+
+#: start_screen.tscn
+msgid "[CREDITS]"
+msgstr "[製作人員]"
+
+#: start_screen.tscn
+msgid "[EXIT]"
+msgstr "[離開]"
+
+#: start_screen.tscn
+msgid "RETURN TO MENU"
+msgstr "返回主選單"
+
+#: start_screen.tscn
+msgid "SAVE 1"
+msgstr "存檔 1"
+
+#: start_screen.tscn start_screen.gd
+msgid "[right][EMPTY]"
+msgstr "[right][空白]"
+
+#: start_screen.tscn
+msgid "SAVE 2"
+msgstr "存檔 2"
+
+#: start_screen.tscn
+msgid "SAVE 3"
+msgstr "存檔 3"
+
+#: start_screen.tscn
+#| msgid "[center]SELECT NEW PERK"
+msgid "[center]SELECT SAVE"
+msgstr "[center]選擇存檔"
+
+#: start_screen.tscn
+#| msgid "[center]<EMPTY>"
+msgid "[center]SAVE 1 - <EMPTY>"
+msgstr "[center]存檔 1 - <空白>"
+
+#: start_screen.tscn
+msgid "[left]PLAY TIME :"
+msgstr "[left]遊戲時間："
+
+#: start_screen.tscn
+msgid "[right] 30:29"
+msgstr "[right] 30:29"
+
+#: start_screen.tscn
+msgid ""
+"[center]------------\n"
+"------------\n"
+"------------\n"
+msgstr ""
+"[center]------------\n"
+"------------\n"
+"------------\n"
+
+#: start_screen.tscn
+#| msgid ""
+#| "[left]DAY :\n"
+#| "TOKENS :\n"
+#| "DIFFICULTY :\n"
+msgid ""
+"[left]DAY\n"
+"TOKENS\n"
+"DIFFICULTY\n"
+msgstr ""
+"[left]天數\n"
+"代幣\n"
+"難度\n"
+
+#: start_screen.tscn
+msgid ""
+"[right]DISABLED\n"
+"NORMAL"
+msgstr ""
+"[right]停用\n"
+"普通"
+
+#: start_screen.tscn
+#| msgid "[center]DEMO\n"
+msgid "[center]INSIDER\n"
+msgstr "[center]內線\n"
+
+#: start_screen.tscn
+#| msgid "[center]LOCKED"
+msgid "[center]<LOCKED>"
+msgstr "[center]<已鎖定>"
+
+#: start_screen.tscn
+msgid ""
+"[center]BEAT THE GAME WITH MORE THAN\n"
+"$1,000,000 IN BALANCE"
+msgstr ""
+"[center]以超過 $1,000,000 的餘額\n"
+"通關遊戲"
+
+#: start_screen.tscn
+msgid "TUTORIAL:"
+msgstr "教學："
+
+#: start_screen.tscn
+msgid "DIFFICULTY:"
+msgstr "難度："
+
+#: start_screen.tscn start_screen.gd
+msgid "[center]NORMAL"
+msgstr "[center]普通"
+
+#: start_screen.tscn
+msgid "[right]<EMPTY>"
+msgstr "[right]<空白>"
+
+#: start_screen.tscn
+msgid "STARTING DECK:"
+msgstr "起始牌組："
+
+#: start_screen.tscn
+msgid "PLAY TIME:"
+msgstr "遊戲時間："
+
+#: start_screen.tscn
+#| msgid "TUTORIAL:"
+msgid "TUTORIAL"
+msgstr "教學"
+
+#: start_screen.tscn
+msgid "[center]-----------------"
+msgstr "[center]-----------------"
+
+#: start_screen.tscn
+#| msgid "DIFFICULTY:"
+msgid "DIFFICULTY"
+msgstr "難度"
+
+#: start_screen.tscn
+msgid "DECK PREVIEW"
+msgstr "牌組預覽"
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr "卡牌"
+
+#: start_screen.tscn
+#| msgid "[center]8"
+msgid "[center]-------"
+msgstr "[center]-------"
+
+#: start_screen.tscn
+msgid ""
+"SCENARIO: DEMO [color=gray]\n"
+"[font_size=18]*THIS IS A LIMITED DEMO SCENARIO\n"
+"GAME WILL END AFTER TWO YEARS\n"
+"\n"
+"[color=darkgray]STARTING BALANCE: $5,000\n"
+"STARTING STATS: 50\n"
+"STARTING DATE: AGE 20, SEPTEMBER 1ST\n"
+"\n"
+msgstr ""
+"情境：試玩版 [color=gray]\n"
+"[font_size=18]*這是一個有限的試玩情境\n"
+"遊戲將在兩年後結束\n"
+"\n"
+"[color=darkgray]起始餘額：$5,000\n"
+"起始屬性：50\n"
+"起始日期：20歲，9月1日\n"
+"\n"
+
+#: start_screen.tscn
+msgid ""
+"SCENARIO: LOCKED [color=gray]\n"
+"[font_size=18]\n"
+"[color=darkgray]\n"
+"MORE SCENARIOS TO BE UNLOCKED ON FULL RELEASE."
+msgstr ""
+"情境：已鎖定 [color=gray]\n"
+"[font_size=18]\n"
+"[color=darkgray]\n"
+"更多情境將在完整版中解鎖。"
+
+#: start_screen.tscn start_screen.gd
+msgid "NEW GAME"
+msgstr "新遊戲"
+
+#: start_screen.tscn
+msgid "[center]<LIFETIME STATS>"
+msgstr "[center]<生涯統計>"
+
+#: start_screen.tscn
+msgid ""
+"[center]HIGHSCORE(BEST TOTAL VALUE): \n"
+"$292,292,191\n"
+msgstr ""
+"[center]最高分（最佳總價值）：\n"
+"$292,292,191\n"
+
+#: start_screen.tscn
+msgid ""
+"[left]GAMES :\n"
+"WIN RATE :\n"
+"TRADE COUNT :\n"
+"TRADE AMOUNT :\n"
+"BIGGEST PROFIT:\n"
+"HIGHEST RETURN %:\n"
+"HIGHEST TOTAL VALUE:\n"
+"HIGHEST LEVEL:\n"
+"HIGHEST AGE:"
+msgstr ""
+"[left]遊戲次數：\n"
+"勝率：\n"
+"交易次數：\n"
+"交易金額：\n"
+"最大利潤：\n"
+"最高回報率%：\n"
+"最高總價值：\n"
+"最高等級：\n"
+"最高年齡："
+
+#: start_screen.tscn
+msgid ""
+"[right]20\n"
+"25%\n"
+"1,494\n"
+"$130.31M\n"
+"$320.1K\n"
+"+941.4%\n"
+"9.13M\n"
+"19\n"
+"108"
+msgstr ""
+"[right]20\n"
+"25%\n"
+"1,494\n"
+"$130.31M\n"
+"$320.1K\n"
+"+941.4%\n"
+"9.13M\n"
+"19\n"
+"108"
+
+#: start_screen.tscn
+msgid ""
+"[left]TOTAL WIN COUNT:\n"
+"MILLIONAIRE VICTORY:\n"
+"GURU VICTORY:\n"
+"UBERMENSCH VICTORY:\n"
+"ELDER VICTORY:\n"
+"??? VICTORY:\n"
+"??? VICTORY:\n"
+"??? VICTORY:\n"
+"??? VICTORY:"
+msgstr ""
+"[left]總勝利次數：\n"
+"百萬富翁勝利：\n"
+"大師勝利：\n"
+"超人勝利：\n"
+"長者勝利：\n"
+"??? 勝利：\n"
+"??? 勝利：\n"
+"??? 勝利：\n"
+"??? 勝利："
+
+#: start_screen.tscn
+msgid ""
+"[right] 5\n"
+"3\n"
+"1\n"
+"0\n"
+"0\n"
+"0\n"
+"0\n"
+"0\n"
+"0"
+msgstr ""
+"[right] 5\n"
+"3\n"
+"1\n"
+"0\n"
+"0\n"
+"0\n"
+"0\n"
+"0\n"
+"0"
+
+#: start_screen.tscn
+msgid "RESET DATA"
+msgstr "重置資料"
+
+#: start_screen.tscn
+msgid "CLOSE"
+msgstr "關閉"
+
+#: start_screen.tscn
+#| msgid "[center] CONFIRM DELETE SAVE"
+msgid "[left]CONFIRM DELETE SAVE"
+msgstr "[left]確認刪除存檔"
+
+#: start_screen.tscn
+msgid ""
+"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"IN THE FOLLOWING SLOT\n"
+msgstr ""
+"[center] 這將永久刪除\n"
+"以下欄位中的所有已存檔資料\n"
+
+#: start_screen.tscn
+msgid "[center]CREDITS"
+msgstr "[center]製作人員"
+
+#: start_screen.tscn
+msgid "[center]MADE BY NAIIVE GAMES"
+msgstr "[center]由 NAIIVE GAMES 製作"
+
+#: start_screen.tscn
+msgid "[center]DESIGNED AND DEVELOPED BY"
+msgstr "[center]設計與開發"
+
+#: start_screen.tscn
+msgid "[center]NAIIVE"
+msgstr "[center]NAIIVE"
+
+#: start_screen.tscn
+msgid "[center]CONSULTED BY"
+msgstr "[center]顧問"
+
+#: start_screen.tscn
+msgid "[center]PSVM, SEAN BORDENCA"
+msgstr "[center]PSVM, SEAN BORDENCA"
+
+#: start_screen.tscn
+msgid "[left]THEME MUSIC - FUNK MODULATOR BY"
+msgstr "[left]主題音樂 - FUNK MODULATOR 作者"
+
+#: start_screen.tscn
+msgid "[left]ROCCOW"
+msgstr "[left]ROCCOW"
+
+#: start_screen.tscn
+msgid "SOUNDCLOUD"
+msgstr "SOUNDCLOUD"
+
+#: start_screen.tscn
+msgid "[left]FONT - BiosFontII BY"
+msgstr "[left]字體 - BiosFontII 作者"
+
+#: start_screen.tscn
+msgid "[left]Nb PIXEL FONT BUNDLE"
+msgstr "[left]Nb PIXEL FONT BUNDLE"
+
+#: start_screen.tscn
+msgid "ITCH.IO"
+msgstr "ITCH.IO"
+
+#: start_screen.tscn
+msgid "[left]ICONS - CYBERPUNK ICON BACK BY"
+msgstr "[left]圖示 - CYBERPUNK ICON PACK 作者"
+
+#: start_screen.tscn
+msgid "[left]CRAFTPIX.NEXT"
+msgstr "[left]CRAFTPIX.NEXT"
+
+#: start_screen.tscn
+msgid "WEBSITE"
+msgstr "網站"
+
+#: start_screen.tscn
+msgid "[left]SFX - A SELECTION FROM"
+msgstr "[left]音效 - 選自"
+
+#: start_screen.tscn
+msgid "[left]CYMATICS"
+msgstr "[left]CYMATICS"
+
+#: start_screen.tscn
+#| msgid ""
+#| "[right]Version Demo\n"
+#| "\n"
+#| " GAME BY NAIIVE\n"
+#| "INSIDER TRADING\n"
+#| "TO BE RELEASED 2025"
+msgid ""
+"[right]DEMO 0.3.0\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+"TO BE RELEASED"
+msgstr ""
+"[right]DEMO 0.3.0\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+"即將發售"
+
+#: start_screen.tscn
+#| msgid "[center]LOCKED"
+msgid "[center]NEW UNLOCK"
+msgstr "[center]新解鎖"
+
+#: start_screen.tscn
+msgid "[center]NEW CHARACTER "TECHNICIAN" HAS BEEN UNLOCKED!"
+msgstr "[center]新角色「技術員」已解鎖！"
+
+#: start_screen.tscn
+msgid "[center]LANGUAGE"
+msgstr "[center]語言"
+
+#: start_screen.tscn
+msgid "[center]<TRANSLATIONS ARE IN BETA STAGE>"
+msgstr "[center]<翻譯處於測試階段>"
+
+#: start_screen.tscn
+msgid "[center]CHART CUSTOMIZATION"
+msgstr "[center]圖表自訂"
+
+#: start_screen.tscn
+msgid "+POSITIVE CANDLES"
+msgstr "陽線"
+
+#: start_screen.tscn
+msgid " -NEGATIVE CANDLES"
+msgstr "陰線"
+
+#: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr "[center]遊戲歷史"
+
+#: start_screen.tscn
+msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+msgstr "[right]10勝 49敗 (40% 勝率)"
+
+#: start_screen.tscn
+msgid "[center]ALL"
+msgstr "[center]全部"
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr "[center]<空白>"
+
+#: start_screen.tscn
+msgid "IMPORTANT NOTE FOR RETURNING USERS!"
+msgstr "回鍋玩家重要注意事項！"
+
+#: start_screen.tscn
+msgid ""
+"PLEASE BE AWARE OF THE FOLLOWING MAJOR CHANGES TO REDUCE CONFUSION:\n"
+"\n"
+"-DEMO NOW HOLDS 3 CHARACTERS AND 2 DIFFICULTIES\n"
+"\n"
+"-LOTS OF CARDS AND PERKS HAVE ADDED OR REWORKED\n"
+"\n"
+"-COMBOS NOW FORM BASED ON COLORS, AND ALSO GIVE +2 TOKENS.\n"
+"\n"
+"-SHOP HAS BEEN REWORKED. CONSUMABLES HAVE BEEN ADDED."
+msgstr ""
+"請注意以下重大變更以減少混淆：\n"
+"\n"
+"- 試玩版現在包含 3 個角色和 2 種難度\n"
+"\n"
+"- 許多卡牌和專長已被添加或重製\n"
+"\n"
+"- 連鎖現在根據顏色形成，並且會給予 +2 代幣。\n"
+"\n"
+"- 商店已重製。新增了消耗品。"
+
+#: start_screen.gd
+msgid "[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!"
+msgstr "[center]新 xxx1 'xxx2' 已解鎖！"
+
+#: start_screen.gd
+#| msgid "[right]0"
+msgid "[right]"
+msgstr "[right]"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 1"
+msgstr "[center]存檔欄位 1"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]NORMAL"
+msgstr ""
+"\n"
+"[right]普通"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]HARD"
+msgstr ""
+"\n"
+"[right]困難"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]VERY HARD"
+msgstr ""
+"\n"
+"[right]非常困難"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]NIGHTMARE"
+msgstr ""
+"\n"
+"[right]惡夢"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]IMPOSSIBLE"
+msgstr ""
+"\n"
+"[right]不可能"
+
+#: start_screen.gd
+#| msgid "[center]SHARES"
+msgid "[center]SAVE "
+msgstr "[center]存檔 "
+
+#: start_screen.gd
+msgid "LOAD"
+msgstr "讀取"
+
+#: start_screen.gd
+#| msgid "[right]<EMPTY>"
+msgid "<EMPTY>"
+msgstr "<空白>"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 2"
+msgstr "[center]存檔欄位 2"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 3"
+msgstr "[center]存檔欄位 3"
+
+#: start_screen.gd
+#| msgid "[center][color=green]https://www.google.com/search?q=%2B5%25"
+msgid "[center][color=firebrick]LOCKED"
+msgstr "[center][color=firebrick]已鎖定"
+
+#: start_screen.gd
+#| msgid "[center][color=green]https://www.google.com/search?q=%2B5%25"
+msgid "[center][color=firebrick]TBA"
+msgstr "[center][color=firebrick]待公布"
+
+#: start_screen.gd
+msgid "DELETE SAVE "
+msgstr "刪除存檔 "
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO DELETE SAVE? \n"
+"THIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."
+msgstr ""
+"你真的要刪除存檔嗎？\n"
+"這將為你的生涯統計增加一次失敗。"
+
+#: start_screen.gd
+msgid ""
+"ERROR: STEAM IS NOT RUNNING.\n"
+"\n"
+"PLEASE START STEAM AND RESTART THE PROGRAMME.\n"
+"\n"
+"IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+msgstr ""
+"錯誤：STEAM 未在執行中。\n"
+"\n"
+"請啟動 STEAM 並重新啟動程式。\n"
+"\n"
+"如果您認為這是錯誤報告，請透過 DISCORD 回報。"
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr " (勝率: "
+
+#: start_screen.gd
+msgid " LOSSES"
+msgstr "敗"
+
+#: start_screen.gd
+#| msgid ", "
+msgid " "
+msgstr " "
+
+#: start_screen.gd
+msgid ""
+"[right]0\n"
+"0\n"
+"0\n"
+msgstr ""
+"[right]0\n"
+"0\n"
+"0\n"
+
+#: Singletons/SaveNum.gd
+#| msgid "NEW NORMAL"
+msgid "NORMAL"
+msgstr "普通"
+
+#: Singletons/SaveNum.gd
+msgid "HARD"
+msgstr "困難"
+
+#: Singletons/SaveNum.gd
+#| msgid "THE WHALE"
+msgid "THE HAND"
+msgstr "幕後黑手"
+
+#: Singletons/SaveNum.gd
+msgid "BEAT THE DEMO WITH $10,000 OR MORE"
+msgstr "以 $10,000 或更多餘額完成試玩版"
+
+#: Singletons/SaveNum.gd
+msgid "BEAT THE DEMO WITH 30 OR MORE CARDS IN DECK"
+msgstr "以 30 張或更多卡牌的牌組完成試玩版"
+
+#: Singletons/SaveNum.gd
+msgid "TBA"
+msgstr "待公布"
+
+#: Singletons/SaveNum.gd
+msgid "MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES"
+msgstr "更多角色將在未來更新中添加"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+#| msgid "INTEREST(MAX 10):"
+msgid "INTEREST(MAX XXX):"
+msgstr "利息(最高 XXX)："
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "INTEREST (MAX "
+msgstr "利息 (最高 "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OVERACHIEVEMENT BONUS (+"
+msgstr "超額完成獎金 (+"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+#| msgid "[right]+12 TOKENS"
+msgid "[right]+10 TOKENS"
+msgstr "[right]+10 代幣"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OVERACHIEVEMENT BONUS(+0%):"
+msgstr "超額完成獎金(+0%):"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "[right]+0 TOKEN"
+msgstr "[right]+0 代幣"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "WEEKLY BONUS:"
+msgstr "每週獎金："
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid " GOLD"
+msgstr " 金幣"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid " TOKENS"
+msgstr " 代幣"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OUTPERFORMED TARGET (+"
+msgstr "超越目標 (+"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid " TOKEN(S)"
+msgstr " 代幣"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "DAY XXX COMPLETE!"
+msgstr "第 XXX 天完成！"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "INSUFFICIENT BALANCE. LIQUIDATED."
+msgstr "餘額不足。已清算。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "LIQUIDATED ON DAY: "
+msgstr "在第 天清算: "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "FAILURE. TARGET UNMET."
+msgstr "失敗。未達到目標。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "FIRED ON DAY: "
+msgstr "在第 天解僱: "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "DEMO COMPLETE."
+msgstr "試玩版完成。"
+
+#: EndReports/daily_report.tscn
+msgid "CLEAR REWARD:"
+msgstr "通關獎勵："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+5 TOKENS"
+msgstr "[right]+5 代幣"
+
+#: EndReports/daily_report.tscn
+msgid "OUTPERFORMED TARGET (+300%):"
+msgstr "超越目標 (+300%)："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+2 TOKENS"
+msgstr "[right]+2 代幣"
+
+#: EndReports/daily_report.tscn
+msgid "INTEREST (MAX 10):"
+msgstr "利息 (最高 10)："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+12 TOKENS"
+msgstr "[right]+12 代幣"
+
+#: EndReports/daily_report.tscn
+msgid "[center]$1.4k"
+msgstr "[center]$1.4k"
+
+#: EndReports/daily_report.tscn
+msgid "[center]2k"
+msgstr "[center]2k"
+
+#: EndReports/daily_report.tscn
+msgid "[center]$4k"
+msgstr "[center]$4k"
+
+#: EndReports/daily_report.tscn
+msgid "[center]10k"
+msgstr "[center]10k"
+
+#: EndReports/daily_report.tscn
+msgid "[center]$100k"
+msgstr "[center]$100k"
+
+#: EndReports/daily_report.tscn
+msgid "[center]TUE"
+msgstr "[center]星期二"
+
+#: EndReports/daily_report.tscn
+msgid "[center]WED"
+msgstr "[center]星期三"
+
+#: EndReports/daily_report.tscn
+msgid "[center]THU"
+msgstr "[center]星期四"
+
+#: EndReports/daily_report.tscn
+msgid "[center]FRI"
+msgstr "[center]星期五"
+
+#: EndReports/daily_report.tscn
+msgid "DAY 1 COMPLETED!"
+msgstr "第 1 天完成！"
+
+#: EndReports/daily_report.tscn
+msgid "[right]+1 TOKEN"
+msgstr "[right]+1 代幣"
+
+#: EndReports/daily_report.tscn
+msgid "INTEREST(MAX 10):"
+msgstr "利息(最高 10)："
+
+#: EndReports/daily_report.tscn
+msgid "WEEK COMPLETE. COLLECTING BALANCE..."
+msgstr "本週完成。正在結算餘額..."
+
+#: EndReports/daily_report.tscn EndReports/day_end_shop.tscn
+msgid "[center]SHOP"
+msgstr "[center]商店"
+
+#: EndReports/daily_report.tscn
+msgid "REPORT"
+msgstr "報告"
+
+#: EndReports/daily_report.tscn
+msgid "INFLATION HITS THE MARKET..."
+msgstr "通貨膨脹衝擊市場..."
+
+#: EndReports/daily_report.tscn
+msgid "PERK PRICES HAVE INCREASED!"
+msgstr "專長價格上漲了！"
+
+#: EndReports/daily_report.tscn
+msgid "PILL PRICES HAVE INCREASED!"
+msgstr "藥丸價格上漲了！"
+
+#: EndReports/daily_report.tscn
+msgid "WEEKLY TARGET HAS INCREASED!"
+msgstr "每週目標提高了！"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#| msgid "[center]8"
+msgid "[center]"
+msgstr "[center]"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"RARE\n"
+"SHOP\n"
+"("
+msgstr ""
+"稀有\n"
+"商店\n"
+"("
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid " TOKEN)"
+msgstr " 代幣)"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#| msgid "[center]5 TOKENS"
+msgid "[center]xxx TOKENS"
+msgstr "[center]xxx 代幣"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr "[center]選擇 xxx 張負面卡牌"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr "[center]選擇 xxx 張正面卡牌"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#| msgid "AFTERMARKET"
+msgid "PREMARKET"
+msgstr "盤前"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#| msgid "[center]SETTINGS"
+msgid "[center]NEW BEGINNINGS"
+msgstr "[center]新的開始"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#| msgid "[center]CHOOSE YOUR REWARD"
+msgid "[center]CHOOSE YOUR NEW CONNECTIONS"
+msgstr "[center]選擇你的新人脈"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]PERK SELECTED"
+msgstr "[center]已選擇專長"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]RARE UPGRADES IN "
+msgstr "[center]稀有升級將在 "
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid " REROLLS"
+msgstr " 次重抽後出現"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center][color=lightgreen]RARE CARDS HAVE SPAWNED"
+msgstr "[center][color=lightgreen]稀有卡牌已出現"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"[right]ADD TO SHOP:\n"
+" xxx TYPE CARDS"
+msgstr ""
+"[right]新增至商店：\n"
+" xxx 類型卡牌"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "REMOVE xxx TYPE CARDS FROM THE SHOP."
+msgstr "從商店中移除 xxx 類型卡牌。"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "REROLLING IS DISABLED IN TUTORIAL."
+msgstr "教學中無法重抽。"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]NEW WEEKLY EVENT"
+msgstr "[center]新每週事件"
+
+#: EndReports/day_end_shop.tscn EndReports/PoolIcon0.gd
+msgid "xxx TYPE CARDS MAY SPAWN"
+msgstr "xxx 類型卡牌可能出現"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]CHOOSE NEW CARDS"
+msgid "[left]CHOOSE NEW CARDS"
+msgstr "[left]選擇新卡牌"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PERKS CANNOT BE REROLLED\n"
+msgstr "[center]專長無法重抽\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL TYPE CARDS MAY SPAWN"
+msgstr "牛市類型卡牌可能出現"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE ONE NEGATIVE CARD"
+msgstr "[center]選擇一張負面卡牌"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE ONE POSITIVE CARD"
+msgstr "[center]選擇一張正面卡牌"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE NEW UPGRADE"
+msgstr "[center]選擇新升級"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]RARE CARDS HAVE SPAWNED"
+msgstr "[center]稀有卡牌已出現"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]SELECT NEW PERK"
+msgstr "[center]選擇新專長"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]MARKET IS SHIFTING..."
+msgstr "[center]市場正在轉變..."
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[center]CONFIRM\n"
+"CHOICE"
+msgstr ""
+"[center]確認\n"
+"選擇"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ADVISOR"
+msgstr "[center]顧問"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PILLS"
+msgstr "[center]藥丸"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]NAME\n"
+msgstr "[center]名稱\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]DESC\n"
+msgstr "[center]描述\n"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[left][color=white][b]BUY"
+msgstr "[left][color=white][b]購買"
+
+#: EndReports/day_end_shop.tscn
+msgid "EACH CONSUMED TICK INCREASES THE PRICE BY https://www.google.com/search?q=%2B5%25"
+msgstr "每消耗一個時間點，股價增加 https://www.google.com/search?q=%2B5%25"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[color=red]TICK ⧖"
+msgstr "[color=red]時間點 ⧖"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "3 TICKS x color=green"
+msgstr "3 時間點 x color=green"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]TYPE\n"
+msgstr "[center]類型\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]5 TOKENS"
+msgstr "[center]5 代幣"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]4 TOKENS"
+msgstr "[center]4 代幣"
+
+#: EndReports/day_end_shop.tscn
+msgid "+49%"
+msgstr "+49%"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "UPGRADES\n"
+msgstr "升級\n"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "UPGRADE X+1"
+msgstr "升級 X+1"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[left][color=white][b]PANIC"
+msgstr "[left][color=white][b]恐慌"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid ""
+"MULTIPLY PRICE CHANGE BY 2. \n"
+"\n"
+"ADD A SINGLEUSE PANIC CARD TO DECK."
+msgstr ""
+"股價變動乘以 2。\n"
+"\n"
+"將一張一次性使用的恐慌卡牌加入牌組。"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]DESC"
+msgstr "[center]描述"
+
+#: EndReports/day_end_shop.tscn
+msgid "updfsdf"
+msgstr "updfsdf"
+
+#: EndReports/day_end_shop.tscn
+msgid "EACH CONS"
+msgstr "每次消耗"
+
+#: EndReports/day_end_shop.tscn
+msgid "[right][color=purple]PANIC +1"
+msgstr "[right][color=purple]恐慌 +1"
+
+Returns/day_end_shop.tscn
+msgid "[right][color=skyblue]NEGATIVE"
+msgstr "[right][color=skyblue]負面"
+
+#: EndReports/day_end_shop.tscn
+msgid "[right][color=orange]PANIC +1"
+msgstr "[right][color=orange]恐慌 +1"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+msgid "NAME\n"
+msgstr "名稱\n"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+msgid "DESC\n"
+msgstr "描述\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white][b]CRISIS"
+msgstr "[left][color=white][b]危機"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"+5 [color=gold]TICKS⧗[/color]\n"
+"\n"
+"DELETE [color=gold]FIRST CARD[/color] PLAYED EVERY DAY."
+msgstr ""
+"+5 [color=gold]時間點⧗[/color]\n"
+"\n"
+"每天刪除打出的[color=gold]第一張卡牌[/color]。"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE YOUR REWARD"
+msgstr "[center]選擇你的獎勵"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ENTER SHOP"
+msgstr "[center]進入商店"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ADD NEW CARDS (+5 TOKENS)"
+msgstr "[center]新增卡牌 (+5 代幣)"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr "[center]確認"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"rare\n"
+"shop\n"
+"(5 gold)"
+msgstr ""
+"稀有\n"
+"商店\n"
+"(5 金幣)"
+
+#: EndReports/day_end_shop.tscn
+msgid "AFTERMARKET"
+msgstr "盤後交易"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]WELCOME TO THE SHOP!"
+msgstr "[center]歡迎來到商店！"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]UPGRADE / DELETE A CARD"
+msgstr "[center]升級 / 刪除卡牌"
+
+#: EndReports/day_end_shop.tscn
+msgid "+1 TRIGGER COUNT"
+msgstr "+1 觸發次數"
+
+#: EndReports/day_end_shop.tscn
+msgid "DELETE CARD"
+msgstr "刪除卡牌"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]5 TOKENS"
+msgid "[center]50 TOKENS"
+msgstr "[center]50 代幣"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white][b]CAFFEINE"
+msgstr "[left][color=white][b]咖啡因"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "+1 [color=gold]TICK⧗[/color]"
+msgid "+1 [color=gold]TICK[/color]"
+msgstr "+1 [color=gold]時間點[/color]"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]CONSULTED BY"
+msgid "[center]BUY CONSUMABLES"
+msgstr "[center]購買消耗品"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]30 TOKENS"
+msgstr "[center]30 代幣"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left]FIND A NEW PERK"
+msgstr "[left]尋找新專長"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]RARE UPGRADES IN "
+msgid "[center]BUY PERMANENT UPGRADES"
+msgstr "[center]購買永久升級"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]DESC"
+msgid "[center]PERKS"
+msgstr "[center]專長"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "TRAIT"
+msgstr "特性"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "[left][color=white][b]RISK TAKER"
+msgstr "[left][color=white][b]風險承擔者"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid ""
+"[color=darkgoldenrod]NONE[/color]\n"
+"EARNED IN 3 DAY(S)"
+msgstr ""
+"[color=darkgoldenrod]無[/color]\n"
+"3 天後獲得"
+
+#: EndReports/day_end_shop.tscn
+msgid "X2 LEVERAGE ON SELL."
+msgstr "賣出時 2 倍槓桿。"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]+10 TOKENS"
+msgid "[center]10 TOKENS"
+msgstr "[center]10 代幣"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right][shake]SPECIAL EVENT: RECESSION[/shake][font_size=20]\n"
+"\n"
+"(RECESSION'S SPAWN CHANCE SCALES WITH LAST WEEKS PRICE CHANGE)"
+msgstr ""
+"[right][shake]特殊事件：經濟衰退[/shake][font_size=20]\n"
+"\n"
+"(經濟衰退的出現機率與上週的價格變化相關)"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]EVENT WILL BE ACTIVE FOR 5 DAYS\n"
+"(UNTIL NEXT EVENT)\n"
+msgstr ""
+"[right]事件將持續 5 天\n"
+"（直到下一個事件）\n"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]+0 TOKEN"
+msgid "[center]50 TOKEN"
+msgstr "[center]50 代幣"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]5 TOKENS"
+msgid "[center]NEW CONNECTIONS"
+msgstr "[center]新的人脈"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[right]TOKENS: "
+msgid "[right]THE BULL"
+msgstr "[right]多頭"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]ADD:\n"
+"BULL TYPE CARDS"
+msgstr ""
+"[right]新增:\n"
+"牛市類型卡牌"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white]BULL CARDS MAY APPEAR IF YOU SELECT THIS OPTION"
+msgstr "[left][color=white]如果你選擇此選項，牛市卡牌可能會出現"
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL CARDS MAY APPEAR IN CARD SELECTION IF YOU SELECT THIS SPONSOR"
+msgstr "如果你選擇此金主，牛市卡牌可能會在選卡時出現"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]SPECIALIZES IN:\n"
+"THIN DECKS"
+msgstr ""
+"[right]專精於:\n"
+"精簡牌組"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]ADD NEW CARDS (+5 TOKENS)"
+msgid "[center]ADD NEW CARD TYPES TO YOUR POOL"
+msgstr "[center]新增卡牌類型至你的牌池"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]NEXT"
+msgid "[center]ACCEPT"
+msgstr "[center]接受"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]DESC"
+msgid "[center]DISCARD"
+msgstr "[center]棄牌"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]YOUR NEW FRIEND OFFERS YOU A GIFT\n"
+"(EMPTY PILL SLOT IS NEEDED TO ACCEPT)"
+msgstr ""
+"[right]你的新朋友送了你一份禮物\n"
+"(需要有空的藥丸欄位才能接受)"
+
+#: EndReports/day_end_shop.tscn
+msgid "ACCEPT"
+msgstr "接受"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]ACTION TYPE"
+msgid "[center]CONNECTION LOST"
+msgstr "[center]失去聯繫"
+
+#: EndReports/day_end_shop.tscn
+msgid "REMOVE BULL TYPE CARDS FROM THE SHOP."
+msgstr "從商店中移除牛市類型卡牌。"
+
+#: EndReports/day_end_shop.tscn
+#| msgid "[center]CHOOSE YOUR REWARD"
+msgid "[center]OPTIMIZE YOUR RELATIONS"
+msgstr "[center]優化你的人脈關係"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PUMP OR DUMP"
+msgstr "[center]拉高倒貨"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]EVENT WILL BE ACTIVE FOR 5 DAYS \n"
+"(UNTIL NEXT EVENT)\n"
+msgstr ""
+"[right]事件將持續 5 天\n"
+"（直到下一個事件）\n"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]BASE: +20%\n"
+"WEEK 3: +10%\n"
+"WEEKLY PRICE CHANGE(+180%): +18%\n"
+msgstr ""
+"[right]基礎: +20%\n"
+"第 3 週: +10%\n"
+"每週價格變動(+180%): +18%\n"
+
+#: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center]8"
+msgstr "[center]8"
+
+#: MySkills/my_passive_0.tscn
+msgid "FIRE"
+msgstr "開火"
+
+#: MySkills/my_passive_0.tscn
+#| msgid "[right]0"
+msgid "[right]60"
+msgstr "[right]60"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid " TOKEN"
+msgstr " 代幣"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "REPLACE"
+msgstr "替換"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid ", "
+msgstr "，"
+
+#: MySkills/my_skill_0.tscn
+msgid "ACTIVATE"
+msgstr "啟動"
+
+#: MySkills/my_skill_0.tscn
+msgid "INFO"
+msgstr "資訊"
+
+#: MySkills/my_skill_0.tscn
+msgid "[right]0"
+msgstr "[right]0"
+
+#: MySkills/my_skill_0.tscn
+msgid "STOCK PRICE +10 "
+msgstr "股價 +10 "
+
+#: MySkills/my_skill_0.tscn
+msgid "[center]ACTION TYPE"
+msgstr "[center]行動類型"
+
+#: MySkills/my_skill_0.tscn
+msgid "6 TOKENS"
+msgstr "6 代幣"
+
+#: MySkills/my_skill_0.tscn
+msgid "[center]COST"
+msgstr "[center]成本"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, GAME WILL BE DISPLAYED IN FULLSCREEN MODE."
+msgstr "啟用後，遊戲將以全螢幕模式顯示。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, SCREEN WILL SHIFT BASED ON THE CURSOR MOVEMENT.\n"
+"\n"
+"DISABLING IS RECOMMENDED ON SMALLER DISPLAYS."
+msgstr ""
+"啟用後，螢幕會根據游標移動而平移。\n"
+"\n"
+"建議在較小的顯示器上禁用。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, NOISE EFFECT WILL OVERLAY THE SCREEN."
+msgstr "啟用後，雜訊效果將覆蓋在螢幕上。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, GRILLE EFFECT WILL OVERLAY THE SCREEN.\n"
+"\n"
+"DISABLING IS RECOMMENDED ON SMALLER DISPLAYS."
+msgstr ""
+"啟用後，掃描線效果將覆蓋在螢幕上。\n"
+"\n"
+"建議在較小的顯示器上禁用。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, GLOW EFFECT WILL OVERLAY THE SCREEN."
+msgstr "啟用後，光暈效果將覆蓋在螢幕上。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, CARDS AND PERKS WILL TRIGGER WITH LONGER DELAYS IN BETWEEN."
+msgstr "啟用後，卡牌和專長的觸發之間會有更長的延遲。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, POPUPS SHOWING PRICE CHANGES WILL BE DISPLAYED OVER CARDS WHEN "
+"THEY TRIGGER."
+msgstr "啟用後，卡牌觸發時將在其上方顯示股價變動的彈出視窗。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, SCREEN WILL HAVE A SLIGHT SHAKE ANIMATION EACH TIME CARD'S "
+"TRIGGER."
+msgstr "啟用後，每次卡牌觸發時螢幕都會有輕微的震動動畫。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, TOOLTIPS ON PERKS, CARDS, AND EVENTS WILL BE ENLARGED."
+msgstr "啟用後，專長、卡牌和事件的提示框將會放大。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN NORMAL SPEED."
+msgstr "啟用後，遊戲將以 1 倍速度運行。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN 2X SPEED."
+msgstr "啟用後，遊戲將以 2 倍速度運行。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN 4X SPEED."
+msgstr "啟用後，遊戲將以 4 倍速度運行。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, ADVANCED OPTIONS WILL BE DISPLAYED IN CHART"
+msgstr "啟用後，進階選項將會顯示在圖表中。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, COLORS WILL BE MORE SATURATED"
+msgstr "啟用後，色彩會更加飽和。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, ONLY THE MAIN THEME WILL PLAY IN THE BACKGROUND.\n"
+"YOU MUST RELOAD THE SAVE TO APPLY THIS CHANGE."
+msgstr "啟用後，背景將只播放主旋律。\n您必須重新載入存檔才能套用此變更。"
+
+#: settings.tscn
+msgid "[center]SETTINGS"
+msgstr "[center]設定"
+
+#: settings.tscn
+msgid "[SOUND]"
+msgstr "[音效]"
+
+#: settings.tscn
+msgid "GENERAL"
+msgstr "通用"
+
+#: settings.tscn
+msgid "[right]10%"
+msgstr "[right]10%"
+
+#: settings.tscn
+msgid "SFX"
+msgstr "音效"
+
+#: settings.tscn
+msgid "MUSIC"
+msgstr "音樂"
+
+#: settings.tscn
+msgid "SIMPLE BGM"
+msgstr "簡潔背景音樂"
+
+#: settings.tscn
+msgid "[DISPLAY]"
+msgstr "[顯示]"
+
+#: settings.tscn
+msgid "FULLSCREEN"
+msgstr "全螢幕"
+
+#: settings.tscn
+msgid "SCREEN-MOUSE MOVEMENT"
+msgstr "螢幕-滑鼠移動"
+
+#: settings.tscn
+msgid "NOISE FILTER"
+msgstr "雜訊濾鏡"
+
+#: settings.tscn
+msgid "GRILLE FILTER"
+msgstr "掃描線濾鏡"
+
+#: settings.tscn
+msgid "GLOW FILTER"
+msgstr "光暈濾鏡"
+
+#: settings.tscn
+msgid "SATURATED COLORS"
+msgstr "高飽和度"
+
+#: settings.tscn
+msgid "[GAMEPLAY]"
+msgstr "[遊戲性]"
+
+#: settings.tscn
+msgid "SLOWER CARD TRIGGER"
+msgstr "較慢的卡牌觸發"
+
+#: settings.tscn
+msgid "CARD POPUPS ON TRIGGER"
+msgstr "觸發時卡牌彈窗"
+
+#: settings.tscn
+msgid "SCREENSHAKE"
+msgstr "螢幕震動"
+
+#: settings.tscn
+msgid "BIGGER TOOLTIP DESC."
+msgstr "較大的提示框描述"
+
+#: settings.tscn
+msgid "ADVANCED CHART OPTIONS"
+msgstr "進階圖表選項"
+
+#: settings.tscn
+msgid "[center]1x"
+msgstr "[center]1x"
+
+#: settings.tscn
+msgid "[center]2x"
+msgstr "[center]2x"
+
+#: settings.tscn
+msgid "[center]4x"
+msgstr "[center]4x"
+
+#: settings.tscn
+msgid "GAME SPEED"
+msgstr "遊戲速度"
+
+#: settings.tscn
+msgid "TOGGLES FULLSCREEN"
+msgstr "切換全螢幕"
+
+#: deck_display.gd deck_display.tscn
+msgid "FULL DECK"
+msgstr "完整牌組"
+
+#: deck_display.tscn
+msgid "DRAW PILE"
+msgstr "抽牌堆"
+
+#: deck_display.tscn
+msgid "[color=red]COST ⧖"
+msgstr "[color=red]成本 ⧖"
+
+#: deck_display.tscn
+msgid "[right][color=white][b]BUY"
+msgstr "[right][color=white][b]購買"
+
+#: deck_display.tscn
+msgid "[right]1 TICK ↗"
+msgstr "[right]1 時間點 ↗"
+
+#: deck_display.tscn
+msgid ""
+"[right]Buy [color=gold]1[/color] share [color=gold] (-$10)[/color]\n"
+"\n"
+"[color=darkgray]If balance is insufficent, pass.[/color]"
+msgstr ""
+"[right]購買 [color=gold]1[/color] 股 [color=gold] (-$10)[/color]\n"
+"\n"
+"[color=darkgray]若餘額不足，則跳過。[/color]"
+
+#: deck_display.tscn
+msgid "[center]NO AVAILABLE CARDS"
+msgstr "[center]沒有可用的卡牌"
+
+#: deck_display.tscn
+msgid "[center]1/1"
+msgstr "[center]1/1"
+
+#: deck_display.tscn
+msgid "DISCARDED CARDS"
+msgstr "棄牌堆"
+
+#: deck_display.tscn
+msgid "REMAINING CARDS"
+msgstr "剩餘卡牌"
+
+#: deck_display.tscn
+msgid "X"
+msgstr "X"
+
+#: items/PassiveDic.gd
+msgid "PAWN"
+msgstr "小卒"
+
+#: items/PassiveDic.gd
+msgid "SHAREHOLDER"
+msgstr "股東"
+
+#: items/PassiveDic.gd
+msgid "SQUIRE"
+msgstr "侍從"
+
+#: items/PassiveDic.gd
+msgid "RAPIDFIRE"
+msgstr "速射"
+
+#: items/PassiveDic.gd
+msgid "REBOUND"
+msgstr "反彈"
+
+#: items/PassiveDic.gd
+msgid "ON THE ROLL"
+msgstr "勢如破竹"
+
+#: items/PassiveDic.gd
+msgid "CROWLIKE"
+msgstr "烏鴉習性"
+
+#: items/PassiveDic.gd
+msgid "POACHER"
+msgstr "盜獵者"
+
+#: items/PassiveDic.gd
+msgid "FOMO"
+msgstr "錯失恐懼症"
+
+#: items/PassiveDic.gd
+msgid "RISK TAKER"
+msgstr "風險承擔者"
+
+#: items/PassiveDic.gd
+msgid "ONE TRICK PONY"
+msgstr "一招鮮"
+
+#: items/PassiveDic.gd
+msgid "CONTRARIAN"
+msgstr "逆向投資者"
+
+#: items/PassiveDic.gd
+msgid "EFFICIENT"
+msgstr "高效者"
+
+#: items/PassiveDic.gd
+msgid "STRATEGIST"
+msgstr "策略家"
+
+#: items/PassiveDic.gd
+msgid "CLOWN"
+msgstr "小丑"
+
+#: items/PassiveDic.gd
+msgid "ANTIWORK"
+msgstr "反工作"
+
+#: items/PassiveDic.gd
+msgid "SOCIAL BUTTERFLY"
+msgstr "社交蝴蝶"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER STRONG"
+msgstr "團結力量大"
+
+#: items/PassiveDic.gd
+msgid "FEEDER"
+msgstr "餵養者"
+
+#: items/PassiveDic.gd
+msgid "GORILLA MARKETING"
+msgstr "猩猩行銷"
+
+#: items/PassiveDic.gd
+msgid "PAY TO WORK"
+msgstr "付費工作"
+
+#: items/PassiveDic.gd
+msgid "OPTIONEER"
+msgstr "期權專家"
+
+#: items/PassiveDic.gd
+msgid "SCHEMER"
+msgstr "陰謀家"
+
+#: items/PassiveDic.gd
+msgid "FINAL SPRINT"
+msgstr "最後衝刺"
+
+#: items/PassiveDic.gd
+msgid "DEALER"
+msgstr "藥頭"
+
+#: items/PassiveDic.gd
+msgid "ADDICT"
+msgstr "成癮者"
+
+#: items/PassiveDic.gd
+msgid "PHARMACIST"
+msgstr "藥劑師"
+
+#: items/PassiveDic.gd
+msgid "OVERDOSE"
+msgstr "用藥過量"
+
+#: items/PassiveDic.gd
+msgid "BIGGER BRAIN"
+msgstr "更強大腦"
+
+#: items/PassiveDic.gd
+msgid "CONSISTENT"
+msgstr "穩定一致"
+
+#: items/PassiveDic.gd
+#| msgid "MONKEY BUSINESS"
+msgid "NOT MY BUSINESS"
+msgstr "與我無關"
+
+#: items/PassiveDic.gd
+msgid "ACCELERATE"
+msgstr "加速"
+
+#: items/PassiveDic.gd
+msgid "COPYCAT"
+msgstr "模仿者"
+
+#: items/PassiveDic.gd
+msgid "CORRUPTED"
+msgstr "腐化"
+
+#: items/PassiveDic.gd
+msgid "placeholder"
+msgstr "佔位符"
+
+#: items/PassiveDic.gd
+msgid "RECESSION"
+msgstr "經濟衰退"
+
+#: items/PassiveDic.gd
+msgid "UNUSUAL ACTIVITY"
+msgstr "異常活動"
+
+#: items/PassiveDic.gd
+msgid "UNCERTAINTY"
+msgstr "不確定性"
+
+#: items/PassiveDic.gd
+msgid "UPTURN"
+msgstr "好轉"
+
+#: items/PassiveDic.gd
+msgid "VOLATILE"
+msgstr "波動"
+
+#: items/PassiveDic.gd
+msgid "ZERO-INTEREST"
+msgstr "零利率"
+
+#: items/PassiveDic.gd
+msgid "FALLING KNIFE"
+msgstr "下跌的刀子"
+
+#: items/PassiveDic.gd
+msgid "PICKER'S MARKET"
+msgstr "個股牛市"
+
+#: items/PassiveDic.gd
+msgid "ONE SHOT"
+msgstr "一發"
+
+#: items/PassiveDic.gd
+msgid "none"
+msgstr "無"
+
+#: items/PassiveDic.gd
+msgid "CHOICES MATTER"
+msgstr "選擇取向"
+
+#: items/PassiveDic.gd
+msgid "OVERHEATED"
+msgstr "過熱"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLY"
+msgstr "壟斷"
+
+#: items/PassiveDic.gd
+msgid "RESTRUCTURING"
+msgstr "重組"
+
+#: items/PassiveDic.gd
+msgid "STAMPEDE"
+msgstr "蜂擁"
+
+#: items/PassiveDic.gd
+#| msgid "THE WHALE"
+msgid "THE HAND I"
+msgstr "巨手 I"
+
+#: items/PassiveDic.gd
+#| msgid "THE WHALE"
+msgid "THE HAND II"
+msgstr "巨手 II"
+
+#: items/PassiveDic.gd
+msgid "APE I"
+msgstr "大猩猩 I"
+
+#: items/PassiveDic.gd
+#| msgid "DIFFICULTY:"
+msgid "DIFFICULTY: HARD"
+msgstr "難度: 困難"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED '+5%'!"
+msgstr "觸發了 '+5%'！"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'RECYCLER'!"
+msgstr "觸發了 '回收者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"\n"
+"EVERYTIME A CARD IS DELETED IN QUEUE, BOOST PERMANENTLY INCREASED BY +0.01X"
+msgstr ""
+"罕見\n"
+"\n"
+"所有卡牌的股價修正效果提升 +0.00X。\n"
+"\n"
+"每當序列中有一張卡牌被刪除時，此提升永久增加 +0.01X"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "FIRST CARD IN QUEUE GETS +3 TRIGGERS"
+msgid ""
+"RARE\n"
+"\n"
+"FIRST CARD IN QUEUE GETS +2 TRIGGERS"
+msgstr "稀有\n\n序列中的第一張卡牌獲得 +2 觸發次數"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'REBOUND'!"
+msgstr "觸發了 '反彈'！"
+
+#: items/PassiveDic.gd
+msgid "IF PRICE DROPS -10% OR MORE IN A SINGLE TICK, +7% PRICE"
+msgstr "如果股價在單一時間點下跌 -10% 或更多，股價 +7%"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'ON THE ROLL'!"
+msgstr "觸發了 '勢如破竹'！"
+
+#: items/PassiveDic.gd
+msgid "IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, +5% MARKET VALUE"
+msgstr "如果在同一天內單張卡牌觸發 3 次，市值 +5%"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'CROWLIKE'!"
+msgstr "觸發了 '烏鴉習性'！"
+
+#: items/PassiveDic.gd
+#| msgid "1 IN 2 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
+msgid "1 IN 3 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
+msgstr "鳥類卡牌觸發時，有 1/3 機率獲得 1 個代幣。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'POACHER'!"
+msgstr "觸發了 '盜獵者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO BE DELETED UPON TRIGGERING."
+msgstr ""
+"罕見\n"
+"\n"
+"牛市和熊市類型卡牌在觸發時有 1/5 的機率被刪除。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'FOMO'!"
+msgstr "觸發了 '錯失恐懼症'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE "
+"IS INSUFFICIENT\n"
+"(ONLY TRIGGERS WHEN HOLDING AT LEAST 1 SHARE)"
+msgstr ""
+"罕見\n"
+"\n"
+"如果股價在單一時間點上漲 +5% 或更多，即使餘額不足也購買 +1 股。\n"
+"(僅在持有至少1股時觸發)"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'RISK TAKER'!"
+msgstr "觸發了 '風險承擔者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"BALANCE CAN GO EXTRA \n"
+"-$1000 WHEN BUYING SHARES"
+msgstr ""
+"罕見\n"
+"\n"
+"購買持股時，餘額可額外透支\n"
+"-$1000。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'ONE TRICK PONY'!"
+msgstr "觸發了 '一招鮮'！"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK "
+#| "AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
+msgid ""
+"RARE\n"
+"\n"
+"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND "
+"ADD TWO STACKS TO ANOTHER RANDOM PERK."
+msgstr ""
+"稀有\n"
+"\n"
+"如果在一天內有卡牌觸發超過 5 次，移除此專長並為另一個隨機專長增加 2 層疊層。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'CONTRARIAN'!"
+msgstr "觸發了 '逆向投資者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN A STACK EVERY TIME THE PRICE FALLS.\n"
+"\n"
+"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS "
+"PERK.\n"
+"(MAX +50)"
+msgstr ""
+"稀有\n"
+"\n"
+"每次股價下跌時獲得一層疊層。\n"
+"\n"
+"達到 50 層後，使持有的代幣數量加倍並刪除此專長。\n"
+"（最多 +50）"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN A STACK EVERY TIME THE PRICE FALLS.\n"
+"\n"
+"UPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS "
+"PERK.\n"
+"(MAX +50)\n"
+"\n"
+"(CURRENT STACK IS xxx)"
+msgstr ""
+"稀有\n"
+"\n"
+"每次股價下跌時獲得一層疊層。\n"
+"\n"
+"達到 50 層後，使持有的代幣數量加倍並刪除此專長。\n"
+"（最多 +50）\n"
+"\n"
+"（當前疊層為 xxx）"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'EFFICIENT'!"
+msgstr "觸發了 '高效者'！"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "REQUIRED CARD COUNT TO TRIGGER COMBOS -1\n"
+#| "(MINIMUM: 2)"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"REQUIRED CARD COUNT TO TRIGGER COMBOS -1\n"
+"(MINIMUM: 2)"
+msgstr ""
+"罕見\n"
+"\n"
+"觸發連擊所需的卡牌數量 -1\n"
+"(最少: 2)"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'STRATEGIST'!"
+msgstr "觸發了 '策略家'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME YOU MOVE A CARD EACH DAY, ALL CARDS TEMPORARILY GAIN +0.02X BOOST "
+"TO THEIR PRICE MODIFYING EFFECTS."
+msgstr "每天你每移動一張卡牌，所有卡牌的股價修正效果暫時獲得 +0.02X 提升。"
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"CURRENTLY +XXX"
+msgstr ""
+"\n"
+"\n"
+"目前 +XXX"
+
+#: items/PassiveDic.gd
+msgid "+20 TOKENS IF YOU LOSE MONEY IN TRADE"
+msgstr "如果在交易中虧錢，則獲得 +20 代幣"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'ANTIWORK'!"
+msgstr "觸發了 '反工作'！"
+
+#: items/PassiveDic.gd
+msgid "SKIPPING GRANTS YOU EXTRA +5 TOKENS."
+msgstr "跳過會給予你額外的 +5 代幣。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'SOCIAL BUTTERFLY'!"
+msgstr "觸發了 '社交蝴蝶'！"
+
+DESCDIC["SOCIAL BUTTERFLY"] =
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A RANDOM PILL ON TRIGGER.\n"
+"\n"
+"(MUST HAVE EMPTY PILL SLOT.)"
+msgstr ""
+"罕見\n"
+"\n"
+"投資者卡牌觸發時有 1/5 機率給予一顆隨機藥丸。\n"
+"\n"
+"(必須有空的藥丸欄位。)"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'TOGETHER STRONG'!"
+msgstr "觸發了 '團結力量大'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF ALL QUEUED CARDS ARE MONKEYS WHEN MARKET CLOSES, DELETE 5 RANDOM MONKEYS "
+"IN QUEUE AND GAIN +100% MARKET VALUE."
+msgstr ""
+"罕見\n"
+"\n"
+"如果市場收盤時所有序列中的卡牌都是猴子，則刪除序列中 5 張隨機的猴子卡牌並獲"
+"得 +100% 市值。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'BOTTOM FISHER'!"
+msgstr "觸發了 '抄底者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF PRICE IS UNDER $10, +3% MARKET VALUE EVERYTIME ANY CARD TRIGGERS."
+msgstr ""
+"罕見\n"
+"\n"
+"如果股價低於 $10，每次任何卡牌觸發時，市值 +3%。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'FEEDER'!"
+msgstr "觸發了 '餵養者'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARD'S PRICE "
+"MODIFYING EFFECTS ARE TEMPORARILY BOOSTED BY +0.01X."
+msgstr ""
+"罕見\n"
+"\n"
+"每天每當牛市或熊市類型卡牌觸發時，所有卡牌的股價修正效果暫時提升 +0.01X。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'GORILLA MARKETING'!"
+msgstr "觸發了 '猩猩行銷'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DELETE THE FIRST MONKEY CARD TRIGGERED EACH DAY.\n"
+"\n"
+"ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BOOST TO THEIR EFFECTS."
+msgstr ""
+"稀有\n"
+"\n"
+"每天刪除第一張觸發的猴子卡牌。\n"
+"\n"
+"序列中所有其他猴子卡牌的效果獲得暫時的 2 倍增益。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'PAY TO WORK'!"
+msgstr "觸發了 '付費工作'！"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "RARE\n"
+#| "\n"
+#| "ALL CARDS GAIN +1 TRIGGER COUNT.\n"
+#| "\n"
+#| "LOSE 10 TOKENS EVERY TIME WHEN THE MARKET CLOSES."
+msgid ""
+"RARE\n"
+"\n"
+"ALL CARDS GAIN +1 TRIGGER COUNT.\n"
+"\n"
+"TRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT "
+"BE ALLOWED."
+msgstr ""
+"稀有\n"
+"\n"
+"所有卡牌獲得 +1 觸發次數。\n"
+"\n"
+"交易成本 +10 代幣。如果持有的代幣少於 10 個，將不允許交易。"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'OPTIONEER'!"
+msgstr "觸發了 '期權專家'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+1000% MARKET VALUE IF PRICE IS UNDER $10 AT MARKET CLOSE.\n"
+"\n"
+"THE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\n"
+"DELETES ITSELF IF PRICE IS UNDER $0.001."
+msgstr ""
+"稀有\n"
+"\n"
+"如果市場收盤時股價低於 $10，市值 +1000%。\n"
+"\n"
+"此專長觸發後，門檻值除以 10。\n"
+"如果股價低於 $0.001，則自我刪除。"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+1000% MARKET VALUE IF PRICE IS UNDER $xxx AT MARKET CLOSE.\n"
+"\n"
+"THE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\n"
+"(DELETES ITSELF IF PRICE IS UNDER $0.001.)"
+msgstr ""
+"稀有\n"
+"\n"
+"如果市場收盤時股價低於 $xxx，市值 +1000%。\n"
+"\n"
+"此專長觸發後，門檻值除以 10。\n"
+"（如果股價低於 $0.001，則自我刪除。）"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'SCHEMER'!"
+msgstr "觸發了 '陰謀家'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+1% MARKET VALUE EVERYTIME A TRAP CARD TRIGGERS.\n"
+"THIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n"
+"\n"
+"1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"每次陷阱卡牌觸發時，市值 +1%。\n"
+"此效果每次觸發時增加 +1%。\n"
+"\n"
+"陷阱卡牌在觸發後有 1/3 的機率被刪除。"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+xxx% TOTAL ASSET EVERYTIME A TRAP CARD TRIGGERS.\n"
+"THIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n"
+"\n"
+"1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"稀有\n"
+"\n"
+"每次陷阱卡牌觸發時，總資產 +xxx%。\n"
+"此效果每次觸發時增加 +1%。\n"
+"\n"
+"陷阱卡牌在觸發後有 1/3 的機率被刪除。"
+
+#: items/PassiveDic.gd
+#| msgid "LAST THREE CARDS IN QUEUE GETS +1 TRIGGER COUNT"
+msgid "LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT"
+msgstr "序列中最後兩張卡牌獲得 +1 觸發次數"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'RECYCLER'!"
+msgid "TRIGGERED 'DEALER'!"
+msgstr "觸發了 '藥頭'！"
+
+#: items/PassiveDic.gd
+msgid "GAIN +1 TOKEN WHEN YOU SELL PILLS."
+msgstr "賣出藥丸時獲得 +1 代幣。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"GAIN A RANDOM PILL AT THE START OF THE DAY, IF THERE IS A REMAINING SLOT."
+msgstr ""
+"罕見\n"
+"\n"
+"如果尚有欄位，在一天開始時獲得一顆隨機藥丸。"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'STRATEGIST'!"
+msgid "TRIGGERED 'PHARMACIST'!"
+msgstr "觸發了 '藥劑師'！"
+
+#: items/PassiveDic.gd
+msgid "GAIN +1 MAX PILL SLOT"
+msgstr "最大藥丸欄位 +1"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'FEEDER'!"
+msgid "TRIGGERED 'OVERDOSE'!"
+msgstr "觸發了 '用藥過量'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"\n"
+"EVERYTIME A PILL IS USED, BOOST PERMANENTLY INCREASED BY +0.01X"
+msgstr ""
+"罕見\n"
+"\n"
+"所有卡牌的股價修正效果提升 +0.00X。\n"
+"\n"
+"每當使用一顆藥丸時，此提升永久增加 +0.01X"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'EFFICIENT'!"
+msgid "TRIGGERED 'INTELLIGENT'!"
+msgstr "觸發了 '更強大腦'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+1 CARD QUEUE SLOT"
+msgstr ""
+"罕見\n"
+"\n"
+"+1 卡牌序列欄位"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'EFFICIENT'!"
+msgid "TRIGGERED 'CONSISTENT'!"
+msgstr "觸發了 '穩定一致'！"
+
+#: items/PassiveDic.gd
+#| msgid "EVERYTIME A COMBO IS TRIGGERED, +12% MARKET VALUE"
+msgid "EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgstr "每當觸發連擊時，+3 代幣。"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'OPTIONEER'!"
+msgid "TRIGGERED 'NOT MY BUSINESS'!"
+msgstr "觸發了 '與我無關'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF YOU OWN NO SHARES, -5% PRICE EVERY TIME THE LAST CARD IN QUEUE TRIGGERS."
+msgstr "如果你未持有任何持股，序列中最後一張卡牌觸發時股價 -5%。"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'RECYCLER'!"
+msgid "TRIGGERED 'ACCELERATE'!"
+msgstr "觸發了 '加速'！"
+
+#: items/PassiveDic.gd
+msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.05X"
+msgstr "所有卡牌的股價修正效果提升 +0.05X"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'RECYCLER'!"
+msgid "TRIGGERED 'COPYCAT'!"
+msgstr "觸發了 '模仿者'！"
+
+NOTE =
+#: items/PassiveDic.gd
+#| msgid ""
+#| "EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD "
+#| "TO THE DECK."
+msgid ""
+"RARE\n"
+"\n"
+"EVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE "
+"DECK."
+msgstr "稀有\n\n每當序列中的第一張卡牌觸發時，將其一張複製品加入牌組。"
+
+#: items/PassiveDic.gd
+#| msgid "TRIGGERED 'CORRECTIONS'!"
+msgid "TRIGGERED 'CORRUPTED'!"
+msgstr "觸發了 '腐化'！"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "+0% PRICE.\n"
+#| "\n"
+#| "DELETE ALL INVESTORS IN QUEUE.\n"
+#| "FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT "
+#| "BY +1%."
+msgid ""
+"UNCOMMON\n"
+"\n"
+"ADD 'THE POLICE' CARD TO THE DECK.\n"
+"\n"
+"WHEN 'THE POLICE' CARD TRIGGERS, -xxx% PRICE, AND PERMANENTLY INCREASE THIS "
+"PERK'S EFFECT BY -3%."
+msgstr ""
+"罕見\n"
+"\n"
+"將 '警察' 卡牌加入牌組。\n"
+"\n"
+"當 '警察' 卡牌觸發時，股價 -xxx%，並永久增加此專長的效果 -3%。"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"CANNOT SKIP THIS WEEK.\n"
+"\n"
+"INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"本週無法跳過。\n"
+"\n"
+"取而代之，你獲得了放空交易的選項。\n"
+"\n"
+"(效果在 5 天後移除)"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+#| "\n"
+#| "(EFFECT REMOVED IN xxx DAYS)"
+msgid ""
+"CANNOT SKIP THIS WEEK.\n"
+"\n"
+"INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"本週無法跳過。\n"
+"\n"
+"取而代之，你獲得了放空交易的選項。\n"
+"\n"
+"(效果在 xxx 天後移除)"
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'UNUSUAL ACTIVITY'!"
+msgstr "觸發了 '異常活動'！"
+
+#: items/PassiveDic.gd
+msgid ""
+"-5 TOKENS EVERYTIME A COMBO IS TRIGGERED\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"每次觸發連擊時 -5 代幣\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"-5 TOKENS EVERYTIME A COMBO IS TRIGGERED\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"每次觸發連擊時 -5 代幣\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+"\n"
+"NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"每天開始時將有 3 張無效卡牌加入牌組。\n"
+"\n"
+"無效卡牌沒有效果，並在觸發後被刪除\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+"\n"
+"NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"每天開始時將有 3 張無效卡牌加入牌組。\n"
+"\n"
+"無效卡牌沒有效果，並在觸發後被刪除\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"每日 +5 代幣。每週目標增加。\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"每日 +5 代幣。每週目標增加。\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+Such as:
+#: items/PassiveDic.gd
+msgid ""
+"CARDS NEEDED FOR COMBO -1\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"連擊所需卡牌 -1\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"CARDS NEEDED FOR COMBO -1\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"連擊所需卡牌 -1\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid "GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST."
+msgstr "在一天結束時獲得額外 +3 代幣，但無法收到利息。"
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
+"+1 TRIGGER COUNT.\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"序列中前五張卡牌將無效。其他五張卡牌將獲得 +1 觸發次數。\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
+"+1 TRIGGER COUNT.\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"序列中前五張卡牌將無效。其他五張卡牌將獲得 +1 觸發次M。\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
+"\n"
+"(EFFECT REMOVED IN 5 DAYS)"
+msgstr ""
+"持股只會在星期五結束時賣出。\n"
+"\n"
+"（效果在 5 天後移除）"
+
+#: items/PassiveDic.gd
+msgid ""
+"SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
+"\n"
+"(EFFECT REMOVED IN xxx DAYS)"
+msgstr ""
+"持股只會在星期五結束時賣出。\n"
+"\n"
+"（效果在 xxx 天後移除）"
+
+#: items/PassiveDic.gd
+msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr "您必須在選卡時選擇額外選項。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT."
+msgstr "如果單張卡牌在一天內觸發五次或更多次，則將其刪除。"
+
+#: items/PassiveDic.gd
+msgid "DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED."
+msgstr "每次觸發連擊時，從序列中隨機刪除一張卡牌。"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO "
+"THE DECK."
+msgstr "每次刪除序列中的卡牌時，將一張隨機序列卡牌的複製品加入牌組。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE "
+"DECK."
+msgstr "每天結束時，將一張隨機編號的牛市或熊市卡牌加入牌組。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK."
+msgstr ""
+"獨特\n"
+"\n"
+"持股只會在週末自動賣出。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"RECESSION EVENT WILL NOT SPAWN.\n"
+"\n"
+"INSTEAD, YOU CAN ALWAYS CHOOSE TO SHORT SELL BY SPENDING TOKENS."
+msgstr ""
+"獨特\n"
+"\n"
+"經濟衰退事件將不會出現。\n"
+"\n"
+"取而代之，你隨時可以花費代幣選擇放空交易。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SKIPPING DAYS ARE DISALLOWED.\n"
+"TRADING WILL GIVE +3 TOKENS INSTEAD."
+msgstr ""
+"獨特\n"
+"\n"
+"禁止跳過天數。\n"
+"交易將改為給予 +3 代幣。"
+
+#: items/PassiveDic.gd
+#| msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr ""
+"獨特\n"
+"\n"
+"你必須在選卡時選擇額外選項。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"DAILY TOKENS REDUCED TO 3."
+msgstr ""
+"獨特\n"
+"\n"
+"每日代幣減少至 3。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEKLY TARGET INCREASED BY +20%."
+msgstr ""
+"獨特\n"
+"\n"
+"每週目標增加 +20%。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"START WITH ADDITIONAL CONNECTION."
+msgstr ""
+"獨特\n"
+"\n"
+"開始時獲得額外的人脈。"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]天數 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NORMAL"
+msgstr "[right]普通"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]HARD"
+msgstr "[right]困難"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]VERY HARD"
+msgstr "[right]非常困難"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NIGHTMARE"
+msgstr "[right]惡夢"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]IMPOSSIBLE"
+msgstr "[right]不可能"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]已晉升"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]天數 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]已解僱"
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right][color=red]NORMAL\n"
+msgid "[right][color=red]OVERFLOW"
+msgstr "[right][color=red]溢位"
+
+#: history_box_0.tscn
+msgid "[right][color=red]DAY 14/20\n"
+msgstr "[right][color=red]天數 14/20\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]NORMAL\n"
+msgstr "[right][color=red]普通\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]2022 / 12 / 22\n"
+msgstr "[right][color=red]2022 / 12 / 22\n"
+
+#: history_box_0.tscn
+msgid "[center][color=red]2022 / 2 / 10\n"
+msgstr "[center][color=red]2022 / 2 / 10\n"
+
+#: items/PillsDic.gd
+msgid "WHITE POWDER"
+msgstr "白色粉末"
+
+#: items/PillsDic.gd
+#| msgid "SLEEPING OWL"
+msgid "SLEEPING PILL"
+msgstr "安眠藥"
+
+#: items/PillsDic.gd
+msgid "PAINKILLER"
+msgstr "止痛藥"
+
+#: items/PillsDic.gd
+msgid "ANTI-DEPRESSANT"
+msgstr "抗憂鬱劑"
+
+#: items/PillsDic.gd
+msgid "RELAXANT"
+msgstr "鬆弛劑"
+
+#: items/PillsDic.gd
+msgid "STIMULANT"
+msgstr "興奮劑"
+
+#: items/PillsDic.gd
+msgid "PSYCHEDELIC"
+msgstr "迷幻藥"
+
+#: items/PillsDic.gd
+msgid "COCKTAIL"
+msgstr "雞尾酒"
+
+#: items/PillsDic.gd
+msgid "VITAMINS"
+msgstr "維他命"
+
+#: items/PillsDic.gd
+msgid "DEWORMER"
+msgstr "驅蟲藥"
+
+DEX["DEWORMER"] =
+#: items/PillsDic.gd
+msgid "DIGESTIVE"
+msgstr "消化藥"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE "
+"AND REDRAW THEM."
+msgstr "若在市場開放時使用，永久刪除序列中的前五張卡牌並重新抽取。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PRICE -$10.\n"
+"\n"
+"THIS PILL CANNOT SET PRICE TO BELOW $1."
+msgstr "若在市場開放時使用，股價 -$10。\n\n此藥丸不能將股價設定為低於 $1。"
+
+#: items/PillsDic.gd
+msgid "IF USED DURING WEEKLY EVENT SELECTION, REROLL EVENT."
+msgstr "若在選擇每週事件時使用，重新抽取事件。"
+
+#: items/PillsDic.gd
+msgid ""
+"DOUBLES TOKENS. \n"
+"(MAX +25)"
+msgstr "使代幣加倍。\n(最多 +25)"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, RESET QUEUE MODIFY COST. IF USED DURING CARD "
+"SELECTION OR IN SHOP, RESET REROLL COST."
+msgstr "若在市場開放時使用，重置序列修改成本。若在選卡或商店中使用，重置重抽成本。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST "
+"CARD IN QUEUE."
+msgstr "若在市場開放時使用，給予序列中的第一張卡牌永久 +1 觸發次數。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS."
+msgstr "若在選卡時使用，將所有卡牌替換為隨機稀有卡牌。"
+
+#: items/PillsDic.gd
+msgid "FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS."
+msgstr "用隨機藥丸填滿所有空的藥丸欄位。"
+
+#: items/PillsDic.gd
+msgid ""
+"+$50 BALANCE.\n"
+"\n"
+"AMOUNT SCALES WITH CURRENT WEEK."
+msgstr ""
+"+$50 餘額。\n"
+"\n"
+"金額隨當前週數提升。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND "
+"REDRAW THEM."
+msgstr "若在市場開放時使用，永久刪除序列中的前兩張卡牌並重新抽取。"
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
+msgstr "若在市場開放時使用，棄掉序列中所有卡牌並重新抽取。"
+
+#: etcContent/pill_0.gd
+#| msgid "SELL"
+msgid "SELL (+"
+msgstr "賣出 (+"
+
+#: etcContent/pill_0.tscn
+msgid "USE"
+msgstr "使用"
+
+#~ msgid "THESE CARDS WILL BE RANDOMLY PICKED FROM YOUR DECK."
+#~ msgstr "這些卡牌將從你的牌組中隨機抽取。"
+
+#~ msgid ""
+#~ "DURING THE MARKET PHASE, YOU MAY TAKE ONE OF TWO ACTIONS: TRADE, OR SKIP."
+#~ msgstr "在市場階段，你可以採取兩種行動之一：交易或跳過。"
+
+#~ msgid ""
+#~ "IF YOU EXPECT TO MAKE PROFIT, `TRADE' WOULD BE THE PREFERRED OPTION. "
+#~ "USUALLY, THAT'D BE WHEN THE PRICE IS EXPECTED TO RISE."
+#~ msgstr ""
+#~ "如果你預期能獲利，「交易」會是較好的選擇。通常，這是在預期股價上漲時。"
+
+#~ msgid ""
+#~ "PRESSING THIS BUTTON WILL AUTOMATICALLY BUY MAXIMUM AMOUNT OF SHARES "
+#~ "POSSIBLE, AND SELL THEM AFTER ALL THE QUEUED CARDS TRIGGER."
+#~ msgstr ""
+#~ "按下此按鈕將自動購買最大可能數量的持股，並在所有序列中的卡牌觸發後賣出。"
+
+#~ msgid ""
+#~ "ON THE OTHER HAND, IF YOU DON'T LIKE THE CARDS YOU SEE, YOU CAN SKIP THE "
+#~ "DAY TO EARN BONUS TOKENS INSTEAD."
+#~ msgstr ""
+#~ "另一方面，如果你不喜歡看到的卡牌，你可以跳過這一天來賺取額外的代幣。"
+
+#~ msgid ""
+#~ "TOKENS CAN BE USED TO MODIFY YOUR QUEUE. WITH TOKENS, YOU MAY DISCARD OR "
+#~ "[color=gold]MOVE[/color] YOUR CARDS.\n"
+#~ "TRY IT!"
+#~ msgstr ""
+#~ "代幣可以用來修改你的序列。使用代幣，你可以棄牌或[color=gold]移動[/color]你"
+#~ "的卡牌。\n"
+#~ "試試看！"
+
+#~ msgid ""
+#~ "FIRST MODIFICATION OF THE DAY IS ALWAYS FREE; BUT THE COST WILL RISE "
+#~ "EVERY TIME YOU MAKE AN EDIT."
+#~ msgstr "每天的第一次修改是免費的；但每次編輯後成本都會上升。"
+
+#~ msgid ""
+#~ "TO SEE WHAT TRADING FEELS LIKE, LET'S END THE MARKET PHASE BY PRESSING "
+#~ "`TRADE'."
+#~ msgstr "為了體驗交易的感覺，讓我們按下「交易」來結束市場階段。"
+
+#~ msgid "AS THE MARKET CLOSES, YOU WILL BE GRANTED BONUS TOKENS."
+#~ msgstr "市場收盤時，你將獲得獎勵代幣。"
+
+#~ msgid ""
+#~ "IN AFTERMARKET, YOU CAN CHOOSE TWO CARDS TO ADD TO THE DECK - ONE THAT "
+#~ "LIFTS THE PRICE, AND ANOTHER THAT LOWERS IT."
+#~ msgstr ""
+#~ "在盤後交易中，你可以選擇兩張卡牌加入牌組——一張會提升股價，另一張則會降低股"
+#~ "價。"
+
+#~ msgid "AFTER YOU SELECT THE CARDS, YOU'LL BE DIRECTED TO THE SHOP."
+#~ msgstr "選擇卡牌後，你將被引導至商店。"
+
+#~ msgid ""
+#~ "HERE, YOU CAN UPGRADE AND DELETE CARDS FROM YOUR DECK, OR BUY POWERFUL "
+#~ "PERKS."
+#~ msgstr "在這裡，你可以升級和刪除牌組中的卡牌，或購買強大的專長。"
+
+Example:
+#~ msgid "LET'S TRY BUYING A PERK."
+#~ msgstr "我們來試試買一個專長吧。"
+
+#~ msgid ""
+#~ "\n"
+#~ "I'LL GIVE YOU A FEW TOKENS SO YOU CAN GIVE IT A TRY."
+#~ msgstr ""
+#~ "\n"
+#~ "我會給你一些代幣，讓你可以試一試。"
+
+#~ msgid ""
+#~ "PERKS ARE POWERFUL PASSIVES THAT WILL ASSIST YOUR TRADES. SELECT ONE, AND "
+#~ "LET'S MOVE TO THE NEXT DAY."
+#~ msgstr "專長是能協助你交易的強大被動技能。選擇一個，然後我們就進入下一天。"
+
+#~ msgid ""
+#~ "OK, THIS IS YOUR BRIGHT NEW DAY!\n"
+#~ "BUT... IT SEEMS LIKE YOUR HAND IS QUITE UNFAVORABLE."
+#~ msgstr ""
+#~ "好的，這是你嶄新的一天！\n"
+#~ "但是…看起來你的手牌相當不利。"
+
+#~ msgid "WE ARE SEEING TOO MANY CARDS THAT WILL NEGATIVELY AFFECT THE PRICE."
+#~ msgstr "我們看到了太多會對股價產生負面影響的卡牌。"
+
+#~ msgid "THAT'S OK THOUGH! WE HAVE SOME TIME UNTIL FRIDAY."
+#~ msgstr "不過沒關係！我們還有一些時間直到星期五。"
+
+#~ msgid ""
+#~ "SINCE MAKING MONEY SEEMS OUT OF REACH TODAY, LET'S TRY SKIPPING TO EARN "
+#~ "SOME TOKENS INSTEAD."
+#~ msgstr "既然今天賺錢似乎遙不可及，讓我們試著跳過來賺取一些代幣吧。"
+
+#~ msgid ""
+#~ "WHEN YOU SKIP, YOUR BALANCE WILL REMAIN UNCHANGED AS YOU WON'T BUY ANY "
+#~ "SHARES. HOWEVER, ALL CARDS WILL STILL TRIGGER REGULARLY."
+#~ msgstr ""
+#~ "當你跳過時，你的餘額將保持不變，因為你不會購買任何持股。然而，所有卡牌仍會"
+#~ "正常觸發。"
+
+#~ msgid "OK, LET'S CLICK SKIP AND MOVE ON."
+#~ msgstr "好的，讓我們點擊「跳過」繼續。"
+
+#~ msgid ""
+#~ "SKIPPING AT THE RIGHT MOMENTS FOR EXTRA TOKENS CAN BE CRUCIAL FOR YOUR "
+#~ "SUCCESS."
+#~ msgstr "在適當的時機跳過以獲得額外代幣，對你的成功至關重要。"
+
+#~ msgid ""
+#~ "AFTER ALL, IT'S TOKENS NOT DOLLARS THAT GETS YOU PERKS, BETTER CARDS, AND "
+#~ "OPTIMAL HANDS."
+#~ msgstr "畢竟，是代幣而不是金錢讓你獲得專長、更好的卡牌和最佳手牌。"
+
+#~ msgid ""
+#~ "OK, NOW TRY GOING THROUGH THE AFTERMARKET ON YOUR OWN. I'LL SEE YOU "
+#~ "TOMORROW!"
+#~ msgstr "好的，現在自己試著完成盤後交易吧。明天見！"
+
+#~ msgid ""
+#~ "DID YOU CHOOSE YOUR CARDS WISELY?\n"
+#~ "WELL THEN, THERE'S JUST ONE MORE THING I GOTTA TELL YOU - THAT IS THE "
+#~ "COMBO SYSTEM."
+#~ msgstr ""
+#~ "你明智地選擇你的卡牌了嗎？\n"
+#~ "那麼，我還有最後一件事要告訴你——那就是連擊系統。"
+
+#~ msgid ""
+#~ "HAVING FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] NEXT TO "
+#~ "EACH OTHER, WILL CREATE A COMBO."
+#~ msgstr ""
+#~ "將五張或更多相同[color=gold]類型[/color]的卡牌相鄰放置，將會產生連擊。"
+
+#~ msgid "ALL CARDS THAT MAKE UP THE COMBO WILL TRIGGER TWICE."
+#~ msgstr "所有組成連擊的卡牌都將觸發兩次。"
+
+#~ msgid ""
+#~ "BE MINDFUL OF THESE COMBOS!\n"
+#~ "THEY CAN HAVE A GREAT IMPACT IN THE MARKET."
+#~ msgstr ""
+#~ "要留意這些連擊！\n"
+#~ "它們可能對市場產生巨大影響。"
+
+#~ msgid "WELL THEN..."
+#~ msgstr "那麼…"
+
+#~ msgid "I GUESS THAT'S IT FOR ME!"
+#~ msgstr "我想我的部分就到此為z止了！"
+
+#~ msgid ""
+#~ "NOW REMEMBER, ALTHOUGH YOUR GOAL IS TO HIT THE TARGET BEFORE THE END OF "
+#~ "EVERY FRIDAY..."
+#~ msgstr "現在記住，雖然你的目標是在每週五結束前達到目標…"
+
+#~ msgid ""
+#~ "...DON'T GET RECKLESS TO A POINT THE PRICE EXCEEDS YOUR BALANCE. YOU "
+#~ "WON'T BE ABLE TO BUY ANYTHING ONCE THAT HAPPENS.\n"
+#~ "\n"
+#~ "BE SELF-AWARE OF YOUR ACTIONS, OK?"
+#~ msgstr ""
+#~ "…不要魯莽行事，以至於股價超過你的餘額。一旦發生這種情況，你將無法購買任何"
+#~ "東西。\n"
+#~ "\n"
+#~ "要對自己的行為有自知之明，好嗎？"
+
+#~ msgid "REMOVE"
+#~ msgstr "移除"
+
+#~ msgid "TEST STRING"
+#~ msgstr "測試字串"
+
+#~ msgid " IS THIS"
+#~ msgstr " 這是"
+
+#~ msgid ""
+#~ "SHORT SELLING IS ENABLED!\n"
+#~ "\n"
+#~ "THIS WEEK, BET ONLY WHEN YOU EXPECT THE PRICE TO FALL!"
+#~ msgstr ""
+#~ "放空機制已啟用！\n"
+#~ "\n"
+#~ "本週，僅在預期價格會下跌時下注！"
+
+#~ msgid "SWAN"
+#~ msgstr "天鵝"
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "+10% PRICE.\n"
+#~ "\n"
+#~ "HAS 1 IN 5 CHANCE TO TRANSFORM INTO BLACK SWAN BEFORE TRIGGERING.\n"
+#~ "BLACK SWAN MODIFIES PRICE BY -30%"
+#~ msgstr ""
+#~ "稀有\n"
+#~ "\n"
+#~ "股價 +10%。\n"
+#~ "\n"
+#~ "觸發前有 1/5 的機率轉變為黑天鵝。\n"
+#~ "黑天鵝會使股價修正 -30%。"
+
+#~ msgid "BACK TO TITLE"
+#~ msgstr "返回標題畫面"
+
+#~ msgid "ERROR!"
+#~ msgstr "錯誤！"
+
+#~ msgid ""
+#~ "ERROR: GAME IS NOT FOUND IN STEAM LIBRARY.\n"
+#~ "\n"
+#~ "\n"
+#~ "\n"
+#~ "IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+#~ msgstr ""
+#~ "錯誤：在 STEAM 收藏庫中找不到遊戲。\n"
+#~ "\n"
+#~ "\n"
+#~ "\n"
+#~ "如果您認為這是錯誤報告，請透過 DISCORD 回報。"
+
+#~ msgid "DEMO"
+#~ msgstr "試玩版"
+
+#~ msgid "LOCKED"
+#~ msgstr "已鎖定"
+
+#~ msgid "OVERACHIEVEMENT BONUS:"
+#~ msgstr "超額完成獎金："
+
+#~ msgid ""
+#~ "[center]REROLL\n"
+#~ "\n"
+#~ "("
+#~ msgstr ""
+#~ "[center]重抽\n"
+#~ "\n"
+#~ "("
+
+#~ msgid " TOKENS)"
+#~ msgstr " 代幣)"
+
+#~ msgid ""
+#~ "[center]REROLL\n"
+#~ "("
+#~ msgstr ""
+#~ "[center]重抽\n"
+#~ "("
+
+#~ msgid "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+#~ msgstr "[center][shake]特殊[/shake]每週事件"
+
+#~ msgid ""
+#~ "[center]REROLL\n"
+#~ "(4 TOKENS)"
+#~ msgstr ""
+#~ "[center]重抽\n"
+#~ "(4 代幣)"
+
+#~ msgid ""
+#~ "[center]REROLL\n"
+#~ "\n"
+#~ "(50 TOKEN)"
+#~ msgstr ""
+#~ "[center]重抽\n"
+#~ "\n"
+#~ "(50 代幣)"
+
+#~ msgid "SHORT SPONSORS"
+#~ msgstr "空頭金主"
+
+#~ msgid "EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, +9% MARKET VALUE"
+#~ msgstr "每次從牌組中刪除一張序列中的卡牌，市值 +9%"
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "EVERYTIME AN INVESTOR CARD IS TRIGGERED, +2% MARKET VALUE."
+#~ msgstr ""
+#~ "罕見\n"
+#~ "\n"
+#~ "每次投資者卡牌觸發時，市值 +2%。"
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO RETRIGGER AFTER "
+#~ "TRIGGERING.\n"
+#~ "(MAX: +5 RETRIGGERS PER CARD)"
+#~ msgstr ""
+#~ "罕見\n"
+#~ "\n"
+#~ "牛市和熊市類型卡牌在觸發後有 1/5 的機率再次觸發。\n"
+#~ "(最多：每張卡+5次重新觸發)"
+
+#~ msgid ""
+#~ "[color=aqua][b]SPECIAL[/b][/color]\n"
+#~ "\n"
+#~ "SWITCH TO SHORT SELLING.\n"
+#~ "\n"
+#~ "TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN 5 DAYS)"
+#~ msgstr ""
+#~ "[color=aqua][b]特殊[/b][/color]\n"
+#~ "\n"
+#~ "切換至放空。\n"
+#~ "\n"
+#~ "現在交易將從價格下跌中獲利，從價格上漲中虧損。\n"
+#~ "\n"
+#~ "（效果在 5 天後移除）"
+
+#~ msgid ""
+#~ "[color=aqua][b]SPECIAL[/b][/color]\n"
+#~ "\n"
+#~ "SWITCH TO SHORT SELLING.\n"
+#~ "\n"
+#~ "TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "[color=aqua][b]特殊[/b][/color]\n"
+#~ "\n"
+#~ "切換至放空。\n"
+#~ "\n"
+#~ "現在交易將從價格下跌中獲利，從價格上漲中虧損。\n"
+#~ "\n"
+#~ "（效果在 xxx 天後移除）"
+
+#~ msgid "TOKENS -3"
+#~ msgstr "代幣 -3"
+
+#~ msgid "TOKENS +3"
+#~ msgstr "代幣 +3"
+
+#~ msgid ""
+#~ "AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, -3 TOKENS.\n"
+#~ "\n"
+#~ "IF DAILY PRICE CHANGE WAS NEGATIVE, +3 TOKENS"
+#~ msgstr ""
+#~ "收盤時，若當日價格變動為正，-3代幣。\n"
+#~ "\n"
+#~ "若當日價格變動為負，+3代幣。"
+
+#~ msgid ""
+#~ "AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, +3 TOKENS.\n"
+#~ "\n"
+#~ "IF DAILY PRICE CHANGE WAS NEGATIVE, -3 TOKENS"
+#~ msgstr ""
+#~ "收盤時，若當日價格變動為正，+3代幣。\n"
+#~ "\n"
+#~ "若當日價格變動為負，-3代幣。"
+
+#~ msgid "[center]MADE WITH GREAT HELP FROM"
+#~ msgstr "[center]特別感謝"
+
+#~ msgid "[right]$0.0000000001"
+#~ msgstr "[right]$0.0000000001"
+
+#~ msgid ""
+#~ "IF PRICE IS BELOW $yyy AT DAY END, EARN 7 TOKENS.\n"
+#~ "\n"
+#~ "IF PRICE IS OVER $yyy AT DAY END, LOSE 7 TOKENS."
+#~ msgstr ""
+#~ "如果當天結束時股價低於 $yyy，賺取 7 個代幣。\n"
+#~ "\n"
+#~ "如果當天結束時股價高於 $yyy，失去 7 個代幣。"
+
+#~ msgid "IF PRICE IS BELOW $"
+#~ msgstr "如果股價低於 $"
+
+#~ msgid ""
+#~ " AT DAY END, EARN 7 TOKENS.\n"
+#~ "\n"
+#~ "IF PRICE IS OVER $"
+#~ msgstr ""
+#~ " 時，在當天結束時賺取 7 個代幣。\n"
+#~ "\n"
+#~ "如果股價高於 $"
+
+#~ msgid " AT DAY END, LOSE 7 TOKENS."
+#~ msgstr " 時，在當天結束時失去 7 個代幣。"
+
+#~ msgid "[TRANSLATE (AI BETA)]"
+#~ msgstr "[翻譯 (AI 測試版)]"
+
+#~ msgid "[right][color=firebrick]CHANGING THE LANGUAGE WILL RESTART THE GAME"
+#~ msgstr "[right][color=firebrick]更換語言將重新啟動遊戲"
+
+#~ msgid "한국어"
+#~ msgstr "한국어"
+
+#~ msgid "JPN"
+#~ msgstr "JPN"
+
+#~ msgid "CHN"
+#~ msgstr "CHN"
+
+#~ msgid "RESTART"
+#~ msgstr "重新啟動"

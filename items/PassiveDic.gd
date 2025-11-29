@@ -8,7 +8,9 @@ var norm_pool : Array = ["2005","2012","2014","2023","2026","2029","2030","2031"
 var rare_pool : Array = ["2001","2011","2006", "2007", "2008","2015","2018","2025","2027", "2028","2033"]
 var legendary_pool : Array = ["2002","2009","2019","2020","2032"]
 
+
 var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10012","10013","10014","10015"]
+#var all_event_pool : Array = ["10001", "10008"]
 var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10012","10013","10014","10015"]
 var norm_items : Dictionary = {
 	"0" : {
@@ -2784,7 +2786,10 @@ func setup_desc_2019(mainscreen:main, mybutton = null) -> String:
 
 
 func can_be_spawned_2020(mainscreen:main) -> bool:
-	return true
+	if SaveNum.current_char == 2:
+		return false
+	else:
+		return true
 	
 
 
@@ -2836,7 +2841,7 @@ func passive_item_2020(mainscreen:main, mybutton = null):
 	
 func setup_desc_2020(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nALL CARDS GAIN +1 TRIGGER COUNT.\n\nTRADING COSTS +10 TOKENS.")
+	var desc = tr("RARE\n\nALL CARDS GAIN +1 TRIGGER COUNT.\n\nTRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT BE ALLOWED.")
 	
 	return mainscreen.format_text(desc)
 		
@@ -3566,7 +3571,10 @@ func can_spawn_event(mainscreen:main, myindex:int):
 func signal_passive_10001(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	
-
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
+	
 	mainscreen.short_sell_is += 1
 	mainscreen.short_reward = 0
 	mainscreen.short_sell_lev += 1
@@ -3582,10 +3590,9 @@ func passive_item_10001(mainscreen:main, mybutton = null):
 	
 	#mainscreen.format_new_log("TRIGGERED 'CONTRARIAN'!")
 	
-	mybutton.stack -= 1
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+	if mainscreen.is_ending_skills == true:
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	
 	
 	mybutton.queued_trigger = false
@@ -3598,7 +3605,7 @@ func setup_desc_10001(mainscreen:main, mybutton = null) -> String:
 	if mybutton != null:
 		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED IN xxx DAYS)")
 		
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)
 		
@@ -3610,6 +3617,9 @@ func setup_desc_10001(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10002(mainscreen:main, mybutton = null):
 	mainscreen.connect("combo_triggered" , mybutton.reserve_passive)
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
+	
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
 	
 func disconnect_passive_10002(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("combo_triggered" , mybutton.reserve_passive)
@@ -3624,7 +3634,8 @@ func reserve_passive_10002(mainscreen:main, mybutton = null):
 func passive_item_10002(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 		
 	else:
 		if mainscreen.tokens >= 5:
@@ -3635,8 +3646,7 @@ func passive_item_10002(mainscreen:main, mybutton = null):
 		mainscreen.format_new_log(tr("TRIGGERED 'UNUSUAL ACTIVITY'!"))
 		mybutton.applied_nodes += [mainscreen.current_queue_skill]
 
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+
 
 	mybutton.queued_trigger = false
 	
@@ -3647,7 +3657,7 @@ func setup_desc_10002(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("-5 TOKENS EVERYTIME A COMBO IS TRIGGERED\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)	
 	
 
@@ -3657,6 +3667,8 @@ func setup_desc_10002(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10003(mainscreen:main, mybutton = null):
 	mainscreen.connect("new_day_signal" , mybutton.trigger_passive)
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
 	
 func disconnect_passive_10003(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("new_day_signal" , mybutton.trigger_passive)
@@ -3671,7 +3683,8 @@ func reserve_passive_10003(mainscreen:main, mybutton = null):
 func passive_item_10003(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	else:
 		
 		for x in 3:
@@ -3696,8 +3709,6 @@ func passive_item_10003(mainscreen:main, mybutton = null):
 			
 		
 
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
 
 	mybutton.queued_trigger = false
 	
@@ -3708,7 +3719,7 @@ func setup_desc_10003(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n\nNULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)	
 	
 
@@ -3750,6 +3761,8 @@ func signal_passive_10004(mainscreen:main, mybutton = null):
 	
 	if debt_days[str(targ)] == mainscreen.week_due_debt * mainscreen.week_debt_mult:
 		mainscreen.week_due_debt *= 1.4
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
 	
 func disconnect_passive_10004(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -3764,10 +3777,10 @@ func reserve_passive_10004(mainscreen:main, mybutton = null):
 
 func passive_item_10004(mainscreen:main, mybutton = null):
 	
-	mybutton.stack -= 1
-
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+	if mainscreen.is_ending_skills == true:
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true	
+		
 
 	mybutton.queued_trigger = false
 	
@@ -3778,7 +3791,7 @@ func setup_desc_10004(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)	
 	
 
@@ -3791,6 +3804,9 @@ func signal_passive_10005(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	
 
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 	if mainscreen.min_cards_for_combo >= 1:
 		mainscreen.min_cards_for_combo -= 1
@@ -3804,10 +3820,9 @@ func passive_item_10005(mainscreen:main, mybutton = null):
 	
 	#mainscreen.format_new_log("TRIGGERED 'CONTRARIAN'!")
 	
-	mybutton.stack -= 1
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+	if mainscreen.is_ending_skills == true:
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	
 	
 	mybutton.queued_trigger = false
@@ -3819,7 +3834,7 @@ func setup_desc_10005(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("CARDS NEEDED FOR COMBO -1\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)
 		
 	
@@ -3832,6 +3847,9 @@ func signal_passive_10006(mainscreen:main, mybutton = null):
 	mybutton.alt_stack = mainscreen.max_token_interest
 	mainscreen.max_token_interest = 0
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 func disconnect_passive_10006(mainscreen:main, mybutton = null):
 	mainscreen.base_token_reward -= 3
@@ -3848,10 +3866,9 @@ func passive_item_10006(mainscreen:main, mybutton = null):
 	
 	#mainscreen.format_new_log("TRIGGERED 'CONTRARIAN'!")
 	
-	mybutton.stack -= 1
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+	if mainscreen.is_ending_skills == true:
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	
 	
 	mybutton.queued_trigger = false
@@ -3865,7 +3882,7 @@ func setup_desc_10006(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)
 		
 	
@@ -3876,12 +3893,15 @@ func signal_passive_10008(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.connect("current_queue_skill_set" , mybutton.trigger_passive)
 	mainscreen.pickers_enabled += 1
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 	
 func disconnect_passive_10008(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.disconnect("current_queue_skill_set" , mybutton.trigger_passive)
-	mainscreen.pickers_enabled -= 1
+	mainscreen.pickers_enabled = 0
 	
 	
 	
@@ -3894,7 +3914,8 @@ func reserve_passive_10008(mainscreen:main, mybutton = null):
 func passive_item_10008(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	else:
 		
 		var n = 0
@@ -3915,8 +3936,7 @@ func passive_item_10008(mainscreen:main, mybutton = null):
 		
 		
 
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+
 
 	mybutton.queued_trigger = false
 	
@@ -3928,7 +3948,7 @@ func setup_desc_10008(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET +1 TRIGGER COUNT.\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return mainscreen.format_text(desc)	
 	
 	
@@ -3938,6 +3958,9 @@ func setup_desc_10008(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10009(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.sell_enabled -= 1
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 func disconnect_passive_10009(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -3973,7 +3996,7 @@ func setup_desc_10009(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 	
@@ -3989,6 +4012,9 @@ func setup_desc_10009(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10011(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.add_count += 1
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 func disconnect_passive_10011(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -4003,14 +4029,13 @@ func reserve_passive_10011(mainscreen:main, mybutton = null):
 func passive_item_10011(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	else:
 		
 		pass
 		
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+
 
 	mybutton.queued_trigger = false
 	
@@ -4021,7 +4046,7 @@ func setup_desc_10011(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 
@@ -4032,7 +4057,10 @@ func setup_desc_10011(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10012(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.connect("retriggered_5_times" , mybutton.trigger_passive)
-
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
+	
 	
 func disconnect_passive_10012(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -4048,7 +4076,8 @@ func reserve_passive_10012(mainscreen:main, mybutton = null):
 func passive_item_10012(mainscreen:main, mybutton = null):
 	print("@@10012 CHARGED!", mainscreen.current_queue_skill)
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	
 	else:
 		print("@@10012 TRIGGERED!", mainscreen.current_queue_skill)
@@ -4062,8 +4091,6 @@ func passive_item_10012(mainscreen:main, mybutton = null):
 
 
 	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
 
 	mybutton.queued_trigger = false
 	
@@ -4074,7 +4101,7 @@ func setup_desc_10012(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 
@@ -4086,7 +4113,9 @@ func setup_desc_10012(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10013(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.connect("combo_triggered" , mybutton.trigger_passive)
-
+	if mybutton.stack == 5:
+			mybutton.stack = mainscreen.today_rework_day + 4
+		
 	
 func disconnect_passive_10013(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -4102,7 +4131,8 @@ func reserve_passive_10013(mainscreen:main, mybutton = null):
 func passive_item_10013(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	else:
 		
 		var fintarget : MySkillButton
@@ -4133,9 +4163,6 @@ func passive_item_10013(mainscreen:main, mybutton = null):
 		
 		
 
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
 
 	mybutton.queued_trigger = false
 	
@@ -4146,7 +4173,7 @@ func setup_desc_10013(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 	
@@ -4158,7 +4185,9 @@ func setup_desc_10013(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10014(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.connect("removed_card" , mybutton.trigger_passive)
-
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 func disconnect_passive_10014(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -4174,7 +4203,8 @@ func reserve_passive_10014(mainscreen:main, mybutton = null):
 func passive_item_10014(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	
 	elif mainscreen.queued_skills.get_child(0) is MySkillButton:
 		if mainscreen.queued_skills.get_child(0).myindex != null:
@@ -4230,9 +4260,7 @@ func passive_item_10014(mainscreen:main, mybutton = null):
 			fintarget.animation_player.play("inactive_bounce")
 			mybutton.show_effect(Color.FIREBRICK, "+" + ItemDic.norm_items[str(fintarget.myindex)]["name"])
 			
-			
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
+
 
 	mybutton.queued_trigger = false
 	
@@ -4243,7 +4271,7 @@ func setup_desc_10014(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 	
@@ -4255,7 +4283,9 @@ func setup_desc_10014(mainscreen:main, mybutton = null) -> String:
 func signal_passive_10015(mainscreen:main, mybutton = null):
 	mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.connect("all_skills_finished_triggering" , mybutton.trigger_passive)
-
+	if mybutton.stack == 5:
+		mybutton.stack = mainscreen.today_rework_day + 4
+	
 	
 func disconnect_passive_10015(mainscreen:main, mybutton = null):
 	mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
@@ -4271,7 +4301,8 @@ func reserve_passive_10015(mainscreen:main, mybutton = null):
 func passive_item_10015(mainscreen:main, mybutton = null):
 	
 	if mainscreen.is_ending_skills == true:
-		mybutton.stack -= 1
+		if mainscreen.today_rework_day == mybutton.stack:
+			mybutton.to_be_deleted = true
 	else:
 		
 		if mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
@@ -4317,9 +4348,6 @@ func passive_item_10015(mainscreen:main, mybutton = null):
 			mybutton.animation_player.play("bounce")
 		
 
-	
-	if mybutton.stack == 0:
-		mybutton.to_be_deleted = true
 
 	mybutton.queued_trigger = false
 	
@@ -4330,7 +4358,7 @@ func setup_desc_10015(mainscreen:main, mybutton = null) -> String:
 	
 	if mybutton != null:
 		desc = tr("AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
-		desc = desc.replace("xxx", str(mybutton.stack))
+		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return mainscreen.format_text(desc)	
 	
@@ -4481,10 +4509,10 @@ func passive_item_30001(mainscreen:main, mybutton = null):
 	
 func setup_desc_30001(mainscreen:main, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 1.")
+	var desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 3.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 1.")
+		desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 3.")
 
 	return mainscreen.format_text(desc)	
 

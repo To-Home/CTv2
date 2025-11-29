@@ -308,10 +308,8 @@ msgstr ""
 "祝你好运！"
 
 #: MainScreen.tscn
-#, fuzzy
-#| msgid "[right] 30:29"
 msgid "[right]DEMO 0.2"
-msgstr "[right] 30:29"
+msgstr "[right]试玩版 0.2"
 
 #: MainScreen.tscn
 msgid "100"
@@ -481,7 +479,7 @@ msgstr "[right]天数: 1/40"
 msgid "[right]WEEK: 1/8"
 msgstr "[right]周数: 1/8"
 
-#: MainScreen.tscn
+#: MainScreen.tscn start_screen.tscn
 msgid "PERKS"
 msgstr "专长"
 
@@ -542,7 +540,7 @@ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
 msgstr "[center][color=red][wave amp=10]提升以赚取"
 
 #: MainScreen.tscn
-msgid "(?)  COMBOS"
+msgid "(?) COMBOS"
 msgstr "(?) 连击"
 
 #: MainScreen.tscn MainScreen.gd
@@ -575,13 +573,13 @@ msgstr "[center]启动中…"
 
 #: MainScreen.tscn
 msgid ""
-"[center]GIVE UP?\n"
+"[center]QUICK RESTART\n"
 "[font_size=20]\n"
 "THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 msgstr ""
-"[center]放弃？\n"
+"[center]快速重启\n"
 "[font_size=20]\n"
-"这将增加你的生涯失败次数。"
+"这将增加您的生涯失败次数。"
 
 #: MainScreen.tscn
 msgid "CONFIRM"
@@ -632,8 +630,12 @@ msgid "[center]VICTORY"
 msgstr "[center]胜利"
 
 #: MainScreen.tscn
-msgid "[center]\"THE MILLIONAIRE\""
-msgstr "[center]“百万富翁”"
+msgid ""
+"[center]\"THE MILLIONAIRE\"\n"
+"DEMO 0.2.0"
+msgstr ""
+"[center]\"百万富翁\"\n"
+"试玩版 0.2.0"
 
 #: MainScreen.tscn
 msgid ""
@@ -672,6 +674,22 @@ msgstr ""
 "法，以帮助改进[color=gold]内幕交易[/color]。\n"
 "谢谢！"
 
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr "[center][shake]已晋升"
+
+#: MainScreen.tscn
+msgid "[center]RESTARTING IN..."
+msgstr "[center]正在重启…"
+
+#: MainScreen.tscn
+msgid "[center]3.00"
+msgstr "[center]3.00"
+
+#: MainScreen.tscn
+msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+msgstr "[center][color=firebrick]失败记录将添加至您的历史"
+
 #: MainScreen.gd
 msgid "TEST STRING"
 msgstr "测试字符串"
@@ -697,8 +715,24 @@ msgid "SLOTS: "
 msgstr "槽位: "
 
 #: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr "[shake][center]已晋升"
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr "[color=firebrick][shake][center]已解雇"
+
+#: MainScreen.gd
 msgid "AWAITING OPENING BELL..."
 msgstr "等待开市钟…"
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr "[shake][color=green]恭喜！您已获得晋升"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr "[shake][color=firebrick]您已被解雇。"
 
 #: MainScreen.gd
 msgid "MONDAY"
@@ -736,13 +770,17 @@ msgstr "代币: "
 msgid "[center]WIN RATE: "
 msgstr "[center]胜率: "
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid " WINS "
 msgstr " 胜 "
 
 #: MainScreen.gd
 msgid " LOSSES)"
 msgstr " 负)"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
+msgstr "[shake][color=firebrick][center]已解雇"
 
 #: MainScreen.gd
 msgid "TOKENS:"
@@ -1360,6 +1398,10 @@ msgstr "删除"
 #: MainScreen.gd
 msgid "[color=firebrick]DELETE[/color]"
 msgstr "[color=firebrick]删除[/color]"
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
+msgstr "[b]连击所需卡牌数量： "
 
 #: MainScreen.gd
 msgid ""
@@ -2314,6 +2356,10 @@ msgid "STATS"
 msgstr "统计"
 
 #: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr "[游戏历史]"
+
+#: start_screen.tscn
 msgid "[CREDITS]"
 msgstr "[制作人员]"
 
@@ -2568,12 +2614,12 @@ msgid "[center]NAIIVE"
 msgstr "[center]NAIIVE"
 
 #: start_screen.tscn
-msgid "[center]MADE WITH GREAT HELP FROM"
-msgstr "[center]得到以下人士的大力帮助"
+msgid "[center]CONSULTED BY"
+msgstr "[center]顾问"
 
 #: start_screen.tscn
-msgid "[center]PSVM"
-msgstr "[center]PSVM"
+msgid "[center]PSVM, SEAN BORDENCA"
+msgstr "[center]PSVM, SEAN BORDENCA"
 
 #: start_screen.tscn
 msgid "[left]THEME MUSIC - FUNK MODULATOR BY"
@@ -2652,6 +2698,26 @@ msgstr "阳线"
 #: start_screen.tscn
 msgid " -NEGATIVE CANDLES"
 msgstr "阴线"
+
+#: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr "[center]游戏历史"
+
+#: start_screen.tscn
+msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+msgstr "[right]10胜 49负 (40% 胜率)"
+
+#: start_screen.tscn
+msgid "[center]ALL"
+msgstr "[center]全部"
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr "[center]<空>"
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr "卡牌"
 
 #: start_screen.tscn
 msgid "ERROR!"
@@ -2752,6 +2818,14 @@ msgstr ""
 "请启动Steam并重启程序。\n"
 "\n"
 "如果您认为这是误报，请通过Discord报告。"
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr " (胜率: "
+
+#: start_screen.gd
+msgid " LOSSES"
+msgstr "负"
 
 #: start_screen.gd
 msgid ""
@@ -2952,6 +3026,14 @@ msgstr ""
 "稀有\n"
 "商店\n"
 "("
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr "[center]选择 xxx 张负面卡牌"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr "[center]选择 xxx 张正面卡牌"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]PERK SELECTED"
@@ -4307,6 +4389,61 @@ msgid ""
 "DECK."
 msgstr "每天结束时，将一张随机编号的公牛或熊卡牌加入卡组。"
 
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]第 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NORMAL"
+msgstr "[right]普通"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]HARD"
+msgstr "[right]困难"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]VERY HARD"
+msgstr "[right]非常困难"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]NIGHTMARE"
+msgstr "[right]噩梦"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]IMPOSSIBLE"
+msgstr "[right]不可能"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]已晋升"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]第 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]已解雇"
+
+#: history_box_0.tscn
+msgid "[right][color=red]DAY 14/20\n"
+msgstr "[right][color=red]第 14/20 天\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]NORMAL\n"
+msgstr "[right][color=red]普通\n"
+
+#: history_box_0.tscn
+msgid "[right][color=red]2022 / 12 / 22\n"
+msgstr "[right][color=red]2022 / 12 / 22\n"
+
+#: history_box_0.tscn
+msgid "[center][color=red]2022 / 2 / 10\n"
+msgstr "[center][color=red]2022 / 2 / 10\n"
+
+#~ msgid "[center]MADE WITH GREAT HELP FROM"
+#~ msgstr "[center]得到以下人士的大力帮助"
+
 #~ msgid "TRIGGERED 'CORRECTIONS'!"
 #~ msgstr "触发了'市场调整'！"
 
@@ -4357,9 +4494,6 @@ msgstr "每天结束时，将一张随机编号的公牛或熊卡牌加入卡组
 
 #~ msgid "THU"
 #~ msgstr "星期四"
-
-#~ msgid "[color=firebrick]FRI"
-#~ msgstr "[color=firebrick]星期五"
 
 #~ msgid "[right]TYPE\n"
 #~ msgstr "[right]类型\n"

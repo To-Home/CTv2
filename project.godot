@@ -98,8 +98,8 @@ scroll_down={
 locale/translation_remaps={
 "res://fonts/Kubasta.ttf": PackedStringArray("res://fonts/BIOSfontII.ttf:ko")
 }
-locale/translations=PackedStringArray("res://Translations/ko.po", "res://Translations/zh_CN.po", "res://Translations/zh_TW.po", "res://Translations/ja.po")
-locale/translations_pot_files=PackedStringArray("res://MainScreen.tscn", "res://MainScreen.gd", "res://items/ItemDic.gd", "res://start_screen.tscn", "res://start_screen.gd", "res://Singletons/SaveNum.gd", "res://Tutorial.gd", "res://EndReports/daily_report.tscn", "res://EndReports/daily_report.gd", "res://EndReports/day_end_shop.gd", "res://EndReports/day_end_shop.tscn", "res://MySkills/my_passive_0.tscn", "res://MySkills/my_passive_0.gd", "res://MySkills/my_skill_0.tscn", "res://MySkills/my_skill_0.gd", "res://settings.tscn", "res://settings.gd", "res://deck_display.gd", "res://deck_display.tscn", "res://items/PassiveDic.gd", "res://history_box_0.tscn", "res://history_box_0.gd")
+locale/translations=PackedStringArray("res://Translations/zh_CN.po", "res://Translations/zh_TW.po", "res://Translations/ja.po", "res://Translations/ko.po")
+locale/translations_pot_files=PackedStringArray("res://MainScreen.tscn", "res://MainScreen.gd", "res://items/ItemDic.gd", "res://start_screen.tscn", "res://start_screen.gd", "res://Singletons/SaveNum.gd", "res://Tutorial.gd", "res://EndReports/daily_report.tscn", "res://EndReports/daily_report.gd", "res://EndReports/day_end_shop.gd", "res://EndReports/day_end_shop.tscn", "res://MySkills/my_passive_0.tscn", "res://MySkills/my_passive_0.gd", "res://MySkills/my_skill_0.tscn", "res://MySkills/my_skill_0.gd", "res://settings.tscn", "res://settings.gd", "res://deck_display.gd", "res://deck_display.tscn", "res://items/PassiveDic.gd", "res://history_box_0.tscn", "res://history_box_0.gd", "res://items/PillsDic.gd", "res://etcContent/pill_0.gd", "res://etcContent/pill_0.tscn", "res://EndReports/PoolIcon0.gd")
 locale/include_text_server_data=true
 locale/test="en"
 locale/locale_filter_mode=0

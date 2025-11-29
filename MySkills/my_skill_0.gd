@@ -45,7 +45,9 @@ var maxtags = 3
 
 var mycolor: String = "NULL"
 
-	
+var draw_day : int = 0
+var last_trigger_day = 0
+
 #HOW MANY TIMES THIS CARD HAS BEEN TRIGGERED TODAY
 var has_triggered_for = 0:
 	set(value):
@@ -83,6 +85,9 @@ var remove_queued = false:
 			else:
 				broken_thumb.visible = true
 				self.modulate = Color(0.5, 0.5, 0.5, 1)
+				
+				if is_locked == true:
+					lock_thumb.texture = load("res://Graphics/UI/remakeskillicons/broken_lock.png")
 				
 				if ItemDic.has_method("on_delete_" + str(myindex)) == true:
 					var c = Callable(ItemDic, "on_delete_" + str(myindex))
@@ -132,20 +137,20 @@ var tags : Dictionary:
 		tags = value
 		
 
-		for x in tag_icons.get_children():
-			tag_icons.remove_child(x)
-			x.queue_free()
-		
-		var numb = 0
-		
-		for x in tags.size():
-			
-			var index = tags.keys()[numb]
-			var new : TextureRect = tag_icon_0.duplicate()
-			tag_icons.add_child(new)
-			new.texture = UpgradeDic.norm_ups[str(index)]["thumbnail"]
-			new.visible = true
-			numb += 1
+#		for x in tag_icons.get_children():
+#			tag_icons.remove_child(x)
+#			x.queue_free()
+#
+#		var numb = 0
+#
+#		for x in tags.size():
+#
+#			var index = tags.keys()[numb]
+#			var new : TextureRect = tag_icon_0.duplicate()
+#			tag_icons.add_child(new)
+#			new.texture = UpgradeDic.norm_ups[str(index)]["thumbnail"]
+#			new.visible = true
+#			numb += 1
 
 
 @onready var stack_display = $StackDisplay
@@ -157,7 +162,7 @@ var level : int:
 		level = value
 		level_display.text = "+"
 		
-		if level != 0:
+		if level != 0 or temp_level != 0:
 			level_display.text = "+"
 			level_display.visible = true
 #			if level < 5:
@@ -179,7 +184,25 @@ var level : int:
 				"tags": {},
 				"level": level
 			}
+
+
+var temp_level : int:
+	set(value):
+		temp_level = value
+		level_display.text = "+"
 		
+		if level != 0 or temp_level != 0:
+			level_display.text = "+"
+			level_display.visible = true
+#			if level < 5:
+#				level_display.text = "[right]+"
+#			elif level <10:
+#				level_display.text = "[right]++"
+#			else:
+#				level_display.text = "[right]+++"
+		else:
+			level_display.visible = false
+
 var stack : float = 0:
 	set(value):
 		stack = value
@@ -224,6 +247,7 @@ var tag105_done = false
 var tag106_done = false
 var tag109_done = false
 
+var already_drawn = false
 
 func setup_button(internal = false, only_visuals = false):
 	if myindex != null:
@@ -331,10 +355,10 @@ func setup_button(internal = false, only_visuals = false):
 		
 		
 		
-		if ItemDic.has_method("setup_on_draw_" + str(myindex)) == true:
+		if mainscreen.on_load == false and already_drawn == false and ItemDic.has_method("setup_on_draw_" + str(myindex)) == true:
 			var c = Callable(ItemDic, "setup_on_draw_" + str(myindex))
 			c.call(mainscreen, self)
-			
+			already_drawn = true
 		
 func _on_pressed_gen_chart():
 	if myindex != null and cooldown_progress_bar.visible == false:
@@ -406,6 +430,7 @@ func _on_pressed_gen_chart():
 		var c = Callable(ItemDic, "active_item_" + str(myindex))
 		c.call(mainscreen, self)
 		
+		mainscreen.prev_played_cards += [myindex]
 		
 		
 		#ADD COPY UPON 'MADNESS'
@@ -559,6 +584,9 @@ func _on_mouse_entered():
 				var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 				
 				tooltip_desc.text = c.call(mainscreen, self)
+				if temp_level != 0:
+					tooltip_desc.text += "\n(MERGE BONUS: +" + str(temp_level) + " RETRIGGERS)"
+					
 				tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 				
 				var n = 0
@@ -576,35 +604,35 @@ func _on_mouse_entered():
 				
 				var numb = 0
 				
-				tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
-				
-				for x in tags.size():
-					var index = tags.keys()[numb]
-					if tags[index] == 1:
-						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
-						
-						
-					else:
-						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
-					
-					#UPGRADE +INFO SETUP
-					tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
-					var a = Callable(UpgradeDic, "setup_desc_" + str(index))
-					tag_0_desc.text =  a.call(mainscreen, self, tags[index])
-					
-					tag_0_title.text = mainscreen.format_text(tag_0_title.text)
-					tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
-					tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
-					
-					var new = tag_0.duplicate()
-					tag_desc_container.add_child(new)
-					new.visible = true
-					
-					
-					numb += 1
-					
-					if numb != tags.size():
-						tooltip_up.text += ", "
+#				tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
+#
+#				for x in tags.size():
+#					var index = tags.keys()[numb]
+#					if tags[index] == 1:
+#						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+#
+#
+#					else:
+#						tooltip_up.text += str(UpgradeDic.norm_ups[str(index)]["name"]) + "+" + str(tags[index]) + "[/color]"
+#
+#					#UPGRADE +INFO SETUP
+#					tag_0_title.text = str(UpgradeDic.norm_ups[str(index)]["name"]) + "[/color]"
+#					var a = Callable(UpgradeDic, "setup_desc_" + str(index))
+#					tag_0_desc.text =  a.call(mainscreen, self, tags[index])
+#
+#					tag_0_title.text = mainscreen.format_text(tag_0_title.text)
+#					tag_0_desc.text = mainscreen.format_text(tag_0_desc.text)
+#					tag_0.custom_minimum_size.y = tag_0_desc.get_content_height() + 55
+#
+#					var new = tag_0.duplicate()
+#					tag_desc_container.add_child(new)
+#					new.visible = true
+#
+#
+#					numb += 1
+#
+#					if numb != tags.size():
+#						tooltip_up.text += ", "
 				
 				#THIS IS FOR DISPLAYING INDIVIDUAL TAG TOOLTIPS!!
 				#TO BE ADDED
@@ -682,6 +710,23 @@ func _on_mouse_entered():
 				
 				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
 				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
+			
+			elif mainscreen.hand_mode_merge == true:
+				
+				skillmode_thumb.texture = load("res://Graphics/UI/skills/merge.png")
+				skillmode_thumb.visible = true
+				
+				#modify_cost_tooltip.visible = true
+				modify_type_text.text = tr("MERGE")
+				
+				if mainscreen.hand_modify_cost <= 1:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKEN")
+				else:
+					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
+				
+				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
+				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
+				
 				
 			elif mainscreen.hand_mode_remove == true:
 				
@@ -797,10 +842,56 @@ func _on_pressed():
 				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
 				mainscreen.token_text.shake_hori()
 				mainscreen.newday_animation.play("ScreenShake_weak")
+		
+		elif mainscreen.hand_mode_merge == true:
+			if mainscreen.mode_move_target_1 == null:
+				mainscreen.mode_move_target_1 = self
+				blip.play()
+				
+			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self and mainscreen.mode_move_target_1.myindex == myindex:
+				mainscreen.merged_card.emit()
+				#var parent = self.get_parent()
+				#var myplace = self.get_index()
+				var target = mainscreen.mode_move_target_1
+				
+				temp_level += 1
+				remaining_repeat_count += 1
+				
+				
+				skillmode_thumb.visible = false
+				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
+				mainscreen.mode_move_target_1 = null
+				
+				mainscreen.full_deck.erase(str(target.mydictkey))
+				mainscreen.removed_card.emit()
+				target.remove_queued = true
+				
+				mainscreen.remove_skill(target)
+				
+				mainscreen.tokens -= mainscreen.hand_modify_cost
+				
+				mainscreen.hand_modify_cost += 2
+				blip.play()
+				
+				
+			elif mainscreen.mode_move_target_1 == self:
+				mainscreen.mode_move_target_1 = null
+				mainscreen.hand_mode_norm = true
+			
+			else:
+				#mainscreen.sell_negative.play()
+				cant_move_audio.play()
+				mainscreen.mode_move_target_1 = null
+				mainscreen.hand_mode_norm = true
+				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
+				mainscreen.token_text.shake_hori()
+				mainscreen.newday_animation.play("ScreenShake_weak")
+				
 				
 				
 		elif mainscreen.hand_mode_remove == true:
-			if mainscreen.tokens >= mainscreen.hand_modify_cost:
+			if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
+				
 				grey_block.visible = true
 				skillmode_thumb.visible = false
 				mainscreen.remove_skill(self)
@@ -1138,6 +1229,11 @@ var skill_triggered = false
 var effect_tween
 
 func play_bounce():
+	
+	
+	mainscreen.boost_display_setup()
+	
+	#fall
 	if mainscreen.changeamount < 0:
 		
 #		if mainscreen.changeamount < -10:
@@ -1148,7 +1244,7 @@ func play_bounce():
 #			mainscreen.vfx_ap.play("midloss")
 		
 		
-		if mainscreen.changeamount < -5:
+		if (mainscreen.changeamount <= -10):# and mainscreen.gain_percent < -40) or mainscreen.changeamount < -15:
 			if mainscreen.card_sfx_low_level == 1:
 				mainscreen.card_sfx_low_1.play()
 			elif mainscreen.card_sfx_low_level == 2:
@@ -1161,51 +1257,111 @@ func play_bounce():
 #					mainscreen.card_sfx_4.pitch_scale += 0.1
 				
 			mainscreen.card_sfx_low_level += 1
-			
+			animation_player.stop()
+			animation_player.play("megaBounce")
+		elif mainscreen.changeamount < -5:
+			animation_player.stop()
+			animation_player.play("big_bounce")
+		else:
+			animation_player.stop()
+			animation_player.play("bounce")	
 			
 		mainscreen.new_day_low.play()
 		mainscreen.price_dropped.emit()
-
+	
+	#rise
 	elif mainscreen.changeamount >= 0:
 		
-		if mainscreen.changeamount > 5:
+		if (mainscreen.changeamount >= 10):# and mainscreen.gain_percent > 50 * mainscreen.today_rework_week) or mainscreen.changeamount > 20:
+		
 			#mainscreen.vfx_ap.play("midgain")
-			if mainscreen.frame_sprite_gain.visible == true:
-				if mainscreen.frame_sprite_gain.frame != 5 and mainscreen.gain_percent > 50:
-					mainscreen.vfx_ap.play("highgain")
-				else:
-					pass
-			else:
-				if mainscreen.gain_percent > 10:
-					mainscreen.vfx_ap.play("midgain")
+			animation_player.stop()
+			animation_player.play("megaBounce")
+			
+			mainscreen.new_day_high.volume_db = 13
+			mainscreen.new_day_high.play()
 			
 
-			if mainscreen.card_sfx_level == 1:
-				mainscreen.card_sfx_1.play()
-			elif mainscreen.card_sfx_level == 2:
-				mainscreen.card_sfx_2.play()
-			elif mainscreen.card_sfx_level == 3:
-				mainscreen.card_sfx_3.play()
-			else:
-				mainscreen.card_sfx_4.play()
+#			if mainscreen.card_sfx_level == 1:
+#				mainscreen.card_sfx_1.play()
+#			elif mainscreen.card_sfx_level == 2:
+#				mainscreen.card_sfx_2.play()
+#			elif mainscreen.card_sfx_level == 3:
+#				mainscreen.card_sfx_3.play()
+#			elif mainscreen.card_sfx_level == 4:
+#				mainscreen.card_sfx_4.play()
+#			elif mainscreen.card_sfx_level == 5:
+#				mainscreen.card_sfx_5.play()
+#			elif mainscreen.card_sfx_level == 6:
+#				mainscreen.card_sfx_6.play()
+#			elif mainscreen.card_sfx_level == 7:
+#				mainscreen.card_sfx_7.play()
+#			elif mainscreen.card_sfx_level == 8:
+#				mainscreen.card_sfx_8.play()
+#			elif mainscreen.card_sfx_level == 9:
+#				mainscreen.card_sfx_9.play()
+#			elif mainscreen.card_sfx_level == 10:
+#				mainscreen.card_sfx_10.play()
+#			elif mainscreen.card_sfx_level == 11:
+#				mainscreen.card_sfx_11.play()
+#
+#			else:
+#				mainscreen.card_sfx_12.play()
 	#				if mainscreen.card_sfx_level > 4:
 	#					mainscreen.card_sfx_4.pitch_scale += 0.1
 					
 			mainscreen.card_sfx_level += 1
 			
+		elif mainscreen.changeamount > 5:
+			animation_player.stop()
+			animation_player.play("big_bounce")
+			mainscreen.new_day_high.volume_db = 11
+			mainscreen.new_day_high.play()
+			
+		else:
+			animation_player.stop()
+			animation_player.play("bounce")	
+			mainscreen.new_day_high.volume_db = 10
+			mainscreen.new_day_high.play()
 #
 #		elif mainscreen.changeamount > 5:
 #			mainscreen.vfx_ap.play("midgain")
 		
 		
-		mainscreen.new_day_high.play()
+		if mainscreen.frame_sprite_gain.visible == true:
+			if mainscreen.frame_sprite_gain.frame != 5 and mainscreen.gain_percent > (300*mainscreen.today_rework_week) and mainscreen.high_gain_ambience.volume_db != 0:
+				mainscreen.vfx_ap.play("highgain")
+				mainscreen.value_outline_2.visible = true
+				mainscreen.high_gain_ambience.volume_db = -3
+				
+#			else:
+#				if mainscreen.high_gain_ambience.volume_db != 0 and mainscreen.gain_percent > (1000*mainscreen.today_rework_week):
+#					mainscreen.vfx_ap.play("megagain")
+#					mainscreen.value_outline_highlight.visible = true
+#					mainscreen.high_gain_ambience.volume_db = 0
+#				elif mainscreen.frame_sprite_gain.frame == 6:
+#					mainscreen.vfx_ap.play("megagain_flash")
+#					mainscreen.value_outline_highlight.visible = true
+#					mainscreen.high_gain_ambience.volume_db = 3
+				
+		elif mainscreen.gain_percent > 100:
+				mainscreen.vfx_ap.play("midgain")
+				mainscreen.value_outline_1.visible = true
+				
+				if mainscreen.high_gain_ambience.playing == false:
+					mainscreen.high_gain_ambience.volume_db = -6
+					mainscreen.high_gain_ambience.play()
+				
+				
+				
+		
 		mainscreen.price_raised.emit()
 	
-	if mainscreen.changeamount >= 5 or mainscreen.changeamount <= -5:
-		animation_player.stop()
-		animation_player.play("megaBounce")
-	else:
-		animation_player.play("bounce")	
+	
+
+		
+	
+	
 	
 
 func show_effect():
@@ -1233,5 +1389,31 @@ func show_effect():
 @onready var conditional_viewer = $ConditionalViewer
 @onready var combo_effect = $ComboEffect
 @onready var big_bounce_effect = $BigBounceEffect
+
+@onready var combo_player = $ComboPlayer
+
+
+@onready var lock_thumb = $LockThumb
+
+
+var is_locked = false:
+	set(value):
+		if value == true and is_locked == false:
+			mainscreen.locked_card.emit()
+			if ItemDic.has_method("on_lock_" + str(myindex)) == true:
+				var c = Callable(ItemDic, "on_lock_" + str(myindex))
+				c.call(mainscreen, self)
+			
+		is_locked = value
+		
+		if remove_queued == false:
+			lock_thumb.texture = load("res://Graphics/UI/remakeskillicons/lock.png")
+		else:
+			lock_thumb.texture = load("res://Graphics/UI/remakeskillicons/broken_lock.png")
+			
+		if is_locked == true:
+			lock_thumb.visible = true
+		else:
+			lock_thumb.visible = false
 
 

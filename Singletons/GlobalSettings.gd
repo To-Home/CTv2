@@ -25,6 +25,7 @@ class_name global_settings
 @export var mouse_move : bool = true
 
 @export var screenshake : bool = true
+@export var flash : bool = true
 
 @export var noise : bool = true
 @export var big_tooltip : bool = false

@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_sl7ox"]
 [ext_resource type="Script" path="res://start_screen.gd" id="2_na2re"]
 [ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="3_y8cmv"]
-[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
+[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="5_4aa8n"]
 [ext_resource type="Texture2D" uid="uid://c1vcq8ekdqb8i" path="res://promo/big_pharma.png" id="5_l6q1r"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="5_pefmr"]
@@ -2090,10 +2090,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 69884.0
-offset_top = 35011.0
-offset_right = 35210.0
-offset_bottom = 35303.0
+offset_left = 70036.0
+offset_top = 35087.0
+offset_right = 35286.0
+offset_bottom = 35379.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("4_5ry2v")
 can_add_swatches = false
@@ -2130,10 +2130,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 69884.0
-offset_top = 35009.0
-offset_right = 35210.0
-offset_bottom = 35301.0
+offset_left = 70036.0
+offset_top = 35085.0
+offset_right = 35286.0
+offset_bottom = 35377.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("4_5ry2v")
 can_add_swatches = false

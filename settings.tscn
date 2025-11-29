@@ -1,6 +1,6 @@
 [gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://bkl8t5i1mgsb0" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -333,9 +333,9 @@ mouse_filter = 2
 [node name="DisplayTitle" type="RichTextLabel" parent="Display"]
 layout_mode = 0
 offset_left = 331.0
-offset_top = 55.0
+offset_top = 51.0
 offset_right = 579.0
-offset_bottom = 137.0
+offset_bottom = 133.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
 theme_override_font_sizes/normal_font_size = 30
@@ -559,9 +559,9 @@ offset_bottom = 40.0
 [node name="DisplayTitle" type="RichTextLabel" parent="Gameplay"]
 layout_mode = 0
 offset_left = 567.0
-offset_top = 55.0
+offset_top = 51.0
 offset_right = 815.0
-offset_bottom = 137.0
+offset_bottom = 133.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
 theme_override_font_sizes/normal_font_size = 30
@@ -571,9 +571,10 @@ text = "[GAMEPLAY]"
 [node name="VBoxContainer" type="VBoxContainer" parent="Gameplay"]
 layout_mode = 0
 offset_left = 533.0
-offset_top = -41.0
+offset_top = -48.0
 offset_right = 573.0
-offset_bottom = 135.0
+offset_bottom = 146.0
+theme_override_constants/separation = 2
 
 [node name="DisplayMode" type="Control" parent="Gameplay/VBoxContainer"]
 custom_minimum_size = Vector2(0, 26)
@@ -675,6 +676,40 @@ theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "SCREENSHAKE"
+script = ExtResource("10_xnsd4")
+
+[node name="FovEffect2" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FlashButton" type="Button" parent="Gameplay/VBoxContainer/FovEffect2"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 141.0
+offset_right = 249.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("1_mnliy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/FovEffect2"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 144.0
+offset_right = 228.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "SCREEN FLASH"
 script = ExtResource("10_xnsd4")
 
 [node name="DisplayMode4" type="Control" parent="Gameplay/VBoxContainer"]
@@ -987,6 +1022,9 @@ texture = ExtResource("11_ee15n")
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_mouse_exited"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/FovEffect/FovButton" to="." method="_on_fov_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/FovEffect2/FlashButton" to="." method="_on_flash_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/FovEffect2/FlashButton" to="." method="_on_flash_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/FovEffect2/FlashButton" to="." method="_on_flash_button_pressed"]
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_mouse_exited"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode4/BigTooltipButton" to="." method="_on_big_tooltip_button_pressed"]

@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://cr5i7njytnrwg"
+path="res://.godot/imported/loadingbar.gif-4804e0fed8638957c51148d92e4d135a.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/FRAMES/loadingbar.gif"
+dest_files=["res://.godot/imported/loadingbar.gif-4804e0fed8638957c51148d92e4d135a.tres"]
+
+[params]
+

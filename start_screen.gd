@@ -3,6 +3,8 @@ extends Node2D
 
 
 
+@onready var color_rect_no_anim = $ColorRect_NoAnim
+@onready var color_rect = $ColorRect
 
 
 
@@ -39,6 +41,9 @@ var zoom_level = 1
 
 var posi_bar_col : String = Color.GREEN.to_html()
 var nega_bar_col : String = Color.FIREBRICK.to_html()
+
+
+var enable_flash = true
 
 func _ready():
 	print("??? START SCREEN READY")
@@ -95,7 +100,7 @@ func _ready():
 			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
 			"difficulty_status": global_save_data.difficulty_status.duplicate(),
 			
-			"update_036_booted": global_save_data.update_036_booted
+			"update_036_booted": true
 			
 			}
 			
@@ -165,6 +170,7 @@ func _ready():
 			"glow" : data.glow,
 			"mouse_move" : data.mouse_move,
 			"screenshake" : data.screenshake,
+			"flash" : data.flash,
 			"game_speed" : data.game_speed,
 			"screen_res_x" : data.screen_res_x,
 			"screen_res_y" : data.screen_res_y,
@@ -218,6 +224,11 @@ func _ready():
 
 		if global_settings_data.has("screenshake") == false:
 			global_settings_data["screenshake"] = preset_data.screenshake
+		
+		if global_settings_data.has("flash") == false:
+			global_settings_data["flash"] = preset_data.flash
+		
+		
 		
 		if global_settings_data.has("fov") == false:
 			global_settings_data["fov"] = preset_data.fov
@@ -348,11 +359,12 @@ func _ready():
 	
 	if SaveNum.all_difficulties["0"]["cleared_chars"].has(float(1)):
 		select_difficulty_text.text = "[center]NORMAL"
-		while select_difficulty_text.text.length() < 9:
-			select_difficulty_text.text += " "
+#		while select_difficulty_text.text.length() < 9:
+#			select_difficulty_text.text += " "
 		
 		win_checkmark.visible = true
-		win_checkmark.position.x = select_difficulty_text.get_content_width() + 20
+		win_checkmark.global_position.x = confirm_no_data_3.global_position.x
+		win_checkmark.global_position.x += confirm_no_data_3.get_content_width() + 10
 	else:
 		win_checkmark.visible = false
 	#QUEUE UP ALL ACH ALERTS
@@ -488,8 +500,8 @@ func popup_next_alert():
 		
 		
 		var desc = tr("[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!")
-		desc = desc.replace("xxx1", parsed_save["ach_queue_dic"][str(target)]["type"])
-		desc = desc.replace("xxx2", parsed_save["ach_queue_dic"][str(target)]["name"])
+		desc = desc.replace("xxx1", tr(parsed_save["ach_queue_dic"][str(target)]["type"]))
+		desc = desc.replace("xxx2", tr(parsed_save["ach_queue_dic"][str(target)]["name"]))
 		
 		desc = parsed_save["ach_queue_dic"][str(target)]["unlock_message"]
 		
@@ -729,6 +741,7 @@ func display_save_info():
 		confirm_load.disabled = false
 		
 		confirm_load.text = tr("LOAD")
+		
 		confirm_delete.disabled = false
 	else:
 #		if FileAccess.file_exists("user://savegame0.save") == true:
@@ -891,21 +904,22 @@ func check_can_start():
 				if SaveNum.all_difficulties[str(SaveNum.difficulty)]["cleared_chars"].has(float(SaveNum.current_char)):
 					#print("^^^^^^^^ 2")
 					
-					var difstring : String = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]# + "   "
+					var difstring : String = tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])# + "   "
 					
-					while difstring.length() < 9:
-						difstring += " "
-					
+#					while difstring.length() < 9:
+#						difstring += " "
+#
 					
 					select_difficulty_text.text = "[center]" + difstring
 					
 					win_checkmark.visible = true
-					win_checkmark.position.x = select_difficulty_text.get_content_width() + 20
+					win_checkmark.global_position.x = confirm_no_data_3.global_position.x
+					win_checkmark.global_position.x += confirm_no_data_3.get_content_width() + 10
 				
 				else:
 					#print("^^^^^^^^ 3")
 					win_checkmark.visible = false
-					select_difficulty_text.text = "[center]" + SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+					select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 				
 		else:
 			confirm_load.disabled = true
@@ -981,7 +995,7 @@ func update_portrait():
 		confirm_no_data.visible = false
 		confirm_no_data_locked.visible = true
 		
-		confirm_no_data_lock_desc.text = "[center]" + SaveNum.prof_names[portrait_id]["lock_desc"]
+		confirm_no_data_lock_desc.text = "[center]" + tr(SaveNum.prof_names[portrait_id]["lock_desc"])
 	
 	
 	if portrait_id != 1:
@@ -1016,9 +1030,9 @@ func update_portrait():
 	
 	
 	SaveNum.current_char = portrait_id
-	profile_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
-	profile_name_data_lock.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
-	confirm_name_data.text = "[center]" + str(SaveNum.prof_names[portrait_id]["name"])
+	profile_name_data.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
+	profile_name_data_lock.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
+	confirm_name_data.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
 	
 	check_can_start()
 	
@@ -1136,7 +1150,7 @@ func _on_next_difficulty_pressed():
 		if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
 			select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
 		else:
-			select_difficulty_text.text = "[center]" + SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+			select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 			
 			
 			
@@ -1277,8 +1291,11 @@ func _on_confirm_load_pressed():
 	play_audio.play()
 	var tween = self.create_tween()
 	tween.tween_property(bgm, "volume_db", -100, 2).set_trans(Tween.TRANS_LINEAR)
-	animation_player.play("load")
 	
+	if enable_flash == true:
+		animation_player.play("load")
+	else:
+		animation_player.play("load_noflash")
 	
 func load_game():
 	
@@ -1839,6 +1856,15 @@ func setup_settings():
 	
 	if global_settings_data["fov"] == true:
 		card_popup = true
+	
+	if global_settings_data["flash"] == true:
+		enable_flash = true
+		color_rect.visible = true
+		color_rect_no_anim.visible = false
+	else:
+		enable_flash = false
+		color_rect.visible = false
+		color_rect_no_anim.visible = true
 		
 	if global_settings_data["glow"] == true:
 		world_environment.environment.glow_enabled = true

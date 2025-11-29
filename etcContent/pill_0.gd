@@ -29,7 +29,7 @@ func _on_pill_image_mouse_entered():
 	
 	if myindex != null and interact_button.visible == false:
 		pill_tooltip.visible = true
-		pill_tooltip_name.text = "[b]" + str(PillsDic.norm_items[str(myindex)]["name"])
+		pill_tooltip_name.text = "[b]" + tr(str(PillsDic.norm_items[str(myindex)]["name"]))
 		
 
 		
@@ -79,7 +79,7 @@ func _input(event):
 						x.interact_button.visible = false
 					interact_button.visible = true
 					
-					sell_button.text = "SELL (+" + str(mainscreen.pill_sell_price) + ")"
+					sell_button.text = tr("SELL (+") + str(mainscreen.pill_sell_price) + ")"
 					
 					var c = Callable(PillsDic, "can_use_" + str(myindex))
 					

@@ -21,6 +21,10 @@
 # res://items/PassiveDic.gd
 # res://history_box_0.tscn
 # res://history_box_0.gd
+# res://items/PillsDic.gd
+# res://etcContent/pill_0.gd
+# res://etcContent/pill_0.tscn
+# res://EndReports/PoolIcon0.gd
 #
 # FIRST AUTHOR < EMAIL @ADDRESS>, YEAR.
 #
@@ -58,12 +62,12 @@ msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOU OWN AT LEAST THE TARGET AMOUNT."
+msgid "AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOUR BALANCE AT LEAST MEETS THE TARGET AMOUNT."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "IF YOU FAIL TO MEET THE TARGET, YOUR CONTRACT WILL BE TERMINATED - IN OTHER WORDS, YOU'LL BE [color=firebrick]KICKED OUT[/color]."
+msgid "IF YOU FAIL TO REACH THE TARGET, YOU'LL BE [color=firebrick]FIRED[/color], IMMEDIATELY."
 msgstr ""
 
 #: MainScreen.tscn
@@ -73,7 +77,7 @@ msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE FOR 4 WEEKS, OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
+msgid "FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 4 WEEKS, OR 20 DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
 msgstr ""
 
 #: MainScreen.tscn
@@ -83,202 +87,308 @@ msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "AT THE START OF EACH DAY, TEN CARDS WILL BE QUEUED, READY TO TRIGGER."
+msgid "AT THE START OF EACH DAY, TEN CARDS WILL BE DRAWN FROM YOUR DECK."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "THESE CARDS WILL BE RANDOMLY PICKED FROM YOUR DECK."
+msgid "WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO SEE EACH OF THEIR EFFECTS"
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "DURING THE MARKET PHASE, YOU MAY TAKE ONE OF TWO ACTIONS: TRADE, OR SKIP."
+msgid "CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "IF YOU EXPECT TO MAKE PROFIT, `TRADE' WOULD BE THE PREFERRED OPTION. USUALLY, THAT'D BE WHEN THE PRICE IS EXPECTED TO RISE."
+msgid "GENERALLY, YOU'D WANT TO `TRADE' WHEN THE PRICE IS EXPECTED TO RISE, AND `SKIP' IF NOT."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "PRESSING THIS BUTTON WILL AUTOMATICALLY BUY MAXIMUM AMOUNT OF SHARES POSSIBLE, AND SELL THEM AFTER ALL THE QUEUED CARDS TRIGGER."
+msgid "AS WE ARE SEEING A LOT OF BULLS TODAY, LET'S GIVE `TRADE' A TRY."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "ON THE OTHER HAND, IF YOU DON'T LIKE THE CARDS YOU SEE, YOU CAN SKIP THE DAY TO EARN BONUS TOKENS INSTEAD."
+msgid "NOW WATCH HOW THESE NUMBERS MOVE, AS YOU MAKE YOUR PURCHASE..."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid ""
-"TOKENS CAN BE USED TO MODIFY YOUR QUEUE. WITH TOKENS, YOU MAY DISCARD OR [color=gold]MOVE[/color] YOUR CARDS.\n"
-"TRY IT!"
+msgid "CLICKING 'TRADE' WILL BUY AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "FIRST MODIFICATION OF THE DAY IS ALWAYS FREE; BUT THE COST WILL RISE EVERY TIME YOU MAKE AN EDIT."
+msgid "AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S SEE THEM GO!"
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "TO SEE WHAT TRADING FEELS LIKE, LET'S END THE MARKET PHASE BY PRESSING `TRADE'."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "AS THE MARKET CLOSES, YOU WILL BE GRANTED BONUS TOKENS."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "PRESS NEXT TO PROCEED TO AFTERMARKET."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "IN AFTERMARKET, YOU CAN CHOOSE TWO CARDS TO ADD TO THE DECK - ONE THAT LIFTS THE PRICE, AND ANOTHER THAT LOWERS IT."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "MAKE YOUR CHOICE, AND PRESS CONFIRM TO CONTINUE."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "AFTER YOU SELECT THE CARDS, YOU'LL BE DIRECTED TO THE SHOP."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "HERE, YOU CAN UPGRADE AND DELETE CARDS FROM YOUR DECK, OR BUY POWERFUL PERKS."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "LET'S TRY BUYING A PERK."
+msgid "ONCE THE CARDS FINISH TRIGGERING, ALL YOUR SHARES WILL BE SOLD AT A NEW PRICE. LOOK!"
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
 msgid ""
-"\n"
-"I'LL GIVE YOU A FEW TOKENS SO YOU CAN GIVE IT A TRY."
+"SPLENDID!\n"
+"HONEST PAY, FOR HONEST WORK.\n"
+"YOU MADE [color=gold]$60[/color], JUST LIKE THAT."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "PERKS ARE POWERFUL PASSIVES THAT WILL ASSIST YOUR TRADES. SELECT ONE, AND LET'S MOVE TO THE NEXT DAY."
+msgid "OK, NOW LET'S HEAD OVER TO THE AFTERMARKET."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid ""
-"OK, THIS IS YOUR BRIGHT NEW DAY!\n"
-"BUT... IT SEEMS LIKE YOUR HAND IS QUITE UNFAVORABLE."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "WE ARE SEEING TOO MANY CARDS THAT WILL NEGATIVELY AFFECT THE PRICE."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "THAT'S OK THOUGH! WE HAVE SOME TIME UNTIL FRIDAY."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "SINCE MAKING MONEY SEEMS OUT OF REACH TODAY, LET'S TRY SKIPPING TO EARN SOME TOKENS INSTEAD."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "WHEN YOU SKIP, YOUR BALANCE WILL REMAIN UNCHANGED AS YOU WON'T BUY ANY SHARES. HOWEVER, ALL CARDS WILL STILL TRIGGER REGULARLY."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "OK, LET'S CLICK SKIP AND MOVE ON."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "SKIPPING AT THE RIGHT MOMENTS FOR EXTRA TOKENS CAN BE CRUCIAL FOR YOUR SUCCESS."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "AFTER ALL, IT'S TOKENS NOT DOLLARS THAT GETS YOU PERKS, BETTER CARDS, AND OPTIMAL HANDS."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "OK, NOW TRY GOING THROUGH THE AFTERMARKET ON YOUR OWN. I'LL SEE YOU TOMORROW!"
+msgid "WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR DECK."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
 msgid ""
-"DID YOU CHOOSE YOUR CARDS WISELY?\n"
-"WELL THEN, THERE'S JUST ONE MORE THING I GOTTA TELL YOU - THAT IS THE COMBO SYSTEM."
+"SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
+"THEN, PRESS CONFIRM TO CONTINUE."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "HAVING FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] NEXT TO EACH OTHER, WILL CREATE A COMBO."
+msgid "NEXT, WE HAVE THE SHOP."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "ALL CARDS THAT MAKE UP THE COMBO WILL TRIGGER TWICE."
+msgid "HERE, YOU CAN BUY UPGRADES USING TOKENS."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid ""
-"BE MINDFUL OF THESE COMBOS!\n"
-"THEY CAN HAVE A GREAT IMPACT IN THE MARKET."
+msgid "PILLS OVER HERE ARE SINGLE USE..."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
-msgid "WELL THEN..."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "I GUESS THAT'S IT FOR ME!"
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "I'LL LEAVE THE REST FOR YOU TO DISCOVER ON YOUR OWN."
-msgstr ""
-
-#: MainScreen.tscn
-#: Tutorial.gd
-msgid "NOW REMEMBER, ALTHOUGH YOUR GOAL IS TO HIT THE TARGET BEFORE THE END OF EVERY FRIDAY..."
+msgid "AND PERKS HERE, LAST FOREVER."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
 msgid ""
-"...DON'T GET RECKLESS TO A POINT THE PRICE EXCEEDS YOUR BALANCE. YOU WON'T BE ABLE TO BUY ANYTHING ONCE THAT HAPPENS.\n"
-"\n"
-"BE SELF-AWARE OF YOUR ACTIONS, OK?"
+"I'LL GIVE YOU A FEW TOKENS, SO YOU CAN GET A FEEL FOR THINGS.\n"
+"WHEN YOU ARE READY, HEAD ON OVER TO THE NEXT DAY."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "WELCOME TO YET ANOTHER WONDERFUL DAY!"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT? THOSE CARDS ARE [color=gold][shake]SHINY!"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "WHEN FIVE OR MORE CARDS WITH THE SAME COLORS CONNECT, THEY FORM A COMBO."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "ALL CARDS IN A COMBO WILL TRIGGER TWICE, AND GIVE YOU +2 TOKENS AS A BONUS."
 msgstr ""
 
 #: MainScreen.tscn
 #: Tutorial.gd
 msgid ""
-"I HOPE TO SEE YOU FOR A LONG TIME.\n"
+"USE THESE COMBOS TO YOUR ADVANTAGE!\n"
+"MARKET IS ALL ABOUT RIDING THAT MOMENTUM."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "NOW, BEFORE YOU CLICK THAT TRADE BUTTON, I'D ADVISE YOU TO PUSH THIS COMBO EVEN FURTHER."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOU CAN MOVE OR DISCARD CARDS IN YOUR HAND BY USING TOKENS."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"FIRST ACTION EACH DAY IS FREE.\n"
+"[color=gold]MOVE[/color] THE HIGHLIGHTED CARDS TO EXTEND THE COMBO."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"WONDERFUL!\n"
+"NOW, CLICK TRADE WHEN YOU ARE READY, AND GO THROUGH THE REST OF THE DAY ALONE.\n"
+"I'LL COME SEE YOU TOMORROW."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOU SEEM TO BEING DOING WELL SO FAR."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "BUT WAIT, YOUR CARDS SEEM TO BE ON THE [color=firebrick]BEARISH[/color] SIDE TODAY."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T NEED TO TRADE EVERY DAY."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPANSIVE THAN THEY COULD AFFORD!\n"
+"YOU DON'T WANT TO BE IN THAT POSITION, DO YOU?"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\n"
+"ALL WILL MAKE SENSE IN TIME."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"WELL THEN, THAT'S ALL I HAD TO SAY FOR NOW.\n"
+"I'LL LEAVE THE REST FOR YOU TO FIGURE OUT ON YOUR OWN."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "THANKS FOR HEARING ME OUT."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"PLEASE TRY NOT TO GET FIRED.\n"
 "I WISH YOU THE BEST OF LUCK!"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "WE MEET AGAIN, INTERN!"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "OR PERHAPS, I SHOULDN'T BE CALLING YOU THAT ANYMORE."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"\n"
+"YOU ARE NOW FULLY ONE OF US, AFTER ALL."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"ANYHOW...\n"
+"I HAD A NEWS TO DELIVER."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "AS YOU'VE GAINED SOME EXPERIENCE NOW, THE TEAM EXPECTS A SLIGHT MORE FROM YOU."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "THIS MEANS HIGHER TARGET, AND LOWER TOKENS."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "BUT THAT'S NOT ALL!"
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOU SEE, A FEW OF OUR CLIENTS HAS TAKEN NOTICE OF YOUR RECENT SUCCESS."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "THEY'D LIKE TO GET TO KNOW YOU BETTER."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOU'LL BE STARTING WITH AN EXTRA CONNECTION FROM NOW ON."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"NO NEED TO BE SHY.\n"
+"I'M SURE THIS WILL LEAD TO... GREAT OPPORTUNITIES."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "YOU KNOW, WE WON'T HAVE MUCH CARDS ON THE TABLE IF IT WEREN'T FOR THEM."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "..."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid "WELL, THAT'S ALL I HAD TO SAY FOR NOW."
+msgstr ""
+
+#: MainScreen.tscn
+#: Tutorial.gd
+msgid ""
+"\n"
+"\n"
+"BE SAFE, TIL WE MEET AGAIN!"
 msgstr ""
 
 #: MainScreen.tscn
@@ -511,7 +621,8 @@ msgid "MOVE"
 msgstr ""
 
 #: MainScreen.tscn
-msgid "REMOVE"
+#: MainScreen.gd
+msgid "DISCARD"
 msgstr ""
 
 #: MainScreen.tscn
@@ -531,6 +642,10 @@ msgid "(?) COMBOS"
 msgstr ""
 
 #: MainScreen.tscn
+msgid "[center]BOOST +0.01X"
+msgstr ""
+
+#: MainScreen.tscn
 #: MainScreen.gd
 msgid "[center]TRADE"
 msgstr ""
@@ -545,6 +660,28 @@ msgstr ""
 
 #: MainScreen.tscn
 msgid "[center]+10 TOKENS"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center]START"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center][shake]SHORT"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center]-5 TOKENS"
+msgstr ""
+
+#: MainScreen.tscn
+#: MySkills/my_passive_0.tscn
+#: MySkills/my_skill_0.tscn
+msgid "[center][color=green]+5%"
+msgstr ""
+
+#: MainScreen.tscn
+msgid "[center]+5 TOKENS!"
 msgstr ""
 
 #: MainScreen.tscn
@@ -577,6 +714,7 @@ msgid ""
 msgstr ""
 
 #: MainScreen.tscn
+#: start_screen.tscn
 msgid "CONFIRM"
 msgstr ""
 
@@ -668,14 +806,6 @@ msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
 msgstr ""
 
 #: MainScreen.gd
-msgid "TEST STRING"
-msgstr ""
-
-#: MainScreen.gd
-msgid " IS THIS"
-msgstr ""
-
-#: MainScreen.gd
 msgid "[right]TOKENS: "
 msgstr ""
 
@@ -709,6 +839,10 @@ msgstr ""
 
 #: MainScreen.gd
 msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr ""
+
+#: MainScreen.gd
+msgid "COMBO!"
 msgstr ""
 
 #: MainScreen.gd
@@ -761,7 +895,30 @@ msgid "[shake][color=firebrick][center]FIRED"
 msgstr ""
 
 #: MainScreen.gd
+msgid "THANK YOU FOR PLAYING!"
+msgstr ""
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"YOU'VE BEATEN THE DEMO."
+msgstr ""
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"GAME WILL LAST FOR 8 WEEKS ON THE FULL VERSION."
+msgstr ""
+
+#: MainScreen.gd
 msgid "TOKENS:"
+msgstr ""
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"\n"
+"IF YOU'VE ENJOYED INSIDER TRADING, LEAVE YOUR THOUGHTS ON STEAM OR OUR DISCORD!"
 msgstr ""
 
 #: MainScreen.gd
@@ -785,22 +942,11 @@ msgid "FAILED DAY "
 msgstr ""
 
 #: MainScreen.gd
-msgid ""
-"SHORT SELLING IS ENABLED!\n"
-"\n"
-"THIS WEEK, BET ONLY WHEN YOU EXPECT THE PRICE TO FALL!"
-msgstr ""
-
-#: MainScreen.gd
 msgid "SKIPPING DAY..."
 msgstr ""
 
 #: MainScreen.gd
-msgid "[center][shake]SHORT"
-msgstr ""
-
-#: MainScreen.gd
-msgid "SHORT POSITION"
+msgid "ASSETS / SHORT POSITION"
 msgstr ""
 
 #: MainScreen.gd
@@ -878,6 +1024,14 @@ msgid "[color=Darkorange]LEVERAGE[/color]"
 msgstr ""
 
 #: MainScreen.gd
+msgid "PRICES"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=Royalblue]PRICES[/color]"
+msgstr ""
+
+#: MainScreen.gd
 msgid "PRICE"
 msgstr ""
 
@@ -927,10 +1081,6 @@ msgstr ""
 
 #: MainScreen.gd
 msgid "[color=gold]DISCARDED[/color]"
-msgstr ""
-
-#: MainScreen.gd
-msgid "DISCARD"
 msgstr ""
 
 #: MainScreen.gd
@@ -1186,11 +1336,11 @@ msgstr ""
 
 #: MainScreen.gd
 #: items/ItemDic.gd
-msgid "TRAP"
+msgid "JUNK"
 msgstr ""
 
 #: MainScreen.gd
-msgid "[color=Orchid]TRAP[/color]"
+msgid "[color=Cornflowerblue]JUNK[/color]"
 msgstr ""
 
 #: MainScreen.gd
@@ -1320,6 +1470,54 @@ msgid "[color=gold]MODIFY[/color]"
 msgstr ""
 
 #: MainScreen.gd
+msgid "BOOSTER"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]BOOSTER[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "BOOSTED"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]BOOSTED[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "BOOSTS"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]BOOSTS[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "BOOST"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]BOOST[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "PILLS"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]PILLS[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "PILL"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]PILL[/color]"
+msgstr ""
+
+#: MainScreen.gd
 msgid "COMBOS"
 msgstr ""
 
@@ -1377,13 +1575,46 @@ msgid "[color=firebrick]DELETE[/color]"
 msgstr ""
 
 #: MainScreen.gd
+msgid "[color=aqua][b]UNIQUE[/b][/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=Peachpuff]SYSTEMS[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=Lime]BULLISH[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=firebrick]BEARISH[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=Peachpuff]SYSTEM[/color]"
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=Orchid]TRAP[/color]"
+msgstr ""
+
+#: MainScreen.gd
 msgid "[b]CARDS NEEDED FOR COMBO: "
 msgstr ""
 
 #: MainScreen.gd
 msgid ""
-"COMBOS ARE CREATED WHEN FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] ARE SET IN A ROW.\n"
-"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
+"COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]COLOR[/color] ARE SET IN A ROW.\n"
+"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE, AND +2 TOKENS WILL BE GIVEN AS A BONUS."
+msgstr ""
+
+#: MainScreen.gd
+msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
+msgstr ""
+
+#: MainScreen.gd
+#: items/ItemDic.gd
+msgid "SYSTEM"
 msgstr ""
 
 #: MainScreen.gd
@@ -1412,6 +1643,106 @@ msgstr ""
 
 #: MainScreen.gd
 msgid "[color=lightyellow]LARGE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "MISSING"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "NOTHING"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE BULL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"BULL CARDS SPECIALIZE IN:\n"
+"LIFTING STOCK PRICES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE BEAR"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"BEAR CARDS SPECIALIZE IN:\n"
+"\n"
+"LOWERING STOCK PRICES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "HAND"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"SYSTEM CARDS SPECIALIZE IN:\n"
+"\n"
+"+ORDER BASED CARDS\n"
+"+BUFFS"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "EGG"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"BIRD CARDS SPECIALIZE IN:\n"
+"\n"
+"+TOKEN MANIPULATION"
+msgstr ""
+
+#: items/ItemDic.gd
+#: Singletons/SaveNum.gd
+msgid "INSIDER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"INVESTOR CARDS SPECIALIZE IN:\n"
+"\n"
+"+PRICE CONTROL"
+msgstr ""
+
+#: items/ItemDic.gd
+#: Singletons/SaveNum.gd
+msgid "APE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"MONKEY CARDS SPECIALIZE IN:\n"
+"\n"
+"+DECK THICKENING\n"
+"+MONKEY DUPLICATION"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FLY"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"JUNK CARDS SPECIALIZE IN:\n"
+"\n"
+"+LIMITED-USE CARDS\n"
+"+CARD DELETES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "VIRUS"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"GLITCH CARDS SPECIALIZE IN:\n"
+"\n"
+"+RARE CARDS"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1455,6 +1786,22 @@ msgid "BULL: IX"
 msgstr ""
 
 #: items/ItemDic.gd
+msgid "BULL: X"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BULLTRAP"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "CALF"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BULL STATUE"
+msgstr ""
+
+#: items/ItemDic.gd
 msgid "BEAR: 0"
 msgstr ""
 
@@ -1495,6 +1842,22 @@ msgid "BEAR: IX"
 msgstr ""
 
 #: items/ItemDic.gd
+msgid "BEAR: X"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BEARTRAP"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "CUB"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BEAR STATUE"
+msgstr ""
+
+#: items/ItemDic.gd
 msgid "REPEATER"
 msgstr ""
 
@@ -1523,10 +1886,6 @@ msgid "DEMAND SHOCK"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "CALF"
-msgstr ""
-
-#: items/ItemDic.gd
 msgid "THE WHALE"
 msgstr ""
 
@@ -1535,7 +1894,7 @@ msgid "THE FLOCK"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "BEARTRAP"
+msgid "TRAP"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1575,6 +1934,7 @@ msgid "GHOST TRADES"
 msgstr ""
 
 #: items/ItemDic.gd
+#: Singletons/SaveNum.gd
 msgid "NONE"
 msgstr ""
 
@@ -1591,7 +1951,104 @@ msgid "OVERCHARGE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "SWAN"
+msgid "WHITE SWAN"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE INSIDER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE GREEDY"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE OPPORTUNIST"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "SURFER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BUY LIMIT ORDER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "OPENING TRADE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "1.1X LEVERAGE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "HIGH FREQUENCY"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "2X LEVERAGE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE APE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "MATING SEASON"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "HOST"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "TRIBE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "DEVOLUTION"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "CROW"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "PELICAN"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "DINOSAUR"
+msgstr ""
+
+#: items/ItemDic.gd
+#: items/PassiveDic.gd
+msgid "RECYCLER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "NEW MEDIA"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "LOTTERY TICKET"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FUEL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BUBBLES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "LEVEL UP"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "INVISIBLE HAND"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1603,15 +2060,7 @@ msgid "HAWK"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "BULLTRAP"
-msgstr ""
-
-#: items/ItemDic.gd
 msgid "SUPPLY SHOCK"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid "CUB"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1676,15 +2125,122 @@ msgid "PANIC SELL"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "LEVEL UP"
-msgstr ""
-
-#: items/ItemDic.gd
 msgid "THE MIRROR"
 msgstr ""
 
 #: items/ItemDic.gd
 msgid "BLACK SWAN"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE OUTSIDER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE FEARFUL"
+msgstr ""
+
+#: items/ItemDic.gd
+#: items/PassiveDic.gd
+msgid "BOTTOM FISHER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE POLICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE REBEL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "SELL LIMIT ORDER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "CLOSING TRADE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "NOISE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "REVALUATION"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "SCALE IN"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BUG"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FLATTENING"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "MONKEY'S PAW"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "RAVEN"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "GOOSE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "OLD MEDIA"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "COUNTERFEIT BILL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BANANA PEEL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FLIES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "LOOTBOX"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "TAXIDERMIED BIRD"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "MIRROR"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "NEGATE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE CONTROLLER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "LONER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "DUMMY DATA"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"THIS CARD WILL BE DELETED UPON TRIGGERING."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1715,23 +2271,65 @@ msgid "+4% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "+5% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+5% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "+6% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+6% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "+7% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+7% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "+8% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+8% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "+9% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+9% PRICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO BULL CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% FOR EVERY BULL CARD QUEUED."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1743,7 +2341,7 @@ msgid "-1% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "-2% PRICE"
+msgid "-2% PRICE."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1755,29 +2353,65 @@ msgid "-4% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "-5% PRICE"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid "-6% PRICE"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid "-7% PRICE"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid "-8% PRICE"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid "-9% PRICE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"DOES NOTHING.\n"
-"THIS CARD WILL BE DELETED UPON TRIGGERING."
+"UNCOMMON\n"
+"\n"
+"-6% PRICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-7% PRICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-8% PRICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-9% PRICE"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO BEAR CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -1% FOR EVERY BEAR CARD QUEUED."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1788,17 +2422,14 @@ msgid ""
 msgstr ""
 
 #: items/ItemDic.gd
-msgid ""
-"+7% PRICE.\n"
-"\n"
-"DELETED FROM DECK AFTER 3 TRIGGERS"
+msgid "+5% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+xxx% PRICE.\n"
+"+7% PRICE.\n"
 "\n"
-"EFFECT INCREASES BY +1% FOR EVERY BULL CARD QUEUED."
+"DELETED FROM DECK AFTER 3 TRIGGERS"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1937,10 +2568,7 @@ msgstr ""
 msgid ""
 "RARE\n"
 "\n"
-"+10% PRICE.\n"
-"\n"
-"HAS 1 IN 5 CHANCE TO TRANSFORM INTO BLACK SWAN BEFORE TRIGGERING.\n"
-"BLACK SWAN MODIFIES PRICE BY -30%"
+"+10% PRICE."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1948,6 +2576,10 @@ msgid ""
 "-10% PRICE.\n"
 "\n"
 "DOES NOTHING IF QUEUED IN FIRST SLOT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "-5% PRICE"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -1959,13 +2591,6 @@ msgid ""
 "-7% PRICE.\n"
 "\n"
 "DELETED FROM DECK AFTER 3 TRIGGER(S)"
-msgstr ""
-
-#: items/ItemDic.gd
-msgid ""
-"-xxx% PRICE.\n"
-"\n"
-"EFFECT MODIFIED BY -1% FOR EVERY BEAR CARD QUEUED."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2076,11 +2701,9 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"UNCOMMON\n"
-"\n"
 "-5% PRICE.\n"
 "\n"
-"THIS CARD HAS ALL TYPES."
+"THIS CARD IS CONSIDERED TO HAVE ALL TYPES."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2127,6 +2750,548 @@ msgid ""
 "SWAN MODIFIES PRICE BY +10%"
 msgstr ""
 
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "+5% PRICE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF PRICE IS OVER $100, -10% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $100, +10% PRICE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S EFFECT BY -1%.\n"
+"(MAX: -30%)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+1% PRICE.\n"
+"\n"
+"DELETE ALL INVESTORS IN QUEUE, AND DOUBLE THIS CARD'S EFFECT FOR EVERY CARD DELETED THIS WAY."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+1% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $10 AFTER TRIGGERING, GIVE ALL QUEUED CARDS A TEMPORARY +0.5X BOOST TO THEIR EFFECTS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"BUY MAXIMUM AMOUNT OF SHARES POSSIBLE. IF OWNING NEGATIVE AMOUNT OF SHARES, BUY THEM BACK INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN FIRST SLOT, PRICE +10%.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"BUY EXTRA SHARES EQUAL TO 10% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"PRICE +xxx%\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, GIVE +1 TRIGGER COUNT TO THE CARD ON THE RIGHT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"BUY EXTRA SHARES EQUAL TO THE SHARE AMOUNT HELD, EVEN IF BALANCE IS INSUFFICIENT.\n"
+"\n"
+"THEN, SHUFFLE ALL OTHER CARD'S POSITIONS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"-3% PRICE.\n"
+"\n"
+"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +5% UPON DRAWING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+1% PRICE.\n"
+"\n"
+"ADD A COPY OF ADJACENT MONKEY CARDS INTO THE DECK."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"TRANSFORM ADJACENT NON-MONKEY CARDS INTO RANDOM COMMON OR UNCOMMON MONKEY CARDS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.1% FOR EACH CARD IN WHOLE DECK.\n"
+"\n"
+"DELETE A RANDOM CARD IN QUEUE AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY CARDS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"GAIN +2 TOKENS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR LESS TOKENS, PRICE +10%. OTHERWISE, DOES NOTHING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF HOLDING MORE THAN yyy TOKENS, +xxx% PRICE AND LOSE yyy TOKENS.\n"
+"\n"
+"THEN INCREASE THIS CARDS EFFECT BY +2% AND TOKEN COST BY +2."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DELETE ADJACENT BIRDS.\n"
+"GAIN +5 TOKENS FOR EACH BIRD DELETED THIS WAY."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.5% FOR EACH TOKEN.\n"
+"\n"
+"LOSE HALF THE TOKENS AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+"\n"
+"DELETE THIS CARD AND THE CARD TO THE LEFT AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+10% PRICE.\n"
+"\n"
+"1 IN xxx CHANCE FOR THIS CARD TO DELETE ITSELF AND MODIFY PRICE BY -50% INSTEAD.\n"
+"\n"
+"CHANCE INCREASES EVERY TRIGGER."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ADJACENT CARDS INTO RANDOM RARE CARDS OF ANY TYPE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"MODIFY PRICE BY -$10.\n"
+"THIS CARD CANNOT SET PRICE TO BELOW $1.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY -$10.\n"
+"THIS CARD CANNOT SET PRICE TO BELOW $1.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "-5% PRICE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1%."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DELETE ADJACENT INVESTORS. IF THERE ARE NO ADJACENT INVESTORS, THIS CARD IS DELETED INSTEAD."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, RETRIGGER UP TO FIVE TIMES PER DAY."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SELL ALL SHARES.\n"
+"\n"
+"IF HOLDING NO SHARES, SHORT SELL MAX AMOUNT INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN THE LAST SLOT, PRICE -10%.\n"
+"\n"
+"DOES NOTHING OTHERWISE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"FOR EACH QUEUED CARD TO THE RIGHT OF THIS CARD, EFFECT INCREASES BY -1%."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF THERE ARE THREE OR MORE CARDS QUEUED TO THE LEFT OF THIS CARD, DELETE A RANDOM CARD TO THE LEFT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1% AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, TRANSFORM THIS CARD INTO A RANDOM GLITCH CARD."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"RESET THE PRICE BACK TO TODAY'S OPENING PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"RESET THE PRICE BACK TO THE DAY'S OPENING PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -5% UPON DRAWING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"GIVE ALL QUEUED CARDS A TEMPORARY +1.1X BOOST TO THEIR EFFECTS.\n"
+"\n"
+"BOOST INCREASES BY +0.1X FOR EACH MONKEY IN QUEUE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DELETE ALL MONKEYS IN QUEUE.\n"
+"\n"
+"MODIFY PRICE BY -5% FOR EACH MONKEY DELETED THIS WAY."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"GAIN +2 TOKENS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR MORE TOKENS, -10% PRICE. OTHERWISE, DOES NOTHING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"GAIN +0 TOKEN(S) WHEN THIS CARD IS DELETED IN QUEUE.\n"
+"\n"
+"REWARD INCREASES BY +3 ON TRIGGER."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"ADD AN EGG TO THE DECK."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"IF HOLDING LESS THAN 10 TOKENS, -30%.\n"
+"\n"
+"OTHERWISE, MODIFY PRICE BY +15% INSTEAD AND TRANSFORM INTO A WHITE SWAN."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS BY +30%.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 2 TRIGGER(S). WHEN THIS CARD IS DELETED IN QUEUE, SET UNCOMMON AND RARE CARD SPAWN CHANCE TO 0%."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DEACTIVATE ADJACENT CARDS JUST FOR TODAY.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-2% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY -5% FOR EVERY DELETED CARD IN QUEUE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN TOKENS, PILLS, OR PERKS ON TRIGGER. EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DUPLICATE A PERK.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN +10 TOKENS.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN A RANDOM PILL.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DOES NOTHING.\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-10% PRICE.\n"
+"GAIN +25 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 2 TRIGGER(S).\n"
+"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"REMOVE CURRENT EVENT.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"+1 TOKEN."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY -$1.\n"
+"THIS CARD CANNOT SET PRICE UNDER $10."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"IF ADJACENT TO A MONKEY CARD, THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
 #: start_screen.tscn
 msgid ""
 "[left]> INSIDER\n"
@@ -2135,6 +3300,10 @@ msgstr ""
 
 #: start_screen.tscn
 msgid "[PLAY]"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[MAJOR UPDATE NOTES!]"
 msgstr ""
 
 #: start_screen.tscn
@@ -2151,6 +3320,10 @@ msgstr ""
 
 #: start_screen.tscn
 msgid "[EXIT]"
+msgstr ""
+
+#: start_screen.tscn
+msgid "RETURN TO MENU"
 msgstr ""
 
 #: start_screen.tscn
@@ -2171,12 +3344,11 @@ msgid "SAVE 3"
 msgstr ""
 
 #: start_screen.tscn
-msgid "BACK TO TITLE"
+msgid "[center]SELECT SAVE"
 msgstr ""
 
 #: start_screen.tscn
-#: start_screen.gd
-msgid "[center]SAVE SLOT 1"
+msgid "[center]SAVE 1 - <EMPTY>"
 msgstr ""
 
 #: start_screen.tscn
@@ -2189,9 +3361,17 @@ msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"[left]DAY :\n"
-"TOKENS :\n"
-"DIFFICULTY :\n"
+"[center]------------\n"
+"------------\n"
+"------------\n"
+""
+msgstr ""
+
+#: start_screen.tscn
+msgid ""
+"[left]DAY\n"
+"TOKENS\n"
+"DIFFICULTY\n"
 ""
 msgstr ""
 
@@ -2202,21 +3382,23 @@ msgid ""
 msgstr ""
 
 #: start_screen.tscn
-msgid "[right]<EMPTY>"
+msgid ""
+"[center]INSIDER\n"
+""
 msgstr ""
 
 #: start_screen.tscn
-msgid "PLAY TIME:"
-msgstr ""
-
-#: start_screen.tscn
-msgid "TUTORIAL:"
+msgid "[center]<LOCKED>"
 msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"[center]DEMO\n"
-""
+"[center]BEAT THE GAME WITH MORE THAN\n"
+"$1,000,000 IN BALANCE"
+msgstr ""
+
+#: start_screen.tscn
+msgid "TUTORIAL:"
 msgstr ""
 
 #: start_screen.tscn
@@ -2226,6 +3408,42 @@ msgstr ""
 #: start_screen.tscn
 #: start_screen.gd
 msgid "[center]NORMAL"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[right]<EMPTY>"
+msgstr ""
+
+#: start_screen.tscn
+msgid "STARTING DECK:"
+msgstr ""
+
+#: start_screen.tscn
+msgid "PLAY TIME:"
+msgstr ""
+
+#: start_screen.tscn
+msgid "TUTORIAL"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]-----------------"
+msgstr ""
+
+#: start_screen.tscn
+msgid "DIFFICULTY"
+msgstr ""
+
+#: start_screen.tscn
+msgid "DECK PREVIEW"
+msgstr ""
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]-------"
 msgstr ""
 
 #: start_screen.tscn
@@ -2326,7 +3544,7 @@ msgid "CLOSE"
 msgstr ""
 
 #: start_screen.tscn
-msgid "[center] CONFIRM DELETE SAVE"
+msgid "[left]CONFIRM DELETE SAVE"
 msgstr ""
 
 #: start_screen.tscn
@@ -2406,11 +3624,19 @@ msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"[right]Version Demo\n"
+"[right]DEMO 0.3.0\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
-"TO BE RELEASED 2025"
+"TO BE RELEASED"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]NEW UNLOCK"
+msgstr ""
+
+#: start_screen.tscn
+msgid "[center]NEW CHARACTER "TECHNICIAN" HAS BEEN UNLOCKED!"
 msgstr ""
 
 #: start_screen.tscn
@@ -2450,20 +3676,32 @@ msgid "[center]<EMPTY>"
 msgstr ""
 
 #: start_screen.tscn
-msgid "CARDS"
-msgstr ""
-
-#: start_screen.tscn
-msgid "ERROR!"
+msgid "IMPORTANT NOTE FOR RETURNING USERS!"
 msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"ERROR: GAME IS NOT FOUND IN STEAM LIBRARY.\n"
+"PLEASE BE AWARE OF THE FOLLOWING MAJOR CHANGES TO REDUCE CONFUSION:\n"
 "\n"
+"-DEMO NOW HOLDS 3 CHARACTERS AND 2 DIFFICULTIES\n"
 "\n"
+"-LOTS OF CARDS AND PERKS HAVE ADDED OR REWORKED\n"
 "\n"
-"IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+"-COMBOS NOW FORM BASED ON COLORS, AND ALSO GIVE +2 TOKENS.\n"
+"\n"
+"-SHOP HAS BEEN REWORKED. CONSUMABLES HAVE BEEN ADDED."
+msgstr ""
+
+#: start_screen.gd
+msgid "[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!"
+msgstr ""
+
+#: start_screen.gd
+msgid "[right]"
+msgstr ""
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 1"
 msgstr ""
 
 #: start_screen.gd
@@ -2497,7 +3735,15 @@ msgid ""
 msgstr ""
 
 #: start_screen.gd
+msgid "[center]SAVE "
+msgstr ""
+
+#: start_screen.gd
 msgid "LOAD"
+msgstr ""
+
+#: start_screen.gd
+msgid "<EMPTY>"
 msgstr ""
 
 #: start_screen.gd
@@ -2509,7 +3755,11 @@ msgid "[center]SAVE SLOT 3"
 msgstr ""
 
 #: start_screen.gd
-msgid "[center]LOCKED"
+msgid "[center][color=firebrick]LOCKED"
+msgstr ""
+
+#: start_screen.gd
+msgid "[center][color=firebrick]TBA"
 msgstr ""
 
 #: start_screen.gd
@@ -2540,6 +3790,10 @@ msgid " LOSSES"
 msgstr ""
 
 #: start_screen.gd
+msgid " "
+msgstr ""
+
+#: start_screen.gd
 msgid ""
 "[right]0\n"
 "0\n"
@@ -2548,11 +3802,36 @@ msgid ""
 msgstr ""
 
 #: Singletons/SaveNum.gd
-msgid "DEMO"
+msgid "NORMAL"
 msgstr ""
 
 #: Singletons/SaveNum.gd
-msgid "LOCKED"
+msgid "HARD"
+msgstr ""
+
+#: Singletons/SaveNum.gd
+msgid "THE HAND"
+msgstr ""
+
+#: Singletons/SaveNum.gd
+msgid "BEAT THE DEMO WITH $10,000 OR MORE"
+msgstr ""
+
+#: Singletons/SaveNum.gd
+msgid "BEAT THE DEMO WITH 30 OR MORE CARDS IN DECK"
+msgstr ""
+
+#: Singletons/SaveNum.gd
+msgid "TBA"
+msgstr ""
+
+#: Singletons/SaveNum.gd
+msgid "MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES"
+msgstr ""
+
+#: EndReports/daily_report.tscn
+#: EndReports/daily_report.gd
+msgid "INTEREST(MAX XXX):"
 msgstr ""
 
 #: EndReports/daily_report.tscn
@@ -2567,12 +3846,22 @@ msgstr ""
 
 #: EndReports/daily_report.tscn
 #: EndReports/daily_report.gd
+msgid "[right]+10 TOKENS"
+msgstr ""
+
+#: EndReports/daily_report.tscn
+#: EndReports/daily_report.gd
 msgid "OVERACHIEVEMENT BONUS(+0%):"
 msgstr ""
 
 #: EndReports/daily_report.tscn
 #: EndReports/daily_report.gd
 msgid "[right]+0 TOKEN"
+msgstr ""
+
+#: EndReports/daily_report.tscn
+#: EndReports/daily_report.gd
+msgid "WEEKLY BONUS:"
 msgstr ""
 
 #: EndReports/daily_report.tscn
@@ -2698,10 +3987,6 @@ msgid "[right]+1 TOKEN"
 msgstr ""
 
 #: EndReports/daily_report.tscn
-msgid "OVERACHIEVEMENT BONUS:"
-msgstr ""
-
-#: EndReports/daily_report.tscn
 msgid "INTEREST(MAX 10):"
 msgstr ""
 
@@ -2718,29 +4003,25 @@ msgstr ""
 msgid "REPORT"
 msgstr ""
 
-#: EndReports/day_end_shop.gd
-#: EndReports/day_end_shop.tscn
-msgid ""
-"[center]REROLL\n"
-"\n"
-"("
+#: EndReports/daily_report.tscn
+msgid "INFLATION HITS THE MARKET..."
+msgstr ""
+
+#: EndReports/daily_report.tscn
+msgid "PERK PRICES HAVE INCREASED!"
+msgstr ""
+
+#: EndReports/daily_report.tscn
+msgid "PILL PRICES HAVE INCREASED!"
+msgstr ""
+
+#: EndReports/daily_report.tscn
+msgid "WEEKLY TARGET HAS INCREASED!"
 msgstr ""
 
 #: EndReports/day_end_shop.gd
 #: EndReports/day_end_shop.tscn
-msgid " TOKENS)"
-msgstr ""
-
-#: EndReports/day_end_shop.gd
-#: EndReports/day_end_shop.tscn
-msgid ""
-"[center]REROLL\n"
-"("
-msgstr ""
-
-#: EndReports/day_end_shop.gd
-#: EndReports/day_end_shop.tscn
-msgid " TOKEN)"
+msgid "[center]"
 msgstr ""
 
 #: EndReports/day_end_shop.gd
@@ -2753,12 +4034,37 @@ msgstr ""
 
 #: EndReports/day_end_shop.gd
 #: EndReports/day_end_shop.tscn
+msgid " TOKEN)"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "[center]xxx TOKENS"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
 msgid "[center]CHOOSE xxx NEGATIVE CARDS"
 msgstr ""
 
 #: EndReports/day_end_shop.gd
 #: EndReports/day_end_shop.tscn
 msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "PREMARKET"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "[center]NEW BEGINNINGS"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE YOUR NEW CONNECTIONS"
 msgstr ""
 
 #: EndReports/day_end_shop.gd
@@ -2783,7 +4089,19 @@ msgstr ""
 
 #: EndReports/day_end_shop.gd
 #: EndReports/day_end_shop.tscn
-msgid "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+msgid ""
+"[right]ADD TO SHOP:\n"
+" xxx TYPE CARDS"
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "REMOVE xxx TYPE CARDS FROM THE SHOP."
+msgstr ""
+
+#: EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn
+msgid "REROLLING IS DISABLED IN TUTORIAL."
 msgstr ""
 
 #: EndReports/day_end_shop.gd
@@ -2792,13 +4110,22 @@ msgid "[center]NEW WEEKLY EVENT"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CHOOSE NEW CARDS"
+#: EndReports/PoolIcon0.gd
+msgid "xxx TYPE CARDS MAY SPAWN"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[left]CHOOSE NEW CARDS"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
 msgid ""
 "[center]PERKS CANNOT BE REROLLED\n"
 ""
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL TYPE CARDS MAY SPAWN"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -2942,28 +4269,6 @@ msgstr ""
 
 #: EndReports/day_end_shop.tscn
 #: MySkills/my_passive_0.tscn
-msgid "TRAIT"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-#: MySkills/my_passive_0.tscn
-msgid "[left][color=white][b]RISK TAKER"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-#: MySkills/my_passive_0.tscn
-msgid ""
-"[color=darkgoldenrod]NONE[/color]\n"
-"EARNED IN 3 DAY(S)"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-#: MySkills/my_passive_0.tscn
-msgid "X2 LEVERAGE ON SELL."
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-#: MySkills/my_passive_0.tscn
 #: deck_display.tscn
 msgid ""
 "NAME\n"
@@ -2976,14 +4281,6 @@ msgstr ""
 msgid ""
 "DESC\n"
 ""
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-msgid "[left][color=white][b]CAFFEINE"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-msgid "+1 [color=gold]TICK⧗[/color]"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -3007,12 +4304,6 @@ msgstr ""
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]ADD NEW CARDS (+5 TOKENS)"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-msgid ""
-"[center]REROLL\n"
-"(4 TOKENS)"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -3047,11 +4338,60 @@ msgid "DELETE CARD"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]50 TOKENS"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white][b]CAFFEINE"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "+1 [color=gold]TICK[/color]"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]BUY CONSUMABLES"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
 msgid "[center]30 TOKENS"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
 msgid "[left]FIND A NEW PERK"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]BUY PERMANENT UPGRADES"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PERKS"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+#: MySkills/my_passive_0.tscn
+msgid "TRAIT"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+#: MySkills/my_passive_0.tscn
+msgid "[left][color=white][b]RISK TAKER"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+#: MySkills/my_passive_0.tscn
+msgid ""
+"[color=darkgoldenrod]NONE[/color]\n"
+"EARNED IN 3 DAY(S)"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "X2 LEVERAGE ON SELL."
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]10 TOKENS"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -3069,10 +4409,69 @@ msgid ""
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]50 TOKEN"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]NEW CONNECTIONS"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[right]THE BULL"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
 msgid ""
-"[center]REROLL\n"
-"\n"
-"(50 TOKEN)"
+"[right]ADD:\n"
+"BULL TYPE CARDS"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white]BULL CARDS MAY APPEAR IF YOU SELECT THIS OPTION"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL CARDS MAY APPEAR IN CARD SELECTION IF YOU SELECT THIS SPONSOR"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]SPECIALIZES IN:\n"
+"THIN DECKS"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ADD NEW CARD TYPES TO YOUR POOL"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ACCEPT"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]DISCARD"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]YOUR NEW FRIEND OFFERS YOU A GIFT\n"
+"(EMPTY PILL SLOT IS NEEDED TO ACCEPT)"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "ACCEPT"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CONNECTION LOST"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "REMOVE BULL TYPE CARDS FROM THE SHOP."
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]OPTIMIZE YOUR RELATIONS"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -3104,8 +4503,7 @@ msgid "FIRE"
 msgstr ""
 
 #: MySkills/my_passive_0.tscn
-#: MySkills/my_skill_0.tscn
-msgid "[center][color=green]+5%"
+msgid "[right]60"
 msgstr ""
 
 #: MySkills/my_skill_0.tscn
@@ -3228,6 +4626,13 @@ msgid "WHEN ENABLED, COLORS WILL BE MORE SATURATED"
 msgstr ""
 
 #: settings.tscn
+#: settings.gd
+msgid ""
+"WHEN ENABLED, ONLY THE MAIN THEME WILL PLAY IN THE BACKGROUND.\n"
+"YOU MUST RELOAD THE SAVE TO APPLY THIS CHANGE."
+msgstr ""
+
+#: settings.tscn
 msgid "[center]SETTINGS"
 msgstr ""
 
@@ -3249,6 +4654,10 @@ msgstr ""
 
 #: settings.tscn
 msgid "MUSIC"
+msgstr ""
+
+#: settings.tscn
+msgid "SIMPLE BGM"
 msgstr ""
 
 #: settings.tscn
@@ -3384,10 +4793,6 @@ msgid "SQUIRE"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "RECYCLER"
-msgstr ""
-
-#: items/PassiveDic.gd
 msgid "RAPIDFIRE"
 msgstr ""
 
@@ -3448,10 +4853,6 @@ msgid "TOGETHER STRONG"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "BOTTOM FISHER"
-msgstr ""
-
-#: items/PassiveDic.gd
 msgid "FEEDER"
 msgstr ""
 
@@ -3473,6 +4874,46 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid "FINAL SPRINT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "DEALER"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "ADDICT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "PHARMACIST"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "OVERDOSE"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "BIGGER BRAIN"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "CONSISTENT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "NOT MY BUSINESS"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "ACCELERATE"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "COPYCAT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "CORRUPTED"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3500,7 +4941,7 @@ msgid "VOLATILE"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "SHORT SPONSORS"
+msgid "ZERO-INTEREST"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3540,6 +4981,22 @@ msgid "STAMPEDE"
 msgstr ""
 
 #: items/PassiveDic.gd
+msgid "THE HAND I"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "THE HAND II"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "APE I"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "DIFFICULTY: HARD"
+msgstr ""
+
+#: items/PassiveDic.gd
 msgid "TRIGGERED '+5%'!"
 msgstr ""
 
@@ -3548,14 +5005,19 @@ msgid "TRIGGERED 'RECYCLER'!"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, +9% MARKET VALUE"
+msgid ""
+"UNCOMMON\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"\n"
+"EVERYTIME A CARD IS DELETED IN QUEUE, BOOST PERMANENTLY INCREASED BY +0.01X"
 msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
 "RARE\n"
 "\n"
-"FIRST CARD IN QUEUE GETS +3 TRIGGERS"
+"FIRST CARD IN QUEUE GETS +2 TRIGGERS"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3579,7 +5041,7 @@ msgid "TRIGGERED 'CROWLIKE'!"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "1 IN 2 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
+msgid "1 IN 3 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3625,7 +5087,7 @@ msgstr ""
 msgid ""
 "RARE\n"
 "\n"
-"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD THREE COPIES OF ANOTHER RANDOM PERK."
+"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD TWO STACKS TO ANOTHER RANDOM PERK."
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3660,6 +5122,8 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
+"UNCOMMON\n"
+"\n"
 "REQUIRED CARD COUNT TO TRIGGER COMBOS -1\n"
 "(MINIMUM: 2)"
 msgstr ""
@@ -3669,7 +5133,14 @@ msgid "TRIGGERED 'STRATEGIST'!"
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "EVERYTIME A COMBO IS TRIGGERED, +12% MARKET VALUE"
+msgid "EVERY TIME YOU MOVE A CARD EACH DAY, ALL CARDS TEMPORARILY GAIN +0.02X BOOST TO THEIR PRICE MODIFYING EFFECTS."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"CURRENTLY +XXX"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3692,7 +5163,9 @@ msgstr ""
 msgid ""
 "UNCOMMON\n"
 "\n"
-"EVERYTIME AN INVESTOR CARD IS TRIGGERED, +2% MARKET VALUE."
+"INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A RANDOM PILL ON TRIGGER.\n"
+"\n"
+"(MUST HAVE EMPTY PILL SLOT.)"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3725,8 +5198,7 @@ msgstr ""
 msgid ""
 "UNCOMMON\n"
 "\n"
-"1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO RETRIGGER AFTER TRIGGERING.\n"
-"(MAX: +5 RETRIGGERS PER CARD)"
+"EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARD'S PRICE MODIFYING EFFECTS ARE TEMPORARILY BOOSTED BY +0.01X."
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3752,7 +5224,7 @@ msgid ""
 "\n"
 "ALL CARDS GAIN +1 TRIGGER COUNT.\n"
 "\n"
-"LOSE 10 TOKENS EVERY TIME WHEN THE MARKET CLOSES."
+"TRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT BE ALLOWED."
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3804,27 +5276,118 @@ msgid ""
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "LAST THREE CARDS IN QUEUE GETS +1 TRIGGER COUNT"
+msgid "LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'DEALER'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "GAIN +1 TOKEN WHEN YOU SELL PILLS."
 msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"[color=aqua][b]SPECIAL[/b][/color]\n"
+"UNCOMMON\n"
 "\n"
-"SWITCH TO SHORT SELLING.\n"
+"GAIN A RANDOM PILL AT THE START OF THE DAY, IF THERE IS A REMAINING SLOT."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'PHARMACIST'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "GAIN +1 MAX PILL SLOT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'OVERDOSE'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
 "\n"
-"TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"\n"
+"EVERYTIME A PILL IS USED, BOOST PERMANENTLY INCREASED BY +0.01X"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'INTELLIGENT'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+1 CARD QUEUE SLOT"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'CONSISTENT'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'NOT MY BUSINESS'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "IF YOU OWN NO SHARES, -5% PRICE EVERY TIME THE LAST CARD IN QUEUE TRIGGERS."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'ACCELERATE'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.05X"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'COPYCAT'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"EVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE DECK."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "TRIGGERED 'CORRUPTED'!"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"ADD 'THE POLICE' CARD TO THE DECK.\n"
+"\n"
+"WHEN 'THE POLICE' CARD TRIGGERS, -xxx% PRICE, AND PERMANENTLY INCREASE THIS PERK'S EFFECT BY -3%."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"CANNOT SKIP THIS WEEK.\n"
+"\n"
+"INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
 "\n"
 "(EFFECT REMOVED IN 5 DAYS)"
 msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"[color=aqua][b]SPECIAL[/b][/color]\n"
+"CANNOT SKIP THIS WEEK.\n"
 "\n"
-"SWITCH TO SHORT SELLING.\n"
-"\n"
-"TRADES WILL NOW PROFIT FROM PRICE FALLS, AND BE LOSE FROM PRICE GAINS.\n"
+"INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
 "\n"
 "(EFFECT REMOVED IN xxx DAYS)"
 msgstr ""
@@ -3894,18 +5457,7 @@ msgid ""
 msgstr ""
 
 #: items/PassiveDic.gd
-msgid "TOKENS -3"
-msgstr ""
-
-#: items/PassiveDic.gd
-msgid "TOKENS +3"
-msgstr ""
-
-#: items/PassiveDic.gd
-msgid ""
-"AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, -3 TOKENS.\n"
-"\n"
-"IF DAILY PRICE CHANGE WAS NEGATIVE, +3 TOKENS"
+msgid "GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST."
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3913,13 +5465,6 @@ msgid ""
 "\n"
 "\n"
 "(EFFECT REMOVED IN 5 DAYS)"
-msgstr ""
-
-#: items/PassiveDic.gd
-msgid ""
-"AT MARKET CLOSE, IF DAILY PRICE CHANGE WAS POSITIVE, +3 TOKENS.\n"
-"\n"
-"IF DAILY PRICE CHANGE WAS NEGATIVE, -3 TOKENS"
 msgstr ""
 
 #: items/PassiveDic.gd
@@ -3977,6 +5522,58 @@ msgstr ""
 msgid "AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE DECK."
 msgstr ""
 
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"RECESSION EVENT WILL NOT SPAWN.\n"
+"\n"
+"INSTEAD, YOU CAN ALWAYS CHOOSE TO SHORT SELL BY SPENDING TOKENS."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SKIPPING DAYS ARE DISALLOWED.\n"
+"TRADING WILL GIVE +3 TOKENS INSTEAD."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"DAILY TOKENS REDUCED TO 3."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEKLY TARGET INCREASED BY +20%."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"START WITH ADDITIONAL CONNECTION."
+msgstr ""
+
 #: history_box_0.tscn
 #: history_box_0.gd
 msgid "[right][color=green]DAY "
@@ -4023,6 +5620,11 @@ msgid "[right][color=red]FIRED"
 msgstr ""
 
 #: history_box_0.tscn
+#: history_box_0.gd
+msgid "[right][color=red]OVERFLOW"
+msgstr ""
+
+#: history_box_0.tscn
 msgid ""
 "[right][color=red]DAY 14/20\n"
 ""
@@ -4044,4 +5646,108 @@ msgstr ""
 msgid ""
 "[center][color=red]2022 / 2 / 10\n"
 ""
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "WHITE POWDER"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "SLEEPING PILL"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "PAINKILLER"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "ANTI-DEPRESSANT"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "RELAXANT"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "STIMULANT"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "PSYCHEDELIC"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "COCKTAIL"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "VITAMINS"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "DEWORMER"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "DIGESTIVE"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PRICE -$10.\n"
+"\n"
+"THIS PILL CANNOT SET PRICE TO BELOW $1."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED DURING WEEKLY EVENT SELECTION, REROLL EVENT."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"DOUBLES TOKENS. \n"
+"(MAX +25)"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, RESET QUEUE MODIFY COST. IF USED DURING CARD SELECTION OR IN SHOP, RESET REROLL COST."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST CARD IN QUEUE."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"+$50 BALANCE.\n"
+"\n"
+"AMOUNT SCALES WITH CURRENT WEEK."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND REDRAW THEM."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
+msgstr ""
+
+#: etcContent/pill_0.gd
+msgid "SELL (+"
+msgstr ""
+
+#: etcContent/pill_0.tscn
+msgid "USE"
 msgstr ""
