@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://dbeuule1c3fex"
+path="res://.godot/imported/randyrandom_ui.gif-98869aedf170503c51b0a68a9a8bb321.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/randyrandom_ui.gif"
+dest_files=["res://.godot/imported/randyrandom_ui.gif-98869aedf170503c51b0a68a9a8bb321.tres"]
+
+[params]
+

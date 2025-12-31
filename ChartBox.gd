@@ -1113,7 +1113,7 @@ func save_stock_file():
 		
 		var jsonstring = JSON.stringify(stocksavedata)
 		
-		print("CHARTBOX ///Saving stock data with keys: ", stocksavedata["stock_data_dic"].keys())
+		#print("CHARTBOX ///Saving stock data with keys: ", stocksavedata["stock_data_dic"].keys())
 
 		save_file.store_line(jsonstring)
 		

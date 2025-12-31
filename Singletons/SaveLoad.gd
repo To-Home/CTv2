@@ -290,6 +290,7 @@ class_name SaveLoader
 @export var max_card_count : int
 @export var card_modif_mult : float
 @export var card_modif_add : float
+@export var card_modif_temp : float
 
 #DAY END SHOP
 @export var start_pool : bool
@@ -301,6 +302,7 @@ class_name SaveLoader
 @export var shopindex4 : int
 @export var shopindex5 : int
 @export var shopindex6 : int
+@export var shop_perk_cursed : bool
 @export var shoppillindex1 : int
 @export var shoppillindex2 : int
 @export var shopindexp1 : int
@@ -335,7 +337,8 @@ class_name SaveLoader
 
 
 #TARGET
-@export var week_due_debt: int
+@export var week_due_debt: float
+@export var early_week_debt_mult: float = 1.0
 @export var week_debt_mult: float = 1.0
 #DECK
 @export var full_deck : Dictionary
@@ -392,7 +395,7 @@ class_name SaveLoader
 @export var share_stack : int
 @export var asset_modifier : int
 
-@export var tokens: int
+@export var tokens: float
 @export var base_token_reward : int
 @export var base_lev_stack : float
 @export var base_share_stack : int
@@ -402,6 +405,7 @@ class_name SaveLoader
 @export var rare_reroll_cost : int
 
 @export var rare_shop_chance : int
+@export var cursed_shop_chance : float
 @export var base_hand_modify_cost : int
 @export var hand_modify_cost : int
 
@@ -413,7 +417,10 @@ class_name SaveLoader
 @export var card_upgrade_cost : int
 @export var perk_buy_cost : int
 @export var pill_buy_cost : int
+@export var temp_additional_perk_cost : int
 @export var min_cards_for_combo : int
+@export var next_perk_stack : int
+@export var base_perk_stack : int
 
 @export var skip_reward : int
 @export var trade_reward : int
@@ -438,6 +445,7 @@ class_name SaveLoader
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool
 @export var has_won : bool
+@export var is_endless : bool
 @export var is_archived : bool
 @export var archive_id : int
 @export var cur_version : String

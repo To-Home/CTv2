@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://bp1uxru7dynjg"
+path="res://.godot/imported/cursed_skill_condition_met.gif-3b9fe2670be618c51debcca8f1720413.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/remakeperkicons/cursed_skill_condition_met.gif"
+dest_files=["res://.godot/imported/cursed_skill_condition_met.gif-3b9fe2670be618c51debcca8f1720413.tres"]
+
+[params]
+

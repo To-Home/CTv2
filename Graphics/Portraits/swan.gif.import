@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://dur71mhtpbijk"
+path="res://.godot/imported/swan.gif-757c93eeef22e00e24edf6d86edc2efb.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/swan.gif"
+dest_files=["res://.godot/imported/swan.gif-757c93eeef22e00e24edf6d86edc2efb.tres"]
+
+[params]
+

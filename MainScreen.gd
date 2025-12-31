@@ -51,7 +51,7 @@ var fin_score: float = 0
 
 
 
-var cur_version = "DEMO 0.4.0"
+var cur_version = "TEST 2.1"
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
@@ -59,8 +59,8 @@ func _ready():
 	
 	debug = true
 	
-	end_alt_data = 4
-	victory_day = 40
+	end_alt_data = 3
+	victory_day = 30
 		
 	if OS.has_feature("DEMO") == true:
 		
@@ -371,8 +371,10 @@ func _ready():
 			add_new_passive_button(x)
 			
 			
-		
-		week_due_debt *= week_debt_mult
+		if today_rework_week <= 2:
+			week_due_debt *= early_week_debt_mult
+		else:
+			week_due_debt *= week_debt_mult
 		
 	
 	SaveNum.difficulty = difficulty
@@ -669,15 +671,17 @@ func _input(event):
 		
 		if event.is_action_pressed("ui_up"):
 			#week_due_debt += 10000
-			tokens += 100
+			tokens *= 100
 		
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance *= 2
+			balance += 100
 		
 		if event.is_action_pressed("ui_right"):
-			balance /= 2
-			
+			today_rework_day += 5
+			today_rework_week += 1
+			#balance /= 2
+			#max_pill -= 2
 #			tutorial_enabled = false
 #			tuto_current_step = 0
 #			tutorial.unhighlight_nodes()
@@ -690,6 +694,7 @@ func _input(event):
 #			save_file.close()
 #
 #			parsed_save["ach_queue_dic"]["1001"]["is_queued"] = 1
+#			parsed_save["ach_queue_dic"]["1002"]["is_queued"] = 1
 #
 #			ap.play("shop_trigger_on_blackout_off")
 #
@@ -698,12 +703,17 @@ func _input(event):
 #			var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
 #			new_save_file.store_string(jsonstring)  # Writes your clean JSON
 #			new_save_file.close()
-	
+#
 			
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
 			max_pill += 1
+			if cursed_shop_chance != 100:
+				cursed_shop_chance = 100
+			else:
+				cursed_shop_chance = 0
+			#skill_slot -= 1
 #			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 #
 #			var parsed_save = JSON.parse_string(save_file.get_as_text())
@@ -1242,6 +1252,7 @@ func count_balance(target_numb : float):
 
 
 ########UNDO TIL HERE
+
 
 func update_balance_data():
 	var shares_txt = "SHARES: " + str(selected_stock.shares)
@@ -2006,7 +2017,7 @@ func _on_trade_bg_msyncer_timeout():
 				new_day_timer.start()
 				#print("_on_trade_bg_msyncer_timeout")			
 		else:
-			print("STOOOEPED BGM")
+			print("STOpEPED BGM")
 			new_day_timer.stop()
 			is_play_queued = false
 			enable_all_skill()
@@ -2272,7 +2283,7 @@ func comboanim():
 	marker_2.global_position.x = endpos
 	
 	effect_ui.global_position.x = (30 + startpos + endpos + (queued_skills.get_child(0).size.x/2)) / 2
-	tokens += 2
+	#tokens += 2
 	
 	if combo_sfx_lvl == 1:
 		combo_sfx.play()
@@ -2348,7 +2359,7 @@ func _on_new_day_timer_timeout():
 	
 
 		else:
-			print("STOOPED TIMER")
+			print("STOpPED TIMER")
 			new_day_timer.stop()
 			is_play_queued = false
 			enable_all_skill()
@@ -2452,9 +2463,13 @@ var today_rework_day = 1:
 		
 		if (today_rework_day-1)%5 == 0:
 			today_rework_week += 1
+			if today_rework_week <= 4:
+				rare_shop_chance += 2
+				cursed_shop_chance -= 1
 		
-		if today_rework_day > victory_day:
-			can_save = false
+		if today_rework_day > victory_day and is_endless == false:
+			if OS.has_feature("DEMO") == true:
+				can_save = false
 			
 			print("///save err: DATE OVER")
 
@@ -2462,9 +2477,10 @@ var alt_data: float = 0:
 	set(value):
 		alt_data = value
 		
-		if alt_data > end_alt_data:
-			can_save = false
-			print("///save err: DATE OVERLOAD")
+		if alt_data > end_alt_data and is_endless == false:
+			if OS.has_feature("DEMO") == true:
+				can_save = false
+				print("///save err: DATE OVERLOAD")
 
 var end_alt_data : float = 8
 	
@@ -2477,6 +2493,10 @@ var victory_day = 40:
 var today_rework_week = 1:
 	set(value):
 		today_rework_week = value
+		
+		if today_rework_week >= 4:
+			ach_unlocked(2)
+		
 		month_text.text = tr("WEEK ") + str(today_rework_week)
 		day_text_4.text = tr("[right]WEEK: ") + str(today_rework_week) + "/" + str(ceil(victory_day/5))
 		
@@ -2987,7 +3007,7 @@ var demo_end = false:
 	set(value):
 		demo_end = value
 		
-		if demo_end == true:
+		if demo_end == true and OS.has_feature("DEMO") == true and is_endless == false:
 			can_save = false
 			print("//save err: DEMOEND")
 
@@ -3965,7 +3985,7 @@ func game_over(reason_of_death:String):
 		
 		save()
 		
-		continue_button.disabled = true
+		#continue_button.disabled = true
 		start_day_button.disabled = true
 		buy_queued_button.disabled = true
 		skip_round_button.disabled = true
@@ -3998,7 +4018,7 @@ func game_over(reason_of_death:String):
 		
 		#GAMEOVER DESC
 		game_over_desc.text = "[center]" + reason_of_death
-		game_over_desc.text += "\n" + cur_version
+		game_over_desc.text += "\n" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 		
 		var desc2_text : String
 		
@@ -4024,7 +4044,7 @@ func game_over(reason_of_death:String):
 		
 		game_over_desc_2.text = desc2_text
 		
-		
+
 		var new_win_rate: float = (parsed_save["win_count"] / (parsed_save["win_count"] + (parsed_save["lose_count"]+1))) * 100
 		#global_save_data.win_rate = (global_save_data.win_count / (global_save_data.win_count + global_save_data.lose_count)) * 100
 		new_win_rate = snapped(new_win_rate, 0.1)
@@ -4033,26 +4053,32 @@ func game_over(reason_of_death:String):
 			parsed_save["win_rate"] = 0
 		
 		var desc3_line1 = tr("[center]WIN RATE: ") + str(new_win_rate) + "%"
-		var desc3_line2 = "(" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]+1) + tr(" LOSSES)")
+		var desc3_line2 = "(" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES)")
 		
-		game_over_desc_3.text = desc3_line1 + "\n" + desc3_line2
+		
 		
 		
 		#var old_global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
 			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 
-
-		parsed_save["win_rate"] = new_win_rate
-		parsed_save["lose_count"] += 1
+		if is_endless == false:
+			parsed_save["win_rate"] = new_win_rate
+			parsed_save["lose_count"] += 1
+			
+			var jsonstring = JSON.stringify(parsed_save)
+			
 		
-		var jsonstring = JSON.stringify(parsed_save)
-		
-	
-		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
-		save_file.store_string(jsonstring)  # Writes your clean JSON
-		save_file.close()
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+			save_file.store_string(jsonstring)  # Writes your clean JSON
+			save_file.close()
+			
+			
+			
 		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		desc3_line2 = "(" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES)")
 		
+		
+		game_over_desc_3.text = desc3_line1 + "\n" + desc3_line2
 		
 		ap.play("game_over")
 		
@@ -4166,16 +4192,33 @@ func victory(vic_cond : String):
 	
 	vic_text.text = tr("THANK YOU FOR PLAYING!")
 	vic_text.text += tr("\nYOU'VE BEATEN THE DEMO.")
-	vic_text.text += tr("\nGAME WILL LAST FOR 8 WEEKS ON THE FULL VERSION.")
+	vic_text.text += tr("\nGAME WILL LAST CONTINUE FOR LONGER WEEKS ON THE FULL VERSION.")
 	
 		
 	ach_unlocked(1001)
+	ach_unlocked(3)
+	ach_unlocked(4)
+	ach_unlocked(5)
 	
-	if full_deck.keys().size() >= 30:
-		ach_unlocked(3)
+	if SaveNum.difficulty == 1:
+		ach_unlocked(1002)
 	
-	if fin_score >= 10000:
-		ach_unlocked(2)
+	elif SaveNum.difficulty == 2:
+		ach_unlocked(1003)
+	
+	elif SaveNum.difficulty == 3:
+		ach_unlocked(1004)
+	
+	elif SaveNum.difficulty == 4:
+		ach_unlocked(1005)
+		
+		
+#
+#	if full_deck.keys().size() >= 30:
+#
+	
+#	if fin_score >= 10000:
+#
 	
 	var current_speed = Engine.time_scale
 	
@@ -4215,9 +4258,9 @@ func victory(vic_cond : String):
 				
 			
 		
-		if has_won == false:
+		if has_won == false and is_endless == false:
 			
-		
+			
 			parsed_save["win_count"] += 1
 		
 			var jsonstring = JSON.stringify(parsed_save)
@@ -4233,7 +4276,7 @@ func victory(vic_cond : String):
 		
 			has_won = true
 			
-			continue_button.disabled = true
+			#continue_button.disabled = true
 			start_day_button.disabled = true
 			buy_queued_button.disabled = true
 			skip_round_button.disabled = true
@@ -4262,7 +4305,7 @@ func victory(vic_cond : String):
 		global_save_data.close()
 		
 		victory_desc.text = "[center]" + vic_cond
-		victory_desc.text += "\n" + cur_version
+		victory_desc.text += "\n" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 			
 		var desc2_text : String
 		
@@ -4447,7 +4490,7 @@ func victory(vic_cond : String):
 		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
 		
 		parsed_save["win_rate"] = new_rate
-		parsed_save["win_count"] += 1
+		#parsed_save["win_count"] += 1
 		
 		var jsonstring = JSON.stringify(parsed_save)
 		
@@ -4530,7 +4573,7 @@ func _on_replay_button_pressed():
 	ap.play("RESET")
 	on_replay = true
 	game_over_triggered = true
-	continue_button.disabled = true
+	#continue_button.disabled = true
 	start_day_button.disabled = true
 	buy_queued_button.disabled = true
 	skip_round_button.disabled = true
@@ -4554,7 +4597,10 @@ func _on_replay_button_pressed():
 	global_save_data.close()
 	
 	parsed_save["game_count"] += 1
-	parsed_save["lose_count"] += 1
+	
+	
+	if is_endless == false:
+		parsed_save["lose_count"] += 1
 		
 	var jsonstring = JSON.stringify(parsed_save)
 	
@@ -4570,14 +4616,25 @@ func _on_replay_button_pressed():
 	#get_tree().change_scene_to_file("res://scene_reloader.tscn")
 
 func _on_mainmenu_button_pressed():
+	can_save = false
 	AudioServer.playback_speed_scale = 1
 	#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")
 	#get_tree().change_scene_to_file("res://start_screen.tscn")
 	Events.change_scene.emit("res://start_screen.tscn")
 	
+var is_endless = false:
+	set(value):
+		is_endless = value
+		
+		if is_endless == true:
+			can_save = true
+		
+@onready var end_visibility = $EndVisibility
 
 func _on_continue_button_pressed():
-	
+	is_endless = true
+	end_visibility.visible = false
+	surrender_button.visible = true
 	AudioServer.playback_speed_scale = 1
 	victory_screen.visible = false
 	
@@ -4586,9 +4643,14 @@ func _on_continue_button_pressed():
 	
 	#today_rework_day += 1
 	#alt_data += 0.1
-	
+	balance = 1000
+			
+	today_rework_day += 1
+	alt_data += 0.1
+			
 	button_controls.visible = false
-
+	next_button_control.visible = true
+	
 	if daily_report.debt_days.has(str(today_rework_day)) == true :
 		week_due_debt = daily_report.debt_days[str(today_rework_day)]
 	else:
@@ -8121,18 +8183,18 @@ func _process(delta):
 #			trade_bg_msyncer.start(0.267)
 #
 	var replay_bgm = false
-	
+
 	if trade_bgm.playing == true:
 		var current_time = snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
 			print("0.533 synced")
-			
+
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(trade_bgm.get_playback_position(), 0.1)
-	
-	
+
+
 #	else:
 #		if replay_bgm == false:
 #			replay_bgm = true
@@ -8140,108 +8202,108 @@ func _process(delta):
 #
 #			trade_bgm.play()
 #			replay_bgm = false
-			
-			
+
+
 	if bgm_in.playing == true:
 		var current_time = snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
 			print("0.533 synced")
-			
+
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(bgm_in.get_playback_position(), 0.1)
-			
-			
+
+
 	if rand_bgm_1.playing == true:
 		var current_time = snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_1.get_playback_position(), 0.1)
-			
+
 	if rand_bgm_2.playing == true:
 		var current_time = snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_2.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_2.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_2.get_playback_position(), 0.1)
-	
+
 	if rand_bgm_3.playing == true:
 		var current_time = snapped(rand_bgm_3.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_3.get_playback_position(), 0.1)
-			
-	
+
+
 	if rand_bgm_4.playing == true:
 		var current_time = snapped(rand_bgm_4.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_4.get_playback_position(), 0.1)
-			
+
 	if rand_bgm_5.playing == true:
 		var current_time = snapped(rand_bgm_5.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_5.get_playback_position(), 0.1)
-			
+
 	if rand_bgm_6.playing == true:
 		var current_time = snapped(rand_bgm_6.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_6.get_playback_position(), 0.1)
-			
-			
+
+
 	if rand_bgm_7.playing == true:
 		var current_time = snapped(rand_bgm_7.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.01 and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
-			
+
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_7.get_playback_position(), 0.1)
-					
-#	if bgm_in.playing == true:
-#		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-#			#print("0.533 synced")
-#			trade_bg_msyncer.stop()
-#			trade_bg_msyncer.start(0.267)
-#
-#	if rand_bgm_1.playing == true:
-#		if snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-#			#print("0.533 synced")
-#			trade_bg_msyncer.stop()
-#			trade_bg_msyncer.start(0.267)
-#
-#	if rand_bgm_2.playing == true:
-#		if snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-#			#print("0.533 synced")
-#			trade_bg_msyncer.stop()
-#			trade_bg_msyncer.start(0.267)
+
+	if bgm_in.playing == true:
+		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+			#print("0.533 synced")
+			trade_bg_msyncer.stop()
+			trade_bg_msyncer.start(0.267)
+
+	if rand_bgm_1.playing == true:
+		if snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+			#print("0.533 synced")
+			trade_bg_msyncer.stop()
+			trade_bg_msyncer.start(0.267)
+
+	if rand_bgm_2.playing == true:
+		if snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+			#print("0.533 synced")
+			trade_bg_msyncer.stop()
+			trade_bg_msyncer.start(0.267)
 
 
 
@@ -8282,17 +8344,31 @@ var restart_time : float = 3.0:
 	
 
 
+@onready var giveup_text = $giveupScreen/giveupText
 
 func _on_surrender_button_pressed():
 	giveup_screen.visible = true
 	giveup_screen.position = Vector2(431,-551)
-
+	
+	if is_endless == true:
+		giveup_text.text = "[center]QUICK RESTART\n[font_size=20]\nTHIS WILL NOT INCREASE YOUR LIFETIME LOSS COUNT, AS YOU ARE IN INFINITY MODE."
+		print("GIVING UP IN ENDLESS")
+	else:
+		giveup_text.text = "[center]QUICK RESTART\n[font_size=20]\nTHIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
+		print("GIVING UP IN NORMAL")
+		
 
 func _on_surrender_button_shop_pressed():
 	giveup_screen.visible = true
 	giveup_screen.position = Vector2(1855,-551)
-
-
+	
+	if is_endless == true:
+		giveup_text.text = "[center]QUICK RESTART\n[font_size=20]\nTHIS WILL NOT INCREASE YOUR LIFETIME LOSS COUNT, AS YOU ARE IN INFINITY MODE."
+		print("GIVING UP IN ENDLESS")
+	else:
+		giveup_text.text = "[center]QUICK RESTART\n[font_size=20]\nTHIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
+		print("GIVING UP IN NORMAL")
+		
 func _on_giveup_coverer_pressed():
 	giveup_screen.visible = false
 
@@ -8787,6 +8863,7 @@ var daily_report #: dayend_report
 signal new_day_started_complete
 
 func on_day_start():
+	temp_additional_perk_cost = 0
 	phase_start_value = total_value
 	#balance = start_balance
 	remaining_sells = base_remaining_sells
@@ -8866,7 +8943,7 @@ func _on_start_day_button_pressed():
 		
 	
 	#ON NORMAL CIRCUMSTANCES
-	elif alt_data < end_alt_data and today_rework_day < (victory_day +1):
+	elif OS.has_feature("DEMO") == false or (alt_data < end_alt_data and today_rework_day < (victory_day +1)):
 		#start_day_button.visible = false
 		start_button_contro.visible = false
 		
@@ -9094,13 +9171,13 @@ func _on_next_button_pressed():
 			
 			tuto_current_step += 1
 			tutorial.visible = true
-			load_day_end_shop("211","2102","203","112","1104","1102","2002","2026","2018",null,null,null,null,null,null,3)
+			load_day_end_shop("212","2131","203","111","1103","1102","2002","2026","2049",null,null,null,null,null,null,3)
 		
 		elif tutorial_enabled == true and tuto_current_step == 32:
 			
 			await get_tree().create_timer(0.2).timeout
 			tutorial.visible = false
-			load_day_end_shop("212","2131","2104","1103","103","111","2029","2011","2018",null,null,null,null,null,null,5)
+			load_day_end_shop("212","2103","2104","1104","103","111","2029","2011","2047",null,null,null,null,null,null,5)
 		
 		else:
 			generic_button_audio.play()
@@ -9328,20 +9405,25 @@ func _on_pay_debt_pressed():
 @onready var due_amount_label = $TradeScreen/TradeAsset/targetText/Control/due_amount_label
 
 func count_debt(target_numb):
-	due_amount_label.text = "[color=red]$" + str(format_number_big(week_due_debt))
+	due_amount_label.text = "[color=red]$" + str(format_number_big(snappedf(week_due_debt, 10)))
 
 	
 	due_amount_label.shake()
 
-
+var early_week_debt_mult: float = 1.0
 var week_debt_mult: float = 1.0
-var week_due_debt = 1600:
+var week_due_debt = 1400:
 	set(value):
 		
 		var balance_tween = self.create_tween()
 		balance_tween.tween_method(self.count_debt, snapped(week_due_debt, 0.1), snapped(value, 0.01), 0.5)
 		
+		
+		
 		week_due_debt = value
+		
+		if week_due_debt == NAN:
+			week_due_debt = INF
 		
 		
 		
@@ -9531,6 +9613,10 @@ var prev_event_index : Array[int] = [10000]
 
 var skill_slot = 10:
 	set(value):
+		
+		if value <= 2:
+			value = 2
+		
 		var repeatcount = value - skill_slot
 		
 #		var skillbutton_count = 0
@@ -9541,29 +9627,97 @@ var skill_slot = 10:
 #		repeatcount = value - skillbutton_count
 		
 		skill_slot = value
-		var target: MySkillButton = get("my_skill_" + str(skill_slot))
-		if target == null:
+		#var target: MySkillButton = get("my_skill_" + str(skill_slot))
+		#if target == null:
+		if repeatcount > 0:
 			for dd in repeatcount:
 				var x = load("res://MySkills/my_skill_0.tscn")
 				#x = queued_skills.get_child(0)
-				target = x.instantiate()
+				var target = x.instantiate()
 				
 				queued_skills.add_child(target)
 				queued_skills.move_child(target, queued_skills.get_child_count())
 				
+				if queued_skills.get_child(0).myindex != null and shop_loaded == false:
+					add_new_skill_button("NULL", false)
+					queued_tick += 1
+			
 				target.setup_button()
 				target.name = "my_skill_" + str(skill_slot)
 				queued_skills.add_theme_constant_override("separation", 1)
 				#print(active_my_skills.size.x)
 				
-				if skill_slot > 10:
-					var seperation = 1
-					
+				var seperation = 1
+				
+				queued_skills.add_theme_constant_override("separation", seperation)
+				
+				if queued_skills.size.x < 809:
+					while queued_skills.size.x < 809 or skill_slot == 1:
+						#print("updating seperation")
+						queued_skills.add_theme_constant_override("separation", seperation)
+						seperation += 1
+						queued_skills.size.x = 0
+				
+				elif queued_skills.size.x > 810 or skill_slot == 1:
 					while queued_skills.size.x > 810:
 						#print("updating seperation")
 						queued_skills.add_theme_constant_override("separation", seperation)
 						seperation -= 1
 						queued_skills.size.x = 809
+						
+#					if skill_slot >= 10:
+#						var seperation = 1
+#
+#					while queued_skills.size.x > 810:
+#						#print("updating seperation")
+#						queued_skills.add_theme_constant_override("separation", seperation)
+#						seperation -= 1
+#						queued_skills.size.x = 809
+			
+			
+			
+			
+		elif repeatcount < 0:
+			
+			
+			for x in range(0, abs(repeatcount)):
+				var target = queued_skills.get_child(queued_skills.get_child_count()-(x+1))
+				
+				while target is MySkillButton == false:
+					target = queued_skills.get_children().pick_random()
+				
+				if target.myindex != null:
+					current_hand.erase(target.mydictkey)
+					all_skill_indexes.erase(target.myindex)
+					all_skill_buttons.erase(target)
+					
+					new_tags = target.tags.duplicate(true)
+					
+					if target.remove_queued == false:
+						current_trash_deck[target.mydictkey] = {"index": target.myindex,"stack": target.stack, "tags": new_tags, "level": target.level}
+					
+				
+				if target != null:
+					target.free()
+			
+			#if skill_slot < 10:
+			var seperation = 1
+			queued_skills.size.x = 0
+			queued_skills.add_theme_constant_override("separation", seperation)
+			
+			if queued_skills.size.x < 809:
+				while queued_skills.size.x < 809 or skill_slot == 1:
+					#print("updating seperation")
+					queued_skills.add_theme_constant_override("separation", seperation)
+					seperation += 1
+					queued_skills.size.x = 0
+			
+			elif queued_skills.size.x > 810 or skill_slot == 1:
+				while queued_skills.size.x > 810:
+					#print("updating seperation")
+					queued_skills.add_theme_constant_override("separation", seperation)
+					seperation -= 1
+					queued_skills.size.x = 809
 	
 		#active_module_count.text = "[right]MODULES:  " + str(all_skill_buttons.size() - 1) + "/" + str(skill_slot)
 
@@ -9881,7 +10035,9 @@ var base_skill_repeat_count = 0
 func remove_skill(target: MySkillButton, draw_new = true):
 	disable_all_skill()
 	
-
+	if draw_new == true and target.id.has(11):
+		ideology_discarded.emit()
+	
 	if target.remaining_trigger_time > 0:
 		target.remaining_trigger_time = 1
 		target.update_cooldown()
@@ -9936,6 +10092,8 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	target.long_deactivate = false
 	target.immovable = false
 	target.has_triggered_for = 0
+	target.skill_tooltip.visible = false
+	
 	#target.tags.clear()
 	####-----------------
 	
@@ -9978,6 +10136,8 @@ func remove_passive(target: MyPassiveButton):
 		rework_calendar.position = Vector2(980,78)
 		calendar_frame.size.x = 226
 		target.visible = false
+		weekly_passive.visible = false
+		
 	else:
 		passive_my_skills.move_child(target, passive_my_skills.get_child_count() - 1)
 		
@@ -10003,7 +10163,7 @@ func remove_passive(target: MyPassiveButton):
 	
 	passive_module_count.text = "[right]ADVISOR SLOTS:  " + str(all_passive_buttons.size()) + "/" + str(passive_slot)
 	
-	weekly_passive.visible = false
+	#weekly_passive.visible = false
 
 	
 func update_skill_button_cooldown():
@@ -10132,7 +10292,7 @@ func starting_hand():
 		current_remaining_deck.clear()
 		current_remaining_deck.merge(full_deck)
 		
-		var tuto_hand = ["2","6",tuto_posi_dictkey,"3","1","11","13","5",tuto_nega_dictkey,"4"]
+		var tuto_hand = ["2","6","3","1","5","11","13","4",tuto_posi_dictkey,tuto_nega_dictkey]
 		var n = 0
 		for x in skill_slot:
 			
@@ -10638,7 +10798,7 @@ func _on_stock_select_1_mouse_entered():
 	
 func _on_stock_select_1_mouse_exited():
 	stock_trait_tip_1.visible = false
-
+	
 
 func _on_stock_select_2_mouse_entered():
 	stock_trait_tip_text_2.text = "TRAIT - [color=" + StockTraits.traits[stock_choice_dic[1]["trait"]]["color"] + "]" + stock_choice_dic[1]["trait"] + ":\n[color=white]" + StockTraits.traits[stock_choice_dic[1]["trait"]]["desc"]
@@ -11095,7 +11255,7 @@ signal day_over
 
 @onready var token_text = $TradeScreen/Calendar/TokenControl/TokenText
 
-var tokens: int = 5:
+var tokens: float = 5:
 	set(value):
 		tokens = value
 		if tokens < 0:
@@ -11247,41 +11407,87 @@ var max_pill = 2:
 				
 				#pill_hbox.position.x = 91 + pill_hbox.size.x
 					
-		
+#		if value < 0:
+#			value = 0
+			
 		elif max_pill > value:
-			print("MAX PILL")
-			if value < 0:
-				value = 0
-			else:
-				var repeat = max_pill - value
-				if repeat < 0:
-					repeat = max_pill
-					
+			#for xx in max_pill - value:
+#				print("MAX PILL")
+#				if value < 0:
+#					value = 0
+#				else:
+			
+			var repeat = max_pill - value
+			
+#			if repeat < 0:
+#				repeat = max_pill
+			if value > 0:
 				for xxxx in repeat:
-					var list : Array[pill]
-					for x in all_pill_buttons:
-						if x.myindex == null:
-							list += [x]
+	#				var list : Array[pill]
+	#				for x in all_pill_buttons:
+	#					if x.myindex == null:
+	#						list += [x]
 					
-					var target: pill
-					if list.size() > 0:
-						target = list.pick_random()
+					var target : pill = pill_hbox.get_child(0)
 					
-					else:
-						target = all_pill_buttons.pick_random()
+	#				var target: pill
+	#				if list.size() > 0:
+	#					target = list.pick_random()
+	#
+	#				else:
+	#					target = all_pill_buttons.pick_random()
 							
 					all_pill_buttons.erase(target)
 					all_pill_indexes.erase(target.myindex)
 					target.audio_pill_delete.play()
 					
 					target.free()
-		
+					
+					#await get_tree().process_frame
+					
+			else:
+				for xxxx in max_pill:
+	#				var list : Array[pill]
+	#				for x in all_pill_buttons:
+	#					if x.myindex == null:
+	#						list += [x]
+					
+					var target : pill = pill_hbox.get_child(0)
+					
+					print("|| TARGET PILL ", target.get_index())
+					print("|| TARGET INDEX ", target.myindex)
+					
+					
+	#				var target: pill
+	#				if list.size() > 0:
+	#					target = list.pick_random()
+	#
+	#				else:
+	#					target = all_pill_buttons.pick_random()
+							
+					all_pill_buttons.erase(target)
+					all_pill_indexes.erase(target.myindex)
+					target.audio_pill_delete.play()
+					
+					target.free()
+					
+					#await get_tree().process_frame
+				
+				
+		if value < 0:
+			value = 0
+			
 		max_pill = value
-
+		
+		
+		setup_pill_ui()
+		
 func setup_pill_ui():
 	var seperation = 36
 				
 	#var ori_size = pill_hbox.get_theme_constant("separation")
+	
+	pill_hbox.add_theme_constant_override("separation", seperation)
 	
 	while pill_hbox.size.x > 501:
 		#("updating seperation")
@@ -11296,6 +11502,10 @@ func add_new_pill(index: int):
 	
 	for x in pill_hbox.get_children():
 		if x.myindex == null and done == false:
+			
+			if index == 3 and on_load == false:
+				depressant_count += 1
+		
 			done = true
 			x.mainscreen = self
 			x.myindex = index
@@ -12001,164 +12211,188 @@ func play_next_skill(not_skill = false):
 		if queued_skills.get_child_count() >= index + 1:
 			if current_queue_skill.get_index() != 0:
 				#BELOW IS FOR COMBO BASED ON COLOR
-				var sum : int = 0
-				#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
-				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != current_queue_skill.mycolor and current_queue_skill.has_repeated == false:
-					n = 2
-					#SUM = HOW MANY CARDS ARE IN COMBO
-					combo_cards.clear()
-					
-					while queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
-						if queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
-							combo_cards += [queued_skills.get_child(index-n)]
-							
-						n+=1
-						sum += 1
-						
-						#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
-						#print("///CURRENTLY CHECKING 2 " + str(sum))
-					if sum == 4:
-						five_row.emit()
-
-					if sum >= min_cards_for_combo:
-					#if n-2 >= min_cards_for_combo: 
-						combo_cards += [current_queue_skill]
-						current_queue_skill.has_repeated = true
-#						combo_triggered.emit()
-#						combo_sfx.play()
-						n -= 1
-						
-						#RETRIGGER COMBO
-						#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
-						#queued_tick += sum
-						combo_triggered.emit()
-						queued_tick += n-1
-						current_queue_skill = queued_skills.get_child(index-n)
-						current_queue_skill.remaining_repeat_count += 1
-						
-						combo_tick += 1
-						
-						
-						
-
-						#TOKEN COMBO
-#						combo_triggered.emit()
-#						combo_tick += 1
-						
-						
-					else:
-						combo_cards.clear()
-				#BELOW IS COMBO BASED ON TYPE
-#				#FOR EVERY TAG THE CARD HAS:
-#				for v in current_queue_skill.id.size():
+#				var sum : int = 0
+#				#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
+#				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != current_queue_skill.mycolor and current_queue_skill.has_repeated == false:
 #					n = 2
-#					var sum : int = 0
-#					if current_queue_skill.id.size() > idindex:
+#					#SUM = HOW MANY CARDS ARE IN COMBO
+#					combo_cards.clear()
 #
-#						#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
-#						if queued_skills.get_child(index).id.has(current_queue_skill.id[idindex]) == false and current_queue_skill.has_repeated == false:
+#					while queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
+#						if queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor and n <= index:
+#							combo_cards += [queued_skills.get_child(index-n)]
+#
+#						n+=1
+#						sum += 1
+#
+#						#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
+#						#print("///CURRENTLY CHECKING 2 " + str(sum))
+#					if sum == 4:
+#						five_row.emit()
+#
+#					if sum >= min_cards_for_combo:
+#					#if n-2 >= min_cards_for_combo: 
+#						combo_cards += [current_queue_skill]
+#						current_queue_skill.has_repeated = true
+##						combo_triggered.emit()
+##						combo_sfx.play()
+#						n -= 1
+#
+#						#RETRIGGER COMBO
+#						#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
+#						#queued_tick += sum
+#						combo_triggered.emit()
+#						queued_tick += n-1
+#						current_queue_skill = queued_skills.get_child(index-n)
+#						current_queue_skill.remaining_repeat_count += 1
+#
+#						combo_tick += 1
 #
 #
-#							#SUM = HOW MANY CARDS ARE IN COMBO
-#							while queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true and n <= index:
-#								n+=1
-#								sum += 1
-#								#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
-#								#print("///CURRENTLY CHECKING 2 " + str(sum))
-#							if sum == 4:
-#								five_row.emit()
 #
-#							if sum >= min_cards_for_combo:
-#							#if n-2 >= min_cards_for_combo: 
-#								current_queue_skill.has_repeated = true
-#								combo_triggered.emit()
-#								combo_sfx.play()
-#								n -= 1
 #
-#								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
-#								#queued_tick += sum
-#								queued_tick += n-1
-#								current_queue_skill = queued_skills.get_child(index-n)
-#								current_queue_skill.remaining_repeat_count += 1
-#								break
+#						#TOKEN COMBO
+##						combo_triggered.emit()
+##						combo_tick += 1
 #
-#						idindex += 1
+#
+#					else:
+#						combo_cards.clear()
+				#BELOW IS COMBO BASED ON TYPE
+				#FOR EVERY TAG THE CARD HAS:
+				var idindex = 0
+				for v in current_queue_skill.id.size():
+					n = 2
+					var sum : int = 0
+					if current_queue_skill.id.size() > idindex:
+
+						#IF THE NEXT CARD DOES NOT HAVE THE CHECKING ID:
+						if queued_skills.get_child(index).id.has(current_queue_skill.id[idindex]) == false and current_queue_skill.has_repeated == false:
+
+
+							#SUM = HOW MANY CARDS ARE IN COMBO
+							combo_cards.clear()
+							while queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true and n <= index:
+								combo_cards += [queued_skills.get_child(index-n)]
+								n+=1
+								sum += 1
+								#print("///CURRENTLY CHECKING " + str(current_queue_skill.id[idindex]))
+								#print("///CURRENTLY CHECKING 2 " + str(sum))
+							if sum == 4:
+								five_row.emit()
+
+							if sum >= min_cards_for_combo:
+							#if n-2 >= min_cards_for_combo:
+								combo_cards += [current_queue_skill] 
+								current_queue_skill.has_repeated = true
+								combo_triggered.emit()
+								#combo_sfx.play()
+								n -= 1
+
+								#ADD QUEUED TICKS AND ROLL BACK QUEUED CARD TO FIRST IN COMBO
+								#queued_tick += sum
+								queued_tick += n-1
+								current_queue_skill = queued_skills.get_child(index-n)
+								current_queue_skill.remaining_repeat_count += 1
+								
+								combo_tick += 1
+								
+								break
+							else:
+								combo_cards.clear()
+								
+						idindex += 1
 		
 		else:
 			n = 2
 			#BELOW FOR COLOR BASED COMBO
-			var idindex = 0
-
-			var sum : int = 0
-				
-			if current_queue_skill.has_repeated == false:
-					
-				combo_cards.clear()
-				
-				while index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
-					if index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
-						combo_cards += [queued_skills.get_child(index-n)]
-							
-					n+=1
-					sum += 1
-					print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
-				
-				if sum == 4:
-					five_row.emit()
-				
-				#COMBO IF 3 OR MORE CARDS ARE IN A ROW
-				if sum >= min_cards_for_combo:
-					combo_cards += [current_queue_skill]
-					current_queue_skill.has_repeated = true
-					
-					
-					
-					
-					combo_triggered.emit()
-#					combo_sfx.play()
-					n -= 1
-					
-					#already_triggered_skill = current_queue_skill
-					queued_tick += sum
-					current_queue_skill = queued_skills.get_child(index-n)
-					current_queue_skill.remaining_repeat_count += 1
-					combo_tick += 1
-					
-				else:
-					combo_cards.clear()
-			#BELOW FOR TYPE BASED COMBO
 #			var idindex = 0
-#			for v in current_queue_skill.id.size():
 #
-#				n = 2
-#				var sum : int = 0
+#			var sum : int = 0
 #
-#				if current_queue_skill.id.size() > idindex:
-#					if current_queue_skill.has_repeated == false:
+#			if current_queue_skill.has_repeated == false:
+#
+#				combo_cards.clear()
+#
+#				while index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
+#					if index-n >= 0 and queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == current_queue_skill.mycolor:
+#						combo_cards += [queued_skills.get_child(index-n)]
+#
+#					n+=1
+#					sum += 1
+#					print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
+#
+#				if sum == 4:
+#					five_row.emit()
+#
+#				#COMBO IF 3 OR MORE CARDS ARE IN A ROW
+#				if sum >= min_cards_for_combo:
+#					combo_cards += [current_queue_skill]
+#					current_queue_skill.has_repeated = true
 #
 #
-#						while index-n >= 0 and queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true:
-#							n+=1
-#							sum += 1
-#							print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
 #
-#						if sum == 4:
-#							five_row.emit()
 #
-#						#COMBO IF 3 OR MORE CARDS ARE IN A ROW
-#						if sum >= min_cards_for_combo:
-#							current_queue_skill.has_repeated = true
-#							combo_triggered.emit()
-#							combo_sfx.play()
-#							n -= 1
+#					combo_triggered.emit()
+##					combo_sfx.play()
+#					n -= 1
 #
-#							#already_triggered_skill = current_queue_skill
-#							queued_tick += sum
-#							current_queue_skill = queued_skills.get_child(index-n)
-#							current_queue_skill.remaining_repeat_count += 1
-#							break
+#					#already_triggered_skill = current_queue_skill
+#					queued_tick += sum
+#					current_queue_skill = queued_skills.get_child(index-n)
+#					current_queue_skill.remaining_repeat_count += 1
+#					combo_tick += 1
 #
-#					idindex += 1
+#				else:
+#					combo_cards.clear()
+			#BELOW FOR TYPE BASED COMBO
+			var idindex = 0
+			for v in current_queue_skill.id.size():
+
+				n = 2
+				var sum : int = 0
+
+				if current_queue_skill.id.size() > idindex:
+					if current_queue_skill.has_repeated == false:
+						
+						combo_cards.clear()
+
+						while index-n >= 0 and queued_skills.get_child(index-n).id.has(current_queue_skill.id[idindex]) == true:
+							combo_cards += [queued_skills.get_child(index-n)]
+							n+=1
+							sum += 1
+							print("REMAINING REPEAT IS " + str(current_queue_skill.remaining_repeat_count))
+
+						if sum == 4:
+							five_row.emit()
+
+						#COMBO IF 3 OR MORE CARDS ARE IN A ROW
+						if sum >= min_cards_for_combo:
+							combo_cards += [current_queue_skill]
+							current_queue_skill.has_repeated = true
+							combo_triggered.emit()
+							#combo_sfx.play()
+							n -= 1
+
+							#already_triggered_skill = current_queue_skill
+							queued_tick += sum
+							current_queue_skill = queued_skills.get_child(index-n)
+							current_queue_skill.remaining_repeat_count += 1
+							
+							combo_tick += 1
+							
+							break
+							
+							
+							
+						else:
+							combo_cards.clear()
+						
+
+					idindex += 1
+					
+					
+					
 		
 		card_triggered.emit()
 			
@@ -12177,22 +12411,54 @@ func play_next_skill(not_skill = false):
 		if current_queue_skill.id.has(4):
 			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
 				investor_type_triggered.emit()
-		
+				
 		if current_queue_skill.id.has(6):
-			trap_type_triggered.emit()
-			
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				pharma_type_triggered.emit()
+		
+		if current_queue_skill.id.has(7):
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				glitch_type_triggered.emit()
+				
 		if current_queue_skill.id.has(8):
 			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
-				monkey_type_triggered.emit()
-			
+				if current_queue_skill.myindex != 2132:
+					monkey_type_triggered.emit()
+		
+		if current_queue_skill.id.has(9):
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				junk_type_triggered.emit()
+		
+		if current_queue_skill.id.has(11):
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				ideology_type_triggered.emit()
+				
+		if current_queue_skill.id.has(12):
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				tool_type_triggered.emit()
+				
+		if current_queue_skill.id.has(13):
+			if current_queue_skill.remove_queued == false and current_queue_skill.deactivate == false and current_queue_skill.long_deactivate == false:
+				authority_type_triggered.emit()
+				
+				
 		if queued_skills.get_child_count() == 1:
 			one_card_played.emit()
+		
 		
 		
 		if current_queue_skill.get_index() == 0:
 			if current_queue_skill.remaining_repeat_count == 0:
 				first_card_finished_trigger.emit()
 		
+		if current_queue_skill.mycolor == "RED":
+			if current_queue_skill.remaining_repeat_count == 0:
+				red_card_trigger.emit()
+		
+		if current_queue_skill.mycolor == "GREEN":
+			if current_queue_skill.remaining_repeat_count == 0:
+				green_card_trigger.emit()
+
 		if current_queue_skill.get_index() == 7:
 			if current_queue_skill.remaining_repeat_count == 0:
 				eighth_card_finished_trigger.emit()
@@ -12204,6 +12470,19 @@ func play_next_skill(not_skill = false):
 				tenth_card_finished_trigger.emit()
 		
 		
+		if current_queue_skill.get_index() == skill_slot - 5:
+			if current_queue_skill.remaining_repeat_count == 0:
+				fifth_last_card_finished_trigger.emit()
+				
+		if current_queue_skill.get_index() == skill_slot - 4:
+			if current_queue_skill.remaining_repeat_count == 0:
+				fourth_last_card_finished_trigger.emit()
+				
+				
+		if current_queue_skill.get_index() == skill_slot - 3:
+			if current_queue_skill.remaining_repeat_count == 0:
+				third_last_card_finished_trigger.emit()
+				
 		if current_queue_skill.get_index() == skill_slot - 2:
 			if current_queue_skill.remaining_repeat_count == 0:
 				sec_last_card_finished_trigger.emit()
@@ -12436,85 +12715,60 @@ func show_combos_visually():
 			
 			if queued_skills.get_child_count() >= index + 1:
 				#FOR COLOR BASED COMBO
-				#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
-				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != target_skill.mycolor:
-					var n = 2
-					
-					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
-					if target_skill.get_index() != 0:
-						var sum : int = 0
-						#SUM = HOW MANY CARDS ARE IN COMBO
-						#WHILE PREV CARD HAS THE CHECKING TYPE
-						while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
-							#queued_skills.get_child(index-n).skill_shine.visible = true
-							sum += 1
-							n += 1
-						
-						n = 2
-						
-						if sum >= min_cards_for_combo:
-							target_skill.skill_shine.visible = true
-							
-							while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
-								queued_skills.get_child(index-n).skill_shine.visible = true
-								n += 1
+#				#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
+#				if queued_skills.get_child(index).mycolor != "NULL" and queued_skills.get_child(index).mycolor != target_skill.mycolor:
+#					var n = 2
+#
+#					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+#					if target_skill.get_index() != 0:
+#						var sum : int = 0
+#						#SUM = HOW MANY CARDS ARE IN COMBO
+#						#WHILE PREV CARD HAS THE CHECKING TYPE
+#						while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
+#							#queued_skills.get_child(index-n).skill_shine.visible = true
+#							sum += 1
+#							n += 1
+#
+#						n = 2
+#
+#						if sum >= min_cards_for_combo:
+#							target_skill.skill_shine.visible = true
+#
+#							while queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
+#								queued_skills.get_child(index-n).skill_shine.visible = true
+#								n += 1
 			
 			
 				#FOR TYPE BASED COMBO
 				#CHECK FOR EACH typeID
-#				var idindex = 0
-#				for v in target_skill.id.size():
-#					#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
-#					if queued_skills.get_child(index).id.has(target_skill.id[idindex]) == false:
-#						var n = 2
-#
-#						#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
-#						if target_skill.get_index() != 0:
-#							var sum : int = 0
-#							#SUM = HOW MANY CARDS ARE IN COMBO
-#							#WHILE PREV CARD HAS THE CHECKING TYPE
-#							while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
-#								#queued_skills.get_child(index-n).skill_shine.visible = true
-#								sum += 1
-#								n += 1
-#
-#							n = 2
-#
-#							if sum >= min_cards_for_combo:
-#								target_skill.skill_shine.visible = true
-#
-#								while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
-#									queued_skills.get_child(index-n).skill_shine.visible = true
-#									n += 1
-#
-#					idindex += 1
+				var idindex = 0
+				for v in target_skill.id.size():
+					#IF LAST SKILL IN COMBO = IF NEXT SKILL DOESNT HAVE THE SAME TYPE
+					if queued_skills.get_child(index).id.has(target_skill.id[idindex]) == false:
+						var n = 2
+
+						#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+						if target_skill.get_index() != 0:
+							var sum : int = 0
+							#SUM = HOW MANY CARDS ARE IN COMBO
+							#WHILE PREV CARD HAS THE CHECKING TYPE
+							while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+								#queued_skills.get_child(index-n).skill_shine.visible = true
+								sum += 1
+								n += 1
+
+							n = 2
+
+							if sum >= min_cards_for_combo:
+								target_skill.skill_shine.visible = true
+
+								while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+									queued_skills.get_child(index-n).skill_shine.visible = true
+									n += 1
+
+					idindex += 1
 			
 			else:
-				var idindex = 0
-				
-				for v in target_skill.id.size():
-					var n = 2
-					
-					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
-					if target_skill.get_index() != 0:
-						var sum : int = 0
-						#SUM = HOW MANY CARDS ARE IN COMBO
-						while queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
-							#queued_skills.get_child(index-n).skill_shine.visible = true
-							sum += 1
-							n += 1
-						
-						n = 2
-						if sum >= min_cards_for_combo:
-							target_skill.skill_shine.visible = true
-							
-							while queued_skills.get_child(index-n).mycolor != "NULL" and n <= index and queued_skills.get_child(index-n).mycolor == target_skill.mycolor:
-								queued_skills.get_child(index-n).skill_shine.visible = true
-								n += 1
-					
-					idindex += 1
-				
-				#TYPE BASED COMBO
 #				var idindex = 0
 #
 #				for v in target_skill.id.size():
@@ -12524,7 +12778,7 @@ func show_combos_visually():
 #					if target_skill.get_index() != 0:
 #						var sum : int = 0
 #						#SUM = HOW MANY CARDS ARE IN COMBO
-#						while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+#						while queued_skills.get_child(index-n).mycolor != "NULL" and queued_skills.get_child(index-n).mycolor == target_skill.mycolor and n <= index:
 #							#queued_skills.get_child(index-n).skill_shine.visible = true
 #							sum += 1
 #							n += 1
@@ -12533,11 +12787,36 @@ func show_combos_visually():
 #						if sum >= min_cards_for_combo:
 #							target_skill.skill_shine.visible = true
 #
-#							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
+#							while queued_skills.get_child(index-n).mycolor != "NULL" and n <= index and queued_skills.get_child(index-n).mycolor == target_skill.mycolor:
 #								queued_skills.get_child(index-n).skill_shine.visible = true
 #								n += 1
 #
 #					idindex += 1
+				
+				#TYPE BASED COMBO
+				var idindex = 0
+
+				for v in target_skill.id.size():
+					var n = 2
+
+					#COMBO POSSIBLE IF CURRENT QUEUE != FIRST IN QUEUE
+					if target_skill.get_index() != 0:
+						var sum : int = 0
+						#SUM = HOW MANY CARDS ARE IN COMBO
+						while queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true and n <= index:
+							#queued_skills.get_child(index-n).skill_shine.visible = true
+							sum += 1
+							n += 1
+
+						n = 2
+						if sum >= min_cards_for_combo:
+							target_skill.skill_shine.visible = true
+
+							while n <= index and queued_skills.get_child(index-n).id.has(target_skill.id[idindex]) == true:
+								queued_skills.get_child(index-n).skill_shine.visible = true
+								n += 1
+
+					idindex += 1
 					
 			qq += 1
 			
@@ -12582,16 +12861,21 @@ var short_transition_queued = false
 
 
 var pickers_enabled = 0
+var restructuring_enabled = 0
 
 func event_pickers_setup():
 	
 	hide_combos_visualy()
 	show_combos_visually()
 	
+	
 	if pickers_enabled > 0:
+		var pickercount: float  = queued_skills.get_child_count()
+		pickercount = floori(pickercount/2)
+		
 		var n = 0
 		#n = 0~4
-		while n < 5:
+		while n < pickercount:
 			var target = queued_skills.get_child(n)
 			if target is MySkillButton:
 				target.long_deactivate = true
@@ -12603,6 +12887,47 @@ func event_pickers_setup():
 			var target = queued_skills.get_child(n)
 			if target is MySkillButton:
 				target.long_deactivate = false
+			
+			n += 1
+	
+	if restructuring_enabled > 0:
+		
+		
+		var n = 0
+		#n = 0~4
+		
+		
+		while n < queued_skills.get_child_count():
+			
+			var target = queued_skills.get_child(n)
+			if target is MySkillButton:
+				target.long_deactivate = false
+			
+			n += 1
+			
+		n = 1
+		
+		var target = queued_skills.get_child(queued_skills.get_child_count()-n)
+		
+		var found_last_green = false
+		var found_last_red = false
+		
+		while n <= queued_skills.get_child_count() and found_last_green == false:
+			target = queued_skills.get_child(queued_skills.get_child_count()-n)
+			if target is MySkillButton:
+				if target.mycolor == "GREEN":
+					target.long_deactivate = true
+					found_last_green = true
+					
+			n += 1
+		
+		n = 1
+		while n <= queued_skills.get_child_count() and found_last_red == false:
+			target = queued_skills.get_child(queued_skills.get_child_count()-n)
+			if target is MySkillButton:
+				if target.mycolor == "RED":
+					target.long_deactivate = true
+					found_last_red = true
 			
 			n += 1
 	
@@ -13144,6 +13469,9 @@ func reset_all_flags():
 	#day_start_grand_total = balance
 	changeamount = 0
 	
+	card_modif_mult -= card_modif_temp
+	card_modif_temp = 0
+	
 	all_cards_button.disabled = false
 	discard_cards_button.disabled = false
 	remaining_cards_button.disabled = false
@@ -13276,6 +13604,8 @@ func reset_to_intrinsic():
 @onready var boost_text = $TradeScreen/MySkills/MyCardsFrame/BoostDisplay/BoostDisplayFrame/BoostText
 @onready var cards_title = $TradeScreen/MySkills/MyCardsFrame/FrameBone/CardsTitle
 
+var card_modif_temp : float = 0
+
 
 var card_modif_mult : float = 1:
 	set(value):
@@ -13307,7 +13637,7 @@ var card_modif_mult : float = 1:
 			
 
 func boost_display_setup():
-	boost_display.visible = true
+	
 			
 	
 	var displayed_numb : String = str(snappedf(card_modif_mult - 1,0.01))
@@ -13315,7 +13645,9 @@ func boost_display_setup():
 	if current_queue_skill != null:
 		displayed_numb = str(snappedf(current_queue_skill.price_modifier_mult - 1, 0.01))
 	
-	if float(displayed_numb) == 0:
+	if float(displayed_numb) != 0 or boost_display.visible == true:
+		boost_display.visible = true
+	else:
 		boost_display.visible = false
 	
 	if displayed_numb.length() == 1:
@@ -13324,9 +13656,16 @@ func boost_display_setup():
 	while displayed_numb.length() < 4:
 		displayed_numb += "0"
 	
-	boost_text.text = "[center]BOOST +" + displayed_numb + "X"
-	
-
+	if card_modif_mult >= 1:
+		boost_text.text = "[center]BUFF +" + displayed_numb + "X"
+		boost_text.add_theme_color_override("default_color", Color.html("00b100d6"))
+		boost_display_frame.self_modulate = Color.html("00c04a59")
+		
+	else:
+		boost_text.text = "[center]DEBUFF " + displayed_numb + "X"
+		boost_text.add_theme_color_override("default_color", Color.html("fe5b4ca3"))
+		boost_display_frame.self_modulate = Color.html("a9070771")
+		
 
 
 var card_modif_add : float = 0
@@ -13539,6 +13878,7 @@ func format_text(target: String):
 	target = target.replace(tr("MONKEYS"), tr("[color=chocolate]MONKEYS[/color]"))
 	target = target.replace(tr("GLITCHES"), tr("[color=magenta]GLITCHES[/color]"))
 	
+	
 	target = target.replace(tr("BULL"), tr("[color=Lime]BULL[/color]"))
 	target = target.replace(tr("BEAR"), tr("[color=firebrick]BEAR[/color]"))
 	target = target.replace(tr("BIRD"), tr("[color=Dodgerblue]BIRD[/color]"))
@@ -13549,9 +13889,11 @@ func format_text(target: String):
 	target = target.replace(tr("MONKEY"), tr("[color=chocolate]MONKEY[/color]"))
 	target = target.replace(tr("GLITCH"), tr("[color=magenta]GLITCH[/color]"))
 	
+	
 	target = target.replace(tr("INTERN"), tr("[color=gold]INTERN[/color]"))
 	target = target.replace(tr("SUPERVISOR"), tr("[color=gold]SUPERVISOR[/color]"))
 	
+	target = target.replace(tr("TARGETS"), tr("[color=firebrick]TARGETS[/color]"))
 	target = target.replace(tr("TARGET"), tr("[color=firebrick]TARGET[/color]"))
 	target = target.replace(tr("BALANCE"), tr("[color=green]BALANCE[/color]"))
 	
@@ -13570,10 +13912,20 @@ func format_text(target: String):
 	target = target.replace(tr("MODIFYING"), tr("[color=gold]MODIFYING[/color]"))
 	target = target.replace(tr("MODIFY"), tr("[color=gold]MODIFY[/color]"))
 	
-	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
-	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
-	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
-	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
+#	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
+#	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
+#	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
+#	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
+	
+	target = target.replace(tr("DEBUFFED"), tr("[color=gold]DEBUFFED[/color]"))
+	target = target.replace(tr("DEBUFFING"), tr("[color=gold]DEBUFFING[/color]"))
+	target = target.replace(tr("DEBUFFS"), tr("[color=gold]DEBUFFS[/color]"))
+	target = target.replace(tr("DEBUFF"), tr("[color=gold]DEBUFF[/color]"))
+	
+	target = target.replace(tr("BUFFED"), tr("[color=gold]BUFFED[/color]"))
+	target = target.replace(tr("BUFFING"), tr("[color=gold]BUFFING[/color]"))
+	target = target.replace(tr("BUFFS"), tr("[color=gold]BUFFS[/color]"))
+	target = target.replace(tr("BUFF"), tr("[color=gold]BUFF[/color]"))
 	
 	target = target.replace(tr("PILLS"), tr("[color=gold]PILLS[/color]"))
 	target = target.replace(tr("PILL"), tr("[color=gold]PILL[/color]"))
@@ -13639,6 +13991,7 @@ func format_text(target: String):
 	target = target.replace("UNCOMMON", tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
 	target = target.replace("RARE", tr("[color=goldenrod][b]RARE[/b][/color]"))
 	target = target.replace("UNIQUE", tr("[color=aqua][b]UNIQUE[/b][/color]"))
+	target = target.replace("CURSED\n\n", tr("[color=Mediumorchid][b]CURSED\n\n[/b][/color]"))
 
 	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
 	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
@@ -13649,7 +14002,11 @@ func format_text(target: String):
 	target = target.replace("???", "[color=Lightcyan]???[/color]")
 	target = target.replace("MONKEYS", tr("[color=chocolate]MONKEYS[/color]"))
 	target = target.replace("GLITCHES", tr("[color=magenta]GLITCHES[/color]"))
-
+	target = target.replace(tr("AUTHORITIES"), tr("[color=Orchid]AUTHORITIES[/color]"))
+	target = target.replace(tr("PHARMAS"), tr("[color=Mediumaquamarine]PHARMAS[/color]"))
+	target = target.replace(tr("IDEOLOGIES"), tr("[color=Lightsteelblue]IDEOLOGIES[/color]"))
+	target = target.replace(tr("TOOLS"), tr("[color=Orangered]TOOLS[/color]"))
+	
 	target = target.replace("BULLISH", tr("[color=Lime]BULLISH[/color]"))
 	target = target.replace("BULL", tr("[color=Lime]BULL[/color]"))
 	target = target.replace("BEARISH", tr("[color=firebrick]BEARISH[/color]"))
@@ -13661,7 +14018,12 @@ func format_text(target: String):
 	target = target.replace("???", "[color=Lightcyan]???[/color]")
 	target = target.replace("MONKEY", tr("[color=chocolate]MONKEY[/color]"))
 	target = target.replace("GLITCH", tr("[color=magenta]GLITCH[/color]"))
-
+	target = target.replace(tr("AUTHORITY"), tr("[color=Orchid]AUTHORITY[/color]"))
+	target = target.replace(tr("PHARMA"), tr("[color=Mediumaquamarine]PHARMA[/color]"))
+	target = target.replace(tr("IDEOLOGY"), tr("[color=Lightsteelblue]IDEOLOGY[/color]"))
+	target = target.replace(tr("TOOL"), tr("[color=Orangered]TOOL[/color]"))
+	
+	
 	target = target.replace("INTERN", tr("[color=gold]INTERN[/color]"))
 	target = target.replace("SUPERVISOR", tr("[color=gold]SUPERVISOR[/color]"))
 
@@ -13675,6 +14037,10 @@ func format_text(target: String):
 	target = target.replace("SKIPPING", tr("[color=gold]SKIPPING[/color]"))
 	target = target.replace("SKIPS", tr("[color=gold]SKIPS[/color]"))
 	target = target.replace("SKIP", tr("[color=gold]SKIP[/color]"))
+	
+	target = target.replace("LOCKING", tr("[color=gold]LOCKING[/color]"))
+	target = target.replace("LOCKED", tr("[color=gold]LOCKED[/color]"))
+	target = target.replace("LOCK", tr("[color=gold]LOCK[/color]"))
 
 	target = target.replace("MODIFICATIONS", tr("[color=gold]MODIFICATIONS[/color]"))
 	target = target.replace("MODIFICATION", tr("[color=gold]MODIFICATION[/color]"))
@@ -13710,14 +14076,33 @@ func format_text(target: String):
 #SIGNALS ETC
 
 var remaining_rare_reroll = 100000000000000
-var rare_shop_chance = 14
+
+#8, 10
+
+var rare_shop_chance = 8
+
+var cursed_shop_chance = 10
+
 
 var card_removal_cost : int = 5
 var card_upgrade_cost : int = 5
 	
-var perk_buy_cost : int = 10
-var pill_buy_cost : int = 5
+var perk_buy_cost : int = 15
+var pill_buy_cost : int = 3:
+	set(value):
+		pill_buy_cost = value
+		
+		if shop_loaded == true:
+			
+			end_day_shop.pill_price_2.text = tr("[center]xxx TOKENS")
+			end_day_shop.pill_price_2.text = end_day_shop.pill_price_2.text.replace("xxx", str(pill_buy_cost))
+			end_day_shop.pill_price_1.text = tr("[center]xxx TOKENS")
+			end_day_shop.pill_price_1.text = end_day_shop.pill_price_1.text.replace("xxx", str(pill_buy_cost))
 
+var temp_additional_perk_cost : int = 0
+
+var base_perk_stack = 1
+var next_perk_stack = 1
 
 var event_reroll_cost : int = 50
 
@@ -13735,6 +14120,10 @@ signal wednesday_started
 signal thursday_started
 signal friday_started
 
+
+#TRIGGERED ON REPORT SCREEN BEFORE WEEK END CHECK
+signal week_finished
+
 #TRIGGERS WHEN FIRST CARD IS CHARGED FOR TRIGGER
 signal current_queue_skill_set
 
@@ -13751,18 +14140,26 @@ signal pill_used
 
 #EMITTED BY CARDS THAT REMOVE OTHER CARDS; TRIGGERED DIRECTLY FROM ITEMDIC
 signal removed_card
+
+
 #EMITTED WHEN FIRST CARD TRIGGERED ITS LAST TRIGGER
 signal first_card_finished_trigger
 signal eighth_card_finished_trigger
 signal ninth_card_finished_trigger
 signal tenth_card_finished_trigger
 
+signal fifth_last_card_finished_trigger
+signal fourth_last_card_finished_trigger
+signal third_last_card_finished_trigger
 signal sec_last_card_finished_trigger
 signal last_card_finished_trigger
 
+signal red_card_trigger
+signal green_card_trigger
 
 #EMITTED BEFORE THE CARD TRIGGERS, AFTER IT IS LOADED - THIS WILL SEND OUT A SIGNAL BEFORE THE CARD IS DELETED FROM ITS OWN EFFECT
 signal pre_first_card_trigger
+signal pre_second_card_trigger
 signal pre_last_card_trigger
 signal pre_card_the_police_trigger
 
@@ -13770,7 +14167,7 @@ signal pre_card_the_police_trigger
 
 #MOVE/REMOVE CARDS
 signal moved_card
-signal replaced_card
+signal discarded_card
 signal merged_card
 signal locked_card
 
@@ -13798,6 +14195,17 @@ signal bear_type_triggered
 signal trap_type_triggered
 signal investor_type_triggered
 signal monkey_type_triggered
+signal pharma_type_triggered
+signal junk_type_triggered
+signal authority_type_triggered
+signal system_type_triggered
+signal glitch_type_triggered
+signal ideology_type_triggered
+signal tool_type_triggered
+
+
+signal ideology_discarded
+
 #EMITTED WHEN LAST CARD TRIGGERS; IF ALL OTHER CARDS ARE EXACTLY THE SAME
 signal ten_copies_in_queue
 
@@ -13821,6 +14229,9 @@ signal skill_play_finished
 signal combo_triggered
 
 
+#EMITTED ON SHOP INTERACTION
+signal perk_selected
+signal buy_perk_button_pressed
 
 func _on_drawn_command():
 	pass
@@ -13985,6 +14396,12 @@ func _on_tutorial_next_button_pressed():
 			#tuto_next.visible = false
 			#end_skill_play()
 		
+		elif tuto_current_step == 26:
+			tuto_current_step += 0.1
+		
+		elif tuto_current_step == 26.1:
+			tuto_current_step += 0.9
+			
 		elif tuto_current_step == 32:
 			tutorial.unhighlight_nodes()
 			tutorial.visible = false
@@ -14108,8 +14525,8 @@ func _on_guide_combo_mouse_entered():
 	xx.mainscreen = self
 	guide_combo.add_child(xx)
 	var needs = tr("[b]CARDS NEEDED FOR COMBO: ") + str(min_cards_for_combo+1) + "\n\n[/b]"
-	var desc = tr("COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]COLOR[/color] ARE SET IN A ROW.
-ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE, AND +2 TOKENS WILL BE GIVEN AS A BONUS.")
+	var desc = tr("COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]TYPE[/color] ARE SET IN A ROW.
+ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE.")
 	var pos = Vector2(guide_combo.global_position.x + (guide_combo.size.x/2), guide_combo.global_position.y)
 	xx.setup_tooltip(needs + desc, pos)
 
@@ -14155,6 +14572,19 @@ func _on_end_screen_visi_button_pressed():
 		elif game_over_triggered == true:
 			game_over_screen.visible = true
 		
+		
+		draw_line.visible = false
+		
+		if daily_report != null:
+			daily_report.visible = true
+		if shop_loaded == true:
+			day_end_holder.visible = true
+		chart_panel.visible = false
+		lines.visible = false
+		day_infos.visible = false
+		stock_list.visible = false
+		
+		zoomout_limit = 0
 
 var prev_bgm = null
 
@@ -14239,13 +14669,25 @@ func ach_unlocked(target: int):
 			vic_sender.text = tr("SYSTEM")
 			
 		if target == 1001:
-			vic_text.text += tr(str("\n-HARD MODE"))
+			vic_text.text += tr(str("\n-DIFFICULTY: JUNIOR"))
+		elif target == 1002:
+			vic_text.text += tr(str("\n-DIFFICULTY: SENIOR"))
+		elif target == 1003:
+			vic_text.text += tr(str("\n-DIFFICULTY: DIRECTOR"))
+		elif target == 1004:
+			vic_text.text += tr(str("\n-DIFFICULTY: OLIGARCH"))
+			
 		elif target == 2:
 			vic_text.text += tr(str("\n-NEW CHARACTER: THE HAND"))
 		
 		elif target == 3:
 			vic_text.text += tr(str("\n-NEW CHARACTER: APE"))
+		
+		elif target == 4:
+			vic_text.text += tr(str("\n-NEW CHARACTER: BLACK SWAN"))
 			
+		elif target == 5:
+			vic_text.text += tr(str("\n-NEW CHARACTER: BIG PHARMA"))
 		
 	var jsonstring = JSON.stringify(parsed_save)
 
@@ -14329,11 +14771,11 @@ func add_type_2():
 	type_pool.erase("2")
 	
 	ItemDic.norm_posi_pool += ["1108", "1109"]
-	ItemDic.rare_posi_pool += ["1110",]
+	ItemDic.rare_posi_pool += ["1110","2109"]
 	ItemDic.legend_posi_pool += ["1111"]
 	
 	ItemDic.norm_nega_pool += ["2107","2108"]
-	ItemDic.rare_nega_pool += ["2109","2110"]
+	ItemDic.rare_nega_pool += ["2110"]
 	ItemDic.legend_nega_pool += ["2112"]
 	
 	if id_pool.has(7):
@@ -14346,12 +14788,12 @@ func add_type_3():
 	type_pool.erase("3")
 	
 	ItemDic.norm_posi_pool += ["1118", "1119"]
-	ItemDic.rare_posi_pool += ["1120","1121","1122"]
-	ItemDic.legend_posi_pool += []
+	ItemDic.rare_posi_pool += ["1121","1122"]
+	ItemDic.legend_posi_pool += ["1155"]
 	
 	ItemDic.norm_nega_pool += ["2117","2118"]
-	ItemDic.rare_nega_pool += ["2119"]
-	ItemDic.legend_nega_pool += ["2121","2120"]
+	ItemDic.rare_nega_pool += ["2119","1120"]
+	ItemDic.legend_nega_pool += ["2120",]
 
 
 #INVESTOR
@@ -14359,18 +14801,18 @@ func add_type_4():
 	type_pool.erase("4")
 	
 	ItemDic.norm_posi_pool += ["1102", "1103"]
-	ItemDic.rare_posi_pool += ["1104",]
-	ItemDic.legend_posi_pool += ["1105","1106"]
+	ItemDic.rare_posi_pool += ["1104","2104",]
+	ItemDic.legend_posi_pool += ["1105",]
 	
 	ItemDic.norm_nega_pool += ["2102","2131"]
-	ItemDic.rare_nega_pool += ["2104","2105","2103"]
-	ItemDic.legend_nega_pool += []
+	ItemDic.rare_nega_pool += ["2105","2103"]
+	ItemDic.legend_nega_pool += ["1106"]
 	
 	
 
-	if id_pool.has(8):
-		if ItemDic.rare_nega_pool.has("2115") == false:
-			ItemDic.rare_nega_pool += ["2115"]
+#	if id_pool.has(8):
+#		if ItemDic.rare_nega_pool.has("2115") == false:
+#			ItemDic.rare_nega_pool += ["2115"]
 			
 
 #PHARMA
@@ -14382,7 +14824,7 @@ func add_type_6():
 	ItemDic.legend_posi_pool += ["1137"]
 	
 	ItemDic.norm_nega_pool += ["2133","2134"]
-	ItemDic.rare_nega_pool += ["2135","2136"]
+	ItemDic.rare_nega_pool += ["2154","2136"]
 	ItemDic.legend_nega_pool += ["2137"]
 	
 
@@ -14414,13 +14856,13 @@ func add_type_8():
 	ItemDic.legend_posi_pool += ["1117"]
 	
 	ItemDic.norm_nega_pool += ["2113","2132"]
-	ItemDic.rare_nega_pool += ["2114"]
+	ItemDic.rare_nega_pool += ["2114","2115"]
 	ItemDic.legend_nega_pool += ["2116"]
 	
-	
-	if id_pool.has(4):
-		if ItemDic.rare_nega_pool.has("2115") == false:
-			ItemDic.rare_nega_pool += ["2115"]
+#
+#	if id_pool.has(4):
+#		if ItemDic.rare_nega_pool.has() == false:
+#			ItemDic.rare_nega_pool += ["2115"]
 
 
 #JUNK
@@ -14429,16 +14871,16 @@ func add_type_9():
 	
 	ItemDic.norm_posi_pool += ["1124", "1125"]
 	ItemDic.rare_posi_pool += ["1126","1127",]
-	ItemDic.legend_posi_pool += []
+	ItemDic.legend_posi_pool += ["2127"]
 	
 	ItemDic.norm_nega_pool += ["2122"]
 	ItemDic.rare_nega_pool += ["2124","2125"]
-	ItemDic.legend_nega_pool += ["2126"]
+	ItemDic.legend_nega_pool += ["2126",]
 	
-	
-	if id_pool.has(3):
-		if ItemDic.legend_nega_pool.has("2127") == false:
-			ItemDic.legend_nega_pool += ["2127"]
+#
+#	if id_pool.has(3):
+#		if ItemDic.legend_nega_pool.has("2127") == false:
+#			ItemDic.legend_nega_pool += ["2127"]
 	
 
 
@@ -14459,8 +14901,8 @@ func add_type_11():
 func add_type_12():
 	type_pool.erase("12")
 	
-	ItemDic.norm_posi_pool += ["1143", "1144"]
-	ItemDic.rare_posi_pool += ["1145","1146",]
+	ItemDic.norm_posi_pool += ["1143", "1145"]
+	ItemDic.rare_posi_pool += ["1144","1146",]
 	ItemDic.legend_posi_pool += ["1147"]
 	
 	ItemDic.norm_nega_pool += ["2143","2144"]
@@ -14472,8 +14914,8 @@ func add_type_12():
 func add_type_13():
 	type_pool.erase("13")
 	
-	ItemDic.norm_posi_pool += ["1148", "1149"]
-	ItemDic.rare_posi_pool += ["1150","1151",]
+	ItemDic.norm_posi_pool += ["1148", "1150"]
+	ItemDic.rare_posi_pool += ["1149", "1151",]
 	ItemDic.legend_posi_pool += ["1152"]
 	
 	ItemDic.norm_nega_pool += ["2148","2149"]
@@ -14540,3 +14982,134 @@ func _on_merge_mode_button_mouse_exited():
 		merge_tooltip = null
 
 var prev_played_cards : Array = []
+
+@onready var empty_node = $EmptyNode
+
+var modify_cost_scale: int = 1
+var is_currently_discarding = null
+
+signal discarding_finished
+
+
+@onready var click_blocker = $ClickBlocker
+
+
+
+
+
+
+func autosize_font(label: RichTextLabel, max_font_size: int, min_font_size: int = 10):
+	# 1. Start at the largest possible size
+	var current_size = max_font_size
+	
+	# 2. Apply the size to the label's theme override
+	label.add_theme_font_size_override("normal_font_size", current_size)
+	
+	# 3. Force the label to update its internal measurements
+	label.get_v_scroll_bar().value = 0 # Reset scroll
+	
+	# 4. Loop to shrink the font until it fits
+	# get_content_height() returns the height required to render the full text
+	while label.get_content_height() > label.size.y and current_size > min_font_size:
+		current_size -= 1
+		label.add_theme_font_size_override("normal_font_size", current_size)
+		
+		# We must wait for the next frame or force a layout update 
+		# so the content height recalculates correctly.
+		await get_tree().process_frame
+
+@onready var copy_run_data_button = $GameDataCopy/GameDataUI/CopyRunDataButton
+@onready var open_playtest_link = $GameDataCopy/GameDataUI/OpenPlaytestLink
+@onready var game_data_copy = $GameDataCopy
+
+func _on_open_playtest_link_pressed():
+	OS.shell_open("https://discord.com/channels/1294148055288905748/1453604724241862678")
+
+var depressant_count = 0
+
+func _on_copy_run_data_button_pressed():
+	var total_log = ""
+	
+	
+	var winloss = "----------\n**LOSS**\n\n"
+	if has_won == true:
+		winloss = "**WIN**\n\n"
+	
+	
+	var character = "Char: " + str(SaveNum.char_info[str(portrait_id)]["name"])	 + "\n"
+	var diff = "Difficulty: " + str(difficulty) + "\n"
+	var week = "Week: " + str(today_rework_week) + "\n"
+	var token_count = "Tokens: " + str(tokens) + "\n"
+	var pillslot = "Pill Slots: " + str(max_pill) + "\n"
+	var cardslot = "Buff Rate: " + str(card_modif_mult) + "\n"
+	var depressant_counter = "d count: " + str(depressant_count) + "\n"
+	
+	
+	
+	total_log += winloss
+	total_log += character
+	total_log += diff
+	total_log += week
+	total_log += token_count
+	total_log += pillslot
+	total_log += cardslot
+	total_log += depressant_counter
+	
+	var all_cards : Array
+	
+	for x in full_deck:
+		var id = full_deck[x]["index"]
+		var cardname: String = str(ItemDic.norm_items[str(id)]["name"])
+		
+		if full_deck[x]["stack"] != 0:
+			cardname += "(" + str(full_deck[x]["stack"]) + ")"
+		
+		all_cards += [cardname]
+		
+	
+	all_cards.sort()
+	
+	var cards = "\nDECK(" + str(full_deck.size()) +  "):\n"
+	for x in all_cards:
+		cards += "-" + str(x) + "\n"
+	
+	var all_perks : Array
+	var perkcount = 0
+	
+	var event_id = 10001
+	
+	for x in all_passive_buttons:
+		if x.myindex != null:
+			if x.myindex < 10000:
+				var index = x.myindex
+				all_perks += [str(PassiveDic.norm_items[str(index)]["name"]) + "(x" + str(x.perk_count) + ")"]
+				perkcount += x.perk_count
+			elif x.myindex < 20000:
+				event_id = x.myindex
+			
+	all_perks.sort()
+	
+	var perks = "\nPERKS(" + str(perkcount) + "):\n"
+	for x in all_perks:
+		perks += "-" + str(x) + "\n"
+		
+	
+	var current_event = "EVENT: "
+	if event_id == 10000:
+		current_event += "NULL\n"
+		
+	else:
+		current_event += str(PassiveDic.norm_items[str(event_id)]["name"]) + "\n"
+	
+	total_log += current_event
+	total_log += cards
+	total_log += perks
+	
+	total_log += "\n----------"
+	
+	DisplayServer.clipboard_set(total_log)
+	copy_run_data_button.text = "RUN DATA COPIED TO CLIPBOARD!"
+	
+func show_infoshare():
+#	if OS.has_feature("PLAYTEST"):
+	game_data_copy.visible = true

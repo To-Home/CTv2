@@ -39,6 +39,7 @@ var brand : Array
 #price change modis
 var price_modifier_mult : float = 1
 var price_modifier_add : float = 0
+var price_modifier_temp : float = 0
 
 var maxtags = 3
 
@@ -66,8 +67,11 @@ var effect_already_triggered = false
 var is_eternal = false
 
 #IF THIS CARD WILL BE REMOVED WHEN BEING USED
+@onready var deleted_audio = $DeletedAudio
+
 var remove_queued = false:
 	set(value):
+		broken_thumb.modulate = Color(1, 1, 1, 1)
 		
 		if value == false:
 			remove_queued = value
@@ -79,6 +83,11 @@ var remove_queued = false:
 			if remove_queued == true and long_deactivate == true:
 				broken_thumb.visible = true
 				self.modulate = Color(0.5, 0.5, 0.5, 1)
+				
+				if ItemDic.has_method("on_delete_" + str(myindex)) == true:
+					var c = Callable(ItemDic, "on_delete_" + str(myindex))
+					c.call(mainscreen, self)
+					
 			elif remove_queued == false:
 				broken_thumb.visible = false
 				self.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -126,7 +135,10 @@ var long_deactivate = false:
 			broken_thumb.visible = false
 			
 
-			
+
+
+
+
 #IMMOVABLE STOPS CARDS FROM MOVING, DISCARDING
 #(IS NOT SETUP YET)
 var immovable = false
@@ -584,6 +596,8 @@ func _on_mouse_entered():
 				var c = Callable(ItemDic, "setup_desc_" + str(myindex))
 				
 				tooltip_desc.text = c.call(mainscreen, self)
+				tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
+				
 				if temp_level != 0:
 					tooltip_desc.text += "\n(MERGE BONUS: +" + str(temp_level) + " RETRIGGERS)"
 					
@@ -806,6 +820,7 @@ func _on_pressed():
 				blip.play()
 				
 			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self:
+				mainscreen.tokens -= mainscreen.hand_modify_cost
 				mainscreen.moved_card.emit()
 				var parent = self.get_parent()
 				var myplace = self.get_index()
@@ -819,9 +834,9 @@ func _on_pressed():
 				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
 				mainscreen.mode_move_target_1 = null
 				
-				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
-				mainscreen.hand_modify_cost += 2
+				
+				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 				blip.play()
 				
 				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
@@ -870,7 +885,7 @@ func _on_pressed():
 				
 				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
-				mainscreen.hand_modify_cost += 2
+				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 				blip.play()
 				
 				
@@ -891,13 +906,15 @@ func _on_pressed():
 				
 		elif mainscreen.hand_mode_remove == true:
 			if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
+				mainscreen.tokens -= mainscreen.hand_modify_cost
+				mainscreen.discarded_card.emit()
 				
 				grey_block.visible = true
 				skillmode_thumb.visible = false
 				mainscreen.remove_skill(self)
-				mainscreen.tokens -= mainscreen.hand_modify_cost
 				
-				mainscreen.hand_modify_cost += 2
+				
+				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 				
 				blip.play()
 				
@@ -1403,6 +1420,9 @@ var is_locked = false:
 			if ItemDic.has_method("on_lock_" + str(myindex)) == true:
 				var c = Callable(ItemDic, "on_lock_" + str(myindex))
 				c.call(mainscreen, self)
+		elif value == false and is_locked == true:
+			remaining_repeat_count = level
+			remaining_repeat_count += mainscreen.base_skill_repeat_count
 			
 		is_locked = value
 		
@@ -1415,5 +1435,3 @@ var is_locked = false:
 			lock_thumb.visible = true
 		else:
 			lock_thumb.visible = false
-
-

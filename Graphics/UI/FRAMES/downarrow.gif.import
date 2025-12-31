@@ -1,7 +1,7 @@
 [remap]
 
-importer="import_gif_to_sprite_frames"
-type="SpriteFrames"
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
 uid="uid://bnhtnwdw60b58"
 path="res://.godot/imported/downarrow.gif-1faab1088f6ba74c73944f936e46ce09.tres"
 
@@ -12,4 +12,3 @@ dest_files=["res://.godot/imported/downarrow.gif-1faab1088f6ba74c73944f936e46ce0
 
 [params]
 
-frames_per_second=30

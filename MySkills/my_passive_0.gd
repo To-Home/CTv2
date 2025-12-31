@@ -50,7 +50,10 @@ var myindex :
 
 var perk_count : float = 0:
 	set(value):
-		connect_signal()
+		
+		if value > perk_count:
+			connect_signal()
+			
 		perk_count = value
 		
 		counter_text.text = "[right]x" + str(perk_count)
@@ -229,6 +232,7 @@ func _on_mouse_entered():
 			
 			var c = Callable(PassiveDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
+			tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
 			tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 			
 			if myindex > 10000 and myindex < 20000:

@@ -30,6 +30,10 @@ var mainscreen : main
 @onready var animation_player = $AnimationPlayer
 
 var totalt
+
+
+var monkey_bonus = 0
+
 var base_daily = 3
 
 
@@ -37,17 +41,19 @@ var cur_page = 1
 
 
 func _ready():
-	var ttttt = tr("INTEREST(MAX XXX):")
+	var ttttt = tr("+1 INTEREST PER 5 TOKENS(MAX XXX):")
 	ttttt = ttttt.replace("XXX", str(mainscreen.max_token_interest))
 	
 	interest_bonus.text = ttttt
 	
-	interest.text = tr("INTEREST (MAX ") + str(mainscreen.max_token_interest) + "):"
+	interest.text = tr("+1 INTEREST PER 5 TOKENS(MAX ") + str(mainscreen.max_token_interest) + "):"
 	var percent = 0 
 	if mainscreen.today_rework_day%5 != 0:
 		animation_player.play("ready5")
 	else:
 		animation_player.play("ready5_FRIDAY")
+		
+		
 		
 		
 		if mainscreen.balance - mainscreen.week_due_debt > 0:
@@ -67,12 +73,54 @@ func _ready():
 				overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS(+0%):")
 				overachieve_bonus_tag.text = tr("[right]+0 TOKEN")
 		
+		
+		
+				
 		overachieve_bonus.text = tr("WEEKLY BONUS:")
+		
+		
+		if mainscreen.portrait_id == 2:
 			
+			percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			if percent >= 1000:
+				percent = 999
+			
+				
+			overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS (+") + str(percent) + "%):"
+			
+			monkey_bonus = snappedi(percent/10,1)
+			
+			if monkey_bonus < 2:
+				overachieve_bonus_tag.text = "[right]+" + str(monkey_bonus) + " TOKEN"
+			else:
+				overachieve_bonus_tag.text = "[right]+" + str(monkey_bonus) + " TOKENS"
+			
+			
+
+			
+			
+		if mainscreen.portrait_id == 3:
+			overachieve_bonus.text = tr("APE BONUS: ")
+			
+			
+			for x in mainscreen.full_deck:
+				var index = mainscreen.full_deck[x]["index"]
+				var fullsize : float = mainscreen.full_deck.size()
+				monkey_bonus = fullsize / 2
+#				if ItemDic.norm_items[str(index)]["id"].has(8):
+#					monkey_bonus += 1
+				
+			overachieve_bonus_tag.text = tr("[right]+" + str(monkey_bonus)  + "TOKENS")
+		
 	var week = floori(mainscreen.today_rework_day/5)
 
-	base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" GOLD")
-	day_bonus_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" TOKENS")
+	if mainscreen.base_token_reward > 0:
+		base_reward_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" GOLD")
+		day_bonus_tag.text = "[right]+" + str(mainscreen.base_token_reward) + tr(" TOKENS")
+	else:
+		base_reward_tag.text = "[right]" + str(mainscreen.base_token_reward) + tr(" GOLD")
+		day_bonus_tag.text = "[right]" + str(mainscreen.base_token_reward) + tr(" TOKENS")
+		
 	var bonus = ((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100
 	bonus = snapped(bonus, 1)
 	
@@ -108,6 +156,12 @@ func _ready():
 	#IF FLAT BONUS
 	if mainscreen.today_rework_day%5 != 0:
 		totalt = fin_interest
+	elif mainscreen.portrait_id == 3:
+		totalt = fin_interest + monkey_bonus
+		
+	elif mainscreen.portrait_id == 2:
+		totalt = fin_interest + monkey_bonus
+		
 	else:
 		totalt = fin_interest + 10
 		
@@ -152,14 +206,20 @@ func inflation_display():
 	animation_player.play("inflation_notice")
 	await inflation_notice_done
 	
-	mainscreen.perk_buy_cost += 5
-	mainscreen.pill_buy_cost += 3
-	
+	if mainscreen.today_rework_week < 3:
+		mainscreen.perk_buy_cost += 5
+		mainscreen.pill_buy_cost += 2
+	else:
+		mainscreen.perk_buy_cost += 3
+		mainscreen.pill_buy_cost += 1
+		
 	cur_page = 2
 		
 	mainscreen.next_button.disabled = false
 	mainscreen.next_button_shine.visible = true
 		
+
+
 
 func aftermath():
 	#mainscreen.shop_loaded = true
@@ -204,18 +264,30 @@ func aftermath():
 		mainscreen.game_over(tr("LIQUIDATED ON DAY: ") + str(mainscreen.today_rework_day))
 
 	else:
-		#GAME OVER
-		if mainscreen.week_due_debt > mainscreen.balance:
-			await get_tree().create_timer(0.1).timeout
-			week_done_message.text = tr("FAILURE. TARGET UNMET.")
-			mainscreen.fin_score = mainscreen.balance
-			week_done_message.visible = true
-			audio.play()
-			await get_tree().create_timer(0.3).timeout
-			mainscreen.game_over(tr("FIRED ON DAY: ") + str(mainscreen.today_rework_day))
+		mainscreen.week_finished.emit()
 		
+		#GAME OVER
+		if mainscreen.week_due_debt > roundf(mainscreen.balance) and mainscreen.balance != INF:
+			if mainscreen.has_won == false:
+				await get_tree().create_timer(0.1).timeout
+				week_done_message.text = tr("FAILURE. TARGET UNMET.")
+				mainscreen.fin_score = mainscreen.balance
+				week_done_message.visible = true
+				audio.play()
+				await get_tree().create_timer(0.3).timeout
+				mainscreen.game_over(tr("FIRED ON DAY: ") + str(mainscreen.today_rework_day))
+		
+			else:
+				await get_tree().create_timer(0.1).timeout
+				week_done_message.text = tr("RETIRING... TARGET UNMET.")
+				mainscreen.fin_score = mainscreen.balance
+				week_done_message.visible = true
+				audio.play()
+				await get_tree().create_timer(0.3).timeout
+				mainscreen.game_over(tr("RETIRED ON DAY: ") + str(mainscreen.today_rework_day))
+				
 		#PASS
-		elif mainscreen.today_rework_day != mainscreen.victory_day: 
+		elif mainscreen.today_rework_day != mainscreen.victory_day and mainscreen.today_rework_day != 80  and mainscreen.balance != INF: 
 			
 			await get_tree().create_timer(0.1).timeout
 			
@@ -232,19 +304,45 @@ func aftermath():
 			mainscreen.next_button_control.visible = true
 			mainscreen.button_controls.visible = false
 			
-			
+			#REMOVE PASSIVE
+			for x in mainscreen.all_passive_buttons:
+				if x.myindex >= 10000 and x.myindex <= 19999:
+					mainscreen.remove_passive(x)
+					x.visible = true
 			
 			
 		#VICTORY
-		else:
+		elif mainscreen.today_rework_day == mainscreen.victory_day and mainscreen.balance != INF:
 			await get_tree().create_timer(0.1).timeout
-			week_done_message.text = tr("DEMO COMPLETE.")
+			week_done_message.text = tr("PROMOTION APPROVED.")
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
 			mainscreen.fin_score = mainscreen.balance
 			mainscreen.balance = 1000
-			mainscreen.victory(tr("END OF DEMO"))
+			mainscreen.victory(tr("PROMOTED"))
+			
+			#REMOVE PASSIVE
+			for x in mainscreen.all_passive_buttons:
+				if x.myindex >= 10000 and x.myindex <= 19999:
+					mainscreen.remove_passive(x)
+					x.visible = true
+					
+			
+		elif mainscreen.balance == INF:
+			mainscreen.can_save = false
+			await get_tree().create_timer(0.1).timeout
+			week_done_message.text = tr("PROCESSING...")
+			week_done_message.visible = true
+			audio.play()
+			mainscreen.continue_button.disabled = true
+			await get_tree().create_timer(0.3).timeout
+			mainscreen.fin_score = mainscreen.balance
+			#mainscreen.balance = 1000
+			mainscreen.victory(tr("ASCENDED"))
+		
+			
+	
 	
 	await get_tree().create_timer(0.1).timeout
 	
@@ -253,7 +351,11 @@ func aftermath():
 	
 	if (mainscreen.today_rework_day - 1)%5 == 0:
 		if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
-			mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+			if mainscreen.today_rework_week <= 2:
+				mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+			else:
+				print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
+				mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
 		else:
 			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 	
@@ -285,42 +387,18 @@ func progressbar_tween():
 @onready var day_5_target = $Report/DayProgressUI/Control/Control2/day5target
 
 #FRIDAY ON 4, 9, 14
-var debt_days : Dictionary = {
-	"0" : 1600,
-	"5" : 2600,
-	"10" : 4000,
-	"15" : 8000,
-	"20" : 20000,
-	"25" : 60000,
-	"30" : 200000,
-	"36" : 800000,
-	"41" : 5000000,
-	"46" : 50000000,
-	"51" : 100000000,
-	"56" : 8000,
-	"61" : 8000,
-	"66" : 8000,
-	"71" : 8000,
-	"76" : 8000,
-	"81" : 8000,
-	"86" : 8000,
-	"91" : 8000,
-	"96" : 8000,
-	"101" : 999999999,
-	"106" : 9999999999,
-}
 #var debt_days : Dictionary = {
-#	"0" : 1200,
-#	"5" : 1800,
-#	"10" : 2500,
-#	"15" : 4000,
-#	"20" : 10000,
-#	"25" : 50000,
-#	"30" : 120000,
-#	"36" : 300000,
-#	"41" : 1000000,
-#	"46" : 5000000,
-#	"51" : 10000000,
+#	"0" : 1600,
+#	"5" : 2600,
+#	"10" : 4000,
+#	"15" : 8000,
+#	"20" : 20000,
+#	"25" : 60000,
+#	"30" : 200000,
+#	"36" : 800000,
+#	"41" : 5000000,
+#	"46" : 50000000,
+#	"51" : 100000000,
 #	"56" : 8000,
 #	"61" : 8000,
 #	"66" : 8000,
@@ -333,6 +411,25 @@ var debt_days : Dictionary = {
 #	"101" : 999999999,
 #	"106" : 9999999999,
 #}
+var debt_days : Dictionary = {
+	"0" : 1400,
+	"5" : 2100,
+	"10" : 3200,
+	"15" : 6000,
+	"20" : 20000,
+	"25" : 80000,
+	"30" : 250_000,
+	"35" : 1_000_000,
+	"40" : 10_000_000,
+	"46" : float(1_000_000_000),
+	"50" : float(1_000_000_000_000.00),
+	"55" : float(1_000_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"70" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"75" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"80" : INF,
+}
 
 
 func _on_tree_exiting():

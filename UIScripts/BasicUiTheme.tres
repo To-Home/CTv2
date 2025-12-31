@@ -1,10 +1,10 @@
-[gd_resource type="Theme" load_steps=17 format=3 uid="uid://c8pj88nqf056m"]
+[gd_resource type="Theme" load_steps=17 format=3]
 
-[ext_resource type="Texture2D" uid="uid://c25yx1qexmobt" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="1_pyhb0"]
-[ext_resource type="Texture2D" uid="uid://b30887w70ehle" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="1_x6tll"]
-[ext_resource type="Texture2D" uid="uid://b3vk6k40qbtye" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="2_18wyk"]
-[ext_resource type="Texture2D" uid="uid://b0yrc3qqgssdp" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="2_so5ph"]
-[ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="5_qdh2f"]
+[ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="1_pyhb0"]
+[ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="1_x6tll"]
+[ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleProgressBar2.png" id="2_18wyk"]
+[ext_resource type="Texture2D" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="2_so5ph"]
+[ext_resource type="FontFile" path="res://fonts/BIOSfontII.ttf" id="5_qdh2f"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_0mtq5"]
 

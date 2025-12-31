@@ -1,8 +1,8 @@
-[gd_scene load_steps=533 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=547 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
-[ext_resource type="Material" uid="uid://ck4ek5o1wckti" path="res://Shaders/BGSwirl.tres" id="2_syro0"]
+[ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="2_syro0"]
 [ext_resource type="Texture2D" uid="uid://b1pwqycgudync" path="res://Graphics/UI/assets/Skillicon14_31.png" id="3_0wesh"]
 [ext_resource type="Material" uid="uid://cau4y0bwwd6my" path="res://Shaders/BGShader.tres" id="4_aopvp"]
 [ext_resource type="Texture2D" uid="uid://cvbfjdxtha1jc" path="res://Graphics/UI/assets/Skillicon14_07.png" id="4_gmt2m"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://7t55tdrsufp5" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -182,6 +182,7 @@
 [ext_resource type="Texture2D" uid="uid://bbynf6yl2mjqs" path="res://Graphics/UI/popup/popSquareBlue.png" id="146_imn7o"]
 [ext_resource type="Texture2D" uid="uid://bmlb880oerngn" path="res://Graphics/UI/popup/frame_outline.gif" id="147_3lr2r"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="149_ydcmc"]
+[ext_resource type="Texture2D" uid="uid://ds2auxxtjcfkn" path="res://Graphics/UI/consumable/pill_frame.png" id="150_6q3un"]
 [ext_resource type="Texture2D" uid="uid://d3d85la5x5hrk" path="res://Graphics/UI/popup/tootip_small.png" id="150_lu17b"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="150_psjrk"]
 [ext_resource type="Script" path="res://label_resizer.gd" id="151_hq65x"]
@@ -3549,11 +3550,14 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(2.4),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(2.4, 6.5),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"game_over_text_tween"
+}, {
+"args": [],
+"method": &"show_infoshare"
 }]
 }
 tracks/6/type = "value"
@@ -4667,6 +4671,20 @@ tracks/8/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(5.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_infoshare"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
 _data = {
@@ -5129,6 +5147,13 @@ texture = ExtResource("44_saaua")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ku2b"]
 texture = ExtResource("44_saaua")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aw3t1"]
+texture = ExtResource("43_7ifh6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
 [sub_resource type="Animation" id="Animation_u24sh"]
 length = 0.001
 tracks/0/type = "value"
@@ -5165,6 +5190,72 @@ _data = {
 "RESET": SubResource("Animation_u24sh"),
 "arrowap": SubResource("Animation_dpoej")
 }
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0vtlj"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ahfte"]
+texture = SubResource("CompressedTexture2D_0vtlj")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.501961, 0.223529, 0.0745098, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lm71u"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mu0c2"]
+texture = SubResource("CompressedTexture2D_lm71u")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.739849, 0.349041, 0.143929, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bcdmf"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asx40"]
+texture = SubResource("CompressedTexture2D_bcdmf")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.378795, 0.161684, 0.0453091, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcnvy"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q3v8t"]
+texture = SubResource("CompressedTexture2D_lcnvy")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6b310"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sk4ab"]
+texture = SubResource("CompressedTexture2D_6b310")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.254902, 0.00392157, 0.00392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qve1o"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uwpfm"]
+texture = SubResource("CompressedTexture2D_qve1o")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.752941, 0.0392157, 0.0352941, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6344c"]
 texture = ExtResource("198_b1xma")
@@ -8716,18 +8807,18 @@ text = "[right]20 TICKS LEFT"
 
 [node name="TokenControl" type="Control" parent="TradeScreen/Calendar"]
 anchors_preset = 0
-offset_left = -176.0
+offset_left = -139.0
 offset_top = -2.0
-offset_right = -136.0
+offset_right = -99.0
 offset_bottom = 38.0
 mouse_filter = 2
 
 [node name="TokenText" parent="TradeScreen/Calendar/TokenControl" instance=ExtResource("29_kjsqc")]
-layout_mode = 0
-offset_right = 477.0
-offset_bottom = 96.0
+layout_mode = 1
+offset_right = 445.0
+offset_bottom = 117.0
 theme_override_font_sizes/normal_font_size = 50
-text = "[right]TOKENS: 10"
+text = "[right]TOKENS: 5"
 
 [node name="TokenText2" type="RichTextLabel" parent="TradeScreen/Calendar"]
 visible = false
@@ -11901,34 +11992,6 @@ offset_bottom = 44.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_h37b3")
 
-[node name="Consumable" type="Control" parent="TradeScreen"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 727.0
-offset_top = 93.0
-offset_right = 767.0
-offset_bottom = 133.0
-mouse_filter = 2
-
-[node name="PillHbox" type="HBoxContainer" parent="TradeScreen/Consumable"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = 86.0
-offset_top = 10.0
-offset_right = 122.0
-offset_bottom = 10.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_constants/separation = 36
-
-[node name="pill0" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
-layout_mode = 2
-
-[node name="pill1" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
-layout_mode = 2
-
 [node name="DayEndHolder" type="Control" parent="TradeScreen"]
 layout_mode = 3
 anchors_preset = 0
@@ -11946,6 +12009,62 @@ offset_top = 607.0
 offset_right = 553.0
 offset_bottom = 647.0
 mouse_filter = 2
+
+[node name="Consumable" type="Control" parent="TradeScreen"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 727.0
+offset_top = 97.0
+offset_right = 767.0
+offset_bottom = 137.0
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="TradeScreen/Consumable"]
+visible = false
+layout_mode = 2
+offset_left = 131.0
+offset_top = -20.0
+offset_right = 155.0
+offset_bottom = 4.0
+scale = Vector2(2, 2)
+texture = ExtResource("150_6q3un")
+
+[node name="Line2D" type="Line2D" parent="TradeScreen/Consumable"]
+visible = false
+position = Vector2(-90, -3)
+points = PackedVector2Array(0, 0, 0, 24)
+width = 8.0
+default_color = Color(1, 0.356863, 0.231373, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TradeScreen/Consumable"]
+visible = false
+layout_mode = 0
+offset_left = -80.0
+offset_top = -6.0
+offset_right = 190.0
+offset_bottom = 34.0
+theme = ExtResource("15_n4605")
+theme_override_font_sizes/normal_font_size = 32
+text = "PILLS 1/2"
+
+[node name="PillHbox" type="HBoxContainer" parent="TradeScreen/Consumable"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 85.0
+offset_top = 6.0
+offset_right = 121.0
+offset_bottom = 6.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="pill0" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
+layout_mode = 2
+
+[node name="pill1" parent="TradeScreen/Consumable/PillHbox" instance=ExtResource("152_cspc6")]
+layout_mode = 2
 
 [node name="MySkills" type="Control" parent="TradeScreen"]
 layout_mode = 3
@@ -12407,21 +12526,21 @@ offset_bottom = 406.0
 mouse_filter = 2
 
 [node name="BoostDisplayFrame" parent="TradeScreen/MySkills/MyCardsFrame/BoostDisplay" instance=ExtResource("149_ydcmc")]
-self_modulate = Color(0, 0.752941, 0.290196, 0.34902)
+self_modulate = Color(0.662745, 0.027451, 0.027451, 0.443137)
 layout_mode = 0
 offset_right = 162.0
 offset_bottom = 31.0
 
 [node name="BoostText" type="RichTextLabel" parent="TradeScreen/MySkills/MyCardsFrame/BoostDisplay/BoostDisplayFrame"]
-modulate = Color(0.76819, 1, 0.793825, 0.745098)
 layout_mode = 0
 offset_top = 6.0
 offset_right = 162.0
 offset_bottom = 46.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
+theme_override_colors/default_color = Color(0.996078, 0.356863, 0.298039, 0.639216)
 bbcode_enabled = true
-text = "[center]BOOST +0.01X"
+text = "[center]DEBUFF +0.01X"
 
 [node name="ButtonControls" type="Control" parent="TradeScreen/MySkills"]
 visible = false
@@ -13759,7 +13878,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("19_3fbjs")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="giveupScreen"]
+[node name="giveupText" type="RichTextLabel" parent="giveupScreen"]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 23.0
@@ -13960,14 +14079,14 @@ offset_top = -125.0
 offset_right = 1351.0
 offset_bottom = 743.0
 
-[node name="VictoryFrame" type="TextureRect" parent="VictoryScreen"]
+[node name="VictoryFrame" type="Panel" parent="VictoryScreen"]
 self_modulate = Color(0, 0.623529, 0.235294, 1)
 layout_mode = 0
 offset_left = 499.0
 offset_top = 833.0
-offset_right = 798.0
-offset_bottom = 1406.0
-texture = ExtResource("43_7ifh6")
+offset_right = 800.0
+offset_bottom = 1460.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_aw3t1")
 
 [node name="VictoryTitle" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
@@ -14026,25 +14145,24 @@ text = "[center]CLEAR RATE: 0.0%
 (O WINS 10 LOSSES)"
 
 [node name="ContinueButton" type="Button" parent="VictoryScreen/VictoryFrame"]
-visible = false
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 370.0
+offset_top = 422.0
 offset_right = 262.0
-offset_bottom = 418.0
+offset_bottom = 470.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
-text = "ENDLESS"
+text = "TO INFINITY"
 
 [node name="ReplayButton" type="Button" parent="VictoryScreen/VictoryFrame"]
 modulate = Color(0, 0.845985, 0.329363, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 428.0
+offset_top = 480.0
 offset_right = 262.0
-offset_bottom = 476.0
+offset_bottom = 528.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
@@ -14054,9 +14172,9 @@ text = "REPLAY"
 modulate = Color(0, 0.6, 0.239216, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 486.0
+offset_top = 538.0
 offset_right = 262.0
-offset_bottom = 534.0
+offset_bottom = 586.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_8ku2b")
@@ -14294,6 +14412,114 @@ autoplay = "arrowap"
 libraries = {
 "": SubResource("AnimationLibrary_whl20")
 }
+
+[node name="GameDataCopy" type="Control" parent="."]
+visible = false
+z_index = 999
+layout_mode = 3
+anchors_preset = 0
+offset_left = 87.0
+offset_top = -703.0
+offset_right = 127.0
+offset_bottom = -663.0
+theme = ExtResource("15_n4605")
+
+[node name="Button" type="Button" parent="GameDataCopy"]
+visible = false
+layout_mode = 0
+offset_left = 162.0
+offset_top = 370.0
+offset_right = 243.0
+offset_bottom = 398.0
+theme_override_font_sizes/font_size = 20
+text = "HIDE"
+
+[node name="GameDataUI" type="Control" parent="GameDataCopy"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Control" type="Control" parent="GameDataCopy/GameDataUI"]
+anchors_preset = 0
+offset_left = 39.0
+offset_top = -29.0
+offset_right = 79.0
+offset_bottom = 11.0
+
+[node name="PriceVarFrame" parent="GameDataCopy/GameDataUI/Control" instance=ExtResource("149_ydcmc")]
+self_modulate = Color(0.0196078, 0.0196078, 0.0705882, 0.72549)
+layout_mode = 0
+offset_right = 343.0
+offset_bottom = 382.0
+
+[node name="CopyRunDataButton" type="Button" parent="GameDataCopy/GameDataUI"]
+z_index = 999
+layout_mode = 0
+offset_left = 54.0
+offset_top = 134.0
+offset_right = 370.0
+offset_bottom = 222.0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.976471, 0.690196, 0.560784, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ahfte")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mu0c2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_asx40")
+text = "1. CLICK HERE 
+TO COPY GAME DATA TO CLIPBOARD"
+
+[node name="StartDayButtonShine" type="Panel" parent="GameDataCopy/GameDataUI/CopyRunDataButton"]
+modulate = Color(0.980392, 0.713726, 0.596078, 0.639216)
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 317.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pi14i")
+
+[node name="OpenPlaytestLink" type="Button" parent="GameDataCopy/GameDataUI"]
+z_index = 999
+layout_mode = 0
+offset_left = 51.0
+offset_top = 234.0
+offset_right = 371.0
+offset_bottom = 342.0
+theme = ExtResource("15_n4605")
+theme_override_colors/font_color = Color(0.998818, 0.648967, 0.597339, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_q3v8t")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sk4ab")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uwpfm")
+text = "2. THEN CLICK HERE 
+TO OPEN DISCORD CHANNEL.
+CTRL+V TO SEND THIS RUN'S DATA."
+
+[node name="StartDayButtonShine" type="Panel" parent="GameDataCopy/GameDataUI/OpenPlaytestLink"]
+modulate = Color(0.996078, 0.509804, 0.45098, 0.745098)
+material = ExtResource("28_nrjhp")
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 107.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pi14i")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GameDataCopy/GameDataUI"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -21.0
+offset_right = 344.0
+offset_bottom = 15.0
+theme_override_font_sizes/normal_font_size = 32
+text = "SHARE RUN DATA"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="GameDataCopy/GameDataUI"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 13.0
+offset_right = 344.0
+offset_bottom = 131.0
+theme_override_font_sizes/normal_font_size = 16
+text = "THANK YOU FOR PARTICIPATING IN THE PLAYTEST!
+
+SHARING YOUR RUN INFO WILL HELP OUT GREATLY HELP OUT THE BALANCING PROCESS. (LOSSES HELP TOO!)"
 
 [node name="EndMessage" type="Control" parent="."]
 visible = false
@@ -15004,6 +15230,16 @@ texture = SubResource("PlaceholderTexture2D_e8ouh")
 wait_time = 0.2
 one_shot = true
 
+[node name="EmptyNode" type="Node" parent="."]
+
+[node name="ClickBlocker" type="ColorRect" parent="."]
+visible = false
+offset_left = 12.0
+offset_top = -867.0
+offset_right = 1406.0
+offset_bottom = -14.0
+color = Color(0, 0, 0, 0.105882)
+
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="mouse_entered" from="ProfileScreen/DownBar/BackToHomeButton2" to="hoverScript" method="_on_back_to_home_button_2_mouse_entered"]
 [connection signal="pressed" from="ProfileScreen/DownBar/BackToHomeButton2" to="." method="_on_back_to_home_button_pressed"]
@@ -15216,6 +15452,8 @@ one_shot = true
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="pressed" from="VictoryScreen/TutoBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
+[connection signal="pressed" from="GameDataCopy/GameDataUI/CopyRunDataButton" to="." method="_on_copy_run_data_button_pressed"]
+[connection signal="pressed" from="GameDataCopy/GameDataUI/OpenPlaytestLink" to="." method="_on_open_playtest_link_pressed"]
 [connection signal="pressed" from="EndVisibility/end_screen_visi_button" to="." method="_on_end_screen_visi_button_pressed"]
 [connection signal="mouse_entered" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_entered"]
 [connection signal="mouse_exited" from="Leverage/LeverageButton" to="." method="_on_leverage_button_mouse_exited"]

@@ -36,6 +36,7 @@ func _on_pill_image_mouse_entered():
 		
 		var c = Callable(PillsDic, "setup_desc_" + str(myindex))
 		pill_tooltip_desc.text = c.call(mainscreen, self)
+		pill_tooltip_desc.text = mainscreen.format_text(pill_tooltip_desc.text)
 		pill_tooltip_desc.text = await mainscreen.wrap_text(pill_tooltip_desc)
 		
 		pill_desc_tooltip_frame.size.y = pill_tooltip_desc.get_content_height() + 18
@@ -133,13 +134,14 @@ func use_pill():
 	myindex = null
 	interact_button.visible = false
 	setup()
+	mainscreen.pill_hbox.move_child(self, 0)
 	
 	var c = Callable(PillsDic, "active_pill_" + str(last_index))
 	c.call(mainscreen, self)
 	
 	await animation_player.animation_finished
 	
-	mainscreen.pill_hbox.move_child(self, 0)
+	
 	
 	
 	

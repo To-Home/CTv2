@@ -46,6 +46,11 @@ var nega_bar_col : String = Color.FIREBRICK.to_html()
 var enable_flash = true
 
 func _ready():
+	
+	if OS.has_feature("BRICK") == true:
+		crash_error.visible = true
+		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
+	
 	print("??? START SCREEN READY")
 	f_xap.play("RESET")
 	#title_info.add_theme_font_override("normal_font", load("res://fonts/Kubasta.ttf"))
@@ -57,6 +62,7 @@ func _ready():
 	prev_difficulty.disabled = true
 	
 	SaveNum.tutorial_enabled = false
+	SaveNum.difficulty = 0
 	#SaveNum.current_char = 1
 	
 	
@@ -96,11 +102,22 @@ func _ready():
 			
 			
 			"meta1001_locked": global_save_data.meta1001_locked,
+			"meta1002_locked": global_save_data.meta1002_locked,
+			"meta1003_locked": global_save_data.meta1003_locked,
+			"meta1004_locked": global_save_data.meta1004_locked,
+			"meta1005_locked": global_save_data.meta1005_locked,
+			
 			
 			"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
 			"difficulty_status": global_save_data.difficulty_status.duplicate(),
 			
-			"update_036_booted": true
+			"update_036_booted": true,
+			"update_040_booted": true,
+			
+			
+			"seen_cards": global_save_data.seen_cards.duplicate(),
+			"seen_perks": global_save_data.seen_perks.duplicate(),
+			"seen_pills": global_save_data.seen_pills.duplicate(),
 			
 			}
 			
@@ -136,16 +153,74 @@ func _ready():
 			
 			parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate(true)
 		
+		if parsed_save["ach_queue_dic"].has(4) == false:
+			parsed_save["ach_queue_dic"][4] = global_save_data.ach_queue_dic[4]
+		
+		if parsed_save["ach_queue_dic"].has(5) == false:
+			parsed_save["ach_queue_dic"][5] = global_save_data.ach_queue_dic[5]
+			
 		if parsed_save.has("meta1001_locked") == false:
 			parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
 			parsed_save["ach_queue_dic"][1001] = global_save_data.ach_queue_dic[1001]
 		
+		if parsed_save.has("meta1002_locked") == false:
+			parsed_save["meta1002_locked"] = global_save_data.meta1002_locked
+			parsed_save["ach_queue_dic"][1002] = global_save_data.ach_queue_dic[1002]
+		
+		if parsed_save.has("meta1003_locked") == false:
+			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				parsed_save["meta1003_locked"] = true
+				parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
+				parsed_save["ach_queue_dic"][1003]["is_queued"] = 2
+					
+			else:
+				parsed_save["meta1003_locked"] = global_save_data.meta1003_locked
+				parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
+		
+		if parsed_save.has("meta1004_locked") == false:
+			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				parsed_save["meta1004_locked"] = true
+				parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
+				parsed_save["ach_queue_dic"][1004]["is_queued"] = 2
+					
+			else:
+				parsed_save["meta1004_locked"] = global_save_data.meta1004_locked
+				parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
+		
+		if parsed_save.has("meta1005_locked") == false:
+			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				parsed_save["meta1005_locked"] = true
+				parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+				parsed_save["ach_queue_dic"][1005]["is_queued"] = 2
+					
+			else:
+				parsed_save["meta1005_locked"] = global_save_data.meta1005_locked
+				parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+				
+		
+		
 		if parsed_save.has("difficulty_status") == false:
 			parsed_save["difficulty_status"] = global_save_data.difficulty_status.duplicate()
-		
+		if parsed_save["difficulty_status"].has("2") == false:
+			parsed_save["difficulty_status"]["2"] = global_save_data.difficulty_status["2"].duplicate()
+		if parsed_save["difficulty_status"].has("3") == false:
+			parsed_save["difficulty_status"]["3"] = global_save_data.difficulty_status["3"].duplicate()
+		if parsed_save["difficulty_status"].has("4") == false:
+			parsed_save["difficulty_status"]["4"] = global_save_data.difficulty_status["4"].duplicate()
+		if parsed_save["difficulty_status"].has("5") == false:
+			parsed_save["difficulty_status"]["5"] = global_save_data.difficulty_status["5"].duplicate()
+			
 		if parsed_save.has("update_036_booted") == false:
 			parsed_save["update_036_booted"] = global_save_data.update_036_booted
 		
+		if parsed_save.has("update_040_booted") == false:
+			parsed_save["update_040_booted"] = global_save_data.update_040_booted
+		
+		
+		if parsed_save.has("seen_cards") == false:
+			parsed_save["seen_cards"] = global_save_data.seen_cards
+			parsed_save["seen_perks"] = global_save_data.seen_perks
+			parsed_save["seen_pills"] = global_save_data.seen_pills
 		
 		
 		var jsonstring = JSON.stringify(parsed_save)
@@ -355,10 +430,10 @@ func _ready():
 	
 	
 	
-	select_difficulty_text.text = "[center]NORMAL"
+	select_difficulty_text.text = "[center]INTERN"
 	
 	if SaveNum.all_difficulties["0"]["cleared_chars"].has(float(1)):
-		select_difficulty_text.text = "[center]NORMAL"
+		select_difficulty_text.text = "[center]INTERN"
 #		while select_difficulty_text.text.length() < 9:
 #			select_difficulty_text.text += " "
 		
@@ -376,10 +451,12 @@ func _ready():
 			queued_alerts += [target_index]
 		n += 1
 	
-	
-	if parsed_save["update_036_booted"] == false:
-		crash_error.visible = true
-	
+	if OS.has_feature("BRICK") == false:
+		if parsed_save["update_036_booted"] == false:
+			crash_error.visible = true
+		
+		if parsed_save["update_040_booted"] == false:
+			crash_error.visible = true
 	
 	setup_settings()
 	
@@ -443,9 +520,26 @@ func _on_achievement_confirm_button_pressed():
 	elif parsed_save["ach_queue_dic"][str(target)]["type"] == "META":
 		parsed_save[("meta" + str(parsed_save["ach_queue_dic"][str(target)]["id"]) + "_locked")] = false
 		
-		parsed_save["difficulty_status"][str(1)]["lock_status"] = false
-		SaveNum.all_difficulties[str(1)]["lock_status"] = parsed_save["difficulty_status"][str(1)]["lock_status"]
+		if target == str(1001):
+			parsed_save["difficulty_status"][str(1)]["lock_status"] = false
+			SaveNum.all_difficulties[str(1)]["lock_status"] = parsed_save["difficulty_status"][str(1)]["lock_status"]
 		
+		if target == str(1002):
+			parsed_save["difficulty_status"][str(2)]["lock_status"] = false
+			SaveNum.all_difficulties[str(2)]["lock_status"] = parsed_save["difficulty_status"][str(2)]["lock_status"]
+		
+		if target == str(1003):
+			parsed_save["difficulty_status"][str(3)]["lock_status"] = false
+			SaveNum.all_difficulties[str(3)]["lock_status"] = parsed_save["difficulty_status"][str(3)]["lock_status"]
+			
+		if target == str(1004):
+			parsed_save["difficulty_status"][str(4)]["lock_status"] = false
+			SaveNum.all_difficulties[str(4)]["lock_status"] = parsed_save["difficulty_status"][str(4)]["lock_status"]
+		
+		if target == str(1005):
+			parsed_save["difficulty_status"][str(5)]["lock_status"] = false
+			SaveNum.all_difficulties[str(5)]["lock_status"] = parsed_save["difficulty_status"][str(5)]["lock_status"]
+			
 	
 	
 	#update start screen's display
@@ -528,6 +622,11 @@ func _input(event):
 			main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
 	
 	
+	if event.is_action_pressed("ui_left"):
+		DisplayServer.clipboard_set("HIHI")
+	
+
+		
 #	if event.is_action_pressed("ui_text_indent"):
 #		print("indent")
 #		TranslationServer.set_locale("en")
@@ -722,16 +821,17 @@ func display_save_info():
 		confirm_text_data.text += "\n" + str(format_number_big_with_k(parsed_save["tokens"]))
 		
 		if parsed_save["difficulty"] == 0:
-			confirm_text_data.text += tr("\n[right]NORMAL")
+			confirm_text_data.text += tr("\n[right]INTERN")
 		elif parsed_save["difficulty"] == 1:
-			confirm_text_data.text += tr("\n[right]HARD")
+			confirm_text_data.text += tr("\n[right]JUNIOR")
 		elif parsed_save["difficulty"] == 2:
-			confirm_text_data.text += tr("\n[right]VERY HARD")
+			confirm_text_data.text += tr("\n[right]SENIOR")
 		elif parsed_save["difficulty"] == 3:
-			confirm_text_data.text += tr("\n[right]NIGHTMARE")
+			confirm_text_data.text += tr("\n[right]DIRECTOR")
 		elif parsed_save["difficulty"] == 4:
-			confirm_text_data.text += tr("\n[right]IMPOSSIBLE")
-		
+			confirm_text_data.text += tr("\n[right]CHAIRMAN")
+		elif parsed_save["difficulty"] == 5:
+			confirm_text_data.text += tr("\n[right]OLIGARCH")
 			
 		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + str(total_play_min) + ":" + str(total_play_sec) 
 		
@@ -803,7 +903,7 @@ func _on_save_3_pressed():
 
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
 
-@onready var char_container = $ConfirmScreen/CharContainer
+@onready var char_container = $ConfirmScreen/ScrollContainer/CharContainer
 
 
 var portrait_id : int = 1:
@@ -1063,10 +1163,13 @@ func update_portrait():
 @onready var confirm_close = $ConfirmScreen/ConfirmButtons/ConfirmClose
 @onready var confirm_back = $ConfirmScreen/ConfirmButtons/ConfirmBack
 
-@onready var char_1 = $ConfirmScreen/CharContainer/Char1
-@onready var char_2 = $ConfirmScreen/CharContainer/Char2
-@onready var char_3 = $ConfirmScreen/CharContainer/Char3
-@onready var char_4 = $ConfirmScreen/CharContainer/Char4
+@onready var char_1 = $ConfirmScreen/ScrollContainer/CharContainer/Char1
+@onready var char_2 = $ConfirmScreen/ScrollContainer/CharContainer/Char2
+@onready var char_3 = $ConfirmScreen/ScrollContainer/CharContainer/Char3
+@onready var char_4 = $ConfirmScreen/ScrollContainer/CharContainer/Char4
+@onready var char_5 = $ConfirmScreen/ScrollContainer/CharContainer/Char5
+@onready var char_6 = $ConfirmScreen/ScrollContainer/CharContainer/Char6
+
 
 @onready var confirm_name_data = $ConfirmScreen/ConfirmData/ConfirmNameData
 
@@ -1108,7 +1211,7 @@ func update_colors():
 	win_checkmark.self_modulate = mycolor
 	confirm_close.self_modulate = mycolor
 	confirm_back.self_modulate = mycolor
-	
+	preview_frame.self_modulate = mycolor
 	
 	if char_lock_status[1] == true:
 		char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
@@ -1122,13 +1225,25 @@ func update_colors():
 		char_2.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
 		char_2.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
-	
 	if char_lock_status[3] == true:
 		char_3.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
 		char_3.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
 		char_3.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
 		char_3.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
+	if char_lock_status[4] == true:
+		char_4.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_4.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_4.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_4.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+	
+	if char_lock_status[5] == true:
+		char_5.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_5.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_5.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_5.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
+	
 	
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
@@ -1153,12 +1268,15 @@ func _on_next_difficulty_pressed():
 			select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 			
 			
-			
 		
-	else:
-		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
-		next_difficulty.disabled = true
-		win_checkmark.visible = false
+		if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty + 1)) == false:
+			next_difficulty.disabled = true
+			win_checkmark.visible = false
+		
+#	else:
+#		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
+#		next_difficulty.disabled = true
+#		win_checkmark.visible = false
 		
 	check_can_start()
 	
@@ -1332,7 +1450,28 @@ func _on_confirm_delete_pressed():
 	back_audio.play()
 	selected_file = "user://save" + str(SaveNum.save_number)# + "/savegame" + str(SaveNum.save_number) + ".tres"
 	confirm_screen.visible = false
-	trigger_simple_popup(tr("DELETE SAVE ")  + str(SaveNum.save_number), tr("DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."))
+	
+	var is_won = false
+	
+	#1. LOAD THE SAVE DATA AS PARSED_SAVE
+	var savefile = FileAccess.open(selected_file + "/savejson" + str(SaveNum.save_number) + ".save", FileAccess.READ)
+
+	var parsed_save = JSON.parse_string(savefile.get_as_text())
+	
+	savefile.close()
+	
+	#1.5 CHECK IF THIS SAVE IS IN INF MODE
+	if parsed_save.has("is_endless") == true:
+		if parsed_save["is_endless"] == true:
+			is_won = true
+	
+	
+	if is_won == false:
+		trigger_simple_popup(tr("DELETE SAVE ")  + str(SaveNum.save_number), tr("DO YOU REALLY WISH TO DELETE SAVE? \nTHIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."))
+	else:
+		trigger_simple_popup(tr("DELETE SAVE ")  + str(SaveNum.save_number), tr("DO YOU REALLY WISH TO DELETE SAVE? \n(THIS GAME IS IN INFINITY MODE, AND WILL NOT COUNT AS A LOSS EVEN IF DELETED)."))
+
+
 
 func _on_confirm_back_pressed():
 	#confirm_no_data.visible = true
@@ -1477,6 +1616,9 @@ func _on_stats_close_button_pressed():
 
 
 func delete_save(delete_link : String):
+	
+	var is_won= false
+	
 	print("@@@@0000")
 	if FileAccess.file_exists(delete_link + "/savejson" + str(SaveNum.save_number) + ".save"):
 		if delete_link != "user://savegame0.save":
@@ -1490,6 +1632,12 @@ func delete_save(delete_link : String):
 			savefile.close()
 			
 			var archive_id = Time.get_unix_time_from_system()
+			
+			#1.5 CHECK IF THIS SAVE IS IN INF MODE
+			if parsed_save.has("is_endless") == true:
+				if parsed_save["is_endless"] == true:
+					is_won = true
+			
 			
 			#2. EDIT THE SAVE DATA TO ARCHIVE IT
 			print("@@@@2")
@@ -1537,7 +1685,9 @@ func delete_save(delete_link : String):
 				parsed_save["archive_id"] = archive_id
 				parsed_save["game_over_triggered"] = true
 				
-			
+				
+					
+					
 			#3. DO THE SAME FOR STOCK DATA
 			print("@@@@3")
 			var stocksavefile = FileAccess.open(delete_link + "/" + str(parsed_save["stock_data"]["0"]["rand_id"]) + ".save", FileAccess.READ)	
@@ -1604,8 +1754,8 @@ func delete_save(delete_link : String):
 			
 			global_save_data.close()
 			
-			
-			parsed_save["lose_count"] += 1
+			if is_won == false:
+				parsed_save["lose_count"] += 1
 		
 			var jsonstring = JSON.stringify(parsed_save)
 			
@@ -2018,22 +2168,30 @@ IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD.")
 
 
 func _on_close_button_pressed():
-	crash_error.visible = false
 	
-	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
-	
-	var parsed_save = JSON.parse_string(save_file.get_as_text())
-	
-	save_file.close()
-	
-	parsed_save["update_036_booted"] = true
-	
-	var jsonstring = JSON.stringify(parsed_save)
+	if OS.has_feature("BRICK") == true:
+		get_tree().quit()
+		
+		
+	else:
+			
+		crash_error.visible = false
+		
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		parsed_save["update_036_booted"] = true
+		parsed_save["update_040_booted"] = true
+		
+		var jsonstring = JSON.stringify(parsed_save)
 
-	var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
-	new_save_file.store_string(jsonstring)  # Writes your clean JSON
-	new_save_file.close()
-	
+		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		new_save_file.store_string(jsonstring)  # Writes your clean JSON
+		new_save_file.close()
+		
 
 func _on_start_screen_tree_exiting():
 	_on_tree_exiting()
@@ -2376,13 +2534,30 @@ func _on_close_history_button_pressed():
 @onready var char_perk_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0
 
 
+
+@onready var skill_tooltip = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip
+@onready var tooltip_name = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/TooltipName
+@onready var tooltip_desc = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/TooltipDesc
+@onready var type_desc_1 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/Type/TypeDesc1
+
+@onready var name_tooltip_frame = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/TooltipTitleHolder/NameTooltipFrame
+@onready var desc_tooltip_frame = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/TooltipTitleHolder/DescTooltipFrame
+@onready var type_panel_frame = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/SkillTooltip/Type/TypePanelFrame
+
+
 func _on_preview_hover_button_mouse_entered():
+	preview_blocker.visible= true
+	preview_frame_cont.visible = true
+	
 	var char_cards : Dictionary = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
 	var char_perks : Dictionary = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
 	
 	if SaveNum.tutorial_enabled == true:
 		char_cards = SaveNum.deck_tuto.duplicate()
 		char_perks = SaveNum.passives_tuto.duplicate()
+		
+		
 	if char_cards.keys().size() > 0:
 		char_cards_preview.visible = true
 		var key = char_cards.keys()
@@ -2391,6 +2566,7 @@ func _on_preview_hover_button_mouse_entered():
 			
 			var new = char_card_display_0.duplicate()
 			char_card_display_0.add_sibling(new)
+			
 			new.visible = true
 			
 			var target : TextureRect = new.get_child(0)
@@ -2398,6 +2574,8 @@ func _on_preview_hover_button_mouse_entered():
 			var dict_key = key[x]
 			
 			var index = char_cards[dict_key]["index"]
+			new.myindex = index
+			
 			target.texture = ItemDic.norm_items[str(index)]["thumbnail"]
 		
 			
@@ -2405,9 +2583,12 @@ func _on_preview_hover_button_mouse_entered():
 		char_cards_preview.visible = false
 	
 	
-	if char_perks.keys().size() > 0:
+	if char_perks.keys().size() > 0 or diff_perks.keys().size() > 0:
+		
+		
 		char_perks_preview.visible = true
 		var list = char_perks.keys()
+		
 		
 		for x in char_perks.keys().size():
 			var new = char_perk_display_0.duplicate()
@@ -2417,9 +2598,25 @@ func _on_preview_hover_button_mouse_entered():
 			var target : TextureRect = new.get_child(0)
 			var dict_key = list[x]
 			var index = char_perks[dict_key]["id"]
-			
+			new.myindex = index
 			target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
+		
+		
+		
+		for y in diff_perks:
 			
+			var new = char_perk_display_0.duplicate()
+			char_perk_display_0.add_sibling(new)
+			new.visible = true
+			
+			var target : TextureRect = new.get_child(0)
+			
+			new.myindex = y
+			
+			target.texture = PassiveDic.norm_items[str(y)]["thumbnail"]
+		
+		
+		
 	else:
 		char_perks_preview.visible = false
 	
@@ -2429,21 +2626,33 @@ func _on_preview_hover_button_mouse_entered():
 	
 	
 	char_cards_container.size.y = 0
-	char_cards_preview_panel.size.y = char_cards_container.size.y + 15
+	char_cards_preview_panel.size.y = char_cards_container.size.y + 40
 	
 	char_perks_container.size.y = 0
-	char_perks_preview_panel.size.y = char_perks_container.size.y + 25
+	char_perks_preview_panel.size.y = char_perks_container.size.y + 40
 	
 	char_preview.size.y = 0
 	
-	char_preview.global_position.y = preview_hover_button.global_position.y - (char_preview.size.y + 10)
 	
+	preview_frame.size.y = char_cards_preview_panel.size.y + 50 
+	
+	if char_perks_preview.visible == true:
+		preview_frame.size.y += char_perks_preview_panel.size.y
+#	else:
+#		preview_frame.size.y -= 30
+	
+	
+	#char_preview.global_position.y = preview_hover_button.global_position.y - (char_preview.size.y + 10)
+	
+
 
 @onready var char_cards_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer
 @onready var char_perks_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer
+@onready var preview_frame_cont = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewFrameCont
 
 func _on_preview_hover_button_mouse_exited():
-	
+	preview_blocker.visible= false
+	preview_frame_cont.visible = false
 	for x in char_perks_container.get_child_count() - 1:
 		char_perks_container.get_child(1).free()
 	
@@ -2452,6 +2661,7 @@ func _on_preview_hover_button_mouse_exited():
 	
 	
 	char_preview.visible = false
+
 
 
 func _on_char_1_pressed():
@@ -2507,6 +2717,74 @@ func _on_char_4_pressed():
 	update_portrait()
 
 
+
+
+func _on_char_5_pressed():
+	portrait_id = 5
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+
+
+func _on_char_6_pressed():
+	portrait_id = 6
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+
+
+func _on_char_7_pressed():
+	portrait_id = 7
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+	
+	
+
+func _on_char_8_pressed():
+	portrait_id = 8
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+	
+
+func _on_char_9_pressed():
+	portrait_id = 9
+	
+	for x in char_container.get_children():
+		
+		var targetchild = portrait_id - 1
+		
+		if x.get_index() != targetchild:
+			x.button_pressed = false
+	
+	update_portrait()
+
+
 func _on_confirm_close_pressed():
 	back_audio.play()
 	select_data.visible = false
@@ -2527,7 +2805,1188 @@ func _on_update_log_button_pressed():
 @onready var error_title = $CrashError/Control/ErrorFrame/TutoSender/ErrorTitleFrame/ErrorTitle
 @onready var error_message_frame = $CrashError/Control/ErrorFrame/TutoDesc/ErrorMessageFrame
 @onready var error_message = $CrashError/Control/ErrorFrame/TutoDesc/ErrorMessageFrame/ErrorMessage
+@onready var links = $CrashError/Links
 
 func setup_error():
 	error_message_frame.size.y = error_message.get_content_height() + 7
 	error_frame.size.y = 30 + error_title_frame.size.y + error_message_frame.size.y 
+
+	links.global_position.y = error_message_frame.position.y + error_message_frame.size.y + 20
+
+
+
+
+
+
+
+
+func format_text(target: String):
+	
+	target = target.replace(tr("SHARES"), tr("[color=Mediumaquamarine]SHARES[/color]"))
+	
+	target = target.replace(tr("SHARE"), tr("[color=Mediumaquamarine]SHARE[/color]"))
+	
+	target = target.replace(tr("LEVERAGE RATIO"), tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
+	target = target.replace(tr("LEVERAGE"), tr("[color=Darkorange]LEVERAGE[/color]"))
+	
+	if TranslationServer.get_locale() != "ja":
+		target = target.replace(tr("PRICES"), tr("[color=Royalblue]PRICES[/color]"))
+		target = target.replace(tr("PRICE"), tr("[color=Royalblue]PRICE[/color]"))
+	
+	target = target.replace(tr("QUEUED COMMANDS"), tr("[color=gold]QUEUED COMMANDS[/color]"))
+	target = target.replace(tr("COMMANDS"), tr("[color=gold]COMMANDS[/color]"))
+	target = target.replace(tr("COMMAND"), tr("[color=gold]COMMAND[/color]"))
+	
+	
+	target = target.replace(tr("GOLD"), tr("[color=gold]GOLD[/color]"))
+	target = target.replace("(", "[color=darkgray](")
+	target = target.replace(")", ")[/color]")
+	
+	target = target.replace(tr("DISCARD PILE"), tr("[color=gold]DISCARD PILE[/color]"))
+	target = target.replace(tr("DISCARDED"), tr("[color=gold]DISCARDED[/color]"))
+	target = target.replace(tr("DISCARD"), tr("[color=gold]DISCARD[/color]"))
+	
+	
+	
+	target = target.replace(tr("DECK"), tr("[color=gold]DECK[/color]"))
+	
+	target = target.replace(tr("REMAINING"), tr("[color=gold]REMAINING[/color]"))
+	
+	target = target.replace(tr("REROLLING"), tr("[color=gold]REROLLING[/color]"))
+	target = target.replace(tr("REROLLED"), tr("[color=gold]REROLLED[/color]"))
+	target = target.replace(tr("REROLLS"), tr("[color=gold]REROLLS[/color]"))
+	target = target.replace(tr("REROLL"), tr("[color=gold]REROLL[/color]"))
+	
+	target = target.replace(tr("SHORT SELLING"), tr("[color=gold]SHORT SELLING[/color]"))
+	target = target.replace(tr("SHORT SELLS"), tr("[color=gold]SHORT SELL[/color]"))
+	target = target.replace(tr("SHORT SELL"), tr("[color=gold]SHORT SELL[/color]"))
+	
+	target = target.replace(tr("STACKS"), tr("[color=gold]STACKS[/color]"))
+	target = target.replace(tr("STACK"), tr("[color=gold]STACK[/color]"))
+	
+	target = target.replace(tr("SHOP"), tr("[color=gold]SHOP[/color]"))
+	
+	target = target.replace(tr("CONSUMABLES"), tr("[color=gold]CONSUMABLES[/color]"))
+	target = target.replace(tr("CONSUMABLE"), tr("[color=gold]CONSUMABLE[/color]"))
+	
+	target = target.replace(tr("TOKENS"), tr("[color=gold]TOKENS[/color]"))
+	target = target.replace(tr("TOKEN"), tr("[color=gold]TOKEN[/color]"))
+	
+	
+	#CARD TYPES
+	target = target.replace(tr("UNCOMMON"), tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
+	target = target.replace(tr("RARE"), tr("[color=goldenrod][b]RARE[/b][/color]"))
+	
+	
+	target = target.replace(tr("BULLS"), tr("[color=Lime]BULLS[/color]"))
+	target = target.replace(tr("BEARS"), tr("[color=firebrick]BEARS[/color]"))
+	target = target.replace(tr("BIRDS"), tr("[color=Dodgerblue]BIRDS[/color]"))
+	target = target.replace(tr("DISRUPTIONS"), tr("[color=Indianred]DISRUPTIONS[/color]"))
+	target = target.replace(tr("INVESTORS"), tr("[color=Lightsalmon]INVESTORS[/color]"))
+	target = target.replace(tr("TRAPS"), tr("[color=Orchid]TRAPS[/color]"))
+	target = target.replace("???", "[color=Lightcyan]???[/color]")
+	target = target.replace(tr("MONKEYS"), tr("[color=chocolate]MONKEYS[/color]"))
+	target = target.replace(tr("GLITCHES"), tr("[color=magenta]GLITCHES[/color]"))
+	
+	
+	target = target.replace(tr("BULL"), tr("[color=Lime]BULL[/color]"))
+	target = target.replace(tr("BEAR"), tr("[color=firebrick]BEAR[/color]"))
+	target = target.replace(tr("BIRD"), tr("[color=Dodgerblue]BIRD[/color]"))
+	target = target.replace(tr("DISRUPTION"), tr("[color=Indianred]DISRUPTION[/color]"))
+	target = target.replace(tr("INVESTOR"), tr("[color=Lightsalmon]INVESTOR[/color]"))
+	target = target.replace(tr("JUNK"), tr("[color=Cornflowerblue]JUNK[/color]"))
+	target = target.replace("???", "[color=Lightcyan]???[/color]")
+	target = target.replace(tr("MONKEY"), tr("[color=chocolate]MONKEY[/color]"))
+	target = target.replace(tr("GLITCH"), tr("[color=magenta]GLITCH[/color]"))
+	
+	
+	target = target.replace(tr("INTERN"), tr("[color=gold]INTERN[/color]"))
+	target = target.replace(tr("SUPERVISOR"), tr("[color=gold]SUPERVISOR[/color]"))
+	
+	target = target.replace(tr("TARGETS"), tr("[color=firebrick]TARGETS[/color]"))
+	target = target.replace(tr("TARGET"), tr("[color=firebrick]TARGET[/color]"))
+	target = target.replace(tr("BALANCE"), tr("[color=green]BALANCE[/color]"))
+	
+	
+	target = target.replace(tr("TRADING"), tr("[color=gold]TRADING[/color]"))
+	target = target.replace(tr("TRADES"), tr("[color=gold]TRADES[/color]"))
+	target = target.replace(tr("TRADE"), tr("[color=gold]TRADE[/color]"))
+	
+	target = target.replace(tr("SKIPPING"), tr("[color=gold]SKIPPING[/color]"))
+	target = target.replace(tr("SKIPS"), tr("[color=gold]SKIPS[/color]"))
+	target = target.replace(tr("SKIP"), tr("[color=gold]SKIP[/color]"))
+	
+	target = target.replace(tr("MODIFICATIONS"), tr("[color=gold]MODIFICATIONS[/color]"))
+	target = target.replace(tr("MODIFICATION"), tr("[color=gold]MODIFICATION[/color]"))
+	target = target.replace(tr("MODIFIED"), tr("[color=gold]MODIFIED[/color]"))
+	target = target.replace(tr("MODIFYING"), tr("[color=gold]MODIFYING[/color]"))
+	target = target.replace(tr("MODIFY"), tr("[color=gold]MODIFY[/color]"))
+	
+#	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
+#	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
+#	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
+#	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
+	
+	target = target.replace(tr("DEBUFFED"), tr("[color=gold]DEBUFFED[/color]"))
+	target = target.replace(tr("DEBUFFING"), tr("[color=gold]DEBUFFING[/color]"))
+	target = target.replace(tr("DEBUFFS"), tr("[color=gold]DEBUFFS[/color]"))
+	target = target.replace(tr("DEBUFF"), tr("[color=gold]DEBUFF[/color]"))
+	
+	target = target.replace(tr("BUFFED"), tr("[color=gold]BUFFED[/color]"))
+	target = target.replace(tr("BUFFING"), tr("[color=gold]BUFFING[/color]"))
+	target = target.replace(tr("BUFFS"), tr("[color=gold]BUFFS[/color]"))
+	target = target.replace(tr("BUFF"), tr("[color=gold]BUFF[/color]"))
+	
+	target = target.replace(tr("PILLS"), tr("[color=gold]PILLS[/color]"))
+	target = target.replace(tr("PILL"), tr("[color=gold]PILL[/color]"))
+	
+	target = target.replace(tr("COMBOS"), tr("[color=gold]COMBOS[/color]"))
+	target = target.replace(tr("COMBO"), tr("[color=gold]COMBO[/color]"))
+	
+	target = target.replace(tr("TOTAL ASSETS"), tr("[color=gold]TOTAL ASSETS[/color]"))
+	target = target.replace(tr("TOTAL ASSET"), tr("[color=gold]TOTAL ASSET[/color]"))
+
+	target = target.replace(tr("DELETED"), tr("[color=firebrick]DELETED[/color]"))
+	target = target.replace(tr("DELETES"), tr("[color=firebrick]DELETES[/color]"))
+	target = target.replace(tr("DELETE"), tr("[color=firebrick]DELETE[/color]"))
+	
+	
+	
+	
+	
+	target = target.replace("SHARES", tr("[color=Mediumaquamarine]SHARES[/color]"))
+	target = target.replace("SHARE", tr("[color=Mediumaquamarine]SHARE[/color]"))
+
+	target = target.replace("LEVERAGE RATIO", tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
+	target = target.replace("LEVERAGE", tr("[color=Darkorange]LEVERAGE[/color]"))
+
+	target = target.replace("PRICE", tr("[color=Royalblue]PRICE[/color]"))
+
+	target = target.replace("QUEUED COMMANDS", tr("[color=gold]QUEUED COMMANDS[/color]"))
+	target = target.replace("COMMANDS", tr("[color=gold]COMMANDS[/color]"))
+	target = target.replace("COMMAND", tr("[color=gold]COMMAND[/color]"))
+
+	target = target.replace("GOLD", tr("[color=gold]GOLD[/color]"))
+	target = target.replace("(", "[color=darkgray](")
+	target = target.replace(")", ")[/color]")
+
+	target = target.replace("DISCARD PILE", tr("[color=gold]DISCARD PILE[/color]"))
+	target = target.replace("DISCARDED", tr("[color=gold]DISCARDED[/color]"))
+	target = target.replace("DISCARD", tr("[color=gold]DISCARD[/color]"))
+
+	target = target.replace("DECK", tr("[color=gold]DECK[/color]"))
+	target = target.replace("REMAINING", tr("[color=gold]REMAINING[/color]"))
+
+	target = target.replace("REROLLING", tr("[color=gold]REROLLING[/color]"))
+	target = target.replace("REROLLED", tr("[color=gold]REROLLED[/color]"))
+	target = target.replace("REROLLS", tr("[color=gold]REROLLS[/color]"))
+	target = target.replace("REROLL", tr("[color=gold]REROLL[/color]"))
+
+	target = target.replace("SHORT SELLING", tr("[color=gold]SHORT SELLING[/color]"))
+	target = target.replace("SHORT SELLS", tr("[color=gold]SHORT SELL[/color]"))
+	target = target.replace("SHORT SELL", tr("[color=gold]SHORT SELL[/color]"))
+
+	target = target.replace("STACKS", tr("[color=gold]STACKS[/color]"))
+	target = target.replace("STACK", tr("[color=gold]STACK[/color]"))
+
+	target = target.replace("SHOP", tr("[color=gold]SHOP[/color]"))
+
+	target = target.replace("CONSUMABLES", tr("[color=gold]CONSUMABLES[/color]"))
+	target = target.replace("CONSUMABLE", tr("[color=gold]CONSUMABLE[/color]"))
+
+	target = target.replace("TOKENS", tr("[color=gold]TOKENS[/color]"))
+	target = target.replace("TOKEN", tr("[color=gold]TOKEN[/color]"))
+
+	# CARD TYPES
+	target = target.replace("UNCOMMON", tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
+	target = target.replace("RARE", tr("[color=goldenrod][b]RARE[/b][/color]"))
+	target = target.replace("UNIQUE", tr("[color=aqua][b]UNIQUE[/b][/color]"))
+	target = target.replace("CURSED", tr("[color=Mediumorchid][b]CURSED[/b][/color]"))
+
+	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
+	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
+	target = target.replace("BIRDS", tr("[color=Dodgerblue]BIRDS[/color]"))
+	target = target.replace("SYSTEMS", tr("[color=Peachpuff]SYSTEMS[/color]"))
+	target = target.replace("INVESTORS", tr("[color=Lightsalmon]INVESTORS[/color]"))
+	target = target.replace("TRAPS", tr("[color=Orchid]TRAPS[/color]"))
+	target = target.replace("???", "[color=Lightcyan]???[/color]")
+	target = target.replace("MONKEYS", tr("[color=chocolate]MONKEYS[/color]"))
+	target = target.replace("GLITCHES", tr("[color=magenta]GLITCHES[/color]"))
+	target = target.replace(tr("AUTHORITIES"), tr("[color=Orchid]AUTHORITIES[/color]"))
+	target = target.replace(tr("PHARMAS"), tr("[color=Mediumaquamarine]PHARMAS[/color]"))
+	target = target.replace(tr("IDEOLOGIES"), tr("[color=Lightsteelblue]IDEOLOGIES[/color]"))
+	target = target.replace(tr("TOOLS"), tr("[color=Orangered]TOOLS[/color]"))
+	
+	target = target.replace("BULLISH", tr("[color=Lime]BULLISH[/color]"))
+	target = target.replace("BULL", tr("[color=Lime]BULL[/color]"))
+	target = target.replace("BEARISH", tr("[color=firebrick]BEARISH[/color]"))
+	target = target.replace("BEAR", tr("[color=firebrick]BEAR[/color]"))
+	target = target.replace("BIRD", tr("[color=Dodgerblue]BIRD[/color]"))
+	target = target.replace("SYSTEM", tr("[color=Peachpuff]SYSTEM[/color]"))
+	target = target.replace("INVESTOR", tr("[color=Lightsalmon]INVESTOR[/color]"))
+	target = target.replace("TRAP", tr("[color=Orchid]TRAP[/color]"))
+	target = target.replace("???", "[color=Lightcyan]???[/color]")
+	target = target.replace("MONKEY", tr("[color=chocolate]MONKEY[/color]"))
+	target = target.replace("GLITCH", tr("[color=magenta]GLITCH[/color]"))
+	target = target.replace(tr("AUTHORITY"), tr("[color=Orchid]AUTHORITY[/color]"))
+	target = target.replace(tr("PHARMA"), tr("[color=Mediumaquamarine]PHARMA[/color]"))
+	target = target.replace(tr("IDEOLOGY"), tr("[color=Lightsteelblue]IDEOLOGY[/color]"))
+	target = target.replace(tr("TOOL"), tr("[color=Orangered]TOOL[/color]"))
+	
+	
+	target = target.replace("INTERN", tr("[color=gold]INTERN[/color]"))
+	target = target.replace("SUPERVISOR", tr("[color=gold]SUPERVISOR[/color]"))
+
+	target = target.replace("TARGET", tr("[color=firebrick]TARGET[/color]"))
+	target = target.replace("BALANCE", tr("[color=green]BALANCE[/color]"))
+
+	target = target.replace("TRADING", tr("[color=gold]TRADING[/color]"))
+	target = target.replace("TRADES", tr("[color=gold]TRADES[/color]"))
+	target = target.replace("TRADE", tr("[color=gold]TRADE[/color]"))
+
+	target = target.replace("SKIPPING", tr("[color=gold]SKIPPING[/color]"))
+	target = target.replace("SKIPS", tr("[color=gold]SKIPS[/color]"))
+	target = target.replace("SKIP", tr("[color=gold]SKIP[/color]"))
+	
+	target = target.replace("LOCKING", tr("[color=gold]LOCKING[/color]"))
+	target = target.replace("LOCKED", tr("[color=gold]LOCKED[/color]"))
+	target = target.replace("LOCK", tr("[color=gold]LOCK[/color]"))
+
+	target = target.replace("MODIFICATIONS", tr("[color=gold]MODIFICATIONS[/color]"))
+	target = target.replace("MODIFICATION", tr("[color=gold]MODIFICATION[/color]"))
+	target = target.replace("MODIFIED", tr("[color=gold]MODIFIED[/color]"))
+	target = target.replace("MODIFYING", tr("[color=gold]MODIFYING[/color]"))
+	target = target.replace("MODIFY", tr("[color=gold]MODIFY[/color]"))
+
+	target = target.replace("COMBOS", tr("[color=gold]COMBOS[/color]"))
+	target = target.replace("COMBO", tr("[color=gold]COMBO[/color]"))
+
+	target = target.replace("TOTAL ASSETS", tr("[color=gold]TOTAL ASSETS[/color]"))
+	target = target.replace("TOTAL ASSET", tr("[color=gold]TOTAL ASSET[/color]"))
+
+	target = target.replace("DELETED", tr("[color=firebrick]DELETED[/color]"))
+	target = target.replace("DELETES", tr("[color=firebrick]DELETES[/color]"))
+	target = target.replace("DELETE", tr("[color=firebrick]DELETE[/color]"))
+
+	
+	#TAGS
+#	target = target.replace("MADNESS", "[color=red]MADNESS")
+#	target = target.replace("WHIPSAW", "[color=yellow]WHIPSAW")
+#	target = target.replace("ONE UP+", "[color=skyblue]ONE UP+")
+#	target = target.replace("REPEAT", "[color=orange]REPEAT")
+#	target = target.replace("QUICK", "[color=purple]QUICK")
+#	target = target.replace("PANIC", "[color=orange]PANIC")
+#	target = target.replace("VOLATILE", "[color=skyblue]VOLATILE")
+#
+	return target
+
+
+
+
+
+
+
+
+func _on_preview_hover_button_toggled(button_pressed):
+	if button_pressed == true:
+		_on_preview_hover_button_mouse_entered()
+	else:
+		_on_preview_hover_button_mouse_exited()
+
+@onready var preview_blocker = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewBlocker
+
+@onready var preview_frame = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewFrameCont/PreviewFrame
+
+
+
+func _on_close_preview_button_pressed():
+	_on_preview_hover_button_mouse_exited()
+	
+	
+	
+@onready var cant_click_audio = $Audio/CantClickAudio
+
+func _on_preview_hover_button_pressed():
+	if confirm_load.disabled == false:
+		_on_preview_hover_button_mouse_entered()
+	else:
+		cant_click_audio.play()
+
+func _on_preview_blocker_pressed():
+	_on_preview_hover_button_mouse_exited()
+
+
+
+
+
+####COLLECTIONS
+
+
+func _on_collection_button_pressed():
+	collection_progress()
+	
+	collections.visible = true
+	collections_categories.visible = true
+
+func _on_collections_coverer_pressed():
+	close_down_collections()
+	
+func close_down_collections():
+	collections.visible = false
+	collections_cards_menu.visible = false
+	collections_perks_menu.visible = false
+	collections_pills_menu.visible = false
+	
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	for x in collection_perks_container.get_children():
+		if x != collection_perk_display_0:
+			x.queue_free()
+			
+	
+	for x in collection_pills_container.get_children():
+		if x != collection_pill_display_0:
+			x.queue_free()
+	
+	for x in collection_pills_container_2.get_children():
+		if x != collection_pill_display_0:
+			x.queue_free()
+			
+			
+
+func _on_collection_cards_close_pressed():
+	close_down_collections()
+
+
+func _on_collection_cards_back_pressed():
+	close_down_collections()
+	_on_collection_button_pressed()
+
+
+func _on_collection_perks_back_pressed():
+	close_down_collections()
+	_on_collection_button_pressed()
+
+func _on_collection_perks_close_pressed():
+	close_down_collections()
+
+
+
+@onready var collections = $Collections
+
+@onready var collections_categories = $Collections/CollectionsCategories
+@onready var collection_perks_container = $Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer
+
+
+
+#COLLECTION CARDS
+
+@onready var collections_cards_menu = $Collections/CollectionsCardsMenu
+@onready var collection_cards_container = $Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer
+
+func _on_collection_cards_button_pressed():
+	collections_categories.visible = false
+	collections_cards_menu.visible = true
+	
+	type_bullbear_button.button_pressed = true
+	_on_type_bullbear_button_pressed()
+	#setup_card_collection_view(ItemDic.bullbear_pool)
+	
+
+@onready var collection_card_display_0 = $Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0
+
+
+func setup_card_collection_view(card_list : Array[int]):
+	if card_list.size() > 0:
+		for x in card_list:
+			
+			var new = collection_card_display_0.duplicate()
+			collection_card_display_0.add_sibling(new)
+			
+			new.visible = true
+			
+			var target : TextureRect = new.get_child(0)
+			#var keys : Array = parsed_save["full_deck"].keys()
+			
+			#CHECK IF IS UNLOCKED
+			
+			
+			var global_save_data = global_save.new()
+			
+			if FileAccess.file_exists("user://savegame0.save") == true:
+				var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+				
+				var parsed_save = JSON.parse_string(save_file.get_as_text())
+				
+				save_file.close()
+			
+				
+				print("12/22 SEEN ", parsed_save["seen_cards"])
+				
+				var seen_list : Array[int]
+				
+				for y in parsed_save["seen_cards"]:
+					seen_list += [int(y)]
+				
+				if seen_list.has(int(x)):
+					new.myindex = x
+
+				else:
+					new.myindex = 999
+				
+				target.texture = ItemDic.norm_items[str(new.myindex)]["thumbnail"]
+
+		
+
+
+
+
+#COLLECTION PERKS/CURSES/EVENTS
+
+
+@onready var collections_perks_menu = $Collections/CollectionsPerksMenu
+
+
+#4 ui elements to color shift
+@onready var collection_perk_bg = $Collections/CollectionsPerksMenu/bg/CollectionPerkBg
+@onready var collection_perk_title_frame = $Collections/CollectionsPerksMenu/CollectionCardsTopBar/Control/CollectionPerkTitleFrame
+@onready var collection_perks_preview_panel = $Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel
+@onready var collection_perk_title_text = $Collections/CollectionsPerksMenu/CollectionCardsTopBar/CollectionPerkTitleText
+
+
+func _on_collection_perks_button_pressed():
+	collections_categories.visible = false
+	collections_perks_menu.visible = true
+	
+	
+	collection_perk_bg.self_modulate = Color.html("712700")
+	collection_perk_title_frame.self_modulate = Color.html("ffa27d82")
+	collection_perks_preview_panel.self_modulate = Color.html("270800")
+	
+	collection_perk_title_text.add_theme_color_override("default_color", Color.html("2f0b00"))
+	collection_perk_title_text.text = "PERKS"
+	
+	var total_pool : Array[int]
+	
+	for x in PassiveDic.legendary_pool:
+		total_pool += [int(x)]
+	
+	for x in PassiveDic.rare_pool:
+		total_pool += [int(x)]
+		
+	for x in PassiveDic.norm_pool:
+		total_pool += [int(x)]
+	
+	setup_perk_collection_view(total_pool)
+	
+func _on_collection_events_button_pressed():
+	collections_categories.visible = false
+	collections_perks_menu.visible = true
+	
+	collection_perk_bg.self_modulate = Color.html("560202")
+	collection_perk_title_frame.self_modulate = Color.html("fe6454")
+	collection_perks_preview_panel.self_modulate = Color.html("280101")
+	
+	collection_perk_title_text.add_theme_color_override("default_color", Color.html("490100"))
+	collection_perk_title_text.text = "EVENTS"
+	
+	var total_pool : Array[int]
+	
+	for x in PassiveDic.all_event_pool:
+		total_pool += [int(x)]
+		
+	setup_perk_collection_view(total_pool)
+	
+
+func _on_collection_cursed_button_pressed():
+	collections_categories.visible = false
+	collections_perks_menu.visible = true
+	
+	collection_perk_bg.self_modulate = Color.html("3e03ff")
+	collection_perk_title_frame.self_modulate = Color.html("786bff")
+	collection_perks_preview_panel.self_modulate = Color.html("0a001e")
+	
+	collection_perk_title_text.add_theme_color_override("default_color", Color.html("2400a2"))
+	collection_perk_title_text.text = "CURSED PERKS"
+
+	
+	var total_pool : Array[int]
+	
+	for x in PassiveDic.cursed_pool:
+		total_pool += [int(x)]
+		
+	setup_perk_collection_view(total_pool)
+	
+
+@onready var collection_perk_display_0 = $Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0
+
+
+func setup_perk_collection_view(perk_list : Array[int]):
+	
+	for x in perk_list:
+		var new = collection_perk_display_0.duplicate()
+		collection_perk_display_0.add_sibling(new)
+		new.visible = true
+		
+		var target : TextureRect = new.get_child(0)
+		
+		#CHECK IF IS UNLOCKED
+		
+		var global_save_data = global_save.new()
+		
+		if FileAccess.file_exists("user://savegame0.save") == true:
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+			
+			var parsed_save = JSON.parse_string(save_file.get_as_text())
+			
+			save_file.close()
+		
+			
+			print("12/22 SEEN ", parsed_save["seen_perks"])
+			
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_perks"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				new.myindex = x
+
+			else:
+				new.myindex = 999
+				
+				
+		target.texture = PassiveDic.norm_items[str(new.myindex)]["thumbnail"]
+
+
+
+@onready var collections_pills_menu = $Collections/CollectionsPillsMenu
+
+@onready var scroll_pills_container_1 = $Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1
+@onready var collection_pill_display_0 = $Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1/CollectionPillsContainer/CollectionPillDisplay0
+
+@onready var collection_pills_container = $Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1/CollectionPillsContainer
+@onready var collection_pills_container_2 = $Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer2/CollectionPillsContainer2
+
+func setup_pill_collection_view(pill_list : Array[int]):
+	
+	for x in pill_list:
+		var new = collection_pill_display_0.duplicate()
+		
+		#if collection_pills_container.get_child_count() < 7:
+		collection_pill_display_0.add_sibling(new)
+	
+		#else:
+		#	collection_pills_container_2.add_child(new)
+		
+		new.visible = true
+		
+		var target : TextureRect = new.get_child(0)
+		
+		#CHECK IF IS UNLOCKED
+		
+		var global_save_data = global_save.new()
+		
+		if FileAccess.file_exists("user://savegame0.save") == true:
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+			
+			var parsed_save = JSON.parse_string(save_file.get_as_text())
+			
+			save_file.close()
+		
+			
+			print("12/22 SEEN ", parsed_save["seen_pills"])
+			
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_pills"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				new.myindex = x
+
+			else:
+				new.myindex = 999
+				
+				
+		target.texture = PillsDic.norm_items[str(new.myindex)]["thumbnail"]
+
+
+
+
+@onready var collection_cards_button = $Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionCardsButton
+@onready var collection_perks_button = $Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionPerksButton
+@onready var collection_events_button = $Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionEventsButton
+@onready var collection_cursed_button = $Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionCursedButton
+@onready var collection_pills_button = $Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionPillsButton
+
+
+
+func collection_progress():
+	var global_save_data = global_save.new()
+			
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+	
+		
+		
+		
+		#CARDS
+		
+		var all_cards : Array[int]
+		var total_cards : int = 0
+		var unlocked_cards : int = 0
+		
+		for x in ItemDic.bullbear_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.investor_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.system_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.monkey_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.bird_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.junk_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.pharma_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.ideology_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.tool_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.authority_pool:
+			all_cards += [int(x)]
+		for x in ItemDic.glitch_pool:
+			all_cards += [int(x)]
+		
+		
+		
+		
+		
+		for x in all_cards:
+			print("12/22 SEEN ", parsed_save["seen_cards"])
+			
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_cards"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				unlocked_cards += 1
+			
+			total_cards += 1
+		
+		collection_cards_button.text = tr("CARDS\n\n(") + str(unlocked_cards) + "/" + str(total_cards) + ")"
+		
+		
+		
+		#PERKS
+		
+		var all_perks : Array[int]
+		var total_perks : int = 0
+		var unlocked_perks : int = 0
+		
+		for x in PassiveDic.norm_pool:
+			all_perks += [int(x)]
+		for x in PassiveDic.rare_pool:
+			all_perks += [int(x)]
+		for x in PassiveDic.legendary_pool:
+			all_perks += [int(x)]
+		
+		
+		for x in all_perks:
+
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_perks"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				unlocked_perks += 1
+			
+			total_perks += 1
+		
+		collection_perks_button.text = tr("PERKS\n\n(") + str(unlocked_perks) + "/" + str(total_perks) + ")"
+		
+		
+		#EVENTS
+		
+		var all_events : Array[int]
+		var total_events : int = 0
+		var unlocked_events : int = 0
+		
+		for x in PassiveDic.event_pool:
+			all_events += [int(x)]
+		
+		
+		for x in all_events:
+
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_perks"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				unlocked_events += 1
+			
+			total_events += 1
+		
+		collection_events_button.text = tr("EVENTS\n\n(") + str(unlocked_events) + "/" + str(total_events) + ")"
+		
+		
+	
+		#CURSED
+		
+		var all_curse : Array[int]
+		var total_curse : int = 0
+		var unlocked_curse : int = 0
+		
+		for x in PassiveDic.cursed_pool:
+			all_curse += [int(x)]
+		
+		
+		for x in all_curse:
+
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_perks"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				unlocked_curse += 1
+			
+			total_curse += 1
+		
+		collection_cursed_button.text = tr("CURSED\nPERKS\n\n(") + str(unlocked_curse) + "/" + str(total_curse) + ")"
+
+	
+	
+	
+	#PILLS
+		
+		var all_pills : Array[int]
+		var total_pills : int = 0
+		var unlocked_pills : int = 0
+		
+		for x in PillsDic.rare_pill_pool:
+			all_pills += [int(x)]
+		for x in PillsDic.norm_item_pool:
+			all_pills += [int(x)]
+			
+		for x in all_pills:
+
+			var seen_list : Array[int]
+			
+			for y in parsed_save["seen_pills"]:
+				seen_list += [int(y)]
+			
+			if seen_list.has(int(x)):
+				unlocked_pills += 1
+			
+			total_pills += 1
+		
+		collection_pills_button.text = tr("PILLS\n\n(") + str(unlocked_pills) + "/" + str(total_pills) + ")"
+
+	
+		#100% CHECK
+		
+		if unlocked_cards == total_cards:
+			if unlocked_perks == total_perks:
+				if unlocked_curse == total_curse:
+					if unlocked_events == total_events:
+						if unlocked_pills == total_pills:
+		
+							unlock_collections_button.disabled = true
+
+
+func _on_collection_pills_button_pressed():
+	collections_categories.visible = false
+	collections_pills_menu.visible = true
+	
+	var total_pool : Array[int]
+	
+	for x in PillsDic.rare_pill_pool:
+		total_pool += [int(x)]	
+		
+	for x in PillsDic.norm_item_pool:
+		total_pool += [int(x)]
+	
+		
+	setup_pill_collection_view(total_pool)
+
+
+
+
+@onready var type_bullbear_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeBullbearButton
+@onready var type_investor_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeInvestorButton
+@onready var type_system_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeSystemButton
+@onready var type_monkey_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeMonkeyButton
+@onready var type_bird_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeBirdButton
+@onready var type_junk_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeJunkButton
+@onready var type_pharma_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypePharmaButton
+@onready var type_ideology_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeIdeologyButton
+@onready var type_tool_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeToolButton
+@onready var type_authority_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeAuthorityButton
+@onready var type_glitch_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeGlitchButton
+
+@onready var collection_card_type_text = $Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardTypeText
+
+
+func _on_type_bullbear_button_pressed():
+	
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("BULL/BEAR")
+	
+	setup_card_collection_view(ItemDic.bullbear_pool)
+	
+	
+	#type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_investor_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("INVESTOR")
+	
+	setup_card_collection_view(ItemDic.investor_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	#type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_system_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("SYSTEM")
+	
+	setup_card_collection_view(ItemDic.system_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	#type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_monkey_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	collection_card_type_text.text = tr("MONKEY")
+	
+	
+	setup_card_collection_view(ItemDic.monkey_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	#type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_bird_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("BIRD")
+	
+	setup_card_collection_view(ItemDic.bird_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	#type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_junk_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("JUNK")
+	
+	
+	setup_card_collection_view(ItemDic.junk_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	#type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_pharma_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	collection_card_type_text.text = tr("PHARMA")
+	
+	setup_card_collection_view(ItemDic.pharma_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	#type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_ideology_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	collection_card_type_text.text = tr("IDEOLOGY")
+	
+	
+	setup_card_collection_view(ItemDic.ideology_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	#type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_tool_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	
+	collection_card_type_text.text = tr("TOOL")
+	
+	setup_card_collection_view(ItemDic.tool_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	#type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_authority_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	collection_card_type_text.text = tr("AUTHORITY")
+	
+	setup_card_collection_view(ItemDic.authority_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	#type_authority_button.button_pressed = false
+	type_glitch_button.button_pressed = false
+
+
+func _on_type_glitch_button_pressed():
+	for x in collection_cards_container.get_children():
+		if x != collection_card_display_0:
+			x.queue_free()
+			
+	collection_card_type_text.text = tr("GLITCH")
+	
+	setup_card_collection_view(ItemDic.glitch_pool)
+	
+	
+	type_bullbear_button.button_pressed = false
+	type_investor_button.button_pressed = false
+	type_system_button.button_pressed = false
+	type_monkey_button.button_pressed = false
+	type_bird_button.button_pressed = false
+	type_junk_button.button_pressed = false
+	type_pharma_button.button_pressed = false
+	type_ideology_button.button_pressed = false
+	type_tool_button.button_pressed = false
+	type_authority_button.button_pressed = false
+	#type_glitch_button.button_pressed = false
+
+
+@onready var unlock_collections_button = $Collections/CollectionsCategories/UnlockCollectionsButton
+
+
+func _on_unlock_collections_button_pressed():
+	var global_save_data = global_save.new()
+			
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+
+		#overwrite save
+		for x in ItemDic.bullbear_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.investor_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.system_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.monkey_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.bird_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.junk_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.pharma_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.ideology_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.tool_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.authority_pool:
+			parsed_save["seen_cards"] += [int(x)]
+		for x in ItemDic.glitch_pool:
+			parsed_save["seen_cards"] += [int(x)]
+			
+			
+		for x in PassiveDic.norm_pool:
+			parsed_save["seen_perks"] += [int(x)]
+		for x in PassiveDic.rare_pool:
+			parsed_save["seen_perks"] += [int(x)]
+		for x in PassiveDic.legendary_pool:
+			parsed_save["seen_perks"] += [int(x)]
+			
+		for x in PassiveDic.event_pool:
+			parsed_save["seen_perks"] += [int(x)]
+			
+		for x in PassiveDic.cursed_pool:
+			parsed_save["seen_perks"] += [int(x)]
+		
+		
+		for x in PillsDic.norm_item_pool:
+			parsed_save["seen_pills"] += [int(x)]	
+		for x in PillsDic.rare_pill_pool:
+			parsed_save["seen_pills"] += [int(x)]	
+#
+#		parsed_save["seen_pills"] = PillsDic.all_pills.duplicate(true)
+#
+
+		
+		var jsonstring = JSON.stringify(parsed_save)
+
+		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		new_save_file.store_string(jsonstring)  # Writes your clean JSON
+		new_save_file.close()
+		
+		unlock_collections_button.disabled = true
+	
+	
+	collection_progress()
+
+
+
+func _on_unlock_all_button_pressed():
+	queued_alerts += ["2"]
+	queued_alerts += ["3"]
+	queued_alerts += ["4"]
+	queued_alerts += ["5"]
+	
+	queued_alerts += ["1001"]
+	queued_alerts += ["1002"]
+	queued_alerts += ["1003"]
+	queued_alerts += ["1004"]
+	queued_alerts += ["1005"]
+	
+	popup_next_alert()

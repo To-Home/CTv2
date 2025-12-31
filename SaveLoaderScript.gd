@@ -369,6 +369,7 @@ func save_game():
 	save_data.remaining_rare_reroll = main_screen.remaining_rare_reroll
 	save_data.card_modif_mult = main_screen.card_modif_mult
 	save_data.card_modif_add = main_screen.card_modif_add
+	save_data.card_modif_temp = main_screen.card_modif_temp
 	
 	#DAY END SHOP
 	save_data.start_pool = main_screen.start_pool
@@ -383,6 +384,8 @@ func save_game():
 			save_data.shopindex4 = main_screen.end_day_shop.index4
 			save_data.shopindex5 = main_screen.end_day_shop.index5
 			save_data.shopindex6 = main_screen.end_day_shop.index6
+			
+			save_data.shop_perk_cursed = main_screen.end_day_shop.perk_cursed
 			
 			save_data.shoppillindex1 = main_screen.end_day_shop.indexpill1
 			save_data.shoppillindex2 = main_screen.end_day_shop.indexpill2
@@ -450,6 +453,7 @@ func save_game():
 	
 	save_data.week_due_debt = main_screen.week_due_debt
 	save_data.week_debt_mult = main_screen.week_debt_mult
+	save_data.week_debt_mult = main_screen.early_week_debt_mult
 		
 	#DECK
 	save_data.prev_played_cards = main_screen.prev_played_cards
@@ -576,6 +580,7 @@ func save_game():
 	save_data.rare_reroll_cost = main_screen.rare_reroll_cost
 	
 	save_data.rare_shop_chance = main_screen.rare_shop_chance
+	save_data.cursed_shop_chance = main_screen.cursed_shop_chance
 	save_data.base_hand_modify_cost = main_screen.base_hand_modify_cost
 	save_data.hand_modify_cost = main_screen.hand_modify_cost
 	
@@ -586,7 +591,10 @@ func save_game():
 	save_data.card_removal_cost = main_screen.card_removal_cost
 	save_data.card_upgrade_cost = main_screen.card_upgrade_cost
 	save_data.perk_buy_cost = main_screen.perk_buy_cost
+	save_data.next_perk_stack = main_screen.next_perk_stack
+	save_data.base_perk_stack = main_screen.base_perk_stack
 	save_data.pill_buy_cost = main_screen.pill_buy_cost
+	save_data.temp_additional_perk_cost = main_screen.temp_additional_perk_cost
 	
 	save_data.min_cards_for_combo = main_screen.min_cards_for_combo
 	save_data.skip_reward = main_screen.skip_reward
@@ -610,6 +618,7 @@ func save_game():
 	
 	#ARCHIVE
 	save_data.has_won = main_screen.has_won
+	save_data.is_endless = main_screen.is_endless
 	save_data.game_over_triggered = main_screen.game_over_triggered
 	save_data.is_archived = main_screen.is_archived
 	save_data.archive_id = main_screen.archive_id
@@ -838,12 +847,14 @@ func actual_save(data : SaveLoader):
 		"max_card_count": data.max_card_count,
 		"card_modif_mult": data.card_modif_mult,
 		"card_modif_add": data.card_modif_add,
+		"card_modif_temp": data.card_modif_temp,
 		
 		
 		"start_pool": data.start_pool,
 		"shop_loaded": data.shop_loaded,
 		"already_upgraded": data.already_upgraded,
 		"shopindex1": data.shopindex1,
+		"shop_perk_cursed": data.shop_perk_cursed,
 		"shopindex2": data.shopindex2,
 		"shopindex3": data.shopindex3,
 		"shopindex4": data.shopindex4,
@@ -880,6 +891,7 @@ func actual_save(data : SaveLoader):
 
 		"week_due_debt": data.week_due_debt,
 		"week_debt_mult": data.week_debt_mult,
+		"early_week_debt_mult": data.early_week_debt_mult,
 
 		"full_deck": data.full_deck,
 		"current_remaining_deck": data.current_remaining_deck,
@@ -929,6 +941,7 @@ func actual_save(data : SaveLoader):
 		"rare_reroll_cost": data.rare_reroll_cost,
 
 		"rare_shop_chance": data.rare_shop_chance,
+		"cursed_shop_chance": data.cursed_shop_chance,
 		"base_hand_modify_cost": data.base_hand_modify_cost,
 		"hand_modify_cost": data.hand_modify_cost,
 
@@ -939,6 +952,9 @@ func actual_save(data : SaveLoader):
 		"card_removal_cost": data.card_removal_cost,
 		"card_upgrade_cost": data.card_upgrade_cost,
 		"perk_buy_cost": data.perk_buy_cost,
+		"next_perk_stack": data.next_perk_stack,
+		"base_perk_stack": data.base_perk_stack,
+		"temp_additional_perk_cost": data.temp_additional_perk_cost,
 		"pill_buy_cost": data.pill_buy_cost,
 
 		"min_cards_for_combo": data.min_cards_for_combo,
@@ -963,6 +979,7 @@ func actual_save(data : SaveLoader):
 		
 		
 		"has_won": data.has_won,
+		"is_endless": data.is_endless,
 		"game_over_triggered": data.game_over_triggered,
 		"is_archived": data.is_archived,
 		"archive_id": data.archive_id,
@@ -1046,10 +1063,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		if parsed_save.has("is_archived"):
 			main_screen.is_archived = parsed_save["is_archived"]
 			main_screen.has_won = parsed_save["has_won"]
+			
 			main_screen.game_over_triggered = parsed_save["game_over_triggered"]
 			main_screen.archive_id = parsed_save["archive_id"]
 			main_screen.cur_version = parsed_save["cur_version"]
-			
+		if parsed_save.has("is_endless"):
+			main_screen.is_endless = parsed_save["is_endless"]
 
 		#BALANCE RELATED
 		if parsed_save["balance"] != null:
@@ -1392,9 +1411,22 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.week_due_debt = parsed_save["week_due_debt"]
 		if parsed_save.has("week_debt_mult"):
 			main_screen.week_debt_mult = parsed_save["week_debt_mult"]
+		if parsed_save.has("early_week_debt_mult"):
+			main_screen.early_week_debt_mult = parsed_save["early_week_debt_mult"]
+		
 		
 		
 		#PASSIVE SKILLS	
+		if parsed_save.has("id_pool"):
+			for x in parsed_save["id_pool"]:
+				main_screen.id_pool += [int(x)]
+				
+			ItemDic.type_pool = parsed_save["type_pool"].duplicate()
+			
+			#main_screen.id_pool = parsed_save["id_pool"]
+		
+		
+		
 		main_screen.passive_slot = parsed_save["passive_slot"]
 		var xxx = "0"
 		var current_passive_button : MyPassiveButton
@@ -1436,33 +1468,50 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.skill_slot = parsed_save["skill_slot"]
 
 		
-		var skillbutton_count = 0
-		for x in main_screen.queued_skills.get_children():
-			if x is MySkillButton:
-				skillbutton_count += 1
-		
-		if skillbutton_count > main_screen.skill_slot:
-			for x in skillbutton_count - main_screen.skill_slot:
-				#if queued_skills.get_child(0) is MySkillButton:
-				var tar
-				
-				tar = main_screen.queued_skills.get_children().pick_random()
-				
-				while !(tar is MySkillButton):
-					tar = main_screen.queued_skills.get_children().pick_random()
-				
-				tar.free()
+#		var skillbutton_count = 0
+#		for x in main_screen.queued_skills.get_children():
+#			if x is MySkillButton:
+#				skillbutton_count += 1
+#
+#		if skillbutton_count > main_screen.skill_slot:
+#
+#			for x in skillbutton_count - main_screen.skill_slot:
+#				#if queued_skills.get_child(0) is MySkillButton:
+#				var tar
+#
+#				tar = main_screen.queued_skills.get_children().pick_random()
+#
+#				while !(tar is MySkillButton):
+#					tar = main_screen.queued_skills.get_children().pick_random()
+#
+#				tar.free()
 		
 		var seperation = 0
 		
-		main_screen.queued_skills.add_theme_constant_override("separation", seperation)
-		main_screen.queued_skills.size.x = 809
 		
-		while main_screen.queued_skills.size.x >= 810:
-			#print("updating seperation")
+		
+		if main_screen.skill_slot > 10:
+			while main_screen.queued_skills.size.x >= 810:
+				#print("updating seperation")
+				main_screen.queued_skills.add_theme_constant_override("separation", seperation)
+				seperation -= 1
+				main_screen.queued_skills.size.x = 809
+				
+		elif main_screen.skill_slot == 0:
+			seperation = 1
 			main_screen.queued_skills.add_theme_constant_override("separation", seperation)
-			seperation -= 1
 			main_screen.queued_skills.size.x = 809
+			
+		else:
+			main_screen.queued_skills.size.x = 0
+			while main_screen.queued_skills.size.x < 810:
+				#print("updating seperation")
+				main_screen.queued_skills.add_theme_constant_override("separation", seperation)
+				seperation += 1
+				main_screen.queued_skills.size.x = 0
+					
+				#main_screen.queued_skills.add_theme_constant_override("separation", seperation)
+			#main_screen.queued_skills.size.x = 809
 
 		var current_skill_button : MySkillButton
 
@@ -1562,19 +1611,21 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.card_modif_mult = parsed_save["card_modif_mult"]
 		main_screen.card_modif_add = parsed_save["card_modif_add"]
 		
+		if parsed_save.has("card_modif_temp"):
+			main_screen.card_modif_temp = parsed_save["card_modif_temp"]
 		
 		#DAY END SHOP
 		
 		main_screen.perk_buy_cost = parsed_save["perk_buy_cost"]
 		
-		if parsed_save.has("id_pool"):
-			for x in parsed_save["id_pool"]:
-				main_screen.id_pool += [int(x)]
-				
-			ItemDic.type_pool = parsed_save["type_pool"].duplicate()
-			
-			#main_screen.id_pool = parsed_save["id_pool"]
+		if parsed_save.has("next_perk_stack"):
+			main_screen.next_perk_stack = parsed_save["next_perk_stack"]
 		
+		if parsed_save.has("base_perk_stack"):
+			main_screen.base_perk_stack = parsed_save["base_perk_stack"]
+			
+		if parsed_save.has("temp_additional_perk_cost"):
+			main_screen.temp_additional_perk_cost = parsed_save["temp_additional_perk_cost"]
 		
 		
 		var archive_status = false
@@ -1596,6 +1647,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			
 			else:	
 				main_screen.load_day_end_shop()
+			
+			if parsed_save.has("shop_perk_cursed") == true:
+				
+				if parsed_save["shop_perk_cursed"] == true:
+					main_screen.end_day_shop.perk_cursed = true
+					main_screen.end_day_shop.perk_shop_texture.texture = load("res://Graphics/UI/remakeperkicons/cursed_qmark.png")
+					main_screen.end_day_shop.perk_buy_button.self_modulate = Color.hex(0x8685eb)
+					main_screen.end_day_shop.conditional_viewer.texture = load("res://Graphics/UI/remakeperkicons/cursed_skill_condition_met.gif")
+					main_screen.end_day_shop.cursed_perk_buy_particle.emitting = true
+					main_screen.end_day_shop.perk_buy_desc.text = "[center]BUY CURSED UPGRADES"
+			
 			
 			if parsed_save.has("pill1_already_selected") == true:
 				main_screen.end_day_shop.pill_button_1.disabled = parsed_save["pill1_already_selected"]
@@ -1659,11 +1721,19 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				main_screen.end_day_shop.reroll_shop_button.disabled = true
 				main_screen.end_day_shop.reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 				
-				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-				main_screen.end_day_shop.confirm_shine.visible = false
-				main_screen.end_day_shop.confirm_button.disabled = true
+				if SaveNum.current_char != 3:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+					main_screen.end_day_shop.confirm_shine.visible = false
+					main_screen.end_day_shop.confirm_button.disabled = true
+					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				else:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(1, 1, 1, 1)
+					main_screen.end_day_shop.confirm_shine.visible = true
+					main_screen.end_day_shop.confirm_button.disabled = false
+					main_screen.end_day_shop.confirm_button.modulate = Color(1, 1, 1, 1)
+					
 				main_screen.end_day_shop.buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				#main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 				
 				main_screen.end_day_shop.buy_perk_button.disabled = true
 				main_screen.end_day_shop.shop_perk_buy_panel.modulate = Color.DARK_GRAY
@@ -1672,11 +1742,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				#main_screen.start_day_button_shine.visible = true
 				
 			else:
-				main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-				main_screen.end_day_shop.confirm_shine.visible = false
-				main_screen.end_day_shop.confirm_button.disabled = true
-				main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-			
+				if SaveNum.current_char != 3:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+					main_screen.end_day_shop.confirm_shine.visible = false
+					main_screen.end_day_shop.confirm_button.disabled = true
+					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+				else:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(1, 1, 1, 1)
+					main_screen.end_day_shop.confirm_shine.visible = true
+					main_screen.end_day_shop.confirm_button.disabled = false
+					main_screen.end_day_shop.confirm_button.modulate = Color(1, 1, 1, 1)
+					
 			if parsed_save["event_already_selected"] == true:
 				main_screen.end_day_shop.weekly_event.visible = false
 				main_screen.end_day_shop.confirm_event_button.disabled = true
@@ -1689,10 +1765,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				if parsed_save["pool_already_sel"] == false:
 					if (int(main_screen.today_rework_week)%2 == 0):# and pool_sel_array.has(main_screen.today_rework_week):
 						print("POOL REWORK WEEK", main_screen.today_rework_week)
-						main_screen.end_day_shop.load_card_pool_selection()
+						main_screen.end_day_shop.load_delete_pool_screen()
 					else:
 						print("POOL REWORK WEEK", main_screen.today_rework_week)
-						main_screen.end_day_shop.load_delete_pool_screen()
+						main_screen.end_day_shop.load_card_pool_selection()
 				else:
 					print("POOL REWORK WEEK", main_screen.today_rework_week)
 					main_screen.end_day_shop.pool_already_sel = true
@@ -1738,6 +1814,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.rare_reroll_cost = parsed_save["rare_reroll_cost"]
 		
 		main_screen.rare_shop_chance = parsed_save["rare_shop_chance"]
+		
+		if parsed_save.has("cursed_shop_chance"):
+			main_screen.cursed_shop_chance = parsed_save["cursed_shop_chance"]
+	
 		main_screen.base_hand_modify_cost = parsed_save["base_hand_modify_cost"]
 		main_screen.hand_modify_cost = parsed_save["hand_modify_cost"]
 		main_screen.negative_buy_limit = parsed_save["negative_buy_limit"]
@@ -1773,8 +1853,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		if parsed_save["shop_loaded"] == true and archive_status == false:
 			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(parsed_save["card_upgrade_cost"]) + " TOKENS"
 			main_screen.end_day_shop.card_remove_cost_text.text = "[center]" + str(parsed_save["card_removal_cost"]) + " TOKENS"
-			main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
-		
+			
+			if main_screen.temp_additional_perk_cost == 0:
+				main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
+			else:
+				main_screen.end_day_shop.perk_price_text.text = "[center][color=red]" + str(main_screen.perk_buy_cost + main_screen.temp_additional_perk_cost) + tr("[/color] TOKENS")
+			
 			if parsed_save.has("pill_buy_cost"):
 				main_screen.end_day_shop.pill_price_1.text = tr("[center]xxx TOKENS")
 				main_screen.end_day_shop.pill_price_1.text = main_screen.end_day_shop.pill_price_1.text.replace("xxx", str(main_screen.pill_buy_cost))
@@ -1824,7 +1908,34 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.add_new_stock()
 		
 		main_screen.refresh_visible_stocks()
-	
+		
+		
+		
+		#UPDATE COLLECTION STATUS
+		
+		if FileAccess.file_exists("user://savegame0.save") == true:
+			
+			var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+			#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+			
+			
+			var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+			
+			global_save_data.close()
+			
+			for x in main_screen.full_deck:
+				if global_parsed_save["seen_cards"].has(int(main_screen.full_deck[x]["index"])) == false:
+					global_parsed_save["seen_cards"] += [int(main_screen.full_deck[x]["index"])]
+			
+			for x in main_screen.all_passive_indexes:
+				if global_parsed_save["seen_perks"].has(int(x)) == false:
+					global_parsed_save["seen_perks"] += [int(x)]
+			
+			var jsonstring = JSON.stringify(global_parsed_save)
+
+			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+			save_file.store_string(jsonstring)  # Writes your clean JSON
+			save_file.close()
 	
 	
 	main_screen.saveload_finished = true

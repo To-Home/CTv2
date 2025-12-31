@@ -1,4 +1,4 @@
-[gd_scene load_steps=189 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=204 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Script" path="res://EndReports/PoolIcon0.gd" id="6_ji8a1"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://c8pj88nqf056m" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://7t55tdrsufp5" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -31,7 +31,6 @@
 [ext_resource type="Texture2D" uid="uid://c5momg1f25wlo" path="res://Graphics/UI/shop/shop_choice2.png" id="20_d652q"]
 [ext_resource type="AudioStream" uid="uid://cyy5vkbfykkoa" path="res://SFX/s2/button/3.wav" id="20_j2x88"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="22_0tthp"]
-[ext_resource type="Texture2D" uid="uid://ds10ddgnr6hla" path="res://Graphics/UI/shop/choose_perk_button.png" id="23_s34m2"]
 [ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="23_xstbb"]
 [ext_resource type="Texture2D" uid="uid://cdm3enasixeps" path="res://Graphics/UI/shop/eventpanel.png" id="24_abq0v"]
 [ext_resource type="Script" path="res://label_resizer.gd" id="24_arleg"]
@@ -43,13 +42,18 @@
 [ext_resource type="Texture2D" uid="uid://b0nx1cdy2haf" path="res://Graphics/UI/shop/dumpui.png" id="27_te6rr"]
 [ext_resource type="Texture2D" uid="uid://dhdpe1umsi11h" path="res://Graphics/UI/shop/shoplegendaryslot3.png" id="28_1dxdy"]
 [ext_resource type="Texture2D" uid="uid://cv3g2dig07ttx" path="res://Graphics/UI/remakeperkicons/event_recession.png" id="28_10rqc"]
+[ext_resource type="Texture2D" uid="uid://clqone2gbd7rj" path="res://Graphics/UI/consumable/pill_antidepr.png" id="28_ir268"]
 [ext_resource type="Texture2D" uid="uid://bg6d5kppl81a5" path="res://Graphics/UI/remakeperkicons/perkbutton1.png" id="29_6aue8"]
 [ext_resource type="Texture2D" uid="uid://deop73wqqwiql" path="res://Graphics/UI/remakeperkicons/perkbutton2.png" id="30_uvacn"]
 [ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="31_82rto"]
 [ext_resource type="Texture2D" uid="uid://ch3bspgetmkq0" path="res://Graphics/UI/shop/dump_progress_flat.png" id="32_53pi4"]
+[ext_resource type="Texture2D" uid="uid://1nxy7rowuqir" path="res://Graphics/UI/shop/rand_perk.png" id="32_kdkdr"]
+[ext_resource type="Texture2D" uid="uid://dnn15ymdeh0r0" path="res://Graphics/UI/skills/skill_shop_button4.png" id="32_qqe0h"]
 [ext_resource type="Texture2D" uid="uid://bsxp6lv0dcvq2" path="res://Graphics/UI/shop/dump_progress_flat_fill.png" id="33_hmal0"]
 [ext_resource type="Texture2D" uid="uid://ccut7d1ryfqjl" path="res://Graphics/UI/shop/shop13.png" id="33_rqbaa"]
+[ext_resource type="Texture2D" uid="uid://dshsvidp3ssks" path="res://Graphics/UI/remakeperkicons/qmark.png" id="33_vah76"]
 [ext_resource type="Texture2D" uid="uid://dt5cjddaudqkf" path="res://Graphics/UI/shop/selector_arrow.png" id="34_axyh3"]
+[ext_resource type="Texture2D" uid="uid://bcy4iav0m1ij7" path="res://Graphics/UI/remakeperkicons/skill_condition_met.gif" id="34_ov2lg"]
 [ext_resource type="AudioStream" uid="uid://b3or1vsr6p2bu" path="res://SFX/Retro7.wav" id="36_4msc6"]
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="37_8bb2h"]
 [ext_resource type="Texture2D" uid="uid://bnhl1tsnto888" path="res://Graphics/UI/consumable/pill_whitepowder.png" id="41_rk1nh"]
@@ -105,6 +109,50 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.498039, 0.184314, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hk5el"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jgt3p"]
+texture = SubResource("CompressedTexture2D_hk5el")
+texture_margin_left = 3.0
+texture_margin_top = 2.0
+texture_margin_right = 5.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.501961, 0.0156863, 0.0156863, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_siev7"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ga10r"]
+texture = SubResource("CompressedTexture2D_siev7")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.808606, 0.0456966, 0.0442793, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6yvfg"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ku6hd"]
+texture = SubResource("CompressedTexture2D_6yvfg")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.246824, 0.00345402, 0.00343253, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tb38f"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7l28e"]
+texture = SubResource("CompressedTexture2D_tb38f")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1orh"]
 texture = ExtResource("6_q53dx")
@@ -179,6 +227,20 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
+
+[sub_resource type="Curve" id="Curve_lx4a3"]
+_data = [Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_5wssh"]
+offsets = PackedFloat32Array(0.231818, 1)
+colors = PackedColorArray(0.503849, 0.103072, 0.413612, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_oiw0m"]
+min_value = -1.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -0.768421), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ksrhu"]
 texture = ExtResource("8_xysvs")
@@ -348,8 +410,8 @@ texture = ExtResource("30_uvacn")
 texture = ExtResource("31_82rto")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxf1h"]
-texture = ExtResource("8_xysvs")
-modulate_color = Color(0.443137, 0.443137, 0.443137, 1)
+texture = ExtResource("32_qqe0h")
+modulate_color = Color(0.403922, 0.403922, 0.403922, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y6r54"]
 texture = ExtResource("7_f4q3y")
@@ -407,7 +469,7 @@ texture_margin_left = 3.0
 texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.411765, 0.145098, 1)
+modulate_color = Color(0.447059, 0.188235, 0.0352941, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p85bo"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -1266,6 +1328,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xvgp4")
+metadata/_edit_vertical_guides_ = []
 
 [node name="ColorRectAll" type="ColorRect" parent="."]
 visible = false
@@ -1556,7 +1619,6 @@ bbcode_enabled = true
 text = "[center]RARE CARDS HAVE SPAWNED"
 
 [node name="PassivesPanel" type="Control" parent="Shop/ShopSlots"]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -69.0
@@ -1614,7 +1676,7 @@ modulate = Color(0.439216, 0.439216, 0.439216, 1)
 layout_mode = 0
 offset_left = 665.0
 offset_right = 777.0
-offset_bottom = 137.0
+offset_bottom = 86.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_5s6ao")
 theme_override_styles/hover = SubResource("StyleBoxTexture_cslf4")
@@ -1624,9 +1686,9 @@ disabled = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton"]
 layout_mode = 0
-offset_top = 48.0
+offset_top = 20.0
 offset_right = 112.0
-offset_bottom = 104.0
+offset_bottom = 76.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.486275, 1, 0.466667, 0.788235)
@@ -1636,6 +1698,38 @@ text = "[center]CONFIRM
 CHOICE"
 
 [node name="ConfirmPassiveShine" parent="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton" instance=ExtResource("3_a7aqe")]
+visible = false
+self_modulate = Color(0.0117647, 1, 0.396078, 0.772549)
+material = ExtResource("16_46jm0")
+layout_mode = 0
+offset_right = 112.0
+offset_bottom = 86.0
+
+[node name="SkipPassiveButton" type="Button" parent="Shop/ShopSlots/PassivesPanel"]
+layout_mode = 0
+offset_left = 665.0
+offset_top = 91.0
+offset_right = 777.0
+offset_bottom = 137.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_jgt3p")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ga10r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ku6hd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7l28e")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Shop/ShopSlots/PassivesPanel/SkipPassiveButton"]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 112.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.993359, 0.270997, 0.218532, 0.721569)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[center]SKIP"
+
+[node name="ConfirmPassiveShine" parent="Shop/ShopSlots/PassivesPanel/SkipPassiveButton" instance=ExtResource("3_a7aqe")]
 visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.772549)
 material = ExtResource("16_46jm0")
@@ -3958,6 +4052,25 @@ offset_right = -381.0
 offset_bottom = 105.0
 mouse_filter = 2
 
+[node name="PerkCurseParticle1" type="CPUParticles2D" parent="Shop/ShopSlots/PassiveSlot1"]
+z_as_relative = false
+position = Vector2(419, 41)
+emitting = false
+amount = 30
+randomness = 0.49
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_min = 7.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_lx4a3")
+color_ramp = SubResource("Gradient_5wssh")
+hue_variation_curve = SubResource("Curve_oiw0m")
+
 [node name="SlotP1Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot1"]
 modulate = Color(0.631373, 0.631373, 0.631373, 1)
 layout_mode = 0
@@ -4146,6 +4259,22 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
 
+[node name="PassiveCounterText1" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot1"]
+visible = false
+layout_mode = 0
+offset_left = 314.0
+offset_top = 9.0
+offset_right = 453.0
+offset_bottom = 49.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.796078, 0.396078, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.054902, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]x2"
+
 [node name="PassiveSlot2" type="Control" parent="Shop/ShopSlots"]
 visible = false
 layout_mode = 3
@@ -4155,6 +4284,25 @@ offset_top = 65.0
 offset_right = -124.0
 offset_bottom = 105.0
 mouse_filter = 2
+
+[node name="PerkCurseParticle2" type="CPUParticles2D" parent="Shop/ShopSlots/PassiveSlot2"]
+z_as_relative = false
+position = Vector2(419, 41)
+emitting = false
+amount = 30
+randomness = 0.49
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_min = 7.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_lx4a3")
+color_ramp = SubResource("Gradient_5wssh")
+hue_variation_curve = SubResource("Curve_oiw0m")
 
 [node name="SlotP2Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot2"]
 modulate = Color(0.631373, 0.631373, 0.631373, 1)
@@ -4343,6 +4491,22 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
 
+[node name="PassiveCounterText2" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot2"]
+visible = false
+layout_mode = 0
+offset_left = 340.0
+offset_top = 9.0
+offset_right = 453.0
+offset_bottom = 49.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.796078, 0.396078, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.054902, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]x2"
+
 [node name="PassiveSlot3" type="Control" parent="Shop/ShopSlots"]
 visible = false
 layout_mode = 3
@@ -4352,6 +4516,25 @@ offset_top = 66.0
 offset_right = 141.0
 offset_bottom = 106.0
 mouse_filter = 2
+
+[node name="PerkCurseParticle3" type="CPUParticles2D" parent="Shop/ShopSlots/PassiveSlot3"]
+z_as_relative = false
+position = Vector2(419, 41)
+emitting = false
+amount = 30
+randomness = 0.49
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_min = 7.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_lx4a3")
+color_ramp = SubResource("Gradient_5wssh")
+hue_variation_curve = SubResource("Curve_oiw0m")
 
 [node name="SlotP3Texture" type="TextureRect" parent="Shop/ShopSlots/PassiveSlot3"]
 modulate = Color(0.631373, 0.631373, 0.631373, 1)
@@ -4537,6 +4720,22 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
+
+[node name="PassiveCounterText3" type="RichTextLabel" parent="Shop/ShopSlots/PassiveSlot3"]
+visible = false
+layout_mode = 0
+offset_left = 305.0
+offset_top = 9.0
+offset_right = 453.0
+offset_bottom = 49.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(1, 0.796078, 0.396078, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.054902, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[right]x2"
 
 [node name="ShopChoice" type="Control" parent="Shop"]
 visible = false
@@ -4791,6 +4990,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3cp33")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yv7fj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_lf6qu")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_asrms")
+disabled = true
 
 [node name="ConfirmLabel" type="RichTextLabel" parent="Shop/ConfirmButton"]
 layout_mode = 0
@@ -5135,7 +5335,7 @@ offset_right = 449.0
 offset_bottom = 68.0
 pivot_offset = Vector2(30, 30)
 mouse_filter = 2
-texture = ExtResource("27_7c0b5")
+texture = ExtResource("28_ir268")
 
 [node name="PillThumbnailBlocker1" type="ColorRect" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillThumbnail1"]
 layout_mode = 0
@@ -5729,6 +5929,7 @@ layout_mode = 0
 offset_right = 368.0
 offset_bottom = 137.0
 focus_mode = 0
+mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_bsr84")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yjdxs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_33ibw")
@@ -5749,6 +5950,25 @@ offset_right = 80.0
 offset_bottom = 56.0
 mouse_filter = 2
 
+[node name="CursedPerkBuyParticle" type="CPUParticles2D" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+z_as_relative = false
+position = Vector2(235, 37)
+emitting = false
+amount = 30
+randomness = 0.49
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_min = 7.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_lx4a3")
+color_ramp = SubResource("Gradient_5wssh")
+hue_variation_curve = SubResource("Curve_oiw0m")
+
 [node name="PriceVarFrame" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control" instance=ExtResource("3_a7aqe")]
 visible = false
 self_modulate = Color(1.14311e-07, 0.313848, 0.102803, 1)
@@ -5757,13 +5977,48 @@ offset_right = 287.0
 offset_bottom = 80.0
 
 [node name="TextureRect" type="TextureRect" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+visible = false
 layout_mode = 0
-offset_left = 1.0
-offset_top = -1.0
-offset_right = 281.0
-offset_bottom = 79.0
-scale = Vector2(1.02, 1.02)
-texture = ExtResource("23_s34m2")
+offset_left = 191.0
+offset_top = -3.0
+offset_right = 271.0
+offset_bottom = 77.0
+texture = ExtResource("32_kdkdr")
+
+[node name="PerkShopTexture" type="TextureRect" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+modulate = Color(0.631373, 0.631373, 0.631373, 1)
+layout_mode = 0
+offset_left = 205.0
+offset_top = 9.0
+offset_right = 261.0
+offset_bottom = 65.0
+pivot_offset = Vector2(28, 28)
+mouse_filter = 2
+texture = ExtResource("33_vah76")
+
+[node name="PerkBuyButton" type="Button" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+self_modulate = Color(1, 0.756863, 0.396078, 1)
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 193.0
+offset_top = -3.0
+offset_right = 273.0
+offset_bottom = 77.0
+pivot_offset = Vector2(40, 40)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ksrhu")
+
+[node name="ConditionalViewer" type="TextureRect" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = -13.0
+offset_right = 283.0
+offset_bottom = 87.0
+mouse_filter = 2
+texture = ExtResource("34_ov2lg")
 
 [node name="Control2" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton"]
 layout_mode = 3
@@ -5775,7 +6030,7 @@ offset_bottom = 143.0
 mouse_filter = 2
 
 [node name="PriceVarFrame" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control2" instance=ExtResource("3_a7aqe")]
-self_modulate = Color(1.14311e-07, 0.313848, 0.102803, 1)
+self_modulate = Color(0.235294, 0.0980392, 0.00784314, 1)
 layout_mode = 0
 offset_right = 119.0
 offset_bottom = 24.0
@@ -5788,12 +6043,13 @@ offset_right = 220.0
 offset_bottom = 31.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(0.788235, 1, 0.529412, 0.572549)
+theme_override_colors/default_color = Color(0.992157, 0.74902, 0.611765, 0.811765)
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "[center]30 TOKENS"
+text = "[center][color=Red]30[/color] TOKENS"
 
 [node name="RemovalNote" type="RichTextLabel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton"]
+visible = false
 layout_mode = 0
 offset_left = 44.0
 offset_top = 107.0
@@ -5801,11 +6057,117 @@ offset_right = 207.0
 offset_bottom = 135.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
-theme_override_colors/default_color = Color(0.788235, 1, 0.529412, 0.572549)
+theme_override_colors/default_color = Color(1, 0.670588, 0.454902, 0.831373)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[left]FIND A NEW PERK"
 script = ExtResource("24_arleg")
+
+[node name="Control" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -356.0
+offset_top = -77.0
+offset_right = -316.0
+offset_bottom = -37.0
+mouse_filter = 2
+
+[node name="PerkBuyDesc" type="RichTextLabel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control"]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 174.0
+offset_right = 536.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.980392, 0.760784, 0.627451, 0.741176)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]BUY PERMANENT UPGRADES"
+
+[node name="Control" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control"]
+anchors_preset = 0
+offset_left = 367.0
+offset_top = 89.0
+offset_right = 407.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/Control" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0.737255, 0.360784, 0.0784314, 1)
+layout_mode = 0
+offset_right = 165.0
+offset_bottom = 80.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/Control/PriceVarFrame"]
+layout_mode = 0
+offset_top = 19.0
+offset_right = 165.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.976471, 0.705882, 0.545098, 0.741176)
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[center]PERKS"
+
+[node name="PerkPriceC1" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 543.0
+offset_top = 176.0
+offset_right = 583.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkPriceC1" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0.168627, 0.0705882, 0.00784314, 1)
+layout_mode = 0
+offset_right = 84.0
+offset_bottom = 28.0
+
+[node name="PerkPriceText1" type="RichTextLabel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkPriceC1"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 6.0
+offset_right = 82.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.756333, 0.401025, 0.139337, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]5 TOKENS"
+
+[node name="PerkPriceC2" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 634.0
+offset_top = 176.0
+offset_right = 674.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkPriceC2" instance=ExtResource("3_a7aqe")]
+self_modulate = Color(0.169145, 0.0693214, 0.00815035, 1)
+layout_mode = 0
+offset_right = 84.0
+offset_bottom = 28.0
+
+[node name="PerkPriceText2" type="RichTextLabel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkPriceC2"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 6.0
+offset_right = 82.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme = ExtResource("6_t0410")
+theme_override_colors/default_color = Color(0.756333, 0.401025, 0.139337, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]5 TOKENS"
 
 [node name="WeeklyEvent" type="Control" parent="Shop"]
 visible = false
@@ -8097,6 +8459,7 @@ bus = &"sfx"
 [connection signal="mouse_entered" from="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" to="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" to="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" method="_on_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton" to="." method="_on_confirm_passive_button_pressed"]
+[connection signal="pressed" from="Shop/ShopSlots/PassivesPanel/SkipPassiveButton" to="." method="_on_skip_passive_button_pressed"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_pressed"]
@@ -8158,6 +8521,7 @@ bus = &"sfx"
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_pressed"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton" to="." method="_on_buy_perk_button_pressed"]
+[connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_buy_perk_button_pressed"]
 [connection signal="mouse_entered" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_exited"]
 [connection signal="pressed" from="Shop/WeeklyEvent/RerollEvent/RerollEventButton" to="." method="_on_reroll_event_button_pressed"]
@@ -8181,8 +8545,8 @@ bus = &"sfx"
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_mouse_exited"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_entered"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_exited"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_exited"]
+[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_toggled"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_exited"]

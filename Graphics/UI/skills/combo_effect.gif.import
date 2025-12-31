@@ -1,7 +1,7 @@
 [remap]
 
-importer="import_gif_to_sprite_frames"
-type="SpriteFrames"
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
 uid="uid://vxxkp7px8sp1"
 path="res://.godot/imported/combo_effect.gif-46cb2e1d7c4a935c3e1c9a3d9d298c69.tres"
 
@@ -12,4 +12,3 @@ dest_files=["res://.godot/imported/combo_effect.gif-46cb2e1d7c4a935c3e1c9a3d9d29
 
 [params]
 
-frames_per_second=30

@@ -4,6 +4,7 @@ class_name global_save
 
 #UPDATE NOTE
 @export var update_036_booted = false
+@export var update_040_booted = false
 
 
 #TUTORIAL
@@ -48,7 +49,11 @@ func update_win_rate():
 @export var card501_locked = false
 
 #META LOCKS
-@export var meta1001_locked = true
+@export var meta1001_locked = false
+@export var meta1002_locked = false
+@export var meta1003_locked = false
+@export var meta1004_locked = false
+@export var meta1005_locked = false
 
 
 #ACHIEVEMENT ALERT QUEUED
@@ -85,15 +90,62 @@ func update_win_rate():
 		"unlock_message": tr("[center]NEW CHARACTER 'APE' HAS BEEN UNLOCKED!")
 	},
 	
+	4 : {
+		"type" : "CHARACTER",
+		"name" : tr("BLACK SWAN"),
+		"is_queued" : 0,
+		"id" : 4,
+		"unlock_message": tr("[center]NEW CHARACTER 'BLACK SWAN' HAS BEEN UNLOCKED!")
+	},
+	
+	5 : {
+		"type" : "CHARACTER",
+		"name" : tr("BIG PHARMA"),
+		"is_queued" : 0,
+		"id" : 5,
+		"unlock_message": tr("[center]NEW CHARACTER 'BIG PHARMA' HAS BEEN UNLOCKED!")
+	},
+	
 	
 	1001 : {
 		"type" : "META",
-		"name" : tr("HARD MODE"),
+		"name" : tr("DIFFICULTY: JUNIOR"),
 		"is_queued" : 0,
 		"id" : 1001,
 		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
 	},
 	
+	1002 : {
+		"type" : "META",
+		"name" : tr("DIFFICULTY: SENIOR"),
+		"is_queued" : 0,
+		"id" : 1002,
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
+	},
+	
+	1003 : {
+		"type" : "META",
+		"name" : tr("DIFFICULTY: DIRECTOR"),
+		"is_queued" : 0,
+		"id" : 1003,
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
+	},
+	
+	1004 : {
+		"type" : "META",
+		"name" : tr("DIFFICULTY: CHAIRMAN"),
+		"is_queued" : 0,
+		"id" : 1004,
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
+	},
+	
+	1005 : {
+		"type" : "META",
+		"name" : tr("DIFFICULTY: OLIGARCH"),
+		"is_queued" : 0,
+		"id" : 1005,
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
+	},
 
 	
 	
@@ -106,8 +158,28 @@ var difficulty_status = {
 		"lock_status": false,
 		"cleared_chars": []
 	},
-	
+	#FALSE FOR TESTING	
 	"1" : {
+		"lock_status": true,
+		"cleared_chars": []
+	},
+	
+	"2" : {
+		"lock_status": true,
+		"cleared_chars": []
+	},
+	
+	"3" : {
+		"lock_status": true,
+		"cleared_chars": []
+	},
+	
+	"4" : {
+		"lock_status": true,
+		"cleared_chars": []
+	},
+	
+	"5" : {
 		"lock_status": true,
 		"cleared_chars": []
 	},
@@ -118,3 +190,12 @@ var difficulty_status = {
 @export var queue_alert_char1_unlock = false
 @export var queue_alert_char2_unlock = false
 @export var queue_alert_char3_unlock = false
+@export var queue_alert_char4_unlock = false
+@export var queue_alert_char5_unlock = false
+
+
+
+
+@export var seen_cards : Array[int] = []
+@export var seen_perks : Array[int] = []
+@export var seen_pills : Array[int] = []

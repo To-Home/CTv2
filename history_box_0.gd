@@ -306,16 +306,18 @@ func setup_save(myid : String):
 		var difficulty_text : String = ""
 		
 		if parsed_save["difficulty"] == 0:
-			difficulty_text += tr("[right]NORMAL")
+			difficulty_text += tr("[right]INTERN")
 		elif parsed_save["difficulty"] == 1:
-			difficulty_text += tr("[right]HARD")
+			difficulty_text += tr("[right]JUNIOR")
 		elif parsed_save["difficulty"] == 2:
-			difficulty_text += tr("[right]VERY HARD")
+			difficulty_text += tr("[right]SENIOR")
 		elif parsed_save["difficulty"] == 3:
-			difficulty_text += tr("[right]NIGHTMARE")
+			difficulty_text += tr("[right]DIRECTOR")
 		elif parsed_save["difficulty"] == 4:
-			difficulty_text += tr("[right]IMPOSSIBLE")
-		
+			difficulty_text += tr("[right]CHAIRMAN")
+		elif parsed_save["difficulty"] == 5:
+			difficulty_text += tr("[right]OLIGARCH")
+			
 		log_text_2.text = "[right][color=green]" + difficulty_text
 		
 		
@@ -339,15 +341,17 @@ func setup_save(myid : String):
 		var difficulty_text : String = ""
 		
 		if parsed_save["difficulty"] == 0:
-			difficulty_text = tr("[right]NORMAL")
+			difficulty_text = tr("[right]INTERN")
 		elif parsed_save["difficulty"] == 1:
-			difficulty_text = tr("[right]HARD")
+			difficulty_text = tr("[right]JUNIOR")
 		elif parsed_save["difficulty"] == 2:
-			difficulty_text = tr("[right]VERY HARD")
+			difficulty_text = tr("[right]SENIOR")
 		elif parsed_save["difficulty"] == 3:
-			difficulty_text = tr("[right]NIGHTMARE")
+			difficulty_text = tr("[right]DIRECTOR")
 		elif parsed_save["difficulty"] == 4:
-			difficulty_text = tr("[right]IMPOSSIBLE")
+			difficulty_text = tr("[right]CHAIRMAN")
+		elif parsed_save["difficulty"] == 5:
+			difficulty_text = tr("[right]OLIGARCH")
 		
 		log_text_2.text = "[right][color=red]" + difficulty_text
 		

@@ -24,6 +24,18 @@ var char_info : Dictionary = {
 		},	
 	
 	"4" : {
+		"name" : "BLACK SWAN",
+		"ui_img" : load("res://Graphics/Portraits/swan.gif"),
+		"text_color" : Color.html("c6d8fc"),
+		},	
+	
+	"5" : {
+		"name" : "BIG PHARMA",
+		"ui_img" : load("res://Graphics/Portraits/bigpharma_ui.gif"),
+		"text_color" : Color.html("ccffe0"),
+		},	
+	
+	"6" : {
 		"name" : "LOCKED",
 		"ui_img" : load("res://Graphics/Portraits/locked.gif"),
 		"text_color" : Color.html("2bfd7d"),
@@ -42,7 +54,7 @@ var difficulty = 0
 var all_difficulties = {
 	
 	"0" : {
-		"name": tr("NORMAL"),
+		"name": tr("INTERN"),
 		"perks": [],
 		"cleared_chars": [],
 		"lock_status": false
@@ -50,8 +62,36 @@ var all_difficulties = {
 	
 	
 	"1" : {
-		"name": tr("HARD"),
-		"perks": ["30001","30002"],
+		"name": tr("JUNIOR"),
+		"perks": ["30000"],
+		"cleared_chars": [],
+		"lock_status": true
+	},
+	
+	"2" : {
+		"name": tr("SENIOR"),
+		"perks": ["30000","30001"],
+		"cleared_chars": [],
+		"lock_status": true
+	},
+	
+	"3" : {
+		"name": tr("DIRECTOR"),
+		"perks": ["30000","30001","30002"],
+		"cleared_chars": [],
+		"lock_status": true
+	},
+	
+	"4" : {
+		"name": tr("CHAIRMAN"),
+		"perks": ["30000","30001","30002","30003"],
+		"cleared_chars": [],
+		"lock_status": true
+	},
+	
+	"5" : {
+		"name": tr("[shake]OLIGARCH"),
+		"perks": ["30000","30001","30003","30004"],
 		"cleared_chars": [],
 		"lock_status": true
 	}
@@ -80,17 +120,29 @@ var prof_names : Dictionary ={
 		
 	2 : {
 			"name": tr("THE HAND"),
-			"lock_desc": tr("BEAT THE DEMO WITH $10,000 OR MORE"),
+			"lock_desc": tr("REACH WEEK 4 TO UNLOCK"),
 			"starting_pool": [0,1,2]
 		},
 		
 	3 : {
 			"name": tr("APE"),
-			"lock_desc": tr("BEAT THE DEMO WITH 30 OR MORE CARDS IN DECK"),
+			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
 			"starting_pool": [0,1,8]
 		},
-		
+	
 	4 : {
+			"name": tr("BLACK SWAN"),
+			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
+			"starting_pool": [0,1,3]
+		},
+	
+	5 : {
+			"name": tr("BIG PHARMA"),
+			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
+			"starting_pool": [0,1,6]
+		},
+		
+	6 : {
 			"name": tr("TBA"),
 			"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
 		},
@@ -389,7 +441,12 @@ var deck_1 : Dictionary = {
 	}
 
 var passives_1 = {	
-
+	"0": {
+		"id" : 20100,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
 }
 
 
@@ -479,7 +536,7 @@ var deck_2 : Dictionary = {
 	},   
 
 	"18": {
-		"index": 1131,
+		"index": 2106,
 		"stack": 0,
 		"tags": {},
 		"level": 0
@@ -607,7 +664,228 @@ var passives_3 = {
 		"stack" : 0,
 		"alt_stack": 0,
 	},
+	"1": {
+		"id" : 20005,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
 	
 	
 }
 
+
+
+#BLACK SWAN
+
+
+var deck_4 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1154,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"18": {
+		"index": 2153,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+	}
+
+var passives_4 = {	
+	"0": {
+		"id" : 20008,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+}
+
+
+
+
+#BIG PHARMA
+
+
+var deck_5 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1153,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+
+	}
+
+var passives_5 = {	
+	"0": {
+		"id" : 20006,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"1": {
+		"id" : 20007,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+}

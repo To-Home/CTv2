@@ -3,6 +3,7 @@ extends Control
 
 class_name the_top
 
+@onready var color_rect = $ColorRect
 
 var appid = "3166810"
 
@@ -63,8 +64,12 @@ func _ready():
 	self.add_child(new2)
 	
 	
+	
+	
 	Events.change_scene.connect(_change_scene)
-
+	
+	color_rect.visible = false
+	
 func setup_fonts():
 	var currenttheme : Theme = self.get_theme()
 

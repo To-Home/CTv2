@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ck4ek5o1wckti"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://csswojjmibqye"]
 
 [ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="1_qrsbr"]
 

@@ -228,6 +228,7 @@ func trigger_next_tutorial():
 			
 		tween_position()
 		
+		mainscreen.cursed_shop_chance = 0
 		
 		mainscreen.tuto_desc_text.text = ""
 		mainscreen.tuto_desc_text.text = tr("HELLO, INTERN!")
@@ -1082,7 +1083,7 @@ func trigger_next_tutorial():
 		
 		#arrow.visible = false
 		#arrow_texture.rotation_degrees = -90
-		set_arrow_pos(Vector2(260,118))
+		set_arrow_pos(Vector2(360,118))
 		
 		resize_tuto_text()
 		
@@ -1123,7 +1124,7 @@ func trigger_next_tutorial():
 		
 		#arrow.visible = false
 		#arrow_texture.rotation_degrees = -90
-		set_arrow_pos(Vector2(600,118))
+		set_arrow_pos(Vector2(730,118))
 		
 		resize_tuto_text()
 		
@@ -1175,7 +1176,7 @@ func trigger_next_tutorial():
 		
 		
 		mainscreen.end_day_shop.perk_button.disabled = true
-		
+	
 		#DISPLAY TEXT
 		mainscreen.new_message.play()
 		var desc_tween = mainscreen.tuto_desc_text.create_tween()
@@ -1285,7 +1286,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("WHEN FIVE OR MORE CARDS WITH THE SAME COLORS CONNECT, THEY FORM A COMBO.")
+		mainscreen.tuto_desc_text.text = tr("WHEN FIVE OR MORE CARDS WITH THE SAME TYPES CONNECT, THEY FORM A COMBO.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1314,7 +1315,44 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_next.visible = true
 		
+	elif mainscreen.tuto_current_step == 26.1:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		#arrow_texture.rotation_degrees = 90
+		#arrow.visible = false
 		
+		#tween_position(Vector2(464,104))
+		#await tween_position_finished
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("CAREFUL, I'M NOT TALKING ABOUT COLORS.\nI'M TALKING ABOUT TYPES, AS IN BULLS, BEARS, OR INVESTORS!")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		unhighlight_nodes()
+		highlight_node(mainscreen.all_skills_box)
+		
+		
+		#mainscreen.next_button_shine.visible = true
+		
+		#highlight_node(mainscreen.all_skills_box)
+		
+		arrow.visible = false
+		#set_arrow_pos(Vector2(751,124))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
 	
 	elif mainscreen.tuto_current_step == 27:
 		#SETUP TEXT + HIGHLIGHTS
@@ -1687,8 +1725,12 @@ func trigger_next_tutorial():
 		#set_arrow_pos(Vector2(228,67))
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
 		
+		if mainscreen.balance < mainscreen.week_due_debt:
+			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
+		else:
+			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!")
+			
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
@@ -1879,7 +1921,7 @@ func trigger_next_tutorial():
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPANSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT TO BE IN THAT POSITION, DO YOU?")
+		mainscreen.tuto_desc_text.text = tr("THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT TO BE IN THAT POSITION, DO YOU?")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
