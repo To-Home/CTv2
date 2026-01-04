@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://dx1ftrdkgahix"
+path="res://.godot/imported/checkmark.gif-a049b9aa34504be86ab0fa6177c4da72.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/Buttons/checkmark.gif"
+dest_files=["res://.godot/imported/checkmark.gif-a049b9aa34504be86ab0fa6177c4da72.tres"]
+
+[params]
+

@@ -363,6 +363,10 @@ func save_game():
 	save_data.start_balance = main_screen.start_balance
 	save_data.total_assets = main_screen.total_assets
 	save_data.gain_percent = main_screen.gain_percent
+	
+	
+	
+	
 	save_data.remaining_sells = main_screen.remaining_sells
 	save_data.remaining_discards = main_screen.remaining_discards
 	save_data.phase_is_buy = main_screen.phase_is_buy
@@ -384,7 +388,8 @@ func save_game():
 			save_data.shopindex4 = main_screen.end_day_shop.index4
 			save_data.shopindex5 = main_screen.end_day_shop.index5
 			save_data.shopindex6 = main_screen.end_day_shop.index6
-			
+			save_data.posi_birdcard = main_screen.end_day_shop.posi_birdcard
+			save_data.nega_birdcard = main_screen.end_day_shop.nega_birdcard
 			save_data.shop_perk_cursed = main_screen.end_day_shop.perk_cursed
 			
 			save_data.shoppillindex1 = main_screen.end_day_shop.indexpill1
@@ -624,6 +629,52 @@ func save_game():
 	save_data.archive_id = main_screen.archive_id
 	save_data.cur_version = main_screen.cur_version
 	
+	
+	#NAN ERROR FIX
+	if save_data.gain_percent == NAN:
+		save_data.gain_percent = 0
+	if save_data.opening_price == NAN:
+		save_data.opening_price = 0
+	
+	if main_screen.balance == INF:
+		save_data.balance == -404.404404
+	
+	if save_data.stock_data[0]["equity"] == NAN:
+		save_data.stock_data[0]["equity"] = 0
+	if save_data.stock_data[0]["next_close"] == NAN:
+		save_data.stock_data[0]["next_close"] = 0
+	if save_data.stock_data[0]["standardclose"] == NAN:
+		save_data.stock_data[0]["standardclose"] = 0
+	if save_data.stock_data[0]["total_return"] == NAN:
+		save_data.stock_data[0]["total_return"] = 0
+	
+	if save_data.today_value_change == NAN:
+		save_data.today_value_change = 0
+	
+	if save_data.total_assets == NAN:
+		save_data.total_assets = 0
+		
+	if save_data.week_start_price == NAN:
+		save_data.week_start_price = 0
+	
+	if save_data.day_start_grand_total == NAN:
+		save_data.day_start_grand_total = 0	
+		
+	if save_data.phase_start_value < -90000000:
+		save_data.phase_start_value = 0
+	
+	if save_data.prev_total_value < -90000000:
+		save_data.prev_total_value = 0
+		
+	if save_data.total_value < -90000000:
+		save_data.total_value = 0
+		
+	if save_data.week_start_price < -90000000:
+		save_data.week_start_price = 0	
+			
+	if save_data.day_start_grand_total < -90000000:
+		save_data.day_start_grand_total = 0	
+		
 	actual_save(save_data)
 
 #	if DirAccess.dir_exists_absolute("user://save" + str(current_save_num)) == false:
@@ -860,6 +911,8 @@ func actual_save(data : SaveLoader):
 		"shopindex4": data.shopindex4,
 		"shopindex5": data.shopindex5,
 		"shopindex6": data.shopindex6,
+		"posi_birdcard": data.posi_birdcard,
+		"nega_birdcard": data.nega_birdcard,
 		"shoppillindex1": data.shoppillindex1,
 		"shoppillindex2": data.shoppillindex2,
 		"pill1_already_selected": data.pill1_already_selected,
@@ -1072,8 +1125,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 
 		#BALANCE RELATED
 		if parsed_save["balance"] != null:
-			main_screen.balance = parsed_save["balance"]
-
+			if parsed_save["balance"] == -404.404404:
+				main_screen.balance = INF
+			else:
+				main_screen.balance = parsed_save["balance"]
+			
+			
 		if parsed_save["total_value"] != null:
 			main_screen.total_value = parsed_save["total_value"]
 			main_screen.prev_total_value = parsed_save["prev_total_value"]
@@ -1648,6 +1705,13 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			else:	
 				main_screen.load_day_end_shop()
 			
+			if parsed_save.has("posi_birdcard") == true:
+				main_screen.end_day_shop.posi_birdcard = parsed_save["posi_birdcard"]
+				main_screen.end_day_shop.nega_birdcard = parsed_save["nega_birdcard"]
+				
+				main_screen.end_day_shop.birdmark_check()
+				
+				
 			if parsed_save.has("shop_perk_cursed") == true:
 				
 				if parsed_save["shop_perk_cursed"] == true:

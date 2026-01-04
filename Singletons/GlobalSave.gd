@@ -106,6 +106,14 @@ func update_win_rate():
 		"unlock_message": tr("[center]NEW CHARACTER 'BIG PHARMA' HAS BEEN UNLOCKED!")
 	},
 	
+	6 : {
+		"type" : "CHARACTER",
+		"name" : tr("FALLING KNIFE"),
+		"is_queued" : 0,
+		"id" : 6,
+		"unlock_message": tr("[center]NEW CHARACTER 'FALLING KNIFE' HAS BEEN UNLOCKED!")
+	},
+	
 	
 	1001 : {
 		"type" : "META",
@@ -192,7 +200,7 @@ var difficulty_status = {
 @export var queue_alert_char3_unlock = false
 @export var queue_alert_char4_unlock = false
 @export var queue_alert_char5_unlock = false
-
+@export var queue_alert_char6_unlock = false
 
 
 

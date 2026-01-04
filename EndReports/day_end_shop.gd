@@ -1018,7 +1018,9 @@ func _ready():
 	slot_4_texture.texture = ItemDic.norm_items[str(index4)]["thumbnail"]
 	slot_5_texture.texture = ItemDic.norm_items[str(index5)]["thumbnail"]
 	slot_6_texture.texture = ItemDic.norm_items[str(index6)]["thumbnail"]
-
+	
+	birdmark_check()
+	
 #	slot_4_texture.texture = ItemDic.norm_items[str(slot4index)]["thumbnail"]
 #	slot_5_texture.texture = ItemDic.norm_items[str(slot5index)]["thumbnail"]
 #	slot_6_texture.texture = ItemDic.norm_items[str(slot6index)]["thumbnail"]
@@ -2741,7 +2743,8 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 			slot_5_texture.texture = ItemDic.norm_items[str(index5)]["thumbnail"]
 			slot_6_texture.texture = ItemDic.norm_items[str(index6)]["thumbnail"]
 
-
+			birdmark_check()
+		
 			slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
 			slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
 			slot_3_price.text = "[center]" + str(ItemDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
@@ -3804,6 +3807,8 @@ func _on_confirm_button_pressed():
 		#await get_tree().create_timer(0.2).timeout 
 		
 		shop_slots.visible = false
+		
+		birdmark_reward()
 		
 		_on_enter_shop_button_pressed()
 		
@@ -5524,3 +5529,73 @@ func _on_confirm_passive_button_2_pressed():
 	pass # Replace with function body.
 
 
+
+@onready var slot_1_birdmark = $Shop/ShopSlots/Slot1/Slot1Birdmark
+@onready var slot_2_birdmark = $Shop/ShopSlots/Slot2/Slot2Birdmark
+@onready var slot_3_birdmark = $Shop/ShopSlots/Slot3/Slot3Birdmark
+@onready var slot_4_birdmark = $Shop/ShopSlots/Slot4/Slot4Birdmark
+@onready var slot_5_birdmark = $Shop/ShopSlots/Slot5/Slot5Birdmark
+@onready var slot_6_birdmark = $Shop/ShopSlots/Slot6/Slot6Birdmark
+
+
+var posi_birdcard = 0
+var nega_birdcard = 0
+
+
+func birdmark_check():
+	if mainscreen.portrait_id == 4:
+		
+		if mainscreen.on_load == false:
+			posi_birdcard = randi_range(0,3)
+			nega_birdcard = randi_range(0,3)
+		
+		slot_1_birdmark.visible= false
+		slot_2_birdmark.visible= false
+		slot_3_birdmark.visible= false
+		slot_4_birdmark.visible= false
+		slot_5_birdmark.visible= false
+		slot_6_birdmark.visible= false
+		
+		if posi_birdcard == 1:
+			slot_4_birdmark.visible = true
+		if posi_birdcard == 2:
+			slot_5_birdmark.visible = true
+		if posi_birdcard == 3:
+			slot_6_birdmark.visible = true
+		
+		if nega_birdcard == 1:
+			slot_1_birdmark.visible = true
+		if nega_birdcard == 2:
+			slot_2_birdmark.visible = true
+		if nega_birdcard == 3:
+			slot_3_birdmark.visible = true
+		
+		
+		
+		
+
+func birdmark_reward():
+	if slot_1_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 1:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_2_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 2:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_3_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 3:
+			mainscreen.marked_card_sel.emit()
+			
+	
+	if slot_4_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 1:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_5_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 2:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_6_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 3:
+			mainscreen.marked_card_sel.emit()

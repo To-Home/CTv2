@@ -36,6 +36,13 @@ var char_info : Dictionary = {
 		},	
 	
 	"6" : {
+		"name" : "FALLING KNIFE",
+		"ui_img" : load("res://Graphics/Portraits/falling_knife_ui.gif"),
+		"text_color" : Color.html("ff9a9a"),
+		},	
+		
+		
+	"7" : {
 		"name" : "LOCKED",
 		"ui_img" : load("res://Graphics/Portraits/locked.gif"),
 		"text_color" : Color.html("2bfd7d"),
@@ -107,7 +114,7 @@ var all_difficulties = {
 var current_char = 1
 
 #ID of LOCKED char
-var locked_char = 4
+var locked_char = 7
 
 #char names
 
@@ -120,7 +127,7 @@ var prof_names : Dictionary ={
 		
 	2 : {
 			"name": tr("THE HAND"),
-			"lock_desc": tr("REACH WEEK 4 TO UNLOCK"),
+			"lock_desc": tr("PLAY ONE GAME TO UNLOCK"),
 			"starting_pool": [0,1,2]
 		},
 		
@@ -143,6 +150,12 @@ var prof_names : Dictionary ={
 		},
 		
 	6 : {
+			"name": tr("FALLING KNIFE"),
+			"lock_desc": tr("TO BE UNLOCKED..."),
+			"starting_pool": [0,1,12]
+		},
+		
+	7 : {
 			"name": tr("TBA"),
 			"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
 		},
@@ -876,6 +889,117 @@ var deck_5 : Dictionary = {
 	}
 
 var passives_5 = {	
+	"0": {
+		"id" : 20006,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"1": {
+		"id" : 20007,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+}
+
+
+
+
+
+
+#FALLING KNIFE
+
+
+var deck_6 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1153,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+
+	}
+
+var passives_6 = {	
 	"0": {
 		"id" : 20006,
 		"stack" : 0,

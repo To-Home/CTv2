@@ -51,7 +51,7 @@ var fin_score: float = 0
 
 
 
-var cur_version = "TEST 2.1"
+var cur_version = "DEMO 0.4"
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
@@ -64,11 +64,15 @@ func _ready():
 		
 	if OS.has_feature("DEMO") == true:
 		
-		end_alt_data = 2
-		victory_day = 20
+		end_alt_data = 1.5
+		victory_day = 15
 		debug = false
-		
+		continue_button.disabled = true
+		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9",]
 	
+	
+	if OS.has_feature("debug") == true:
+		debug = true
 	
 #	end_alt_data = 0.5
 #	victory_day = 5
@@ -92,6 +96,8 @@ func _ready():
 	vic_text.visible_ratio = 0
 	
 	set_achievement("ACH_STARTGAME")
+	ach_unlocked(2)
+	
 	Steam.uploadLeaderboardScore(fin_score)
 	Input.set_custom_mouse_cursor(temp_cursor)
 #	if myseed != null:
@@ -153,7 +159,7 @@ func _ready():
 		portrait_id = 1
 		
 	chart_char_name_label.text = "[center]" + str(SaveNum.prof_names[temem]["name"])
-	version_label.text = "[center]" + cur_version
+	version_label.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])#cur_version
 	
 	hand_modify_cost = base_hand_modify_cost
 	
@@ -488,6 +494,8 @@ var archive_id : int
 
 func _on_tree_exiting():
 	
+	ach_unlocked(2)
+	
 	print("??? ON TREE EXITING MAINSCREEN")
 #	color_rect.visible = true
 #	await get_tree().create_timer(1).finished
@@ -671,15 +679,18 @@ func _input(event):
 		
 		if event.is_action_pressed("ui_up"):
 			#week_due_debt += 10000
-			tokens *= 100
+			
+			Steam.clearAchievement("ACH_STARTGAME")
+			Steam.storeStats()
+			
+			tokens += 100
 		
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance += 100
+			balance *= 10000000000000
 		
 		if event.is_action_pressed("ui_right"):
-			today_rework_day += 5
-			today_rework_week += 1
+			max_pill += 1
 			#balance /= 2
 			#max_pill -= 2
 #			tutorial_enabled = false
@@ -708,7 +719,7 @@ func _input(event):
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
-			max_pill += 1
+			
 			if cursed_shop_chance != 100:
 				cursed_shop_chance = 100
 			else:
@@ -1561,7 +1572,7 @@ func count_total_value(target_numb):
 			total_value_text.text = "[right][color=red]$" + str(format_number_big_with_k(target_numb))
 	
 
-var phase_start_value =5000
+var phase_start_value : float =5000
 var prev_total_value = 5000
 var total_value_percent = 0
 
@@ -2494,7 +2505,7 @@ var today_rework_week = 1:
 	set(value):
 		today_rework_week = value
 		
-		if today_rework_week >= 4:
+		if today_rework_week >= 4 and OS.has_feature("DEMO") == true:
 			ach_unlocked(2)
 		
 		month_text.text = tr("WEEK ") + str(today_rework_week)
@@ -2522,7 +2533,7 @@ func kill_stock(current_stock : stock):
 	
 	var current_stock_numb = all_stocks.find(current_stock)
 	
-	var message = str(current_stock.full_name) + tr(" HAS BEEN DELISTED. \n ALL STOCKS HELD FOR ") + str(current_stock.full_name) + " HAS BEEN AUTOMATICALLY SOLD AT MARKET PRICE. \n$" + str(current_stock.equity) + " HAS BEEN ADDED TO YOUR BALANCE."
+	var message = str(current_stock.full_name)# + tr(" HAS BEEN DELISTED. \n ALL STOCKS HELD FOR ") + str(current_stock.full_name) + " HAS BEEN AUTOMATICALLY SOLD AT MARKET PRICE. \n$" + str(current_stock.equity) + " HAS BEEN ADDED TO YOUR BALANCE."
 	#show_message("NEW NOTIFICATION" , message, "TRADEBOT")
 	current_stock.delist_warning = true
 	
@@ -4194,23 +4205,23 @@ func victory(vic_cond : String):
 	vic_text.text += tr("\nYOU'VE BEATEN THE DEMO.")
 	vic_text.text += tr("\nGAME WILL LAST CONTINUE FOR LONGER WEEKS ON THE FULL VERSION.")
 	
+	if OS.has_feature("DEMO") == false:
+		ach_unlocked(1001)
+		ach_unlocked(3)
+		ach_unlocked(4)
+		ach_unlocked(5)
+	
+		if SaveNum.difficulty == 1:
+			ach_unlocked(1002)
 		
-	ach_unlocked(1001)
-	ach_unlocked(3)
-	ach_unlocked(4)
-	ach_unlocked(5)
-	
-	if SaveNum.difficulty == 1:
-		ach_unlocked(1002)
-	
-	elif SaveNum.difficulty == 2:
-		ach_unlocked(1003)
-	
-	elif SaveNum.difficulty == 3:
-		ach_unlocked(1004)
-	
-	elif SaveNum.difficulty == 4:
-		ach_unlocked(1005)
+		elif SaveNum.difficulty == 2:
+			ach_unlocked(1003)
+		
+		elif SaveNum.difficulty == 3:
+			ach_unlocked(1004)
+		
+		elif SaveNum.difficulty == 4:
+			ach_unlocked(1005)
 		
 		
 #
@@ -4569,6 +4580,9 @@ func victory(vic_cond : String):
 var on_replay = false
 
 func _on_replay_button_pressed():
+	
+	ach_unlocked(2)
+	
 	ap.stop()
 	ap.play("RESET")
 	on_replay = true
@@ -4616,6 +4630,8 @@ func _on_replay_button_pressed():
 	#get_tree().change_scene_to_file("res://scene_reloader.tscn")
 
 func _on_mainmenu_button_pressed():
+	ach_unlocked(2)
+	
 	can_save = false
 	AudioServer.playback_speed_scale = 1
 	#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")
@@ -4632,6 +4648,8 @@ var is_endless = false:
 @onready var end_visibility = $EndVisibility
 
 func _on_continue_button_pressed():
+	game_data_copy.visible = false
+	
 	is_endless = true
 	end_visibility.visible = false
 	surrender_button.visible = true
@@ -5516,6 +5534,7 @@ func _on_job_button_pressed():
 		upgrade_shine_3.visible = true
 	
 func _on_home_button_pressed():
+	#ach_unlocked(2)
 #	setup_asset_window_1("home")
 #	asset_window_1.visible = true
 #	button_coverer.visible = true
@@ -13990,8 +14009,8 @@ func format_text(target: String):
 	# CARD TYPES
 	target = target.replace("UNCOMMON", tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
 	target = target.replace("RARE", tr("[color=goldenrod][b]RARE[/b][/color]"))
-	target = target.replace("UNIQUE", tr("[color=aqua][b]UNIQUE[/b][/color]"))
-	target = target.replace("CURSED\n\n", tr("[color=Mediumorchid][b]CURSED\n\n[/b][/color]"))
+	target = target.replace(tr("UNIQUE"), tr("[color=aqua][b]UNIQUE[/b][/color]"))
+	target = target.replace(tr("CURSED\n\n"), tr("[color=Mediumorchid][b]CURSED\n\n[/b][/color]"))
 
 	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
 	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
@@ -14232,6 +14251,8 @@ signal combo_triggered
 #EMITTED ON SHOP INTERACTION
 signal perk_selected
 signal buy_perk_button_pressed
+signal marked_card_sel
+
 
 func _on_drawn_command():
 	pass
@@ -14329,7 +14350,7 @@ var alt_start_1_current_step : float = 0:
 	set(value):
 		alt_start_1_current_step = value
 		
-		tutorial.trigger_alt_start_1()
+		#tutorial.trigger_alt_start_1()
 
 var alt_start_current_step : float = 0:
 	set(value):
@@ -14511,7 +14532,8 @@ func set_achievement(ach):
 	else:
 		Steam.setAchievement(ach)
 		print(ach, " ACHIEVEMENT UNLOCKED")
-
+		
+		Steam.storeStats()
 
 
 
@@ -15111,5 +15133,26 @@ func _on_copy_run_data_button_pressed():
 	copy_run_data_button.text = "RUN DATA COPIED TO CLIPBOARD!"
 	
 func show_infoshare():
-#	if OS.has_feature("PLAYTEST"):
-	game_data_copy.visible = true
+	if OS.has_feature("PLAYTEST"):
+		game_data_copy.visible = true
+
+
+@onready var interest_tooltip = $TradeScreen/Calendar/TokenControl/InterestTooltip
+
+func _on_interest_tooltip_mouse_entered():
+	var x = load("res://UIScripts/basic_tooltip.tscn")
+	var xx : basic_tooltip = x.instantiate()
+	xx.mainscreen = self
+	interest_tooltip.add_child(xx)
+	var needs = tr("[b]MAX INTEREST: ") + str(max_token_interest) + "\n[/b]"
+	var needs2 = tr("[b]EXPECTED INTEREST: ") + str(floorf(tokens/5)) + "\n\n[/b]"
+	var desc = tr("AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD.")
+	var pos = Vector2(interest_tooltip.global_position.x + (interest_tooltip.size.x/2), interest_tooltip.global_position.y)
+	xx.setup_tooltip_top_left(needs + needs2 + desc, pos)
+
+
+
+func _on_interest_tooltip_mouse_exited():
+	if interest_tooltip.get_child_count() > 0:
+		for x in interest_tooltip.get_child_count():
+			interest_tooltip.get_child(x).queue_free()

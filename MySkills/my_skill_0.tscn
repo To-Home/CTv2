@@ -1,14 +1,13 @@
-[gd_scene load_steps=49 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=48 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
-[ext_resource type="Material" uid="uid://b55p5358kwqh7" path="res://color_replace_shader.tres" id="3_1cbll"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
 [ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
-[ext_resource type="Theme" uid="uid://7t55tdrsufp5" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://nwlc5jyxd0ct" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
@@ -871,7 +870,6 @@ script = ExtResource("2_ks1l8")
 metadata/_edit_horizontal_guides_ = []
 
 [node name="SkillThumbnail" type="TextureRect" parent="."]
-material = ExtResource("3_1cbll")
 layout_mode = 0
 offset_left = 6.0
 offset_top = 6.0

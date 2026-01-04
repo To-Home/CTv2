@@ -4,22 +4,24 @@ class_name passivedic
 
 var main_dummy = load("res://MainScreen.tscn")
 #var norm_pool : Array = ["2035","2036","2037","2040","2045","2047","2048","2049","2051"]
-var norm_pool : Array = ["2005","2012","2014","2023","2029","2030","2031","2035","2036","2037","2040","2045","2047","2048","2049","2051","2054","2055"]
+var norm_pool : Array = ["2005","2012","2014","2023","2029","2030","2031","2051"]#"2035","2036","2037","2040","2045","2048","2049","2054","2055"]
 #var rare_pool : Array = ["2034","2038","2046"]
-var rare_pool : Array = ["2001","2011","2006", "2007", "2008","2015","2018","2025","2027", "2028","2026","2034","2038","2046","2056"]
+var rare_pool : Array = ["2001","2011","2006", "2007", "2008","2015","2018","2025","2027", "2028","2026","2056"]#"2034","2038","2046","2047"]
 #var legendary_pool : Array = ["2050","2052","2053"]
-var legendary_pool : Array = ["2002","2009","2019","2032","2052","2053","2057"]
-var cursed_pool: Array = ["2020","2501","2502","2505","2506","2508","2510","2511","2512","2513"]
+var legendary_pool : Array = ["2002","2009","2019","2032","2052",]#"2053","2057"]
+var cursed_pool: Array = ["2020","2501","2502","2508","2511","2510"]#,"2505","2506","2512","2513"]
 
 #var event_pool : Array = ["10004"]
-var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
+var event_pool : Array = ["10001", "10003","10004","10006","10008"]
+#var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
 #var all_event_pool : Array = ["10001", "10008"]
 #var all_event_pool : Array = ["10004"]
-var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
+var all_event_pool : Array = ["10001", "10003","10004","10006","10008"]
+#var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
 
 var norm_items : Dictionary = {
 	"0" : {
-		"name" : tr("PAWN"),
+		"name" : ("PAWN"),
 		"thumbnail" : load("res://Graphics/UI/advisors/pawn.png"),
 		"desc" : "*1.5 LEVERAGE ON SELL",
 		"price" : 3,
@@ -28,7 +30,7 @@ var norm_items : Dictionary = {
 		"char_skill" : false
 	},
 	"1" : {
-		"name" : tr("SHAREHOLDER"),
+		"name" : ("SHAREHOLDER"),
 		"thumbnail" : load("res://Graphics/UI/advisors/shareholder.png"),
 		"desc" : "+4 SHARES ON SELL",
 		"price" : 3,
@@ -330,7 +332,7 @@ var norm_items : Dictionary = {
 		"char_skill" : false
 	},
 	"1005" : {
-		"name" : tr("SQUIRE"),
+		"name" : ("SQUIRE"),
 		"thumbnail" : load("res://Graphics/UI/advisors/squire.png"),
 		"desc" : "+1 SHARES EVERY TIME AN ITEM HAS BEEN TRIGGERED",
 		"price" : 7,
@@ -1929,7 +1931,7 @@ func reserve_passive_100(mainscreen: main = null, mybutton = null):
 
 func passive_item_100(mainscreen: main = null, mybutton = null):
 	mainscreen.share_stack += 1
-	mainscreen.format_new_log(tr("TRIGGERED '+5%'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED '+5%'!"))
 	
 	#DOES NOT GEN NEW DAY
 	mainscreen.play_next_skill_is_no_new_day = true
@@ -1961,7 +1963,7 @@ func passive_item_101(mainscreen: main = null, mybutton = null):
 	#mainscreen.queued_tick += 1
 	
 	mainscreen.new_day()
-	mainscreen.format_new_log("TRIGGERED '10 for 1'!")
+	#mainscreen.format_new_log("TRIGGERED '10 for 1'!")
 	
 	
 	mybutton.queued_trigger = false
@@ -2018,7 +2020,7 @@ func passive_item_103(mainscreen: main = null, mybutton = null):
 	mainscreen.current_queue_skill.remaining_repeat_count += 1
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	mybutton.queued_trigger = false
-	mainscreen.format_new_log("TRIGGERED 'BUBBLE'!")
+	#mainscreen.format_new_log("TRIGGERED 'BUBBLE'!")
 	
 func setup_desc_103(mainscreen: main = null, mybutton = null) -> String:
 	var desc = "IF TRIGGERED CARD EFFECT WAS BIGGER THAN +/-20%, RETRIGGER IT."
@@ -2048,7 +2050,7 @@ func passive_item_104(mainscreen: main = null, mybutton = null):
 	mainscreen.card_modif_mult *= mybutton.stack
 	
 	mybutton.queued_trigger = false
-	mainscreen.format_new_log("TRIGGERED 'GOLDEN AGE'!")
+	#mainscreen.format_new_log("TRIGGERED 'GOLDEN AGE'!")
 	
 func setup_desc_104(mainscreen: main = null, mybutton = null) -> String:
 	var desc = "ALL CARD EFFECT X10.0.\nTHIS BONUS DECAYS BY 0.1 EVERY TIME A CARD HAS BEEN TRIGGERED."
@@ -2101,7 +2103,7 @@ func passive_item_105(mainscreen: main = null, mybutton = null):
 
 	
 	mybutton.queued_trigger = false
-	mainscreen.format_new_log("TRIGGERED 'CHART PATTERNS'!")
+	#mainscreen.format_new_log("TRIGGERED 'CHART PATTERNS'!")
 	
 func setup_desc_105(mainscreen: main = null, mybutton = null) -> String:
 	var desc = "IF FIVE IN A ROW HAS BEEN PLAYED, COPY THE FIRST CARD INTO THE DECK"
@@ -2129,7 +2131,7 @@ func passive_item_106(mainscreen: main = null, mybutton = null):
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	mybutton.queued_trigger = false
 	
-	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
+	#mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
 	
 func setup_desc_106(mainscreen: main = null, mybutton = null) -> String:
 	var desc = "IF ONLY ONE CARD IS PLAYED ON THE LAST SELL, RETRIGGER +3"
@@ -2446,7 +2448,7 @@ func passive_item_2001(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'RECYCLER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'RECYCLER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2531,7 +2533,7 @@ func passive_item_2003(mainscreen: main = null, mybutton = null):
 	#mainscreen.queued_tick += 1
 	
 	mainscreen.new_day()
-	mainscreen.format_new_log(tr("TRIGGERED 'REBOUND'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'REBOUND'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2567,7 +2569,7 @@ func passive_item_2004(mainscreen: main = null, mybutton = null):
 	else:
 		mainscreen.asset_modifier += mainscreen.share_stack * 0.05
 		
-	mainscreen.format_new_log(tr("TRIGGERED 'ON THE ROLL'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ON THE ROLL'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2603,7 +2605,7 @@ func reserve_passive_2005(mainscreen: main = null, mybutton = null):
 func passive_item_2005(mainscreen: main = null, mybutton = null):
 	
 	mainscreen.tokens += 1
-	mainscreen.format_new_log(tr("TRIGGERED 'CROWLIKE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'CROWLIKE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2649,7 +2651,7 @@ func passive_item_2006(mainscreen: main = null, mybutton = null):
 		target.remove_queued = true
 		mainscreen.removed_card.emit()
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'POACHER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'POACHER'!"))
 	mybutton.queued_trigger = false
 	
 	
@@ -2694,7 +2696,7 @@ func passive_item_2007(mainscreen: main = null, mybutton = null):
 	mainscreen.newday_animation.play("NewPhase")
 	
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'FOMO'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'FOMO'!"))
 	mybutton.queued_trigger = false
 	
 	
@@ -2725,7 +2727,7 @@ func reserve_passive_2008(mainscreen: main = null, mybutton = null):
 
 func passive_item_2008(mainscreen: main = null, mybutton = null):
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'RISK TAKER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'RISK TAKER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2785,7 +2787,7 @@ func passive_item_2009(mainscreen: main = null, mybutton = null):
 		mainscreen.add_new_passive_button(target, true)
 			
 
-	mainscreen.format_new_log(tr("TRIGGERED 'ONE TRICK PONY'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ONE TRICK PONY'!"))
 	mybutton.queued_trigger = false
 	
 	
@@ -2841,7 +2843,7 @@ func passive_item_2010(mainscreen: main = null, mybutton = null):
 			mybutton.perk_count -= 1
 		else:
 			mybutton.to_be_deleted = true
-		mainscreen.format_new_log(tr("TRIGGERED 'CONTRARIAN'!"))
+		#mainscreen.format_new_log(tr("TRIGGERED 'CONTRARIAN'!"))
 		
 		
 	mybutton.queued_trigger = false
@@ -2887,7 +2889,7 @@ func reserve_passive_2011(mainscreen: main = null, mybutton = null):
 
 func passive_item_2011(mainscreen: main = null, mybutton = null):
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'EFFICIENT'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'EFFICIENT'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -2952,7 +2954,7 @@ func passive_item_2012(mainscreen: main = null, mybutton = null):
 	
 		
 		
-	mainscreen.format_new_log(tr("TRIGGERED 'STRATEGIST'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'STRATEGIST'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3041,7 +3043,7 @@ func passive_item_2014(mainscreen: main = null, mybutton = null):
 
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'ANTIWORK'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ANTIWORK'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3088,7 +3090,7 @@ func passive_item_2015(mainscreen: main = null, mybutton = null):
 	mainscreen.add_new_pill(8)
 	
 	mainscreen.cash_perk_sfx.play()
-	mainscreen.format_new_log(tr("TRIGGERED 'SOCIAL BUTTERFLY'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'SOCIAL BUTTERFLY'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3149,7 +3151,7 @@ func passive_item_2016(mainscreen: main = null, mybutton = null):
 	else:
 		mainscreen.asset_modifier += (mainscreen.share_stack * 1)
 		
-	mainscreen.format_new_log(tr("TRIGGERED 'TOGETHER STRONG'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'TOGETHER STRONG'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -3192,7 +3194,7 @@ func passive_item_2017(mainscreen: main = null, mybutton = null):
 		
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'BOTTOM FISHER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'BOTTOM FISHER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3247,7 +3249,7 @@ func passive_item_2018(mainscreen: main = null, mybutton = null):
 		
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'FEEDER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'FEEDER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3308,7 +3310,7 @@ func passive_item_2019(mainscreen: main = null, mybutton = null):
 		
 		n += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'GORILLA MARKETING'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'GORILLA MARKETING'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -3370,7 +3372,7 @@ func passive_item_2020(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.tokens -= 10
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PAY TO WORK'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PAY TO WORK'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -3414,7 +3416,7 @@ func passive_item_2021(mainscreen: main = null, mybutton = null):
 	if mainscreen.current_price < 0.001:
 		mybutton.to_be_deleted = true
 		
-	mainscreen.format_new_log(tr("TRIGGERED 'OPTIONEER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'OPTIONEER'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -3465,7 +3467,7 @@ func passive_item_2022(mainscreen: main = null, mybutton = null):
 			target.remove_queued = true
 			mainscreen.removed_card.emit()
 		
-	mainscreen.format_new_log(tr("TRIGGERED 'SCHEMER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'SCHEMER'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -3547,7 +3549,7 @@ func passive_item_2024(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'DEALER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'DEALER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3641,7 +3643,7 @@ func passive_item_2026(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PHARMACIST'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PHARMACIST'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3734,7 +3736,7 @@ func passive_item_2027(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'OVERDOSE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'OVERDOSE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3813,7 +3815,7 @@ func passive_item_2028(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'BIGGER BRAIN'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'BIGGER BRAIN'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3852,7 +3854,7 @@ func passive_item_2029(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.queued_tick += 1
 	mainscreen.tokens += 3
-	mainscreen.format_new_log(tr("TRIGGERED 'CONSISTENT'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'CONSISTENT'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3897,7 +3899,7 @@ func passive_item_2030(mainscreen: main = null, mybutton = null):
 	#mainscreen.queued_tick += 1
 	
 	mainscreen.new_day()
-	mainscreen.format_new_log(tr("TRIGGERED 'NOT MY BUSINESS'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'NOT MY BUSINESS'!"))
 
 	mybutton.queued_trigger = false
 	
@@ -3939,7 +3941,7 @@ func passive_item_2031(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'ACCELERATE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ACCELERATE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -3998,7 +4000,7 @@ func passive_item_2032(mainscreen: main = null, mybutton = null):
 	}
 	
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'COPYCAT'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'COPYCAT'!"))
 	
 		
 	mybutton.queued_trigger = false
@@ -4068,7 +4070,7 @@ func passive_item_2033(mainscreen: main = null, mybutton = null):
 	
 	mybutton.stack += 3
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'CORRUPTED'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'CORRUPTED'!"))
 	
 	
 	mybutton.queued_trigger = false
@@ -4156,7 +4158,7 @@ func passive_item_2034(mainscreen: main = null, mybutton = null):
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'HOSTILE TAKEOVER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'HOSTILE TAKEOVER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4197,7 +4199,7 @@ func passive_item_2035(mainscreen: main = null, mybutton = null):
 				mybutton.queued_visual_trigger += 1
 				
 				
-	mainscreen.format_new_log(tr("TRIGGERED 'REVOLUTIONARY'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'REVOLUTIONARY'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4250,7 +4252,7 @@ func passive_item_2036(mainscreen: main = null, mybutton = null):
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'ONE TOOL'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ONE TOOL'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4301,7 +4303,7 @@ func passive_item_2037(mainscreen: main = null, mybutton = null):
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'CONSUMERIST'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'CONSUMERIST'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4357,7 +4359,7 @@ func passive_item_2038(mainscreen: main = null, mybutton = null):
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'AUTOMATIVE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'AUTOMATIVE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4397,7 +4399,7 @@ func passive_item_2040(mainscreen: main = null, mybutton = null):
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'DATA MINER'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'DATA MINER'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4441,7 +4443,7 @@ func passive_item_2045(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PERSISTENT'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PERSISTENT'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4460,9 +4462,8 @@ func can_be_spawned_2046(mainscreen: main = null) -> bool:
 
 	
 func signal_passive_2046(mainscreen: main = null, mybutton = null):
-	if mainscreen.on_load:
-		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-			mainscreen.add_new_pill(0)
+	if mainscreen.on_load == false:
+		mainscreen.add_new_pill(0)
 	
 func disconnect_passive_2046(mainscreen: main = null, mybutton = null):
 	pass
@@ -4484,7 +4485,7 @@ func passive_item_2046(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -4532,14 +4533,14 @@ func passive_item_2047(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
 	
 	mybutton.queued_trigger = false
 	
 	
 func setup_desc_2047(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("PERK PRICE -3 TOKENS.\n\n(PERK PRICE CANNOT GO BELOW 0)")
+	var desc = tr("UNCOMMON\n\nPERK PRICE -3 TOKENS.\n\n(PERK PRICE CANNOT GO BELOW 0)")
 	
 	return desc
 
@@ -5274,7 +5275,7 @@ func passive_item_2503(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.queued_tick += 1
 	mainscreen.tokens += 30
-	mainscreen.format_new_log(tr("TRIGGERED 'CONSISTENT+'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'CONSISTENT+'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5319,7 +5320,7 @@ func passive_item_2504(mainscreen: main = null, mybutton = null):
 
 	#mainscreen.queued_tick += 1
 
-	mainscreen.format_new_log(tr("TRIGGERED 'ANTIWORK+'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ANTIWORK+'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5361,7 +5362,7 @@ func passive_item_2505(mainscreen: main = null, mybutton = null):
 #	else:
 #		mainscreen.asset_modifier += mainscreen.share_stack * 0.02
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PHARMACIST+'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PHARMACIST+'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5430,7 +5431,7 @@ func passive_item_2506(mainscreen: main = null, mybutton = null):
 		}
 		
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'BIGGER BRAIN'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'BIGGER BRAIN'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5575,7 +5576,7 @@ func passive_item_2510(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'PASSIVE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5654,7 +5655,7 @@ func passive_item_2511(mainscreen: main = null, mybutton = null):
 #
 
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'ANNIHILATE'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ANNIHILATE'!"))
 	
 	mybutton.queued_trigger = false
 	
@@ -5747,7 +5748,7 @@ func passive_item_2513(mainscreen: main = null, mybutton = null):
 	
 	mybutton.stack -= 5
 	
-	mainscreen.format_new_log(tr("TRIGGERED 'ACCELERATE+'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'ACCELERATE+'!"))
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -5853,7 +5854,7 @@ func passive_item_10002(mainscreen: main = null, mybutton = null):
 		else:
 			mainscreen.tokens = 0
 			
-		mainscreen.format_new_log(tr("TRIGGERED 'UNUSUAL ACTIVITY'!"))
+		#mainscreen.format_new_log(tr("TRIGGERED 'UNUSUAL ACTIVITY'!"))
 		mybutton.applied_nodes += [mainscreen.current_queue_skill]
 
 
@@ -7141,10 +7142,10 @@ func setup_desc_20007(mainscreen: main = null, mybutton = null) -> String:
 
 
 func signal_passive_20008(mainscreen: main = null, mybutton = null):
-	mainscreen.max_token_interest = 20
+	mainscreen.connect("marked_card_sel" , mybutton.trigger_passive)
 	
 func disconnect_passive_20008(mainscreen: main = null, mybutton = null):
-	mainscreen.max_token_interest = 20
+	mainscreen.connect("marked_card_sel" , mybutton.trigger_passive)
 	
 func reserve_passive_20008(mainscreen: main = null, mybutton = null):
 	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
@@ -7153,15 +7154,20 @@ func reserve_passive_20008(mainscreen: main = null, mybutton = null):
 	
 
 func passive_item_20008(mainscreen: main = null, mybutton = null):
-	pass
+	
+	mybutton.stack += 1
+	
+	if snappedi(mybutton.stack,1)%4 == 0:
+		mainscreen.max_token_interest += 1
+	
+	mybutton.animation_player.play("bounce")
 	
 	
 func setup_desc_20008(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nMAX INTEREST SET TO 20.")
+	var desc = tr("UNIQUE\n\nMARKED CARDS MAY APPEAR IN CARD SELECTION.\nFOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n\n(" + str(mybutton.stack) + " MARKED CARDS SELECTED SO FAR.)")
 	
-
-
+	
 	return desc	
 	
 	
@@ -7186,7 +7192,7 @@ func passive_item_20100(mainscreen: main = null, mybutton = null):
 	
 	#mainscreen.queued_tick += 1
 	mainscreen.tokens += 3
-	mainscreen.format_new_log(tr("TRIGGERED 'INSIDER TRADING'!"))
+	#mainscreen.format_new_log(tr("TRIGGERED 'INSIDER TRADING'!"))
 	
 	mybutton.queued_trigger = false
 	

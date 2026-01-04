@@ -494,11 +494,13 @@ func active_pill_7(mainscreen:main, mybutton = null):
 	for x in mainscreen.pill_hbox.get_child_count():
 		var target = mainscreen.pill_hbox.get_child(n)
 		if target.myindex == null:
-			var vv = PillsDic.norm_item_pool.pick_random()
+			var pool = ["1","2","3","4","5","6","8","9","10",]
 			
-			if vv == "7" or vv == "3":
+			var vv = pool.pick_random()
+			
+			if vv == "3":
 				if randi_range(1,3) == 1:
-					vv = PillsDic.norm_item_pool.pick_random()
+					vv = pool.pick_random()
 				
 			mainscreen.add_new_pill(int(vv))
 			
@@ -523,7 +525,7 @@ func can_use_7(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_7(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS.")
+	var desc = tr("FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS.\n\n(CANNOT CREATE ANOTHER COCKTAIL)")
 	
 	return desc
 

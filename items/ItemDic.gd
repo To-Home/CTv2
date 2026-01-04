@@ -903,7 +903,7 @@ var norm_items : Dictionary = {
 	
 	
 	"1001" : {
-		"name" : tr("EARLY BIRD"),
+		"name" : ("EARLY BIRD"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/earlybird2.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -921,7 +921,7 @@ var norm_items : Dictionary = {
 	},		
 	
 	"1002" : {
-		"name" : tr("DOVE"),
+		"name" : ("DOVE"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/dove2.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -939,7 +939,7 @@ var norm_items : Dictionary = {
 	},		
 	
 	"1003" : {
-		"name" : tr("THE EXPERT"),
+		"name" : ("THE EXPERT"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/retail_investor.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -957,7 +957,7 @@ var norm_items : Dictionary = {
 	},		
 	
 	"1004" : {
-		"name" : tr("DEMAND SHOCK"),
+		"name" : ("DEMAND SHOCK"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/dshock.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1046,7 +1046,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1009" : {
-		"name" : tr("COWBOY"),
+		"name" : ("COWBOY"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/cowboy.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1117,7 +1117,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1013" : {
-		"name" : tr("Q/E"),
+		"name" : ("Q/E"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/qe.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1135,7 +1135,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1014" : {
-		"name" : tr("BIRDMAN"),
+		"name" : ("BIRDMAN"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/birdman.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1171,7 +1171,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1016" : {
-		"name" : tr("THE MINOTAUR"),
+		"name" : ("THE MINOTAUR"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/minotaur.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1189,7 +1189,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1017" : {
-		"name" : tr("PHISHING"),
+		"name" : ("PHISHING"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/phishing.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1208,7 +1208,7 @@ var norm_items : Dictionary = {
 	
 	
 	"1018" : {
-		"name" : tr("GHOST TRADES"),
+		"name" : ("GHOST TRADES"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/ghost.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1226,7 +1226,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"1019" : {
-		"name" : tr("PANIC BUY"),
+		"name" : ("PANIC BUY"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/panicbuy.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1876,7 +1876,7 @@ var norm_items : Dictionary = {
 	
 	
 	"2001" : {
-		"name" : tr("SLEEPING OWL"),
+		"name" : ("SLEEPING OWL"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/sleeping_owl2.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1894,7 +1894,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2002" : {
-		"name" : tr("HAWK"),
+		"name" : ("HAWK"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/hawk.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1911,7 +1911,7 @@ var norm_items : Dictionary = {
 		"start_stack": 0
 	},	
 	"2003" : {
-		"name" : tr("BULLTRAP"),
+		"name" : ("BULLTRAP"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bulltrap.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1928,7 +1928,7 @@ var norm_items : Dictionary = {
 		"start_stack": 0
 	},	
 	"2004" : {
-		"name" : tr("SUPPLY SHOCK"),
+		"name" : ("SUPPLY SHOCK"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/sshock.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1946,7 +1946,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2005" : {
-		"name" : tr("CUB"),
+		"name" : ("CUB"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/cub.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1964,7 +1964,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2006" : {
-		"name" : tr("BAGHOLDER"),
+		"name" : ("BAGHOLDER"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/bagholder.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -1982,7 +1982,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2007" : {
-		"name" : tr("INFLATION"),
+		"name" : ("INFLATION"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/inflation.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -2000,7 +2000,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2008" : {
-		"name" : tr("NEW NORMAL"),
+		"name" : ("NEW NORMAL"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/newnorm.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -2088,7 +2088,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2013" : {
-		"name" : tr("Q/T"),
+		"name" : ("Q/T"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/QT.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -2124,7 +2124,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2015" : {
-		"name" : tr("MOTHER BEAR"),
+		"name" : ("MOTHER BEAR"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/motherbear.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -2160,7 +2160,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2017" : {
-		"name" : tr("SPAM CALLS"),
+		"name" : ("SPAM CALLS"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/spam.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -2197,7 +2197,7 @@ var norm_items : Dictionary = {
 	},	
 	
 	"2019" : {
-		"name" : tr("PANIC SELL"),
+		"name" : ("PANIC SELL"),
 		"thumbnail" : load("res://Graphics/UI/remakeskillicons/panicsell.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
@@ -5726,7 +5726,7 @@ func active_item_1001(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1001(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc_text = tr("+10% PRICE IF QUEUED IN FIRST SLOT.\n\nOTHERWISE, DOES NOTHING.")
+	var desc_text = ("+10% PRICE IF QUEUED IN FIRST SLOT.\n\nOTHERWISE, DOES NOTHING.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 
@@ -5764,7 +5764,7 @@ func active_item_1002(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1002(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+5% PRICE")
+	var desc = ("+5% PRICE")
 	if mybutton != null:
 		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -5802,7 +5802,7 @@ func active_item_1003(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1003(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+5% PRICE")
+	var desc = ("+5% PRICE")
 	if mybutton != null:
 		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
@@ -5841,7 +5841,7 @@ func active_item_1004(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1004(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+7% PRICE.\n\nDELETED FROM DECK AFTER 3 TRIGGERS")
+	var desc = ("+7% PRICE.\n\nDELETED FROM DECK AFTER 3 TRIGGERS")
 	
 	if mybutton != null:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -5904,7 +5904,7 @@ func active_item_1005(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1005(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("+xxx% PRICE.\n\nEFFECT INCREASES BY +1% FOR EVERY BULL CARD QUEUED.")
+	var desc = ("+xxx% PRICE.\n\nEFFECT INCREASES BY +1% FOR EVERY BULL CARD QUEUED.")
 	if mybutton != null:
 		var n = 0
 		var vol : float = 0.0
@@ -5978,7 +5978,7 @@ func active_item_1006(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1006(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+0% PRICE.\n\nDELETE ALL INVESTORS IN QUEUE.\nFOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY +1%.")
+	var desc = ("UNCOMMON\n\n+0% PRICE.\n\nDELETE ALL INVESTORS IN QUEUE.\nFOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY +1%.")
 	
 	if mybutton != null:
 		var vol = ((mybutton.stack)/100 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -6072,7 +6072,7 @@ func active_item_1007(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1007(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+xxx% PRICE.\n\nIF ADJACENT TO A BIRD, DELETE IT.\nFOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%")
+	var desc = ("UNCOMMON\n\n+xxx% PRICE.\n\nIF ADJACENT TO A BIRD, DELETE IT.\nFOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%")
 	if mybutton != null:
 		var finvol : float = floori(mybutton.stack / 5) * 10
 		
@@ -6153,7 +6153,7 @@ func active_item_1008(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1008(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL.")
+	var desc = ("IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -6257,7 +6257,7 @@ func active_item_1009(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1009(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\nDOES NOT AFFECT THE PRICE.\n\nIF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)")
+	var desc = ("RARE\n\nDOES NOT AFFECT THE PRICE.\n\nIF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -6341,7 +6341,7 @@ func active_item_1010(mainscreen: main = null, mybutton = null):
 				
 		
 func setup_desc_1010(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\nREPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n80% CHANCE TO BE DELETED AFTER TRIGGERING.")
+	var desc = ("RARE\n\nREPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n80% CHANCE TO BE DELETED AFTER TRIGGERING.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -6415,7 +6415,7 @@ func active_item_1011(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1011(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+?% PRICE.\n\nTHIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +10% UPON DRAWING.")
+	var desc = ("+?% PRICE.\n\nTHIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +10% UPON DRAWING.")
 	
 	if mybutton != null:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -6462,7 +6462,7 @@ func active_item_1012(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1012(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+10% PRICE IF PRICE IS UNDER $100.\n\nDOES NOTHING OTHERWISE.")
+	var desc = ("+10% PRICE IF PRICE IS UNDER $100.\n\nDOES NOTHING OTHERWISE.")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 
@@ -6510,9 +6510,9 @@ func active_item_1013(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1013(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("+$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $10.")
+	var desc = ("+$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $10.")
 	if mybutton != null:
-		desc =  tr("+$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $10.")
+		desc =  ("+$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $10.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -6561,7 +6561,7 @@ func active_item_1014(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1014(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+3% PRICE.\n\nIF ADJACENT TO AN INVESTOR OR A BIRD, PRICE +7% INSTEAD.")
+	var desc = ("UNCOMMON\n\n+3% PRICE.\n\nIF ADJACENT TO AN INVESTOR OR A BIRD, PRICE +7% INSTEAD.")
 	
 	if mybutton != null:
 		var vol = ((0.03) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -6634,7 +6634,7 @@ func setup_desc_1015(mainscreen: main = null, mybutton = null) -> String:
 	vol = vol + temp_counter
 	
 	
-	var desc = tr("UNCOMMON\n\n+xxx% PRICE.\n\nEFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK.")
+	var desc = ("UNCOMMON\n\n+xxx% PRICE.\n\nEFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK.")
 	
 	
 		
@@ -6727,7 +6727,7 @@ func active_item_1016(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1016(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\nDOES NOT AFFECT THE PRICE.\n\nTRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS.")
+	var desc = ("UNCOMMON\n\nDOES NOT AFFECT THE PRICE.\n\nTRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -6831,7 +6831,7 @@ func active_item_1017(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1017(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+3% PRICE.\n\nGAIN +1 TRIGGER COUNT FOR EACH DISRUPTION CARD QUEUED")
+	var desc = ("UNCOMMON\n\n+3% PRICE.\n\nGAIN +1 TRIGGER COUNT FOR EACH DISRUPTION CARD QUEUED")
 	if mybutton != null:
 		var n = 0
 		var vol : float = 0.03
@@ -6886,7 +6886,7 @@ func active_item_1018(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1018(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\n+7% PRICE. THIS CARD HAS NO TYPE.")
+	var desc = ("UNCOMMON\n\n+7% PRICE. THIS CARD HAS NO TYPE.")
 	if mybutton != null:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
@@ -6925,7 +6925,7 @@ func active_item_1019(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1019(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n+20% PRICE.\n\nHAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING.")
+	var desc = ("RARE\n\n+20% PRICE.\n\nHAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		var vol = (0.2 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -6985,7 +6985,7 @@ func active_item_1020(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1020(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nIF CURRENT PRICE IS BELOW $50, +5% PRICE.\n\nEFFECT IS PERMENANTLY DOUBLED EVERYTIME THIS CARD IS TRIGGERED.")
+	var desc = ("RARE\n\nIF CURRENT PRICE IS BELOW $50, +5% PRICE.\n\nEFFECT IS PERMENANTLY DOUBLED EVERYTIME THIS CARD IS TRIGGERED.")
 	
 	if mybutton != null:
 		
@@ -7038,7 +7038,7 @@ func active_item_1021(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1021(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\nGRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n\nTHIS CARD IS DELETED AFTER 5 TRIGGERS.")
+	var desc = ("RARE\n\nGRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n\nTHIS CARD IS DELETED AFTER 5 TRIGGERS.")
 	
 	if mybutton != null:
 		desc = desc.replace("5", str(mybutton.stack))
@@ -7098,7 +7098,7 @@ func active_item_1022(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1022(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n+10% PRICE.")
+	var desc = ("RARE\n\n+10% PRICE.")
 	
 	if mybutton != null:
 		
@@ -7150,7 +7150,7 @@ func active_item_2001(mainscreen: main = null, mybutton = null):
 
 
 func setup_desc_2001(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("-10% PRICE.\n\nDOES NOTHING IF QUEUED IN FIRST SLOT.")
+	var desc = ("-10% PRICE.\n\nDOES NOTHING IF QUEUED IN FIRST SLOT.")
 	if mybutton != null:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -7187,7 +7187,7 @@ func active_item_2002(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2002(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("-5% PRICE")
+	var desc = ("-5% PRICE")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
@@ -7241,7 +7241,7 @@ func active_item_2003(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2003(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL.")
+	var desc = ("IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -7304,7 +7304,7 @@ func active_item_2004(mainscreen: main = null, mybutton = null):
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
 		
 func setup_desc_2004(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("-7% PRICE.\n\nDELETED FROM DECK AFTER 3 TRIGGER(S)")
+	var desc = ("-7% PRICE.\n\nDELETED FROM DECK AFTER 3 TRIGGER(S)")
 	if mybutton != null:
 		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
@@ -7366,7 +7366,7 @@ func active_item_2005(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2005(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("-xxx% PRICE.\n\nEFFECT MODIFIED BY -1% FOR EVERY BEAR CARD QUEUED.")
+	var desc = ("-xxx% PRICE.\n\nEFFECT MODIFIED BY -1% FOR EVERY BEAR CARD QUEUED.")
 	if mybutton != null:
 		var n = 0
 		var vol : float = -0.00
@@ -7419,7 +7419,7 @@ func active_item_2006(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2006(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nPERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER.")
+	var desc = ("UNCOMMON\n\n-5% PRICE.\n\nPERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
@@ -7476,7 +7476,7 @@ func setup_desc_2007(mainscreen: main = null, mybutton = null) -> String:
 		
 	
 	
-	var desc = tr("UNCOMMON\n\n-xxx% PRICE.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n(MAX -20%)\n\nGAIN A TOKEN ON TRIGGER.")
+	var desc = ("UNCOMMON\n\n-xxx% PRICE.\n\nEFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n(MAX -20%)\n\nGAIN A TOKEN ON TRIGGER.")
 	if mybutton != null:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -7527,7 +7527,7 @@ func active_item_2008(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2008(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-10% PRICE.\n\nEFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING.")
+	var desc = ("UNCOMMON\n\n-10% PRICE.\n\nEFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING.")
 	if mybutton != null:
 		var vol = (mybutton.stack)/100
 		
@@ -7599,7 +7599,7 @@ func active_item_2009(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2009(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\n-3% PRICE.\n\nTRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD")
+	var desc = ("RARE\n\n-3% PRICE.\n\nTRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD")
 	if mybutton != null:
 		var vol = (-0.03 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -7681,9 +7681,9 @@ func active_item_2010(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2010(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+	var desc = ("RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	if mybutton != null:
-		desc = tr("RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+		desc = ("RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -7731,7 +7731,7 @@ func active_item_2011(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2011(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("-?% PRICE.\n\nTHIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -10% UPON DRAWING.")
+	var desc = ("-?% PRICE.\n\nTHIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -10% UPON DRAWING.")
 	
 	if mybutton != null:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -7778,7 +7778,7 @@ func active_item_2012(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2012(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("-10% PRICE IF PRICE IS OVER $150.\n\nDOES NOTHING OTHERWISE.")
+	var desc = ("-10% PRICE IF PRICE IS OVER $150.\n\nDOES NOTHING OTHERWISE.")
 	if mybutton != null:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -7831,9 +7831,9 @@ func active_item_2013(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2013(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("-$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $20.")
+	var desc = ("-$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $20.")
 	if mybutton != null:
-		desc =  tr("-$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $20.")
+		desc =  ("-$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $20.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -7881,7 +7881,7 @@ func active_item_2014(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2014(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-5% PRICE.\n\nIF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD.")
+	var desc = ("UNCOMMON\n\n-5% PRICE.\n\nIF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 	
@@ -7965,7 +7965,7 @@ func active_item_2015(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2015(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-15% PRICE.\n\nDELETE ADJACENT BEAR CARDS FROM DECK.\nIF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF.")
+	var desc = ("UNCOMMON\n\n-15% PRICE.\n\nDELETE ADJACENT BEAR CARDS FROM DECK.\nIF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF.")
 	if mybutton != null:
 		var vol = (-0.15 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -8052,7 +8052,7 @@ func active_item_2016(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2016(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n-7.5% PRICE.\n\nON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BUFF TO THEIR EFFECTS.")
+	var desc = ("UNCOMMON\n\n-7.5% PRICE.\n\nON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BUFF TO THEIR EFFECTS.")
 	
 	if mybutton != null:
 		var n = 0
@@ -8113,7 +8113,7 @@ func active_item_2017(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2017(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\nIF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n\nOTHERWISE, DO NOTHING.")
+	var desc = ("UNCOMMON\n\nIF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n\nOTHERWISE, DO NOTHING.")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -8228,7 +8228,7 @@ func active_item_2019(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2019(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n-20% PRICE.\n\nHAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING.")
+	var desc = ("RARE\n\n-20% PRICE.\n\nHAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		var vol = (-0.2 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -8276,10 +8276,10 @@ func active_item_2020(mainscreen: main = null, mybutton = null):
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
 		
 func setup_desc_2020(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\n\n-10% PRICE.\n\nON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.")
+	var desc = ("RARE\n\n-10% PRICE.\n\nON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.")
 	if mybutton != null:
 		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
-		tr("RARE\n\n-10% PRICE.\n\nON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE IN xxx TRIGGERS)")
+		("RARE\n\n-10% PRICE.\n\nON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE IN xxx TRIGGERS)")
 
 		if vol < 0:
 			desc = desc.replace("-10", str(vol*100))
@@ -8358,7 +8358,7 @@ func active_item_2021(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2021(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nAFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT")
+	var desc = ("RARE\n\nAFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -8436,7 +8436,7 @@ func active_item_2022(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2022(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n-30% PRICE.\n\nHAS 1 IN 3 CHANCE TO TRANSFORM INTO SWAN BEFORE TRIGGERING.\nSWAN MODIFIES PRICE BY +10%")
+	var desc = ("RARE\n\n-30% PRICE.\n\nHAS 1 IN 3 CHANCE TO TRANSFORM INTO SWAN BEFORE TRIGGERING.\nSWAN MODIFIES PRICE BY +10%")
 	
 	if mybutton != null:
 		
@@ -9433,7 +9433,7 @@ func active_item_1114(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1114(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("+1% PRICE.\n\nADD A COPY OF ADJACENT MONKEY CARDS INTO THE DECK.\n(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)")
+	var desc = tr("+1% PRICE.\n\nADD A COPY OF ADJACENT MONKEY CARDS THAT IS NOT NAMED MATING SEASON, INTO THE DECK.\n\n(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)")
 	var vol = 0.01
 	
 
@@ -9459,7 +9459,7 @@ func on_visible_trigger_1114(mainscreen: main = null, mybutton:MySkillButton = s
 		print("ttttriger 1114 11")
 		if mybutton.get_index() != 0:
 			print("ttttriger 1114 12")
-			if mainscreen.queued_skills.get_child(index-1).id.has(8) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index-1).id.has(8) and mainscreen.queued_skills.get_child(index-1).remove_queued == false and mainscreen.queued_skills.get_child(index+1).myindex != 1114:
 				print("ttttriger 1114 13")
 				var target1 = mainscreen.queued_skills.get_child(index-1)
 				if target1.remove_queued == false:
@@ -9488,7 +9488,7 @@ func on_visible_trigger_1114(mainscreen: main = null, mybutton:MySkillButton = s
 					
 		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:	
 			print("ttttriger 1114 22")
-			if mainscreen.queued_skills.get_child(index+1).id.has(8) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+			if mainscreen.queued_skills.get_child(index+1).id.has(8) and mainscreen.queued_skills.get_child(index+1).remove_queued == false and mainscreen.queued_skills.get_child(index+1).myindex != 1114:
 				print("ttttriger 1114 23")
 				var target1 = mainscreen.queued_skills.get_child(index+1)
 				if target1.remove_queued == false:
@@ -10060,12 +10060,13 @@ func setup_desc_1120(mainscreen: main = null, mybutton = null) -> String:
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
+		
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("-xxx", str(vol*100))
 			#desc = desc.replace("yyy", str(vol*50))
 			
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", "+" + str(vol*100))
 			#desc = desc.replace("yyy", str(vol*50))
 			
 		#desc = desc.replace("yyy", str(mybutton.stack/2))
@@ -13148,9 +13149,9 @@ func active_item_2130(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2130(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RARE\nREMOVE CURRENT EVENT.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+	var desc = tr("RARE\n\nREMOVE CURRENT EVENT.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	if mybutton != null:
-		desc = tr("RARE\nREMOVE CURRENT EVENT.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+		desc = tr("RARE\n\nREMOVE CURRENT EVENT.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:

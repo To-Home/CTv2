@@ -17,7 +17,7 @@ class_name SaveLoader
 
 @export var total_value : int
 @export var prev_total_value : int
-@export var phase_start_value : int
+@export var phase_start_value : float
 
 
 @export var today_value_change : float
@@ -312,6 +312,8 @@ class_name SaveLoader
 @export var shopindup1 : int
 @export var shopindup2 : int
 @export var shopindup3 : int
+@export var posi_birdcard : int
+@export var nega_birdcard : int
 @export var pool_index1 : String
 @export var pool_index2 : String
 

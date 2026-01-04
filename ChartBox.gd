@@ -1045,6 +1045,17 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 			gen_next_price_data_specific()
 		
 		
+		if next_close == NAN:
+			next_close = INF
+		if next_volume == NAN:
+			next_volume = INF
+		if next_open == NAN:
+			next_open = INF
+		if next_high == NAN:
+			next_high = INF
+		if next_low == NAN:
+			next_low = INF
+		
 		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
 			 "Close": next_close,
 			 "Volume": next_volume,

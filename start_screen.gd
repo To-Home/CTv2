@@ -51,6 +51,19 @@ func _ready():
 		crash_error.visible = true
 		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
 	
+	if OS.has_feature("PLAYTEST") == true:
+		title_info.text = "[right]PLAYTEST 2.2
+
+ GAME BY NAIIVE
+INSIDER TRADING
+"
+
+	if OS.has_feature("DEMO") == true:
+		title_info.text = "[right]DEMO 0.4
+
+ GAME BY NAIIVE
+INSIDER TRADING
+"
 	print("??? START SCREEN READY")
 	f_xap.play("RESET")
 	#title_info.add_theme_font_override("normal_font", load("res://fonts/Kubasta.ttf"))
@@ -158,6 +171,10 @@ func _ready():
 		
 		if parsed_save["ach_queue_dic"].has(5) == false:
 			parsed_save["ach_queue_dic"][5] = global_save_data.ach_queue_dic[5]
+			
+		if parsed_save["ach_queue_dic"].has(6) == false:
+			parsed_save["ach_queue_dic"][6] = global_save_data.ach_queue_dic[6]
+			
 			
 		if parsed_save.has("meta1001_locked") == false:
 			parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
@@ -442,6 +459,10 @@ func _ready():
 		win_checkmark.global_position.x += confirm_no_data_3.get_content_width() + 10
 	else:
 		win_checkmark.visible = false
+		
+	if OS.has_feature("DEMO") == true:
+		select_difficulty_text.text = "[center]DEMO"
+	
 	#QUEUE UP ALL ACH ALERTS
 	var n = 0
 	
@@ -602,6 +623,45 @@ func popup_next_alert():
 		achievement_desc.text = tr(desc)
 		
 		
+		
+		if char_lock_status[1] == false:
+			char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char1_norm.tres"))
+			char_1.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char1_hover.tres"))
+			char_1.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char1_pressed.tres"))
+			char_1.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char1_disable.tres"))
+		
+		if char_lock_status[2] == false:
+			char_2.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char2_norm.tres"))
+			char_2.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char2_hover.tres"))
+			char_2.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char2_pressed.tres"))
+			char_2.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char2_disable.tres"))
+			
+		if char_lock_status[3] == false:
+			char_3.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char3_norm.tres"))
+			char_3.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char3_hover.tres"))
+			char_3.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char3_pressed.tres"))
+			char_3.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char3_disable.tres"))
+			
+		if char_lock_status[4] == false:
+			char_4.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char4_norm.tres"))
+			char_4.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char4_hover.tres"))
+			char_4.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char4_pressed.tres"))
+			char_4.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char4_disable.tres"))
+		
+		if char_lock_status[5] == false:
+			char_5.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char5_norm.tres"))
+			char_5.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char5_hover.tres"))
+			char_5.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char5_pressed.tres"))
+			char_5.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char5_disable.tres"))
+		
+		if char_lock_status[6] == false:
+			char_6.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char6_norm.tres"))
+			char_6.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char6_hover.tres"))
+			char_6.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char6_pressed.tres"))
+			char_6.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char6_disable.tres"))	
+			
+	
+	
 
 @onready var timer = $chart/Timer
 
@@ -621,11 +681,26 @@ func _input(event):
 			main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
 			main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
 	
-	
-	if event.is_action_pressed("ui_left"):
-		DisplayServer.clipboard_set("HIHI")
-	
 
+	
+#	if event.is_action_pressed("ui_left"):
+#		queued_alerts += ["2"]
+#		queued_alerts += ["3"]
+#		queued_alerts += ["4"]
+#		queued_alerts += ["5"]
+#		queued_alerts += ["6"]
+#
+#		queued_alerts += ["1001"]
+#		queued_alerts += ["1002"]
+#		queued_alerts += ["1003"]
+#		queued_alerts += ["1004"]
+#		queued_alerts += ["1005"]
+#
+#		_on_unlock_collections_button_pressed()
+#
+#
+#		popup_next_alert()
+		
 		
 #	if event.is_action_pressed("ui_text_indent"):
 #		print("indent")
@@ -1021,6 +1096,10 @@ func check_can_start():
 					win_checkmark.visible = false
 					select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 				
+				
+				if OS.has_feature("DEMO"):
+					select_difficulty_text.text = tr("[center]DEMO")
+				
 		else:
 			confirm_load.disabled = true
 	
@@ -1169,6 +1248,7 @@ func update_portrait():
 @onready var char_4 = $ConfirmScreen/ScrollContainer/CharContainer/Char4
 @onready var char_5 = $ConfirmScreen/ScrollContainer/CharContainer/Char5
 @onready var char_6 = $ConfirmScreen/ScrollContainer/CharContainer/Char6
+@onready var char_7 = $ConfirmScreen/ScrollContainer/CharContainer/Char7
 
 
 @onready var confirm_name_data = $ConfirmScreen/ConfirmData/ConfirmNameData
@@ -1242,6 +1322,12 @@ func update_colors():
 		char_5.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
 		char_5.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
 		char_5.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+	
+	if char_lock_status[6] == true:
+		char_6.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_6.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_6.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_6.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
 	
 	
@@ -1259,19 +1345,25 @@ func _on_tutorial_toggle_button_toggled(button_pressed):
 
 
 func _on_next_difficulty_pressed():
-	SaveNum.difficulty += 1
-	prev_difficulty.disabled = false
-	if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty)): 
-		if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
-			select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
-		else:
-			select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
+	if OS.has_feature("DEMO") == false:
+		SaveNum.difficulty += 1
+		prev_difficulty.disabled = false
+		if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty)): 
+			if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
+				select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+			else:
+				select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
+				
+				
 			
-			
-		
-		if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty + 1)) == false:
-			next_difficulty.disabled = true
-			win_checkmark.visible = false
+			if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty + 1)) == false:
+				next_difficulty.disabled = true
+				win_checkmark.visible = false
+	else:
+		SaveNum.difficulty = 99
+		prev_difficulty.disabled = false
+		next_difficulty.disabled = true
+		select_difficulty_text.text = tr("[center][font_size=16][color=firebrick]LOCKED IN DEMO")
 		
 #	else:
 #		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
@@ -1317,17 +1409,23 @@ func _on_next_difficulty_pressed():
 #		tutorial_toggle_button.disabled = true
 		
 func _on_prev_difficulty_pressed():
-	
-	SaveNum.difficulty -= 1
-	next_difficulty.disabled = false
-	if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
-			select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
-	else:
-		select_difficulty_text.text = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+	if OS.has_feature("DEMO") == false:
+		SaveNum.difficulty -= 1
+		next_difficulty.disabled = false
+		if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
+				select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+		else:
+			select_difficulty_text.text = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
+			
 		
+		if SaveNum.difficulty == 0:
+			prev_difficulty.disabled = true
 	
-	if SaveNum.difficulty == 0:
+	else:
+		next_difficulty.disabled = false
 		prev_difficulty.disabled = true
+		select_difficulty_text.text = tr("[center]DEMO")
+		SaveNum.difficulty = 0
 	
 	check_can_start()
 	
@@ -3982,6 +4080,7 @@ func _on_unlock_all_button_pressed():
 	queued_alerts += ["3"]
 	queued_alerts += ["4"]
 	queued_alerts += ["5"]
+	queued_alerts += ["6"]
 	
 	queued_alerts += ["1001"]
 	queued_alerts += ["1002"]
@@ -3990,3 +4089,6 @@ func _on_unlock_all_button_pressed():
 	queued_alerts += ["1005"]
 	
 	popup_next_alert()
+	
+	
+	

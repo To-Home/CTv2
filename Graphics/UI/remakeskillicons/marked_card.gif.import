@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://cilbi6fjt7dwa"
+path="res://.godot/imported/marked_card.gif-2a0e690f4398c2694d4b35672d7ffc58.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/remakeskillicons/marked_card.gif"
+dest_files=["res://.godot/imported/marked_card.gif-2a0e690f4398c2694d4b35672d7ffc58.tres"]
+
+[params]
+

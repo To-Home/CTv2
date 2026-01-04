@@ -41,13 +41,13 @@ msgid ""
 "AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOUR BALANCE AT LEAST MEETS THE "
 "TARGET AMOUNT."
 msgstr ""
-"매주 금요일 마감 시, 자네의 잔고가 최소 목표 금액을 충족하는지 확인할 걸세."
+"매주 금요일 업무가 끝나면, 잔고가 최소한 목표 금액에 도달했는지 확인할 걸세."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "IF YOU FAIL TO REACH THE TARGET, YOU'LL BE [color=firebrick]FIRED[/color], "
 "IMMEDIATELY."
-msgstr "목표 달성에 실패하면, 즉시 [color=firebrick]해고[/color]될 걸세."
+msgstr "목표치에 도달하지 못하면, 즉시 [color=firebrick]해고[/color]라네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -58,11 +58,11 @@ msgstr ""
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 4 WEEKS, OR 20 "
+"FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 3 WEEKS, OR 15 "
 "DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
 msgstr ""
-"[color=gold]데모 버전[/color]에서는 [color=green]승진[/color]을 위해 4주, 즉 "
-"20일 동안 생존해야 하네."
+"[color=gold]데모 버전[/color]에서는 3주(15일) 동안 살아남아야 [color=green]승"
+"진[/color]할 수 있지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "ENOUGH SAID, LET'S GET INTO WORK. CLICK START TO BEGIN YOUR DAY."
@@ -70,55 +70,55 @@ msgstr "잡담은 이쯤 하고, 일을 시작하지. '시작'을 눌러서 하�
 
 #: MainScreen.tscn Tutorial.gd
 msgid "AT THE START OF EACH DAY, TEN CARDS WILL BE DRAWN FROM YOUR DECK."
-msgstr "매일 시작 시, 자네의 덱에서 10장의 카드를 뽑을 걸세."
+msgstr "매일 시작할 때마다 덱에서 카드 10장을 뽑게 될 거야."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO "
 "SEE EACH OF THEIR EFFECTS"
 msgstr ""
-"우리는 이 카드들을 통해 일일 주가를 조종한다네. 카드 위에 마우스를 올려 각각"
-"의 효과를 확인해보게."
+"우리는 이 카드들을 통해 일일 주가를 조절하지. 카드 위에 마우스를 올리면 각각"
+"의 효과를 볼 수 있네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS."
-msgstr "시장이 열리면 카드는 왼쪽에서 오른쪽으로 발동될 걸세."
+msgstr "시장이 개장하면 카드들은 왼쪽에서 오른쪽으로 차례대로 발동된다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "GENERALLY, YOU'D WANT TO `TRADE' WHEN THE PRICE IS EXPECTED TO RISE, AND "
 "`SKIP' IF NOT."
 msgstr ""
-"일반적으로 주가 상승이 예상되면 '거래'를, 그렇지 않으면 '스킵'을 하는 것이 좋"
-"을 걸세."
+"보통 주가가 오를 것 같으면 '거래'를 하고, 그렇지 않으면 '스킵'하는 게 좋지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "AS WE ARE SEEING A LOT OF BULLS TODAY, LET'S GIVE `TRADE' A TRY."
-msgstr "오늘은 황소(상승)가 많이 보이니, '거래'를 한번 시도해보지."
+msgstr "오늘은 강세장(황소)이 예상되니, '거래'를 한 번 해보게."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "NOW WATCH HOW THESE NUMBERS MOVE, AS YOU MAKE YOUR PURCHASE..."
-msgstr "이제 매수를 진행하면서 숫자가 어떻게 움직이는지 지켜보게..."
+msgstr ""
+"이제 자네가 매수를 진행하는 동안 숫자들이 어떻게 움직이는지 지켜보게나..."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "CLICKING 'TRADE' WILL BUY AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE."
 msgstr ""
-"'거래'를 클릭하면 자네의 잔고로 살 수 있는 최대 수량의 주식을 매수할 걸세."
+"'거래'를 클릭하면 현재 잔고로 살 수 있는 최대 수량의 주식을 매수하게 되네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S "
 "SEE THEM GO!"
-msgstr ""
-"그 후, 카드들이 하나씩 발동되며 주가에 영향을 미칠 걸세. 어디 한번 보지!"
+msgstr "그 후에는 카드들이 하나씩 발동되면서 주가에 영향을 줄 걸세. 한번 보지!"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "ONCE THE CARDS FINISH TRIGGERING, ALL YOUR SHARES WILL BE SOLD AT A NEW "
 "PRICE. LOOK!"
 msgstr ""
-"카드 발동이 끝나면, 보유한 모든 주식이 새로운 가격에 매도될 걸세. 보게!"
+"카드 발동이 모두 끝나면 보유한 주식은 모두 새로운 가격에 매도될 거라네. 보게"
+"나!"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -127,26 +127,26 @@ msgid ""
 "YOU MADE [color=gold]$60[/color], JUST LIKE THAT."
 msgstr ""
 "훌륭하군!\n"
-"정직한 노동의 정직한 대가일세.\n"
-"방금 [color=gold]$60[/color]를 벌었네."
+"정직한 노동에 정직한 대가라네.\n"
+"자네는 방금 [color=gold]$60[/color]를 벌었어."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "OK, NOW LET'S HEAD OVER TO THE AFTERMARKET."
-msgstr "좋아, 이제 장후 시장으로 넘어가 보지."
+msgstr "좋아, 이제 시간외 거래 시장으로 가보지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR "
 "DECK."
-msgstr "매일이 끝나면, 덱에 추가할 새 카드 두 장을 선택하게 될 걸세."
+msgstr "하루가 끝나면 덱에 추가할 새로운 카드 두 장을 선택할 수 있다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
 "THEN, PRESS CONFIRM TO CONTINUE."
 msgstr ""
-"빨간색 카드 하나와 초록색 카드 하나를 선택하게.\n"
-"그런 다음 '확인'을 눌러 계속 진행하게."
+"빨간색 카드 한 장과 초록색 카드 한 장을 고르게.\n"
+"그다음 '확인'을 눌러 계속하게나."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "NEXT, WE HAVE THE SHOP."
@@ -154,23 +154,23 @@ msgstr "다음은 상점일세."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "HERE, YOU CAN BUY UPGRADES USING TOKENS."
-msgstr "여기서는 토큰을 사용해 강화를 구매할 수 있네."
+msgstr "여기서는 토큰을 사용해 업그레이드를 구매할 수 있지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "PILLS OVER HERE ARE SINGLE USE..."
-msgstr "여기 있는 알약은 일회용이고..."
+msgstr "이쪽의 알약들은 일회용이고..."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "AND PERKS HERE, LAST FOREVER."
-msgstr "여기 있는 퍽은 영구적으로 지속된다네."
+msgstr "여기에 있는 퍽들은 영구적으로 유지된다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "I'LL GIVE YOU A FEW TOKENS, SO YOU CAN GET A FEEL FOR THINGS.\n"
 "WHEN YOU ARE READY, HEAD ON OVER TO THE NEXT DAY."
 msgstr ""
-"감을 잡을 수 있도록 토큰 몇 개를 주겠네.\n"
-"준비가 되면, 다음 날로 넘어가게."
+"맛보기로 토큰을 좀 주겠네.\n"
+"준비가 되면 다음 날로 넘어가게."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "WELCOME TO YET ANOTHER WONDERFUL DAY!"
@@ -181,44 +181,52 @@ msgid ""
 "SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT? THOSE CARDS ARE "
 "[color=gold][shake]SHINY!"
 msgstr ""
-"오늘따라 뭔가 좀 달라 보이지 않나? 저 카드들이 [color=gold][shake]반짝이는군!"
+"오늘은 무언가 좀 달라 보이지 않나? 저 카드들이 [color=gold][shake]빛나고 있"
+"군!"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WHEN FIVE OR MORE CARDS WITH THE SAME TYPES CONNECT, THEY FORM A COMBO."
+msgstr "같은 타입의 카드가 5장 이상 연결되면 콤보가 형성된다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"WHEN FIVE OR MORE CARDS WITH THE SAME COLORS CONNECT, THEY FORM A COMBO."
-msgstr "같은 색상의 카드가 다섯 장 이상 이어지면 콤보가 형성된다네."
+"CAREFUL, I'M NOT TALKING ABOUT COLORS.\n"
+"I'M TALKING ABOUT TYPES, AS IN BULLS, BEARS, OR INVESTORS!"
+msgstr ""
+"주의하게, 색깔을 말하는 게 아니야.\n"
+"황소, 곰, 혹은 투자자 같은 타입을 말하는 거라네!"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "ALL CARDS IN A COMBO WILL TRIGGER TWICE, AND GIVE YOU +2 TOKENS AS A BONUS."
-msgstr "콤보에 포함된 모든 카드는 두 번 발동하고, 보너스로 +2 토큰을 줄 걸세."
+msgstr ""
+"콤보에 포함된 모든 카드는 두 번 발동되고, 보너스로 토큰 2개를 얻게 되지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "USE THESE COMBOS TO YOUR ADVANTAGE!\n"
 "MARKET IS ALL ABOUT RIDING THAT MOMENTUM."
 msgstr ""
-"이 콤보들을 유리하게 사용하게!\n"
-"시장은 기세를 타는 것이 중요하니."
+"이 콤보들을 유리하게 활용하게!\n"
+"시장은 결국 모멘텀을 타는 것이니까."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "NOW, BEFORE YOU CLICK THAT TRADE BUTTON, I'D ADVISE YOU TO PUSH THIS COMBO "
 "EVEN FURTHER."
-msgstr ""
-"자, '거래' 버튼을 누르기 전에, 이 콤보를 좀 더 이어 붙여보라고 조언하고 싶군."
+msgstr "자, '거래' 버튼을 누르기 전에 이 콤보를 더 확장해보길 권하네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "YOU CAN MOVE OR DISCARD CARDS IN YOUR HAND BY USING TOKENS."
-msgstr "토큰을 사용해서 손에 든 카드를 이동하거나 버릴 수 있네."
+msgstr "토큰을 사용해서 손에 든 카드를 이동하거나 버릴 수 있다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "FIRST ACTION EACH DAY IS FREE.\n"
 "[color=gold]MOVE[/color] THE HIGHLIGHTED CARDS TO EXTEND THE COMBO."
 msgstr ""
-"매일 첫 번째 행동은 무료일세.\n"
-"표시된 카드를 [color=gold]이동[/color]해서 콤보를 연장해보게."
+"매일 첫 번째 행동은 무료라네.\n"
+"강조된 카드를 [color=gold]이동[/color]시켜 콤보를 이어가 보게."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -227,80 +235,88 @@ msgid ""
 "ALONE.\n"
 "I'LL COME SEE YOU TOMORROW."
 msgstr ""
-"훌륭하군!\n"
-"이제 준비가 되면 '거래'를 클릭하고, 남은 하루는 혼자 진행해보게.\n"
-"내일 다시 보지."
+"훌륭해!\n"
+"이제 준비가 되면 '거래'를 누르고 남은 일과는 혼자서 진행해보게나.\n"
+"내일 다시 보세."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "YOU SEEM TO BEING DOING WELL SO FAR."
-msgstr "지금까지는 잘 해내고 있는 것 같군."
+msgstr "지금까지는 아주 잘하고 있군."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "BUT WAIT, YOUR CARDS SEEM TO BE ON THE [color=firebrick]BEARISH[/color] SIDE "
 "TODAY."
 msgstr ""
-"하지만 잠깐, 오늘은 카드들이 [color=firebrick]하락[/color]세인 것 같군."
+"잠깐, 오늘 자네 카드들이 좀 [color=firebrick]약세(곰)[/color] 쪽인 것 같군."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
 "THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
 msgstr ""
-"뭐, 걱정할 건 없네! 이번 주도 아직 며칠 남았고, 목표 달성도 가능해 보이니."
+"뭐, 걱정할 건 없네! 이번 주가 아직 며칠 남았고, 목표치도 달성 가능해 보이니 "
+"말일세."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
+"THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!"
+msgstr ""
+"뭐, 걱정할 건 없네! 이번 주가 아직 며칠 남았고, 자네는 이미 목표치를 달성했으"
+"니까!"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING."
-msgstr "이럴 때야말로 한발 물러서서 거래를 '스킵'할 절호의 기회일세."
+msgstr "이건 좀 쉬어가면서 거래를 '스킵'하기에 딱 좋은 기회라네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T "
 "NEED TO TRADE EVERY DAY."
-msgstr ""
-"자네의 잔고는 매주 말에 $1000로 초기화된다네. 즉, 매일 거래할 필요는 없다는 "
-"뜻이지."
+msgstr "매주 말에 잔고가 $1000로 초기화되니, 매일 거래할 필요는 없다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA "
 "TOKENS."
 msgstr ""
-"내 조언은, 가능할 땐 언제든 스킵하라는 걸세. 그러면 추가로 10 토큰도 얻을 수 "
-"있으니."
+"내 조언은 가능할 때마다 스킵하라는 거네. 그러면 토큰 10개를 추가로 받을 수 있"
+"지."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING."
-msgstr "팁을 주자면... 스킵할 때는 주가를 낮추는 편이 좋다네."
+msgstr "팁을 하나 주자면... 스킵할 때는 주가를 낮추는 게 더 좋다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPANSIVE "
+"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE "
 "THAN THEY COULD AFFORD!\n"
 "YOU DON'T WANT TO BE IN THAT POSITION, DO YOU?"
 msgstr ""
-"예전에 한 인턴이 정신이 나가서 감당할 수 없을 만큼 주가를 올려버렸지!\n"
-"자네도 그런 처지가 되고 싶진 않겠지?"
+"예전에 주가를 너무 올려버려서 감당할 수 없을 정도로 비싸게 만든 인턴이 있었"
+"지!\n"
+"자네는 그런 처지가 되고 싶지 않겠지, 안 그래?"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T."
-msgstr "기억하게, 잔고는 매주 초기화되지만, 주가는 그렇지 않다네."
+msgstr "기억하게, 잔고는 매주 초기화되지만 주가는 그렇지 않다네."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\n"
 "ALL WILL MAKE SENSE IN TIME."
 msgstr ""
-"지금 당장 혼란스럽게 들려도 걱정 말게.\n"
-"시간이 지나면 다 이해하게 될 걸세."
+"지금 당장 헷갈려도 걱정 말게.\n"
+"시간이 지나면 다 이해하게 될 테니."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "WELL THEN, THAT'S ALL I HAD TO SAY FOR NOW.\n"
 "I'LL LEAVE THE REST FOR YOU TO FIGURE OUT ON YOUR OWN."
 msgstr ""
-"자, 그럼 내가 할 말은 일단 여기까지일세.\n"
-"나머지는 자네가 직접 알아가도록 남겨두지."
+"그럼, 지금 해줄 말은 이게 다라네.\n"
+"나머지는 자네가 직접 알아가 보게."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "THANKS FOR HEARING ME OUT."
@@ -311,90 +327,8 @@ msgid ""
 "PLEASE TRY NOT TO GET FIRED.\n"
 "I WISH YOU THE BEST OF LUCK!"
 msgstr ""
-"부디 해고당하지 않도록 하게.\n"
+"부디 해고당하지 않게 주의하게.\n"
 "행운을 비네!"
-
-#: MainScreen.tscn Tutorial.gd
-msgid "WE MEET AGAIN, INTERN!"
-msgstr "다시 만났군, 인턴!"
-
-#: MainScreen.tscn Tutorial.gd
-msgid "OR PERHAPS, I SHOULDN'T BE CALLING YOU THAT ANYMORE."
-msgstr "아니, 어쩌면 이젠 그렇게 부르면 안 될지도 모르겠군."
-
-#: MainScreen.tscn Tutorial.gd
-msgid ""
-"\n"
-"YOU ARE NOW FULLY ONE OF US, AFTER ALL."
-msgstr ""
-"\n"
-"어쨌든, 자네도 이제 완전히 우리 중 하나가 되었으니."
-
-#: MainScreen.tscn Tutorial.gd
-msgid ""
-"ANYHOW...\n"
-"I HAD A NEWS TO DELIVER."
-msgstr ""
-"아무튼...\n"
-"전할 소식이 있네."
-
-#: MainScreen.tscn Tutorial.gd
-msgid ""
-"AS YOU'VE GAINED SOME EXPERIENCE NOW, THE TEAM EXPECTS A SLIGHT MORE FROM "
-"YOU."
-msgstr ""
-"자네도 이제 경험이 좀 쌓였으니, 팀에서도 자네에게 조금 더 많은 것을 기대하고 "
-"있네."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "THIS MEANS HIGHER TARGET, AND LOWER TOKENS."
-msgstr "목표는 더 높아지고, 토큰은 더 적어진다는 뜻이지."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "BUT THAT'S NOT ALL!"
-msgstr "하지만 그게 다가 아닐세!"
-
-#: MainScreen.tscn Tutorial.gd
-msgid "YOU SEE, A FEW OF OUR CLIENTS HAS TAKEN NOTICE OF YOUR RECENT SUCCESS."
-msgstr "몇몇 고객들이 자네의 최근 성공을 주목하기 시작했네."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "THEY'D LIKE TO GET TO KNOW YOU BETTER."
-msgstr "그들이 자네에 대해 더 알고 싶어 하더군."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "YOU'LL BE STARTING WITH AN EXTRA CONNECTION FROM NOW ON."
-msgstr "이제부터는 추가 인맥을 가지고 시작하게 될 걸세."
-
-#: MainScreen.tscn Tutorial.gd
-msgid ""
-"NO NEED TO BE SHY.\n"
-"I'M SURE THIS WILL LEAD TO... GREAT OPPORTUNITIES."
-msgstr ""
-"부끄러워할 것 없네.\n"
-"분명 이게... 엄청난 기회로 이어질 테니."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "YOU KNOW, WE WON'T HAVE MUCH CARDS ON THE TABLE IF IT WEREN'T FOR THEM."
-msgstr "알다시피, 그들이 아니었다면 우리가 쓸 수 있는 카드도 많지 않았을 걸세."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "..."
-msgstr "..."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "WELL, THAT'S ALL I HAD TO SAY FOR NOW."
-msgstr "뭐, 내가 할 말은 일단 여기까지일세."
-
-#: MainScreen.tscn Tutorial.gd
-msgid ""
-"\n"
-"\n"
-"BE SAFE, TIL WE MEET AGAIN!"
-msgstr ""
-"\n"
-"\n"
-"다시 만날 때까지, 몸조심하게!"
 
 #: MainScreen.tscn
 msgid "[right]DEMO 0.2"
@@ -417,14 +351,6 @@ msgid "START"
 msgstr "시작"
 
 #: MainScreen.tscn
-msgid "END DAY"
-msgstr "하루 종료"
-
-#: MainScreen.tscn EndReports/daily_report.tscn
-msgid "PAY BILL"
-msgstr "요금 납부"
-
-#: MainScreen.tscn
 msgid "NEXT"
 msgstr "다음"
 
@@ -441,6 +367,10 @@ msgid "SELL"
 msgstr "매도"
 
 #: MainScreen.tscn
+msgid " INTEREST"
+msgstr " 이자"
+
+#: MainScreen.tscn
 msgid "DAY SEPARATORS"
 msgstr "일 분리선"
 
@@ -448,11 +378,11 @@ msgstr "일 분리선"
 msgid "CHART"
 msgstr "차트"
 
-#: MainScreen.tscn MainScreen.gd
+#: MainScreen.tscn MainScreen.gd start_screen.gd
 msgid "BALANCE"
 msgstr "잔고"
 
-#: MainScreen.tscn MainScreen.gd
+#: MainScreen.tscn MainScreen.gd start_screen.gd
 msgid "TARGET"
 msgstr "목표"
 
@@ -468,46 +398,6 @@ msgstr "[left]사용 가능"
 msgid "[left]THIS WEEK'S TARGET"
 msgstr "[left]이번 주 목표"
 
-#: MainScreen.tscn
-msgid "LARGE"
-msgstr "대형"
-
-#: MainScreen.tscn
-msgid "4.5%"
-msgstr "4.5%"
-
-#: MainScreen.tscn
-msgid "JETLAG"
-msgstr "시차"
-
-#: MainScreen.tscn
-msgid "▼ NAME"
-msgstr "▼ 이름"
-
-#: MainScreen.tscn
-msgid "▼ % CHNAGE"
-msgstr "▼ % 변화"
-
-#: MainScreen.tscn
-msgid "▼ PRICE"
-msgstr "▼ 주가"
-
-#: MainScreen.tscn
-msgid "▼CAP"
-msgstr "▼시총"
-
-#: MainScreen.tscn
-msgid "▼DIV."
-msgstr "▼배당"
-
-#: MainScreen.tscn
-msgid "▼TRAIT"
-msgstr "▼특성"
-
-#: MainScreen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
-msgid "+"
-msgstr "+"
-
 #: MainScreen.tscn MainScreen.gd
 msgid "ASSETS"
 msgstr "자산"
@@ -519,10 +409,6 @@ msgstr "?"
 #: MainScreen.tscn
 msgid "[center]PRICE"
 msgstr "[center]주가"
-
-#: MainScreen.tscn
-msgid "[right]$0.0000001[color=red][font_size=16](+99.9%)"
-msgstr "[right]$0.0000001[color=red][font_size=16](+99.9%)"
 
 #: MainScreen.tscn
 msgid "!"
@@ -541,20 +427,8 @@ msgid "[center]SHARES"
 msgstr "[center]보유 수량"
 
 #: MainScreen.tscn
-msgid "[right]190,131"
-msgstr "[right]190,131"
-
-#: MainScreen.tscn
 msgid "[center]MARKET VALUE"
 msgstr "[center]평가자산"
-
-#: MainScreen.tscn
-msgid ""
-"[right]$819,000\n"
-"(+5.4%)"
-msgstr ""
-"[right]$819,000\n"
-"(+5.4%)"
 
 #: MainScreen.tscn EndReports/daily_report.tscn
 msgid "[center]MON"
@@ -568,39 +442,25 @@ msgstr "[right]일: 1/40"
 msgid "[right]WEEK: 1/8"
 msgstr "[right]주: 1/8"
 
-#: MainScreen.tscn start_screen.tscn
+#: MainScreen.tscn start_screen.tscn start_screen.gd
 msgid "PERKS"
 msgstr "퍽"
-
-#: MainScreen.tscn
-msgid "[right] - WEEKLY MODIFIER"
-msgstr "[right] - 주간 변수"
-
-#: MainScreen.tscn
-msgid "[right]QUEUED CARDS:  0/5"
-msgstr "[right]대기열 카드: 0/5"
-
-#: MainScreen.tscn
-msgid "[left]OPEN ACTIVE MODULE INFO"
-msgstr "[left]활성 모듈 정보 열기"
-
-#: MainScreen.tscn
-msgid "[right]ADVISOR SLOTS:  0/5"
-msgstr "[right]고문 슬롯: 0/5"
 
 #: MainScreen.tscn
 msgid "VIEW DECK"
 msgstr "덱 보기"
 
-#: MainScreen.tscn MainScreen.gd deck_display.gd deck_display.tscn
+#: MainScreen.tscn MainScreen.gd start_screen.gd deck_display.gd
+#: deck_display.tscn
 msgid "REMAINING"
 msgstr "남은 카드"
 
-#: MainScreen.tscn MainScreen.gd deck_display.gd deck_display.tscn
+#: MainScreen.tscn MainScreen.gd start_screen.gd deck_display.gd
+#: deck_display.tscn
 msgid "DISCARDED"
 msgstr "버린 카드"
 
-#: MainScreen.tscn
+#: MainScreen.tscn start_screen.tscn
 msgid "<"
 msgstr "<"
 
@@ -612,7 +472,7 @@ msgstr ">"
 msgid "MOVE"
 msgstr "이동"
 
-#: MainScreen.tscn MainScreen.gd
+#: MainScreen.tscn MainScreen.gd start_screen.gd
 msgid "DISCARD"
 msgstr "버리기"
 
@@ -624,17 +484,9 @@ msgstr "[right](수정 비용: "
 msgid "QUEUED CARDS"
 msgstr "대기열 카드"
 
-#: MainScreen.tscn
-msgid "[center][color=red][wave amp=10]RAISE TO EARN"
-msgstr "[center][color=red][wave amp=10]달성하고 획득하라"
-
-#: MainScreen.tscn
-msgid "(?) COMBOS"
-msgstr "(?) 콤보"
-
-#: MainScreen.tscn
-msgid "[center]BOOST +0.01X"
-msgstr "[center]증폭 +0.01X"
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "COMBOS"
+msgstr "콤보"
 
 #: MainScreen.tscn MainScreen.gd
 msgid "[center]TRADE"
@@ -644,7 +496,7 @@ msgstr "[center]거래"
 msgid "[center]+0 TOKEN"
 msgstr "[center]+0 토큰"
 
-#: MainScreen.tscn
+#: MainScreen.tscn EndReports/day_end_shop.tscn
 msgid "[center]SKIP"
 msgstr "[center]스킵"
 
@@ -664,15 +516,7 @@ msgstr "[center]공매도"
 msgid "[center]-5 TOKENS"
 msgstr "[center]-5 토큰"
 
-#: MainScreen.tscn MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
-msgid "[center][color=green]+5%"
-msgstr "[center][color=green]+5%"
-
-#: MainScreen.tscn
-msgid "[center]+5 TOKENS!"
-msgstr "[center]+5 토큰!"
-
-#: MainScreen.tscn MainScreen.gd
+#: MainScreen.tscn MainScreen.gd start_screen.gd
 msgid "SUPERVISOR"
 msgstr "관리자"
 
@@ -684,7 +528,7 @@ msgstr "[center]다음"
 msgid "[center]BOOTING..."
 msgstr "[center]부팅 중..."
 
-#: MainScreen.tscn
+#: MainScreen.tscn MainScreen.gd
 msgid ""
 "[center]QUICK RESTART\n"
 "[font_size=20]\n"
@@ -707,30 +551,6 @@ msgid "[center]GAME OVER"
 msgstr "[center]게임 오버"
 
 #: MainScreen.tscn
-msgid "[center]MALADY TOOK YOUR LIFE"
-msgstr "[center]병이 당신의 생명을 앗아갔습니다"
-
-#: MainScreen.tscn
-msgid ""
-"[center]PLAY TIME: 30:29\n"
-"AGE: 23\n"
-"BALANCE: $20,392\n"
-"LEVEL: 5"
-msgstr ""
-"[center]플레이 시간: 30:29\n"
-"나이: 23\n"
-"잔고: $20,392\n"
-"레벨: 5"
-
-#: MainScreen.tscn
-msgid ""
-"[center]CLEAR RATE: 0.0%\n"
-"(O WINS 10 LOSSES)"
-msgstr ""
-"[center]클리어 확률: 0.0%\n"
-"(0승 10패)"
-
-#: MainScreen.tscn
 msgid "REPLAY"
 msgstr "다시하기"
 
@@ -743,27 +563,7 @@ msgid "[center]VICTORY"
 msgstr "[center]승리"
 
 #: MainScreen.tscn
-msgid ""
-"[center]\"THE MILLIONAIRE\"\n"
-"DEMO 0.2.0"
-msgstr ""
-"[center]\"백만장자\"\n"
-"데모 0.2.0"
-
-#: MainScreen.tscn
-msgid ""
-"[center]PLAY TIME: 30:29\n"
-"AGE: 23\n"
-"BALANCE: $20,392\n"
-"LEVEL: 10\n"
-msgstr ""
-"[center]플레이 시간: 30:29\n"
-"나이: 23\n"
-"잔고: $20,392\n"
-"레벨: 10\n"
-
-#: MainScreen.tscn
-msgid "ENDLESS"
+msgid "TO INFINITY"
 msgstr "무한 모드"
 
 #: MainScreen.tscn
@@ -791,27 +591,15 @@ msgstr ""
 msgid "[center][shake]PROMOTED"
 msgstr "[center][shake]승진"
 
-#: MainScreen.tscn
-msgid "[center]RESTARTING IN..."
-msgstr "[center]재시작까지..."
-
-#: MainScreen.tscn
-msgid "[center]3.00"
-msgstr "[center]3.00"
-
-#: MainScreen.tscn
-msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
-msgstr "[center][color=firebrick]패배가 기록에 추가됩니다"
-
 #: MainScreen.gd
 msgid "[right]TOKENS: "
 msgstr "[right]토큰: "
 
-#: MainScreen.gd
+#: MainScreen.gd items/PassiveDic.gd
 msgid "[right]WEEK: "
 msgstr "[right]주: "
 
-#: MainScreen.gd
+#: MainScreen.gd items/PassiveDic.gd
 msgid "[right]DAY: "
 msgstr "[right]일: "
 
@@ -848,14 +636,6 @@ msgid "MONDAY"
 msgstr "월요일"
 
 #: MainScreen.gd
-msgid ""
-" HAS BEEN DELISTED. \n"
-" ALL STOCKS HELD FOR "
-msgstr ""
-" 이(가) 상장 폐지되었습니다. \n"
-" 보유 중인 모든 주식 "
-
-#: MainScreen.gd EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "END OF DEMO"
 msgstr "데모 종료"
 
@@ -906,10 +686,10 @@ msgstr ""
 #: MainScreen.gd
 msgid ""
 "\n"
-"GAME WILL LAST FOR 8 WEEKS ON THE FULL VERSION."
+"GAME WILL LAST CONTINUE FOR LONGER WEEKS ON THE FULL VERSION."
 msgstr ""
 "\n"
-"정식 버전에서는 게임이 8주간 이어집니다."
+"정식 버전에서는 더 많은 주차 동안 게임이 진행됩니다."
 
 #: MainScreen.gd
 msgid "TOKENS:"
@@ -924,8 +704,7 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"인사이더 트레이딩을 재미있게 즐기셨다면, 스팀이나 디스코드에 의견을 남겨주세"
-"요!"
+"인사이더 트레이딩을 즐기셨다면 스팀이나 디스코드에 의견을 남겨주세요!"
 
 #: MainScreen.gd
 msgid "[center]END OF DEMO"
@@ -1003,602 +782,724 @@ msgstr "[right][color=green]대기열 카드: "
 msgid "CORRECTING TO INTRINSIC VALUE..."
 msgstr "내재 가치로 조정 중..."
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHARES"
 msgstr "보유 수량"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Mediumaquamarine]SHARES[/color]"
 msgstr "[color=Mediumaquamarine]보유 수량[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHARE"
 msgstr "주식"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Mediumaquamarine]SHARE[/color]"
 msgstr "[color=Mediumaquamarine]주식[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "LEVERAGE RATIO"
 msgstr "레버리지 비율"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Darkorange]LEVERAGE RATIO[/color]"
 msgstr "[color=Darkorange]레버리지 비율[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "LEVERAGE"
 msgstr "레버리지"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Darkorange]LEVERAGE[/color]"
 msgstr "[color=Darkorange]레버리지[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "PRICES"
 msgstr "주가"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Royalblue]PRICES[/color]"
 msgstr "[color=Royalblue]주가[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "PRICE"
 msgstr "주가"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Royalblue]PRICE[/color]"
 msgstr "[color=Royalblue]주가[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "QUEUED COMMANDS"
 msgstr "대기열 명령어"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]QUEUED COMMANDS[/color]"
 msgstr "[color=gold]대기열 명령어[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "COMMANDS"
 msgstr "명령어"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]COMMANDS[/color]"
 msgstr "[color=gold]명령어[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "COMMAND"
 msgstr "명령"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]COMMAND[/color]"
 msgstr "[color=gold]명령[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "GOLD"
 msgstr "골드"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]GOLD[/color]"
 msgstr "[color=gold]골드[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "DISCARD PILE"
 msgstr "버린 카드 더미"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]DISCARD PILE[/color]"
 msgstr "[color=gold]버린 카드 더미[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]DISCARDED[/color]"
 msgstr "[color=gold]버린 카드[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]DISCARD[/color]"
 msgstr "[color=gold]버리기[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "DECK"
 msgstr "덱"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]DECK[/color]"
 msgstr "[color=gold]덱[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]REMAINING[/color]"
 msgstr "[color=gold]남은 카드[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "REROLLING"
 msgstr "리롤 중"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]REROLLING[/color]"
 msgstr "[color=gold]리롤 중[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "REROLLED"
 msgstr "리롤됨"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]REROLLED[/color]"
 msgstr "[color=gold]리롤됨[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "REROLLS"
 msgstr "리롤"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]REROLLS[/color]"
 msgstr "[color=gold]리롤[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "REROLL"
 msgstr "리롤"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]REROLL[/color]"
 msgstr "[color=gold]리롤[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHORT SELLING"
 msgstr "공매도"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SHORT SELLING[/color]"
 msgstr "[color=gold]공매도[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHORT SELLS"
 msgstr "공매도"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SHORT SELL[/color]"
 msgstr "[color=gold]공매도[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHORT SELL"
 msgstr "공매도"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "STACKS"
 msgstr "스택"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]STACKS[/color]"
 msgstr "[color=gold]스택[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "STACK"
 msgstr "스택"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]STACK[/color]"
 msgstr "[color=gold]스택[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SHOP"
 msgstr "상점"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SHOP[/color]"
 msgstr "[color=gold]상점[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "CONSUMABLES"
 msgstr "소모품"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]CONSUMABLES[/color]"
 msgstr "[color=gold]소모품[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "CONSUMABLE"
 msgstr "소모품"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]CONSUMABLE[/color]"
 msgstr "[color=gold]소모품[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TOKENS"
 msgstr "토큰"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TOKENS[/color]"
 msgstr "[color=gold]토큰[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TOKEN"
 msgstr "토큰"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TOKEN[/color]"
 msgstr "[color=gold]토큰[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "UNCOMMON"
 msgstr "고급"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Paleturquoise][b]UNCOMMON[/b][/color]"
 msgstr "[color=Paleturquoise][b]고급[/b][/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "RARE"
 msgstr "희귀"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=goldenrod][b]RARE[/b][/color]"
 msgstr "[color=goldenrod][b]희귀[/b][/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "BULLS"
 msgstr "황소"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Lime]BULLS[/color]"
 msgstr "[color=Lime]황소[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "BEARS"
 msgstr "곰"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]BEARS[/color]"
 msgstr "[color=firebrick]곰[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "BIRDS"
 msgstr "조류"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Dodgerblue]BIRDS[/color]"
 msgstr "[color=Dodgerblue]조류[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "DISRUPTIONS"
 msgstr "교란"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Indianred]DISRUPTIONS[/color]"
 msgstr "[color=Indianred]교란[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "INVESTORS"
 msgstr "투자자"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Lightsalmon]INVESTORS[/color]"
 msgstr "[color=Lightsalmon]투자자[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TRAPS"
 msgstr "함정"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Orchid]TRAPS[/color]"
 msgstr "[color=Orchid]함정[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MONKEYS"
 msgstr "원숭이"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=chocolate]MONKEYS[/color]"
 msgstr "[color=chocolate]원숭이[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "GLITCHES"
 msgstr "글리치"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=magenta]GLITCHES[/color]"
 msgstr "[color=magenta]글리치[/color]"
 
-#: MainScreen.gd items/ItemDic.gd EndReports/day_end_shop.tscn
-#: MySkills/my_skill_0.tscn
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "BULL"
 msgstr "황소"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Lime]BULL[/color]"
 msgstr "[color=Lime]황소[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.gd
 msgid "BEAR"
 msgstr "곰"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]BEAR[/color]"
 msgstr "[color=firebrick]곰[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "BIRD"
 msgstr "새"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Dodgerblue]BIRD[/color]"
 msgstr "[color=Dodgerblue]새[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.gd
 msgid "DISRUPTION"
 msgstr "교란"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Indianred]DISRUPTION[/color]"
 msgstr "[color=Indianred]교란[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "INVESTOR"
 msgstr "투자자"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Lightsalmon]INVESTOR[/color]"
 msgstr "[color=Lightsalmon]투자자[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "JUNK"
-msgstr "고물"
+msgstr "잡동사니"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Cornflowerblue]JUNK[/color]"
-msgstr "[color=Cornflowerblue]고물[/color]"
+msgstr "[color=Cornflowerblue]잡동사니[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "MONKEY"
 msgstr "원숭이"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=chocolate]MONKEY[/color]"
 msgstr "[color=chocolate]원숭이[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "GLITCH"
 msgstr "글리치"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=magenta]GLITCH[/color]"
 msgstr "[color=magenta]글리치[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd Singletons/SaveNum.gd
 msgid "INTERN"
 msgstr "인턴"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]INTERN[/color]"
 msgstr "[color=gold]인턴[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SUPERVISOR[/color]"
 msgstr "[color=gold]관리자[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
+msgid "TARGETS"
+msgstr "목표"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=firebrick]TARGETS[/color]"
+msgstr "[color=firebrick]목표[/color]"
+
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]TARGET[/color]"
 msgstr "[color=firebrick]목표[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=green]BALANCE[/color]"
 msgstr "[color=green]잔고[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TRADING"
 msgstr "거래"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TRADING[/color]"
 msgstr "[color=gold]거래[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TRADES"
 msgstr "거래"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TRADES[/color]"
 msgstr "[color=gold]거래[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TRADE"
 msgstr "거래"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TRADE[/color]"
 msgstr "[color=gold]거래[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SKIPPING"
 msgstr "스킵"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SKIPPING[/color]"
 msgstr "[color=gold]스킵[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SKIPS"
 msgstr "스킵"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SKIPS[/color]"
 msgstr "[color=gold]스킵[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "SKIP"
 msgstr "스킵"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]SKIP[/color]"
 msgstr "[color=gold]스킵[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MODIFICATIONS"
 msgstr "수정"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]MODIFICATIONS[/color]"
 msgstr "[color=gold]수정[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MODIFICATION"
 msgstr "수정"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]MODIFICATION[/color]"
 msgstr "[color=gold]수정[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MODIFIED"
 msgstr "수정"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]MODIFIED[/color]"
 msgstr "[color=gold]수정[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MODIFYING"
 msgstr "수정 중"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]MODIFYING[/color]"
 msgstr "[color=gold]수정 중[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "MODIFY"
 msgstr "수정"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]MODIFY[/color]"
 msgstr "[color=gold]수정[/color]"
 
-#: MainScreen.gd
-msgid "BOOSTER"
-msgstr "부스터"
+#: MainScreen.gd start_screen.gd items/PassiveDic.gd
+msgid "DEBUFFED"
+msgstr "디버프됨"
 
-#: MainScreen.gd
-msgid "[color=gold]BOOSTER[/color]"
-msgstr "[color=gold]부스터[/color]"
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]DEBUFFED[/color]"
+msgstr "[color=gold]디버프됨[/color]"
 
-#: MainScreen.gd
-msgid "BOOSTED"
-msgstr "증폭됨"
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFFING"
+msgstr "디버프 중"
 
-#: MainScreen.gd
-msgid "[color=gold]BOOSTED[/color]"
-msgstr "[color=gold]증폭됨[/color]"
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]DEBUFFING[/color]"
+msgstr "[color=gold]디버프 중[/color]"
 
-#: MainScreen.gd
-msgid "BOOSTS"
-msgstr "증폭"
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFFS"
+msgstr "디버프"
 
-#: MainScreen.gd
-msgid "[color=gold]BOOSTS[/color]"
-msgstr "[color=gold]증폭[/color]"
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]DEBUFFS[/color]"
+msgstr "[color=gold]디버프[/color]"
 
-#: MainScreen.gd
-msgid "BOOST"
-msgstr "증폭"
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFF"
+msgstr "디버프"
 
-#: MainScreen.gd
-msgid "[color=gold]BOOST[/color]"
-msgstr "[color=gold]증폭[/color]"
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]DEBUFF[/color]"
+msgstr "[color=gold]디버프[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd items/PassiveDic.gd
+msgid "BUFFED"
+msgstr "버프됨"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]BUFFED[/color]"
+msgstr "[color=gold]버프됨[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFFING"
+msgstr "버프 중"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]BUFFING[/color]"
+msgstr "[color=gold]버프 중[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFFS"
+msgstr "버프"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]BUFFS[/color]"
+msgstr "[color=gold]버프[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFF"
+msgstr "버프"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]BUFF[/color]"
+msgstr "[color=gold]버프[/color]"
+
+#: MainScreen.gd start_screen.tscn start_screen.gd
 msgid "PILLS"
 msgstr "알약"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]PILLS[/color]"
 msgstr "[color=gold]알약[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "PILL"
 msgstr "알약"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]PILL[/color]"
 msgstr "[color=gold]알약[/color]"
 
-#: MainScreen.gd
-msgid "COMBOS"
-msgstr "콤보"
-
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]COMBOS[/color]"
 msgstr "[color=gold]콤보[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "COMBO"
 msgstr "콤보"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]COMBO[/color]"
 msgstr "[color=gold]콤보[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TOTAL ASSETS"
 msgstr "총자산"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TOTAL ASSETS[/color]"
 msgstr "[color=gold]총자산[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "TOTAL ASSET"
 msgstr "총자산"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=gold]TOTAL ASSET[/color]"
 msgstr "[color=gold]총자산[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "DELETED"
 msgstr "삭제됨"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]DELETED[/color]"
 msgstr "[color=firebrick]삭제됨[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "DELETES"
 msgstr "삭제"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]DELETES[/color]"
 msgstr "[color=firebrick]삭제[/color]"
 
-#: MainScreen.gd start_screen.tscn
+#: MainScreen.gd start_screen.tscn start_screen.gd
 msgid "DELETE"
 msgstr "삭제"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]DELETE[/color]"
 msgstr "[color=firebrick]삭제[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=aqua][b]UNIQUE[/b][/color]"
-msgstr "[color=aqua][b]고유[/b][/color]"
+msgstr "[color=aqua][b]유니크[/b][/color]"
 
 #: MainScreen.gd
+msgid ""
+"[color=Mediumorchid][b]CURSED\n"
+"\n"
+"[/b][/color]"
+msgstr ""
+"[color=Mediumorchid][b]저주받음\n"
+"\n"
+"[/b][/color]"
+
+#: MainScreen.gd start_screen.gd
 msgid "[color=Peachpuff]SYSTEMS[/color]"
 msgstr "[color=Peachpuff]시스템[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
+msgid "AUTHORITIES"
+msgstr "당국"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Orchid]AUTHORITIES[/color]"
+msgstr "[color=Orchid]당국[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "PHARMAS"
+msgstr "제약"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Mediumaquamarine]PHARMAS[/color]"
+msgstr "[color=Mediumaquamarine]제약[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "IDEOLOGIES"
+msgstr "이데올로기"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Lightsteelblue]IDEOLOGIES[/color]"
+msgstr "[color=Lightsteelblue]이데올로기[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOOLS"
+msgstr "도구"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Orangered]TOOLS[/color]"
+msgstr "[color=Orangered]도구[/color]"
+
+#: MainScreen.gd start_screen.gd
 msgid "[color=Lime]BULLISH[/color]"
 msgstr "[color=Lime]강세[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=firebrick]BEARISH[/color]"
 msgstr "[color=firebrick]약세[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Peachpuff]SYSTEM[/color]"
 msgstr "[color=Peachpuff]시스템[/color]"
 
-#: MainScreen.gd
+#: MainScreen.gd start_screen.gd
 msgid "[color=Orchid]TRAP[/color]"
 msgstr "[color=Orchid]함정[/color]"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "AUTHORITY"
+msgstr "당국"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Orchid]AUTHORITY[/color]"
+msgstr "[color=Orchid]당국[/color]"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "PHARMA"
+msgstr "제약"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Mediumaquamarine]PHARMA[/color]"
+msgstr "[color=Mediumaquamarine]제약[/color]"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "IDEOLOGY"
+msgstr "이데올로기"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Lightsteelblue]IDEOLOGY[/color]"
+msgstr "[color=Lightsteelblue]이데올로기[/color]"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "TOOL"
+msgstr "도구"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=Orangered]TOOL[/color]"
+msgstr "[color=Orangered]도구[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]LOCKING[/color]"
+msgstr "[color=gold]잠금 중[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]LOCKED[/color]"
+msgstr "[color=gold]잠김[/color]"
+
+#: MainScreen.gd start_screen.gd
+msgid "[color=gold]LOCK[/color]"
+msgstr "[color=gold]잠금[/color]"
 
 #: MainScreen.gd
 msgid "[b]CARDS NEEDED FOR COMBO: "
@@ -1606,22 +1507,42 @@ msgstr "[b]콤보에 필요한 카드: "
 
 #: MainScreen.gd
 msgid ""
-"COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]COLOR[/color] ARE SET "
+"COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]TYPE[/color] ARE SET "
 "IN A ROW.\n"
-"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE, AND +2 TOKENS WILL BE GIVEN AS "
-"A BONUS."
+"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
 msgstr ""
-"콤보는 같은 [color=gold]색상[/color]의 카드가 연속으로 배치될 때 생성됩니"
-"다.\n"
-"콤보의 모든 카드는 한 번 더 발동하며, 보너스로 +2 토큰을 받습니다."
+"같은 [color=gold]타입[/color]의 카드가 연속으로 놓이면 콤보가 생성됩니다.\n"
+"콤보에 포함된 모든 카드는 한 번 더 발동됩니다."
 
 #: MainScreen.gd
 msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
 msgstr "[color=gold]다음 항목이 잠금 해제되었습니다:[/color]"
 
-#: MainScreen.gd items/ItemDic.gd
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
 msgid "SYSTEM"
 msgstr "시스템"
+
+#: MainScreen.gd
+msgid ""
+"SAME CARDS CAN BE MERGED.\n"
+"MERGED CARD WILL GET +1 TRIGGER COUNT FOR THE DAY.\n"
+"CARD USED FOR MERGE WILL BE PERMANENTLY DELETED."
+msgstr ""
+"동일한 카드를 합성할 수 있습니다.\n"
+"합성된 카드는 당일 발동 횟수가 +1회 증가합니다.\n"
+"합성에 사용된 카드는 영구적으로 삭제됩니다."
+
+#: MainScreen.gd
+msgid "[b]MAX INTEREST: "
+msgstr "[b]최대 이자: "
+
+#: MainScreen.gd
+msgid "[b]EXPECTED INTEREST: "
+msgstr "[b]예상 이자: "
+
+#: MainScreen.gd
+msgid "AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD."
+msgstr "매일 업무가 끝날 때, 보유한 토큰 5개당 토큰 1개를 얻습니다."
 
 #: MainScreen.gd
 msgid "10000"
@@ -1644,6 +1565,16 @@ msgid "MAX"
 msgstr "최대"
 
 #: MainScreen.gd
+msgid ""
+"[center]QUICK RESTART\n"
+"[font_size=20]\n"
+"THIS WILL NOT INCREASE YOUR LIFETIME LOSS COUNT, AS YOU ARE IN INFINITY MODE."
+msgstr ""
+"[center]빠른 재시작\n"
+"[font_size=20]\n"
+"무한 모드에서는 통산 패배 횟수가 증가하지 않습니다."
+
+#: MainScreen.gd
 msgid "[color=lightblue]SMALL"
 msgstr "[color=lightblue]소형"
 
@@ -1651,9 +1582,13 @@ msgstr "[color=lightblue]소형"
 msgid "[color=lightyellow]LARGE"
 msgstr "[color=lightyellow]대형"
 
+#: MainScreen.gd
+msgid "RUN DATA COPIED TO CLIPBOARD!"
+msgstr "런 데이터가 클립보드에 복사되었습니다!"
+
 #: items/ItemDic.gd
 msgid "MISSING"
-msgstr "누락"
+msgstr "누락됨"
 
 #: items/ItemDic.gd
 msgid "NOTHING"
@@ -1668,8 +1603,8 @@ msgid ""
 "BULL CARDS SPECIALIZE IN:\n"
 "LIFTING STOCK PRICES"
 msgstr ""
-"황소 카드의 전문 분야:\n"
-"주가 상승"
+"황소 카드는 다음 분야에 특화되어 있습니다:\n"
+"주가 부양"
 
 #: items/ItemDic.gd
 msgid "THE BEAR"
@@ -1681,7 +1616,7 @@ msgid ""
 "\n"
 "LOWERING STOCK PRICES"
 msgstr ""
-"곰 카드의 전문 분야:\n"
+"곰 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
 "주가 하락"
 
@@ -1696,14 +1631,14 @@ msgid ""
 "+ORDER BASED CARDS\n"
 "+BUFFS"
 msgstr ""
-"시스템 카드의 전문 분야:\n"
+"시스템 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
 "+순서 기반 카드\n"
 "+버프"
 
-#: items/ItemDic.gd
-msgid "EGG"
-msgstr "알"
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "BLACK SWAN"
+msgstr "블랙 스완"
 
 #: items/ItemDic.gd
 msgid ""
@@ -1711,7 +1646,7 @@ msgid ""
 "\n"
 "+TOKEN MANIPULATION"
 msgstr ""
-"조류 카드의 전문 분야:\n"
+"조류 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
 "+토큰 조작"
 
@@ -1725,9 +1660,23 @@ msgid ""
 "\n"
 "+PRICE CONTROL"
 msgstr ""
-"투자자 카드의 전문 분야:\n"
+"투자자 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
-"+주가 통제"
+"+주가 제어"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "BIG PHARMA"
+msgstr "빅 파마"
+
+#: items/ItemDic.gd
+msgid ""
+"PHARMA CARDS SPECIALIZE IN:\n"
+"\n"
+"+PILLS"
+msgstr ""
+"제약 카드는 다음 분야에 특화되어 있습니다:\n"
+"\n"
+"+알약"
 
 #: items/ItemDic.gd Singletons/SaveNum.gd
 msgid "APE"
@@ -1740,9 +1689,9 @@ msgid ""
 "+DECK THICKENING\n"
 "+MONKEY DUPLICATION"
 msgstr ""
-"원숭이 카드의 전문 분야:\n"
+"원숭이 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
-"+덱 불리기\n"
+"+덱 확장\n"
 "+원숭이 복제"
 
 #: items/ItemDic.gd
@@ -1756,9 +1705,9 @@ msgid ""
 "+LIMITED-USE CARDS\n"
 "+CARD DELETES"
 msgstr ""
-"고물 카드의 전문 분야:\n"
+"잡동사니 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
-"+제한된 사용 횟수 카드\n"
+"+사용 횟수 제한 카드\n"
 "+카드 삭제"
 
 #: items/ItemDic.gd
@@ -1771,9 +1720,53 @@ msgid ""
 "\n"
 "+RARE CARDS"
 msgstr ""
-"글리치 카드의 전문 분야:\n"
+"글리치 카드는 다음 분야에 특화되어 있습니다:\n"
 "\n"
 "+희귀 카드"
+
+#: items/ItemDic.gd
+msgid "THE PEOPLE"
+msgstr "민중"
+
+#: items/ItemDic.gd
+msgid ""
+"IDEOLOGY CARDS SPECIALIZE IN:\n"
+"\n"
+"+DISCARDING CARDS\n"
+"+DRAWING CARDS"
+msgstr ""
+"이데올로기 카드는 다음 분야에 특화되어 있습니다:\n"
+"\n"
+"+카드 버리기\n"
+"+카드 뽑기"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd items/PassiveDic.gd
+msgid "FALLING KNIFE"
+msgstr "떨어지는 칼날"
+
+#: items/ItemDic.gd
+msgid ""
+"TOOL CARDS SPECIALIZE IN:\n"
+"\n"
+"+RETRIGGERS"
+msgstr ""
+"도구 카드는 다음 분야에 특화되어 있습니다:\n"
+"\n"
+"+재발동"
+
+#: items/ItemDic.gd
+msgid "AGITATOR"
+msgstr "선동가"
+
+#: items/ItemDic.gd
+msgid ""
+"AUTHORITY CARDS SPECIALIZE IN:\n"
+"\n"
+"+LOCKING CARDS IN QUEUE"
+msgstr ""
+"당국 카드는 다음 분야에 특화되어 있습니다:\n"
+"\n"
+"+대기열 내 카드 잠금"
 
 #: items/ItemDic.gd
 msgid "BULL: 0"
@@ -1829,7 +1822,7 @@ msgstr "송아지"
 
 #: items/ItemDic.gd
 msgid "BULL STATUE"
-msgstr "황소 조각상"
+msgstr "황소상"
 
 #: items/ItemDic.gd
 msgid "BEAR: 0"
@@ -1885,7 +1878,7 @@ msgstr "아기곰"
 
 #: items/ItemDic.gd
 msgid "BEAR STATUE"
-msgstr "곰 조각상"
+msgstr "곰상"
 
 #: items/ItemDic.gd
 msgid "REPEATER"
@@ -1895,25 +1888,13 @@ msgstr "리피터"
 msgid "20: ADAPTIVE"
 msgstr "20: 적응형"
 
+#: items/ItemDic.gd items/PassiveDic.gd items/PillsDic.gd
+msgid "LOCKED"
+msgstr "잠김"
+
 #: items/ItemDic.gd
 msgid "NULL"
 msgstr "널"
-
-#: items/ItemDic.gd
-msgid "EARLY BIRD"
-msgstr "얼리 버드"
-
-#: items/ItemDic.gd
-msgid "DOVE"
-msgstr "비둘기"
-
-#: items/ItemDic.gd
-msgid "THE EXPERT"
-msgstr "전문가"
-
-#: items/ItemDic.gd
-msgid "DEMAND SHOCK"
-msgstr "수요 충격"
 
 #: items/ItemDic.gd
 msgid "THE WHALE"
@@ -1928,10 +1909,6 @@ msgid "TRAP"
 msgstr "함정"
 
 #: items/ItemDic.gd
-msgid "COWBOY"
-msgstr "카우보이"
-
-#: items/ItemDic.gd
 msgid "CHAMP"
 msgstr "챔프"
 
@@ -1940,36 +1917,12 @@ msgid "OPTIMIST"
 msgstr "낙관론자"
 
 #: items/ItemDic.gd
-msgid "Q/E"
-msgstr "양적완화"
-
-#: items/ItemDic.gd
-msgid "BIRDMAN"
-msgstr "버드맨"
-
-#: items/ItemDic.gd
 msgid "THE TRIBE"
 msgstr "부족"
-
-#: items/ItemDic.gd
-msgid "THE MINOTAUR"
-msgstr "미노타우로스"
-
-#: items/ItemDic.gd
-msgid "PHISHING"
-msgstr "피싱"
-
-#: items/ItemDic.gd
-msgid "GHOST TRADES"
-msgstr "유령 거래"
 
 #: items/ItemDic.gd Singletons/SaveNum.gd
 msgid "NONE"
 msgstr "없음"
-
-#: items/ItemDic.gd
-msgid "PANIC BUY"
-msgstr "패닉 바잉"
 
 #: items/ItemDic.gd
 msgid "THE ORACLE"
@@ -1981,7 +1934,7 @@ msgstr "과충전"
 
 #: items/ItemDic.gd
 msgid "WHITE SWAN"
-msgstr "화이트 스완"
+msgstr "백조"
 
 #: items/ItemDic.gd
 msgid "THE INSIDER"
@@ -1989,7 +1942,7 @@ msgstr "인사이더"
 
 #: items/ItemDic.gd
 msgid "THE GREEDY"
-msgstr "탐욕스러운 자"
+msgstr "탐욕가"
 
 #: items/ItemDic.gd
 msgid "THE OPPORTUNIST"
@@ -2000,12 +1953,16 @@ msgid "SURFER"
 msgstr "서퍼"
 
 #: items/ItemDic.gd
+msgid "THE DOOMSAYER"
+msgstr "파멸론자"
+
+#: items/ItemDic.gd
 msgid "BUY LIMIT ORDER"
-msgstr "지정가 매수"
+msgstr "지정가 매수 주문"
 
 #: items/ItemDic.gd
 msgid "OPENING TRADE"
-msgstr "개시 거래"
+msgstr "시초가 거래"
 
 #: items/ItemDic.gd
 msgid "1.1X LEVERAGE"
@@ -2013,7 +1970,7 @@ msgstr "1.1배 레버리지"
 
 #: items/ItemDic.gd
 msgid "HIGH FREQUENCY"
-msgstr "고빈도"
+msgstr "고빈도 매매"
 
 #: items/ItemDic.gd
 msgid "2X LEVERAGE"
@@ -2025,11 +1982,11 @@ msgstr "유인원"
 
 #: items/ItemDic.gd
 msgid "MATING SEASON"
-msgstr "짝짓기 철"
+msgstr "짝짓기 시즌"
 
 #: items/ItemDic.gd
-msgid "HOST"
-msgstr "숙주"
+msgid "CLONE"
+msgstr "클론"
 
 #: items/ItemDic.gd
 msgid "TRIBE"
@@ -2042,6 +1999,10 @@ msgstr "퇴화"
 #: items/ItemDic.gd
 msgid "CROW"
 msgstr "까마귀"
+
+#: items/ItemDic.gd
+msgid "DOVE"
+msgstr "비둘기"
 
 #: items/ItemDic.gd
 msgid "PELICAN"
@@ -2057,7 +2018,7 @@ msgstr "재활용 전문가"
 
 #: items/ItemDic.gd
 msgid "NEW MEDIA"
-msgstr "뉴미디어"
+msgstr "뉴 미디어"
 
 #: items/ItemDic.gd
 msgid "LOTTERY TICKET"
@@ -2080,30 +2041,6 @@ msgid "INVISIBLE HAND"
 msgstr "보이지 않는 손"
 
 #: items/ItemDic.gd
-msgid "SLEEPING OWL"
-msgstr "잠자는 부엉이"
-
-#: items/ItemDic.gd
-msgid "HAWK"
-msgstr "매"
-
-#: items/ItemDic.gd
-msgid "SUPPLY SHOCK"
-msgstr "공급 충격"
-
-#: items/ItemDic.gd
-msgid "BAGHOLDER"
-msgstr "존버"
-
-#: items/ItemDic.gd
-msgid "INFLATION"
-msgstr "인플레이션"
-
-#: items/ItemDic.gd
-msgid "NEW NORMAL"
-msgstr "뉴 노멀"
-
-#: items/ItemDic.gd
 msgid "APES"
 msgstr "유인원"
 
@@ -2120,24 +2057,12 @@ msgid "PESSIMIST"
 msgstr "비관론자"
 
 #: items/ItemDic.gd
-msgid "Q/T"
-msgstr "양적긴축"
-
-#: items/ItemDic.gd
 msgid "TRADE GURU"
 msgstr "자칭 거래 도사"
 
 #: items/ItemDic.gd
-msgid "MOTHER BEAR"
-msgstr "어미곰"
-
-#: items/ItemDic.gd
 msgid "MONKEY BUSINESS"
 msgstr "원숭이 사업"
-
-#: items/ItemDic.gd
-msgid "SPAM CALLS"
-msgstr "스팸 전화"
 
 #: items/ItemDic.gd
 msgid "CHAOS"
@@ -2148,16 +2073,8 @@ msgid "ALL"
 msgstr "모두"
 
 #: items/ItemDic.gd
-msgid "PANIC SELL"
-msgstr "패닉 셀링"
-
-#: items/ItemDic.gd
 msgid "THE MIRROR"
 msgstr "거울"
-
-#: items/ItemDic.gd
-msgid "BLACK SWAN"
-msgstr "블랙 스완"
 
 #: items/ItemDic.gd
 msgid "THE OUTSIDER"
@@ -2177,15 +2094,15 @@ msgstr "경찰"
 
 #: items/ItemDic.gd
 msgid "THE REBEL"
-msgstr "반항아"
+msgstr "반역자"
 
 #: items/ItemDic.gd
-msgid "SELL LIMIT ORDER"
-msgstr "지정가 매도"
+msgid "LIMIT ORDER"
+msgstr "지정가 주문"
 
 #: items/ItemDic.gd
 msgid "CLOSING TRADE"
-msgstr "마감 거래"
+msgstr "종가 거래"
 
 #: items/ItemDic.gd
 msgid "NOISE"
@@ -2197,7 +2114,7 @@ msgstr "재평가"
 
 #: items/ItemDic.gd
 msgid "SCALE IN"
-msgstr "물타기"
+msgstr "분할 매수"
 
 #: items/ItemDic.gd
 msgid "BUG"
@@ -2205,7 +2122,7 @@ msgstr "버그"
 
 #: items/ItemDic.gd
 msgid "FLATTENING"
-msgstr "플래트닝"
+msgstr "평탄화"
 
 #: items/ItemDic.gd
 msgid "MONKEY'S PAW"
@@ -2213,7 +2130,15 @@ msgstr "원숭이 손"
 
 #: items/ItemDic.gd
 msgid "RAVEN"
-msgstr "큰까마귀"
+msgstr "레이븐"
+
+#: items/ItemDic.gd
+msgid "HAWK"
+msgstr "매"
+
+#: items/ItemDic.gd
+msgid "EGG"
+msgstr "알"
 
 #: items/ItemDic.gd
 msgid "GOOSE"
@@ -2228,20 +2153,20 @@ msgid "COUNTERFEIT BILL"
 msgstr "위조지폐"
 
 #: items/ItemDic.gd
-msgid "BANANA PEEL"
-msgstr "바나나 껍질"
+msgid "PLASTIC BOTTLES"
+msgstr "플라스틱 병"
 
 #: items/ItemDic.gd
 msgid "FLIES"
-msgstr "파리 떼"
+msgstr "파리떼"
 
 #: items/ItemDic.gd
 msgid "LOOTBOX"
 msgstr "전리품 상자"
 
 #: items/ItemDic.gd
-msgid "TAXIDERMIED BIRD"
-msgstr "박제된 새"
+msgid "TAXIDERMY"
+msgstr "박제"
 
 #: items/ItemDic.gd
 msgid "MIRROR"
@@ -2253,7 +2178,7 @@ msgstr "무효화"
 
 #: items/ItemDic.gd
 msgid "THE CONTROLLER"
-msgstr "통제관"
+msgstr "컨트롤러"
 
 #: items/ItemDic.gd
 msgid "LONER"
@@ -2262,6 +2187,178 @@ msgstr "외톨이"
 #: items/ItemDic.gd
 msgid "DUMMY DATA"
 msgstr "더미 데이터"
+
+#: items/ItemDic.gd
+msgid "CLINICAL SUCCESS"
+msgstr "임상 성공"
+
+#: items/ItemDic.gd
+msgid "HEALTH INSURANCE"
+msgstr "의료보험"
+
+#: items/ItemDic.gd
+msgid "PUBLIC HEALTHCARE"
+msgstr "공공의료"
+
+#: items/ItemDic.gd
+msgid "PANDEMIC"
+msgstr "팬데믹"
+
+#: items/ItemDic.gd
+msgid "EVERGREENING"
+msgstr "에버그리닝"
+
+#: items/ItemDic.gd
+msgid "OPTIMISM"
+msgstr "낙관론"
+
+#: items/ItemDic.gd
+msgid "CORPORATISM"
+msgstr "코포라티즘"
+
+#: items/ItemDic.gd
+msgid "POPULISM"
+msgstr "포퓰리즘"
+
+#: items/ItemDic.gd
+msgid "TRANSHUMANISM"
+msgstr "트랜스휴머니즘"
+
+#: items/ItemDic.gd
+msgid "CAPITALISM"
+msgstr "자본주의"
+
+#: items/ItemDic.gd
+msgid "LADDER"
+msgstr "사다리"
+
+#: items/ItemDic.gd
+msgid "METRONOME"
+msgstr "메트로놈"
+
+#: items/ItemDic.gd
+msgid "SLEDGEHAMMER"
+msgstr "슬레지해머"
+
+#: items/ItemDic.gd
+msgid "CLOCKWORK"
+msgstr "태엽 장치"
+
+#: items/ItemDic.gd
+msgid "THE CUP"
+msgstr "컵"
+
+#: items/ItemDic.gd
+msgid "MISINFORMATION"
+msgstr "오보"
+
+#: items/ItemDic.gd
+msgid "ENFORCEMENT"
+msgstr "집행"
+
+#: items/ItemDic.gd
+msgid "CURFEW"
+msgstr "통행금지"
+
+#: items/ItemDic.gd
+msgid "BRAINWASH"
+msgstr "세뇌"
+
+#: items/ItemDic.gd
+msgid "FANATICS"
+msgstr "열성팬"
+
+#: items/ItemDic.gd
+msgid "SYNTHESIZE"
+msgstr "합성"
+
+#: items/ItemDic.gd
+msgid "OSTRICH"
+msgstr "타조"
+
+#: items/ItemDic.gd
+msgid "CLINICAL FAILURE"
+msgstr "임상 실패"
+
+#: items/ItemDic.gd
+msgid "SIDE-EFFECTS"
+msgstr "부작용"
+
+#: items/ItemDic.gd
+msgid "TRIAL"
+msgstr "재판"
+
+#: items/ItemDic.gd
+msgid "VACCINE"
+msgstr "백신"
+
+#: items/ItemDic.gd
+msgid "OFF-LABEL"
+msgstr "오프라벨"
+
+#: items/ItemDic.gd
+msgid "PESSIMISM"
+msgstr "비관론"
+
+#: items/ItemDic.gd
+msgid "UTILITARIANISM"
+msgstr "공리주의"
+
+#: items/ItemDic.gd
+msgid "ABSOLUTISM"
+msgstr "전제주의"
+
+#: items/ItemDic.gd
+msgid "COMMUNISM"
+msgstr "공산주의"
+
+#: items/ItemDic.gd
+msgid "ANARCHISM"
+msgstr "아나키즘"
+
+#: items/ItemDic.gd
+msgid "ROPE"
+msgstr "밧줄"
+
+#: items/ItemDic.gd
+msgid "DYNAMITE"
+msgstr "다이너마이트"
+
+#: items/ItemDic.gd
+msgid "ANCHOR"
+msgstr "닻"
+
+#: items/ItemDic.gd
+msgid "CATALYST"
+msgstr "기폭제"
+
+#: items/ItemDic.gd
+msgid "REVOLVING DOOR"
+msgstr "회전문"
+
+#: items/ItemDic.gd
+msgid "DISINFORMATION"
+msgstr "허위 정보"
+
+#: items/ItemDic.gd
+msgid "SECURITY"
+msgstr "보안"
+
+#: items/ItemDic.gd
+msgid "CONSCRIPTION"
+msgstr "징병"
+
+#: items/ItemDic.gd
+msgid "TARIFFS"
+msgstr "관세"
+
+#: items/ItemDic.gd
+msgid "CENSORSHIP"
+msgstr "검열"
+
+#: items/ItemDic.gd
+msgid "PRESCRIPTION"
+msgstr "처방"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2298,58 +2395,28 @@ msgid "+3% PRICE"
 msgstr "주가 +3%"
 
 #: items/ItemDic.gd
-msgid "+4% PRICE"
-msgstr "주가 +4%"
+msgid "+4% PRICE."
+msgstr "주가 +4%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+5% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +5%"
+msgid "+5% PRICE."
+msgstr "주가 +5%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+6% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +6%"
+msgid "+6% PRICE."
+msgstr "주가 +6%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+7% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +7%"
+msgid "+7% PRICE."
+msgstr "주가 +7%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+8% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +8%"
+msgid "+8% PRICE."
+msgstr "주가 +8%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+9% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +9%"
+msgid "+9% PRICE."
+msgstr "주가 +9%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2367,7 +2434,8 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "IF ADJACENT TO BULL CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
-msgstr "황소 카드(들) 옆에 있으면 해당 카드들과 이 카드를 함께 삭제합니다."
+msgstr ""
+"황소 카드와 인접할 경우, 해당 카드들을 삭제하고 이 카드 또한 삭제합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2406,58 +2474,28 @@ msgid "-3% PRICE"
 msgstr "주가 -3%"
 
 #: items/ItemDic.gd
-msgid "-4% PRICE"
-msgstr "주가 -4%"
+msgid "-4% PRICE."
+msgstr "주가 -4%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-5% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 -5%"
+msgid "-5% PRICE."
+msgstr "주가 -5%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-6% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 -6%"
+msgid "-6% PRICE."
+msgstr "주가 -6%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-7% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 -7%"
+msgid "-7% PRICE."
+msgstr "주가 -7%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-8% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 -8%"
+msgid "-8% PRICE."
+msgstr "주가 -8%."
 
 #: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-9% PRICE"
-msgstr ""
-"고급\n"
-"\n"
-"주가 -9%"
+msgid "-9% PRICE."
+msgstr "주가 -9%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2475,7 +2513,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "IF ADJACENT TO BEAR CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
-msgstr "곰 카드(들) 옆에 있으면 해당 카드들과 이 카드를 함께 삭제합니다."
+msgstr "곰 카드와 인접할 경우, 해당 카드들을 삭제하고 이 카드 또한 삭제합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2498,136 +2536,219 @@ msgstr ""
 "인접한 카드들을 무작위 곰 카드로 변환합니다."
 
 #: items/ItemDic.gd
+msgid "CARD NOT FOUND YET."
+msgstr "아직 카드를 발견하지 못했습니다."
+
+#: items/ItemDic.gd
 msgid ""
-"+10% PRICE IF QUEUED IN FIRST SLOT.\n"
+"-5% PRICE.\n"
+"\n"
+"THIS CARD IS CONSIDERED TO HAVE ALL TYPES."
+msgstr ""
+"주가 -5%.\n"
+"\n"
+"이 카드는 모든 타입을 가진 것으로 간주됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"유니크\n"
+"\n"
+"주가를 +$10만큼 수정합니다.\n"
+"\n"
+"이 카드는 3번 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"주가를 +$10만큼 수정합니다.\n"
+"\n"
+"이 카드는 3번 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"IF PRICE IS UNDER $100, +10% PRICE.\n"
 "\n"
 "OTHERWISE, DOES NOTHING."
 msgstr ""
-"대기열 첫 번째 슬롯에 있을 경우 주가 +10%.\n"
+"주가가 $100 미만일 경우, 주가 +10%.\n"
 "\n"
-"그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid "+5% PRICE"
-msgstr "주가 +5%"
-
-#: items/ItemDic.gd
-msgid ""
-"+7% PRICE.\n"
-"\n"
-"DELETED FROM DECK AFTER 3 TRIGGERS"
-msgstr ""
-"주가 +7%.\n"
-"\n"
-"3번 발동 후 덱에서 삭제됨"
+"그렇지 않으면 아무 효과가 없습니다."
 
 #: items/ItemDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"+0% PRICE.\n"
+"+10% PRICE.\n"
 "\n"
-"DELETE ALL INVESTORS IN QUEUE.\n"
-"FOR EACH CARD DELETED THIS WAY, PERMANENTLY INCREASE THIS CARD'S EFFECT BY "
-"+1%."
+"IF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
+"EFFECT BY -2%.\n"
+"(MAX: -30%)"
 msgstr ""
 "고급\n"
 "\n"
-"주가 +0%.\n"
+"주가 +10%.\n"
 "\n"
-"대기열의 모든 투자자 카드를 삭제합니다.\n"
-"이 방식으로 삭제된 카드 하나당 이 카드의 효과가 영구적으로 +1% 증가합니다."
+"발동 후 주가가 $100를 초과하면, 이 카드의 효과를 영구적으로 -2%만큼 수정합니"
+"다.\n"
+"(최대: -30%)"
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+4% PRICE.\n"
+"\n"
+"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
+"EVERY CARD DELETED THIS WAY."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 +4%.\n"
+"\n"
+"대기열의 모든 투자자 카드를 삭제하고, 삭제된 카드 한 장당 이 카드의 효과를 일"
+"시적으로 두 배로 늘립니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-15% PRICE."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 -15%."
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"BUY MAXIMUM AMOUNT OF SHARES POSSIBLE. IF OWNING NEGATIVE AMOUNT OF SHARES, "
+"BUY THEM BACK INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+"유니크\n"
+"\n"
+"가능한 최대 수량의 주식을 매수합니다. 공매도 포지션(음수 수량)인 경우 대신 주"
+"식을 되삽니다.\n"
+"\n"
+"(이 카드는 삭제하거나 변환할 수 없습니다)"
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN FIRST SLOT, PRICE +10%.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"첫 번째 슬롯에 있을 경우, 주가 +10%.\n"
+"\n"
+"그렇지 않으면 아무 효과가 없습니다."
+
+#: items/ItemDic.gd
+msgid ""
+"BUY EXTRA SHARES EQUAL TO 10% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+"보유한 주식 수량의 10%만큼 추가로 매수합니다.\n"
+"\n"
+"잔고가 부족하더라도 매수를 진행합니다."
 
 #: items/ItemDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"+xxx% PRICE.\n"
+"PRICE +xxx%\n"
 "\n"
-"IF ADJACENT TO A BIRD, DELETE IT.\n"
-"FOR EVERY 5 CARDS DELETED THIS WAY, EFFECT INCREASES BY +10%"
+"IF QUEUED IN ONE OF FIRST THREE SLOTS, GIVE +1 TRIGGER COUNT TO THE CARD ON "
+"THE RIGHT."
 msgstr ""
 "고급\n"
 "\n"
-"주가 +xxx%.\n"
+"주가 +xxx%\n"
 "\n"
-"새와 인접하면 그 새를 제거합니다.\n"
-"이 효과로 카드 5장을 제거할 때마다 효과가 +10% 증가합니다."
-
-#: items/ItemDic.gd
-msgid "IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL."
-msgstr "곰 카드 옆에 있으면 해당 카드와 이 카드를 함께 삭제합니다."
+"앞의 세 슬롯 중 하나에 있을 경우, 오른쪽에 있는 카드에 발동 횟수 +1회를 부여"
+"합니다."
 
 #: items/ItemDic.gd
 msgid ""
 "RARE\n"
 "\n"
-"DOES NOT AFFECT THE PRICE.\n"
+"BUY EXTRA SHARES EQUAL TO THE SHARE AMOUNT HELD, EVEN IF BALANCE IS "
+"INSUFFICIENT.\n"
 "\n"
-"IF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)"
+"THEN, SHUFFLE ALL OTHER CARD'S POSITIONS."
 msgstr ""
 "희귀\n"
 "\n"
-"주가에 영향을 주지 않습니다.\n"
+"잔고가 부족하더라도 보유한 주식 수량만큼 추가로 매수합니다.\n"
 "\n"
-"숫자가 매겨진 황소 카드 옆에 있으면 해당 카드의 효과를 +1% 강화합니다 (최대 "
-"9)"
+"그 후, 다른 모든 카드의 위치를 섞습니다."
 
 #: items/ItemDic.gd
 msgid ""
-"RARE\n"
+"UNIQUE\n"
 "\n"
-"REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
-"80% CHANCE TO BE DELETED AFTER TRIGGERING."
+"-0% PRICE.\n"
+"EFFECT MODIFIED BY -2% FOR EACH COPY OF THIS CARD IN DECK.\n"
+"\n"
+"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
 msgstr ""
-"희귀\n"
+"유니크\n"
 "\n"
-"이 카드의 왼쪽에 있는 모든 카드를 반복합니다.\n"
-"발동 후 80% 확률로 삭제됩니다."
+"주가 -0%.\n"
+"덱에 있는 이 카드의 복사본 하나당 효과가 -2%만큼 수정됩니다.\n"
+"\n"
+"왼쪽에 있는 카드를 이 카드의 복사본으로 변환합니다."
 
 #: items/ItemDic.gd
 msgid ""
 "+?% PRICE.\n"
 "\n"
-"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +10% UPON DRAWING."
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +1% TO +8% UPON DRAWING."
 msgstr ""
 "주가 +?%.\n"
 "\n"
-"이 카드의 효과는 뽑을 때 +0%에서 +10% 사이에서 무작위로 결정됩니다."
+"이 카드의 효과는 카드를 뽑을 때 +1%에서 +8% 사이로 무작위 결정됩니다."
 
 #: items/ItemDic.gd
 msgid ""
-"+10% PRICE IF PRICE IS UNDER $100.\n"
+"+1% PRICE.\n"
 "\n"
-"DOES NOTHING OTHERWISE."
+"ADD A COPY OF ADJACENT MONKEY CARDS THAT IS NOT NAMED MATING SEASON, INTO "
+"THE DECK.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
 msgstr ""
-"주가가 $100 미만일 경우 주가 +10%.\n"
+"주가 +1%.\n"
 "\n"
-"그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid ""
-"+$5 TO PRICE.\n"
+"인접한 원숭이 카드 중 '짝짓기 시즌'이 아닌 카드의 복사본을 덱에 추가합니다.\n"
 "\n"
-"THIS CARD HAS NO EFFECT IF PRICE IS UNDER $10."
-msgstr ""
-"주가 +$5.\n"
-"\n"
-"주가가 $10 미만일 경우 이 카드는 효과가 없습니다."
+"(복사된 카드는 버린 카드 더미에 추가됩니다.)"
 
 #: items/ItemDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"+3% PRICE.\n"
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"CARD ON THE LEFT.\n"
 "\n"
-"IF ADJACENT TO AN INVESTOR OR A BIRD, PRICE +7% INSTEAD."
+"THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
 msgstr ""
 "고급\n"
 "\n"
-"주가 +3%.\n"
+"왼쪽에 있는 카드가 원숭이 타입일 경우, 영구적으로 왼쪽 카드로 변환됩니다.\n"
 "\n"
-"투자자 또는 새 카드 옆에 있을 경우, 대신 주가 +7%."
+"변환된 후 이 카드가 다시 발동됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2635,146 +2756,43 @@ msgid ""
 "\n"
 "+xxx% PRICE.\n"
 "\n"
-"EFFECT INCREASES BY +1% FOR EACH MONKEY CARD IN DECK."
+"EFFECT INCREASES BY +0.5% FOR EACH MONKEY CARD IN WHOLE DECK.\n"
+"\n"
+"DELETE A RANDOM CARD IN QUEUE AFTER TRIGGERING."
 msgstr ""
 "고급\n"
 "\n"
 "주가 +xxx%.\n"
 "\n"
-"덱에 있는 원숭이 카드 하나당 효과가 +1% 증가합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
+"전체 덱에 있는 원숭이 카드 하나당 효과가 +0.5% 증가합니다.\n"
 "\n"
-"DOES NOT AFFECT THE PRICE.\n"
-"\n"
-"TRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS."
-msgstr ""
-"고급\n"
-"\n"
-"주가에 영향을 주지 않습니다.\n"
-"\n"
-"인접한 투자자 카드를 황소[color=green]:V[/color] 카드로 변환합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+3% PRICE.\n"
-"\n"
-"GAIN +1 TRIGGER COUNT FOR EACH DISRUPTION CARD QUEUED"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +3%.\n"
-"\n"
-"대기열의 교란 카드 하나당 발동 횟수 +1을 얻습니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+7% PRICE. THIS CARD HAS NO TYPE."
-msgstr ""
-"고급\n"
-"\n"
-"주가 +7%.\n"
-"이 카드는 종류가 없습니다."
+"발동 후 대기열의 무작위 카드 하나를 삭제합니다."
 
 #: items/ItemDic.gd
 msgid ""
 "RARE\n"
 "\n"
-"+20% PRICE.\n"
-"\n"
-"HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
+"CARDS."
 msgstr ""
 "희귀\n"
 "\n"
-"주가 +20%.\n"
-"\n"
-"발동 후 1/2 확률로 삭제됩니다."
+"대기열에 있는 원숭이가 아닌 모든 카드를 무작위 일반 또는 고급 원숭이 카드로 "
+"변환합니다."
 
 #: items/ItemDic.gd
 msgid ""
-"RARE\n"
-"\n"
-"IF CURRENT PRICE IS BELOW $50, +5% PRICE.\n"
-"\n"
-"EFFECT IS PERMENANTLY DOUBLED EVERYTIME THIS CARD IS TRIGGERED."
+"+1% PRICE.\n"
+"GAIN +1 TOKENS."
 msgstr ""
-"희귀\n"
-"\n"
-"현재 주가가 $50 미만일 경우, 주가 +5%.\n"
-"\n"
-"이 카드가 발동될 때마다 효과가 영구적으로 두 배가 됩니다."
+"주가 +1%.\n"
+"토큰 1개를 얻습니다."
 
 #: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
-"\n"
-"THIS CARD IS DELETED AFTER 5 TRIGGERS."
+msgid "IF HOLDING 10 OR LESS TOKENS, PRICE +10%. OTHERWISE, DOES NOTHING."
 msgstr ""
-"희귀\n"
-"\n"
-"오른쪽 카드에 발동 횟수 +2를 부여합니다.\n"
-"\n"
-"이 카드는 5번 발동 후 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"+10% PRICE."
-msgstr ""
-"희귀\n"
-"\n"
-"주가 +10%."
-
-#: items/ItemDic.gd
-msgid ""
-"-10% PRICE.\n"
-"\n"
-"DOES NOTHING IF QUEUED IN FIRST SLOT."
-msgstr ""
-"주가 -10%.\n"
-"\n"
-"대기열 첫 번째 슬롯에 있을 경우 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid "-5% PRICE"
-msgstr "주가 -5%"
-
-#: items/ItemDic.gd
-msgid "IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL."
-msgstr "황소 카드 옆에 있으면 해당 카드와 이 카드를 함께 삭제합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"-7% PRICE.\n"
-"\n"
-"DELETED FROM DECK AFTER 3 TRIGGER(S)"
-msgstr ""
-"주가 -7%.\n"
-"\n"
-"3번 발동 후 덱에서 삭제됨"
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-5% PRICE.\n"
-"\n"
-"PERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER."
-msgstr ""
-"고급\n"
-"\n"
-"주가 -5%.\n"
-"\n"
-"발동 시 고급 및 희귀 카드를 찾을 확률이 영구적으로 증가합니다."
+"보유한 토큰이 10개 이하일 경우, 주가 +10%. 그렇지 않으면 아무 효과가 없습니"
+"다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2800,478 +2818,13 @@ msgstr ""
 msgid ""
 "UNCOMMON\n"
 "\n"
-"-10% PRICE.\n"
-"\n"
-"EFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING."
-msgstr ""
-"고급\n"
-"\n"
-"주가 -10%.\n"
-"\n"
-"발동 후 효과가 영구적으로 +1% 수정됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"-3% PRICE.\n"
-"\n"
-"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
-msgstr ""
-"희귀\n"
-"\n"
-"주가 -3%.\n"
-"\n"
-"왼쪽 카드를 이 카드의 복사본으로 변환합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"SET PRICE TO $100.\n"
-"\n"
-"THIS CARD IS DELETED AFTER TRIGGERING."
-msgstr ""
-"희귀\n"
-"\n"
-"주가를 $100로 설정합니다.\n"
-"\n"
-"이 카드는 발동 후 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"-?% PRICE.\n"
-"\n"
-"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -10% UPON DRAWING."
-msgstr ""
-"주가 -?%.\n"
-"\n"
-"이 카드의 효과는 뽑을 때 -0%에서 -10% 사이에서 무작위로 결정됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"-10% PRICE IF PRICE IS OVER $150.\n"
-"\n"
-"DOES NOTHING OTHERWISE."
-msgstr ""
-"주가가 $150를 초과할 경우 주가 -10%.\n"
-"\n"
-"그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid ""
-"-$5 TO PRICE.\n"
-"\n"
-"THIS CARD HAS NO EFFECT IF PRICE IS UNDER $20."
-msgstr ""
-"주가 -$5.\n"
-"\n"
-"주가가 $20 미만일 경우 이 카드는 효과가 없습니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-5% PRICE.\n"
-"\n"
-"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
-msgstr ""
-"고급\n"
-"\n"
-"주가 -5%.\n"
-"\n"
-"원숭이 카드 옆에 있으면 해당 카드를 삭제하고, 대신 주가를 +10% 수정합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-15% PRICE.\n"
-"\n"
-"DELETE ADJACENT BEAR CARDS FROM DECK.\n"
-"IF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF."
-msgstr ""
-"고급\n"
-"\n"
-"주가 -15%.\n"
-"\n"
-"덱에서 인접한 곰 카드를 삭제합니다.\n"
-"인접한 곰 카드가 없으면 자신을 삭제합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"-7.5% PRICE.\n"
-"\n"
-"ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
-"THEIR EFFECTS."
-msgstr ""
-"고급\n"
-"\n"
-"주가 -7.5%.\n"
-"\n"
-"발동할 때마다, 대기열의 모든 원숭이 카드는 일시적으로 효과가 1.5배 증폭됩니"
-"다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"IF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n"
-"\n"
-"OTHERWISE, DO NOTHING."
-msgstr ""
-"고급\n"
-"\n"
-"투자자 카드 옆에 있으면 이 카드의 복사본을 덱에 추가합니다.\n"
-"\n"
-"그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid ""
-"-5% PRICE.\n"
-"\n"
-"THIS CARD IS CONSIDERED TO HAVE ALL TYPES."
-msgstr ""
-"주가 -5%.\n"
-"\n"
-"이 카드는 모든 종류로 간주됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"-20% PRICE.\n"
-"\n"
-"HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
-msgstr ""
-"희귀\n"
-"\n"
-"주가 -20%.\n"
-"\n"
-"발동 후 1/2 확률로 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"-10% PRICE.\n"
-"\n"
-"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK."
-msgstr ""
-"희귀\n"
-"\n"
-"주가 -10%.\n"
-"\n"
-"5번째 발동 시, 이 카드를 삭제하고 무작위 퍽 하나를 복제합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"-10% PRICE.\n"
-"\n"
-"ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL ACTIVATE "
-"IN xxx TRIGGERS)"
-msgstr ""
-"희귀\n"
-"\n"
-"주가 -10%.\n"
-"\n"
-"5번째 발동 시, 이 카드를 삭제하고 무작위 퍽 하나를 복제합니다.(xxx번 발동 후"
-"에 활성화됩니다)"
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"AFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT"
-msgstr ""
-"희귀\n"
-"\n"
-"발동 후, 왼쪽의 카드로 영구히 변신합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"-30% PRICE.\n"
-"\n"
-"HAS 1 IN 3 CHANCE TO TRANSFORM INTO SWAN BEFORE TRIGGERING.\n"
-"SWAN MODIFIES PRICE BY +10%"
-msgstr ""
-"희귀\n"
-"\n"
-"주가 -30%.\n"
-"\n"
-"발동 전 1/3 확률로 백조로 변신합니다.\n"
-"백조는 주가를 +10% 수정합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNIQUE\n"
-"\n"
-"MODIFY PRICE BY +$10.\n"
-"\n"
-"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
-msgstr ""
-"고유\n"
-"\n"
-"주가 +$10.\n"
-"\n"
-"이 카드는 3번 발동 후 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"MODIFY PRICE BY +$10.\n"
-"\n"
-"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
-msgstr ""
-"주가 +$10.\n"
-"\n"
-"이 카드는 3번 발동 후 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid "+5% PRICE."
-msgstr "주가 +5%."
-
-#: items/ItemDic.gd
-msgid ""
-"IF PRICE IS OVER $100, -10% PRICE.\n"
-"\n"
-"IF PRICE IS UNDER $100, +10% PRICE."
-msgstr ""
-"주가가 $100를 초과하면 주가 -10%.\n"
-"\n"
-"주가가 $100 미만이면 주가 +10%."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+10% PRICE.\n"
-"\n"
-"IF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
-"EFFECT BY -1%.\n"
-"(MAX: -30%)"
-msgstr ""
-"고급\n"
-"\n"
-"주가 +10%.\n"
-"\n"
-"발동 후 주가가 $100를 초과하면 이 카드의 효과를 영구적으로 -1% 수정합니다.\n"
-"(최대: -30%)"
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"+1% PRICE.\n"
-"\n"
-"DELETE ALL INVESTORS IN QUEUE, AND DOUBLE THIS CARD'S EFFECT FOR EVERY CARD "
-"DELETED THIS WAY."
-msgstr ""
-"희귀\n"
-"\n"
-"주가 +1%.\n"
-"\n"
-"대기열의 모든 투자자 카드를 삭제하고, 삭제된 카드 하나당 이 카드의 효과를 두 "
-"배로 합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"+1% PRICE.\n"
-"\n"
-"IF PRICE IS UNDER $10 AFTER TRIGGERING, GIVE ALL QUEUED CARDS A TEMPORARY "
-"+0.5X BOOST TO THEIR EFFECTS."
-msgstr ""
-"희귀\n"
-"\n"
-"주가 +1%.\n"
-"\n"
-"발동 후 주가가 $10 미만이면, 대기열의 모든 카드에 일시적으로 +0.5배 증폭 효과"
-"를 부여합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNIQUE\n"
-"\n"
-"BUY MAXIMUM AMOUNT OF SHARES POSSIBLE. IF OWNING NEGATIVE AMOUNT OF SHARES, "
-"BUY THEM BACK INSTEAD.\n"
-"\n"
-"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
-msgstr ""
-"고유\n"
-"\n"
-"가능한 최대 수량의 주식을 매수합니다. 음수의 주식을 보유 중인 경우, 대신 주식"
-"을 다시 매수합니다.\n"
-"\n"
-"(이 카드는 삭제되거나 변환될 수 없습니다)"
-
-#: items/ItemDic.gd
-msgid ""
-"IF QUEUED IN FIRST SLOT, PRICE +10%.\n"
-"\n"
-"OTHERWISE, DOES NOTHING."
-msgstr ""
-"대기열 첫 번째 슬롯에 있을 경우, 주가 +10%.\n"
-"\n"
-"그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid ""
-"BUY EXTRA SHARES EQUAL TO 10% OF SHARE AMOUNT HELD.\n"
-"\n"
-"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
-msgstr ""
-"보유한 주식 수량의 10%에 해당하는 추가 주식을 매수합니다.\n"
-"\n"
-"잔고가 부족해도 주식이 매수됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"PRICE +xxx%\n"
-"\n"
-"IF ADJACENT TO A SYSTEM CARD, GIVE +1 TRIGGER COUNT TO THE CARD ON THE RIGHT."
-msgstr ""
-"고급\n"
-"\n"
-"주가 +xxx%\n"
-"\n"
-"시스템 카드 옆에 있을 경우, 오른쪽 카드에 발동 횟수 +1을 부여합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"BUY EXTRA SHARES EQUAL TO THE SHARE AMOUNT HELD, EVEN IF BALANCE IS "
-"INSUFFICIENT.\n"
-"\n"
-"THEN, SHUFFLE ALL OTHER CARD'S POSITIONS."
-msgstr ""
-"희귀\n"
-"\n"
-"잔고가 부족해도 보유한 주식 수량만큼 추가 주식을 매수합니다.\n"
-"\n"
-"그 후, 다른 모든 카드의 위치를 섞습니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNIQUE\n"
-"\n"
-"-3% PRICE.\n"
-"\n"
-"TRANSFORM THE CARD TO THE LEFT INTO A COPY OF THIS CARD"
-msgstr ""
-"고유\n"
-"\n"
-"주가 -3%.\n"
-"\n"
-"왼쪽 카드를 이 카드의 복사본으로 변환합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"+?% PRICE.\n"
-"\n"
-"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +0% TO +5% UPON DRAWING."
-msgstr ""
-"주가 +?%.\n"
-"\n"
-"이 카드의 효과는 뽑을 때 +0%에서 +5% 사이에서 무작위로 결정됩니다."
-
-#: items/ItemDic.gd
-msgid ""
-"+1% PRICE.\n"
-"\n"
-"ADD A COPY OF ADJACENT MONKEY CARDS INTO THE DECK."
-msgstr ""
-"주가 +1%.\n"
-"\n"
-"인접한 원숭이 카드의 복사본을 덱에 추가합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"TRANSFORM ADJACENT NON-MONKEY CARDS INTO RANDOM COMMON OR UNCOMMON MONKEY "
-"CARDS."
-msgstr ""
-"고급\n"
-"\n"
-"인접한 원숭이가 아닌 카드들을 무작위 일반 또는 고급 원숭이 카드로 변환합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"+xxx% PRICE.\n"
-"\n"
-"EFFECT INCREASES BY +0.1% FOR EACH CARD IN WHOLE DECK.\n"
-"\n"
-"DELETE A RANDOM CARD IN QUEUE AFTER TRIGGERING."
-msgstr ""
-"고급\n"
-"\n"
-"주가 +xxx%.\n"
-"\n"
-"전체 덱의 카드 하나당 효과가 +0.1% 증가합니다.\n"
-"\n"
-"발동 후 대기열의 무작위 카드 하나를 삭제합니다."
-
-#: items/ItemDic.gd
-msgid ""
-"RARE\n"
-"\n"
-"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
-"CARDS."
-msgstr ""
-"희귀\n"
-"\n"
-"대기열의 원숭이가 아닌 모든 카드를 무작위 일반 및 고급 원숭이 카드로 변환합니"
-"다."
-
-#: items/ItemDic.gd
-msgid ""
-"+2% PRICE.\n"
-"GAIN +2 TOKENS."
-msgstr ""
-"주가 +2%.\n"
-"토큰 +2 획득."
-
-#: items/ItemDic.gd
-msgid "IF HOLDING 10 OR LESS TOKENS, PRICE +10%. OTHERWISE, DOES NOTHING."
-msgstr "토큰을 10개 이하 보유 중일 경우, 주가 +10%. 그 외에는 아무 효과 없음."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
-"IF HOLDING MORE THAN yyy TOKENS, +xxx% PRICE AND LOSE yyy TOKENS.\n"
-"\n"
-"THEN INCREASE THIS CARDS EFFECT BY +2% AND TOKEN COST BY +2."
-msgstr ""
-"고급\n"
-"\n"
-"yyy 토큰보다 많이 보유 중일 경우, 주가 +xxx% 및 yyy 토큰 상실.\n"
-"\n"
-"그 후 이 카드의 효과를 +2%, 토큰 비용을 +2 증가시킵니다."
-
-#: items/ItemDic.gd
-msgid ""
-"UNCOMMON\n"
-"\n"
 "DELETE ADJACENT BIRDS.\n"
 "GAIN +5 TOKENS FOR EACH BIRD DELETED THIS WAY."
 msgstr ""
 "고급\n"
 "\n"
-"인접한 새 카드를 삭제합니다.\n"
-"이 방식으로 삭제된 새 카드 하나당 토큰 +5를 얻습니다."
+"인접한 조류 카드를 삭제합니다.\n"
+"삭제된 카드 한 장당 토큰 5개를 얻습니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3281,15 +2834,15 @@ msgid ""
 "\n"
 "EFFECT INCREASES BY +0.5% FOR EACH TOKEN.\n"
 "\n"
-"LOSE HALF THE TOKENS AFTER TRIGGERING."
+"LOSE ONE THIRD OF THE TOKENS AFTER TRIGGERING."
 msgstr ""
 "고급\n"
 "\n"
 "주가 +xxx%.\n"
 "\n"
-"토큰 하나당 효과가 +0.5% 증가합니다.\n"
+"토큰 한 개당 효과가 +0.5% 증가합니다.\n"
 "\n"
-"발동 후 보유 토큰의 절반을 잃습니다."
+"발동 후 토큰의 1/3을 잃습니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3299,7 +2852,7 @@ msgid ""
 msgstr ""
 "주가 +7%.\n"
 "\n"
-"3번 발동 후 덱에서 삭제됨."
+"3번 발동 후 덱에서 삭제됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3321,7 +2874,7 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"오른쪽 카드에 발동 횟수 +2를 부여합니다.\n"
+"오른쪽 카드에게 발동 횟수 +2를 부여합니다.\n"
 "\n"
 "발동 후 이 카드와 왼쪽 카드를 삭제합니다."
 
@@ -3340,7 +2893,7 @@ msgstr ""
 "\n"
 "주가 +10%.\n"
 "\n"
-"xxx분의 1 확률로 이 카드가 자신을 삭제하고 대신 주가를 -50% 수정합니다.\n"
+"xxx분의 1 확률로 이 카드가 자가 삭제되며 대신 주가를 -50% 수정합니다.\n"
 "\n"
 "확률은 발동할 때마다 증가합니다."
 
@@ -3353,7 +2906,7 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"이 카드의 왼쪽에 있는 모든 카드를 반복합니다.\n"
+"이 카드의 왼쪽에 있는 모든 카드를 다시 실행합니다.\n"
 "이 카드는 발동 후 삭제됩니다."
 
 #: items/ItemDic.gd
@@ -3366,7 +2919,7 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"인접한 카드들을 모든 종류의 무작위 희귀 카드로 변환합니다.\n"
+"인접한 카드들을 무작위 종류의 희귀 카드로 변환합니다.\n"
 "\n"
 "이 카드는 발동 후 삭제됩니다."
 
@@ -3380,9 +2933,37 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"대기열의 무작위 카드 하나에 영구적으로 발동 횟수 +1을 부여합니다.\n"
+"대기열의 무작위 카드에게 영구적으로 발동 횟수 +1을 부여합니다.\n"
 "\n"
 "이 카드는 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"GAIN A RANDOM PILL.\n"
+"\n"
+"THIS CARD CAN GIVE UP TO ONLY ONE PILL A DAY."
+msgstr ""
+"고유\n"
+"\n"
+"무작위 알약 하나를 획득합니다.\n"
+"\n"
+"이 카드는 하루에 최대 하나의 알약만 줄 수 있습니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"+3 TOKENS.\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE PERMANENTLY DEBUFFED BY -0.03X"
+msgstr ""
+"고유\n"
+"\n"
+"토큰 +3.\n"
+"\n"
+"모든 카드의 주가 수정 효과가 영구적으로 -0.03x만큼 약화됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3395,8 +2976,8 @@ msgid ""
 msgstr ""
 "고유\n"
 "\n"
-"주가 -$10.\n"
-"이 카드는 주가를 $1 미만으로 설정할 수 없습니다.\n"
+"주가를 -$10만큼 수정합니다.\n"
+"이 카드로 주가가 $1 미만으로 내려가지 않습니다.\n"
 "\n"
 "이 카드는 3번 발동 후 삭제됩니다."
 
@@ -3407,29 +2988,25 @@ msgid ""
 "\n"
 "THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
 msgstr ""
-"주가 -$10.\n"
-"이 카드는 주가를 $1 미만으로 설정할 수 없습니다.\n"
+"주가를 -$10만큼 수정합니다.\n"
+"이 카드로 주가가 $1 미만으로 내려가지 않습니다.\n"
 "\n"
 "이 카드는 3번 발동 후 삭제됩니다."
-
-#: items/ItemDic.gd
-msgid "-5% PRICE."
-msgstr "주가 -5%."
 
 #: items/ItemDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"-10% PRICE.\n"
+"-6% PRICE.\n"
 "\n"
 "IF PRICE IS UNDER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
-"EFFECT BY +1%."
+"EFFECT BY +2%."
 msgstr ""
 "고급\n"
 "\n"
-"주가 -10%.\n"
+"주가 -6%.\n"
 "\n"
-"발동 후 주가가 $100 미만이면 이 카드의 효과를 영구적으로 +1% 수정합니다."
+"발동 후 주가가 $100 미만이라면, 이 카드의 효과를 영구적으로 +2% 수정합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3440,8 +3017,7 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"인접한 투자자 카드를 삭제합니다. 인접한 투자자 카드가 없으면, 대신 이 카드가 "
-"삭제됩니다."
+"인접한 투자자를 삭제합니다. 인접한 투자자가 없다면 대신 이 카드가 삭제됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3455,25 +3031,21 @@ msgstr ""
 "\n"
 "주가 -5%.\n"
 "\n"
-"발동 후 주가가 $100를 초과하면, 하루에 최대 5번까지 재발동합니다."
+"발동 후 주가가 $100를 초과한다면, 하루 최대 5회까지 재발동합니다."
 
 #: items/ItemDic.gd
 msgid ""
 "UNIQUE\n"
 "\n"
-"SELL ALL SHARES.\n"
+"IMMEDIATELY EXIT POSITION.\n"
 "\n"
-"IF HOLDING NO SHARES, SHORT SELL MAX AMOUNT INSTEAD.\n"
-"\n"
-"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+"SELL ALL SHARES IF HOLDING ANY, OR BUY BACK ALL SHARES IF SHORTING."
 msgstr ""
 "고유\n"
 "\n"
-"모든 주식을 매도합니다.\n"
+"즉시 포지션을 청산합니다.\n"
 "\n"
-"보유한 주식이 없으면, 대신 최대 수량으로 공매도합니다.\n"
-"\n"
-"(이 카드는 삭제되거나 변환될 수 없습니다)"
+"보유 중인 주식을 모두 매도하거나, 공매도 중인 주식을 모두 환매수합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3481,19 +3053,19 @@ msgid ""
 "\n"
 "DOES NOTHING OTHERWISE."
 msgstr ""
-"대기열 마지막 슬롯에 있을 경우, 주가 -10%.\n"
+"대기열의 마지막 슬롯에 있을 경우, 주가 -10%.\n"
 "\n"
-"그 외에는 아무 효과 없음."
+"그 외의 경우에는 아무 일도 일어나지 않습니다."
 
 #: items/ItemDic.gd
 msgid ""
 "-xxx% PRICE.\n"
 "\n"
-"FOR EACH QUEUED CARD TO THE RIGHT OF THIS CARD, EFFECT INCREASES BY -1%."
+"FOR EACH QUEUED CARD TO THE RIGHT OF THIS CARD, EFFECT MODIFIED BY -2%."
 msgstr ""
 "주가 -xxx%.\n"
 "\n"
-"이 카드의 오른쪽에 있는 대기열 카드 하나당 효과가 -1% 증가합니다."
+"이 카드의 오른쪽 대기열에 있는 카드 한 장당, 효과가 -2% 수정됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3504,7 +3076,7 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"이 카드의 왼쪽에 대기열 카드가 3장 이상 있으면, 왼쪽의 무작위 카드 하나를 삭"
+"이 카드의 왼쪽 대기열에 카드가 3장 이상 있다면, 왼쪽의 무작위 카드 한 장을 삭"
 "제합니다."
 
 #: items/ItemDic.gd
@@ -3520,7 +3092,7 @@ msgstr ""
 "\n"
 "주가 -10%.\n"
 "\n"
-"시스템 카드 옆에 있을 경우, 발동 후 이 카드의 효과를 영구적으로 +1% 수정합니"
+"시스템 카드와 인접해 있다면, 발동 후 이 카드의 효과를 영구적으로 +1% 수정합니"
 "다."
 
 #: items/ItemDic.gd
@@ -3531,7 +3103,7 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"시스템 카드 옆에 있을 경우, 이 카드를 무작위 글리치 카드로 변환합니다."
+"시스템 카드와 인접해 있다면, 이 카드를 무작위 글리치 카드로 변환합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3543,7 +3115,7 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"주가를 오늘의 시초가로 되돌립니다.\n"
+"주가를 오늘의 시초가로 초기화합니다.\n"
 "\n"
 "이 카드는 발동 후 삭제됩니다."
 
@@ -3557,7 +3129,7 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"주가를 오늘의 시초가로 되돌립니다.\n"
+"주가를 오늘의 시초가로 초기화합니다.\n"
 "\n"
 "이 카드는 발동 후 삭제됩니다."
 
@@ -3565,11 +3137,11 @@ msgstr ""
 msgid ""
 "-?% PRICE.\n"
 "\n"
-"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -0% TO -5% UPON DRAWING."
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -1% TO -8% UPON DRAWING."
 msgstr ""
 "주가 -?%.\n"
 "\n"
-"이 카드의 효과는 뽑을 때 -0%에서 -5% 사이에서 무작위로 결정됩니다."
+"이 카드의 효과는 뽑을 때 -1%에서 -8% 사이로 무작위 결정됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3577,17 +3149,31 @@ msgid ""
 "\n"
 "-10% PRICE.\n"
 "\n"
-"GIVE ALL QUEUED CARDS A TEMPORARY +1.1X BOOST TO THEIR EFFECTS.\n"
+"GIVE ALL QUEUED CARDS A TEMPORARY +0.1X BUFF TO THEIR EFFECTS.\n"
 "\n"
-"BOOST INCREASES BY +0.1X FOR EACH MONKEY IN QUEUE."
+"BUFF INCREASES BY +0.1X FOR EACH MONKEY IN QUEUE."
 msgstr ""
 "고급\n"
 "\n"
 "주가 -10%.\n"
 "\n"
-"대기열의 모든 카드에 일시적으로 +1.1배 증폭 효과를 부여합니다.\n"
+"대기열의 모든 카드에게 효과 +0.1x 일시적 강화 버프를 부여합니다.\n"
 "\n"
-"증폭 효과는 대기열의 원숭이 하나당 +0.1배 증가합니다."
+"대기열의 원숭이 한 마리당 강화 수치가 +0.1x씩 증가합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -5%.\n"
+"\n"
+"원숭이 카드 옆에 있으면 해당 카드를 삭제하고, 대신 주가를 +10% 수정합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3599,21 +3185,23 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"대기열의 모든 원숭이 카드를 삭제합니다.\n"
+"대기열의 모든 원숭이를 삭제합니다.\n"
 "\n"
-"이 방식으로 삭제된 원숭이 하나당 주가를 -5% 수정합니다."
+"삭제된 원숭이 한 마리당 주가를 -5%씩 수정합니다."
 
 #: items/ItemDic.gd
 msgid ""
-"-2% PRICE.\n"
-"GAIN +2 TOKENS."
+"-1% PRICE.\n"
+"GAIN +1 TOKENS."
 msgstr ""
-"주가 -2%.\n"
-"토큰 +2 획득."
+"주가 -1%.\n"
+"토큰 +1을 획득합니다."
 
 #: items/ItemDic.gd
 msgid "IF HOLDING 10 OR MORE TOKENS, -10% PRICE. OTHERWISE, DOES NOTHING."
-msgstr "토큰을 10개 이상 보유 중일 경우, 주가 -10%. 그 외에는 아무 효과 없음."
+msgstr ""
+"토큰을 10개 이상 보유 중이라면 주가 -10%. 그렇지 않으면 아무 일도 일어나지 않"
+"습니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3629,9 +3217,9 @@ msgstr ""
 "\n"
 "주가 -5%.\n"
 "\n"
-"이 카드가 대기열에서 삭제될 때 +0 토큰을 얻습니다.\n"
+"이 카드가 대기열에서 삭제될 때 토큰 +0개를 획득합니다.\n"
 "\n"
-"보상은 발동 시 +3 증가합니다."
+"보상은 발동할 때마다 +3씩 증가합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3641,7 +3229,7 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"덱에 '알' 카드를 추가합니다."
+"알 하나를 덱에 추가합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3653,43 +3241,46 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"토큰을 10개 미만 보유 중일 경우, -30%.\n"
+"보유 토큰이 10개 미만이라면 주가 -30%.\n"
 "\n"
-"그 외에는 대신 주가를 +15% 수정하고 '화이트 스완'으로 변신합니다."
+"그렇지 않으면 대신 주가를 +15% 수정하고 백조로 변환됩니다."
 
 #: items/ItemDic.gd
 msgid ""
-"UNCOMMON\n"
+"-7% PRICE.\n"
 "\n"
-"-5% PRICE.\n"
-"\n"
-"INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS BY +30%.\n"
-"\n"
-"THIS CARD IS DELETED AFTER 2 TRIGGER(S). WHEN THIS CARD IS DELETED IN QUEUE, "
-"SET UNCOMMON AND RARE CARD SPAWN CHANCE TO 0%."
+"DELETED FROM DECK AFTER 3 TRIGGER(S)"
 msgstr ""
-"고급\n"
+"주가 -7%.\n"
 "\n"
-"주가 -5%.\n"
-"\n"
-"고급 및 희귀 카드 발견 확률 +30% 증가.\n"
-"\n"
-"이 카드는 2번 발동 후 삭제됩니다. 이 카드가 대기열에서 삭제될 때, 고급 및 희"
-"귀 카드 등장 확률이 0%로 설정됩니다."
+"3번 발동 후 덱에서 삭제됨"
 
 #: items/ItemDic.gd
 msgid ""
-"UNCOMMON\n"
-"\n"
-"DEACTIVATE ADJACENT CARDS JUST FOR TODAY.\n"
+"+1 TOKEN.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"고급\n"
-"\n"
-"오늘 하루 동안 인접한 카드들을 비활성화합니다.\n"
+"토큰 +1.\n"
 "\n"
 "이 카드는 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"PRICE -4%.\n"
+"\n"
+"WHEN THIS CARD GETS DELETED, RESTORE THIS CARD TO ADD IT BACK INTO THE "
+"DECK.\n"
+"THEN, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +2%"
+msgstr ""
+"고급\n"
+"\n"
+"주가 -4%.\n"
+"\n"
+"이 카드가 삭제될 때, 카드를 복구하여 다시 덱에 추가합니다.\n"
+"그 후, 이 카드의 효과를 영구적으로 +2% 수정합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3703,7 +3294,7 @@ msgstr ""
 "\n"
 "주가 -2%.\n"
 "\n"
-"대기열에서 삭제된 카드 하나당 효과가 -5% 증가합니다."
+"대기열에서 삭제된 카드 한 장당 효과가 -5%씩 증가합니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3716,8 +3307,8 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"발동 시 토큰, 알약 또는 퍽을 얻습니다. 이 카드를 뽑을 때마다 효과가 무작위로 "
-"변경됩니다.\n"
+"발동 시 토큰, 알약 혹은 퍽을 획득합니다. 효과는 이 카드를 뽑을 때마다 무작위"
+"로 변경됩니다.\n"
 "\n"
 "발동 후 덱에서 삭제됩니다."
 
@@ -3725,15 +3316,15 @@ msgstr ""
 msgid ""
 "RARE\n"
 "\n"
-"DUPLICATE A PERK.\n"
+"DUPLICATE A NON-CURSED PERK.\n"
 "THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
 "\n"
 "DELETED FROM DECK AFTER TRIGGERING."
 msgstr ""
 "희귀\n"
 "\n"
-"퍽 하나를 복제합니다.\n"
-"이 카드를 뽑을 때마다 효과가 무작위로 변경됩니다.\n"
+"저주받지 않은 퍽 하나를 복제합니다.\n"
+"효과는 이 카드를 뽑을 때마다 무작위로 변경됩니다.\n"
 "\n"
 "발동 후 덱에서 삭제됩니다."
 
@@ -3748,8 +3339,8 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"토큰 +10 획득.\n"
-"이 카드를 뽑을 때마다 효과가 무작위로 변경됩니다.\n"
+"토큰 +10을 획득합니다.\n"
+"효과는 이 카드를 뽑을 때마다 무작위로 변경됩니다.\n"
 "\n"
 "발동 후 덱에서 삭제됩니다."
 
@@ -3764,8 +3355,8 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"무작위 알약 하나를 얻습니다.\n"
-"이 카드를 뽑을 때마다 효과가 무작위로 변경됩니다.\n"
+"무작위 알약 하나를 획득합니다.\n"
+"효과는 이 카드를 뽑을 때마다 무작위로 변경됩니다.\n"
 "\n"
 "발동 후 덱에서 삭제됩니다."
 
@@ -3780,8 +3371,8 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"아무 효과 없음.\n"
-"이 카드를 뽑을 때마다 효과가 무작위로 변경됩니다.\n"
+"아무 일도 일어나지 않습니다.\n"
+"효과는 이 카드를 뽑을 때마다 무작위로 변경됩니다.\n"
 "\n"
 "발동 후 덱에서 삭제됩니다."
 
@@ -3789,18 +3380,18 @@ msgstr ""
 msgid ""
 "RARE\n"
 "\n"
-"-10% PRICE.\n"
-"GAIN +25 TOKENS.\n"
+"+10% PRICE.\n"
+"GAIN +20 TOKENS.\n"
 "\n"
-"DELETED FROM DECK AFTER 2 TRIGGER(S).\n"
+"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
 "LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
 msgstr ""
 "희귀\n"
 "\n"
-"주가 -10%.\n"
-"토큰 +25 획득.\n"
+"주가 +10%.\n"
+"토큰 +20을 획득합니다.\n"
 "\n"
-"2번 발동 후 덱에서 삭제됩니다.\n"
+"4번 발동 후 덱에서 삭제됩니다.\n"
 "이 카드가 대기열에서 삭제될 때 모든 토큰을 잃습니다."
 
 #: items/ItemDic.gd
@@ -3811,7 +3402,21 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"발동 후, 왼쪽의 카드로 영구히 변신합니다."
+"발동 후, 왼쪽의 카드로 영구히 변환됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"SET PRICE TO $100.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"희귀\n"
+"\n"
+"주가를 $100로 설정합니다.\n"
+"\n"
+"이 카드는 발동 후 삭제됩니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3833,15 +3438,15 @@ msgid ""
 msgstr ""
 "고유\n"
 "\n"
-"+1 토큰."
+"토큰 +1."
 
 #: items/ItemDic.gd
 msgid ""
 "MODIFY PRICE BY -$1.\n"
 "THIS CARD CANNOT SET PRICE UNDER $10."
 msgstr ""
-"주가 -$1.\n"
-"이 카드는 주가를 $10 미만으로 설정할 수 없습니다."
+"주가를 -$1만큼 수정합니다.\n"
+"이 카드로 주가가 $10 미만으로 내려가지 않습니다."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3849,15 +3454,529 @@ msgid ""
 "IF ADJACENT TO A MONKEY CARD, THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
 "주가 -3%.\n"
-"원숭이 카드 옆에 있을 경우, 이 카드는 발동 후 삭제됩니다."
+"원숭이 카드와 인접해 있다면, 발동 후 이 카드가 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"\n"
+"THIS CARD WILL BE DELETED UPON TRIGGERING."
+msgstr ""
+"아무 일도 일어나지 않습니다.\n"
+"\n"
+"이 카드는 발동 시 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"+3% PRICE.\n"
+"\n"
+"IF ALL PILL SLOTS ARE FILLED, DO +7% PRICE INSTEAD."
+msgstr ""
+"주가 +3%.\n"
+"\n"
+"모든 알약 슬롯이 꽉 찼다면 대신 주가 +7%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-3 TOKENS.\n"
+"\n"
+"GAIN A RANDOM PILL ON TRIGGER."
+msgstr ""
+"토큰 -3.\n"
+"\n"
+"발동 시 무작위 알약 하나를 획득합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF ADJACENT TO PHARMA CARD(S), DELETE THEM.\n"
+"FOR EVERY TWO PHARMA CARDS DELETED THIS WAY, GAIN A RANDOM PILL."
+msgstr ""
+"고급\n"
+"\n"
+"인접한 제약 카드를 삭제합니다.\n"
+"삭제된 제약 카드 두 장당 무작위 알약 하나를 획득합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +4% FOR EVERY PILL OWNED."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"보유 중인 알약 한 개당 효과가 +4%씩 증가합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"IF ALL PILL SLOTS ARE FILLED, DELETE ALL PILLS AND GAIN +1 MAX PILL SLOT."
+msgstr ""
+"희귀\n"
+"\n"
+"모든 알약 슬롯이 찼다면, 모든 알약을 삭제하고 최대 알약 슬롯을 +1 확장합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, -5 TOKENS."
+msgstr ""
+"주가 +10%.\n"
+"\n"
+"이 카드가 대기열에서 버려질 때 토큰 -5."
+
+#: items/ItemDic.gd
+msgid "EVERYTIME THIS CARD IS DRAWN FROM DECK, +1 TOKEN."
+msgstr "이 카드를 덱에서 뽑을 때마다 토큰 +1."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT TEMPORARILY INCREASES BY +3% EVERY TIME THIS CARD IS DRAWN.\n"
+"RESETS EVERYDAY."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"이 카드를 뽑을 때마다 효과가 일시적으로 +3% 증가합니다.\n"
+"매일 초기화됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT PERMANENTLY INCREASES BY +1% EVERY TIME THIS CARD IS DISCARDED."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"이 카드가 버려질 때마다 효과가 영구적으로 +1% 증가합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% PER COST NEEDED TO MOVE OR DISCARD QUEUED CARDS."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"대기열의 카드를 이동시키거나 버리는 데 필요한 비용 1당 효과가 +1%씩 증가합니"
+"다."
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"ON FIRST TRIGGER EACH DAY, TRIGGER ONCE MORE."
+msgstr ""
+"주가 +2%.\n"
+"\n"
+"매일 첫 발동 시, 한 번 더 발동합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"IF THE RIGHT ADJACENT CARD HAS A TOOL TYPE, GIVE IT +1 TRIGGER COUNT."
+msgstr ""
+"고급\n"
+"오른쪽의 인접한 카드가 도구 종류라면, 발동 횟수 +1을 부여합니다."
+
+#: items/ItemDic.gd
+msgid "ON THE THIRD TRIGGER OF EACH DAY, DELETE ADJACENT CARDS."
+msgstr "매일 세 번째 발동 시 인접한 카드를 삭제합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT TEMPORARILY INCREASES BY +1% ON EVERY TRIGGER.\n"
+"RESETS EVERY DAY."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"발동할 때마다 효과가 일시적으로 +1% 증가합니다.\n"
+"매일 초기화됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+5% PRICE.\n"
+"\n"
+"IF ALL CARDS ON THE LEFT ARE RED, GAIN +1 TRIGGER COUNT FOR EACH ONE OF THEM."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 +5%\n"
+"\n"
+"왼쪽의 모든 카드가 빨간색이라면, 그 카드들에게 각각 발동 횟수 +1을 부여합니"
+"다."
+
+#: items/ItemDic.gd
+msgid ""
+"+3% PRICE.\n"
+"\n"
+"IF THIS CARD HAS TRIGGERED IN THE PREVIOUS DAY, DO +8% PRICE INSTEAD."
+msgstr ""
+"주가 +3%.\n"
+"\n"
+"이 카드가 전날에 발동되었다면 대신 주가 +8%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"PRICE +5%.\n"
+"\n"
+"LOCK ALL CARDS ON THE RIGHT.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +5%\n"
+"\n"
+"오른쪽의 모든 카드를 잠급니다.\n"
+"잠긴 카드는 내일까지 대기열에 유지됩니다.\n"
+"\n"
+"이 카드는 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"LOCK ADJACENT CARDS.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW."
+msgstr ""
+"인접한 카드를 잠급니다.\n"
+"잠긴 카드는 내일까지 대기열에 유지됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT PERMANENTLY INCREASES BY +2% EVERY TIME THIS CARD GETS LOCKED."
+msgstr ""
+"고급\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"이 카드가 잠길 때마다 효과가 영구적으로 +2% 증가합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT DOUBLED FOR EVERY CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"(CURRENTLY: yyy)\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 +xxx%.\n"
+"\n"
+"이 카드가 연속으로 발동된 일수만큼 효과가 두 배로 증가합니다.\n"
+"(현재: yyy)\n"
+"\n"
+"연속 기록이 깨지면 효과는 초기화됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"+15% PRICE.\n"
+"-2 TOKENS."
+msgstr ""
+"주가 +15%.\n"
+"토큰 -2."
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"\n"
+"IF ALL PILL SLOTS ARE FILLED, DO -7% PRICE INSTEAD."
+msgstr ""
+"주가 -3%.\n"
+"\n"
+"모든 알약 슬롯이 찼다면 대신 주가 -7%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"IF ADJACENT TO A PHARMA TYPE CARD, THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"주가 -5%.\n"
+"\n"
+"제약 종류 카드와 인접해 있다면, 발동 후 이 카드가 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"LOSE ALL TOKENS.\n"
+"GAIN +1 MAX PILL SLOT.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"고급\n"
+"\n"
+"모든 토큰을 잃습니다.\n"
+"최대 알약 슬롯을 +1 확장합니다.\n"
+"\n"
+"이 카드는 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DELETED, GAIN A RANDOM PILL."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -10%.\n"
+"\n"
+"이 카드가 삭제될 때 무작위 알약 하나를 획득합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"GAIN UP TO 3 RANDOM PILLS.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"희귀\n"
+"\n"
+"최대 3개의 무작위 알약을 획득합니다.\n"
+"\n"
+"이 카드는 발동 후 삭제됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, -5 TOKENS."
+msgstr ""
+"주가 -10%.\n"
+"\n"
+"이 카드가 대기열에서 버려질 때 토큰 -5."
+
+#: items/ItemDic.gd
+msgid ""
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, ALL CARD'S PRICE MODIFYING EFFECTS "
+"ARE PERMANENTLY BUFFED BY +0.01X."
+msgstr ""
+"이 카드가 대기열에서 버려질 때 모든 카드의 주가 수정 효과가 영구적으로 +0.01x"
+"만큼 강화됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, DELETE A RANDOM CARD."
+msgstr ""
+"고급\n"
+"\n"
+"이 카드가 대기열에서 버려질 때 무작위 카드 한 장을 삭제합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, DISCARD ALL OTHER CARDS THAT ARE NOT "
+"RED."
+msgstr ""
+"고급\n"
+"\n"
+"이 카드가 대기열에서 버려질 때 빨간색이 아닌 다른 모든 카드들을 버립니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"SHUFFLE ALL OTHER CARD'S POSITIONS.\n"
+"\n"
+"DELETE THIS CARD, THEN RETRIGGER EVERY CARD IN QUEUE."
+msgstr ""
+"희귀\n"
+"\n"
+"다른 모든 카드의 위치를 섞습니다.\n"
+"\n"
+"이 카드를 삭제한 후 대기열의 모든 카드를 재발동시킵니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"\n"
+"ON FIRST TRIGGER EACH DAY, TRIGGER ONCE MORE."
+msgstr ""
+"주가 -2%.\n"
+"\n"
+"매일 첫 발동 시, 한 번 더 발동합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-1% PRICE.\n"
+"\n"
+"ON EVERY SECOND TRIGGER EACH DAY, DO -20% PRICE INSTEAD."
+msgstr ""
+"주가 -1%.\n"
+"\n"
+"매일 두 번째 발동할 때마다 대신 주가 -20%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-1% PRICE.\n"
+"\n"
+"ON EVERY THIRD TRIGGER EACH DAY, DO -40% PRICE INSTEAD."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -1%.\n"
+"\n"
+"매일 세 번째 발동할 때마다 대신 주가 -40%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-2% PRICE.\n"
+"\n"
+"IF THE CARD TO THE LEFT HAS TRIGGERED 3 OR MORE TIMES, DO -15% PRICE INSTEAD."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -2%.\n"
+"\n"
+"왼쪽의 카드가 3번 이상 발동되었다면 대신 주가 -15%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"-5% PRICE.\n"
+"\n"
+"GAIN ADDITIONAL TRIGGER COUNT EQUAL TO HOW MANY TIME THE LEFT ADJACENT CARD "
+"HAS TRIGGERED TODAY."
+msgstr ""
+"희귀\n"
+"\n"
+"주가 -5%.\n"
+"\n"
+"오늘 인접한 왼쪽 카드가 발동된 횟수만큼 추가 발동 횟수를 얻습니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"\n"
+"IF THIS CARD HAS TRIGGERED IN THE PREVIOUS DAY, DO -8% PRICE INSTEAD."
+msgstr ""
+"주가 -3%.\n"
+"\n"
+"이 카드가 전날에 발동되었다면 대신 주가 -8%를 적용합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"-7% PRICE, IF ADJACENT TO A LOCKED CARD.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"잠긴 카드와 인접해 있다면 주가 -7%.\n"
+"\n"
+"그렇지 않으면 아무 일도 일어나지 않습니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"DELETE ALL LOCKED CARDS IN QUEUE."
+msgstr ""
+"고급\n"
+"\n"
+"대기열의 모든 잠긴 카드를 삭제합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY -3% FOR EACH LOCKED CARD IN QUEUE."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -xxx%.\n"
+"\n"
+"대기열에 잠긴 카드 한 장당 효과가 -3%씩 증가합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"TRANSFORM ALL CARDS IN QUEUE INTO NULL CARDS."
+msgstr ""
+"희귀\n"
+"\n"
+"대기열의 모든 카드를 NULL 카드로 변환합니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"-3 TOKENS.\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.03X"
+msgstr ""
+"고유\n"
+"\n"
+"토큰 -3.\n"
+"\n"
+"모든 카드의 주가 수정 효과가 영구적으로 +0.03x만큼 강화됩니다."
+
+#: items/ItemDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"-5% PRICE.\n"
+"GAIN 'SLEEPING PILL', THAT MODIFIES THE PRICE BY -$10."
+msgstr ""
+"고급\n"
+"\n"
+"주가 -5%.\n"
+"주가를 -$10만큼 수정하는 '수면제'를 획득합니다."
 
 #: start_screen.tscn
-msgid ""
-"[left]> INSIDER\n"
-"[font_size=120]  TRADING"
-msgstr ""
-"[left]> 인사이더\n"
-"[font_size=120]  트레이딩"
+msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
+msgstr "[디버그: 모든 캐릭터 및 난이도 해금]"
 
 #: start_screen.tscn
 msgid "[PLAY]"
@@ -3865,7 +3984,11 @@ msgstr "[플레이]"
 
 #: start_screen.tscn
 msgid "[MAJOR UPDATE NOTES!]"
-msgstr "[주요 업데이트 노트!]"
+msgstr "[주요 업데이트 소식!]"
+
+#: start_screen.tscn
+msgid "[COLLECTION]"
+msgstr "[수집품]"
 
 #: start_screen.tscn
 msgid "STATS"
@@ -3905,7 +4028,7 @@ msgstr "저장 3"
 
 #: start_screen.tscn
 msgid "[center]SELECT SAVE"
-msgstr "[center]저장 선택"
+msgstr "[center]저장 슬롯 선택"
 
 #: start_screen.tscn
 msgid "[center]SAVE 1 - <EMPTY>"
@@ -3935,7 +4058,7 @@ msgid ""
 "TOKENS\n"
 "DIFFICULTY\n"
 msgstr ""
-"[left]일\n"
+"[left]일차\n"
 "토큰\n"
 "난이도\n"
 
@@ -3951,29 +4074,9 @@ msgstr ""
 msgid "[center]INSIDER\n"
 msgstr "[center]인사이더\n"
 
-#: start_screen.tscn
-msgid "[center]<LOCKED>"
-msgstr "[center]<잠김>"
-
-#: start_screen.tscn
-msgid ""
-"[center]BEAT THE GAME WITH MORE THAN\n"
-"$1,000,000 IN BALANCE"
-msgstr ""
-"[center]잔고 $1,000,000 이상으로\n"
-"게임 클리어"
-
-#: start_screen.tscn
-msgid "TUTORIAL:"
-msgstr "튜토리얼:"
-
-#: start_screen.tscn
-msgid "DIFFICULTY:"
-msgstr "난이도:"
-
 #: start_screen.tscn start_screen.gd
-msgid "[center]NORMAL"
-msgstr "[center]보통"
+msgid "NEW GAME"
+msgstr "새 게임"
 
 #: start_screen.tscn
 msgid "[right]<EMPTY>"
@@ -4004,156 +4107,68 @@ msgid "DECK PREVIEW"
 msgstr "덱 미리보기"
 
 #: start_screen.tscn
-msgid "CARDS"
-msgstr "카드"
-
-#: start_screen.tscn
 msgid "[center]-------"
 msgstr "[center]-------"
 
-#: start_screen.tscn
-msgid ""
-"SCENARIO: DEMO [color=gray]\n"
-"[font_size=18]*THIS IS A LIMITED DEMO SCENARIO\n"
-"GAME WILL END AFTER TWO YEARS\n"
-"\n"
-"[color=darkgray]STARTING BALANCE: $5,000\n"
-"STARTING STATS: 50\n"
-"STARTING DATE: AGE 20, SEPTEMBER 1ST\n"
-"\n"
-msgstr ""
-"시나리오: 데모 [color=gray]\n"
-"[font_size=18]*제한된 데모 시나리오입니다\n"
-"게임은 2년 후에 종료됩니다\n"
-"\n"
-"[color=darkgray]시작 잔고: $5,000\n"
-"시작 스탯: 50\n"
-"시작 날짜: 20세, 9월 1일\n"
-"\n"
-
-#: start_screen.tscn
-msgid ""
-"SCENARIO: LOCKED [color=gray]\n"
-"[font_size=18]\n"
-"[color=darkgray]\n"
-"MORE SCENARIOS TO BE UNLOCKED ON FULL RELEASE."
-msgstr ""
-"시나리오: 잠김 [color=gray]\n"
-"[font_size=18]\n"
-"[color=darkgray]\n"
-"정식 출시 시 더 많은 시나리오가 잠금 해제됩니다."
-
 #: start_screen.tscn start_screen.gd
-msgid "NEW GAME"
-msgstr "새 게임"
+msgid "[center]DEMO"
+msgstr "[center]데모"
 
 #: start_screen.tscn
-msgid "[center]<LIFETIME STATS>"
-msgstr "[center]<통산 통계>"
+msgid "PREVIEW"
+msgstr "미리보기"
+
+#: start_screen.tscn deck_display.tscn
+msgid "X"
+msgstr "X"
 
 #: start_screen.tscn
+msgid "CARDS"
+msgstr "카드"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]NAME\n"
+msgstr "[center]이름\n"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[left][color=white][b]BUY"
+msgstr "[left][color=white][b]매수"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]DESC"
+msgstr "[center]설명"
+
+#: start_screen.tscn MySkills/my_skill_0.tscn
+msgid "STOCK PRICE +10 "
+msgstr "주가 +10 "
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]TYPE\n"
+msgstr "[center]종류\n"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "[center]DESC\n"
+msgstr "[center]설명\n"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "TRAIT"
+msgstr "특성"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "[left][color=white][b]RISK TAKER"
+msgstr "[left][color=white][b]위험 감수자"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
 msgid ""
-"[center]HIGHSCORE(BEST TOTAL VALUE): \n"
-"$292,292,191\n"
+"[color=darkgoldenrod]NONE[/color]\n"
+"EARNED IN 3 DAY(S)"
 msgstr ""
-"[center]최고 점수(최고 총 가치): \n"
-"$292,292,191\n"
+"[color=darkgoldenrod]없음[/color]\n"
+"3일 후 획득"
 
-#: start_screen.tscn
-msgid ""
-"[left]GAMES :\n"
-"WIN RATE :\n"
-"TRADE COUNT :\n"
-"TRADE AMOUNT :\n"
-"BIGGEST PROFIT:\n"
-"HIGHEST RETURN %:\n"
-"HIGHEST TOTAL VALUE:\n"
-"HIGHEST LEVEL:\n"
-"HIGHEST AGE:"
-msgstr ""
-"[left]게임 수 :\n"
-"승률 :\n"
-"거래 횟수 :\n"
-"거래 금액 :\n"
-"최대 수익:\n"
-"최고 수익률 %:\n"
-"최고 총 가치:\n"
-"최고 레벨:\n"
-"최고 연령:"
-
-#: start_screen.tscn
-msgid ""
-"[right]20\n"
-"25%\n"
-"1,494\n"
-"$130.31M\n"
-"$320.1K\n"
-"+941.4%\n"
-"9.13M\n"
-"19\n"
-"108"
-msgstr ""
-"[right]20\n"
-"25%\n"
-"1,494\n"
-"$130.31M\n"
-"$320.1K\n"
-"+941.4%\n"
-"9.13M\n"
-"19\n"
-"108"
-
-#: start_screen.tscn
-msgid ""
-"[left]TOTAL WIN COUNT:\n"
-"MILLIONAIRE VICTORY:\n"
-"GURU VICTORY:\n"
-"UBERMENSCH VICTORY:\n"
-"ELDER VICTORY:\n"
-"??? VICTORY:\n"
-"??? VICTORY:\n"
-"??? VICTORY:\n"
-"??? VICTORY:"
-msgstr ""
-"[left]총 승리 횟수:\n"
-"백만장자 승리:\n"
-"도사 승리:\n"
-"위버멘쉬 승리:\n"
-"장로 승리:\n"
-"??? 승리:\n"
-"??? 승리:\n"
-"??? 승리:\n"
-"??? 승리:"
-
-#: start_screen.tscn
-msgid ""
-"[right] 5\n"
-"3\n"
-"1\n"
-"0\n"
-"0\n"
-"0\n"
-"0\n"
-"0\n"
-"0"
-msgstr ""
-"[right] 5\n"
-"3\n"
-"1\n"
-"0\n"
-"0\n"
-"0\n"
-"0\n"
-"0\n"
-"0"
-
-#: start_screen.tscn
-msgid "RESET DATA"
-msgstr "데이터 초기화"
-
-#: start_screen.tscn
-msgid "CLOSE"
-msgstr "닫기"
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "X2 LEVERAGE ON SELL."
+msgstr "매도 시 2배 레버리지."
 
 #: start_screen.tscn
 msgid "[left]CONFIRM DELETE SAVE"
@@ -4237,25 +4252,19 @@ msgstr "[left]CYMATICS"
 
 #: start_screen.tscn
 msgid ""
-"[right]DEMO 0.3.0\n"
+"[right]Version 1.0\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
-"TO BE RELEASED"
 msgstr ""
-"[right]데모 0.3.0\n"
+"[right]버전 1.0\n"
 "\n"
-" NAIIVE 제작\n"
+" 제작: NAIIVE\n"
 "인사이더 트레이딩\n"
-"출시 예정"
 
 #: start_screen.tscn
 msgid "[center]NEW UNLOCK"
-msgstr "[center]새 잠금 해제"
-
-#: start_screen.tscn
-msgid "[center]NEW CHARACTER \"TECHNICIAN\" HAS BEEN UNLOCKED!"
-msgstr "[center]새 캐릭터 \"기술자\"가 잠금 해제되었습니다!"
+msgstr "[center]새로운 해금"
 
 #: start_screen.tscn
 msgid "[center]LANGUAGE"
@@ -4282,10 +4291,6 @@ msgid "[center]GAME HISTORY"
 msgstr "[center]게임 기록"
 
 #: start_screen.tscn
-msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
-msgstr "[right]10승 49패 (승률 40%)"
-
-#: start_screen.tscn
 msgid "[center]ALL"
 msgstr "[center]모두"
 
@@ -4294,34 +4299,108 @@ msgid "[center]<EMPTY>"
 msgstr "[center]<비어있음>"
 
 #: start_screen.tscn
-msgid "IMPORTANT NOTE FOR RETURNING USERS!"
-msgstr "기존 유저분들을 위한 중요 공지!"
+msgid "IMPORTANT NOTE FOR PLAYTESTERS!"
+msgstr "테스터를 위한 중요한 알림!"
 
 #: start_screen.tscn
 msgid ""
 "PLEASE BE AWARE OF THE FOLLOWING MAJOR CHANGES TO REDUCE CONFUSION:\n"
 "\n"
-"-DEMO NOW HOLDS 3 CHARACTERS AND 2 DIFFICULTIES\n"
+"-[color=red]COMBO SYSTEM HAS BEEN REVERTED, TO TRIGGER OFF TYPES AGAIN.[/"
+"color]\n"
 "\n"
-"-LOTS OF CARDS AND PERKS HAVE ADDED OR REWORKED\n"
+"-WAY PERKS ARE BOUGHT HAS BEEN REVERTED.\n"
 "\n"
-"-COMBOS NOW FORM BASED ON COLORS, AND ALSO GIVE +2 TOKENS.\n"
+"-TOKEN COST SCALES SLOWER WHEN MOVING OR DISCARDING CARDS.\n"
 "\n"
-"-SHOP HAS BEEN REWORKED. CONSUMABLES HAVE BEEN ADDED."
+"-CHARACTER, APE AND HAND HAS BEEN ADJUSTED.\n"
+"\n"
+"-VARIOUS CARDS AND PERKS HAVE BEEN ADDED AND ADJUSTED.\n"
+"\n"
+"A MORE DETAILED CHANGELOG COULD BE FOUND IN THE STEAM ANNOUNCEMENTS PAGE"
 msgstr ""
-"혼동을 줄이기 위해 다음과 같은 주요 변경 사항을 확인해 주세요:\n"
+"혼란을 줄이기 위해 다음과 같은 주요 변경 사항을 확인해 주세요:\n"
 "\n"
-"-이제 데모에는 3명의 캐릭터와 2개의 난이도가 있습니다\n"
+"-[color=red]콤보 시스템이 다시 종류(Type)에 따라 발동되도록 복구되었습니다.[/"
+"color]\n"
 "\n"
-"-많은 카드와 퍽이 추가되거나 재작업되었습니다\n"
+"-퍽 구매 방식이 복구되었습니다.\n"
 "\n"
-"-이제 콤보는 색상을 기반으로 형성되며, +2 토큰을 제공합니다.\n"
+"-카드를 이동하거나 버릴 때 소모되는 토큰 비용 상승폭이 완화되었습니다.\n"
 "\n"
-"-상점이 재작업되었습니다. 소모품이 추가되었습니다."
+"-캐릭터, 유인원, 핸드 밸런스가 조정되었습니다.\n"
+"\n"
+"-다양한 카드와 퍽이 추가 및 조정되었습니다.\n"
+"\n"
+"더 자세한 변경 내역은 스팀 공지사항 페이지에서 확인할 수 있습니다."
+
+#: start_screen.tscn
+msgid "[left]COLLECTIONS"
+msgstr "[left]수집품"
+
+#: start_screen.tscn
+msgid ""
+"CARDS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"카드\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"PERKS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"퍽\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"EVENTS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"이벤트\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"CURSED\n"
+"PERKS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"저주받은\n"
+"퍽\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"PILLS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"알약\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid "DEBUG (REVEAL ALL)"
+msgstr "디버그 (모두 공개)"
+
+#: start_screen.tscn start_screen.gd
+msgid "BULL/BEAR"
+msgstr "황소/곰"
 
 #: start_screen.gd
 msgid "[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!"
-msgstr "[center]새로운 xxx1 'xxx2'이(가) 잠금 해제되었습니다!"
+msgstr "[center]새로운 xxx1 'xxx2'이(가) 해금되었습니다!"
 
 #: start_screen.gd
 msgid "[right]"
@@ -4334,42 +4413,50 @@ msgstr "[center]저장 슬롯 1"
 #: start_screen.gd
 msgid ""
 "\n"
-"[right]NORMAL"
+"[right]INTERN"
 msgstr ""
 "\n"
-"[right]보통"
+"[right]인턴"
 
 #: start_screen.gd
 msgid ""
 "\n"
-"[right]HARD"
+"[right]JUNIOR"
 msgstr ""
 "\n"
-"[right]어려움"
+"[right]주니어"
 
 #: start_screen.gd
 msgid ""
 "\n"
-"[right]VERY HARD"
+"[right]SENIOR"
 msgstr ""
 "\n"
-"[right]매우 어려움"
+"[right]시니어"
 
 #: start_screen.gd
 msgid ""
 "\n"
-"[right]NIGHTMARE"
+"[right]DIRECTOR"
 msgstr ""
 "\n"
-"[right]악몽"
+"[right]디렉터"
 
 #: start_screen.gd
 msgid ""
 "\n"
-"[right]IMPOSSIBLE"
+"[right]CHAIRMAN"
 msgstr ""
 "\n"
-"[right]불가능"
+"[right]의장"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]OLIGARCH"
+msgstr ""
+"\n"
+"[right]올리가르히"
 
 #: start_screen.gd
 msgid "[center]SAVE "
@@ -4396,8 +4483,8 @@ msgid "[center][color=firebrick]LOCKED"
 msgstr "[center][color=firebrick]잠김"
 
 #: start_screen.gd
-msgid "[center][color=firebrick]TBA"
-msgstr "[center][color=firebrick]추후 공개"
+msgid "[center][font_size=16][color=firebrick]LOCKED IN DEMO"
+msgstr "[center][font_size=16][color=firebrick]데모 버전에서 잠김"
 
 #: start_screen.gd
 msgid "DELETE SAVE "
@@ -4411,6 +4498,15 @@ msgstr ""
 "정말로 저장 데이터를 삭제하시겠습니까?\n"
 " \n"
 "통산 통계에 패배가 추가됩니다."
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO DELETE SAVE? \n"
+"(THIS GAME IS IN INFINITY MODE, AND WILL NOT COUNT AS A LOSS EVEN IF "
+"DELETED)."
+msgstr ""
+"정말로 저장 데이터를 삭제하시겠습니까?\n"
+"(이 게임은 무한 모드이며, 삭제하더라도 패배로 기록되지 않습니다)."
 
 #: start_screen.gd
 msgid ""
@@ -4435,8 +4531,106 @@ msgid " LOSSES"
 msgstr "패"
 
 #: start_screen.gd
-msgid " "
-msgstr " "
+msgid "[color=Mediumorchid][b]CURSED[/b][/color]"
+msgstr "[color=Mediumorchid][b]저주받은[/b][/color]"
+
+#: start_screen.gd
+msgid ""
+"CARDS\n"
+"\n"
+"("
+msgstr ""
+"카드\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"PERKS\n"
+"\n"
+"("
+msgstr ""
+"퍽\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"EVENTS\n"
+"\n"
+"("
+msgstr ""
+"이벤트\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"CURSED\n"
+"PERKS\n"
+"\n"
+"("
+msgstr ""
+"저주받은\n"
+"퍽\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"PILLS\n"
+"\n"
+"("
+msgstr ""
+"알약\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"YOU HAVE LAUNCHED THE OUTDATED VERSION.\n"
+"\n"
+"PLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW "
+"PLAYTEST.\n"
+"\n"
+"YOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON "
+"STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE "
+"PROVIDED IN YOUR EMAIL."
+msgstr ""
+"구버전 게임을 실행하셨습니다.\n"
+"\n"
+"디스코드 채널의 가이드에 따라 새로운 플레이테스트에 접속해 주세요.\n"
+"\n"
+"스팀에서 플레이테스트 항목을 우클릭한 후 속성 > 베타 메뉴에서 이메일로 받은 "
+"액세스 코드를 입력하면 최신 버전을 이용할 수 있습니다."
+
+#: start_screen.gd
+msgid ""
+"[right]PLAYTEST 2.2\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+msgstr ""
+"[right]플레이테스트 2.2\n"
+"\n"
+" 제작: NAIIVE\n"
+"인사이더 트레이딩\n"
+
+#: start_screen.gd
+msgid ""
+"[right]DEMO 0.4\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+msgstr ""
+"[right]데모 0.4\n"
+"\n"
+" 제작: NAIIVE\n"
+"인사이더 트레이딩\n"
+
+#: start_screen.gd
+msgid "[center]INTERN"
+msgstr "[center]인턴"
 
 #: start_screen.gd
 msgid ""
@@ -4448,25 +4642,49 @@ msgstr ""
 "0\n"
 "0\n"
 
-#: Singletons/SaveNum.gd
-msgid "NORMAL"
-msgstr "보통"
+#: start_screen.gd
+msgid "EVENTS"
+msgstr "이벤트"
+
+#: start_screen.gd
+msgid "CURSED PERKS"
+msgstr "저주받은 퍽"
 
 #: Singletons/SaveNum.gd
-msgid "HARD"
-msgstr "어려움"
+msgid "JUNIOR"
+msgstr "주니어"
+
+#: Singletons/SaveNum.gd
+msgid "SENIOR"
+msgstr "시니어"
+
+#: Singletons/SaveNum.gd
+msgid "DIRECTOR"
+msgstr "디렉터"
+
+#: Singletons/SaveNum.gd
+msgid "CHAIRMAN"
+msgstr "의장"
+
+#: Singletons/SaveNum.gd
+msgid "[shake]OLIGARCH"
+msgstr "[shake]올리가르히"
 
 #: Singletons/SaveNum.gd
 msgid "THE HAND"
-msgstr "손"
+msgstr "더 핸드"
 
 #: Singletons/SaveNum.gd
-msgid "BEAT THE DEMO WITH $10,000 OR MORE"
-msgstr "잔고 $10,000 이상으로 데모 클리어"
+msgid "REACH WEEK 4 TO UNLOCK"
+msgstr "해금하려면 4주차에 도달하세요"
 
 #: Singletons/SaveNum.gd
-msgid "BEAT THE DEMO WITH 30 OR MORE CARDS IN DECK"
-msgstr "덱에 30장 이상의 카드를 보유한 채로 데모 클리어"
+msgid "BEAT THE DEMO TO UNLOCK"
+msgstr "해금하려면 데모를 클리어하세요"
+
+#: Singletons/SaveNum.gd
+msgid "TO BE UNLOCKED..."
+msgstr "잠금 해제 예정..."
 
 #: Singletons/SaveNum.gd
 msgid "TBA"
@@ -4474,15 +4692,15 @@ msgstr "추후 공개"
 
 #: Singletons/SaveNum.gd
 msgid "MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES"
-msgstr "더 많은 캐릭터가 향후 업데이트에 추가될 예정입니다"
+msgstr "추후 업데이트에서 더 많은 캐릭터가 추가될 예정입니다"
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
-msgid "INTEREST(MAX XXX):"
-msgstr "이자(최대 XXX):"
+msgid "+1 INTEREST PER 5 TOKENS(MAX XXX):"
+msgstr "토큰 5개당 이자 +1 (최대 XXX):"
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
-msgid "INTEREST (MAX "
-msgstr "이자 (최대 "
+msgid "+1 INTEREST PER 5 TOKENS(MAX "
+msgstr "토큰 5개당 이자 +1 (최대 "
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "OVERACHIEVEMENT BONUS (+"
@@ -4503,6 +4721,10 @@ msgstr "[right]+0 토큰"
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid "WEEKLY BONUS:"
 msgstr "주간 보너스:"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "APE BONUS: "
+msgstr "유인원 보너스: "
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
 msgid " GOLD"
@@ -4543,8 +4765,32 @@ msgid "FIRED ON DAY: "
 msgstr "해고된 날짜: "
 
 #: EndReports/daily_report.tscn EndReports/daily_report.gd
-msgid "DEMO COMPLETE."
-msgstr "데모 완료."
+msgid "RETIRING... TARGET UNMET."
+msgstr "은퇴 중... 목표 미달성."
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "RETIRED ON DAY: "
+msgstr "은퇴한 날짜: "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROMOTION APPROVED."
+msgstr "승진 승인됨."
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROMOTED"
+msgstr "승진함"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROCESSING..."
+msgstr "처리 중..."
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "ASCENDED"
+msgstr "초월함"
+
+#: EndReports/daily_report.tscn
+msgid "PAY BILL"
+msgstr "요금 납부"
 
 #: EndReports/daily_report.tscn
 msgid "CLEAR REWARD:"
@@ -4571,26 +4817,6 @@ msgid "[right]+12 TOKENS"
 msgstr "[right]+12 토큰"
 
 #: EndReports/daily_report.tscn
-msgid "[center]$1.4k"
-msgstr "[center]$1.4k"
-
-#: EndReports/daily_report.tscn
-msgid "[center]2k"
-msgstr "[center]2k"
-
-#: EndReports/daily_report.tscn
-msgid "[center]$4k"
-msgstr "[center]$4k"
-
-#: EndReports/daily_report.tscn
-msgid "[center]10k"
-msgstr "[center]10k"
-
-#: EndReports/daily_report.tscn
-msgid "[center]$100k"
-msgstr "[center]$100k"
-
-#: EndReports/daily_report.tscn
 msgid "[center]TUE"
 msgstr "[center]화요일"
 
@@ -4607,18 +4833,6 @@ msgid "[center]FRI"
 msgstr "[center]금요일"
 
 #: EndReports/daily_report.tscn
-msgid "DAY 1 COMPLETED!"
-msgstr "1일차 완료!"
-
-#: EndReports/daily_report.tscn
-msgid "[right]+1 TOKEN"
-msgstr "[right]+1 토큰"
-
-#: EndReports/daily_report.tscn
-msgid "INTEREST(MAX 10):"
-msgstr "이자(최대 10):"
-
-#: EndReports/daily_report.tscn
 msgid "WEEK COMPLETE. COLLECTING BALANCE..."
 msgstr "한 주 완료. 잔고 회수 중..."
 
@@ -4632,23 +4846,27 @@ msgstr "보고서"
 
 #: EndReports/daily_report.tscn
 msgid "INFLATION HITS THE MARKET..."
-msgstr "인플레이션이 시장을 강타했습니다..."
+msgstr "시장에 인플레이션이 발생했습니다..."
 
 #: EndReports/daily_report.tscn
 msgid "PERK PRICES HAVE INCREASED!"
-msgstr "퍽 가격이 상승했습니다!"
+msgstr "퍽의 가격이 상승했습니다!"
 
 #: EndReports/daily_report.tscn
 msgid "PILL PRICES HAVE INCREASED!"
-msgstr "알약 가격이 상승했습니다!"
+msgstr "알약의 가격이 상승했습니다!"
 
 #: EndReports/daily_report.tscn
 msgid "WEEKLY TARGET HAS INCREASED!"
-msgstr "주간 목표가 상승했습니다!"
+msgstr "주간 목표치가 상승했습니다!"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]"
 msgstr "[center]"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[/color] TOKENS"
+msgstr "[/color] 토큰"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid ""
@@ -4721,12 +4939,16 @@ msgid "REROLLING IS DISABLED IN TUTORIAL."
 msgstr "튜토리얼에서는 리롤이 비활성화됩니다."
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]BUY CURSED UPGRADES"
+msgstr "[center]저주받은 강화 구매"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]NEW WEEKLY EVENT"
 msgstr "[center]새로운 주간 이벤트"
 
 #: EndReports/day_end_shop.tscn EndReports/PoolIcon0.gd
 msgid "xxx TYPE CARDS MAY SPAWN"
-msgstr "xxx 종류 카드들이 등장할 수 있습니다"
+msgstr "xxx 종류 카드가 등장할 수 있음"
 
 #: EndReports/day_end_shop.tscn
 msgid "[left]CHOOSE NEW CARDS"
@@ -4738,7 +4960,7 @@ msgstr "[center]퍽은 리롤할 수 없습니다\n"
 
 #: EndReports/day_end_shop.tscn
 msgid "BULL TYPE CARDS MAY SPAWN"
-msgstr "황소 종류 카드가 등장할 수 있습니다"
+msgstr "황소 종류 카드가 등장할 수 있음"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]CHOOSE ONE NEGATIVE CARD"
@@ -4747,14 +4969,6 @@ msgstr "[center]부정적 카드 하나 선택"
 #: EndReports/day_end_shop.tscn
 msgid "[center]CHOOSE ONE POSITIVE CARD"
 msgstr "[center]긍정적 카드 하나 선택"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]CHOOSE NEW UPGRADE"
-msgstr "[center]새 강화 선택"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]RARE CARDS HAVE SPAWNED"
-msgstr "[center]희귀 카드가 등장했습니다"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]SELECT NEW PERK"
@@ -4768,27 +4982,11 @@ msgstr "[center]시장이 변화하고 있습니다..."
 msgid ""
 "[center]CONFIRM\n"
 "CHOICE"
-msgstr "[center]확인"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]ADVISOR"
-msgstr "[center]고문"
+msgstr "[center]선택 확정"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]PILLS"
 msgstr "[center]알약"
-
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
-msgid "[center]NAME\n"
-msgstr "[center]이름\n"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]DESC\n"
-msgstr "[center]설명\n"
-
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
-msgid "[left][color=white][b]BUY"
-msgstr "[left][color=white][b]매수"
 
 #: EndReports/day_end_shop.tscn
 msgid "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
@@ -4801,10 +4999,6 @@ msgstr "[color=red]틱 ⧖"
 #: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "3 TICKS x [color=green](+5%)"
 msgstr "3 틱 x [color=green](+5%)"
-
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
-msgid "[center]TYPE\n"
-msgstr "[center]종류\n"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]5 TOKENS"
@@ -4840,10 +5034,6 @@ msgstr ""
 "\n"
 "일회용 패닉 카드를 덱에 추가합니다."
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
-msgid "[center]DESC"
-msgstr "[center]설명"
-
 #: EndReports/day_end_shop.tscn
 msgid "updfsdf"
 msgstr "updfsdf"
@@ -4851,18 +5041,6 @@ msgstr "updfsdf"
 #: EndReports/day_end_shop.tscn
 msgid "EACH CONS"
 msgstr "각 소모"
-
-#: EndReports/day_end_shop.tscn
-msgid "[right][color=purple]PANIC +1"
-msgstr "[right][color=purple]패닉 +1"
-
-#: EndReports/day_end_shop.tscn
-msgid "[right][color=skyblue]NEGATIVE"
-msgstr "[right][color=skyblue]부정적"
-
-#: EndReports/day_end_shop.tscn
-msgid "[right][color=orange]PANIC +1"
-msgstr "[right][color=orange]패닉 +1"
 
 #: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
 msgid "NAME\n"
@@ -4887,16 +5065,8 @@ msgstr ""
 "매일 사용한 [color=gold]첫 번째 카드[/color]를 삭제합니다."
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CHOOSE YOUR REWARD"
-msgstr "[center]보상을 선택하세요"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]ENTER SHOP"
-msgstr "[center]상점 입장"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]ADD NEW CARDS (+5 TOKENS)"
-msgstr "[center]새 카드 추가 (+5 토큰)"
+msgid "[right]x2"
+msgstr "[right]x2"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]CONFIRM"
@@ -4924,6 +5094,10 @@ msgstr "[center]상점에 오신 것을 환영합니다!"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]카드 강화 / 삭제"
 
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "+"
+msgstr "+"
+
 #: EndReports/day_end_shop.tscn
 msgid "+1 TRIGGER COUNT"
 msgstr "+1 발동 횟수"
@@ -4949,14 +5123,6 @@ msgid "[center]BUY CONSUMABLES"
 msgstr "[center]소모품 구매"
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]30 TOKENS"
-msgstr "[center]30 토큰"
-
-#: EndReports/day_end_shop.tscn
-msgid "[left]FIND A NEW PERK"
-msgstr "[left]새 퍽 찾기"
-
-#: EndReports/day_end_shop.tscn
 msgid "[center]BUY PERMANENT UPGRADES"
 msgstr "[center]영구 강화 구매"
 
@@ -4964,39 +5130,17 @@ msgstr "[center]영구 강화 구매"
 msgid "[center]PERKS"
 msgstr "[center]퍽"
 
-#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
-msgid "TRAIT"
-msgstr "특성"
-
-#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
-msgid "[left][color=white][b]RISK TAKER"
-msgstr "[left][color=white][b]위험 감수자"
-
-#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
-msgid ""
-"[color=darkgoldenrod]NONE[/color]\n"
-"EARNED IN 3 DAY(S)"
-msgstr ""
-"[color=darkgoldenrod]없음[/color]\n"
-"3일 후 획득"
-
-#: EndReports/day_end_shop.tscn
-msgid "X2 LEVERAGE ON SELL."
-msgstr "매도 시 2배 레버리지."
-
 #: EndReports/day_end_shop.tscn
 msgid "[center]10 TOKENS"
 msgstr "[center]10 토큰"
 
 #: EndReports/day_end_shop.tscn
-msgid ""
-"[right][shake]SPECIAL EVENT: RECESSION[/shake][font_size=20]\n"
-"\n"
-"(RECESSION'S SPAWN CHANCE SCALES WITH LAST WEEKS PRICE CHANGE)"
-msgstr ""
-"[right][shake]특별 이벤트: 경기 침체[/shake][font_size=20]\n"
-"\n"
-"(경기 침체 발생 확률은 지난주 가격 상승률에 비례합니다)"
+msgid "[center][color=Red]30[/color] TOKENS"
+msgstr "[center][color=Red]30[/color] 토큰"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left]FIND A NEW PERK"
+msgstr "[left]새 퍽 찾기"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
@@ -5016,7 +5160,7 @@ msgstr "[center]새로운 인맥"
 
 #: EndReports/day_end_shop.tscn
 msgid "[right]THE BULL"
-msgstr "[right]황소"
+msgstr "[right]더 불(The Bull)"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
@@ -5039,12 +5183,12 @@ msgid ""
 "[right]SPECIALIZES IN:\n"
 "THIN DECKS"
 msgstr ""
-"[right]전문 분야:\n"
-"덱 압축"
+"[right]전공 분야:\n"
+"얇은 덱"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]ADD NEW CARD TYPES TO YOUR POOL"
-msgstr "[center]카드 풀에 새로운 카드 종류 추가"
+msgstr "[center]카드 풀에 새로운 종류의 카드를 추가하세요"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]ACCEPT"
@@ -5052,14 +5196,14 @@ msgstr "[center]수락"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]DISCARD"
-msgstr "[center]버린 카드"
+msgstr "[center]버리기"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
 "[right]YOUR NEW FRIEND OFFERS YOU A GIFT\n"
 "(EMPTY PILL SLOT IS NEEDED TO ACCEPT)"
 msgstr ""
-"[right]새로운 친구가 선물을 제공합니다\n"
+"[right]새로운 친구가 선물을 건넵니다\n"
 "(수락하려면 빈 알약 슬롯이 필요합니다)"
 
 #: EndReports/day_end_shop.tscn
@@ -5068,7 +5212,7 @@ msgstr "수락"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]CONNECTION LOST"
-msgstr "[center]연결 끊김"
+msgstr "[center]연결 유실됨"
 
 #: EndReports/day_end_shop.tscn
 msgid "REMOVE BULL TYPE CARDS FROM THE SHOP."
@@ -5078,28 +5222,6 @@ msgstr "상점에서 황소 종류 카드를 제거합니다."
 msgid "[center]OPTIMIZE YOUR RELATIONS"
 msgstr "[center]관계 최적화"
 
-#: EndReports/day_end_shop.tscn
-msgid "[center]PUMP OR DUMP"
-msgstr "[center]펌프 앤 덤프"
-
-#: EndReports/day_end_shop.tscn
-msgid ""
-"[right]EVENT WILL BE ACTIVE FOR 5 DAYS \n"
-"(UNTIL NEXT EVENT)\n"
-msgstr ""
-"[right]이벤트는 5일 동안 활성화됩니다 \n"
-"(다음 이벤트까지)\n"
-
-#: EndReports/day_end_shop.tscn
-msgid ""
-"[right]BASE: +20%\n"
-"WEEK 3: +10%\n"
-"WEEKLY PRICE CHANGE(+180%): +18%\n"
-msgstr ""
-"[right]기본: +20%\n"
-"3주차: +10%\n"
-"주간 주가 변동(+180%): +18%\n"
-
 #: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
 msgid "[center]8"
 msgstr "[center]8"
@@ -5107,6 +5229,10 @@ msgstr "[center]8"
 #: MySkills/my_passive_0.tscn
 msgid "FIRE"
 msgstr "해고"
+
+#: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center][color=green]+5%"
+msgstr "[right][color=green]+5%"
 
 #: MySkills/my_passive_0.tscn
 msgid "[right]60"
@@ -5117,12 +5243,12 @@ msgid " TOKEN"
 msgstr " 토큰"
 
 #: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
-msgid "REPLACE"
-msgstr "교체"
+msgid "MERGE"
+msgstr "병합"
 
 #: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
-msgid ", "
-msgstr ", "
+msgid "REPLACE"
+msgstr "교체"
 
 #: MySkills/my_skill_0.tscn
 msgid "ACTIVATE"
@@ -5135,10 +5261,6 @@ msgstr "정보"
 #: MySkills/my_skill_0.tscn
 msgid "[right]0"
 msgstr "[right]0"
-
-#: MySkills/my_skill_0.tscn
-msgid "STOCK PRICE +10 "
-msgstr "주가 +10 "
 
 #: MySkills/my_skill_0.tscn
 msgid "[center]ACTION TYPE"
@@ -5231,8 +5353,13 @@ msgid ""
 "WHEN ENABLED, ONLY THE MAIN THEME WILL PLAY IN THE BACKGROUND.\n"
 "YOU MUST RELOAD THE SAVE TO APPLY THIS CHANGE."
 msgstr ""
-"활성화 시, 메인 테마만 배경에서 재생됩니다.\n"
-"이 변경 사항을 적용하려면 저장을 다시 불러와야 합니다."
+"활성화 시, 배경에서 메인 테마만 재생됩니다.\n"
+"변경 사항을 적용하려면 저장 데이터를 다시 불러와야 합니다."
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
+msgstr "활성화 시, 모든 화면 플래시 애니메이션이 비활성화되거나 약화됩니다."
 
 #: settings.tscn
 msgid "[center]SETTINGS"
@@ -5260,7 +5387,7 @@ msgstr "음악"
 
 #: settings.tscn
 msgid "SIMPLE BGM"
-msgstr "간단한 BGM"
+msgstr "심플 BGM"
 
 #: settings.tscn
 msgid "[DISPLAY]"
@@ -5305,6 +5432,10 @@ msgstr "발동 시 카드 팝업"
 #: settings.tscn
 msgid "SCREENSHAKE"
 msgstr "화면 흔들림"
+
+#: settings.tscn
+msgid "SCREEN FLASH"
+msgstr "화면 플래시"
 
 #: settings.tscn
 msgid "BIGGER TOOLTIP DESC."
@@ -5379,22 +5510,6 @@ msgstr "버린 카드"
 #: deck_display.tscn
 msgid "REMAINING CARDS"
 msgstr "남은 카드"
-
-#: deck_display.tscn
-msgid "X"
-msgstr "X"
-
-#: items/PassiveDic.gd
-msgid "PAWN"
-msgstr "전당포"
-
-#: items/PassiveDic.gd
-msgid "SHAREHOLDER"
-msgstr "주주"
-
-#: items/PassiveDic.gd
-msgid "SQUIRE"
-msgstr "견습기사"
 
 #: items/PassiveDic.gd
 msgid "RAPIDFIRE"
@@ -5494,19 +5609,19 @@ msgstr "약사"
 
 #: items/PassiveDic.gd
 msgid "OVERDOSE"
-msgstr "과다 복용"
+msgstr "과다복용"
 
 #: items/PassiveDic.gd
 msgid "BIGGER BRAIN"
-msgstr "더 큰 뇌"
+msgstr "비대해진 뇌"
 
 #: items/PassiveDic.gd
 msgid "CONSISTENT"
-msgstr "꾸준함"
+msgstr "일관성"
 
 #: items/PassiveDic.gd
 msgid "NOT MY BUSINESS"
-msgstr "내 알 바 아님"
+msgstr "상관없어"
 
 #: items/PassiveDic.gd
 msgid "ACCELERATE"
@@ -5514,11 +5629,143 @@ msgstr "가속"
 
 #: items/PassiveDic.gd
 msgid "COPYCAT"
-msgstr "모방꾼"
+msgstr "흉내쟁이"
 
 #: items/PassiveDic.gd
 msgid "CORRUPTED"
-msgstr "타락한"
+msgstr "타락함"
+
+#: items/PassiveDic.gd
+msgid "HOSTILE TAKEOVER"
+msgstr "적대적 인수"
+
+#: items/PassiveDic.gd
+msgid "REVOLUTIONARY"
+msgstr "혁명가"
+
+#: items/PassiveDic.gd
+msgid "ONE TOOL"
+msgstr "하나의 도구"
+
+#: items/PassiveDic.gd
+msgid "CONSUMERIST"
+msgstr "소비주의자"
+
+#: items/PassiveDic.gd
+msgid "AUTOMATIVE"
+msgstr "자동화"
+
+#: items/PassiveDic.gd
+msgid "CONTROL FREAK"
+msgstr "통제광"
+
+#: items/PassiveDic.gd
+msgid "DATA MINER"
+msgstr "데이터 마이너"
+
+#: items/PassiveDic.gd
+msgid "PERSISTENT"
+msgstr "끈질긴 자"
+
+#: items/PassiveDic.gd
+msgid "COMMON GROUND"
+msgstr "공통분모"
+
+#: items/PassiveDic.gd
+msgid "VIP"
+msgstr "VIP"
+
+#: items/PassiveDic.gd
+msgid "HOT TEMPERED"
+msgstr "급한 성미"
+
+#: items/PassiveDic.gd
+msgid "RUNNERS UP"
+msgstr "이등 공신"
+
+#: items/PassiveDic.gd
+msgid "DOUBLE DOWN"
+msgstr "더블 다운"
+
+#: items/PassiveDic.gd
+msgid "LUCKY"
+msgstr "행운아"
+
+#: items/PassiveDic.gd
+msgid "RICH GET RICHER"
+msgstr "부익부 빈익빈"
+
+#: items/PassiveDic.gd
+msgid "RESETTER"
+msgstr "초기화맨"
+
+#: items/PassiveDic.gd
+msgid "THE SHORT"
+msgstr "더 쇼트(The Short)"
+
+#: items/PassiveDic.gd
+msgid "THE LONG"
+msgstr "더 롱(The Long)"
+
+#: items/PassiveDic.gd
+msgid "UNDERDOG"
+msgstr "언더독"
+
+#: items/PassiveDic.gd
+msgid "JOKER"
+msgstr "조커"
+
+#: items/PassiveDic.gd
+msgid "FINAL SPRINT+"
+msgstr "마지막 스퍼트+"
+
+#: items/PassiveDic.gd
+msgid "RAPIDFIRE+"
+msgstr "속사+"
+
+#: items/PassiveDic.gd
+msgid "CONSISTENCE+"
+msgstr "일관성+"
+
+#: items/PassiveDic.gd
+msgid "ANTIWORK+"
+msgstr "안티워크+"
+
+#: items/PassiveDic.gd
+msgid "PHARMACIST+"
+msgstr "약사+"
+
+#: items/PassiveDic.gd
+msgid "BIGGER BRAIN+"
+msgstr "비대해진 뇌+"
+
+#: items/PassiveDic.gd
+msgid "NAIVE"
+msgstr "나이브"
+
+#: items/PassiveDic.gd
+msgid "DOUBLE DOWN+"
+msgstr "더블 다운+"
+
+#: items/PassiveDic.gd
+msgid "FICKLE"
+msgstr "변덕쟁이"
+
+#: items/PassiveDic.gd
+msgid "JUNKY"
+msgstr "약쟁이"
+
+#: items/PassiveDic.gd
+msgid "ANNIHILATE"
+msgstr "전멸"
+
+#: items/PassiveDic.gd
+msgid "SEEKER"
+msgstr "추구자"
+
+#: items/PassiveDic.gd
+msgid "ACCELERATE+"
+msgstr "가속+"
 
 #: items/PassiveDic.gd
 msgid "placeholder"
@@ -5546,11 +5793,7 @@ msgstr "변동성"
 
 #: items/PassiveDic.gd
 msgid "ZERO-INTEREST"
-msgstr "무이자"
-
-#: items/PassiveDic.gd
-msgid "FALLING KNIFE"
-msgstr "떨어지는 칼날"
+msgstr "제로 금리"
 
 #: items/PassiveDic.gd
 msgid "PICKER'S MARKET"
@@ -5577,50 +5820,86 @@ msgid "MONOPOLY"
 msgstr "모노폴리"
 
 #: items/PassiveDic.gd
-msgid "RESTRUCTURING"
-msgstr "구조조정"
+msgid "DEPRIORITIZATION"
+msgstr "우선순위 하락"
 
 #: items/PassiveDic.gd
 msgid "STAMPEDE"
 msgstr "쇄도"
 
 #: items/PassiveDic.gd
-msgid "THE HAND I"
-msgstr "손 I"
+msgid "LOCKDOWN"
+msgstr "봉쇄"
 
 #: items/PassiveDic.gd
-msgid "THE HAND II"
-msgstr "손 II"
+msgid "DULL MARKET"
+msgstr "침체된 시장"
 
 #: items/PassiveDic.gd
-msgid "APE I"
-msgstr "유인원 I"
+msgid "HOLIDAYS"
+msgstr "연휴"
 
 #: items/PassiveDic.gd
-msgid "DIFFICULTY: HARD"
-msgstr "난이도: 어려움"
+msgid "CURSED"
+msgstr "저주받음"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED '+5%'!"
-msgstr "'+5%' 발동!"
+msgid "INEFFICIENT"
+msgstr "비효율적인 자"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'RECYCLER'!"
-msgstr "'재활용 전문가' 발동!"
+msgid "MANUAL TRADING - III"
+msgstr "수동 거래 - III"
+
+#: items/PassiveDic.gd
+msgid "MANUAL TRADING - I"
+msgstr "수동 거래 - I"
+
+#: items/PassiveDic.gd
+msgid "MANUAL TRADING - II"
+msgstr "수동 거래 - II"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER, STRONG I"
+msgstr "뭉치면 강하다 I"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER, STRONG II"
+msgstr "뭉치면 강하다 II"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLIZE I"
+msgstr "독점 I"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLIZE II"
+msgstr "독점 II"
+
+#: items/PassiveDic.gd
+msgid "BIRD IN HAND"
+msgstr "손 안의 새"
+
+#: items/PassiveDic.gd
+msgid "INSIDER TRADING"
+msgstr "인사이더 트레이딩"
+
+#: items/PassiveDic.gd
+msgid "DIFFICULTY MODIFIER"
+msgstr "난이도 보정"
 
 #: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n"
 "\n"
-"EVERYTIME A CARD IS DELETED IN QUEUE, BOOST PERMANENTLY INCREASED BY +0.01X"
+"EVERYTIME A CARD IS DELETED IN QUEUE, BUFF PERMANENTLY INCREASED BY +0.01X"
 msgstr ""
 "고급\n"
 "\n"
-"모든 카드의 주가 변동 효과가 +0.00X 증폭됩니다.\n"
+"모든 카드의 주가 수정 효과가 +0.00x만큼 강화됩니다.\n"
 "\n"
-"대기열의 카드가 삭제될 때마다, 증폭 효과가 영구적으로 +0.01X 증가합니다"
+"대기열에서 카드가 삭제될 때마다 강화 수치가 영구적으로 +0.01x씩 증가합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5630,35 +5909,19 @@ msgid ""
 msgstr ""
 "희귀\n"
 "\n"
-"대기열의 첫 번째 카드가 발동 횟수 +2를 얻습니다"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'REBOUND'!"
-msgstr "'반등' 발동!"
+"대기열의 첫 번째 카드에게 발동 횟수 +2를 부여합니다."
 
 #: items/PassiveDic.gd
 msgid "IF PRICE DROPS -10% OR MORE IN A SINGLE TICK, +7% PRICE"
 msgstr "단일 틱에 주가가 -10% 이상 하락하면 주가 +7%"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'ON THE ROLL'!"
-msgstr "'탄력' 발동!"
-
-#: items/PassiveDic.gd
 msgid "IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, +5% MARKET VALUE"
 msgstr "같은 날 단일 카드가 3번 발동하면 평가자산 +5%"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'CROWLIKE'!"
-msgstr "'까마귀처럼' 발동!"
-
-#: items/PassiveDic.gd
 msgid "1 IN 3 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
-msgstr "새 카드가 발동될 때 1/3 확률로 토큰을 얻습니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'POACHER'!"
-msgstr "'밀렵꾼' 발동!"
+msgstr "새 카드가 발동할 때 1/3 확률로 토큰을 획득합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5669,10 +5932,6 @@ msgstr ""
 "고급\n"
 "\n"
 "황소 및 곰 종류 카드가 발동 시 1/5 확률로 삭제됩니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'FOMO'!"
-msgstr "'FOMO' 발동!"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5688,10 +5947,6 @@ msgstr ""
 "(최소 1주 이상 보유 시에만 발동)"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'RISK TAKER'!"
-msgstr "'위험 감수자' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
@@ -5704,24 +5959,16 @@ msgstr ""
 "추가로 -$1000까지 내려갈 수 있습니다"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'ONE TRICK PONY'!"
-msgstr "'원 트릭 포니' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "RARE\n"
 "\n"
 "IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND "
-"ADD TWO STACKS TO ANOTHER RANDOM PERK."
+"ADD TWO STACKS TO ANOTHER RANDOM NON-CURSED PERK."
 msgstr ""
 "희귀\n"
 "\n"
-"단일 카드가 하루에 5번 넘게 발동하면, 이 퍽을 제거하고 다른 무작위 퍽에 스택 "
-"2개를 추가합니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'CONTRARIAN'!"
-msgstr "'역추세 투자자' 발동!"
+"단일 카드가 하루에 5번 이상 발동하면, 이 퍽을 제거하고 다른 무작위 비저주 퍽"
+"에 두 개의 스택을 추가합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5762,10 +6009,6 @@ msgstr ""
 "(현재 스택: xxx)"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'EFFICIENT'!"
-msgstr "'효율적인 자' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
@@ -5778,16 +6021,12 @@ msgstr ""
 "(최소: 2)"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'STRATEGIST'!"
-msgstr "'전략가' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
-"EVERY TIME YOU MOVE A CARD EACH DAY, ALL CARDS TEMPORARILY GAIN +0.02X BOOST "
-"TO THEIR PRICE MODIFYING EFFECTS."
+"EVERY TIME YOU MOVE OR DISCARD A CARD EACH DAY, ALL CARDS TEMPORARILY GAIN "
+"+0.02X BUFF TO THEIR PRICE MODIFYING EFFECTS."
 msgstr ""
-"매일 카드를 이동할 때마다, 모든 카드의 주가 변동 효과가 일시적으로 +0.02X 증"
-"폭됩니다."
+"매일 카드를 이동하거나 버릴 때마다, 모든 카드가 일시적으로 주가 수정 효과에 "
+"+0.02x 버프를 얻습니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5797,41 +6036,29 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"현재 +XXX"
+"현재 +xxx"
 
 #: items/PassiveDic.gd
 msgid "+20 TOKENS IF YOU LOSE MONEY IN TRADE"
 msgstr "거래에서 손해를 보면 토큰 +20"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'ANTIWORK'!"
-msgstr "'안티워크' 발동!"
-
-#: items/PassiveDic.gd
-msgid "SKIPPING GRANTS YOU EXTRA +5 TOKENS."
-msgstr "스킵 시 추가로 토큰 +5를 얻습니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'SOCIAL BUTTERFLY'!"
-msgstr "'사교계의 나비' 발동!"
+msgid "SKIPPING GRANTS YOU EXTRA +3 TOKENS."
+msgstr "스킵 시 추가로 +3 토큰을 획득합니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A RANDOM PILL ON TRIGGER.\n"
+"INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A VITAMIN PILL ON TRIGGER.\n"
 "\n"
 "(MUST HAVE EMPTY PILL SLOT.)"
 msgstr ""
 "고급\n"
 "\n"
-"투자자 카드가 발동 시 1/5 확률로 무작위 알약을 제공합니다.\n"
+"투자자 카드 발동 시 1/5 확률로 비타민 알약을 획득합니다.\n"
 "\n"
 "(빈 알약 슬롯이 있어야 합니다.)"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'TOGETHER STRONG'!"
-msgstr "'뭉치면 강하다' 발동!"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5846,10 +6073,6 @@ msgstr ""
 "를 삭제하고 평가자산 +100%를 얻습니다."
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'BOTTOM FISHER'!"
-msgstr "'바닥 낚시꾼' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
@@ -5860,24 +6083,16 @@ msgstr ""
 "주가가 $10 미만일 경우, 어떤 카드가 발동하든 평가자산 +3%."
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'FEEDER'!"
-msgstr "'사육사' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
 "EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARD'S PRICE "
-"MODIFYING EFFECTS ARE TEMPORARILY BOOSTED BY +0.01X."
+"MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +0.01X."
 msgstr ""
 "고급\n"
 "\n"
-"매일 황소 또는 곰 종류 카드가 발동할 때마다, 모든 카드의 주가 변동 효과가 일"
-"시적으로 +0.01X 증폭됩니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'GORILLA MARKETING'!"
-msgstr "'고릴라 마케팅' 발동!"
+"매일 황소 또는 곰 타입 카드가 발동할 때마다, 모든 카드의 주가 수정 효과가 일"
+"시적으로 +0.01x만큼 버프를 받습니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5885,36 +6100,28 @@ msgid ""
 "\n"
 "DELETE THE FIRST MONKEY CARD TRIGGERED EACH DAY.\n"
 "\n"
-"ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BOOST TO THEIR EFFECTS."
+"ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BUFF TO THEIR EFFECTS."
 msgstr ""
 "희귀\n"
 "\n"
-"매일 처음 발동된 원숭이 카드를 삭제합니다.\n"
+"매일 처음으로 발동되는 원숭이 카드를 삭제합니다.\n"
 "\n"
-"대기열의 다른 모든 원숭이는 효과가 일시적으로 2배 증폭됩니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'PAY TO WORK'!"
-msgstr "'돈 내고 일하기' 발동!"
+"대기열에 있는 다른 모든 원숭이 카드들은 효과가 일시적으로 2배 증폭됩니다."
 
 #: items/PassiveDic.gd
 msgid ""
-"RARE\n"
+"CURSED\n"
 "\n"
 "ALL CARDS GAIN +1 TRIGGER COUNT.\n"
 "\n"
 "TRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT "
 "BE ALLOWED."
 msgstr ""
-"희귀\n"
+"저주\n"
 "\n"
-"모든 카드가 발동 횟수 +1을 얻습니다.\n"
+"모든 카드의 발동 횟수 +1.\n"
 "\n"
-"거래 시 토큰 +10이 소모됩니다. 10 토큰 미만 보유 시, 거래가 불가능합니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'OPTIONEER'!"
-msgstr "'옵션 투자자' 발동!"
+"거래 비용 +10 토큰. 토큰을 10개 미만으로 보유 시 거래가 허용되지 않습니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5947,10 +6154,6 @@ msgstr ""
 "\n"
 "이 퍽이 발동된 후 기준액은 10으로 나뉩니다.\n"
 "(주가가 $0.001 미만이면 자신을 삭제합니다.)"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'SCHEMER'!"
-msgstr "'책략가' 발동!"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5986,15 +6189,11 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid "LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT"
-msgstr "대기열의 마지막 두 카드가 발동 횟수 +1을 얻습니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'DEALER'!"
-msgstr "'딜러' 발동!"
+msgstr "대기열의 마지막 두 카드의 발동 횟수 +1"
 
 #: items/PassiveDic.gd
 msgid "GAIN +1 TOKEN WHEN YOU SELL PILLS."
-msgstr "알약 매도 시 토큰 +1을 얻습니다."
+msgstr "알약 판매 시 +1 토큰을 획득합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6004,37 +6203,25 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"하루 시작 시, 빈 슬롯이 있다면 무작위 알약 하나를 얻습니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'PHARMACIST'!"
-msgstr "'약사' 발동!"
+"하루 시작 시 슬롯이 남아있다면 무작위 알약 하나를 획득합니다."
 
 #: items/PassiveDic.gd
 msgid "GAIN +1 MAX PILL SLOT"
 msgstr "최대 알약 슬롯 +1"
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'OVERDOSE'!"
-msgstr "'과다 복용' 발동!"
-
-#: items/PassiveDic.gd
 msgid ""
 "UNCOMMON\n"
 "\n"
-"ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.00X.\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n"
 "\n"
-"EVERYTIME A PILL IS USED, BOOST PERMANENTLY INCREASED BY +0.01X"
+"EVERYTIME A PILL IS USED, BUFF PERMANENTLY INCREASED BY +0.01X"
 msgstr ""
 "고급\n"
 "\n"
-"모든 카드의 주가 변동 효과가 +0.00X 증폭됩니다.\n"
+"모든 카드의 주가 수정 효과가 +0.00x만큼 버프를 받습니다.\n"
 "\n"
-"알약을 사용할 때마다, 증폭 효과가 영구적으로 +0.01X 증가합니다"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'INTELLIGENT'!"
-msgstr "'더 큰 뇌' 발동!"
+"알약을 사용할 때마다 버프가 영구적으로 +0.01x만큼 증가합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6044,51 +6231,34 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"카드 대기열 슬롯 +1"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'CONSISTENT'!"
-msgstr "'꾸준함' 발동!"
+"+1 카드 대기열 슬롯"
 
 #: items/PassiveDic.gd
 msgid "EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
-msgstr "콤보가 발동될 때마다 토큰 +3을 얻습니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'NOT MY BUSINESS'!"
-msgstr "'내 알 바 아님' 발동!"
+msgstr "콤보가 발동될 때마다 +3 토큰."
 
 #: items/PassiveDic.gd
 msgid ""
 "IF YOU OWN NO SHARES, -5% PRICE EVERY TIME THE LAST CARD IN QUEUE TRIGGERS."
-msgstr "보유 주식이 없다면, 대기열의 마지막 카드가 발동할 때마다 주가 -5%."
+msgstr ""
+"주식을 보유하고 있지 않다면, 대기열의 마지막 카드가 발동할 때마다 주가 -5%."
 
 #: items/PassiveDic.gd
-msgid "TRIGGERED 'ACCELERATE'!"
-msgstr "'가속' 발동!"
-
-#: items/PassiveDic.gd
-msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.05X"
-msgstr "모든 카드의 주가 변동 효과가 +0.05X 증폭됩니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'COPYCAT'!"
-msgstr "'모방꾼' 발동!"
+msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.07X"
+msgstr "모든 카드의 주가 수정 효과가 +0.07x만큼 버프를 받습니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "RARE\n"
 "\n"
 "EVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE "
-"DECK."
+"DECK.\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
 msgstr ""
 "희귀\n"
 "\n"
-"대기열의 첫 번째 카드가 발동될 때마다, 그 복사본 하나를 덱에 추가합니다."
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'CORRUPTED'!"
-msgstr "'타락한' 발동!"
+"대기열의 첫 번째 카드가 발동할 때마다 해당 카드의 복사본을 덱에 추가합니다.\n"
+"(복사된 카드는 버림 더미에 추가됩니다.)"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6101,9 +6271,331 @@ msgid ""
 msgstr ""
 "고급\n"
 "\n"
-"'경찰' 카드를 덱에 추가합니다.\n"
+"덱에 '경찰' 카드를 추가합니다.\n"
 "\n"
-"'경찰' 카드가 발동하면, 주가 -xxx%, 이 퍽의 효과가 영구적으로 -3% 증가합니다."
+"'경찰' 카드가 발동하면 주가 -xxx%, 그리고 이 퍽의 효과를 영구적으로 -3%만큼 "
+"증가시킵니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF THERE IS ONLY ONE PHARMA TYPE CARD IN QUEUE, DELETE IT AFTER IT "
+"TRIGGERS.\n"
+"THEN, GAIN A RANDOM PILL IF THERE IS AN EMPTY PILL SLOT."
+msgstr ""
+"고급\n"
+"\n"
+"대기열에 제약 타입 카드가 단 한 장뿐이라면, 발동 후 해당 카드를 삭제합니다.\n"
+"그 후 빈 알약 슬롯이 있다면 무작위 알약 하나를 획득합니다."
+
+#: items/PassiveDic.gd
+msgid "1 IN 2 CHANCE TO GAIN A TOKEN WHEN DISCARDING AN IDEOLOGY TYPED CARD."
+msgstr "이념 타입 카드를 버릴 때 1/2 확률로 토큰 하나를 획득합니다."
+
+#: items/PassiveDic.gd
+msgid "IF THERE IS ONLY ONE TOOL TYPE CARD IN QUEUE, IT GETS +1 TRIGGER."
+msgstr "대기열에 도구 타입 카드가 단 한 장뿐이라면, 발동 횟수 +1을 얻습니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"JUNK TYPE CARD GET 1 IN 2 CHANCE TO DELETE ITSELF AFTER TRIGGERING.\n"
+"\n"
+"IF A JUNK CARD GOT DELETED THIS WAY, +1 TOKEN."
+msgstr ""
+"잡동사니 타입 카드는 발동 후 1/2 확률로 자신을 삭제합니다.\n"
+"\n"
+"잡동사니 카드가 이 방식으로 삭제되었다면 +1 토큰을 획득합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF THERE IS ONLY ONE SYSTEM TYPE CARD IN QUEUE, DELETE IT AFTER IT "
+"TRIGGERS.\n"
+"THEN, BUY EXTRA SHARES EQUAL TO 20% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+"고급\n"
+"\n"
+"대기열에 시스템 타입 카드가 단 한 장뿐이라면, 발동 후 해당 카드를 삭제합니"
+"다.\n"
+"그 후 보유 주식 수의 20%만큼 추가 주식을 매수합니다.\n"
+"\n"
+"잔고가 부족하더라도 주식을 매수합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME A GLITCH CARD TRIGGERS, SLIGHTLY REDUCE CHANCE FOR COMMON CARDS "
+"AND PERKS TO APPEAR IN SHOP."
+msgstr ""
+"글리치 카드가 발동할 때마다 상점에서 일반 카드와 퍽이 등장할 확률을 약간 줄입"
+"니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"IMMEDIATELY GAIN +5 TOKENS.\n"
+"\n"
+"MAX INTEREST +2."
+msgstr ""
+"즉시 +5 토큰을 얻습니다.\n"
+"\n"
+"최대 이자 +2."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IMMEDIATELY GAIN WHITE POWDER.\n"
+"\n"
+"(MUST HAVE EMPTY PILL SLOT.)"
+msgstr ""
+"고급\n"
+"\n"
+"즉시 백색 가루를 획득합니다.\n"
+"\n"
+"(빈 알약 슬롯이 있어야 합니다.)"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"PERK PRICE -3 TOKENS.\n"
+"\n"
+"(PERK PRICE CANNOT GO BELOW 0)"
+msgstr ""
+"고급\n"
+"\n"
+"퍽 가격 -3 토큰.\n"
+"\n"
+"(퍽 가격은 0 미만으로 내려갈 수 없습니다)"
+
+#: items/PassiveDic.gd
+msgid ""
+"LAST CARD IN QUEUE GETS 1 IN 3 CHANCE TO DELETE ITSELF AFTER TRIGGERING."
+msgstr "대기열의 마지막 카드는 발동 후 1/3 확률로 자신을 삭제합니다."
+
+#: items/PassiveDic.gd
+msgid "+1 TOKEN EVERY TIME THE SECOND CARD IN QUEUE TRIGGERS."
+msgstr "대기열의 두 번째 카드가 발동할 때마다 +1 토큰."
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"NEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\n"
+"THEN, DELETE THIS PERK."
+msgstr ""
+"희귀\n"
+"\n"
+"상점에서 다음 퍽 구매 시 해당 퍽의 복사본 하나를 추가로 얻습니다.\n"
+"그 후 이 퍽은 삭제됩니다."
+
+#: items/PassiveDic.gd
+msgid "1 IN 5 CHANCE FOR COST TO NOT INCREASE WHEN MOVING OR DISCARDING CARDS."
+msgstr "카드를 이동하거나 버릴 때 1/5 확률로 비용이 증가하지 않습니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"DOUBLE TOKENS.\n"
+"(MAXIMUM: +100)"
+msgstr ""
+"희귀\n"
+"\n"
+"보유 토큰이 두 배가 됩니다.\n"
+"(최대: +100)"
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"ADD 'RESET' CARD TO THE DECK.\n"
+"\n"
+"RESET CARD WILL SET THE PRICE TO $100 UPON TRIGGERING, THEN DELETE ITSELF."
+msgstr ""
+"희귀\n"
+"\n"
+"덱에 '리셋' 카드를 추가합니다.\n"
+"\n"
+"리셋 카드는 발동 시 주가를 $100로 설정한 후 자신을 삭제합니다."
+
+#: items/PassiveDic.gd
+msgid "FIRST RED(NEGATIVE) CARD IN QUEUE GETS +1 TRIGGER"
+msgstr "대기열의 첫 번째 빨간색(음수) 카드 발동 횟수 +1"
+
+#: items/PassiveDic.gd
+msgid "FIRST GREEN(POSITIVE) CARD IN QUEUE GETS +1 TRIGGER"
+msgstr "대기열의 첫 번째 초록색(양수) 카드 발동 횟수 +1"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"IF EXACTLY ONE GREEN CARD, OR ONE RED CARD IS IN QUEUE, IT GETS PERMANENT +2 "
+"TRIGGER COUNT."
+msgstr ""
+"고급\n"
+"\n"
+"대기열에 초록색 카드 또는 빨간색 카드가 단 한 장만 있다면, 해당 카드는 영구적"
+"으로 발동 횟수 +2를 얻습니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"RARE\n"
+"\n"
+"IF THREE IDENTICAL CARDS ARE QUEUED IN A ROW, DELETE THE FIRST TWO, AND GIVE "
+"THE LAST ONE PERMANENT +1 TRIGGER COUNT."
+msgstr ""
+"희귀\n"
+"\n"
+"동일한 카드 세 장이 연속으로 대기열에 있다면 앞의 두 장을 삭제하고, 마지막 카"
+"드에 영구적으로 발동 횟수 +1을 부여합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"LAST FOUR CARDS IN QUEUE GETS +1 TRIGGER COUNT.\n"
+"\n"
+"-2 CARD QUEUE SLOT."
+msgstr ""
+"저주\n"
+"\n"
+"대기열의 마지막 네 카드의 발동 횟수 +1.\n"
+"\n"
+"-2 카드 대기열 슬롯."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"FIRST CARD IN QUEUE GETS +5 TRIGGERS.\n"
+"\n"
+"ALL WEEKLY TARGETS INCREASED BY +200%."
+msgstr ""
+"저주\n"
+"\n"
+"대기열의 첫 번째 카드 발동 횟수 +5.\n"
+"\n"
+"모든 주간 목표가 +200% 증가합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"EVERY TIME A CARD TRIGGERS, -1 TOKEN.\n"
+"\n"
+"EVERY TIME A COMBO IS TRIGGERED, +30 TOKENS."
+msgstr ""
+"저주\n"
+"\n"
+"카드가 발동할 때마다 -1 토큰.\n"
+"\n"
+"콤보가 발동될 때마다 +30 토큰."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"SKIPPING GRANTS YOU EXTRA +20 TOKENS.\n"
+"\n"
+"DAILY TOKEN REWARD -5."
+msgstr ""
+"저주\n"
+"\n"
+"스킵 시 추가로 +20 토큰을 획득합니다.\n"
+"\n"
+"일일 토큰 보상 -5."
+
+#: items/PassiveDic.gd
+msgid ""
+"GAIN +3 MAX PILL SLOT.\n"
+"\n"
+"PILL PRICE +5 TOKENS."
+msgstr ""
+"최대 알약 슬롯 +3.\n"
+"\n"
+"알약 가격 +5 토큰."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNCOMMON\n"
+"\n"
+"+3 CARD QUEUE SLOT.\n"
+"\n"
+"ADD A NULL CARD TO THE DECK AT THE START OF EVERY DAY."
+msgstr ""
+"고급\n"
+"\n"
+"+3 카드 대기열 슬롯.\n"
+"\n"
+"매일 시작 시 덱에 널 카드를 추가합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"NEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\n"
+"THEN, DELETE THIS PERK."
+msgstr ""
+"저주\n"
+"\n"
+"상점에서 다음 퍽 구매 시 해당 퍽의 복사본 하나를 추가로 얻습니다.\n"
+"그 후 이 퍽은 삭제됩니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n"
+"\n"
+"-1 MAX PILL SLOT."
+msgstr ""
+"저주\n"
+"\n"
+"모든 알약을 삭제하고 모든 알약 슬롯을 백색 가루로 채웁니다.\n"
+"\n"
+"-1 최대 알약 슬롯."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"DELETE ALL PERKS AND GAIN +30 TOKENS FOR EACH PERK DELETED.\n"
+"(THIS PERK CANNOT BE DUPLICATED THROUGH OTHER PERKS OR CARDS.)"
+msgstr ""
+"저주\n"
+"\n"
+"모든 퍽을 삭제하고 삭제된 퍽 하나당 +30 토큰을 획득합니다.\n"
+"(이 퍽은 다른 퍽이나 카드를 통해 복제될 수 없습니다.)"
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"+15% CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP."
+msgstr ""
+"저주\n"
+"\n"
+"상점에서 저주 퍽이 등장할 확률 +15%."
+
+#: items/PassiveDic.gd
+msgid ""
+"CURSED\n"
+"\n"
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE xxxed BY +0.5X.\n"
+"\n"
+"AT THE END OF EVERY DAY, ALL CARD'S PRICE MODIFYING EFFECTS ARE DEBUFFED BY "
+"-0.05X."
+msgstr ""
+"저주\n"
+"\n"
+"모든 카드의 주가 수정 효과가 +0.5x만큼 xxx됩니다.\n"
+"\n"
+"매일이 끝날 때, 모든 카드의 주가 수정 효과에 -0.05x의 디버프가 적용됩니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6111,31 +6603,13 @@ msgid ""
 "\n"
 "INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
 "이번 주는 스킵할 수 없습니다.\n"
 "\n"
-"대신, 공매도 옵션이 주어집니다.\n"
+"대신 공매도 옵션을 사용할 수 있습니다.\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"CANNOT SKIP THIS WEEK.\n"
-"\n"
-"INSTEAD, YOU GET THE OPTION TO SHORT SELL.\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"이번 주는 스킵할 수 없습니다.\n"
-"\n"
-"대신, 공매도 옵션이 주어집니다.\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid "TRIGGERED 'UNUSUAL ACTIVITY'!"
-msgstr "'이상 활동' 발동!"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6159,139 +6633,73 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+"2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
 "\n"
 "NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
-"하루 시작 시 덱에 널 카드 3장이 추가됩니다.\n"
+"하루 시작 시 덱에 널 카드 2장이 추가됩니다.\n"
 "\n"
-"널 카드는 효과가 없으며, 발동 시 삭제됩니다\n"
+"널 카드는 효과가 없으며 발동 시 삭제됩니다.\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
-"\n"
-"NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"하루 시작 시 덱에 널 카드 3장이 추가됩니다.\n"
-"\n"
-"널 카드는 효과가 없으며, 발동 시 삭제됩니다\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid ""
 "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
-"매일 토큰 획득 +5. 주간 목표가 상향됩니다.\n"
+"매일 토큰 +5. 주간 목표가 상향됩니다.\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"매일 토큰 획득 +5. 주간 목표가 상향됩니다.\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid ""
 "CARDS NEEDED FOR COMBO -1\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
 "콤보에 필요한 카드 수 -1\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"CARDS NEEDED FOR COMBO -1\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"콤보에 필요한 카드 수 -1\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid "GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST."
-msgstr "하루 마감 시 토큰 +3을 추가로 얻지만, 이자를 받지 않습니다."
+msgstr "하루가 끝날 때 추가로 +3 토큰을 획득하지만, 이자를 받지 못합니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
 "\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid ""
-"\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
+"CARDS QUEUED IN THE FIRST HALF WILL HAVE NO EFFECT. ALL OTHER CARDS WILL GET "
 "+1 TRIGGER COUNT.\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
-"대기열의 처음 다섯 카드는 효과가 없습니다.\n"
-"나머지 다섯 카드는 발동 횟수 +1을 얻습니다.\n"
+"전반부에 대기된 카드는 효과가 없습니다. 다른 모든 카드는 발동 횟수 +1을 얻습"
+"니다.\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET "
-"+1 TRIGGER COUNT.\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"대기열의 처음 다섯 카드는 효과가 없습니다.\n"
-"나머지 다섯 카드는 발동 횟수 +1을 얻습니다.\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid ""
 "SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
 "\n"
-"(EFFECT REMOVED IN 5 DAYS)"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
 msgstr ""
 "주식은 금요일 마감 시에만 매도됩니다.\n"
 "\n"
-"(효과는 5일 후 제거됩니다)"
-
-#: items/PassiveDic.gd
-msgid ""
-"SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
-"\n"
-"(EFFECT REMOVED IN xxx DAYS)"
-msgstr ""
-"주식은 금요일 마감 시에만 매도됩니다.\n"
-"\n"
-"(효과는 xxx일 후 제거됩니다)"
+"(효과는 이번 주가 끝나면 제거됩니다)"
 
 #: items/PassiveDic.gd
 msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
@@ -6308,11 +6716,11 @@ msgstr "콤보가 발동될 때마다 대기열의 무작위 카드 하나를 �
 
 #: items/PassiveDic.gd
 msgid ""
-"EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO "
-"THE DECK."
+"LAST GREEN CARD IN QUEUE WILL PLAY NO EFFECT.\n"
+"LAST RED CARD IN QUEUE WILL PLAY NO EFFECT."
 msgstr ""
-"대기열의 카드가 삭제될 때마다, 대기열에 있는 무작위 카드의 복사본 하나를 덱"
-"에 추가합니다."
+"대기열의 마지막 초록색 카드는 효과를 발휘하지 않습니다.\n"
+"대기열의 마지막 빨간색 카드는 효과를 발휘하지 않습니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6321,6 +6729,65 @@ msgid ""
 msgstr ""
 "매일이 끝날 때, 무작위로 번호가 매겨진 황소 또는 곰 카드 하나를 덱에 추가합니"
 "다."
+
+#: items/PassiveDic.gd
+msgid ""
+"AFTER ALL CARDS TRIGGER, LOCK THREE RANDOM CARDS.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL THE NEXT DAY."
+msgstr ""
+"모든 카드가 발동된 후, 무작위로 세 장의 카드를 잠급니다.\n"
+"잠긴 카드는 다음 날까지 대기열에 유지됩니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+"모든 카드의 주가 수정 효과에 -0.25x 디버프가 적용됩니다.\n"
+"\n"
+"(효과는 이번 주가 끝나면 제거됩니다)"
+
+#: items/PassiveDic.gd
+msgid ""
+"-2 CARD QUEUE SLOT.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+"-2 카드 대기열 슬롯.\n"
+"\n"
+"(효과는 이번 주가 끝나면 제거됩니다)"
+
+#: items/PassiveDic.gd
+msgid ""
+"CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP IS SIGNIFICANTLY INCREASED.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+"상점에서 저주 퍽이 등장할 확률이 크게 증가합니다.\n"
+"\n"
+"(효과는 이번 주가 끝나면 제거됩니다)"
+
+#: items/PassiveDic.gd
+msgid ""
+"REQUIRED CARD COUNT TO TRIGGER COMBOS +2.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+"콤보 발동에 필요한 카드 수 +2.\n"
+"\n"
+"(효과는 이번 주가 끝나면 제거됩니다)"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN EXTRA TOKENS BASED ON HOW MUCH YOU "
+"OVERACHIEVED THE TARGET."
+msgstr ""
+"고유\n"
+"\n"
+"매주 마감 시 목표를 얼마나 초과 달성했느냐에 따라 추가 토큰을 획득합니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6336,37 +6803,93 @@ msgstr ""
 msgid ""
 "UNIQUE\n"
 "\n"
-"RECESSION EVENT WILL NOT SPAWN.\n"
-"\n"
-"INSTEAD, YOU CAN ALWAYS CHOOSE TO SHORT SELL BY SPENDING TOKENS."
+"YOU CAN ALWAYS CHOOSE TO SHORT SELL."
 msgstr ""
 "고유\n"
 "\n"
-"경기 침체 이벤트가 발생하지 않습니다.\n"
-"\n"
-"대신, 언제든 토큰을 소모하여 공매도를 선택할 수 있습니다."
+"언제든지 공매도를 선택할 수 있습니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "UNIQUE\n"
 "\n"
 "SKIPPING DAYS ARE DISALLOWED.\n"
-"TRADING WILL GIVE +3 TOKENS INSTEAD."
+"REGULAR TRADING WILL GIVE +5 TOKENS INSTEAD."
 msgstr ""
 "고유\n"
 "\n"
-"스킵이 금지됩니다.\n"
-"대신 거래 시 토큰 +3을 얻습니다."
+"하루 스킵이 허용되지 않습니다.\n"
+"대신 일반 거래 시 +5 토큰을 획득합니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "UNIQUE\n"
 "\n"
-"YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+"YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6."
 msgstr ""
 "고유\n"
 "\n"
-"카드 선택 시 추가 옵션을 선택해야 합니다."
+"카드 선택 시 0장에서 6장 사이의 원하는 만큼의 카드를 선택할 수 있습니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6."
+msgstr ""
+"고유\n"
+"\n"
+"카드 선택 시 0장에서 6장 사이의 원하는 만큼의 카드를 선택할 수 있습니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN +1 TOKEN FOR EVERY TWO CARDS IN DECK."
+msgstr ""
+"고유\n"
+"\n"
+"매주 마감 시 덱의 카드 두 장당 +1 토큰을 획득합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN +1 MAX PILL SLOT."
+msgstr ""
+"고유\n"
+"\n"
+"매주 마감 시 최대 알약 슬롯 +1."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
+msgstr ""
+"고유\n"
+"\n"
+"알약 판매 시 2 토큰 대신 3 토큰을 획득합니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgstr ""
+"고유\n"
+"\n"
+"콤보가 발동될 때마다 +3 토큰."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEK 8 IS THE NEW TARGET."
+msgstr ""
+"고유\n"
+"\n"
+"8주차가 새로운 목표입니다."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -6376,51 +6899,65 @@ msgid ""
 msgstr ""
 "고유\n"
 "\n"
-"일일 획득 토큰이 3으로 감소합니다."
+"일일 획득 토큰이 3개로 감소합니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "UNIQUE\n"
 "\n"
-"WEEKLY TARGET INCREASED BY +20%."
+"WEEKLY TARGETS INCREASED."
 msgstr ""
 "고유\n"
 "\n"
-"주간 목표가 +20% 증가합니다."
+"주간 목표가 상향됩니다."
 
 #: items/PassiveDic.gd
 msgid ""
 "UNIQUE\n"
 "\n"
-"START WITH ADDITIONAL CONNECTION."
+"COST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER."
 msgstr ""
 "고유\n"
 "\n"
-"추가 인맥을 가지고 시작합니다."
+"대기열에서 카드를 이동하거나 버리는 비용의 증가폭이 더 커집니다."
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEKLY TARGETS FURTHER INCREASED."
+msgstr ""
+"고유\n"
+"\n"
+"주간 목표가 더욱 상향됩니다."
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=green]DAY "
 msgstr "[right][color=green]일차 "
 
 #: history_box_0.tscn history_box_0.gd
-msgid "[right]NORMAL"
-msgstr "[right]보통"
+msgid "[right]INTERN"
+msgstr "[right]인턴"
 
 #: history_box_0.tscn history_box_0.gd
-msgid "[right]HARD"
-msgstr "[right]어려움"
+msgid "[right]JUNIOR"
+msgstr "[right]주니어"
 
 #: history_box_0.tscn history_box_0.gd
-msgid "[right]VERY HARD"
-msgstr "[right]매우 어려움"
+msgid "[right]SENIOR"
+msgstr "[right]시니어"
 
 #: history_box_0.tscn history_box_0.gd
-msgid "[right]NIGHTMARE"
-msgstr "[right]악몽"
+msgid "[right]DIRECTOR"
+msgstr "[right]이사"
 
 #: history_box_0.tscn history_box_0.gd
-msgid "[right]IMPOSSIBLE"
-msgstr "[right]불가능"
+msgid "[right]CHAIRMAN"
+msgstr "[right]회장"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]OLIGARCH"
+msgstr "[right]올리가르히"
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=green]PROMOTED"
@@ -6436,27 +6973,11 @@ msgstr "[right][color=red]해고"
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=red]OVERFLOW"
-msgstr "[right][color=red]오버플로우"
-
-#: history_box_0.tscn
-msgid "[right][color=red]DAY 14/20\n"
-msgstr "[right][color=red]일차 14/20\n"
-
-#: history_box_0.tscn
-msgid "[right][color=red]NORMAL\n"
-msgstr "[right][color=red]보통\n"
-
-#: history_box_0.tscn
-msgid "[right][color=red]2022 / 12 / 22\n"
-msgstr "[right][color=red]2022 / 12 / 22\n"
-
-#: history_box_0.tscn
-msgid "[center][color=red]2022 / 2 / 10\n"
-msgstr "[center][color=red]2022 / 2 / 10\n"
+msgstr "[right][color=red]초과"
 
 #: items/PillsDic.gd
 msgid "WHITE POWDER"
-msgstr "'하얀 가루'"
+msgstr "백색 가루"
 
 #: items/PillsDic.gd
 msgid "SLEEPING PILL"
@@ -6472,7 +6993,7 @@ msgstr "항우울제"
 
 #: items/PillsDic.gd
 msgid "RELAXANT"
-msgstr "진정제"
+msgstr "이완제"
 
 #: items/PillsDic.gd
 msgid "STIMULANT"
@@ -6499,12 +7020,16 @@ msgid "DIGESTIVE"
 msgstr "소화제"
 
 #: items/PillsDic.gd
+msgid "ICE"
+msgstr "아이스"
+
+#: items/PillsDic.gd
 msgid ""
 "IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE "
 "AND REDRAW THEM."
 msgstr ""
-"시장 개장 중에 사용 시, 대기열의 첫 다섯 카드를 영구적으로 삭제하고 다시 뽑습"
-"니다."
+"장이 열려 있을 때 사용하면 대기열의 처음 다섯 카드를 영구히 삭제하고 새로 뽑"
+"습니다."
 
 #: items/PillsDic.gd
 msgid ""
@@ -6512,79 +7037,931 @@ msgid ""
 "\n"
 "THIS PILL CANNOT SET PRICE TO BELOW $1."
 msgstr ""
-"시장 개장 중에 사용 시, 주가 -$10.\n"
+"장이 열려 있을 때 사용하면 주가 -$10.\n"
 "\n"
-"이 알약은 주가를 $1 미만으로 떨어뜨릴 수 없습니다."
+"이 알약으로는 주가를 $1 미만으로 내릴 수 없습니다."
 
 #: items/PillsDic.gd
 msgid "IF USED DURING WEEKLY EVENT SELECTION, REROLL EVENT."
-msgstr "주간 이벤트 선택 중에 사용 시, 이벤트를 리롤합니다."
+msgstr "주간 이벤트 선택 중에 사용하면 이벤트를 리롤합니다."
 
 #: items/PillsDic.gd
 msgid ""
 "DOUBLES TOKENS. \n"
 "(MAX +25)"
 msgstr ""
-"토큰을 두 배로 만듭니다. \n"
+"보유 토큰을 두 배로 늘립니다. \n"
 "(최대 +25)"
 
 #: items/PillsDic.gd
 msgid ""
-"IF USED WHEN MARKET IS OPEN, RESET QUEUE MODIFY COST. IF USED DURING CARD "
-"SELECTION OR IN SHOP, RESET REROLL COST."
-msgstr ""
-"시장 개장 중에 사용 시, 대기열 수정 비용을 초기화합니다. 카드 선택 중이나 상"
-"점에서 사용 시, 리롤 비용을 초기화합니다."
+"IF USED WHEN MARKET IS OPEN, RESET COST FOR MOVING AND DISCARDING CARDS."
+msgstr "장이 열려 있을 때 사용하면 카드 이동 및 버리기 비용을 초기화합니다."
 
 #: items/PillsDic.gd
 msgid ""
 "IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST "
 "CARD IN QUEUE."
 msgstr ""
-"시장 개장 중에 사용 시, 대기열의 첫 번째 카드에 영구적으로 발동 횟수 +1을 부"
-"여합니다."
+"장이 열려 있을 때 사용하면 대기열의 첫 번째 카드에 영구적으로 발동 횟수 +1을 "
+"부여합니다."
 
 #: items/PillsDic.gd
 msgid ""
 "IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS."
-msgstr "카드 선택 중에 사용 시, 모든 카드를 무작위 희귀 카드로 교체합니다."
-
-#: items/PillsDic.gd
-msgid "FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS."
-msgstr "모든 빈 알약 슬롯을 무작위 알약으로 채웁니다."
+msgstr "카드 선택 중에 사용하면 모든 카드를 무작위 희귀 카드로 교체합니다."
 
 #: items/PillsDic.gd
 msgid ""
-"+$50 BALANCE.\n"
+"FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS.\n"
 "\n"
-"AMOUNT SCALES WITH CURRENT WEEK."
+"(CANNOT CREATE ANOTHER COCKTAIL)"
 msgstr ""
-"잔고 +$50.\n"
+"모든 빈 알약 슬롯을 무작위 알약으로 채웁니다.\n"
 "\n"
-"금액은 현재 주차에 비례하여 증가합니다."
+"(또 다른 칵테일을 생성할 수는 없습니다)"
+
+#: items/PillsDic.gd
+msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X."
+msgstr "모든 카드의 주가 수정 효과가 영구적으로 +0.01x만큼 버프를 받습니다."
 
 #: items/PillsDic.gd
 msgid ""
 "IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND "
 "REDRAW THEM."
 msgstr ""
-"시장 개장 중에 사용 시, 대기열의 첫 두 카드를 영구적으로 삭제하고 다시 뽑습니"
-"다."
+"장이 열려 있을 때 사용하면 대기열의 처음 두 카드를 영구히 삭제하고 새로 뽑습"
+"니다."
 
 #: items/PillsDic.gd
 msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
-msgstr "시장 개장 중에 사용 시, 대기열의 모든 카드를 버리고 다시 뽑습니다."
+msgstr "장이 열려 있을 때 사용하면 대기열의 모든 카드를 버리고 새로 뽑습니다."
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, ALL CARD'S PRICE MODIFYING EFFECTS ARE "
+"TEMPORARILY BUFFED BY +1.00X FOR THE DAY."
+msgstr ""
+"장이 열려 있을 때 사용하면 당일 모든 카드의 주가 수정 효과가 일시적으로 "
+"+1.00x만큼 버프를 받습니다."
+
+#: items/PillsDic.gd
+msgid "PILL NOT FOUND YET"
+msgstr "아직 발견되지 않은 알약"
 
 #: etcContent/pill_0.gd
 msgid "SELL (+"
-msgstr "매도 (+"
+msgstr "판매 (+"
 
 #: etcContent/pill_0.tscn
 msgid "USE"
 msgstr "사용"
 
-#~ msgid "TRIGGERED 'https://www.google.com/search?q=%2B5%25'!"
-#~ msgstr "'https://www.google.com/search?q=%2B5%25' 발동!"
+#~ msgid "[center][color=green]https://www.google.com/search?q=%2B5%25"
+#~ msgstr "[center][color=green]https://www.google.com/search?q=%2B5%25"
+
+#~ msgid "END DAY"
+#~ msgstr "하루 종료"
+
+#~ msgid "LARGE"
+#~ msgstr "대형"
+
+#~ msgid "4.5%"
+#~ msgstr "4.5%"
+
+#~ msgid "JETLAG"
+#~ msgstr "시차"
+
+#~ msgid "▼ NAME"
+#~ msgstr "▼ 이름"
+
+#~ msgid "▼ % CHNAGE"
+#~ msgstr "▼ % 변화"
+
+#~ msgid "▼ PRICE"
+#~ msgstr "▼ 주가"
+
+#~ msgid "▼CAP"
+#~ msgstr "▼시총"
+
+#~ msgid "▼DIV."
+#~ msgstr "▼배당"
+
+#~ msgid "▼TRAIT"
+#~ msgstr "▼특성"
+
+#~ msgid "[right]$0.0000001[color=red][font_size=16](+99.9%)"
+#~ msgstr "[right]$0.0000001[color=red][font_size=16](+99.9%)"
+
+#~ msgid "[right]190,131"
+#~ msgstr "[right]190,131"
+
+#~ msgid ""
+#~ "[right]$819,000\n"
+#~ "(+5.4%)"
+#~ msgstr ""
+#~ "[right]$819,000\n"
+#~ "(+5.4%)"
+
+#~ msgid "[right] - WEEKLY MODIFIER"
+#~ msgstr "[right] - 주간 변수"
+
+#~ msgid "[right]QUEUED CARDS:  0/5"
+#~ msgstr "[right]대기열 카드: 0/5"
+
+#~ msgid "[left]OPEN ACTIVE MODULE INFO"
+#~ msgstr "[left]활성 모듈 정보 열기"
+
+#~ msgid "[right]ADVISOR SLOTS:  0/5"
+#~ msgstr "[right]고문 슬롯: 0/5"
+
+#~ msgid "[center][color=red][wave amp=10]RAISE TO EARN"
+#~ msgstr "[center][color=red][wave amp=10]달성하고 획득하라"
+
+#~ msgid "(?) COMBOS"
+#~ msgstr "(?) 콤보"
+
+#~ msgid "[center]MALADY TOOK YOUR LIFE"
+#~ msgstr "[center]병이 당신의 생명을 앗아갔습니다"
+
+#~ msgid ""
+#~ "[center]PLAY TIME: 30:29\n"
+#~ "AGE: 23\n"
+#~ "BALANCE: $20,392\n"
+#~ "LEVEL: 5"
+#~ msgstr ""
+#~ "[center]플레이 시간: 30:29\n"
+#~ "나이: 23\n"
+#~ "잔고: $20,392\n"
+#~ "레벨: 5"
+
+#~ msgid ""
+#~ "[center]CLEAR RATE: 0.0%\n"
+#~ "(O WINS 10 LOSSES)"
+#~ msgstr ""
+#~ "[center]클리어 확률: 0.0%\n"
+#~ "(0승 10패)"
+
+#~ msgid ""
+#~ "[center]\"THE MILLIONAIRE\"\n"
+#~ "DEMO 0.2.0"
+#~ msgstr ""
+#~ "[center]\"백만장자\"\n"
+#~ "데모 0.2.0"
+
+#~ msgid ""
+#~ "[center]PLAY TIME: 30:29\n"
+#~ "AGE: 23\n"
+#~ "BALANCE: $20,392\n"
+#~ "LEVEL: 10\n"
+#~ msgstr ""
+#~ "[center]플레이 시간: 30:29\n"
+#~ "나이: 23\n"
+#~ "잔고: $20,392\n"
+#~ "레벨: 10\n"
+
+#~ msgid "ENDLESS"
+#~ msgstr "무한 모드"
+
+#~ msgid "[center]RESTARTING IN..."
+#~ msgstr "[center]재시작까지..."
+
+#~ msgid "[center]3.00"
+#~ msgstr "[center]3.00"
+
+#~ msgid "[center][color=firebrick]LOSS WILL BE ADDED TO YOUR HISTORY"
+#~ msgstr "[center][color=firebrick]패배가 기록에 추가됩니다"
+
+#~ msgid ""
+#~ " HAS BEEN DELISTED. \n"
+#~ " ALL STOCKS HELD FOR "
+#~ msgstr ""
+#~ " 이(가) 상장 폐지되었습니다. \n"
+#~ " 보유 중인 모든 주식 "
+
+#~ msgid "EARLY BIRD"
+#~ msgstr "얼리 버드"
+
+#~ msgid "DEMAND SHOCK"
+#~ msgstr "수요 충격"
+
+#~ msgid "COWBOY"
+#~ msgstr "카우보이"
+
+#~ msgid "Q/E"
+#~ msgstr "양적완화"
+
+#~ msgid "THE MINOTAUR"
+#~ msgstr "미노타우로스"
+
+#~ msgid "PHISHING"
+#~ msgstr "피싱"
+
+#~ msgid "GHOST TRADES"
+#~ msgstr "유령 거래"
+
+#~ msgid "PANIC BUY"
+#~ msgstr "패닉 바잉"
+
+#~ msgid "SUPPLY SHOCK"
+#~ msgstr "공급 충격"
+
+#~ msgid "BAGHOLDER"
+#~ msgstr "존버"
+
+#~ msgid "NEW NORMAL"
+#~ msgstr "뉴 노멀"
+
+#~ msgid "Q/T"
+#~ msgstr "양적긴축"
+
+#~ msgid "MOTHER BEAR"
+#~ msgstr "어미곰"
+
+#~ msgid "SPAM CALLS"
+#~ msgstr "스팸 전화"
+
+#~ msgid "PANIC SELL"
+#~ msgstr "패닉 셀링"
+
+#~ msgid "+5% PRICE"
+#~ msgstr "주가 +5%"
+
+#~ msgid ""
+#~ "+7% PRICE.\n"
+#~ "\n"
+#~ "DELETED FROM DECK AFTER 3 TRIGGERS"
+#~ msgstr ""
+#~ "주가 +7%.\n"
+#~ "\n"
+#~ "3번 발동 후 덱에서 삭제됨"
+
+#~ msgid "IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL."
+#~ msgstr "곰 카드 옆에 있으면 해당 카드와 이 카드를 함께 삭제합니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "DOES NOT AFFECT THE PRICE.\n"
+#~ "\n"
+#~ "IF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)"
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "주가에 영향을 주지 않습니다.\n"
+#~ "\n"
+#~ "숫자가 매겨진 황소 카드 옆에 있으면 해당 카드의 효과를 +1% 강화합니다 (최"
+#~ "대 9)"
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+#~ "80% CHANCE TO BE DELETED AFTER TRIGGERING."
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "이 카드의 왼쪽에 있는 모든 카드를 반복합니다.\n"
+#~ "발동 후 80% 확률로 삭제됩니다."
+
+#~ msgid ""
+#~ "+10% PRICE IF PRICE IS UNDER $100.\n"
+#~ "\n"
+#~ "DOES NOTHING OTHERWISE."
+#~ msgstr ""
+#~ "주가가 $100 미만일 경우 주가 +10%.\n"
+#~ "\n"
+#~ "그 외에는 아무 효과 없음."
+
+#~ msgid ""
+#~ "+$5 TO PRICE.\n"
+#~ "\n"
+#~ "THIS CARD HAS NO EFFECT IF PRICE IS UNDER $10."
+#~ msgstr ""
+#~ "주가 +$5.\n"
+#~ "\n"
+#~ "주가가 $10 미만일 경우 이 카드는 효과가 없습니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "DOES NOT AFFECT THE PRICE.\n"
+#~ "\n"
+#~ "TRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가에 영향을 주지 않습니다.\n"
+#~ "\n"
+#~ "인접한 투자자 카드를 황소[color=green]:V[/color] 카드로 변환합니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "+3% PRICE.\n"
+#~ "\n"
+#~ "GAIN +1 TRIGGER COUNT FOR EACH DISRUPTION CARD QUEUED"
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가 +3%.\n"
+#~ "\n"
+#~ "대기열의 교란 카드 하나당 발동 횟수 +1을 얻습니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "IF CURRENT PRICE IS BELOW $50, +5% PRICE.\n"
+#~ "\n"
+#~ "EFFECT IS PERMENANTLY DOUBLED EVERYTIME THIS CARD IS TRIGGERED."
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "현재 주가가 $50 미만일 경우, 주가 +5%.\n"
+#~ "\n"
+#~ "이 카드가 발동될 때마다 효과가 영구적으로 두 배가 됩니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+#~ "\n"
+#~ "THIS CARD IS DELETED AFTER 5 TRIGGERS."
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "오른쪽 카드에 발동 횟수 +2를 부여합니다.\n"
+#~ "\n"
+#~ "이 카드는 5번 발동 후 삭제됩니다."
+
+#~ msgid ""
+#~ "-10% PRICE.\n"
+#~ "\n"
+#~ "DOES NOTHING IF QUEUED IN FIRST SLOT."
+#~ msgstr ""
+#~ "주가 -10%.\n"
+#~ "\n"
+#~ "대기열 첫 번째 슬롯에 있을 경우 아무 효과 없음."
+
+#~ msgid "IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL."
+#~ msgstr "황소 카드 옆에 있으면 해당 카드와 이 카드를 함께 삭제합니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "-5% PRICE.\n"
+#~ "\n"
+#~ "PERMANENTLY INCREASE CHANCE TO FIND UNCOMMON AND RARE CARDS ON TRIGGER."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가 -5%.\n"
+#~ "\n"
+#~ "발동 시 고급 및 희귀 카드를 찾을 확률이 영구적으로 증가합니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "-10% PRICE.\n"
+#~ "\n"
+#~ "EFFECT PERMANENTLY MODIFIED BY +1% AFTER TRIGGERING."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가 -10%.\n"
+#~ "\n"
+#~ "발동 후 효과가 영구적으로 +1% 수정됩니다."
+
+#~ msgid ""
+#~ "-10% PRICE IF PRICE IS OVER $150.\n"
+#~ "\n"
+#~ "DOES NOTHING OTHERWISE."
+#~ msgstr ""
+#~ "주가가 $150를 초과할 경우 주가 -10%.\n"
+#~ "\n"
+#~ "그 외에는 아무 효과 없음."
+
+#~ msgid ""
+#~ "-$5 TO PRICE.\n"
+#~ "\n"
+#~ "THIS CARD HAS NO EFFECT IF PRICE IS UNDER $20."
+#~ msgstr ""
+#~ "주가 -$5.\n"
+#~ "\n"
+#~ "주가가 $20 미만일 경우 이 카드는 효과가 없습니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "-15% PRICE.\n"
+#~ "\n"
+#~ "DELETE ADJACENT BEAR CARDS FROM DECK.\n"
+#~ "IF THERE ARE NO ADJACENT BEAR CARDS, DELETE ITSELF."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가 -15%.\n"
+#~ "\n"
+#~ "덱에서 인접한 곰 카드를 삭제합니다.\n"
+#~ "인접한 곰 카드가 없으면 자신을 삭제합니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "-7.5% PRICE.\n"
+#~ "\n"
+#~ "ON EVERY TRIGGER, ALL MONKEYS IN QUEUE RECEIVE A TEMPORARY +1.5X BOOST TO "
+#~ "THEIR EFFECTS."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "주가 -7.5%.\n"
+#~ "\n"
+#~ "발동할 때마다, 대기열의 모든 원숭이 카드는 일시적으로 효과가 1.5배 증폭됩"
+#~ "니다."
+
+#~ msgid ""
+#~ "UNCOMMON\n"
+#~ "\n"
+#~ "IF ADJACENT TO AN INVESTOR, ADD A COPY OF THIS CARD INTO THE DECK.\n"
+#~ "\n"
+#~ "OTHERWISE, DO NOTHING."
+#~ msgstr ""
+#~ "고급\n"
+#~ "\n"
+#~ "투자자 카드 옆에 있으면 이 카드의 복사본을 덱에 추가합니다.\n"
+#~ "\n"
+#~ "그 외에는 아무 효과 없음."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "-20% PRICE.\n"
+#~ "\n"
+#~ "HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "주가 -20%.\n"
+#~ "\n"
+#~ "발동 후 1/2 확률로 삭제됩니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "-10% PRICE.\n"
+#~ "\n"
+#~ "ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK."
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "주가 -10%.\n"
+#~ "\n"
+#~ "5번째 발동 시, 이 카드를 삭제하고 무작위 퍽 하나를 복제합니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "-10% PRICE.\n"
+#~ "\n"
+#~ "ON 5TH TRIGGER, DELETE THIS CARD AND DUPLICATE A RANDOM PERK.(WILL "
+#~ "ACTIVATE IN xxx TRIGGERS)"
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "주가 -10%.\n"
+#~ "\n"
+#~ "5번째 발동 시, 이 카드를 삭제하고 무작위 퍽 하나를 복제합니다.(xxx번 발동 "
+#~ "후에 활성화됩니다)"
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "AFTER TRIGGERING, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT"
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "발동 후, 왼쪽의 카드로 영구히 변신합니다."
+
+#~ msgid ""
+#~ "RARE\n"
+#~ "\n"
+#~ "-30% PRICE.\n"
+#~ "\n"
+#~ "HAS 1 IN 3 CHANCE TO TRANSFORM INTO SWAN BEFORE TRIGGERING.\n"
+#~ "SWAN MODIFIES PRICE BY +10%"
+#~ msgstr ""
+#~ "희귀\n"
+#~ "\n"
+#~ "주가 -30%.\n"
+#~ "\n"
+#~ "발동 전 1/3 확률로 백조로 변신합니다.\n"
+#~ "백조는 주가를 +10% 수정합니다."
+
+#~ msgid ""
+#~ "[left]> INSIDER\n"
+#~ "[font_size=120]  TRADING"
+#~ msgstr ""
+#~ "[left]> 인사이더\n"
+#~ "[font_size=120]  트레이딩"
+
+#~ msgid "[center]NORMAL"
+#~ msgstr "[center]보통"
+
+#~ msgid ""
+#~ "SCENARIO: DEMO [color=gray]\n"
+#~ "[font_size=18]*THIS IS A LIMITED DEMO SCENARIO\n"
+#~ "GAME WILL END AFTER TWO YEARS\n"
+#~ "\n"
+#~ "[color=darkgray]STARTING BALANCE: $5,000\n"
+#~ "STARTING STATS: 50\n"
+#~ "STARTING DATE: AGE 20, SEPTEMBER 1ST\n"
+#~ "\n"
+#~ msgstr ""
+#~ "시나리오: 데모 [color=gray]\n"
+#~ "[font_size=18]*제한된 데모 시나리오입니다\n"
+#~ "게임은 2년 후에 종료됩니다\n"
+#~ "\n"
+#~ "[color=darkgray]시작 잔고: $5,000\n"
+#~ "시작 스탯: 50\n"
+#~ "시작 날짜: 20세, 9월 1일\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "SCENARIO: LOCKED [color=gray]\n"
+#~ "[font_size=18]\n"
+#~ "[color=darkgray]\n"
+#~ "MORE SCENARIOS TO BE UNLOCKED ON FULL RELEASE."
+#~ msgstr ""
+#~ "시나리오: 잠김 [color=gray]\n"
+#~ "[font_size=18]\n"
+#~ "[color=darkgray]\n"
+#~ "정식 출시 시 더 많은 시나리오가 잠금 해제됩니다."
+
+#~ msgid "[center]<LIFETIME STATS>"
+#~ msgstr "[center]<통산 통계>"
+
+#~ msgid ""
+#~ "[center]HIGHSCORE(BEST TOTAL VALUE): \n"
+#~ "$292,292,191\n"
+#~ msgstr ""
+#~ "[center]최고 점수(최고 총 가치): \n"
+#~ "$292,292,191\n"
+
+#~ msgid ""
+#~ "[left]GAMES :\n"
+#~ "WIN RATE :\n"
+#~ "TRADE COUNT :\n"
+#~ "TRADE AMOUNT :\n"
+#~ "BIGGEST PROFIT:\n"
+#~ "HIGHEST RETURN %:\n"
+#~ "HIGHEST TOTAL VALUE:\n"
+#~ "HIGHEST LEVEL:\n"
+#~ "HIGHEST AGE:"
+#~ msgstr ""
+#~ "[left]게임 수 :\n"
+#~ "승률 :\n"
+#~ "거래 횟수 :\n"
+#~ "거래 금액 :\n"
+#~ "최대 수익:\n"
+#~ "최고 수익률 %:\n"
+#~ "최고 총 가치:\n"
+#~ "최고 레벨:\n"
+#~ "최고 연령:"
+
+#~ msgid ""
+#~ "[right]20\n"
+#~ "25%\n"
+#~ "1,494\n"
+#~ "$130.31M\n"
+#~ "$320.1K\n"
+#~ "+941.4%\n"
+#~ "9.13M\n"
+#~ "19\n"
+#~ "108"
+#~ msgstr ""
+#~ "[right]20\n"
+#~ "25%\n"
+#~ "1,494\n"
+#~ "$130.31M\n"
+#~ "$320.1K\n"
+#~ "+941.4%\n"
+#~ "9.13M\n"
+#~ "19\n"
+#~ "108"
+
+#~ msgid ""
+#~ "[left]TOTAL WIN COUNT:\n"
+#~ "MILLIONAIRE VICTORY:\n"
+#~ "GURU VICTORY:\n"
+#~ "UBERMENSCH VICTORY:\n"
+#~ "ELDER VICTORY:\n"
+#~ "??? VICTORY:\n"
+#~ "??? VICTORY:\n"
+#~ "??? VICTORY:\n"
+#~ "??? VICTORY:"
+#~ msgstr ""
+#~ "[left]총 승리 횟수:\n"
+#~ "백만장자 승리:\n"
+#~ "도사 승리:\n"
+#~ "위버멘쉬 승리:\n"
+#~ "장로 승리:\n"
+#~ "??? 승리:\n"
+#~ "??? 승리:\n"
+#~ "??? 승리:\n"
+#~ "??? 승리:"
+
+#~ msgid ""
+#~ "[right] 5\n"
+#~ "3\n"
+#~ "1\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0"
+#~ msgstr ""
+#~ "[right] 5\n"
+#~ "3\n"
+#~ "1\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0\n"
+#~ "0"
+
+#~ msgid "RESET DATA"
+#~ msgstr "데이터 초기화"
+
+#~ msgid "CLOSE"
+#~ msgstr "닫기"
+
+#~ msgid "[right]10 WINS 49 LOSSES (40% WIN RATE)"
+#~ msgstr "[right]10승 49패 (승률 40%)"
+
+#~ msgid ""
+#~ "\n"
+#~ "[right]VERY HARD"
+#~ msgstr ""
+#~ "\n"
+#~ "[right]매우 어려움"
+
+#~ msgid ""
+#~ "\n"
+#~ "[right]IMPOSSIBLE"
+#~ msgstr ""
+#~ "\n"
+#~ "[right]불가능"
+
+#~ msgid "DEMO COMPLETE."
+#~ msgstr "데모 완료."
+
+#~ msgid "[center]$1.4k"
+#~ msgstr "[center]$1.4k"
+
+#~ msgid "[center]2k"
+#~ msgstr "[center]2k"
+
+#~ msgid "[center]$4k"
+#~ msgstr "[center]$4k"
+
+#~ msgid "[center]10k"
+#~ msgstr "[center]10k"
+
+#~ msgid "[center]$100k"
+#~ msgstr "[center]$100k"
+
+#~ msgid "DAY 1 COMPLETED!"
+#~ msgstr "1일차 완료!"
+
+#~ msgid "[right]+1 TOKEN"
+#~ msgstr "[right]+1 토큰"
+
+#~ msgid "INTEREST(MAX 10):"
+#~ msgstr "이자(최대 10):"
+
+#~ msgid "[center]CHOOSE NEW UPGRADE"
+#~ msgstr "[center]새 강화 선택"
+
+#~ msgid "[center]RARE CARDS HAVE SPAWNED"
+#~ msgstr "[center]희귀 카드가 등장했습니다"
+
+#~ msgid "[center]ADVISOR"
+#~ msgstr "[center]고문"
+
+#~ msgid "[right][color=purple]PANIC +1"
+#~ msgstr "[right][color=purple]패닉 +1"
+
+#~ msgid "[right][color=skyblue]NEGATIVE"
+#~ msgstr "[right][color=skyblue]부정적"
+
+#~ msgid "[right][color=orange]PANIC +1"
+#~ msgstr "[right][color=orange]패닉 +1"
+
+#~ msgid "[center]CHOOSE YOUR REWARD"
+#~ msgstr "[center]보상을 선택하세요"
+
+#~ msgid "[center]ENTER SHOP"
+#~ msgstr "[center]상점 입장"
+
+#~ msgid "[center]ADD NEW CARDS (+5 TOKENS)"
+#~ msgstr "[center]새 카드 추가 (+5 토큰)"
+
+#~ msgid ""
+#~ "[right][shake]SPECIAL EVENT: RECESSION[/shake][font_size=20]\n"
+#~ "\n"
+#~ "(RECESSION'S SPAWN CHANCE SCALES WITH LAST WEEKS PRICE CHANGE)"
+#~ msgstr ""
+#~ "[right][shake]특별 이벤트: 경기 침체[/shake][font_size=20]\n"
+#~ "\n"
+#~ "(경기 침체 발생 확률은 지난주 가격 상승률에 비례합니다)"
+
+#~ msgid "[center]PUMP OR DUMP"
+#~ msgstr "[center]펌프 앤 덤프"
+
+#~ msgid ""
+#~ "[right]EVENT WILL BE ACTIVE FOR 5 DAYS \n"
+#~ "(UNTIL NEXT EVENT)\n"
+#~ msgstr ""
+#~ "[right]이벤트는 5일 동안 활성화됩니다 \n"
+#~ "(다음 이벤트까지)\n"
+
+#~ msgid ""
+#~ "[right]BASE: +20%\n"
+#~ "WEEK 3: +10%\n"
+#~ "WEEKLY PRICE CHANGE(+180%): +18%\n"
+#~ msgstr ""
+#~ "[right]기본: +20%\n"
+#~ "3주차: +10%\n"
+#~ "주간 주가 변동(+180%): +18%\n"
+
+#~ msgid ", "
+#~ msgstr ", "
+
+#~ msgid "PAWN"
+#~ msgstr "전당포"
+
+#~ msgid "SHAREHOLDER"
+#~ msgstr "주주"
+
+#~ msgid "SQUIRE"
+#~ msgstr "견습기사"
+
+#~ msgid "RESTRUCTURING"
+#~ msgstr "구조조정"
+
+#~ msgid "TRIGGERED '+5%'!"
+#~ msgstr "'+5%' 발동!"
+
+#~ msgid "TRIGGERED 'RECYCLER'!"
+#~ msgstr "'재활용 전문가' 발동!"
+
+#~ msgid "TRIGGERED 'REBOUND'!"
+#~ msgstr "'반등' 발동!"
+
+#~ msgid "TRIGGERED 'ON THE ROLL'!"
+#~ msgstr "'탄력' 발동!"
+
+#~ msgid "TRIGGERED 'CROWLIKE'!"
+#~ msgstr "'까마귀처럼' 발동!"
+
+#~ msgid "TRIGGERED 'POACHER'!"
+#~ msgstr "'밀렵꾼' 발동!"
+
+#~ msgid "TRIGGERED 'FOMO'!"
+#~ msgstr "'FOMO' 발동!"
+
+#~ msgid "TRIGGERED 'RISK TAKER'!"
+#~ msgstr "'위험 감수자' 발동!"
+
+#~ msgid "TRIGGERED 'ONE TRICK PONY'!"
+#~ msgstr "'원 트릭 포니' 발동!"
+
+#~ msgid "TRIGGERED 'CONTRARIAN'!"
+#~ msgstr "'역추세 투자자' 발동!"
+
+#~ msgid "TRIGGERED 'EFFICIENT'!"
+#~ msgstr "'효율적인 자' 발동!"
+
+#~ msgid "TRIGGERED 'STRATEGIST'!"
+#~ msgstr "'전략가' 발동!"
+
+#~ msgid "TRIGGERED 'ANTIWORK'!"
+#~ msgstr "'안티워크' 발동!"
+
+#~ msgid "TRIGGERED 'SOCIAL BUTTERFLY'!"
+#~ msgstr "'사교계의 나비' 발동!"
+
+#~ msgid "TRIGGERED 'TOGETHER STRONG'!"
+#~ msgstr "'뭉치면 강하다' 발동!"
+
+#~ msgid "TRIGGERED 'BOTTOM FISHER'!"
+#~ msgstr "'바닥 낚시꾼' 발동!"
+
+#~ msgid "TRIGGERED 'FEEDER'!"
+#~ msgstr "'사육사' 발동!"
+
+#~ msgid "TRIGGERED 'GORILLA MARKETING'!"
+#~ msgstr "'고릴라 마케팅' 발동!"
+
+#~ msgid "TRIGGERED 'PAY TO WORK'!"
+#~ msgstr "'돈 내고 일하기' 발동!"
+
+#~ msgid "TRIGGERED 'OPTIONEER'!"
+#~ msgstr "'옵션 투자자' 발동!"
+
+#~ msgid "TRIGGERED 'SCHEMER'!"
+#~ msgstr "'책략가' 발동!"
+
+#~ msgid "TRIGGERED 'UNUSUAL ACTIVITY'!"
+#~ msgstr "'이상 활동' 발동!"
+
+#~ msgid ""
+#~ "3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+#~ "\n"
+#~ "NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "하루 시작 시 덱에 널 카드 3장이 추가됩니다.\n"
+#~ "\n"
+#~ "널 카드는 효과가 없으며, 발동 시 삭제됩니다\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "매일 토큰 획득 +5. 주간 목표가 상향됩니다.\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "CARDS NEEDED FOR COMBO -1\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "콤보에 필요한 카드 수 -1\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL "
+#~ "GET +1 TRIGGER COUNT.\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "대기열의 처음 다섯 카드는 효과가 없습니다.\n"
+#~ "나머지 다섯 카드는 발동 횟수 +1을 얻습니다.\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
+#~ "\n"
+#~ "(EFFECT REMOVED IN xxx DAYS)"
+#~ msgstr ""
+#~ "주식은 금요일 마감 시에만 매도됩니다.\n"
+#~ "\n"
+#~ "(효과는 xxx일 후 제거됩니다)"
+
+#~ msgid ""
+#~ "EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD "
+#~ "TO THE DECK."
+#~ msgstr ""
+#~ "대기열의 카드가 삭제될 때마다, 대기열에 있는 무작위 카드의 복사본 하나를 "
+#~ "덱에 추가합니다."
+
+#~ msgid "[right]VERY HARD"
+#~ msgstr "[right]매우 어려움"
+
+#~ msgid "[right]IMPOSSIBLE"
+#~ msgstr "[right]불가능"
+
+#~ msgid "[right][color=red]DAY 14/20\n"
+#~ msgstr "[right][color=red]일차 14/20\n"
+
+#~ msgid "[right][color=red]NORMAL\n"
+#~ msgstr "[right][color=red]보통\n"
+
+#~ msgid "[right][color=red]2022 / 12 / 22\n"
+#~ msgstr "[right][color=red]2022 / 12 / 22\n"
+
+#~ msgid "[center][color=red]2022 / 2 / 10\n"
+#~ msgstr "[center][color=red]2022 / 2 / 10\n"
 
 #~ msgid "THESE CARDS WILL BE RANDOMLY PICKED FROM YOUR DECK."
 #~ msgstr "이 카드들은 자네의 덱에서 무작위로 선택된다네."
@@ -6726,13 +8103,6 @@ msgstr "사용"
 #~ "카드는 현명하게 골랐는가?\n"
 #~ "그럼, 이제 알려줄 것이 하나 더 있네. 바로 콤보 시스템일세."
 
-#~ msgid ""
-#~ "HAVING FIVE OR MORE CARDS OF THE SAME [color=gold]TYPE[/color] NEXT TO "
-#~ "EACH OTHER, WILL CREATE A COMBO."
-#~ msgstr ""
-#~ "같은 [color=gold]종류[/color]의 카드를 다섯 장 이상 나란히 놓으면 콤보가 "
-#~ "생성된다네."
-
 #~ msgid "ALL CARDS THAT MAKE UP THE COMBO WILL TRIGGER TWICE."
 #~ msgstr "콤보를 구성하는 모든 카드는 두 번 발동될 걸세."
 
@@ -6825,9 +8195,6 @@ msgstr "사용"
 #~ msgid "DEMO"
 #~ msgstr "데모"
 
-#~ msgid "LOCKED"
-#~ msgstr "잠김"
-
 #~ msgid "OVERACHIEVEMENT BONUS:"
 #~ msgstr "초과 달성 보너스:"
 
@@ -6871,9 +8238,6 @@ msgstr "사용"
 
 #~ msgid "SHORT SPONSORS"
 #~ msgstr "공매도 후원자"
-
-#~ msgid "EVERYTIME A QUEUED CARD IS DELETED FROM THE DECK, +9% MARKET VALUE"
-#~ msgstr "대기열의 카드가 덱에서 삭제될 때마다 평가자산 +9%"
 
 #~ msgid ""
 #~ "UNCOMMON\n"
@@ -7007,14 +8371,8 @@ msgstr "사용"
 #~ msgid "RESTART"
 #~ msgstr "다시 시작"
 
-#~ msgid "[right]TYPE\n"
-#~ msgstr "[right]종류\n"
-
 #~ msgid "DESC"
 #~ msgstr "설명"
-
-#~ msgid "CORRECTIONS"
-#~ msgstr "조정"
 
 #~ msgid ""
 #~ "WHEN PRICE CHANGES FOR MORE THAN 10%, MODIFY PRICE BY 5% IN THE OPPOSITE "

@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://b85gulcbu114n"
+path="res://.godot/imported/falling_knife_ui.gif-467e69378648075639d5206d69dc9b8b.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/falling_knife_ui.gif"
+dest_files=["res://.godot/imported/falling_knife_ui.gif-467e69378648075639d5206d69dc9b8b.tres"]
+
+[params]
+
