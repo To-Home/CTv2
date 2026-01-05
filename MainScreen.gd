@@ -68,7 +68,7 @@ func _ready():
 		victory_day = 15
 		debug = false
 		continue_button.disabled = true
-		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9",]
+		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9","6","11","12","13"]
 	
 	
 	if OS.has_feature("debug") == true:

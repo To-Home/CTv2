@@ -4,20 +4,20 @@ class_name passivedic
 
 var main_dummy = load("res://MainScreen.tscn")
 #var norm_pool : Array = ["2035","2036","2037","2040","2045","2047","2048","2049","2051"]
-var norm_pool : Array = ["2005","2012","2014","2023","2029","2030","2031","2051"]#"2035","2036","2037","2040","2045","2048","2049","2054","2055"]
+var norm_pool : Array = ["2005","2012","2014","2023","2029","2030","2031","2051","2035","2036","2037","2040","2045","2048","2049","2054","2055"]
 #var rare_pool : Array = ["2034","2038","2046"]
-var rare_pool : Array = ["2001","2011","2006", "2007", "2008","2015","2018","2025","2027", "2028","2026","2056"]#"2034","2038","2046","2047"]
+var rare_pool : Array = ["2001","2011","2006", "2007", "2008","2015","2018","2025","2027", "2028","2026","2056","2034","2038","2046","2047"]
 #var legendary_pool : Array = ["2050","2052","2053"]
-var legendary_pool : Array = ["2002","2009","2019","2032","2052",]#"2053","2057"]
-var cursed_pool: Array = ["2020","2501","2502","2508","2511","2510"]#,"2505","2506","2512","2513"]
+var legendary_pool : Array = ["2002","2009","2019","2032","2052","2053","2057"]
+var cursed_pool: Array = ["2020","2501","2502","2508","2511","2510","2505","2506","2512","2513"]
 
 #var event_pool : Array = ["10004"]
-var event_pool : Array = ["10001", "10003","10004","10006","10008"]
-#var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
+#var event_pool : Array = ["10001", "10003","10004","10006","10008"]
+var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
 #var all_event_pool : Array = ["10001", "10008"]
 #var all_event_pool : Array = ["10004"]
-var all_event_pool : Array = ["10001", "10003","10004","10006","10008"]
-#var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
+#var all_event_pool : Array = ["10001", "10003","10004","10006","10008"]
+var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020"]
 
 var norm_items : Dictionary = {
 	"0" : {
@@ -1351,7 +1351,7 @@ var norm_items : Dictionary = {
 	
 	
 	"20004" : {
-		"name" : tr("TOGETHER, STRONG I"),
+		"name" : tr("TOGETHER STRONG I"),
 		"thumbnail" : load("res://Graphics/Portraits/TempPort3.png"),
 		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
 		"price" : 7,
@@ -1362,7 +1362,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"20005" : {
-		"name" : tr("TOGETHER, STRONG II"),
+		"name" : tr("TOGETHER STRONG II"),
 		"thumbnail" : load("res://Graphics/Portraits/TempPort3.png"),
 		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
 		"price" : 7,
@@ -1397,6 +1397,17 @@ var norm_items : Dictionary = {
 	"20008" : {
 		"name" : tr("BIRD IN HAND"),
 		"thumbnail" : load("res://Graphics/Portraits/TempPort4.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
+	"20009" : {
+		"name" : tr("HACK AND SLASH"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort6.png"),
 		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
 		"price" : 7,
 		"sellprice" : 0,
@@ -7170,7 +7181,42 @@ func setup_desc_20008(mainscreen: main = null, mybutton = null) -> String:
 	
 	return desc	
 	
+
+
 	
+	
+func signal_passive_20009(mainscreen: main = null, mybutton = null):
+	mainscreen.connect("retriggered_5_times" , mybutton.reserve_passive)
+
+func disconnect_passive_20009(mainscreen: main = null, mybutton = null):
+	mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
+
+
+func reserve_passive_20009(mainscreen: main = null, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		for x in mybutton.perk_count:
+			mainscreen.queued_passive_list += [mybutton]
+			mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_20009(mainscreen: main = null, mybutton = null):
+	
+	mainscreen.tokens += 2
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_20009(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nEVERY FIFTH TIME A CARD TRIGGERS IN A SINGLE DAY, +2 TOKENS.")
+	
+	return desc
+		
+
+
+
 	
 func signal_passive_20100(mainscreen: main = null, mybutton = null):
 	mainscreen.connect("combo_triggered" , mybutton.reserve_passive)

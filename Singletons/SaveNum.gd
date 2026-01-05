@@ -988,7 +988,7 @@ var deck_6 : Dictionary = {
 	},   
 
 	"17": {
-		"index": 1153,
+		"index": 1156,
 		"stack": 0,
 		"tags": {},
 		"level": 0
@@ -1001,15 +1001,10 @@ var deck_6 : Dictionary = {
 
 var passives_6 = {	
 	"0": {
-		"id" : 20006,
+		"id" : 20009,
 		"stack" : 0,
 		"alt_stack": 0,
 	},
 	
-	"1": {
-		"id" : 20007,
-		"stack" : 0,
-		"alt_stack": 0,
-	},
 	
 }

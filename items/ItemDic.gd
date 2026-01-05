@@ -3287,6 +3287,24 @@ var norm_items : Dictionary = {
 		"start_stack": 0
 	},	
 	
+	"1156" : {
+		"name" : tr("STITCH"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/stitch.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [12],
+		"brand": [tr("STITCH")],
+		"start_stack": 0
+	},	
+	
 	
 	"2133" : {
 		"name" : tr("CLINICAL FAILURE"),
@@ -10780,6 +10798,7 @@ func on_visible_trigger_1130(mainscreen: main = null, mybutton:MySkillButton = s
 			target = mainscreen.queued_skills.get_children().pick_random()
 		
 		target.level += 1
+		target.remaining_repeat_count += 1
 		target.animation_player.play("inactive_bounce")
 		mainscreen.full_deck.erase(str(target.mydictkey))
 		
@@ -14703,6 +14722,96 @@ func on_visible_trigger_1155(mainscreen: main = null, mybutton:MySkillButton = s
 		mybutton.scale *= 1.1
 	mybutton.play_bounce()
 	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func active_item_1156(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+
+		mainscreen.new_stock.base_volatility =(0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1009)]["cost"], ItemDic.norm_items[str(1009)]["cost_dir"])
+		
+		
+		
+	else: 
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+func setup_desc_1156(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("UNIQUE\n\nIF THE LEFT ADJACENT CARD AND THE RIGHT ADJACENT CARD IS IDENTICAL, DELETE THE LEFT ADJACENT CARD AND GIVE PERMANENT +1 TRIGGER COUNT TO THE RIGHT ADJACENT CARD.")
+	
+	if mybutton != null:
+		desc = desc.replace("5", str(mybutton.stack))
+
+			
+		if mybutton.level > 0:
+			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
+		
+	return desc
+	
+	
+	
+func on_visible_trigger_1156(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		var index = mybutton.get_index()
+		
+		var pos = mybutton.get_index()
+		var prevskill : MySkillButton
+		var nextskill : MySkillButton
+		
+		
+		
+		if pos > 0:
+			if mainscreen.queued_skills.get_child(pos-1) is MySkillButton:
+				prevskill = mainscreen.queued_skills.get_child(pos-1)
+	
+		if pos != mainscreen.queued_skills.get_child_count() - 1:
+			if mainscreen.queued_skills.get_child(pos+1) is MySkillButton:
+				nextskill = mainscreen.queued_skills.get_child(pos+1)
+	
+		if prevskill != null and nextskill != null:
+			if prevskill.myindex == nextskill.myindex and prevskill.remove_queued == false:
+				if prevskill.remove_queued == false and prevskill.is_eternal == false:
+					mainscreen.removed_card.emit()
+					#mainscreen.play_stop_audio.play()
+					prevskill.remove_queued = true
+					mainscreen.full_deck.erase(str(prevskill.mydictkey))
+				
+				
+				nextskill.level += 1
+				nextskill.remaining_repeat_count += 1
+				nextskill.animation_player.play("inactive_bounce")
+				mainscreen.full_deck.erase(str(nextskill.mydictkey))
+				
+				mainscreen.full_deck[str(nextskill.mydictkey)] = {
+					"index": nextskill.myindex,
+					"stack": nextskill.stack,
+					"tags": {},
+					"level": nextskill.level
+				}
+				
+				nextskill.setup_button()
+		
+
+		
+
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+	
 
 
 

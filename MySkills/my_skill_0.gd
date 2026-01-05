@@ -220,7 +220,7 @@ var stack : float = 0:
 		stack = value
 		if stack != 0:
 			stack_display.visible = true
-			stack_display.text = "[right]" + str(stack)
+			stack_display.text = "[left]" + str(stack)
 		else:
 			stack_display.visible = false
 		

@@ -1048,9 +1048,9 @@ text = "INFO"
 [node name="StackDisplay" type="RichTextLabel" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 32.0
+offset_left = 8.0
 offset_top = 59.0
-offset_right = 72.0
+offset_right = 48.0
 offset_bottom = 99.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
@@ -1060,7 +1060,7 @@ theme_override_constants/outline_size = 4
 theme_override_constants/text_highlight_h_padding = 0
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]0"
+text = "[left]0"
 
 [node name="LevelDisplay" type="RichTextLabel" parent="."]
 visible = false
