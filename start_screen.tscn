@@ -1,4 +1,4 @@
-[gd_scene load_steps=227 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=231 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
@@ -1223,6 +1223,28 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.0627451, 0.376471, 0.541176, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_op6ub"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uit50"]
+texture = SubResource("CompressedTexture2D_op6ub")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.121569, 0.533333, 0.752941, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w664y"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwsqo"]
+texture = SubResource("CompressedTexture2D_w664y")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.0196078, 0.211765, 0.313726, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hlv1s"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -4086,10 +4108,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 203060.0
-offset_top = 101599.0
-offset_right = 101798.0
-offset_bottom = 101891.0
+offset_left = 204332.0
+offset_top = 102235.0
+offset_right = 102434.0
+offset_bottom = 102527.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4126,10 +4148,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 203060.0
-offset_top = 101597.0
-offset_right = 101798.0
-offset_bottom = 101889.0
+offset_left = 204332.0
+offset_top = 102233.0
+offset_right = 102434.0
+offset_bottom = 102525.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4721,8 +4743,8 @@ focus_mode = 0
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.560784, 0.815686, 0.984314, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_opvis")
-theme_override_styles/hover = SubResource("StyleBoxTexture_nr4vs")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ocnpr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uit50")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jwsqo")
 text = "PILLS
 
 (2/10)"
@@ -5655,8 +5677,8 @@ theme = ExtResource("2_qlwv4")
 [node name="CollectionPillsContainer" type="GridContainer" parent="Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1"]
 layout_mode = 2
 theme = ExtResource("2_qlwv4")
-theme_override_constants/h_separation = 50
-columns = 6
+theme_override_constants/h_separation = 35
+columns = 7
 
 [node name="CollectionPillDisplay0" type="Button" parent="Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1/CollectionPillsContainer" node_paths=PackedStringArray("start_screen")]
 visible = false

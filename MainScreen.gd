@@ -13711,7 +13711,19 @@ var hand_modify_cost = 0:
 		
 		move_mode_button.text = tr("MOVE") + " (-" + str(value) + ")"
 		remove_mode_button.text = tr("DISCARD") + " (-" + str(value) + ")"
-		merge_mode_button.text = tr("MERGE") + " (-" + str(value) + ")"
+		
+		var cost = 10
+		if value > 0:
+			cost = value * 10
+			
+		merge_mode_button.text = tr("UPGRADE") + " (-" + str(cost) + ")"
+		
+		var newsize = merge_mode_button.get_theme_font_size("font_size")
+		while merge_mode_button.size.x > 120 and merge_mode_button.get_theme_font_size("font_size") > 12:
+			merge_mode_button.add_theme_font_size_override("font_size", newsize)
+			merge_mode_button.size.x = 120
+			newsize -= 1
+			
 		if value > 1:
 			modify_cost_text.text = tr("[right](MODIFY COST: ") + str(value) + tr(" TOKENS)")
 		else:
@@ -13745,7 +13757,14 @@ var hand_mode_norm = false:
 		else:
 			if hand_modify_cost >= 0:
 				token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
-
+			
+			if hand_mode_merge == true:
+				var cost = 10
+				if hand_modify_cost > 0:
+					cost = hand_modify_cost * 10
+					
+				token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+				
 var hand_mode_move = false:
 	set(value):
 		hand_mode_move = value
@@ -14993,7 +15012,7 @@ func _on_merge_mode_button_mouse_entered():
 	xx.mainscreen = self
 	merge_mode_button.add_child(xx)
 	merge_tooltip = xx
-	var desc = tr("SAME CARDS CAN BE MERGED.\nMERGED CARD WILL GET +1 TRIGGER COUNT FOR THE DAY.\nCARD USED FOR MERGE WILL BE PERMANENTLY DELETED.")
+	var desc = tr("CARDS MAY BE UPGRADED TO RECIEVE PERMANENT +1 TRIGGER COUNT.\nTHIS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
 	desc = format_text(desc)
 	var pos = Vector2(merge_mode_button.global_position.x + (merge_mode_button.size.x/2), merge_mode_button.global_position.y)
 	xx.setup_tooltip(desc, pos)
@@ -15162,3 +15181,16 @@ func _on_interest_tooltip_mouse_exited():
 
 
 var cards_selected_prevday : int = 0
+
+#SETUP EMPOWER BUTTON FOR FALLING KNIFE
+
+func setup_char_6():
+	move_mode_button.size.x = 120
+	move_mode_highlight.size.x = 120
+	remove_mode_button.size.x = 120
+	discard_mode_highlight.size.x = 120
+	
+	remove_mode_button.position.x = 103
+	move_mode_button.position.x = -23
+	
+	merge_mode_button.visible = true

@@ -779,12 +779,13 @@ func _ready():
 			
 			current_indexes += [index6]	
 
-	possible_pool = mainscreen.type_pool.duplicate()
+	possible_pool = mainscreen.type_pool.duplicate(true)
 	
+	if mainscreen.portrait_id == 7:
+		possible_pool = ItemDic.glitch_type_pool.duplicate(true)
+		
 	if pool_index1 == null:
-		if mainscreen.portrait_id == 7:
-			pool_index1 = "999"
-		elif possible_pool.size() > 0:
+		if possible_pool.size() > 0:
 			pool_index1 = possible_pool.pick_random()
 			possible_pool.erase(pool_index1)
 			
@@ -792,10 +793,7 @@ func _ready():
 			pool_index1 = "999"
 	
 	if pool_index2 == null:
-		if mainscreen.portrait_id == 7:
-			pool_index2 = "999"
-			
-		elif possible_pool.size() > 0:
+		if possible_pool.size() > 0:
 			pool_index2 = possible_pool.pick_random()
 			
 		else:
@@ -1210,6 +1208,7 @@ func _ready():
 		pool_desc.text = tr("[center]CHOOSE YOUR NEW CONNECTIONS")
 		
 		load_card_pool_selection()
+		glitch_setup_pool()
 		
 	elif (mainscreen.today_rework_day - 1)%5 != 0:# or mainscreen.today_rework_day == 1):
 		
@@ -4452,9 +4451,18 @@ func update_pill_gift_collection():
 			seen_checker += [int(x)]
 		
 		
-		if seen_checker.has(int(gift_pill_id)) == false:
-			global_parsed_save["seen_pills"] += [int(gift_pill_id)]
-	
+		if mainscreen.portrait_id == 7:
+			if seen_checker.has(int(pool_index1) - 1000) == false:
+				global_parsed_save["seen_pills"] += [int(pool_index1) - 1000]
+			if seen_checker.has(int(pool_index2) - 1000) == false:
+				global_parsed_save["seen_pills"] += [int(pool_index2) - 1000]
+				
+				
+		else:
+			if seen_checker.has(int(gift_pill_id)) == false:
+				global_parsed_save["seen_pills"] += [int(gift_pill_id)]
+		
+		
 		
 		var jsonstring = JSON.stringify(global_parsed_save)
 
@@ -4465,32 +4473,58 @@ func update_pill_gift_collection():
 	
 	
 func _on_confirm_gift_pool_button_pressed():
-	update_pill_gift_collection()
-	
-	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-		event_fin_audio.play()
-		mainscreen.add_new_pill(int(gift_pill_id))
+	if mainscreen.portrait_id == 7:
+		update_pill_gift_collection()
 		
-		if mainscreen.today_rework_day == 1:
-			if selected_pool != 999:
-				mainscreen.id_pool += [selected_pool]
-			mainscreen.start_day_button.disabled = false
-			mainscreen.on_day_start()
+		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+			event_fin_audio.play()
 			
+			mainscreen.add_new_pill(int(selected_pool) - 1000)
+			
+			if mainscreen.today_rework_day == 1:
+				mainscreen.start_day_button.disabled = false
+				mainscreen.on_day_start()
+			
+			else:
+				pool_already_sel = true
+				select_card_pool.visible = false
+				_on_reroll_shop_pressed(true)
+				_on_new_cards_button_pressed()
+				
+				wipe_pool_preview()
+				setup_card_pool_display()
+		
 		else:
-			pool_already_sel = true
-			select_card_pool.visible = false
-			if selected_pool != 999:
-				mainscreen.id_pool += [selected_pool]
-			_on_reroll_shop_pressed(true)
-			_on_new_cards_button_pressed()
+			nobuy_sfx.play()
 			
 			
-			wipe_pool_preview()
+	else:
+		update_pill_gift_collection()
+		
+		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+			event_fin_audio.play()
+			mainscreen.add_new_pill(int(gift_pill_id))
 			
-			#await wipe_done
-			
-			setup_card_pool_display()
+			if mainscreen.today_rework_day == 1:
+				if selected_pool != 999:
+					mainscreen.id_pool += [selected_pool]
+				mainscreen.start_day_button.disabled = false
+				mainscreen.on_day_start()
+				
+			else:
+				pool_already_sel = true
+				select_card_pool.visible = false
+				if selected_pool != 999:
+					mainscreen.id_pool += [selected_pool]
+				_on_reroll_shop_pressed(true)
+				_on_new_cards_button_pressed()
+				
+				
+				wipe_pool_preview()
+				
+				#await wipe_done
+				
+				setup_card_pool_display()
 #			indexpill1 = PillsDic.norm_items.keys().pick_random()
 #
 #			var loopbreaker = 0
@@ -4507,10 +4541,10 @@ func _on_confirm_gift_pool_button_pressed():
 #			pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"] * mainscreen.shop_price_mult)+ " GOLD"
 #
 		
+				
+		else:
+			nobuy_sfx.play()
 			
-	else:
-		nobuy_sfx.play()
-		
 			
 	
 	
@@ -5392,6 +5426,7 @@ func _on_confirm_event_button_pressed():
 	#if int(mainscreen.today_rework_week)%2 == 0:
 	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7:
 		load_card_pool_selection()
+		glitch_setup_pool()
 		
 	else:
 		load_delete_pool_screen()
@@ -5657,3 +5692,15 @@ func birdmark_reward():
 	if slot_6_texture.modulate == Color(1, 1, 1, 1):
 		if posi_birdcard == 3:
 			mainscreen.marked_card_sel.emit()
+
+
+@onready var confirm_gift_pool_button = $Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton
+@onready var discard_gift_pool_button = $Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton
+
+func glitch_setup_pool():
+	pool_select_title.text = tr("[center]NEW GIFT")
+	pool_desc.text = tr("[center]YOUR CONNECTIONS OFFER YOU OPTIONS")
+	confirm_pool_button.visible = false
+	confirm_gift_pool_button.disabled = false
+	discard_gift_pool_button.disabled = false
+	

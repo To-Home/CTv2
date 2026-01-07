@@ -1407,7 +1407,7 @@ var norm_items : Dictionary = {
 	},
 	
 	"20009" : {
-		"name" : tr("HACK AND SLASH"),
+		"name" : tr("GRINDSTONE I"),
 		"thumbnail" : load("res://Graphics/Portraits/TempPort6.png"),
 		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
 		"price" : 7,
@@ -1449,6 +1449,18 @@ var norm_items : Dictionary = {
 		"char_skill" : false,
 		"start_stack" : 0,
 	},
+	
+	"20013" : {
+		"name" : tr("GRINDSTONE II"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort6.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
 	
 	"20100" : {
 		"name" : tr("INSIDER TRADING"),
@@ -7191,11 +7203,11 @@ func setup_desc_20008(mainscreen: main = null, mybutton = null) -> String:
 	
 	
 func signal_passive_20009(mainscreen: main = null, mybutton = null):
-	mainscreen.connect("retriggered_5_times" , mybutton.reserve_passive)
+	mainscreen.setup_char_6()
 
 func disconnect_passive_20009(mainscreen: main = null, mybutton = null):
-	mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
-
+	#mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
+	pass
 
 func reserve_passive_20009(mainscreen: main = null, mybutton = null):
 	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
@@ -7207,7 +7219,7 @@ func reserve_passive_20009(mainscreen: main = null, mybutton = null):
 
 func passive_item_20009(mainscreen: main = null, mybutton = null):
 	
-	mainscreen.tokens += 2
+	#mainscreen.tokens += 2
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
 	mybutton.queued_trigger = false
@@ -7215,7 +7227,7 @@ func passive_item_20009(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20009(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nEVERY FIFTH TIME A CARD TRIGGERS IN A SINGLE DAY, +2 TOKENS.")
+	var desc = tr("UNIQUE\n\nCARDS MAY BE UPGRADED TO RECIEVE PERMANENT +1 TRIGGER COUNT.\n\nUPGRADING CARDS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
 	
 	return desc
 		
@@ -7297,6 +7309,38 @@ func setup_desc_20012(mainscreen: main = null, mybutton = null) -> String:
 
 
 	return desc	
+		
+
+
+	
+func signal_passive_20013(mainscreen: main = null, mybutton = null):
+	mainscreen.base_hand_modify_cost = 1
+
+func disconnect_passive_20013(mainscreen: main = null, mybutton = null):
+	#mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
+	mainscreen.base_hand_modify_cost = 1
+
+func reserve_passive_20013(mainscreen: main = null, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		for x in mybutton.perk_count:
+			mainscreen.queued_passive_list += [mybutton]
+			mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_20013(mainscreen: main = null, mybutton = null):
+	
+	#mainscreen.tokens += 2
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_20013(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("UNIQUE\n\nCOST TO MOVE, DISCARD, OR UPGRADE CARDS START FROM 1 EACH DAY.")
+	
+	return desc
 		
 		
 

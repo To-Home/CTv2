@@ -734,9 +734,9 @@ func _on_mouse_entered():
 				modify_type_text.text = tr("MERGE")
 				
 				if mainscreen.hand_modify_cost <= 1:
-					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKEN")
+					modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKEN")
 				else:
-					modify_cost_text.text = str(mainscreen.hand_modify_cost) + tr(" TOKENS")
+					modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKENS")
 				
 				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
 				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
@@ -859,48 +859,95 @@ func _on_pressed():
 				mainscreen.newday_animation.play("ScreenShake_weak")
 		
 		elif mainscreen.hand_mode_merge == true:
-			if mainscreen.mode_move_target_1 == null:
-				mainscreen.mode_move_target_1 = self
-				blip.play()
+			var cost = 10
+			if mainscreen.base_hand_modify_cost > 0:
+				cost = mainscreen.hand_modify_cost * 10
 				
-			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self and mainscreen.mode_move_target_1.myindex == myindex:
-				mainscreen.merged_card.emit()
-				#var parent = self.get_parent()
-				#var myplace = self.get_index()
-				var target = mainscreen.mode_move_target_1
+			if mainscreen.tokens >= cost:
 				
-				temp_level += 1
-				remaining_repeat_count += 1
+				mainscreen.tokens -= cost
 				
+				#mainscreen.discarded_card.emit()
 				
+				grey_block.visible = true
 				skillmode_thumb.visible = false
-				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
-				mainscreen.mode_move_target_1 = null
 				
-				mainscreen.full_deck.erase(str(target.mydictkey))
-				mainscreen.removed_card.emit()
-				target.remove_queued = true
+				level += 1
+				remaining_repeat_count += 1
+				mainscreen.full_deck.erase(str(mydictkey))
 				
-				mainscreen.remove_skill(target)
+				mainscreen.full_deck[str(mydictkey)] = {
+					"index": myindex,
+					"stack": stack,
+					"tags": {},
+					"level": level
+				}
 				
-				mainscreen.tokens -= mainscreen.hand_modify_cost
+				setup_button()
+				
+				#mainscreen.remove_skill(self)
+				
 				
 				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+				
 				blip.play()
 				
+#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+#					mainscreen.tutorial.unhighlight_nodes()
+#					await get_tree().create_timer(1).timeout
+#					mainscreen.tuto_current_step += 1
 				
-			elif mainscreen.mode_move_target_1 == self:
-				mainscreen.mode_move_target_1 = null
-				mainscreen.hand_mode_norm = true
-			
+				#mainscreen.event_pickers_setup()
+				
 			else:
-				#mainscreen.sell_negative.play()
 				cant_move_audio.play()
-				mainscreen.mode_move_target_1 = null
+				#mainscreen.sell_negative.play()
 				mainscreen.hand_mode_norm = true
-				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
 				mainscreen.token_text.shake_hori()
 				mainscreen.newday_animation.play("ScreenShake_weak")
+				
+#			if mainscreen.mode_move_target_1 == null:
+#				mainscreen.mode_move_target_1 = self
+#				blip.play()
+#
+#			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self and mainscreen.mode_move_target_1.myindex == myindex:
+#				mainscreen.merged_card.emit()
+#				#var parent = self.get_parent()
+#				#var myplace = self.get_index()
+#				var target = mainscreen.mode_move_target_1
+#
+#				temp_level += 1
+#				remaining_repeat_count += 1
+#
+#
+#				skillmode_thumb.visible = false
+#				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
+#				mainscreen.mode_move_target_1 = null
+#
+#				mainscreen.full_deck.erase(str(target.mydictkey))
+#				mainscreen.removed_card.emit()
+#				target.remove_queued = true
+#
+#				mainscreen.remove_skill(target)
+#
+#				mainscreen.tokens -= mainscreen.hand_modify_cost
+#
+#				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+#				blip.play()
+#
+#
+#			elif mainscreen.mode_move_target_1 == self:
+#				mainscreen.mode_move_target_1 = null
+#				mainscreen.hand_mode_norm = true
+#
+#			else:
+#				#mainscreen.sell_negative.play()
+#				cant_move_audio.play()
+#				mainscreen.mode_move_target_1 = null
+#				mainscreen.hand_mode_norm = true
+#				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
+#				mainscreen.token_text.shake_hori()
+#				mainscreen.newday_animation.play("ScreenShake_weak")
 				
 				
 				

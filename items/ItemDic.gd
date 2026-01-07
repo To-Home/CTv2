@@ -33,13 +33,42 @@ var authority_pool : Array[int] = [1152,1151,1150,1149,1148,  2152,2151,2150,214
 
 
 var type_pool : Array = ["0", "1", "2", "3", "4", "6", "8", "9","11","12","13"]
-
+var glitch_type_pool : Array = ["1000","1011","1012","1013"]
 var type_data : Dictionary = {
+	
 	"999": {
 		"name" : tr("UNKNOWN"),
 		"short_name" : tr("UNKNOWN"),
 		"thumbnail" : load("res://Graphics/UI/pool/unknown_pool.png"),
 		"specialty" : tr("NOTHING")
+	},
+	
+	"1000": {
+		"name" : tr("WHITE POWDER"),
+		"short_name" : tr("WHITE POWDER"),
+		"thumbnail" : load("res://Graphics/UI/consumable/pill_whitepowder.png"),
+		"specialty" : tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.")
+	},
+	
+	"1011": {
+		"name" : tr("ICE"),
+		"short_name" : tr("ICE"),
+		"thumbnail" : load("res://Graphics/UI/consumable/ice.png"),
+		"specialty" : tr("IF USED WHEN MARKET IS OPEN, ALL CARD'S PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +1.00X FOR THE DAY.")
+	},
+	
+	"1012": {
+		"name" : tr("PANACEA"),
+		"short_name" : tr("PANACEA"),
+		"thumbnail" : load("res://Graphics/UI/consumable/panacea.png"),
+		"specialty" : tr("+20 TOKENS.")
+	},
+	
+	"1013": {
+		"name" : tr("POISON PILL"),
+		"short_name" : tr("POISON PILL"),
+		"thumbnail" : load("res://Graphics/UI/consumable/poison_pill.png"),
+		"specialty" : tr("ADD A STACK ON A RANDOM NON-CURSED PERK.")
 	},
 	
 	
@@ -13924,7 +13953,8 @@ func setup_desc_1138(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		
-		desc.replace("10", str(modif_final))
+		desc = desc.replace("10", str(modif_final))
+		
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -13967,7 +13997,7 @@ func setup_desc_1139(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		
-		desc.replace("10", str(modif_final))
+		desc = desc.replace("10", str(modif_final))
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -15340,11 +15370,12 @@ func active_item_2138(mainscreen: main = null, mybutton = null):
 func setup_desc_2138(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("-10% PRICE.\n\nWHEN THIS CARD IS DISCARDED FROM QUEUE, -3 TOKENS.")
 	if mybutton != null:
+		
 		var modif_final : float = (-10 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		
-		desc.replace("-10", str(modif_final))
+		desc = desc.replace("-10", str(modif_final))
 		
 		
 		

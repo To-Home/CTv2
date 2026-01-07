@@ -2,7 +2,7 @@ extends Node
 
 class_name pilldic
 #var norm_item_pool : Array = ["1","11",]
-var rare_pill_pool : Array = ["11","0"]
+var rare_pill_pool : Array = ["11","0","12","13"]
 var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
 var all_pills: Array = ["0","1","2","3","4","5","6","7","8","9","10",]
 #var norm_item_pool : Array = ["2",]
@@ -101,6 +101,21 @@ var norm_items : Dictionary = {
 		"sellcost" : 1
 	},
 	
+	"12" : {
+		"name" : tr("PANACEA"),
+		"thumbnail" : load("res://Graphics/UI/consumable/panacea.png"),
+		"desc" : "DUPLICATE NEXT CARD USED",
+		"cost" : 2,
+		"sellcost" : 1
+	},
+	
+	"13" : {
+		"name" : tr("POISON PILL"),
+		"thumbnail" : load("res://Graphics/UI/consumable/poison_pill.png"),
+		"desc" : "DUPLICATE NEXT CARD USED",
+		"cost" : 2,
+		"sellcost" : 1
+	},
 	
 	
 	"999" : {
@@ -764,6 +779,94 @@ func setup_desc_11(mainscreen:main = null, mybutton = null) -> String:
 	
 	return desc
 	
+
+
+
+
+
+func can_be_spawned_12(mainscreen:main, mybutton = null):
+	return true
+	
+func active_pill_12(mainscreen:main, mybutton = null):
+	
+	mainscreen.on_pill = true
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = true
+		x.interact_button.visible = false
+		
+	mainscreen.tokens += 20
+		
+	await get_tree().create_timer(0.25 * Engine.time_scale).timeout
+	
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = false
+		
+	mainscreen.on_pill = false
+	
+func can_use_12(mainscreen:main, mybutton = null) -> bool:
+	if mainscreen.on_pill == false:
+		return true
+	else:
+		return false
+	
+func setup_desc_12(mainscreen:main = null, mybutton = null) -> String:
+
+	var desc = tr("+20 TOKENS.")
+	
+	return desc
+
+
+
+
+
+
+func can_be_spawned_13(mainscreen:main, mybutton = null):
+	return true
+	
+func active_pill_13(mainscreen:main, mybutton = null):
+	
+	mainscreen.on_pill = true
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = true
+		x.interact_button.visible = false
+		
+	var target = mainscreen.all_passive_buttons.pick_random()
+	
+	while target.myindex == 2009 or target.myindex >= 2500:
+		target = mainscreen.all_passive_buttons.pick_random()
+	
+	mainscreen.add_new_passive_button(target.myindex, true)
+	
+	target.animation_player.play("bounce")
+	
+	await get_tree().create_timer(0.25 * Engine.time_scale).timeout
+	
+	for x in mainscreen.all_pill_buttons:
+		x.is_disabled = false
+		
+	mainscreen.on_pill = false
+	
+func can_use_13(mainscreen:main, mybutton = null) -> bool:
+	
+	var n = 0
+	var has_other_passives = false
+	for x in mainscreen.all_passive_indexes.size():
+		if mainscreen.all_passive_indexes[n] != 2009 and mainscreen.all_passive_indexes[n] < 2500:
+			has_other_passives = true
+		n += 1
+	
+	
+	if mainscreen.on_pill == false and has_other_passives == true and mainscreen.queued_tick == 0:
+		return true
+	else:
+		return false
+	
+func setup_desc_13(mainscreen:main = null, mybutton = null) -> String:
+
+	var desc = tr("ADD A STACK ON A RANDOM NON-CURSED PERK.")
+	
+	return desc
+
 
 
 
