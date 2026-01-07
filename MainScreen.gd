@@ -51,7 +51,7 @@ var fin_score: float = 0
 
 
 
-var cur_version = "DEMO 0.4"
+var cur_version = "PLAYTEST 2.3"
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
@@ -159,7 +159,7 @@ func _ready():
 		portrait_id = 1
 		
 	chart_char_name_label.text = "[center]" + str(SaveNum.prof_names[temem]["name"])
-	version_label.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])#cur_version
+	version_label.text = "[center]" + cur_version #tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])#cur_version
 	
 	hand_modify_cost = base_hand_modify_cost
 	
@@ -626,6 +626,7 @@ func add_match_history():
 @onready var spin_box_buy = $TradeScreen/ChartPanel/Order/SpinBoxBuy
 @onready var spin_box_sell = $TradeScreen/ChartPanel/Order/SpinBoxSell
 @onready var bg = $TradeScreen/BG
+@onready var chart_title = $TradeScreen/ChartPanel/ChartTitle
 
 var debug = true
 
@@ -684,7 +685,7 @@ func _input(event):
 			Steam.storeStats()
 			
 			tokens += 100
-		
+			#chart_title.add_theme_font_size_override("normal_font_size", chart_title.get_theme_font_size())
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
 			balance *= 10000000000000
@@ -2474,7 +2475,7 @@ var today_rework_day = 1:
 		
 		if (today_rework_day-1)%5 == 0:
 			today_rework_week += 1
-			if today_rework_week <= 4:
+			if today_rework_week <= 4 and portrait_id != 7:
 				rare_shop_chance += 2
 				cursed_shop_chance -= 1
 		
@@ -15156,3 +15157,8 @@ func _on_interest_tooltip_mouse_exited():
 	if interest_tooltip.get_child_count() > 0:
 		for x in interest_tooltip.get_child_count():
 			interest_tooltip.get_child(x).queue_free()
+
+
+
+
+var cards_selected_prevday : int = 0

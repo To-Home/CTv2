@@ -1,9 +1,9 @@
-[gd_scene load_steps=223 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=227 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://nwlc5jyxd0ct" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://7senxao4ly73" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -79,10 +79,14 @@
 [ext_resource type="StyleBox" uid="uid://cno82jm7yigai" path="res://Graphics/Portraits/char6_pressed.tres" id="34_xembr"]
 [ext_resource type="StyleBox" uid="uid://vr7yw2ob1bk1" path="res://Graphics/Portraits/char6_disabled.tres" id="35_lduwr"]
 [ext_resource type="Texture2D" uid="uid://bn3e55ja7velu" path="res://Graphics/Portraits/back_button3.png" id="35_s5gqq"]
+[ext_resource type="StyleBox" uid="uid://wnqsm6vvtix7" path="res://Graphics/Portraits/char7_norm.tres" id="36_ilw7l"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="36_u3gai"]
 [ext_resource type="Texture2D" uid="uid://1idvpvik8vm6" path="res://Graphics/UI/tutorial/panelbutton_temp.tres" id="37_c7clw"]
 [ext_resource type="AudioStream" uid="uid://dgl8b1w2jjoj" path="res://SFX/click2.wav" id="37_kos76"]
+[ext_resource type="StyleBox" uid="uid://dsd5ddx82ohpr" path="res://Graphics/Portraits/char7_hover.tres" id="37_yfwsk"]
+[ext_resource type="StyleBox" uid="uid://dxqeeouwaxdn5" path="res://Graphics/Portraits/char7_pressed.tres" id="38_lijww"]
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="38_oqrp5"]
+[ext_resource type="StyleBox" uid="uid://br4bp6consutj" path="res://Graphics/Portraits/char7_disabled.tres" id="39_ffta0"]
 [ext_resource type="Script" path="res://CharCardDisplay0.gd" id="39_pmt24"]
 [ext_resource type="Texture2D" uid="uid://dm8hunbn1rc17" path="res://Graphics/UI/remakeskillicons/beartrap.png" id="39_xq1my"]
 [ext_resource type="Script" path="res://CharPerkDisplay0.gd" id="41_ge1pv"]
@@ -1844,6 +1848,16 @@ theme_override_styles/disabled = ExtResource("35_lduwr")
 toggle_mode = true
 
 [node name="Char7" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("36_ilw7l")
+theme_override_styles/hover = ExtResource("37_yfwsk")
+theme_override_styles/pressed = ExtResource("38_lijww")
+theme_override_styles/disabled = ExtResource("39_ffta0")
+toggle_mode = true
+
+[node name="Char8" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -4072,10 +4086,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 201132.0
-offset_top = 100635.0
-offset_right = 100834.0
-offset_bottom = 100927.0
+offset_left = 203060.0
+offset_top = 101599.0
+offset_right = 101798.0
+offset_bottom = 101891.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4112,10 +4126,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 201132.0
-offset_top = 100633.0
-offset_right = 100834.0
-offset_bottom = 100925.0
+offset_left = 203060.0
+offset_top = 101597.0
+offset_right = 101798.0
+offset_bottom = 101889.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -5871,6 +5885,7 @@ columns = 10
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char5" to="." method="_on_char_5_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char6" to="." method="_on_char_6_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char7" to="." method="_on_char_7_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char8" to="." method="_on_char_8_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_entered"]
 [connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_exited"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImageLock" to="." method="_on_prev_profile_image_mouse_entered"]

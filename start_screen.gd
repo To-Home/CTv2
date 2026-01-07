@@ -52,7 +52,7 @@ func _ready():
 		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
 	
 	if OS.has_feature("PLAYTEST") == true:
-		title_info.text = "[right]PLAYTEST 2.2
+		title_info.text = "[right]PLAYTEST 2.3
 
  GAME BY NAIIVE
 INSIDER TRADING
@@ -174,6 +174,10 @@ INSIDER TRADING
 			
 		if parsed_save["ach_queue_dic"].has(6) == false:
 			parsed_save["ach_queue_dic"][6] = global_save_data.ach_queue_dic[6]
+		
+		if parsed_save["ach_queue_dic"].has(7) == false:
+			parsed_save["ach_queue_dic"][7] = global_save_data.ach_queue_dic[7]
+			
 			
 			
 		if parsed_save.has("meta1001_locked") == false:
@@ -660,7 +664,13 @@ func popup_next_alert():
 			char_6.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char6_pressed.tres"))
 			char_6.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char6_disable.tres"))	
 			
-	
+		if char_lock_status[7] == false:
+			char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char7_norm.tres"))
+			char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
+			char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
+			char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+			
+			
 	
 
 @onready var timer = $chart/Timer
@@ -4081,6 +4091,7 @@ func _on_unlock_all_button_pressed():
 	queued_alerts += ["4"]
 	queued_alerts += ["5"]
 	queued_alerts += ["6"]
+	queued_alerts += ["7"]
 	
 	queued_alerts += ["1001"]
 	queued_alerts += ["1002"]

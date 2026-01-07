@@ -114,6 +114,13 @@ func update_win_rate():
 		"unlock_message": tr("[center]NEW CHARACTER 'FALLING KNIFE' HAS BEEN UNLOCKED!")
 	},
 	
+	7 : {
+		"type" : "CHARACTER",
+		"name" : tr("COMPUTER"),
+		"is_queued" : 0,
+		"id" : 7,
+		"unlock_message": tr("[center]NEW CHARACTER 'COMPUTER' HAS BEEN UNLOCKED!")
+	},
 	
 	1001 : {
 		"type" : "META",

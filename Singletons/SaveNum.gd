@@ -43,6 +43,13 @@ var char_info : Dictionary = {
 		
 		
 	"7" : {
+		"name" : "COMPUTER",
+		"ui_img" : load("res://Graphics/Portraits/computer.gif"),
+		"text_color" : Color.html("b326b4"),
+		},	
+		
+		
+	"8" : {
 		"name" : "LOCKED",
 		"ui_img" : load("res://Graphics/Portraits/locked.gif"),
 		"text_color" : Color.html("2bfd7d"),
@@ -151,11 +158,17 @@ var prof_names : Dictionary ={
 		
 	6 : {
 			"name": tr("FALLING KNIFE"),
-			"lock_desc": tr("TO BE UNLOCKED..."),
+			"lock_desc": tr("UNLOCK WITH DEBUG"),
 			"starting_pool": [0,1,12]
 		},
-		
+	
 	7 : {
+			"name": tr("COMPUTER"),
+			"lock_desc": tr("UNLOCK WITH DEBUG"),
+			"starting_pool": [0,1,2,3,4,6,7,8,9,11,12,13]
+		},
+		
+	8 : {
 			"name": tr("TBA"),
 			"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
 		},
@@ -659,14 +672,6 @@ var deck_3 : Dictionary = {
 		"level": 0
 	},   
 	
-	"18": {
-		"index": 1112,
-		"stack": 0,
-		"tags": {},
-		"level": 0
-	},   
-	
-	
 	
 	}
 
@@ -677,11 +682,11 @@ var passives_3 = {
 		"stack" : 0,
 		"alt_stack": 0,
 	},
-	"1": {
-		"id" : 20005,
-		"stack" : 0,
-		"alt_stack": 0,
-	},
+#	"1": {
+#		"id" : 20005,
+#		"stack" : 0,
+#		"alt_stack": 0,
+#	},
 	
 	
 }
@@ -1005,6 +1010,131 @@ var passives_6 = {
 		"stack" : 0,
 		"alt_stack": 0,
 	},
+	
+	
+}
+
+
+
+
+
+
+#computer
+
+
+var deck_7 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1157,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	
+	"18": {
+		"index": 2155,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+	}
+
+var passives_7 = {	
+	"0": {
+		"id" : 20010,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"1": {
+		"id" : 20011,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"2": {
+		"id" : 20012,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
 	
 	
 }

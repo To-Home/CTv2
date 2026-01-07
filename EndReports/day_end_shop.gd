@@ -308,6 +308,48 @@ var perk_cursed = false:
 @onready var cursed_perk_buy_particle = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/CursedPerkBuyParticle
 @onready var perk_buy_desc = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkBuyDesc
 
+@onready var card_sel_title_text = $Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/CardSelTitleText
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	target.text = initial_text
+	
+	print("BBBBBBB FONT HEIGHT = ", target.get_content_height())
+	print("BBBBBBB LABEL SIZE Y = ", target.size.y)
+	print("BBBBBBB LINE COUNT = ", target.get_line_count())
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		while target.get_line_count() > 1:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("2BBBBBBB FONT HEIGHT = ", target.get_content_height())
+			print("2BBBBBBB LABEL SIZE Y = ", target.size.y)
+			print("2BBBBBBB NEW SIZE = ", original_size - x)
+			print("2BBBBBBB LINECOUNT = ", target.get_line_count())
+			
+#	if target.get_content_height() > target.size.y:
+#		var x = 0
+#		while target.get_content_height() >= target.size.y or original_size - x == minimum_size:
+#			target.add_theme_font_size_override("normal", original_size - x)
+#			print("2BBBBBBB FONT HEIGHT = ", target.get_content_height())
+#			print("2BBBBBBB LABEL SIZE Y = ", target.size.y)
+#			print("2BBBBBBB NEW SIZE = ", original_size - x)
+#
+#			x += 1
+#
+	
+	var new_offset = target.size.y - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2	
 
 func _ready():
 	
@@ -319,6 +361,9 @@ func _ready():
 	card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
 	reroll_event_cost.text = tr("[center]") + str(mainscreen.event_reroll_cost) + tr(" TOKENS")
 	
+	if mainscreen.portrait_id == 7:
+		card_sel_title_text.size.x = 250
+	adjust_font_size(card_sel_title_text)
 	
 	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
 	if perk_cost_real < 0:
@@ -737,7 +782,9 @@ func _ready():
 	possible_pool = mainscreen.type_pool.duplicate()
 	
 	if pool_index1 == null:
-		if possible_pool.size() > 0:
+		if mainscreen.portrait_id == 7:
+			pool_index1 = "999"
+		elif possible_pool.size() > 0:
 			pool_index1 = possible_pool.pick_random()
 			possible_pool.erase(pool_index1)
 			
@@ -745,7 +792,10 @@ func _ready():
 			pool_index1 = "999"
 	
 	if pool_index2 == null:
-		if possible_pool.size() > 0:
+		if mainscreen.portrait_id == 7:
+			pool_index2 = "999"
+			
+		elif possible_pool.size() > 0:
 			pool_index2 = possible_pool.pick_random()
 			
 		else:
@@ -3782,6 +3832,10 @@ func _on_confirm_button_pressed():
 			
 			mainscreen.tuto_posi_dictkey = random_new_key
 		
+		
+		mainscreen.cards_selected_prevday = nega_add_target.size() + posi_add_target.size()
+		
+		
 		slot_1_button.disabled = true
 		slot_2_button.disabled = true
 		slot_3_button.disabled = true
@@ -4066,6 +4120,7 @@ func _on_pool_choice_1_button_toggled(button_pressed):
 		
 		pool_choice_2_button.button_pressed = false
 		selected_pool = int(pool_index1)
+		
 		pool_choice_1_button.modulate = Color.html("ffffff")
 	
 	else:
@@ -4417,14 +4472,16 @@ func _on_confirm_gift_pool_button_pressed():
 		mainscreen.add_new_pill(int(gift_pill_id))
 		
 		if mainscreen.today_rework_day == 1:
-			mainscreen.id_pool += [selected_pool]
+			if selected_pool != 999:
+				mainscreen.id_pool += [selected_pool]
 			mainscreen.start_day_button.disabled = false
 			mainscreen.on_day_start()
 			
 		else:
 			pool_already_sel = true
 			select_card_pool.visible = false
-			mainscreen.id_pool += [selected_pool]
+			if selected_pool != 999:
+				mainscreen.id_pool += [selected_pool]
 			_on_reroll_shop_pressed(true)
 			_on_new_cards_button_pressed()
 			
@@ -5333,8 +5390,9 @@ func _on_confirm_event_button_pressed():
 	weekly_event.visible = false
 		
 	#if int(mainscreen.today_rework_week)%2 == 0:
-	if mainscreen.id_pool.size() == 3:
+	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7:
 		load_card_pool_selection()
+		
 	else:
 		load_delete_pool_screen()
 		

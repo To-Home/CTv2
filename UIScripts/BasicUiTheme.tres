@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=17 format=3 uid="uid://nwlc5jyxd0ct"]
+[gd_resource type="Theme" load_steps=17 format=3 uid="uid://7senxao4ly73"]
 
 [ext_resource type="Texture2D" uid="uid://c25yx1qexmobt" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="1_pyhb0"]
 [ext_resource type="Texture2D" uid="uid://b30887w70ehle" path="res://Graphics/UI/progressbars/SimpleProgressBar1.png" id="1_x6tll"]

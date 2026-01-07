@@ -99,19 +99,19 @@ func _ready():
 
 			
 			
-		if mainscreen.portrait_id == 3:
-			overachieve_bonus.text = tr("APE BONUS: ")
-			
-			
-			for x in mainscreen.full_deck:
-				var index = mainscreen.full_deck[x]["index"]
-				var fullsize : float = mainscreen.full_deck.size()
-				monkey_bonus = fullsize / 2
-#				if ItemDic.norm_items[str(index)]["id"].has(8):
-#					monkey_bonus += 1
-				
-			overachieve_bonus_tag.text = tr("[right]+" + str(monkey_bonus)  + "TOKENS")
-		
+#		if mainscreen.portrait_id == 3:
+#			overachieve_bonus.text = tr("APE BONUS: ")
+#
+#
+#			for x in mainscreen.full_deck:
+#				var index = mainscreen.full_deck[x]["index"]
+#				var fullsize : float = mainscreen.full_deck.size()
+#				monkey_bonus = fullsize / 2
+##				if ItemDic.norm_items[str(index)]["id"].has(8):
+##					monkey_bonus += 1
+#
+#			overachieve_bonus_tag.text = tr("[right]+" + str(monkey_bonus)  + "TOKENS")
+#
 	var week = floori(mainscreen.today_rework_day/5)
 
 	if mainscreen.base_token_reward > 0:
@@ -156,8 +156,8 @@ func _ready():
 	#IF FLAT BONUS
 	if mainscreen.today_rework_day%5 != 0:
 		totalt = fin_interest
-	elif mainscreen.portrait_id == 3:
-		totalt = fin_interest + monkey_bonus
+#	elif mainscreen.portrait_id == 3:
+#		totalt = fin_interest + monkey_bonus
 		
 	elif mainscreen.portrait_id == 2:
 		totalt = fin_interest + monkey_bonus

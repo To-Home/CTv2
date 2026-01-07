@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="3_chihl"]
 [ext_resource type="Script" path="res://CardThumbButton0.gd" id="4_fcu8y"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_ovuh5"]
-[ext_resource type="Theme" uid="uid://nwlc5jyxd0ct" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
+[ext_resource type="Theme" uid="uid://7senxao4ly73" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="7_222hi"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="8_lg1yy"]
 [ext_resource type="Texture2D" uid="uid://b3d5p50a8u1tb" path="res://Graphics/UI/FRAMES/downarrow.png" id="9_pcd5l"]
