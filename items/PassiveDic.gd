@@ -5045,6 +5045,7 @@ func passive_item_2056(mainscreen: main = null, mybutton = null):
 	var target = mainscreen.current_queue_skill
 	
 	target.level += 2
+	target.remaining_repeat_count += 2
 	target.animation_player.play("inactive_bounce")
 	mainscreen.full_deck.erase(str(target.mydictkey))
 	
@@ -5142,6 +5143,7 @@ func passive_item_2057(mainscreen: main = null, mybutton = null):
 		var target = mainscreen.current_queue_skill
 		
 		target.level += 1
+		target.remaining_repeat_count += 1
 		target.animation_player.play("inactive_bounce")
 		mainscreen.full_deck.erase(str(target.mydictkey))
 		
@@ -5398,7 +5400,7 @@ func can_be_spawned_2505(mainscreen: main = null) -> bool:
 func signal_passive_2505(mainscreen: main = null, mybutton = null):
 	if mainscreen.on_load == false:
 		mainscreen.max_pill += 3
-		mainscreen.pill_buy_cost += 5
+		mainscreen.pill_buy_cost += 3
 	
 func disconnect_passive_2505(mainscreen: main = null, mybutton = null):
 	mainscreen.max_pill -= 3
@@ -5425,7 +5427,7 @@ func passive_item_2505(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2505(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("GAIN +3 MAX PILL SLOT.\n\nPILL PRICE +5 TOKENS.")
+	var desc = tr("GAIN +3 MAX PILL SLOT.\n\nPILL PRICE +3 TOKENS.")
 	
 	return desc
 
@@ -6511,11 +6513,11 @@ func setup_desc_10013(mainscreen: main = null, mybutton = null) -> String:
 
 
 func signal_passive_10014(mainscreen: main = null, mybutton = null):
-	mainscreen.connect("sec_last_card_finished_trigger" , mybutton.reserve_passive)
+	#mainscreen.connect("sec_last_card_finished_trigger" , mybutton.reserve_passive)
 	mainscreen.connect("last_card_finished_trigger" , mybutton.reserve_passive)
 	
 func disconnect_passive_10014(mainscreen: main = null, mybutton = null):
-	mainscreen.disconnect("sec_last_card_finished_trigger" , mybutton.reserve_passive)
+	#mainscreen.disconnect("sec_last_card_finished_trigger" , mybutton.reserve_passive)
 	mainscreen.disconnect("last_card_finished_trigger" , mybutton.reserve_passive)
 
 
@@ -6614,7 +6616,7 @@ func passive_item_10014(mainscreen: main = null, mybutton = null):
 func setup_desc_10014(mainscreen: main = null, mybutton = null) -> String:
 	
 	#var desc = tr("LAST GREEN CARD IN QUEUE WILL PLAY NO EFFECT.\nLAST RED CARD IN QUEUE WILL PLAY NO EFFECT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
-	var desc = tr("LAST TWO CARDS IN QUEUE WILL DELETE ITSELF AFTER TRIGGERING.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("LAST CARD IN QUEUE WILL DELETE ITSELF AFTER TRIGGERING.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 #
 #	if mybutton != null:
 #		desc = tr("EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")

@@ -1011,11 +1011,11 @@ var passives_6 = {
 		"alt_stack": 0,
 	},
 	
-	"1": {
-		"id" : 20013,
-		"stack" : 0,
-		"alt_stack": 0,
-	},
+#	"1": {
+#		"id" : 20013,
+#		"stack" : 0,
+#		"alt_stack": 0,
+#	},
 	
 	
 }

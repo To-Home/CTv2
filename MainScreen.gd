@@ -2475,10 +2475,10 @@ var today_rework_day = 1:
 		
 		if (today_rework_day-1)%5 == 0:
 			today_rework_week += 1
-			if today_rework_week <= 4 and portrait_id != 7:
-				rare_shop_chance += 2
-				cursed_shop_chance -= 1
-		
+#			if today_rework_week <= 4 and portrait_id != 7:
+#				rare_shop_chance += 2
+#				cursed_shop_chance -= 1
+#
 		if today_rework_day > victory_day and is_endless == false:
 			if OS.has_feature("DEMO") == true:
 				can_save = false
@@ -13712,7 +13712,7 @@ var hand_modify_cost = 0:
 		move_mode_button.text = tr("MOVE") + " (-" + str(value) + ")"
 		remove_mode_button.text = tr("DISCARD") + " (-" + str(value) + ")"
 		
-		var cost = 10
+		var cost = 0
 		if value > 0:
 			cost = value * 10
 			
@@ -13759,7 +13759,7 @@ var hand_mode_norm = false:
 				token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
 			
 			if hand_mode_merge == true:
-				var cost = 10
+				var cost = 0
 				if hand_modify_cost > 0:
 					cost = hand_modify_cost * 10
 					
@@ -14118,9 +14118,11 @@ var remaining_rare_reroll = 100000000000000
 
 #8, 10
 
-var rare_shop_chance = 8
+#0108 update to 11, 8
 
-var cursed_shop_chance = 10
+var rare_shop_chance = 11
+
+var cursed_shop_chance = 8
 
 
 var card_removal_cost : int = 5

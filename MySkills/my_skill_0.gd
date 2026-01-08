@@ -566,6 +566,12 @@ func _on_mouse_entered():
 			mouse_inside = true
 			
 			if myindex != null:
+				
+				if view_only == false:
+					#applied_passives.visible = true
+					setup_applied_perk_tooltip()
+				
+				
 				skill_tooltip.visible = true
 				tooltip_name.text = "[b]" + tr(str(ItemDic.norm_items[str(myindex)]["name"]))
 				
@@ -776,7 +782,7 @@ func _on_mouse_exited():
 		
 		if interact_button.visible == false:
 			
-			
+			clear_applied_perk_tooltip()
 			
 			var tween = self.create_tween()
 			tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
@@ -859,7 +865,7 @@ func _on_pressed():
 				mainscreen.newday_animation.play("ScreenShake_weak")
 		
 		elif mainscreen.hand_mode_merge == true:
-			var cost = 10
+			var cost = 0
 			if mainscreen.base_hand_modify_cost > 0:
 				cost = mainscreen.hand_modify_cost * 10
 				
@@ -982,6 +988,8 @@ func _on_pressed():
 		
 		
 		skill_tooltip.visible = false
+		clear_applied_perk_tooltip()
+		
 		#modify_cost_tooltip.visible = false
 		self.z_index = 0
 		
@@ -1482,3 +1490,346 @@ var is_locked = false:
 			lock_thumb.visible = true
 		else:
 			lock_thumb.visible = false
+
+
+@onready var applied_passives = $AppliedPassives
+@onready var applied_passive_frame = $AppliedPassives/AppliedPassiveFrame
+@onready var applied_passive_h_box_container = $AppliedPassives/AppliedPassiveHBoxContainer
+#@onready var applied_passive_0 = $AppliedPassives/AppliedPassiveHBoxContainer/AppliedPassive0
+@onready var applied_passive_0 = $AppliedPassives/AppliedPassive0
+
+
+
+func setup_applied_perk_tooltip():
+	#RAPIDFIRE
+	if mainscreen.all_passive_indexes.has(2002):
+		
+		if get_index() == 0:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2002"]["thumbnail"]
+			new.visible = true
+	
+	#RAPIDFIRE+
+	if mainscreen.all_passive_indexes.has(2502):
+		
+		if get_index() == 0:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2502"]["thumbnail"]
+			new.visible = true
+			
+	#copycat
+	if mainscreen.all_passive_indexes.has(2032):
+		
+		if get_index() == 0:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2032"]["thumbnail"]
+			new.visible = true
+			
+	#runners up
+	if mainscreen.all_passive_indexes.has(2049):
+		
+		if get_index() == 1:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2049"]["thumbnail"]
+			new.visible = true
+			
+	
+	#the long
+	if mainscreen.all_passive_indexes.has(2055):
+		var is_target = true
+		if mycolor == "RED":
+			is_target = false
+		for x in mainscreen.queued_skills.get_children():
+			if x.mycolor == "GREEN" and x.get_index() < get_index():
+				is_target = false
+				
+		if is_target == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2055"]["thumbnail"]
+			new.visible = true
+			
+	#the short
+	if mainscreen.all_passive_indexes.has(2054):
+		var is_target = true
+		
+		if mycolor == "GREEN":
+			is_target = false
+			
+		for x in mainscreen.queued_skills.get_children():
+			if x.mycolor == "RED" and x.get_index() < get_index():
+				is_target = false
+				
+		if is_target == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2054"]["thumbnail"]
+			new.visible = true
+	
+	#UNDERDOG
+	if mainscreen.all_passive_indexes.has(2056):
+		var underdog = true
+		
+		if mycolor == "GREEN":
+			for x in mainscreen.queued_skills.get_children():
+				if x.mycolor == "GREEN" and x != self:
+					underdog = false
+		if mycolor == "RED":
+			for x in mainscreen.queued_skills.get_children():
+				if x.mycolor == "RED" and x != self:
+					underdog = false
+					
+		if underdog == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2056"]["thumbnail"]
+			new.visible = true
+	
+	
+	#JOKER
+	if mainscreen.all_passive_indexes.has(2057):
+		var joker = false
+		var prevcard : MySkillButton
+		var prevprevcard : MySkillButton
+		
+		if self.get_index() > 0:
+			prevcard = mainscreen.queued_skills.get_child(get_index() - 1)
+		
+		if self.get_index() > 1:
+			prevprevcard = mainscreen.queued_skills.get_child(get_index() - 2)
+		
+		
+		if prevcard.myindex == myindex and prevprevcard.myindex == myindex:
+			joker = true
+					
+		if joker == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2057"]["thumbnail"]
+			new.visible = true
+	
+	
+	#hot temp
+	if mainscreen.all_passive_indexes.has(2048):
+		
+		if get_index() == mainscreen.queued_skills.get_child_count() - 1:# or get_index() == mainscreen.queued_skills.get_child_count() - 2:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2048"]["thumbnail"]
+			new.visible = true
+			
+	
+	#final sprint
+	if mainscreen.all_passive_indexes.has(2023):
+		
+		if get_index() == mainscreen.queued_skills.get_child_count() - 1 or get_index() == mainscreen.queued_skills.get_child_count() - 2:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2023"]["thumbnail"]
+			new.visible = true
+	
+	#RESTRUCTURING
+	if mainscreen.all_passive_indexes.has(10014):
+		
+		if get_index() == mainscreen.queued_skills.get_child_count() - 1:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["10014"]["thumbnail"]
+			new.visible = true
+			
+	#final sprint+
+	if mainscreen.all_passive_indexes.has(2501):
+		
+		if get_index() == mainscreen.queued_skills.get_child_count() - 1 or get_index() == mainscreen.queued_skills.get_child_count() - 2 or get_index() == mainscreen.queued_skills.get_child_count() - 3 or get_index() == mainscreen.queued_skills.get_child_count() - 4:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2501"]["thumbnail"]
+			new.visible = true
+			
+			
+	
+	#not my business
+	if mainscreen.all_passive_indexes.has(2030):
+		
+		if get_index() == mainscreen.queued_skills.get_child_count() - 1:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2030"]["thumbnail"]
+			new.visible = true
+			
+	
+	
+	
+	
+	#HOSTILE
+	if mainscreen.all_passive_indexes.has(2034):
+		var only = true
+		
+		if id.has(6) == false:
+			only = false
+			
+		for x in mainscreen.queued_skills.get_children():
+			if x != self and x.id.has(6):
+				only = false
+		
+		if id.has(6) and only == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2034"]["thumbnail"]
+			new.visible = true
+	
+	#BIRDLIKE
+	if mainscreen.all_passive_indexes.has(2005):
+		
+		if id.has(3):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2005"]["thumbnail"]
+			new.visible = true
+			
+	#AUTOMATIVE
+	if mainscreen.all_passive_indexes.has(2038):
+		
+		var only = true
+		
+		if id.has(2) == false:
+			only = false
+			
+		for x in mainscreen.queued_skills.get_children():
+			if x != self and x.id.has(2):
+				only = false
+				
+		if id.has(2) and only == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2038"]["thumbnail"]
+			new.visible = true
+			
+	#social
+	if mainscreen.all_passive_indexes.has(2015):
+		
+		if id.has(4):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2015"]["thumbnail"]
+			new.visible = true
+	
+	#mining
+	if mainscreen.all_passive_indexes.has(2040):
+		
+		if id.has(7):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2040"]["thumbnail"]
+			new.visible = true
+			
+	#gorilla
+	if mainscreen.all_passive_indexes.has(2019):
+		
+		if id.has(8):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2019"]["thumbnail"]
+			new.visible = true
+	
+	#consumer
+	if mainscreen.all_passive_indexes.has(2037):
+		
+		if id.has(9):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2037"]["thumbnail"]
+			new.visible = true
+			
+	
+	#revolutionary
+	if mainscreen.all_passive_indexes.has(2035):
+#		var only = true
+#
+#		if id.has(11) == false:
+#			only = false
+#
+#		for x in mainscreen.queued_skills.get_children():
+#			if x != self and x.id.has(11):
+#				only = false
+				
+		if id.has(11):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2035"]["thumbnail"]
+			new.visible = true
+	
+	
+	#one-tool
+	if mainscreen.all_passive_indexes.has(2036):
+		
+		var only = true
+		
+		if id.has(12) == false:
+			only = false
+			
+		for x in mainscreen.queued_skills.get_children():
+			if x != self and x.id.has(12):
+				only = false
+				
+		if id.has(12) and only == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2036"]["thumbnail"]
+			new.visible = true
+	
+	#control freak
+	if mainscreen.all_passive_indexes.has(2039):
+		
+		if id.has(13):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2039"]["thumbnail"]
+			new.visible = true
+			
+	
+	#poach
+	if mainscreen.all_passive_indexes.has(2006):
+		
+		if id.has(0) or id.has(1):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2006"]["thumbnail"]
+			new.visible = true
+	
+	#feed
+	if mainscreen.all_passive_indexes.has(2018):
+		
+		if id.has(0) or id.has(1):
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2018"]["thumbnail"]
+			new.visible = true
+			
+			
+	if applied_passive_h_box_container.get_child_count() > 0:
+		applied_passives.visible = true
+		mainscreen.guide_combo.visible = false
+		
+		applied_passive_h_box_container.size.x = 0
+		
+		applied_passives.position.x = 0 - ((applied_passive_h_box_container.size.x - self.size.x) / 2)
+		applied_passive_frame.size.x = applied_passive_h_box_container.size.x + 8
+		applied_passive_frame.size.y = applied_passive_h_box_container.size.y + 8
+		
+		applied_passive_frame.position.x = applied_passive_h_box_container.position.x - 4
+		applied_passive_frame.position.y = applied_passive_h_box_container.position.y - 4
+		applied_passive_frame.visible = true
+	
+	
+func clear_applied_perk_tooltip():
+	applied_passives.visible = false
+	applied_passive_frame.visible = false
+	mainscreen.guide_combo.visible = true
+	for x in applied_passive_h_box_container.get_children():
+		x.queue_free()
+		

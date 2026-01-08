@@ -1829,12 +1829,21 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				var pool_sel_array = [2,4]
 				
 				if parsed_save["pool_already_sel"] == false:
-					if (int(main_screen.today_rework_week)%2 == 0):# and pool_sel_array.has(main_screen.today_rework_week):
-						print("POOL REWORK WEEK", main_screen.today_rework_week)
-						main_screen.end_day_shop.load_delete_pool_screen()
-					else:
-						print("POOL REWORK WEEK", main_screen.today_rework_week)
+					if main_screen.id_pool.size() == 3 or main_screen.portrait_id == 7:
 						main_screen.end_day_shop.load_card_pool_selection()
+						
+						if main_screen.portrait_id == 7:
+							main_screen.end_day_shop.glitch_setup_pool()
+						
+					else:
+						main_screen.end_day_shop.load_delete_pool_screen()
+		
+#					if (int(main_screen.today_rework_week)%2 == 0):# and pool_sel_array.has(main_screen.today_rework_week):
+#						print("POOL REWORK WEEK", main_screen.today_rework_week)
+#						main_screen.end_day_shop.load_delete_pool_screen()
+#					else:
+#						print("POOL REWORK WEEK", main_screen.today_rework_week)
+#						main_screen.end_day_shop.load_card_pool_selection()
 				else:
 					print("POOL REWORK WEEK", main_screen.today_rework_week)
 					main_screen.end_day_shop.pool_already_sel = true

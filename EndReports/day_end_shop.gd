@@ -1208,7 +1208,8 @@ func _ready():
 		pool_desc.text = tr("[center]CHOOSE YOUR NEW CONNECTIONS")
 		
 		load_card_pool_selection()
-		glitch_setup_pool()
+		if mainscreen.portrait_id == 7:
+			glitch_setup_pool()
 		
 	elif (mainscreen.today_rework_day - 1)%5 != 0:# or mainscreen.today_rework_day == 1):
 		
@@ -4473,10 +4474,10 @@ func update_pill_gift_collection():
 	
 	
 func _on_confirm_gift_pool_button_pressed():
-	if mainscreen.portrait_id == 7:
+	if mainscreen.portrait_id == 7:	
 		update_pill_gift_collection()
 		
-		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+		if selected_pool != null and mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 			event_fin_audio.play()
 			
 			mainscreen.add_new_pill(int(selected_pool) - 1000)
@@ -4506,7 +4507,7 @@ func _on_confirm_gift_pool_button_pressed():
 			mainscreen.add_new_pill(int(gift_pill_id))
 			
 			if mainscreen.today_rework_day == 1:
-				if selected_pool != 999:
+				if selected_pool < 999:
 					mainscreen.id_pool += [selected_pool]
 				mainscreen.start_day_button.disabled = false
 				mainscreen.on_day_start()
@@ -4514,7 +4515,7 @@ func _on_confirm_gift_pool_button_pressed():
 			else:
 				pool_already_sel = true
 				select_card_pool.visible = false
-				if selected_pool != 999:
+				if selected_pool < 999:
 					mainscreen.id_pool += [selected_pool]
 				_on_reroll_shop_pressed(true)
 				_on_new_cards_button_pressed()
@@ -4558,13 +4559,15 @@ func _on_discard_gift_pool_button_pressed():
 	pool_already_sel = true
 	
 	if mainscreen.today_rework_day == 1:
-		mainscreen.id_pool += [selected_pool]
+		if selected_pool != null and selected_pool < 999:
+			mainscreen.id_pool += [selected_pool]
 		mainscreen.start_day_button.disabled = false
 		mainscreen.on_day_start()
 
 	else:
 		select_card_pool.visible = false
-		mainscreen.id_pool += [selected_pool]
+		if selected_pool != null and selected_pool < 999:
+			mainscreen.id_pool += [selected_pool]
 		_on_reroll_shop_pressed(true)
 		_on_new_cards_button_pressed()
 		
@@ -5426,7 +5429,9 @@ func _on_confirm_event_button_pressed():
 	#if int(mainscreen.today_rework_week)%2 == 0:
 	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7:
 		load_card_pool_selection()
-		glitch_setup_pool()
+		
+		if mainscreen.portrait_id == 7:
+			glitch_setup_pool()
 		
 	else:
 		load_delete_pool_screen()
