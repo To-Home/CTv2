@@ -26,7 +26,7 @@ var bird_pool : Array[int] = [1154,1155,1122,1121,1119,1118,  2153,2120,2119,112
 var junk_pool : Array[int] = [2127,1127,1126,1125,1124,  2126,2125,2124,2123,2122]
 var glitch_pool : Array[int] = [1130,1129,1128,1132,  2130,2129,2128,2018]
 var pharma_pool : Array[int] = [1153,1137,1136,1135,1134,1133,  2137,2136,2154,2134,2133]
-var ideology_pool : Array[int] = [1142,1141,1140,1139,1138,  2142,2141,2140,2139,2138]
+var ideology_pool : Array[int] = [1142,1141,2140,1139,1138,  2142,2141,1140,2139,2138]
 var tool_pool : Array[int] = [1147,1146,1145,1144,1143,  2147,2146,2145,2144,2143]
 var authority_pool : Array[int] = [1152,1151,1150,1149,1148,  2152,2151,2150,2149,2148,]
 
@@ -3814,6 +3814,13 @@ func check_skill_color(mainscreen: main, index : String):
 #	if checker == 1112:
 #		result = "RED"
 	
+	if checker == 1140:
+		result = "RED"
+	
+	if checker == 2140:
+		result = "GREEN"
+		
+		
 	if checker == 2104:
 		result = "GREEN"
 		
@@ -4057,6 +4064,12 @@ func set_skill_color(mainscreen: main, mybutton: MySkillButton):
 	
 	#RENEWED COLORS
 	
+	if mybutton.myindex == 1140:
+		mybutton.mycolor = "RED"
+	
+	if mybutton.myindex == 2140:
+		mybutton.mycolor = "GREEN"
+		
 	if mybutton.myindex == 2104:
 		mybutton.mycolor = "GREEN"
 		
@@ -13975,7 +13988,7 @@ func setup_on_draw_1139(mainscreen: main = null, mybutton = null):
 	
 	if mybutton.view_only == false:
 		mybutton.animation_player.play("inactive_bounce")
-		mainscreen.tokens += 1
+		mainscreen.tokens += 2
 	
 func active_item_1139(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
@@ -13991,7 +14004,7 @@ func active_item_1139(mainscreen: main = null, mybutton = null):
 
 
 func setup_desc_1139(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("EVERYTIME THIS CARD IS DRAWN FROM DECK, +1 TOKEN.")
+	var desc = tr("EVERYTIME THIS CARD IS DRAWN FROM DECK, +2 TOKEN.")
 	if mybutton != null:
 		var modif_final : float = (10 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
@@ -14020,14 +14033,15 @@ func setup_on_draw_1140(mainscreen: main = null, mybutton = null):
 #			mybutton.stack = 0
 #			mybutton.draw_day = mainscreen.today_rework_day
 #
-		mybutton.stack += 3
+		if mybutton.stack < 99:
+			mybutton.stack += 3
 
 func active_item_1140(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		if mybutton.temp_stack == 0:
-			mybutton.temp_stack = mybutton.stack
+		#if mybutton.temp_stack == 0:
+		mybutton.temp_stack = mybutton.stack
 		
-		mainscreen.new_stock.base_volatility =((0.01*mybutton.temp_stack) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		mainscreen.new_stock.base_volatility =((-0.01*mybutton.temp_stack) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		mainscreen.last_used_skill = mybutton.myindex
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(100)]["cost"], ItemDic.norm_items[str(100)]["cost_dir"])
@@ -14039,21 +14053,21 @@ func active_item_1140(mainscreen: main = null, mybutton = null):
 
 
 func setup_desc_1140(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\n\n+xxx% PRICE.\n\nEFFECT TEMPORARILY INCREASES BY +3% EVERY TIME THIS CARD IS DRAWN.\nRESETS EVERYDAY.")
+	var desc = tr("UNCOMMON\n\n-xxx% PRICE.\n\nEFFECT TEMPORARILY INCREASES BY -3% EVERY TIME THIS CARD IS DRAWN.\n\nEFFECT RESETS TO -0% AFTER TRIGGERING.")
 	if mybutton != null:
 		var n = 0
 		var vol : float = 0.0
 		
-		vol = mybutton.stack * 0.01
+		vol = mybutton.stack * -0.01
 		
 		
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("-xxx", str(vol*100))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("-xxx", "+" + str(vol*100))
 
 	else:
 		desc = desc.replace("xxx", "0")
@@ -14263,7 +14277,7 @@ func active_item_1144(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1144(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("UNCOMMON\nIF THE RIGHT ADJACENT CARD HAS A TOOL TYPE, GIVE IT +1 TRIGGER COUNT.")
+	var desc = tr("UNCOMMON\n\nIF THE RIGHT ADJACENT CARD HAS A TOOL TYPE, GIVE IT +1 TRIGGER COUNT.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += tr("\n\n(TRIGGER COUNT +") + str(mybutton.level) + ")"
@@ -14649,7 +14663,7 @@ func active_item_1150(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1150(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("LOCK ADJACENT CARDS.\nLOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW.")
+	var desc = tr("IF THE CARD ON THE RIGHT IS NOT LOCKED, LOCK IT, AND GIVE IT +1 TRIGGER COUNT.\nLOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -14663,14 +14677,16 @@ func on_visible_trigger_1150(mainscreen: main = null, mybutton:MySkillButton = s
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		var index = mybutton.get_index()
 		
-		if mybutton.get_index() != 0:
-			mainscreen.queued_skills.get_child(index-1).is_locked = true
-			
-				
+#		if mybutton.get_index() != 0:
+#			mainscreen.queued_skills.get_child(index-1).is_locked = true
+#
+#
 				
 			
 		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:	
-			mainscreen.queued_skills.get_child(index+1).is_locked = true
+			if mainscreen.queued_skills.get_child(index+1).is_locked == false:
+				mainscreen.queued_skills.get_child(index+1).is_locked = true
+				mainscreen.queued_skills.get_child(index+1).remaining_repeat_count += 1
 				
 				
 

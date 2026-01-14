@@ -3835,7 +3835,7 @@ func _on_confirm_button_pressed():
 		
 		mainscreen.cards_selected_prevday = nega_add_target.size() + posi_add_target.size()
 		
-		
+		slot_1.visible = false
 		slot_1_button.disabled = true
 		slot_2_button.disabled = true
 		slot_3_button.disabled = true
@@ -3928,6 +3928,8 @@ func load_card_pool_selection():
 	pool_1_thumbnail.texture = ItemDic.type_data[pool_index1]["thumbnail"]
 	pool_1_title.text = "[right]" + tr(ItemDic.type_data[pool_index1]["name"])
 	pool_1_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
+	if mainscreen.portrait_id == 7: 
+		pool_1_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
 	pool_1_desc.text = pool_1_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index1]["short_name"]))
 	
 	var tempstring = tr(ItemDic.type_data[pool_index1]["specialty"])
@@ -3945,6 +3947,9 @@ func load_card_pool_selection():
 	pool_2_thumbnail.texture = ItemDic.type_data[pool_index2]["thumbnail"]
 	
 	pool_2_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
+	if mainscreen.portrait_id == 7: 
+		pool_2_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
+		
 	pool_2_desc.text = pool_2_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index2]["short_name"]))
 	
 	

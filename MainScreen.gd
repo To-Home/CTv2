@@ -71,8 +71,8 @@ func _ready():
 		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9","6","11","12","13"]
 	
 	
-	if OS.has_feature("debug") == true:
-		debug = true
+	if OS.has_feature("debug") == false:
+		debug = false
 	
 #	end_alt_data = 0.5
 #	victory_day = 5
@@ -468,6 +468,9 @@ var is_new_save = true
 @onready var rand_bgm_5 = $SFX/Node/RandBgm5
 @onready var rand_bgm_6 = $SFX/Node/RandBgm6
 @onready var rand_bgm_7 = $SFX/Node/RandBgm7
+@onready var rand_bgm_8 = $SFX/Node/RandBgm8
+@onready var rand_bgm_9 = $SFX/Node/RandBgm9
+@onready var rand_bgm_10 = $SFX/Node/RandBgm10
 
 
 
@@ -633,11 +636,17 @@ var debug = true
 
 var mouse_move = true
 
+#var queue_reenable = false
+
 func _input(event):
 	
 	#update_ui()
 	
 	if event is InputEventMouseMotion:
+#		if queue_reenable == true:
+#			#enable_all_skill()
+#			queue_reenable = false
+		
 		if mouse_move == true:
 			var drag_mult = 0.05
 			main_camera.drag_horizontal_offset =  (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
@@ -691,7 +700,7 @@ func _input(event):
 			balance *= 10000000000000
 		
 		if event.is_action_pressed("ui_right"):
-			max_pill += 1
+			end_day_shop._on_reroll_event_button_pressed(true)
 			#balance /= 2
 			#max_pill -= 2
 #			tutorial_enabled = false
@@ -4106,6 +4115,10 @@ func game_over(reason_of_death:String):
 		rand_bgm_5.stream_paused = true
 		rand_bgm_6.stream_paused = true
 		rand_bgm_7.stream_paused = true
+		rand_bgm_8.stream_paused = true
+		rand_bgm_9.stream_paused = true
+		rand_bgm_10.stream_paused = true
+		
 		
 		await get_tree().create_timer(0.1).timeout
 		game_over_sfx_1.play()
@@ -4125,7 +4138,9 @@ func game_over(reason_of_death:String):
 		rand_bgm_5.stream_paused = false
 		rand_bgm_6.stream_paused = false
 		rand_bgm_7.stream_paused = false
-		
+		rand_bgm_8.stream_paused = false
+		rand_bgm_9.stream_paused = false
+		rand_bgm_10.stream_paused = false
 #		var tween = self.create_tween()
 #		tween.tween_property(trade_bgm, "volume_db", -20, 2).from(-5)
 #		#trade_bgm.stop()
@@ -4379,7 +4394,9 @@ func victory(vic_cond : String):
 		rand_bgm_5.stream_paused = true
 		rand_bgm_6.stream_paused = true
 		rand_bgm_7.stream_paused = true
-		
+		rand_bgm_8.stream_paused = true
+		rand_bgm_9.stream_paused = true
+		rand_bgm_10.stream_paused = true
 		
 		if has_new_ach == false:
 			vic_text.text += tr("\n\nIF YOU'VE ENJOYED INSIDER TRADING, LEAVE YOUR THOUGHTS ON STEAM OR OUR DISCORD!")
@@ -4418,6 +4435,10 @@ func victory(vic_cond : String):
 		rand_bgm_5.stream_paused = false
 		rand_bgm_6.stream_paused = false
 		rand_bgm_7.stream_paused = false
+		rand_bgm_8.stream_paused = false
+		rand_bgm_9.stream_paused = false
+		rand_bgm_10.stream_paused = false
+		
 		victory_sequence = false
 		
 		var tween2 = self.create_tween()
@@ -4524,6 +4545,10 @@ func victory(vic_cond : String):
 		rand_bgm_5.stream_paused = true
 		rand_bgm_6.stream_paused = true
 		rand_bgm_7.stream_paused = true
+		rand_bgm_8.stream_paused = true
+		rand_bgm_9.stream_paused = true
+		rand_bgm_10.stream_paused = true
+		
 		victory_sequence = false
 		
 		await get_tree().create_timer(0.5).timeout
@@ -4555,6 +4580,9 @@ func victory(vic_cond : String):
 		rand_bgm_5.stream_paused = false
 		rand_bgm_6.stream_paused = false
 		rand_bgm_7.stream_paused = false
+		rand_bgm_8.stream_paused = false
+		rand_bgm_9.stream_paused = false
+		rand_bgm_10.stream_paused = false
 		
 		victory_sequence = false
 		
@@ -6349,6 +6377,8 @@ var global_setting_data : global_settings
 @onready var screenshake_animation = $screenshakeAnimation
 
 var card_popup = true
+var modify_reset = false
+
 var bigger_tooltips = false:
 	set(value):
 		bigger_tooltips = value
@@ -6418,6 +6448,7 @@ func setup_settings():
 			"big_tooltip" : data.big_tooltip,
 			"queued_time_mult" : data.queued_time_mult,
 			"card_popup" : data.card_popup,
+			"modify_reset" : data.modify_reset,
 			"positive_candle_color_new" : data.positive_candle_color_new,
 			"negative_candle_color_new" : data.negative_candle_color_new,
 			
@@ -6481,7 +6512,12 @@ func setup_settings():
 		card_popup = true
 	else:
 		card_popup = false
-		
+	
+	if global_settings_data["modify_reset"] == true:
+		modify_reset = true
+	else:
+		modify_reset = false
+	
 	if global_settings_data["mouse_move"] == true:
 		mouse_move = true
 	else:
@@ -6568,8 +6604,10 @@ func setup_settings():
 	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"]))
 	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
 	
-
-	
+	if global_settings_data["master_vol"] == 0 or global_settings_data["bgm_vol"] == 0:
+		buffer_time = 1
+	else:
+		buffer_time = 0.02
 	
 	print(AudioServer.get_bus_volume_db(0))
 	
@@ -8185,6 +8223,8 @@ func global_save_onsave():
 
 var last_trigger = 0
 
+var buffer_time: float = 0.02
+
 func _process(delta):
 #	if trade_bgm.playing == true:
 #		var current_time = snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
@@ -8206,7 +8246,7 @@ func _process(delta):
 
 	if trade_bgm.playing == true:
 		var current_time = snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
 			print("0.533 synced")
 
 			trade_bg_msyncer.stop()
@@ -8226,7 +8266,7 @@ func _process(delta):
 
 	if bgm_in.playing == true:
 		var current_time = snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
 			print("0.533 synced")
 
 			trade_bg_msyncer.stop()
@@ -8237,7 +8277,7 @@ func _process(delta):
 
 	if rand_bgm_1.playing == true:
 		var current_time = snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8247,7 +8287,7 @@ func _process(delta):
 
 	if rand_bgm_2.playing == true:
 		var current_time = snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_2.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_2.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8257,7 +8297,7 @@ func _process(delta):
 
 	if rand_bgm_3.playing == true:
 		var current_time = snapped(rand_bgm_3.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8268,7 +8308,7 @@ func _process(delta):
 
 	if rand_bgm_4.playing == true:
 		var current_time = snapped(rand_bgm_4.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8278,7 +8318,7 @@ func _process(delta):
 
 	if rand_bgm_5.playing == true:
 		var current_time = snapped(rand_bgm_5.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8288,7 +8328,7 @@ func _process(delta):
 
 	if rand_bgm_6.playing == true:
 		var current_time = snapped(rand_bgm_6.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8299,13 +8339,44 @@ func _process(delta):
 
 	if rand_bgm_7.playing == true:
 		var current_time = snapped(rand_bgm_7.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < 0.02 and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
 
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_7.get_playback_position(), 0.1)
+	
+	if rand_bgm_8.playing == true:
+		var current_time = snapped(rand_bgm_8.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_8.get_playback_position(), 0.1):
+			print("0.533 synced")
+			trade_bg_msyncer.stop()
+			_on_trade_bg_msyncer_timeout()
+
+			#trade_bg_msyncer.start(0.267)
+			last_trigger = snapped(rand_bgm_8.get_playback_position(), 0.1)
+
+	if rand_bgm_9.playing == true:
+		var current_time = snapped(rand_bgm_9.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_9.get_playback_position(), 0.1):
+			print("0.533 synced")
+			trade_bg_msyncer.stop()
+			_on_trade_bg_msyncer_timeout()
+
+			#trade_bg_msyncer.start(0.267)
+			last_trigger = snapped(rand_bgm_9.get_playback_position(), 0.1)
+
+	if rand_bgm_10.playing == true:
+		var current_time = snapped(rand_bgm_10.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
+		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_10.get_playback_position(), 0.1):
+			print("0.533 synced")
+			trade_bg_msyncer.stop()
+			_on_trade_bg_msyncer_timeout()
+
+			#trade_bg_msyncer.start(0.267)
+			last_trigger = snapped(rand_bgm_10.get_playback_position(), 0.1)
+
 
 	if bgm_in.playing == true:
 		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
@@ -8930,8 +9001,12 @@ var game_just_started = true
 @onready var draw_line = $TradeScreen/ChartPanel/DrawLine
 
 var start_pool = true
+@onready var mainmenu_button = $VictoryScreen/VictoryFrame/MainmenuButton
+@onready var back_to_home_button = $TradeScreen/DownBar/BackToHomeButton
 
 func _on_start_day_button_pressed():
+	#mainmenu_button.disabled = true
+	back_to_home_button.disabled = true
 	hand_mode_norm = true
 	
 	trade_bgm.volume_db = 0
@@ -8943,6 +9018,10 @@ func _on_start_day_button_pressed():
 	rand_bgm_5.volume_db  = 0
 	rand_bgm_6.volume_db = 0
 	rand_bgm_7.volume_db = 0
+	rand_bgm_8.volume_db = 0
+	rand_bgm_9.volume_db = 0
+	rand_bgm_10.volume_db = 0
+	
 	
 	
 	if today_rework_day == 1 and tutorial_enabled == false and start_pool == true:
@@ -8984,6 +9063,8 @@ func _on_start_day_button_pressed():
 	#		today_hour = 9
 	#		today_minute = 25
 			
+			reset_all_flags()
+			
 			new_day_signal.emit()
 			
 			if today_rework_day%5 == 0:
@@ -9002,7 +9083,7 @@ func _on_start_day_button_pressed():
 				thursday_started.emit()
 				print("***thu")
 			
-			reset_all_flags()
+			
 			
 			for x in queued_skills.get_children():
 				if x is MySkillButton:
@@ -9129,8 +9210,15 @@ func _on_start_day_button_pressed():
 		day_start_grand_total = balance
 	
 	
+	back_to_home_button.disabled = false
+	#mainmenu_button.disabled = false
+	
 func _on_reroll_hand():
-
+	
+	for x in queued_skills.get_children():
+		if x is MySkillButton:
+			x.conditional_arrow.visible = false
+	
 	#play_button.button_pressed = true
 	trade_bgm.volume_db -= 5
 	bgm_in.volume_db -= 5
@@ -9141,6 +9229,10 @@ func _on_reroll_hand():
 	rand_bgm_5.volume_db -= 5
 	rand_bgm_6.volume_db -= 5
 	rand_bgm_7.volume_db -= 5
+	rand_bgm_8.volume_db -= 5
+	rand_bgm_9.volume_db -= 5
+	rand_bgm_10.volume_db -= 5
+	
 	#today_weekday_numb += 1
 	
 	#THIS MAY BE EXECUTED ON DAY START/END EVENTS
@@ -10140,13 +10232,16 @@ func remove_skill(target: MySkillButton, draw_new = true):
 	
 	remove_skill_done.emit()
 	
-	enable_all_skill()
+	
 	
 	if draw_new == true:
 		
 		skill_used_2()
 		event_pickers_setup()
-
+	
+	enable_all_skill()
+	
+	
 @onready var calendar_frame = $TradeScreen/ReworkCalendar/Control2/CalendarFrame
 @onready var weekly_passive = $TradeScreen/TodayStatus/WeeklyPassive
 	
@@ -12218,6 +12313,11 @@ func play_next_skill(not_skill = false):
 		#TRIGGER FIRST OR LATER BAR
 		
 		print("&&&&&& ", current_queue_skill)
+		for x in all_passive_buttons:
+			if x.myindex == 2058:
+				if current_queue_skill.has_triggered_for == 0 and x.stack == current_queue_skill.get_index():
+					current_queue_skill.remaining_repeat_count += x.perk_count * 2
+					
 		var c = Callable(ItemDic, "on_visible_trigger_" + str(current_queue_skill.myindex))
 		#THIS IS FOR BUTTON ANIMATION, STACK UPDATE, ETC.
 		c.call(self, current_queue_skill)
@@ -12882,13 +12982,21 @@ var short_transition_queued = false
 
 var pickers_enabled = 0
 var restructuring_enabled = 0
+var marked_slot_2058: int = 9999
 
 func event_pickers_setup():
 	
 	hide_combos_visualy()
 	show_combos_visually()
 	
-	
+	if all_passive_indexes.has(2058) and marked_slot_2058 != 9999:
+		for x in queued_skills.get_children():
+			if x is MySkillButton:
+				if x.get_index() == marked_slot_2058:
+					x.conditional_arrow.visible = true
+				else:
+					x.conditional_arrow.visible = false
+					
 	if pickers_enabled > 0:
 		var pickercount: float  = queued_skills.get_child_count()
 		pickercount = floori(pickercount/2)
@@ -13492,6 +13600,8 @@ func reset_all_flags():
 	card_modif_mult -= card_modif_temp
 	card_modif_temp = 0
 	
+	marked_slot_2058 = 9999
+	
 	all_cards_button.disabled = false
 	discard_cards_button.disabled = false
 	remaining_cards_button.disabled = false
@@ -13502,6 +13612,7 @@ func reset_all_flags():
 		var target = queued_skills.get_child(n)
 		if target is MySkillButton:
 			if target.is_locked == false or target.remove_queued == false:
+				target.conditional_arrow.visible = false
 				target.already_drawn = false
 				target.combo_effect.visible = false
 				target.big_bounce_effect.visible = false
@@ -13648,11 +13759,11 @@ var card_modif_mult : float = 1:
 			n += 1
 			
 		
-		if card_modif_mult > 1.0:
-			boost_display_setup()
+		#if card_modif_mult != 1.0:
+		boost_display_setup()
 			
-		else:
-			boost_display.visible = false
+		#else:
+		#	boost_display.visible = false
 		
 			
 
@@ -13813,17 +13924,29 @@ var hand_mode_merge = false:
 			mode_move_target_1 = null
 			
 
+
+@onready var move_confirmer = $TradeScreen/MySkills/MoveConfirmer
+@onready var move_mode_change_confirm = $TradeScreen/MySkills/MoveConfirmer/MoveModeChangeConfirm
+@onready var move_mode_text = $TradeScreen/MySkills/MoveConfirmer/MoveModeChangeConfirm/MoveModeText
+@onready var move_mode_anim = $TradeScreen/MySkills/MoveConfirmer/MoveModeAnim
+
+
+
 var mode_move_target_1 : MySkillButton:
 	set(value):
 		if value == null and mode_move_target_1 != null:
 			mode_move_target_1.skillmode_thumb.visible = false
-		
+			mode_move_target_1.skillmode_thumb_outline.visible = false
 		mode_move_target_1 = value
 @onready var merge_mode_highlight = $TradeScreen/MySkills/CardModes/merge_mode_button/MergeModeHighlight
 
 func _on_move_mode_button_pressed():
 	if hand_mode_move == false:
 		hand_mode_move = true
+		move_mode_anim.speed_scale = 1/Engine.time_scale
+		move_mode_text.text = tr("[center][color=aqua]SELECTED: MOVE[/color]
+[font_size=16](RIGHT CLICK TO CANCEL)")
+		#move_mode_anim.play("mode_change")
 	else:
 		hand_mode_norm = true
 		mode_move_target_1 = null
@@ -13832,6 +13955,11 @@ func _on_move_mode_button_pressed():
 func _on_merge_mode_button_pressed():
 	if hand_mode_merge == false:
 		hand_mode_merge = true
+		move_mode_anim.speed_scale = 1/Engine.time_scale
+		move_mode_text.text = tr("[center][color=green]SELECTED: UPGRADE[/color]
+[font_size=16](RIGHT CLICK TO CANCEL)")
+		move_mode_anim.play("mode_change")
+		
 	else:
 		hand_mode_merge = true
 		mode_move_target_1 = null
@@ -13841,6 +13969,11 @@ func _on_remove_mode_button_pressed():
 	if hand_mode_remove == false:
 		hand_mode_remove = true
 		mode_move_target_1 = null
+		move_mode_anim.speed_scale = 1/Engine.time_scale
+		move_mode_text.text = tr("[center][color=red]SELECTED: REMOVE[/color]
+[font_size=16](RIGHT CLICK TO CANCEL)")
+		#move_mode_anim.play("mode_change")
+		
 	else:
 		hand_mode_norm = true
 		mode_move_target_1 = null
@@ -14636,7 +14769,7 @@ var prev_bgm = null
 func play_next_bgm(target = null):
 	
 	
-	var bgm_list : Array = [rand_bgm_1,rand_bgm_2,rand_bgm_3,rand_bgm_4,rand_bgm_5,rand_bgm_6,rand_bgm_7]
+	var bgm_list : Array = [rand_bgm_1,rand_bgm_2,rand_bgm_3,rand_bgm_4,rand_bgm_5,rand_bgm_6,rand_bgm_7,rand_bgm_8,rand_bgm_9,rand_bgm_10]
 	
 	var new_bgm = bgm_list.pick_random()
 	
@@ -14682,6 +14815,17 @@ func _on_rand_bgm_6_finished():
 func _on_rand_bgm_7_finished():
 	play_next_bgm()
 
+
+func _on_rand_bgm_8_finished():
+	play_next_bgm()
+
+
+func _on_rand_bgm_9_finished():
+	play_next_bgm()
+
+
+func _on_rand_bgm_10_finished():
+	play_next_bgm()
 
 
 func _on_trade_bgm_finished():
@@ -14933,11 +15077,11 @@ func add_type_11():
 	type_pool.erase("11")
 	
 	ItemDic.norm_posi_pool += ["1138", "1139"]
-	ItemDic.rare_posi_pool += ["1140","1141",]
+	ItemDic.rare_posi_pool += ["2140","1141",]
 	ItemDic.legend_posi_pool += ["1142"]
 	
 	ItemDic.norm_nega_pool += ["2138","2139"]
-	ItemDic.rare_nega_pool += ["2140","2141"]
+	ItemDic.rare_nega_pool += ["1140","2141"]
 	ItemDic.legend_nega_pool += ["2142"]
 	
 
@@ -15167,7 +15311,12 @@ func _on_interest_tooltip_mouse_entered():
 	xx.mainscreen = self
 	interest_tooltip.add_child(xx)
 	var needs = tr("[b]MAX INTEREST: ") + str(max_token_interest) + "\n[/b]"
-	var needs2 = tr("[b]EXPECTED INTEREST: ") + str(floorf(tokens/5)) + "\n\n[/b]"
+	var expect : float = floorf(tokens/5)
+	
+	if expect > max_token_interest:
+		expect = max_token_interest
+		
+	var needs2 = tr("[b]EXPECTED INTEREST: ") + str(expect) + "\n\n[/b]"
 	var desc = tr("AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD.")
 	var pos = Vector2(interest_tooltip.global_position.x + (interest_tooltip.size.x/2), interest_tooltip.global_position.y)
 	xx.setup_tooltip_top_left(needs + needs2 + desc, pos)
@@ -15196,3 +15345,5 @@ func setup_char_6():
 	move_mode_button.position.x = -23
 	
 	merge_mode_button.visible = true
+
+

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b87its6nli624"]
 
-[ext_resource type="Theme" uid="uid://dmgimfq3b8562" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
+[ext_resource type="Theme" uid="uid://c7elnofg1lou8" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
 [ext_resource type="Script" path="res://top_manager.gd" id="2_s63ka"]
 [ext_resource type="Texture2D" uid="uid://cj0ahvm5vqmsv" path="res://Graphics/UI/FRAMES/hourglass.gif" id="3_dcewp"]
 [ext_resource type="Texture2D" uid="uid://cr5i7njytnrwg" path="res://Graphics/UI/FRAMES/loadingbar.gif" id="4_nubpd"]

@@ -458,7 +458,7 @@ func save_game():
 	
 	save_data.week_due_debt = main_screen.week_due_debt
 	save_data.week_debt_mult = main_screen.week_debt_mult
-	save_data.week_debt_mult = main_screen.early_week_debt_mult
+	save_data.early_week_debt_mult = main_screen.early_week_debt_mult
 		
 	#DECK
 	save_data.prev_played_cards = main_screen.prev_played_cards
@@ -577,6 +577,7 @@ func save_game():
 	save_data.asset_modifier = main_screen.asset_modifier
 	save_data.day_start_grand_total = main_screen.day_start_grand_total
 	save_data.tokens = main_screen.tokens
+	save_data.marked_slot_2058 = main_screen.marked_slot_2058
 	save_data.cards_selected_prevday = main_screen.cards_selected_prevday
 	save_data.base_token_reward = main_screen.base_token_reward
 	save_data.base_lev_stack = main_screen.base_lev_stack
@@ -988,6 +989,7 @@ func actual_save(data : SaveLoader):
 		"day_start_grand_total": data.day_start_grand_total,
 		"tokens": data.tokens,
 		"cards_selected_prevday": data.cards_selected_prevday,
+		"marked_slot_2058": data.marked_slot_2058,
 		"base_token_reward": data.base_token_reward,
 		"base_lev_stack": data.base_lev_stack,
 		"base_share_stack": data.base_share_stack,
@@ -1884,7 +1886,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		
 		if parsed_save.has("cards_selected_prevday"):
 			main_screen.cards_selected_prevday = parsed_save["cards_selected_prevday"]
-	
+		
+		if parsed_save.has("marked_slot_2058"):
+			main_screen.marked_slot_2058 = parsed_save["marked_slot_2058"]
+			
 		main_screen.base_token_reward = parsed_save["base_token_reward"]
 		main_screen.base_lev_stack = parsed_save["base_lev_stack"]
 		main_screen.base_share_stack = parsed_save["base_share_stack"]
@@ -1966,11 +1971,16 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			for x in main_screen.full_deck.keys():
 				if main_screen.full_deck[x]["index"] == 1157:
 					var rare_pool = [113,1105,1111,1117,1155,2127,1128,1129,1130,1137,1142,1147,1152] 
-					main_screen.full_deck[x]["index"] = rare_pool.pick_random()
+					var target = rare_pool.pick_random()
+					main_screen.full_deck[x]["index"] = target
+					
+					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
 					
 				elif main_screen.full_deck[x]["index"] == 2155:
 					var rare_pool = [213,1106,2112,2116,2120,2126,2128,2129,2130,2137,2142,2147,2152] 
-					main_screen.full_deck[x]["index"] = rare_pool.pick_random()
+					var target = rare_pool.pick_random()
+					main_screen.full_deck[x]["index"] = target
+					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
 					
 			
 		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.current_char) + ".png")

@@ -527,6 +527,7 @@ func update_cooldown():
 
 
 @onready var skillmode_thumb = $skillmodeThumb
+@onready var skillmode_thumb_outline = $skillmodeThumbOutline
 
 @onready var modify_cost_tooltip = $ModifyCostTooltip
 @onready var modify_type_text = $ModifyCostTooltip/ModifyTypeText
@@ -548,14 +549,16 @@ func _on_mouse_entered():
 				mainscreen.tuto_next.visible = true
 	
 	
-	if self.scale == Vector2(1,1) and mainscreen != null:
+	if mainscreen != null:
 		
 		if self.disabled == false and view_only == false and shop_mode == false and target_select_mode == false:
 			mainscreen.show_combos_visually()
 				
-		if disabled == false:# and (mainscreen.hand_mode_norm == true or view_only == true):
-			var tween = self.create_tween()
-			tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
+		if myindex != null:# and (mainscreen.hand_mode_norm == true or view_only == true):
+			
+			if self.scale == Vector2(1,1):
+				var tween = self.create_tween()
+				tween.tween_property(self, "scale", Vector2(1.1,1.1), 0.1).from(Vector2(1,1))
 			
 			self.z_index = 1
 			
@@ -572,57 +575,59 @@ func _on_mouse_entered():
 					setup_applied_perk_tooltip()
 				
 				
-				skill_tooltip.visible = true
-				tooltip_name.text = "[b]" + tr(str(ItemDic.norm_items[str(myindex)]["name"]))
-				
-				var direction : String = "↗"
-				
-				if ItemDic.norm_items[str(myindex)]["cost_dir"] == 1:
-					direction = "🠉"
-				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == -1:
-					direction = "🠋"
-				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 0:
-					direction = "🠊"
-				elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
-					direction = "🠊?"
-				
-				var modify : String = "(0%)"
-				
-				if ItemDic.norm_items[str(myindex)]["modify"] >= 0:
-					modify = "[color=green](+" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
-				else:
-					modify = "[color=red](" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
+				if disabled == false:
+						
+					skill_tooltip.visible = true
+					tooltip_name.text = "[b]" + tr(str(ItemDic.norm_items[str(myindex)]["name"]))
 					
-				if ItemDic.norm_items[str(myindex)]["cost"] > 1:
-					tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS x "  + str(modify)
-				else:
-					tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK x " + str(modify)
-				
-				
-				var c = Callable(ItemDic, "setup_desc_" + str(myindex))
-				
-				tooltip_desc.text = c.call(mainscreen, self)
-				tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
-				
-				if temp_level != 0:
-					tooltip_desc.text += "\n(MERGE BONUS: +" + str(temp_level) + " RETRIGGERS)"
+					var direction : String = "↗"
 					
-				tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
-				
-				var n = 0
-				type_desc_1.text = ""
-				for x in ItemDic.norm_items[str(myindex)]["brand"].size():
-					if n == 0:
-						type_desc_1.text += ItemDic.norm_items[str(myindex)]["brand"][n]
+					if ItemDic.norm_items[str(myindex)]["cost_dir"] == 1:
+						direction = "🠉"
+					elif ItemDic.norm_items[str(myindex)]["cost_dir"] == -1:
+						direction = "🠋"
+					elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 0:
+						direction = "🠊"
+					elif ItemDic.norm_items[str(myindex)]["cost_dir"] == 999:
+						direction = "🠊?"
+					
+					var modify : String = "(0%)"
+					
+					if ItemDic.norm_items[str(myindex)]["modify"] >= 0:
+						modify = "[color=green](+" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
 					else:
-						type_desc_1.text += ", " + ItemDic.norm_items[str(myindex)]["brand"][n]
+						modify = "[color=red](" + str(ItemDic.norm_items[str(myindex)]["modify"]) + "%)"
+						
+					if ItemDic.norm_items[str(myindex)]["cost"] > 1:
+						tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICKS x "  + str(modify)
+					else:
+						tooltip_cost.text = str(ItemDic.norm_items[str(myindex)]["cost"]) + " TICK x " + str(modify)
 					
-					n += 1
-				
+					
+					var c = Callable(ItemDic, "setup_desc_" + str(myindex))
+					
+					tooltip_desc.text = c.call(mainscreen, self)
+					tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
+					
+					if temp_level != 0:
+						tooltip_desc.text += "\n(MERGE BONUS: +" + str(temp_level) + " RETRIGGERS)"
+						
+					tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
+					
+					var n = 0
+					type_desc_1.text = ""
+					for x in ItemDic.norm_items[str(myindex)]["brand"].size():
+						if n == 0:
+							type_desc_1.text += ItemDic.norm_items[str(myindex)]["brand"][n]
+						else:
+							type_desc_1.text += ", " + ItemDic.norm_items[str(myindex)]["brand"][n]
+						
+						n += 1
+					
 	#			if tags.size() > 0:
 	#				tooltip_desc.text += "\n\n"
 				
-				var numb = 0
+					var numb = 0
 				
 #				tooltip_up.text = "[color=grey]UPGRADES: " + str(tags.size()) + "/" + str(maxtags) + "[/color]\n"
 #
@@ -657,14 +662,14 @@ func _on_mouse_entered():
 				#THIS IS FOR DISPLAYING INDIVIDUAL TAG TOOLTIPS!!
 				#TO BE ADDED
 				#var level = tags[str(myindex)]
-				
-				tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
-				tooltip_up.text = mainscreen.format_text(tooltip_up.text)
-				type_desc_1.text = mainscreen.format_text(type_desc_1.text)
-				
-				desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
-				upgrade_tooltip_frame.size.y = tooltip_up.get_content_height() + 18
-				
+					
+					tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
+					tooltip_up.text = mainscreen.format_text(tooltip_up.text)
+					type_desc_1.text = mainscreen.format_text(type_desc_1.text)
+					
+					desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 18
+					upgrade_tooltip_frame.size.y = tooltip_up.get_content_height() + 18
+					
 	#			if tags.size() == 0:
 	#				skill_tooltip.size.y = desc_tooltip_frame.size.y + 55
 	#				skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
@@ -681,26 +686,26 @@ func _on_mouse_entered():
 #				tooltip_up.visible = true
 #				tooltip_up_tag.visible = true
 #
-				skill_tooltip.size.y = desc_tooltip_frame.size.y + 104
-				
-#				if view_only == false:
-#					skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
-#				else:
-				skill_tooltip.global_position.x = self.global_position.x# + 90
-				skill_tooltip.global_position.y = self.global_position.y - (desc_tooltip_frame.size.y) - 32
-				skill_tooltip.global_position.y = self.global_position.y - skill_tooltip.size.y - (8 * skill_tooltip.scale.y)
-				
-				if view_only == true:
-					skill_tooltip.global_position.x = self.global_position.x + 90
-					skill_tooltip.global_position.y = self.global_position.y
-				
-				tag_desc_container.position = Vector2(308, -802)
-				tag_desc_container.position.y -= 198 - (skill_tooltip.size.y * skill_tooltip.scale.y)
-				
-#				if view_only == true:
-				tag_desc_container.alignment = 0
-				tag_desc_container.position = Vector2(308, 0)
-				
+					skill_tooltip.size.y = desc_tooltip_frame.size.y + 104
+					
+	#				if view_only == false:
+	#					skill_tooltip.global_position.y = self.global_position.y - (skill_tooltip.size.y + 20)
+	#				else:
+					skill_tooltip.global_position.x = self.global_position.x# + 90
+					skill_tooltip.global_position.y = self.global_position.y - (desc_tooltip_frame.size.y) - 32
+					skill_tooltip.global_position.y = self.global_position.y - skill_tooltip.size.y - (8 * skill_tooltip.scale.y)
+					
+					if view_only == true:
+						skill_tooltip.global_position.x = self.global_position.x + 90
+						skill_tooltip.global_position.y = self.global_position.y
+					
+					tag_desc_container.position = Vector2(308, -802)
+					tag_desc_container.position.y -= 198 - (skill_tooltip.size.y * skill_tooltip.scale.y)
+					
+	#				if view_only == true:
+					tag_desc_container.alignment = 0
+					tag_desc_container.position = Vector2(308, 0)
+					
 #				elif tag_desc_container.global_position.x > mainscreen.main_camera.global_position.x:
 #					tag_desc_container.position.x = -271
 #
@@ -719,6 +724,8 @@ func _on_mouse_entered():
 				
 				skillmode_thumb.texture = load("res://Graphics/UI/skills/move.png")
 				skillmode_thumb.visible = true
+				skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/moveframe.gif")
+				skillmode_thumb_outline.visible = true
 				
 				#modify_cost_tooltip.visible = true
 				modify_type_text.text = tr("MOVE")
@@ -735,6 +742,8 @@ func _on_mouse_entered():
 				
 				skillmode_thumb.texture = load("res://Graphics/UI/skills/merge.png")
 				skillmode_thumb.visible = true
+				skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/mergeframe.gif")
+				skillmode_thumb_outline.visible = true
 				
 				#modify_cost_tooltip.visible = true
 				modify_type_text.text = tr("MERGE")
@@ -754,7 +763,8 @@ func _on_mouse_entered():
 				
 				skillmode_thumb.texture = load("res://Graphics/UI/skills/trash2.png")
 				skillmode_thumb.visible = true
-				
+				skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/trash2frame.gif")
+				skillmode_thumb_outline.visible = true
 				
 				#modify_cost_tooltip.visible = true
 				modify_type_text.text = tr("REPLACE")
@@ -776,7 +786,7 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	if is_dragging == false and mainscreen != null:
-		
+		#self.modulate = Color.BLACK
 #		if view_only == false:
 #			mainscreen.hide_combos_visualy()
 		
@@ -806,6 +816,7 @@ func _on_mouse_exited():
 			pass
 		else:
 			skillmode_thumb.visible = false
+			skillmode_thumb_outline.visible = false
 		
 var mouse_inside = false
 
@@ -820,7 +831,7 @@ func _on_pressed():
 			pass
 		
 		
-		elif mainscreen.hand_mode_move == true:
+		elif mainscreen.hand_mode_move == true and skillmode_thumb.visible == true:
 			if mainscreen.mode_move_target_1 == null:
 				mainscreen.mode_move_target_1 = self
 				blip.play()
@@ -837,6 +848,7 @@ func _on_pressed():
 				
 				
 				skillmode_thumb.visible = false
+				skillmode_thumb_outline.visible = false
 				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
 				mainscreen.mode_move_target_1 = null
 				
@@ -844,7 +856,12 @@ func _on_pressed():
 				
 				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 				blip.play()
-				
+				if mainscreen.modify_reset == true:
+					mainscreen.hand_mode_norm = true
+#				else:
+#					mainscreen.disable_all_skill()
+#					mainscreen.queue_reenable = true
+					
 				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
 					mainscreen.tutorial.unhighlight_nodes()
 					await get_tree().create_timer(1).timeout
@@ -864,19 +881,20 @@ func _on_pressed():
 				mainscreen.token_text.shake_hori()
 				mainscreen.newday_animation.play("ScreenShake_weak")
 		
-		elif mainscreen.hand_mode_merge == true:
+		elif mainscreen.hand_mode_merge == true and skillmode_thumb.visible == true:
 			var cost = 0
 			if mainscreen.base_hand_modify_cost > 0:
 				cost = mainscreen.hand_modify_cost * 10
 				
-			if mainscreen.tokens >= cost:
+			if mainscreen.tokens >= mainscreen.hand_modify_cost * 10:
 				
-				mainscreen.tokens -= cost
+				mainscreen.tokens -= mainscreen.hand_modify_cost * 10
 				
 				#mainscreen.discarded_card.emit()
 				
 				grey_block.visible = true
 				skillmode_thumb.visible = false
+				skillmode_thumb_outline.visible = false
 				
 				level += 1
 				remaining_repeat_count += 1
@@ -898,6 +916,12 @@ func _on_pressed():
 				
 				blip.play()
 				
+				if mainscreen.modify_reset == true:
+					mainscreen.hand_mode_norm = true
+#				else:
+#					mainscreen.disable_all_skill()
+#					mainscreen.queue_reenable = true
+					
 #				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
 #					mainscreen.tutorial.unhighlight_nodes()
 #					await get_tree().create_timer(1).timeout
@@ -957,20 +981,24 @@ func _on_pressed():
 				
 				
 				
-		elif mainscreen.hand_mode_remove == true:
+		elif mainscreen.hand_mode_remove == true and skillmode_thumb.visible == true:
 			if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
 				mainscreen.tokens -= mainscreen.hand_modify_cost
 				mainscreen.discarded_card.emit()
 				
 				grey_block.visible = true
 				skillmode_thumb.visible = false
+				skillmode_thumb_outline.visible = false
+				
 				mainscreen.remove_skill(self)
 				
 				
 				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 				
 				blip.play()
-				
+				if mainscreen.modify_reset == true:
+					mainscreen.hand_mode_norm = true
+
 #				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
 #					mainscreen.tutorial.unhighlight_nodes()
 #					await get_tree().create_timer(1).timeout
@@ -1662,7 +1690,23 @@ func setup_applied_perk_tooltip():
 			new.visible = true
 			
 	
-	
+	#oil shock
+	if mainscreen.all_passive_indexes.has(10022):
+		
+		if mycolor == "RED":
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["10022"]["thumbnail"]
+			new.visible = true
+			
+	#archer
+	if mainscreen.all_passive_indexes.has(2058):
+		
+		if conditional_arrow.visible == true:
+			var new = applied_passive_0.duplicate()
+			applied_passive_h_box_container.add_child(new)
+			new.texture = PassiveDic.norm_items["2058"]["thumbnail"]
+			new.visible = true
 	
 	
 	#HOSTILE
@@ -1782,14 +1826,14 @@ func setup_applied_perk_tooltip():
 			new.texture = PassiveDic.norm_items["2036"]["thumbnail"]
 			new.visible = true
 	
-	#control freak
-	if mainscreen.all_passive_indexes.has(2039):
-		
-		if id.has(13):
-			var new = applied_passive_0.duplicate()
-			applied_passive_h_box_container.add_child(new)
-			new.texture = PassiveDic.norm_items["2039"]["thumbnail"]
-			new.visible = true
+#	#control freak
+#	if mainscreen.all_passive_indexes.has(2039):
+#
+#		if id.has(13):
+#			var new = applied_passive_0.duplicate()
+#			applied_passive_h_box_container.add_child(new)
+#			new.texture = PassiveDic.norm_items["2039"]["thumbnail"]
+#			new.visible = true
 			
 	
 	#poach
@@ -1833,3 +1877,4 @@ func clear_applied_perk_tooltip():
 	for x in applied_passive_h_box_container.get_children():
 		x.queue_free()
 		
+@onready var conditional_arrow = $ConditionalArrow

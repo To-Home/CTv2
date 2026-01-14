@@ -33,6 +33,7 @@ class_name global_settings
 @export var queued_time_mult : float = 1
 
 @export var card_popup : bool = true
+@export var modify_reset : bool = false
 
 @export var advanced_chart_options: bool = false
 @export var day_separator: bool = true

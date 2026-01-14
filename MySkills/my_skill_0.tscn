@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=54 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
-[ext_resource type="Theme" uid="uid://dmgimfq3b8562" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://c7elnofg1lou8" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Texture2D" uid="uid://kmhxhxcmo2pl" path="res://Graphics/UI/skills/trash2frame.gif" id="6_sxwjk"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
@@ -21,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="15_ek6lf"]
 [ext_resource type="Texture2D" uid="uid://cqf5pmhm3iyka" path="res://Graphics/UI/skills/skill_condition_met.gif" id="18_a4c3t"]
 [ext_resource type="Texture2D" uid="uid://vtylpc1jflw0" path="res://Graphics/UI/skills/combo_effect.png" id="19_2uuxf"]
-[ext_resource type="Texture2D" uid="uid://bqqd6k6trce8t" path="res://Graphics/UI/remakeskillicons/upgraded.gif" id="20_w1ytm"]
+[ext_resource type="Texture2D" uid="uid://ckamax253xaw7" path="res://Graphics/UI/remakeskillicons/mark_arrow.png" id="19_pgvy1"]
 [ext_resource type="Texture2D" uid="uid://b3rxhwmf35wej" path="res://Graphics/UI/skills/big_gain.png" id="21_1xiud"]
 [ext_resource type="Texture2D" uid="uid://uegi2aajcoto" path="res://Graphics/UI/remakeperkicons/rapidfire.png" id="21_e2xni"]
 [ext_resource type="AudioStream" uid="uid://des63y12p7b66" path="res://SFX/Trig_Huge (1).wav" id="22_nvspb"]
@@ -804,6 +805,44 @@ scale_min = 40.0
 scale_max = 40.0
 color_ramp = SubResource("GradientTexture1D_e1keq")
 
+[sub_resource type="Animation" id="Animation_bckyf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.00001, -23)]
+}
+
+[sub_resource type="Animation" id="Animation_injab"]
+resource_name = "arrow_passive"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2.00001, -13), Vector2(2.00001, -3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_35iey"]
+_data = {
+"RESET": SubResource("Animation_bckyf"),
+"arrow_passive": SubResource("Animation_injab")
+}
+
 [sub_resource type="Animation" id="Animation_54206"]
 resource_name = "ComboAnim"
 length = 0.3
@@ -908,6 +947,16 @@ offset_right = 74.0
 offset_bottom = 74.0
 mouse_filter = 2
 texture = ExtResource("4_3v77a")
+
+[node name="skillmodeThumbOutline" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 82.0
+offset_bottom = 82.0
+mouse_filter = 2
+texture = ExtResource("6_sxwjk")
 
 [node name="TagIcon0" type="TextureRect" parent="."]
 visible = false
@@ -1574,13 +1623,22 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[center][color=green]+5%"
 
-[node name="ConditionalViewer2" type="TextureRect" parent="."]
+[node name="ConditionalArrow" type="TextureRect" parent="."]
 visible = false
-modulate = Color(1, 1, 1, 0.27451)
 layout_mode = 0
-offset_right = 80.0
-offset_bottom = 80.0
-texture = ExtResource("20_w1ytm")
+offset_left = 2.00001
+offset_top = -23.0
+offset_right = 58.0
+offset_bottom = -5.0
+scale = Vector2(1.4, 1.4)
+mouse_filter = 2
+texture = ExtResource("19_pgvy1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ConditionalArrow"]
+autoplay = "arrow_passive"
+libraries = {
+"": SubResource("AnimationLibrary_35iey")
+}
 
 [node name="AppliedPassives" type="Control" parent="."]
 visible = false

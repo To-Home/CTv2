@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://bn5yjtl16ovqb"
+path="res://.godot/imported/mergeframe.gif-2a31fa3961c423484738db398c2ec4eb.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/mergeframe.gif"
+dest_files=["res://.godot/imported/mergeframe.gif-2a31fa3961c423484738db398c2ec4eb.tres"]
+
+[params]
+

@@ -392,6 +392,7 @@ class_name SaveLoader
 
 
 #ETC
+@export var marked_slot_2058 : int
 @export var cards_selected_prevday : int
 @export var bonus: int
 @export var lev_stack : float

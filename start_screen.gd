@@ -275,6 +275,7 @@ INSIDER TRADING
 			"big_tooltip" : data.big_tooltip,
 			"queued_time_mult" : data.queued_time_mult,
 			"card_popup" : data.card_popup,
+			"modify_reset": data.modify_reset,
 			"positive_candle_color_new" : data.positive_candle_color_new,
 			"negative_candle_color_new" : data.negative_candle_color_new,
 			
@@ -349,6 +350,11 @@ INSIDER TRADING
 
 		if global_settings_data.has("card_popup") == false:
 			global_settings_data["card_popup"] = preset_data.card_popup
+		
+		if global_settings_data.has("modify_reset") == false:
+			global_settings_data["modify_reset"] = preset_data.modify_reset
+		
+		
 		
 		if global_settings_data.has("desaturate") == false:
 			global_settings_data["desaturate"] = preset_data.desaturate
@@ -2095,6 +2101,11 @@ func setup_settings():
 		bigger_tooltips = false
 	
 	if global_settings_data["card_popup"] == true:
+		pass
+		
+		
+		
+	if global_settings_data["modify_reset"] == true:
 		pass
 		
 	if global_settings_data["mouse_move"] == true:

@@ -40,6 +40,7 @@ func save_settings_as_json(data):
 		"big_tooltip" : data.big_tooltip,
 		"queued_time_mult" : data.queued_time_mult,
 		"card_popup" : data.card_popup,
+		"modify_reset": data.modify_reset,
 		"positive_candle_color_new" : data.positive_candle_color_new,
 		"negative_candle_color_new" : data.negative_candle_color_new,
 		
@@ -162,7 +163,12 @@ func update_settings_load():
 	
 	if global_settings_data["card_popup"] == true:
 		card_popup_button.button_pressed = true
-		
+	
+	if global_settings_data["modify_reset"] == true:
+		modifyreset_button.button_pressed = true
+	
+	
+	
 	if global_settings_data["advanced_chart_options"] == true:
 		chart_option_button.button_pressed = true
 	
@@ -293,6 +299,13 @@ func update_settings_save():
 	else:
 		global_settings_data["card_popup"] = false
 	
+	if modifyreset_button.button_pressed == true:
+		global_settings_data["modify_reset"] = true
+	else:
+		global_settings_data["modify_reset"] = false
+	
+	
+	
 	if chart_option_button.button_pressed == true:
 		global_settings_data["advanced_chart_options"] = true
 	else:
@@ -389,6 +402,9 @@ func _on_card_speed_button_pressed():
 	update_settings_save()
 
 
+func _on_modifyreset_button_pressed():
+	update_settings_save()
+	
 func _on_glow_button_pressed():
 	update_settings_save()
 
@@ -708,4 +724,15 @@ func _on_flash_button_mouse_entered():
 
 
 func _on_flash_button_mouse_exited():
+	tooltip.visible = false
+
+
+
+@onready var modifyreset_button = $Gameplay/VBoxContainer/MoveMode/modifyreset_button
+
+func _on_modifyreset_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, CARD MOVE/DISCARD MODE WILL RESET AFTER MAKING EACH MOVE INSTEAD OF STAYING IN THE SAME MODE."), modifyreset_button.global_position)
+
+
+func _on_modifyreset_button_mouse_exited():
 	tooltip.visible = false

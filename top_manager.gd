@@ -5,13 +5,14 @@ class_name the_top
 
 @onready var color_rect = $ColorRect
 
-var appid = "3166810"
+#var appid = "3166810" #FULL
+var appid = "3271420" #DEMO
 
 func _init():
 	if OS.has_feature("DEMO") == true:
 		appid = "3271420"
 	
-	if OS.has_feature("PLAYTEST") == true:
+	elif OS.has_feature("PLAYTEST") == true:
 		appid = "4096040"
 	
 	OS.set_environment("SteamAppID", appid)

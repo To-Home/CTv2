@@ -1,6 +1,6 @@
 [gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://dmgimfq3b8562" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://c7elnofg1lou8" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -96,6 +96,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -110,7 +112,7 @@ mouse_filter = 1
 [node name="TextureRect" type="TextureRect" parent="Frame"]
 layout_mode = 0
 offset_right = 824.0
-offset_bottom = 306.0
+offset_bottom = 338.0
 theme = ExtResource("1_mnliy")
 texture = ExtResource("2_h882l")
 
@@ -158,9 +160,9 @@ text = "[SOUND]"
 [node name="MasterSound" type="Control" parent="Sound"]
 layout_mode = 3
 anchors_preset = 0
-offset_top = 26.0
+offset_top = 31.0
 offset_right = 40.0
-offset_bottom = 66.0
+offset_bottom = 71.0
 mouse_filter = 2
 
 [node name="MasterVolumeBar" type="TextureProgressBar" parent="Sound/MasterSound"]
@@ -202,9 +204,9 @@ text = "[right]10%"
 
 [node name="SFX" type="Control" parent="Sound"]
 anchors_preset = 0
-offset_top = 76.0
+offset_top = 88.0
 offset_right = 40.0
-offset_bottom = 116.0
+offset_bottom = 128.0
 mouse_filter = 2
 
 [node name="SfxVolumeBar" type="TextureProgressBar" parent="Sound/SFX"]
@@ -247,9 +249,9 @@ text = "[right]10%"
 [node name="MUSIC" type="Control" parent="Sound"]
 anchors_preset = 0
 offset_left = -34.0
-offset_top = 23.0
+offset_top = 46.0
 offset_right = 6.0
-offset_bottom = 63.0
+offset_bottom = 86.0
 mouse_filter = 2
 
 [node name="MusicVolumeButton" type="TextureProgressBar" parent="Sound/MUSIC"]
@@ -348,7 +350,7 @@ offset_left = 296.0
 offset_top = -42.0
 offset_right = 336.0
 offset_bottom = 134.0
-theme_override_constants/separation = -2
+theme_override_constants/separation = 4
 
 [node name="DisplayMode" type="Control" parent="Display/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
@@ -596,6 +598,40 @@ text = "SLOWER CARD TRIGGER"
 script = ExtResource("10_xnsd4")
 
 [node name="card_speed_button" type="Button" parent="Gameplay/VBoxContainer/DisplayMode"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 141.0
+offset_right = 249.0
+offset_bottom = 157.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_xw01l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
+toggle_mode = true
+
+[node name="MoveMode" type="Control" parent="Gameplay/VBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/MoveMode"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 143.0
+offset_right = 228.0
+offset_bottom = 166.0
+mouse_filter = 2
+theme = ExtResource("1_mnliy")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "MODIFY MODE RESETS"
+script = ExtResource("10_xnsd4")
+
+[node name="modifyreset_button" type="Button" parent="Gameplay/VBoxContainer/MoveMode"]
 modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
@@ -1016,6 +1052,10 @@ texture = ExtResource("11_ee15n")
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_mouse_exited"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_pressed"]
+[connection signal="mouse_entered" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_mouse_entered"]
+[connection signal="mouse_exited" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_mouse_exited"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_card_speed_button_pressed"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_pressed"]
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_exited"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_pressed"]
