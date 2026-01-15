@@ -44,9 +44,9 @@ var nega_bar_col : String = Color.FIREBRICK.to_html()
 
 
 var enable_flash = true
-
+var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 func _ready():
-	
+	Input.set_custom_mouse_cursor(temp_cursor)
 	if OS.has_feature("BRICK") == true:
 		crash_error.visible = true
 		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
@@ -4114,3 +4114,13 @@ func _on_unlock_all_button_pressed():
 	
 	
 	
+
+
+func _on_steam_link_pressed():
+	var isrunning = Steam.isSteamRunning()
+	var id = OS.get_environment("SteamAppID")
+	print("gggggg", id)
+	if isrunning == false:
+		OS.shell_open("https://store.steampowered.com/app/" + str(id) + "/Insider_Trading_Demo/")
+	else:	
+		Steam.activateGameOverlayToStore(int(id))

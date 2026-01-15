@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://c7elnofg1lou8" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://dgf7gukpu5kxk" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -14184,7 +14184,6 @@ offset_left = 99.0
 offset_top = 355.0
 offset_right = 139.0
 offset_bottom = 395.0
-uri = "https://store.steampowered.com/app/3271420/Insider_Trading_Demo/"
 
 [node name="DiscordIcon" type="TextureRect" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
@@ -14362,7 +14361,6 @@ offset_left = 99.0
 offset_top = 355.0
 offset_right = 139.0
 offset_bottom = 395.0
-uri = "https://store.steampowered.com/app/3271420/Insider_Trading_Demo/"
 
 [node name="DiscordIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
@@ -15628,6 +15626,7 @@ color = Color(0, 0, 0, 0.105882)
 [connection signal="pressed" from="giveupScreen/giveupCoverer" to="." method="_on_giveup_coverer_pressed"]
 [connection signal="pressed" from="giveupScreen/giveupConfirm" to="." method="_on_giveup_confirm_pressed"]
 [connection signal="pressed" from="giveupScreen/giveupBack" to="." method="_on_giveup_back_pressed"]
+[connection signal="pressed" from="GameOverScreen/GameOverFrame/SteamLink" to="." method="_on_steam_link_pressed"]
 [connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/ReplayButton" to="hoverScript" method="_on_replay_button_mouse_entered"]
 [connection signal="pressed" from="GameOverScreen/GameOverFrame/ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
@@ -15638,6 +15637,7 @@ color = Color(0, 0, 0, 0.105882)
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
+[connection signal="pressed" from="VictoryScreen/VictoryFrame/SteamLink" to="." method="_on_steam_link_pressed"]
 [connection signal="pressed" from="VictoryScreen/TutoBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
 [connection signal="pressed" from="GameDataCopy/GameDataUI/CopyRunDataButton" to="." method="_on_copy_run_data_button_pressed"]
 [connection signal="pressed" from="GameDataCopy/GameDataUI/OpenPlaytestLink" to="." method="_on_open_playtest_link_pressed"]

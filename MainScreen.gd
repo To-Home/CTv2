@@ -96,9 +96,9 @@ func _ready():
 	vic_text.visible_ratio = 0
 	
 	set_achievement("ACH_STARTGAME")
-	ach_unlocked(2)
 	
-	Steam.uploadLeaderboardScore(fin_score)
+	
+	#Steam.uploadLeaderboardScore(fin_score)
 	Input.set_custom_mouse_cursor(temp_cursor)
 #	if myseed != null:
 #		seedtouse = hash(myseed)	
@@ -497,7 +497,7 @@ var archive_id : int
 
 func _on_tree_exiting():
 	
-	ach_unlocked(2)
+	
 	
 	print("??? ON TREE EXITING MAINSCREEN")
 #	color_rect.visible = true
@@ -1123,7 +1123,12 @@ YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE")
 		else:
 			price_warning.visible = false
 			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
-
+	
+	
+		if current_price < 10:
+			ach_unlocked(2)
+			set_achievement("ACH_ULC_HAND")
+			
 func _on_price_warning_mouse_entered():
 	price_warning_tooltip.visible = true
 
@@ -1233,6 +1238,7 @@ func count_balance(target_numb : float):
 		
 		if balance == NAN:
 			balance = INF
+			
 		
 		balance_text.text = "CASH: $" + str(format_number_big(snapped(balance, 0.01)))
 		balance_desc.text = str(format_number_big(snapped(balance, 0.01)))
@@ -1252,7 +1258,9 @@ func count_balance(target_numb : float):
 		
 		
 		print("balance is ", balance)
-			
+		
+		if balance == INF:
+			set_achievement("ACH_INF")
 		
 #var shares = 0
 #var equity = 0
@@ -2514,6 +2522,7 @@ var victory_day = 40:
 var today_rework_week = 1:
 	set(value):
 		today_rework_week = value
+		
 		
 		if today_rework_week >= 4 and OS.has_feature("DEMO") == true:
 			ach_unlocked(2)
@@ -4214,7 +4223,7 @@ func victory(vic_cond : String):
 		x.interact_button.visible = false
 		
 	set_achievement("ACH_DEMOEND")
-	Steam.uploadLeaderboardScore(fin_score)
+	#Steam.uploadLeaderboardScore(fin_score)
 	
 	
 	vic_text.text = tr("THANK YOU FOR PLAYING!")
@@ -4222,24 +4231,76 @@ func victory(vic_cond : String):
 	vic_text.text += tr("\nGAME WILL LAST CONTINUE FOR LONGER WEEKS ON THE FULL VERSION.")
 	
 	if OS.has_feature("DEMO") == false:
-		ach_unlocked(1001)
-		ach_unlocked(3)
-		ach_unlocked(4)
-		ach_unlocked(5)
-	
-		if SaveNum.difficulty == 1:
-			ach_unlocked(1002)
 		
+		if full_deck.size() >= 100:
+			ach_unlocked(3)
+			set_achievement("ACH_ULC_APE")
+		
+		if max_pill >= 15:
+			ach_unlocked(5)
+			set_achievement("ACH_ULC_PHARM")
+		
+		if balance >= 1_000_000:
+			ach_unlocked(6)
+			set_achievement("ACH_ULC_KNIFE")
+			
+		
+		if portrait_id == 1:
+			set_achievement("ACH_INSIDER")
+		elif portrait_id == 2:
+			set_achievement("ACH_HAND")
+		elif portrait_id == 3:
+			set_achievement("ACH_APE")
+		elif portrait_id == 4:
+			set_achievement("ACH_SWAN")
+		elif portrait_id == 5:
+			set_achievement("ACH_PHARM")
+		elif portrait_id == 6:
+			set_achievement("ACH_KNIFE")
+		elif portrait_id == 7:
+			set_achievement("ACH_COMPUTER")
+			
+		
+		if SaveNum.difficulty == 0:
+			ach_unlocked(1001)
+			set_achievement("ACH_INTERN")
+			
+		elif SaveNum.difficulty == 1:
+			ach_unlocked(1002)
+			set_achievement("ACH_JUNIOR")
+			
 		elif SaveNum.difficulty == 2:
 			ach_unlocked(1003)
-		
+			set_achievement("ACH_SENIOR")
+			
 		elif SaveNum.difficulty == 3:
 			ach_unlocked(1004)
-		
+			set_achievement("ACH_DIRECTOR")
+			
 		elif SaveNum.difficulty == 4:
 			ach_unlocked(1005)
-		
-		
+			set_achievement("ACH_CHAIRMAN")
+			
+		elif SaveNum.difficulty == 5:
+			
+			ach_unlocked(7)
+			set_achievement("ACH_ULC_COMPUTER")
+			
+			if portrait_id == 1:
+				set_achievement("ACH_INSIDERX")
+			elif portrait_id == 2:
+				set_achievement("ACH_HANDX")
+			elif portrait_id == 3:
+				set_achievement("ACH_APEX")
+			elif portrait_id == 4:
+				set_achievement("ACH_SWANX")
+			elif portrait_id == 5:
+				set_achievement("ACH_PHARMX")
+			elif portrait_id == 6:
+				set_achievement("ACH_KNIFEX")
+			elif portrait_id == 7:
+				set_achievement("ACH_COMPUTERX")
+			
 #
 #	if full_deck.keys().size() >= 30:
 #
@@ -4610,7 +4671,6 @@ var on_replay = false
 
 func _on_replay_button_pressed():
 	
-	ach_unlocked(2)
 	
 	ap.stop()
 	ap.play("RESET")
@@ -4659,8 +4719,7 @@ func _on_replay_button_pressed():
 	#get_tree().change_scene_to_file("res://scene_reloader.tscn")
 
 func _on_mainmenu_button_pressed():
-	ach_unlocked(2)
-	
+	Input.set_custom_mouse_cursor(temp_cursor)
 	can_save = false
 	AudioServer.playback_speed_scale = 1
 	#DirAccess.remove_absolute("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres")
@@ -13861,6 +13920,8 @@ var hand_mode_norm = false:
 			merge_mode_highlight.visible = false
 			
 			mode_move_target_1 = null
+			mode_discard_target = null
+			mode_merge_target = null
 			Input.set_custom_mouse_cursor(temp_cursor)
 			
 			move_mode_highlight.visible = false
@@ -13890,6 +13951,8 @@ var hand_mode_move = false:
 			discard_mode_highlight.visible = false
 		else:
 			mode_move_target_1 = null
+			mode_discard_target = null
+			mode_merge_target = null
 			
 		
 var hand_mode_remove = false:
@@ -13922,7 +13985,8 @@ var hand_mode_merge = false:
 			move_mode_highlight.visible = false
 		else:
 			mode_move_target_1 = null
-			
+			mode_discard_target = null
+			mode_merge_target = null
 
 
 @onready var move_confirmer = $TradeScreen/MySkills/MoveConfirmer
@@ -13938,11 +14002,32 @@ var mode_move_target_1 : MySkillButton:
 			mode_move_target_1.skillmode_thumb.visible = false
 			mode_move_target_1.skillmode_thumb_outline.visible = false
 		mode_move_target_1 = value
+		
+var mode_discard_target : MySkillButton:
+	set(value):
+		if value == null and mode_discard_target != null:
+			mode_discard_target.skillmode_thumb.visible = false
+			mode_discard_target.skillmode_thumb_outline.visible = false
+		mode_discard_target = value
+
+var mode_merge_target : MySkillButton:
+	set(value):
+		if value == null and mode_merge_target != null:
+			mode_merge_target.skillmode_thumb.visible = false
+			mode_merge_target.skillmode_thumb_outline.visible = false
+		mode_merge_target = value
+
+		
+
+
+
 @onready var merge_mode_highlight = $TradeScreen/MySkills/CardModes/merge_mode_button/MergeModeHighlight
 
 func _on_move_mode_button_pressed():
 	if hand_mode_move == false:
 		hand_mode_move = true
+		mode_discard_target = null
+		mode_merge_target = null
 		move_mode_anim.speed_scale = 1/Engine.time_scale
 		move_mode_text.text = tr("[center][color=aqua]SELECTED: MOVE[/color]
 [font_size=16](RIGHT CLICK TO CANCEL)")
@@ -13950,11 +14035,15 @@ func _on_move_mode_button_pressed():
 	else:
 		hand_mode_norm = true
 		mode_move_target_1 = null
+		mode_discard_target = null
+		mode_merge_target = null
 
 
 func _on_merge_mode_button_pressed():
 	if hand_mode_merge == false:
 		hand_mode_merge = true
+		mode_move_target_1 = null
+		mode_discard_target = null
 		move_mode_anim.speed_scale = 1/Engine.time_scale
 		move_mode_text.text = tr("[center][color=green]SELECTED: UPGRADE[/color]
 [font_size=16](RIGHT CLICK TO CANCEL)")
@@ -13963,12 +14052,16 @@ func _on_merge_mode_button_pressed():
 	else:
 		hand_mode_merge = true
 		mode_move_target_1 = null
+		mode_discard_target = null
+		mode_merge_target = null
 
 
 func _on_remove_mode_button_pressed():
 	if hand_mode_remove == false:
 		hand_mode_remove = true
 		mode_move_target_1 = null
+		mode_merge_target = null
+		
 		move_mode_anim.speed_scale = 1/Engine.time_scale
 		move_mode_text.text = tr("[center][color=red]SELECTED: REMOVE[/color]
 [font_size=16](RIGHT CLICK TO CANCEL)")
@@ -13977,6 +14070,8 @@ func _on_remove_mode_button_pressed():
 	else:
 		hand_mode_norm = true
 		mode_move_target_1 = null
+		mode_discard_target = null
+		mode_merge_target = null
 
 
 
@@ -14863,6 +14958,8 @@ func ach_unlocked(target: int):
 		elif target == 1003:
 			vic_text.text += tr(str("\n-DIFFICULTY: DIRECTOR"))
 		elif target == 1004:
+			vic_text.text += tr(str("\n-DIFFICULTY: CHAIRMAN"))
+		elif target == 1005:
 			vic_text.text += tr(str("\n-DIFFICULTY: OLIGARCH"))
 			
 		elif target == 2:
@@ -14877,6 +14974,13 @@ func ach_unlocked(target: int):
 		elif target == 5:
 			vic_text.text += tr(str("\n-NEW CHARACTER: BIG PHARMA"))
 		
+		elif target == 6:
+			vic_text.text += tr(str("\n-NEW CHARACTER: FALLING KNIFE"))
+			
+		elif target == 7:
+			vic_text.text += tr(str("\n-NEW CHARACTER: COMPUTER"))
+			
+			
 	var jsonstring = JSON.stringify(parsed_save)
 
 
@@ -15346,4 +15450,15 @@ func setup_char_6():
 	
 	merge_mode_button.visible = true
 
+
+
+
+func _on_steam_link_pressed():
+	var isrunning = Steam.isSteamRunning()
+	var id = OS.get_environment("SteamAppID")
+	print("gggggg", id)
+	if isrunning == false:
+		OS.shell_open("https://store.steampowered.com/app/" + str(id) + "/Insider_Trading_Demo/")
+	else:	
+		Steam.activateGameOverlayToStore(int(id))
 

@@ -812,7 +812,7 @@ func _on_mouse_exited():
 		
 		mouse_inside = false
 		
-		if self == mainscreen.mode_move_target_1:
+		if self == mainscreen.mode_move_target_1 or self == mainscreen.mode_discard_target or self == mainscreen.mode_merge_target:
 			pass
 		else:
 			skillmode_thumb.visible = false
@@ -882,138 +882,107 @@ func _on_pressed():
 				mainscreen.newday_animation.play("ScreenShake_weak")
 		
 		elif mainscreen.hand_mode_merge == true and skillmode_thumb.visible == true:
-			var cost = 0
-			if mainscreen.base_hand_modify_cost > 0:
-				cost = mainscreen.hand_modify_cost * 10
-				
-			if mainscreen.tokens >= mainscreen.hand_modify_cost * 10:
-				
-				mainscreen.tokens -= mainscreen.hand_modify_cost * 10
-				
-				#mainscreen.discarded_card.emit()
-				
-				grey_block.visible = true
-				skillmode_thumb.visible = false
-				skillmode_thumb_outline.visible = false
-				
-				level += 1
-				remaining_repeat_count += 1
-				mainscreen.full_deck.erase(str(mydictkey))
-				
-				mainscreen.full_deck[str(mydictkey)] = {
-					"index": myindex,
-					"stack": stack,
-					"tags": {},
-					"level": level
-				}
-				
-				setup_button()
-				
-				#mainscreen.remove_skill(self)
-				
-				
-				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
-				
-				blip.play()
-				
-				if mainscreen.modify_reset == true:
-					mainscreen.hand_mode_norm = true
-#				else:
-#					mainscreen.disable_all_skill()
-#					mainscreen.queue_reenable = true
+			if mainscreen.mode_merge_target != null and mainscreen.mode_merge_target != self:
+				mainscreen.mode_merget_target = null
+			
+			if mainscreen.mode_merge_target == self:
+				mainscreen.mode_merge_target = null
+				if mainscreen.tokens >= mainscreen.hand_modify_cost * 10:
 					
-#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
-#					mainscreen.tutorial.unhighlight_nodes()
-#					await get_tree().create_timer(1).timeout
-#					mainscreen.tuto_current_step += 1
+					mainscreen.tokens -= mainscreen.hand_modify_cost * 10
+					
+					#mainscreen.discarded_card.emit()
+					
+					grey_block.visible = true
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
+					
+					level += 1
+					remaining_repeat_count += 1
+					mainscreen.full_deck.erase(str(mydictkey))
+					
+					mainscreen.full_deck[str(mydictkey)] = {
+						"index": myindex,
+						"stack": stack,
+						"tags": {},
+						"level": level
+					}
+					
+					setup_button()
+					
+					#mainscreen.remove_skill(self)
+					
+					
+					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+					
+					blip.play()
+					
+					if mainscreen.modify_reset == true:
+						mainscreen.hand_mode_norm = true
+	#				else:
+	#					mainscreen.disable_all_skill()
+	#					mainscreen.queue_reenable = true
+						
+	#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+	#					mainscreen.tutorial.unhighlight_nodes()
+	#					await get_tree().create_timer(1).timeout
+	#					mainscreen.tuto_current_step += 1
+					
+					#mainscreen.event_pickers_setup()
+					
+				else:
+					cant_move_audio.play()
+					#mainscreen.sell_negative.play()
+					mainscreen.hand_mode_norm = true
+					mainscreen.token_text.shake_hori()
+					mainscreen.newday_animation.play("ScreenShake_weak")
 				
-				#mainscreen.event_pickers_setup()
-				
+			
 			else:
-				cant_move_audio.play()
-				#mainscreen.sell_negative.play()
-				mainscreen.hand_mode_norm = true
-				mainscreen.token_text.shake_hori()
-				mainscreen.newday_animation.play("ScreenShake_weak")
-				
-#			if mainscreen.mode_move_target_1 == null:
-#				mainscreen.mode_move_target_1 = self
-#				blip.play()
-#
-#			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self and mainscreen.mode_move_target_1.myindex == myindex:
-#				mainscreen.merged_card.emit()
-#				#var parent = self.get_parent()
-#				#var myplace = self.get_index()
-#				var target = mainscreen.mode_move_target_1
-#
-#				temp_level += 1
-#				remaining_repeat_count += 1
-#
-#
-#				skillmode_thumb.visible = false
-#				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
-#				mainscreen.mode_move_target_1 = null
-#
-#				mainscreen.full_deck.erase(str(target.mydictkey))
-#				mainscreen.removed_card.emit()
-#				target.remove_queued = true
-#
-#				mainscreen.remove_skill(target)
-#
-#				mainscreen.tokens -= mainscreen.hand_modify_cost
-#
-#				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
-#				blip.play()
-#
-#
-#			elif mainscreen.mode_move_target_1 == self:
-#				mainscreen.mode_move_target_1 = null
-#				mainscreen.hand_mode_norm = true
-#
-#			else:
-#				#mainscreen.sell_negative.play()
-#				cant_move_audio.play()
-#				mainscreen.mode_move_target_1 = null
-#				mainscreen.hand_mode_norm = true
-#				mainscreen.trigger_simple_popup("NOT ENOUGH TOKENS", "YOU NEED MORE TOKENS TO PERFORM THIS ACTION.")
-#				mainscreen.token_text.shake_hori()
-#				mainscreen.newday_animation.play("ScreenShake_weak")
-				
-				
+				mainscreen.mode_merge_target = self
+				blip.play()
 				
 		elif mainscreen.hand_mode_remove == true and skillmode_thumb.visible == true:
-			if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
-				mainscreen.tokens -= mainscreen.hand_modify_cost
-				mainscreen.discarded_card.emit()
+			
+			if mainscreen.mode_discard_target != null and mainscreen.mode_discard_target != self:
+				mainscreen.mode_discard_target = null
 				
-				grey_block.visible = true
-				skillmode_thumb.visible = false
-				skillmode_thumb_outline.visible = false
-				
-				mainscreen.remove_skill(self)
-				
-				
-				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
-				
-				blip.play()
-				if mainscreen.modify_reset == true:
-					mainscreen.hand_mode_norm = true
+			if mainscreen.mode_discard_target == self:
+				mainscreen.mode_discard_target = null
+				if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
+					mainscreen.tokens -= mainscreen.hand_modify_cost
+					mainscreen.discarded_card.emit()
+					
+					grey_block.visible = true
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
+					
+					mainscreen.remove_skill(self)
+					
+					
+					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+					
+					blip.play()
+					if mainscreen.modify_reset == true:
+						mainscreen.hand_mode_norm = true
 
-#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
-#					mainscreen.tutorial.unhighlight_nodes()
-#					await get_tree().create_timer(1).timeout
-#					mainscreen.tuto_current_step += 1
-				
-				#mainscreen.event_pickers_setup()
-				
+	#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+	#					mainscreen.tutorial.unhighlight_nodes()
+	#					await get_tree().create_timer(1).timeout
+	#					mainscreen.tuto_current_step += 1
+					
+					#mainscreen.event_pickers_setup()
+					
+				else:
+					cant_move_audio.play()
+					#mainscreen.sell_negative.play()
+					mainscreen.hand_mode_norm = true
+					mainscreen.token_text.shake_hori()
+					mainscreen.newday_animation.play("ScreenShake_weak")
+			
 			else:
-				cant_move_audio.play()
-				#mainscreen.sell_negative.play()
-				mainscreen.hand_mode_norm = true
-				mainscreen.token_text.shake_hori()
-				mainscreen.newday_animation.play("ScreenShake_weak")
-		
-		
+				mainscreen.mode_discard_target = self
+				blip.play()
 		
 		skill_tooltip.visible = false
 		clear_applied_perk_tooltip()

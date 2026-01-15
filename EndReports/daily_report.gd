@@ -304,6 +304,10 @@ func aftermath():
 			mainscreen.next_button_control.visible = true
 			mainscreen.button_controls.visible = false
 			
+			if mainscreen.today_rework_day == 16:
+				mainscreen.ach_unlocked(4)
+				mainscreen.set_achievement("ACH_ULC_SWAN")
+			
 			#REMOVE PASSIVE
 			for x in mainscreen.all_passive_buttons:
 				if x.myindex >= 10000 and x.myindex <= 19999:

@@ -1,9 +1,9 @@
-[gd_scene load_steps=231 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=234 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://c7elnofg1lou8" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://dgf7gukpu5kxk" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -96,6 +96,17 @@
 [ext_resource type="Texture2D" uid="uid://dnjlthlpg1sr0" path="res://Graphics/UI/remakeperkicons/rapidfire+.png" id="71_7kyt8"]
 [ext_resource type="Script" path="res://CollectionPillDisplay0.gd" id="72_jv2qi"]
 [ext_resource type="Texture2D" uid="uid://dwq5pcc4kpgyj" path="res://Graphics/UI/consumable/pill1.png" id="73_pihmx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x5ifu"]
+texture = ExtResource("6_purmn")
+modulate_color = Color(0.776471, 0.776471, 0.776471, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vb3b8"]
+texture = ExtResource("6_purmn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i44dt"]
+texture = ExtResource("6_purmn")
+modulate_color = Color(0.482353, 0.482353, 0.482353, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53na2"]
 texture = ExtResource("10_0nd2q")
@@ -1549,13 +1560,16 @@ offset_right = 1203.0
 offset_bottom = 427.0
 texture = ExtResource("6_purmn")
 
-[node name="SteamLink" type="LinkButton" parent="MainButtons/Links"]
+[node name="SteamLink" type="Button" parent="MainButtons/Links"]
 layout_mode = 0
 offset_left = 1163.0
 offset_top = 387.0
 offset_right = 1203.0
 offset_bottom = 427.0
-uri = "https://store.steampowered.com/app/3271420/Insider_Trading_Demo/"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_x5ifu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vb3b8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_i44dt")
 
 [node name="DiscordIcon" type="TextureRect" parent="MainButtons/Links"]
 layout_mode = 0
@@ -1819,6 +1833,16 @@ theme_override_styles/disabled = ExtResource("15_qipwi")
 toggle_mode = true
 button_pressed = true
 
+[node name="Char4" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("24_vmurc")
+theme_override_styles/hover = ExtResource("25_w5tx6")
+theme_override_styles/pressed = ExtResource("26_8g3vs")
+theme_override_styles/disabled = ExtResource("27_oqfkj")
+toggle_mode = true
+
 [node name="Char2" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1837,16 +1861,6 @@ theme_override_styles/normal = ExtResource("20_osarc")
 theme_override_styles/hover = ExtResource("21_jibxn")
 theme_override_styles/pressed = ExtResource("22_aao2d")
 theme_override_styles/disabled = ExtResource("23_qorne")
-toggle_mode = true
-
-[node name="Char4" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = ExtResource("24_vmurc")
-theme_override_styles/hover = ExtResource("25_w5tx6")
-theme_override_styles/pressed = ExtResource("26_8g3vs")
-theme_override_styles/disabled = ExtResource("27_oqfkj")
 toggle_mode = true
 
 [node name="Char5" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
@@ -4108,10 +4122,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 206284.0
-offset_top = 103211.0
-offset_right = 103410.0
-offset_bottom = 103503.0
+offset_left = 207604.0
+offset_top = 103871.0
+offset_right = 104070.0
+offset_bottom = 104163.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4148,10 +4162,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 206284.0
-offset_top = 103209.0
-offset_right = 103410.0
-offset_bottom = 103501.0
+offset_left = 207604.0
+offset_top = 103869.0
+offset_right = 104070.0
+offset_bottom = 104161.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4182,10 +4196,10 @@ color = Color(0, 0, 0, 0)
 [node name="Filter2" type="ColorRect" parent="."]
 z_index = 3555
 material = SubResource("ShaderMaterial_fffxx")
-offset_left = -61.0
-offset_top = -35.0
-offset_right = 1427.0
-offset_bottom = 822.0
+offset_left = -84.0
+offset_top = -65.0
+offset_right = 1404.0
+offset_bottom = 792.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -5892,6 +5906,7 @@ columns = 10
 [connection signal="pressed" from="MainButtons/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="mouse_entered" from="MainButtons/VBoxContainer/ExitButton" to="." method="_on_exit_button_mouse_entered"]
 [connection signal="pressed" from="MainButtons/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="MainButtons/Links/SteamLink" to="." method="_on_steam_link_pressed"]
 [connection signal="mouse_entered" from="SelectData/SelectBack" to="." method="_on_select_back_mouse_entered"]
 [connection signal="pressed" from="SelectData/SelectBack" to="." method="_on_select_back_pressed"]
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/Save1" to="." method="_on_save_1_mouse_entered"]
@@ -5901,9 +5916,9 @@ columns = 10
 [connection signal="mouse_entered" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_mouse_entered"]
 [connection signal="pressed" from="SelectData/VBoxContainer/Save3" to="." method="_on_save_3_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char1" to="." method="_on_char_1_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char4" to="." method="_on_char_4_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char2" to="." method="_on_char_2_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char3" to="." method="_on_char_3_pressed"]
-[connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char4" to="." method="_on_char_4_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char5" to="." method="_on_char_5_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char6" to="." method="_on_char_6_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainer/CharContainer/Char7" to="." method="_on_char_7_pressed"]
@@ -5967,6 +5982,7 @@ columns = 10
 [connection signal="pressed" from="HistoryWindow/CloseHistoryButton" to="." method="_on_close_history_button_pressed"]
 [connection signal="pressed" from="SettingHolder/SettingCoverer" to="." method="_on_setting_coverer_pressed"]
 [connection signal="pressed" from="CrashError/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="CrashError/Links/SteamLink" to="." method="_on_steam_link_pressed"]
 [connection signal="pressed" from="Collections/CollectionsCoverer" to="." method="_on_collections_coverer_pressed"]
 [connection signal="pressed" from="Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionCardsButton" to="." method="_on_collection_cards_button_pressed"]
 [connection signal="pressed" from="Collections/CollectionsCategories/SimplePopUpBox/HBoxContainer/CollectionPerksButton" to="." method="_on_collection_perks_button_pressed"]

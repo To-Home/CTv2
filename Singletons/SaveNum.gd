@@ -134,37 +134,37 @@ var prof_names : Dictionary ={
 		
 	2 : {
 			"name": tr("THE HAND"),
-			"lock_desc": tr("PLAY ONE GAME TO UNLOCK"),
+			"lock_desc": tr("GET THE STOCK PRICE BELOW $10 TO UNLOCK"),
 			"starting_pool": [0,1,2]
 		},
 		
 	3 : {
 			"name": tr("APE"),
-			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
+			"lock_desc": tr("WIN A GAME WITH OVER 100 CARDS IN THE DECK"),
 			"starting_pool": [0,1,8]
 		},
 	
 	4 : {
 			"name": tr("BLACK SWAN"),
-			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
+			"lock_desc": tr("SUCCESSFULLY PASS WEEK 3 TO UNLOCK"),
 			"starting_pool": [0,1,3]
 		},
 	
 	5 : {
 			"name": tr("BIG PHARMA"),
-			"lock_desc": tr("BEAT THE DEMO TO UNLOCK"),
+			"lock_desc": tr("WIN WITH MORE THAN 15 PILL SLOTS TO UNLOCK"),
 			"starting_pool": [0,1,6]
 		},
 		
 	6 : {
 			"name": tr("FALLING KNIFE"),
-			"lock_desc": tr("UNLOCK WITH DEBUG"),
+			"lock_desc": tr("WIN WITH MORE THAN $1,000,000 TO UNLOCK"),
 			"starting_pool": [0,1,12]
 		},
 	
 	7 : {
 			"name": tr("COMPUTER"),
-			"lock_desc": tr("UNLOCK WITH DEBUG"),
+			"lock_desc": tr("BEAT THE HIGHEST DIFFICULTY TO UNLOCK"),
 			"starting_pool": [0,1,2,3,4,6,7,8,9,11,12,13]
 		},
 		

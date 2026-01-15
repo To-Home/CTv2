@@ -2133,7 +2133,10 @@ func trigger_next_tutorial():
 		
 		unhighlight_nodes()
 		
-		mainscreen.set_achievement("ACH_TUTOEND")
+		if OS.has_feature("DEMO"):
+			mainscreen.set_achievement("ACH_TUTOEND")
+		else:
+			mainscreen.set_achievement("ACH_TUTO")
 		self.visible = false
 		
 		
