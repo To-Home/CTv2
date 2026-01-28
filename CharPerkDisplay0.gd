@@ -70,3 +70,50 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	passive_tooltip_1.visible = false
+
+
+
+
+
+
+
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("BBBBBBBB get_content_height, ", target.get_content_height())
+	
+	target.text = initial_text
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		while target.get_line_count() > 1 and target.get_content_height() > minimum_size:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+
+func setup_textsizes():
+	adjust_font_size(tooltip_name_tag, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_1, 16, 8, 14)
+	

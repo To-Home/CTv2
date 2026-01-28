@@ -575,7 +575,7 @@ func can_use_8(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_8(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("ALL CARD'S PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X.")
+	var desc = tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X.")
 	
 	return desc
 	
@@ -775,7 +775,7 @@ func can_use_11(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_11(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("IF USED WHEN MARKET IS OPEN, ALL CARD'S PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +1.00X FOR THE DAY.")
+	var desc = tr("IF USED WHEN MARKET IS OPEN, ALL CARDS' PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +1.00X FOR THE DAY.")
 	
 	return desc
 	

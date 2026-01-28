@@ -5,8 +5,8 @@ class_name the_top
 
 @onready var color_rect = $ColorRect
 
-#var appid = "3166810" #FULL
-var appid = "3271420" #DEMO
+var appid = "3166810" #FULL
+#var appid = "3271420" #DEMO
 
 func _init():
 	if OS.has_feature("DEMO") == true:
@@ -25,7 +25,7 @@ func _init():
 #	Steam.clearAchievement("ACH_TUTOEND")
 	
 func _ready():
-	print("CURRENT VERSION IS 0.2.0.3")
+	print("CURRENT VERSION IS 1.0")
 	AudioServer.set_bus_volume_db(0, -72)
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
@@ -95,7 +95,11 @@ func setup_fonts():
 		#print("///locale = korean")
 		var newfont: Font = load("res://fonts/fusion-pixel-12px-monospaced-ja.ttf")
 		currenttheme.set_default_font(newfont)
-
+		
+	else:
+		var newfont: Font = load("res://fonts/BIOSfontII.ttf")
+		currenttheme.set_default_font(newfont)
+		
 	var save_result = ResourceSaver.save(currenttheme, "res://UIScripts/BasicUiTheme.tres")
 	if save_result != OK:
 		print("Failed to save updated ItemProtoset resource to:")

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bdgbqdd8klklk"
-path="res://.godot/imported/sel.wav-0717e151a538096bfae2bc8380fc45da.sample"
+path="res://.godot/imported/sel.wav-57471293795288771fa39e97a094fd46.sample"
 
 [deps]
 
-source_file="res://SFX/skill/sel.wav"
-dest_files=["res://.godot/imported/sel.wav-0717e151a538096bfae2bc8380fc45da.sample"]
+source_file="res://SFX/sel.wav"
+dest_files=["res://.godot/imported/sel.wav-57471293795288771fa39e97a094fd46.sample"]
 
 [params]
 

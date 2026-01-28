@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://dgf7gukpu5kxk" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://dk6hxpk846362" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -167,7 +167,6 @@
 [ext_resource type="AudioStream" uid="uid://bpn0n3yt5o542" path="res://SFX/s2/snareshot.wav" id="131_vlhem"]
 [ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="133_dfiof"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="133_jrokp"]
-[ext_resource type="AudioStream" uid="uid://bdgbqdd8klklk" path="res://SFX/skill/sel.wav" id="134_4l5sm"]
 [ext_resource type="PackedScene" uid="uid://bt82hyx2pqgek" path="res://MySkills/my_passive_0.tscn" id="134_5cw6v"]
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="135_emq4l"]
 [ext_resource type="Texture2D" uid="uid://d1oq6e6yoe5x7" path="res://Graphics/UI/skills/stock_select_button1.png" id="136_rnjnt"]
@@ -236,6 +235,7 @@
 [ext_resource type="AudioStream" uid="uid://m5xrivh2g7vr" path="res://SFX/Trig_Negative_3.wav" id="210_efeca"]
 [ext_resource type="AudioStream" uid="uid://cxhuinajs8qb5" path="res://SFX/Trig_Negative_4.wav" id="211_y0evv"]
 [ext_resource type="AudioStream" uid="uid://bo7sk1g2o6sp7" path="res://SFX/Trig_Positive_2.wav" id="213_kliwv"]
+[ext_resource type="AudioStream" uid="uid://bdgbqdd8klklk" path="res://SFX/sel.wav" id="213_xl51l"]
 [ext_resource type="AudioStream" uid="uid://cgsqlx22urdru" path="res://SFX/Trig_Positive_3.wav" id="214_5ypqy"]
 [ext_resource type="AudioStream" uid="uid://d3wyi2jollrf2" path="res://SFX/Trig_Positive_4.wav" id="215_n83eb"]
 [ext_resource type="AudioStream" uid="uid://bu3o5ty1ird0s" path="res://SFX/Trig_Positive_5.wav" id="216_5kth6"]
@@ -3166,7 +3166,7 @@ tracks/91/keys = {
 tracks/92/type = "value"
 tracks/92/imported = false
 tracks/92/enabled = true
-tracks/92/path = NodePath("VictoryScreen/TutoBody:visible")
+tracks/92/path = NodePath("VictoryScreen/VicBody:visible")
 tracks/92/interp = 1
 tracks/92/loop_wrap = true
 tracks/92/keys = {
@@ -3178,7 +3178,7 @@ tracks/92/keys = {
 tracks/93/type = "value"
 tracks/93/imported = false
 tracks/93/enabled = true
-tracks/93/path = NodePath("VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_characters")
+tracks/93/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_characters")
 tracks/93/interp = 1
 tracks/93/loop_wrap = true
 tracks/93/keys = {
@@ -3190,7 +3190,7 @@ tracks/93/keys = {
 tracks/94/type = "value"
 tracks/94/imported = false
 tracks/94/enabled = true
-tracks/94/path = NodePath("VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_ratio")
+tracks/94/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_ratio")
 tracks/94/interp = 1
 tracks/94/loop_wrap = true
 tracks/94/keys = {
@@ -4735,27 +4735,27 @@ tracks/3/path = NodePath("VictoryScreen/Arrow:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 8.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false, true]
+"values": [false]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("VictoryScreen/TutoBody:visible")
+tracks/4/path = NodePath("VictoryScreen/VicBody:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 6.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false, true]
+"values": [false]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_characters")
+tracks/5/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_characters")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -4767,7 +4767,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_ratio")
+tracks/6/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_ratio")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -4807,11 +4807,14 @@ tracks/9/path = NodePath(".")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(5.3),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(5.3, 6.3),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"show_infoshare"
+}, {
+"args": [],
+"method": &"check_show_vic_text"
 }]
 }
 
@@ -12705,9 +12708,9 @@ offset_bottom = 29.0
 
 [node name="DealButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
 layout_mode = 0
-offset_top = 9.0
+offset_top = 7.0
 offset_right = 100.0
-offset_bottom = 56.0
+offset_bottom = 40.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.658824, 0.996078, 0.682353, 1)
@@ -12767,9 +12770,9 @@ disabled = true
 
 [node name="DiscardButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton"]
 layout_mode = 0
-offset_top = 9.0
+offset_top = 7.0
 offset_right = 100.0
-offset_bottom = 56.0
+offset_bottom = 42.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.969322, 0.675938, 0.651514, 1)
@@ -13710,9 +13713,11 @@ bus = &"bgm"
 
 [node name="RandBgm9" type="AudioStreamPlayer" parent="SFX/Node"]
 stream = ExtResource("180_xsa8b")
+bus = &"bgm"
 
 [node name="RandBgm10" type="AudioStreamPlayer" parent="SFX/Node"]
 stream = ExtResource("181_vi0hb")
+bus = &"bgm"
 
 [node name="CashPerkSfx" type="AudioStreamPlayer" parent="SFX/Node"]
 stream = ExtResource("169_5bye5")
@@ -13889,7 +13894,7 @@ volume_db = -2.811
 bus = &"sfx"
 
 [node name="skillSelAudio" type="AudioStreamPlayer" parent="SFX"]
-stream = ExtResource("134_4l5sm")
+stream = ExtResource("213_xl51l")
 volume_db = -3.748
 bus = &"sfx"
 
@@ -14378,7 +14383,7 @@ offset_right = 201.0
 offset_bottom = 395.0
 uri = "https://discord.com/invite/AxcWFHCDn5"
 
-[node name="TutoBody" type="Control" parent="VictoryScreen"]
+[node name="VicBody" type="Control" parent="VictoryScreen"]
 visible = false
 z_index = 3
 layout_mode = 3
@@ -14389,20 +14394,20 @@ offset_right = 907.0
 offset_bottom = 274.0
 mouse_filter = 2
 
-[node name="TutoMessage" type="Control" parent="VictoryScreen/TutoBody"]
+[node name="TutoMessage" type="Control" parent="VictoryScreen/VicBody"]
 anchors_preset = 0
 offset_top = 37.0
 offset_right = 40.0
 offset_bottom = 77.0
 mouse_filter = 2
 
-[node name="VicFrame" parent="VictoryScreen/TutoBody/TutoMessage" instance=ExtResource("149_ydcmc")]
+[node name="VicFrame" parent="VictoryScreen/VicBody/TutoMessage" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0, 0.47451, 0.427451, 0.521569)
 layout_mode = 0
 offset_right = 358.0
 offset_bottom = 214.0
 
-[node name="TutoSender" type="Control" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame"]
+[node name="TutoSender" type="Control" parent="VictoryScreen/VicBody/TutoMessage/VicFrame"]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 6.0
@@ -14410,13 +14415,13 @@ offset_top = 8.0
 offset_right = 46.0
 offset_bottom = 48.0
 
-[node name="PriceVarFrame2" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoSender" instance=ExtResource("149_ydcmc")]
+[node name="PriceVarFrame2" parent="VictoryScreen/VicBody/TutoMessage/VicFrame/TutoSender" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0.0823529, 0.45098, 0.639216, 1)
 layout_mode = 0
 offset_right = 347.0
 offset_bottom = 28.0
 
-[node name="VicSender" type="RichTextLabel" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoSender/PriceVarFrame2"]
+[node name="VicSender" type="RichTextLabel" parent="VictoryScreen/VicBody/TutoMessage/VicFrame/TutoSender/PriceVarFrame2"]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 5.0
@@ -14429,7 +14434,7 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "DEVELOPER"
 
-[node name="TutoDesc" type="Control" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame"]
+[node name="TutoDesc" type="Control" parent="VictoryScreen/VicBody/TutoMessage/VicFrame"]
 anchors_preset = 0
 offset_left = 6.0
 offset_top = 42.0
@@ -14437,13 +14442,13 @@ offset_right = 46.0
 offset_bottom = 82.0
 mouse_filter = 2
 
-[node name="VicDescFrame" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc" instance=ExtResource("149_ydcmc")]
+[node name="VicDescFrame" parent="VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0, 0.0821772, 0.0125024, 1)
 layout_mode = 0
 offset_right = 347.0
 offset_bottom = 165.0
 
-[node name="VicText" type="RichTextLabel" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame"]
+[node name="VicText" type="RichTextLabel" parent="VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame"]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 7.0
@@ -14455,16 +14460,11 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_constants/line_separation = 2
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "THANK YOU FOR PLAYING!
-YOU'VE COMPLETED THE DEMO.
-
-PLEASE LEAVE YOUR THOUGHTS IN [color=green]DISCORD[/color] OR [color=green]STEAMPAGE[/color] TO HELP IMPROVE [color=gold]INSIDER TRADING[/color].
-THANK YOU!"
 fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="TutoMessageDir" type="TextureRect" parent="VictoryScreen/TutoBody/TutoMessage/VicFrame"]
+[node name="TutoMessageDir" type="TextureRect" parent="VictoryScreen/VicBody/TutoMessage/VicFrame"]
 visible = false
 self_modulate = Color(0, 0.47451, 0.427451, 0.521569)
 layout_mode = 0
@@ -14475,7 +14475,7 @@ offset_bottom = 188.0
 mouse_filter = 2
 texture = ExtResource("154_k8wre")
 
-[node name="TutoNext" type="Control" parent="VictoryScreen/TutoBody"]
+[node name="TutoNext" type="Control" parent="VictoryScreen/VicBody"]
 visible = false
 anchors_preset = 0
 offset_left = 84.0
@@ -14484,7 +14484,7 @@ offset_right = 124.0
 offset_bottom = 143.0
 mouse_filter = 2
 
-[node name="Control3" type="Control" parent="VictoryScreen/TutoBody/TutoNext"]
+[node name="Control3" type="Control" parent="VictoryScreen/VicBody/TutoNext"]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 18.0
@@ -14493,13 +14493,13 @@ offset_right = 58.0
 offset_bottom = 209.0
 mouse_filter = 2
 
-[node name="PriceVarFrame" parent="VictoryScreen/TutoBody/TutoNext/Control3" instance=ExtResource("149_ydcmc")]
+[node name="PriceVarFrame" parent="VictoryScreen/VicBody/TutoNext/Control3" instance=ExtResource("149_ydcmc")]
 self_modulate = Color(0, 0.843137, 0.317647, 0.670588)
 layout_mode = 0
 offset_right = 163.0
 offset_bottom = 50.0
 
-[node name="TutorialNextButton" type="Button" parent="VictoryScreen/TutoBody/TutoNext"]
+[node name="TutorialNextButton" type="Button" parent="VictoryScreen/VicBody/TutoNext"]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 172.0
@@ -14511,7 +14511,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_dxi2i")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5pub2")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_ippjj")
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="VictoryScreen/TutoBody/TutoNext/TutorialNextButton"]
+[node name="RichTextLabel2" type="RichTextLabel" parent="VictoryScreen/VicBody/TutoNext/TutorialNextButton"]
 layout_mode = 0
 offset_left = -2.0
 offset_top = 8.0
@@ -14525,7 +14525,7 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[center]NEXT"
 
-[node name="TutoPortrait" type="TextureRect" parent="VictoryScreen/TutoBody"]
+[node name="TutoPortrait" type="TextureRect" parent="VictoryScreen/VicBody"]
 visible = false
 material = ExtResource("38_e5h2u")
 layout_mode = 0
@@ -14537,7 +14537,7 @@ mouse_filter = 2
 texture = ExtResource("157_axc8a")
 script = ExtResource("158_xmidl")
 
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="VictoryScreen/TutoBody/TutoPortrait"]
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="VictoryScreen/VicBody/TutoPortrait"]
 z_as_relative = false
 position = Vector2(82, 80)
 amount = 5
@@ -15638,7 +15638,7 @@ color = Color(0, 0, 0, 0.105882)
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/SteamLink" to="." method="_on_steam_link_pressed"]
-[connection signal="pressed" from="VictoryScreen/TutoBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
+[connection signal="pressed" from="VictoryScreen/VicBody/TutoNext/TutorialNextButton" to="." method="_on_tutorial_next_button_pressed"]
 [connection signal="pressed" from="GameDataCopy/GameDataUI/CopyRunDataButton" to="." method="_on_copy_run_data_button_pressed"]
 [connection signal="pressed" from="GameDataCopy/GameDataUI/OpenPlaytestLink" to="." method="_on_open_playtest_link_pressed"]
 [connection signal="pressed" from="EndVisibility/end_screen_visi_button" to="." method="_on_end_screen_visi_button_pressed"]

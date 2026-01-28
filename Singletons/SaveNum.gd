@@ -472,7 +472,7 @@ var passives_1 = {
 		"stack" : 0,
 		"alt_stack": 0,
 	},
-	
+
 }
 
 

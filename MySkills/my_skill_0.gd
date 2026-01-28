@@ -187,7 +187,7 @@ var level : int:
 			level_display.visible = false
 			
 			
-		if myindex != null and mainscreen != null and mydictkey != null:
+		if myindex != null and mainscreen != null and mydictkey != null and remove_queued == false:
 			mainscreen.full_deck.erase(str(mydictkey))
 			
 			mainscreen.full_deck[str(mydictkey)] = {
@@ -542,6 +542,7 @@ func update_cooldown():
 
 
 func _on_mouse_entered():
+	#setup_text_size()
 	
 	if mainscreen != null:
 		if mainscreen.tutorial_enabled == true:
@@ -776,8 +777,9 @@ func _on_mouse_entered():
 				
 				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
 				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
-
-	
+		
+		setup_text_size()
+		
 @onready var tag_0 = $SkillTooltip/Tag0
 @onready var tag_0_title = $SkillTooltip/Tag0/Tag0Title
 @onready var tag_0_desc = $SkillTooltip/Tag0/Tag0Desc
@@ -882,11 +884,11 @@ func _on_pressed():
 				mainscreen.newday_animation.play("ScreenShake_weak")
 		
 		elif mainscreen.hand_mode_merge == true and skillmode_thumb.visible == true:
-			if mainscreen.mode_merge_target != null and mainscreen.mode_merge_target != self:
-				mainscreen.mode_merget_target = null
-			
-			if mainscreen.mode_merge_target == self:
-				mainscreen.mode_merge_target = null
+#			if mainscreen.mode_merge_target != null and mainscreen.mode_merge_target != self:
+#				mainscreen.mode_merget_target = null
+#
+#			if mainscreen.mode_merge_target == self:
+#				mainscreen.mode_merge_target = null
 				if mainscreen.tokens >= mainscreen.hand_modify_cost * 10:
 					
 					mainscreen.tokens -= mainscreen.hand_modify_cost * 10
@@ -937,18 +939,18 @@ func _on_pressed():
 					mainscreen.token_text.shake_hori()
 					mainscreen.newday_animation.play("ScreenShake_weak")
 				
-			
-			else:
-				mainscreen.mode_merge_target = self
-				blip.play()
-				
+#
+#			else:
+#				mainscreen.mode_merge_target = self
+#				blip.play()
+#
 		elif mainscreen.hand_mode_remove == true and skillmode_thumb.visible == true:
 			
-			if mainscreen.mode_discard_target != null and mainscreen.mode_discard_target != self:
-				mainscreen.mode_discard_target = null
-				
-			if mainscreen.mode_discard_target == self:
-				mainscreen.mode_discard_target = null
+#			if mainscreen.mode_discard_target != null and mainscreen.mode_discard_target != self:
+#				mainscreen.mode_discard_target = null
+#
+#			if mainscreen.mode_discard_target == self:
+#				mainscreen.mode_discard_target = null
 				if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
 					mainscreen.tokens -= mainscreen.hand_modify_cost
 					mainscreen.discarded_card.emit()
@@ -980,9 +982,9 @@ func _on_pressed():
 					mainscreen.token_text.shake_hori()
 					mainscreen.newday_animation.play("ScreenShake_weak")
 			
-			else:
-				mainscreen.mode_discard_target = self
-				blip.play()
+#			else:
+#				mainscreen.mode_discard_target = self
+#				blip.play()
 		
 		skill_tooltip.visible = false
 		clear_applied_perk_tooltip()
@@ -1541,8 +1543,9 @@ func setup_applied_perk_tooltip():
 		if mycolor == "RED":
 			is_target = false
 		for x in mainscreen.queued_skills.get_children():
-			if x.mycolor == "GREEN" and x.get_index() < get_index():
-				is_target = false
+			if x is MySkillButton:
+				if x.mycolor == "GREEN" and x.get_index() < get_index():
+					is_target = false
 				
 		if is_target == true:
 			var new = applied_passive_0.duplicate()
@@ -1558,8 +1561,9 @@ func setup_applied_perk_tooltip():
 			is_target = false
 			
 		for x in mainscreen.queued_skills.get_children():
-			if x.mycolor == "RED" and x.get_index() < get_index():
-				is_target = false
+			if x is MySkillButton:
+				if x.mycolor == "RED" and x.get_index() < get_index():
+					is_target = false
 				
 		if is_target == true:
 			var new = applied_passive_0.duplicate()
@@ -1573,12 +1577,15 @@ func setup_applied_perk_tooltip():
 		
 		if mycolor == "GREEN":
 			for x in mainscreen.queued_skills.get_children():
-				if x.mycolor == "GREEN" and x != self:
-					underdog = false
+				if x is MySkillButton:
+					if x.mycolor == "GREEN" and x != self:
+						underdog = false
+						
 		if mycolor == "RED":
 			for x in mainscreen.queued_skills.get_children():
-				if x.mycolor == "RED" and x != self:
-					underdog = false
+				if x is MySkillButton:
+					if x.mycolor == "RED" and x != self:
+						underdog = false
 					
 		if underdog == true:
 			var new = applied_passive_0.duplicate()
@@ -1686,8 +1693,9 @@ func setup_applied_perk_tooltip():
 			only = false
 			
 		for x in mainscreen.queued_skills.get_children():
-			if x != self and x.id.has(6):
-				only = false
+			if x is MySkillButton:
+				if x != self and x.id.has(6):
+					only = false
 		
 		if id.has(6) and only == true:
 			var new = applied_passive_0.duplicate()
@@ -1713,8 +1721,9 @@ func setup_applied_perk_tooltip():
 			only = false
 			
 		for x in mainscreen.queued_skills.get_children():
-			if x != self and x.id.has(2):
-				only = false
+			if x is MySkillButton:
+				if x != self and x.id.has(2):
+					only = false
 				
 		if id.has(2) and only == true:
 			var new = applied_passive_0.duplicate()
@@ -1786,8 +1795,9 @@ func setup_applied_perk_tooltip():
 			only = false
 			
 		for x in mainscreen.queued_skills.get_children():
-			if x != self and x.id.has(12):
-				only = false
+			if x is MySkillButton:
+				if x != self and x.id.has(12):
+					only = false
 				
 		if id.has(12) and only == true:
 			var new = applied_passive_0.duplicate()
@@ -1847,3 +1857,55 @@ func clear_applied_perk_tooltip():
 		x.queue_free()
 		
 @onready var conditional_arrow = $ConditionalArrow
+
+
+
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("BBBBBBBB get_content_height, ", target.get_content_height())
+	
+	target.text = initial_text
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		while target.get_line_count() > 1 and target.get_content_height() > minimum_size:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+	
+	
+@onready var tooltip_name_tag = $SkillTooltip/TooltipNameTag
+@onready var type_tag = $SkillTooltip/Type/TypeTag
+@onready var tooltip_desc_tag = $SkillTooltip/TooltipDescTag
+
+func _ready():
+	adjust_font_size(tooltip_name_tag, 16, 8, 17)
+	adjust_font_size(type_tag, 16, 8, 16)
+	
+func setup_text_size():
+	
+	adjust_font_size(tooltip_desc_tag, 16, 8, 105)
+	adjust_font_size(tooltip_name, 16, 8, 16)
+	adjust_font_size(type_desc_1, 16, 8, 17)

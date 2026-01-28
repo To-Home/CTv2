@@ -291,6 +291,13 @@ func setup_deck():
 			
 			target.visible = true
 			
+			if main_screen.current_remaining_deck.keys().size() != 0:
+				if main_screen.current_remaining_deck.has(dict_key) == false:
+					target.modulate = Color(0.6, 0.6, 0.6, 1)
+			else:
+				if main_screen.current_trash_deck.has(dict_key) == false:
+					target.modulate = Color(0.6, 0.6, 0.6, 1)
+					
 			n += 1
 			
 		sort_grid()

@@ -370,8 +370,11 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_desc_text.text = ""
 		#mainscreen.tuto_desc_text.text = "SURVIVE FOR 8 WEEKS, OR 40 DAYS, AND YOU'LL EARN A WELL-DESERVED [color=green]PROMOTION[/color]."
-		mainscreen.tuto_desc_text.text = tr("FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 3 WEEKS, OR 15 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
-	
+		if OS.has_feature("DEMO"):
+			mainscreen.tuto_desc_text.text = tr("FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 3 WEEKS, OR 15 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
+		else:
+			mainscreen.tuto_desc_text.text = tr("AS AN [color=gold]INTERN[/color], YOU MUST SURVIVE 6 WEEKS, OR 30 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
+		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		
@@ -506,7 +509,7 @@ func trigger_next_tutorial():
 		#await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO SEE EACH OF THEIR EFFECTS")
+		mainscreen.tuto_desc_text.text = tr("WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO SEE EACH OF THEIR EFFECTS.")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		

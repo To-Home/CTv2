@@ -46,13 +46,15 @@ var nega_bar_col : String = Color.FIREBRICK.to_html()
 var enable_flash = true
 var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 func _ready():
+	
+	
 	Input.set_custom_mouse_cursor(temp_cursor)
 	if OS.has_feature("BRICK") == true:
 		crash_error.visible = true
 		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
 	
 	if OS.has_feature("PLAYTEST") == true:
-		title_info.text = "[right]PLAYTEST 2.3
+		title_info.text = "[right]PLAYTEST 2.4
 
  GAME BY NAIIVE
 INSIDER TRADING
@@ -80,6 +82,9 @@ INSIDER TRADING
 	
 	
 	setup_error()
+	
+	setup_text_ui()
+	
 	
 	var global_save_data : global_save
 	var global_setting_data : global_settings
@@ -805,7 +810,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_1.text = tr("[right][EMPTY]")
-		
+		adjust_font_size(save_info_1, 40)
 		
 	if FileAccess.file_exists("user://save2/savegame2.tres"):
 		var save_data : SaveLoader = SafeResourceLoader.load("user://save2/savegame2.tres") as SaveLoader
@@ -829,6 +834,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_2.text = tr("[right][EMPTY]")
+		adjust_font_size(save_info_2, 40)
 		
 		
 	if FileAccess.file_exists("user://save3/savegame3.tres"):
@@ -852,6 +858,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_3.text = tr("[right][EMPTY]")
+		adjust_font_size(save_info_3, 40)
 	
 	
 
@@ -864,6 +871,7 @@ func _on_save_1_pressed():
 	select_data.visible = false
 	control.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 1")
+	adjust_font_size(confirm_title, 32)
 	update_portrait()
 	display_save_info()
 	
@@ -885,13 +893,18 @@ func display_save_info():
 		
 		
 		for x in char_container.get_children():
-
-			var targetchild = portrait_id - 1
 			
-			if x.get_index() != targetchild:
-				x.disabled = true
-			else:
+			if x.name == "Char" + str(portrait_id):
 				x.disabled = false
+			else:
+				x.disabled = true
+#
+#			var targetchild = portrait_id - 1
+#
+#			if x.get_index() != targetchild:
+#				x.disabled = true
+#			else:
+#				x.disabled = false
 			
 				
 		
@@ -925,7 +938,7 @@ func display_save_info():
 			confirm_text_data.text += tr("\n[right]OLIGARCH")
 			
 		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + str(total_play_min) + ":" + str(total_play_sec) 
-		
+		adjust_font_size(confirm_title, 32)
 		confirm_data.visible = true
 		confirm_no_data.visible = false
 		confirm_no_data_locked.visible = false
@@ -968,7 +981,7 @@ func display_save_info():
 		confirm_delete.disabled = true
 		
 		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + tr("<EMPTY>")
-		
+		adjust_font_size(confirm_title, 32)
 
 func _on_save_2_pressed():
 	click_audio.play()
@@ -976,6 +989,7 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 2")
+	adjust_font_size(confirm_title, 32)
 	control.visible = false
 	update_portrait()
 	display_save_info()
@@ -987,6 +1001,7 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 3")
+	adjust_font_size(confirm_title, 32)
 	control.visible = false
 	update_portrait()
 	display_save_info()
@@ -1182,7 +1197,7 @@ func update_portrait():
 	else:
 		#IF SEL CHAR IS LOCKED
 		print("$$$$$$ LOCKED", portrait_id)
-		select_profile_pic_lock.texture = load("res://Graphics/Portraits/port4.png")
+		select_profile_pic_lock.texture = load("res://Graphics/Portraits/TempPort8.png")
 		confirm_rework_frame.texture = load("res://Graphics/Portraits/locked.gif")
 		
 		confirm_load.disabled = true
@@ -1228,6 +1243,10 @@ func update_portrait():
 	profile_name_data.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
 	profile_name_data_lock.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
 	confirm_name_data.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
+	
+	adjust_font_size(profile_name_data, 20,8)
+	adjust_font_size(profile_name_data_lock, 20,8)
+	
 	
 	check_can_start()
 	
@@ -1345,7 +1364,12 @@ func update_colors():
 		char_6.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
 		char_6.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
-	
+	if char_lock_status[7] == true:
+		char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
 	
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
@@ -1366,7 +1390,7 @@ func _on_next_difficulty_pressed():
 		prev_difficulty.disabled = false
 		if SaveNum.all_difficulties.keys().has(str(SaveNum.difficulty)): 
 			if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
-				select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+				select_difficulty_text.text = "[center][color=firebrick]" + tr("LOCKED")
 			else:
 				select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
 				
@@ -1379,7 +1403,7 @@ func _on_next_difficulty_pressed():
 		SaveNum.difficulty = 99
 		prev_difficulty.disabled = false
 		next_difficulty.disabled = true
-		select_difficulty_text.text = tr("[center][font_size=16][color=firebrick]LOCKED IN DEMO")
+		select_difficulty_text.text = "[center][font_size=16][color=firebrick]" + tr("LOCKED IN DEMO")
 		
 #	else:
 #		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
@@ -1429,7 +1453,7 @@ func _on_prev_difficulty_pressed():
 		SaveNum.difficulty -= 1
 		next_difficulty.disabled = false
 		if SaveNum.all_difficulties[str(SaveNum.difficulty)]["lock_status"] == true:
-				select_difficulty_text.text = tr("[center][color=firebrick]LOCKED")
+				select_difficulty_text.text = "[center][color=firebrick]" + tr("LOCKED")
 		else:
 			select_difficulty_text.text = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
 			
@@ -1927,8 +1951,9 @@ func delete_save(delete_link : String):
 
 @onready var pop_up_title = $ProfilePopUpWindow/SimplePopUpBox/Control3/PopUpTitle
 
+var popup_mode = 1
 		
-func trigger_simple_popup(title_text:String, desc_text:String):
+func trigger_simple_popup(title_text:String, desc_text:String, mode = 1):
 	
 	pop_up_title.text = "[left]" + tr(title_text)
 	pop_up_desc.text = "[center]" + tr(desc_text)
@@ -1938,25 +1963,95 @@ func trigger_simple_popup(title_text:String, desc_text:String):
 	
 	profile_pop_up_window.visible = true
 	#button_coverer.visible = true
-
+	popup_mode = mode
+	
 var selected_file : String
 
 func _on_pop_up_clear_button_pressed():
-	click_audio.play()
-	delete_save(selected_file)
-	profile_pop_up_window.visible = false
-	#title.visible = true
-	title_img.visible = true
-	main_buttons.visible = true
-	control.visible = true
-	
-	
-func _on_pop_up_clear_button_2_pressed():
-	click_audio.play()
-	profile_pop_up_window.visible = false
-	select_data.visible = true
-	control.visible = true
+	if popup_mode == 1:
+		click_audio.play()
+		delete_save(selected_file)
+		profile_pop_up_window.visible = false
+		#title.visible = true
+		title_img.visible = true
+		main_buttons.visible = true
+		control.visible = true
+		
+		
+	elif popup_mode == 2:
+		click_audio.play()
+		profile_pop_up_window.visible = false
+		
+		remove_dir("user://archive")
+		
+		DirAccess.make_dir_absolute("user://archive")
+		
+#		if DirAccess.dir_exists_absolute("user://archive") == true:
+#			var dir = DirAccess.open("user://archive")
+#			for folder in dir.get_directories():
+#
+#				OS.move_to_trash(folder)
+				
+				#dir.remove(file)
+				
+	elif popup_mode == 3:
+		click_audio.play()
+		profile_pop_up_window.visible = false
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
 
+		parsed_save["lose_count"] = 0
+		parsed_save["game_count"] = 0
+		parsed_save["win_count"] = 0
+		parsed_save["win_rate"] = 0
+		
+	
+		var jsonstring = JSON.stringify(parsed_save)
+		
+		
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+
+
+## Empty a directory (recursive)
+func empty_dir(input_dir_path: String):
+	var dir = DirAccess.open(input_dir_path)
+	var step: bool
+	step=remove_dir_files(input_dir_path)
+	for i in dir.get_directories():
+		var i_path: String=input_dir_path+"/"+i
+		step=remove_dir(i_path)
+
+	return true
+
+## Remove a directory (recursive)
+func remove_dir(input_dir_path: String):
+	var step: bool=empty_dir(input_dir_path)
+	DirAccess.remove_absolute(input_dir_path)
+	return true
+
+func remove_dir_files(input_dir: String):# does not remove subfolders ugh
+	var dir = DirAccess.open(input_dir)
+
+	for file in dir.get_files():
+		dir.remove(file)
+
+	return true
+
+
+func _on_pop_up_clear_button_2_pressed():
+	if popup_mode == 1:
+		click_audio.play()
+		profile_pop_up_window.visible = false
+		select_data.visible = true
+		control.visible = true
+	else:
+		click_audio.play()
+		profile_pop_up_window.visible = false
 
 
 
@@ -2351,10 +2446,10 @@ func _on_chn_simp_button_pressed():
 		Events.change_scene.emit("res://start_screen.tscn")
 
 
-func _on_chn_tra_button_pressed():
-	if TranslationServer.get_locale() != "zh_TW":
-		TranslationServer.set_locale("zh_TW")
-		Events.change_scene.emit("res://start_screen.tscn")
+#func _on_chn_tra_button_pressed():
+#	if TranslationServer.get_locale() != "zh_TW":
+#		TranslationServer.set_locale("zh_TW")
+#		Events.change_scene.emit("res://start_screen.tscn")
 
 
 func _on_japanese_button_pressed():
@@ -2364,7 +2459,45 @@ func _on_japanese_button_pressed():
 
 
 
+func _on_de_button_pressed():
+	if TranslationServer.get_locale() != "de":
+		TranslationServer.set_locale("de")
+		Events.change_scene.emit("res://start_screen.tscn")
 
+
+func _on_spa_button_pressed():
+	if TranslationServer.get_locale() != "es_419":
+		TranslationServer.set_locale("es_419")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+func _on_ita_button_pressed():
+	if TranslationServer.get_locale() != "it":
+		TranslationServer.set_locale("it")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_fra_button_pressed():
+	if TranslationServer.get_locale() != "fr":
+		TranslationServer.set_locale("fr")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_por_button_pressed():
+	if TranslationServer.get_locale() != "pt_BR":
+		TranslationServer.set_locale("pt_BR")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_pol_button_pressed():
+	if TranslationServer.get_locale() != "es_419":
+		TranslationServer.set_locale("es_419")
+		Events.change_scene.emit("res://start_screen.tscn")
+
+
+func _on_rus_button_pressed():
+	if TranslationServer.get_locale() != "ru":
+		TranslationServer.set_locale("ru")
+		Events.change_scene.emit("res://start_screen.tscn")
 
 
 
@@ -2584,7 +2717,8 @@ func _on_history_button_pressed():
 			var desc_pt2 = tr(" (WIN RATE: ") + str(new_win_rate) + "%)"
 			var desc_pt1 = "[center]" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES")
 			
-			winrate_label.text = desc_pt1 + desc_pt2
+			#winrate_label.text = desc_pt1 + desc_pt2
+			#adjust_font_size(winrate_label, 24)
 		
 		else:
 			no_history.visible = true
@@ -2608,6 +2742,7 @@ func _on_history_button_pressed():
 		var desc_pt1 = "[right]" + str(parsed_save["win_count"]) + tr(" WINS ") + str(parsed_save["lose_count"]) + tr(" LOSSES")
 		
 		winrate_label.text = desc_pt1 + desc_pt2
+		adjust_font_size(winrate_label, 24,8,6)
 			
 
 
@@ -2784,124 +2919,137 @@ func _on_preview_hover_button_mouse_exited():
 
 
 func _on_char_1_pressed():
-	portrait_id = 1
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 1
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = char_1
+			
+			if x != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		update_portrait()
 
 func _on_char_2_pressed():
-	portrait_id = 2
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 2
 		
-		var targetchild = portrait_id - 1
-		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
+		for x in char_container.get_children():
 			
+			var targetchild = char_2
 			
-	update_portrait()
+			if x != char_2:
+				x.button_pressed = false
+			else:
+				x.button_pressed = true
+				
+		update_portrait()
 
 
 func _on_char_3_pressed():
-	portrait_id = 3
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 3
 		
-		var targetchild = portrait_id - 1
-		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
+		for x in char_container.get_children():
 			
-	
-	update_portrait()
+			var targetchild = char_3
+			
+			if x != char_3:
+				x.button_pressed = false
+			else:
+				x.button_pressed = true
+		
+		update_portrait()
 
 
 func _on_char_4_pressed():
-	portrait_id = 4
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 4
 		
-		var targetchild = portrait_id - 1
-		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		for x in char_container.get_children():
+			
+			var targetchild = char_4
+			
+			if x != char_4:
+				x.button_pressed = false
+			else:
+				x.button_pressed = true
+		update_portrait()
 
 
 
 
 func _on_char_5_pressed():
-	portrait_id = 5
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 5
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = char_5
+			
+			if x != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		update_portrait()
 
 
 func _on_char_6_pressed():
-	portrait_id = 6
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 6
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = char_6
+			
+			if x != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		update_portrait()
 
 
 func _on_char_7_pressed():
-	portrait_id = 7
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 7
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = char_7
+			
+			if x != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		update_portrait()
 	
 	
+@onready var char_8 = $ConfirmScreen/ScrollContainer/CharContainer/Char8
 
 func _on_char_8_pressed():
-	portrait_id = 8
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 8
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = char_8
+			
+			if x != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
-	
+		update_portrait()
+		
 
 func _on_char_9_pressed():
-	portrait_id = 9
-	
-	for x in char_container.get_children():
+	if confirm_data.visible == false:
+		portrait_id = 9
 		
-		var targetchild = portrait_id - 1
+		for x in char_container.get_children():
+			
+			var targetchild = portrait_id - 1
+			
+			if x.get_index() != targetchild:
+				x.button_pressed = false
 		
-		if x.get_index() != targetchild:
-			x.button_pressed = false
-	
-	update_portrait()
+		update_portrait()
 
 
 func _on_confirm_close_pressed():
@@ -2939,272 +3087,645 @@ func setup_error():
 
 
 
+#func format_text(target: String):
+#
+#	target = target.replace(tr("SHARES"), tr("[color=Mediumaquamarine]SHARES[/color]"))
+#
+#	target = target.replace(tr("SHARE"), tr("[color=Mediumaquamarine]SHARE[/color]"))
+#
+#	target = target.replace(tr("LEVERAGE RATIO"), tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
+#	target = target.replace(tr("LEVERAGE"), tr("[color=Darkorange]LEVERAGE[/color]"))
+#
+#	if TranslationServer.get_locale() != "ja":
+#		target = target.replace(tr("PRICES"), tr("[color=Royalblue]PRICES[/color]"))
+#		target = target.replace(tr("PRICE"), tr("[color=Royalblue]PRICE[/color]"))
+#
+#	target = target.replace(tr("QUEUED COMMANDS"), tr("[color=gold]QUEUED COMMANDS[/color]"))
+#	target = target.replace(tr("COMMANDS"), tr("[color=gold]COMMANDS[/color]"))
+#	target = target.replace(tr("COMMAND"), tr("[color=gold]COMMAND[/color]"))
+#
+#
+#	target = target.replace(tr("GOLD"), tr("[color=gold]GOLD[/color]"))
+#	target = target.replace("(", "[color=darkgray](")
+#	target = target.replace(")", ")[/color]")
+#
+#	target = target.replace(tr("DISCARD PILE"), tr("[color=gold]DISCARD PILE[/color]"))
+#	target = target.replace(tr("DISCARDED"), tr("[color=gold]DISCARDED[/color]"))
+#	target = target.replace(tr("DISCARD"), tr("[color=gold]DISCARD[/color]"))
+#
+#
+#
+#	target = target.replace(tr("DECK"), tr("[color=gold]DECK[/color]"))
+#
+#	target = target.replace(tr("REMAINING"), tr("[color=gold]REMAINING[/color]"))
+#
+#	target = target.replace(tr("REROLLING"), tr("[color=gold]REROLLING[/color]"))
+#	target = target.replace(tr("REROLLED"), tr("[color=gold]REROLLED[/color]"))
+#	target = target.replace(tr("REROLLS"), tr("[color=gold]REROLLS[/color]"))
+#	target = target.replace(tr("REROLL"), tr("[color=gold]REROLL[/color]"))
+#
+#	target = target.replace(tr("SHORT SELLING"), tr("[color=gold]SHORT SELLING[/color]"))
+#	target = target.replace(tr("SHORT SELLS"), tr("[color=gold]SHORT SELL[/color]"))
+#	target = target.replace(tr("SHORT SELL"), tr("[color=gold]SHORT SELL[/color]"))
+#
+#	target = target.replace(tr("STACKS"), tr("[color=gold]STACKS[/color]"))
+#	target = target.replace(tr("STACK"), tr("[color=gold]STACK[/color]"))
+#
+#	target = target.replace(tr("SHOP"), tr("[color=gold]SHOP[/color]"))
+#
+#	target = target.replace(tr("CONSUMABLES"), tr("[color=gold]CONSUMABLES[/color]"))
+#	target = target.replace(tr("CONSUMABLE"), tr("[color=gold]CONSUMABLE[/color]"))
+#
+#	target = target.replace(tr("TOKENS"), tr("[color=gold]TOKENS[/color]"))
+#	target = target.replace(tr("TOKEN"), tr("[color=gold]TOKEN[/color]"))
+#
+#
+##	#CARD TYPES
+##	target = target.replace(tr("UNCOMMON"), tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
+##	target = target.replace(tr("RARE"), tr("[color=goldenrod][b]RARE[/b][/color]"))
+##
+#
+#	target = target.replace(tr("BULLS"), tr("[color=Lime]BULLS[/color]"))
+#	target = target.replace(tr("BEARS"), tr("[color=firebrick]BEARS[/color]"))
+#	target = target.replace(tr("BIRDS"), tr("[color=Dodgerblue]BIRDS[/color]"))
+#	target = target.replace(tr("DISRUPTIONS"), tr("[color=Indianred]DISRUPTIONS[/color]"))
+#	target = target.replace(tr("INVESTORS"), tr("[color=Lightsalmon]INVESTORS[/color]"))
+#	target = target.replace(tr("TRAPS"), tr("[color=Orchid]TRAPS[/color]"))
+#	target = target.replace("???", "[color=Lightcyan]???[/color]")
+#	target = target.replace(tr("MONKEYS"), tr("[color=chocolate]MONKEYS[/color]"))
+#	target = target.replace(tr("GLITCHES"), tr("[color=magenta]GLITCHES[/color]"))
+#
+#
+#	target = target.replace(tr("BULL"), tr("[color=Lime]BULL[/color]"))
+#	target = target.replace(tr("BEAR"), tr("[color=firebrick]BEAR[/color]"))
+#	target = target.replace(tr("BIRD"), tr("[color=Dodgerblue]BIRD[/color]"))
+#	target = target.replace(tr("DISRUPTION"), tr("[color=Indianred]DISRUPTION[/color]"))
+#	target = target.replace(tr("INVESTOR"), tr("[color=Lightsalmon]INVESTOR[/color]"))
+#	target = target.replace(tr("JUNK"), tr("[color=Cornflowerblue]JUNK[/color]"))
+#	target = target.replace("???", "[color=Lightcyan]???[/color]")
+#	target = target.replace(tr("MONKEY"), tr("[color=chocolate]MONKEY[/color]"))
+#	target = target.replace(tr("GLITCH"), tr("[color=magenta]GLITCH[/color]"))
+#
+#
+#	target = target.replace(tr("INTERN"), tr("[color=gold]INTERN[/color]"))
+#	target = target.replace(tr("SUPERVISOR"), tr("[color=gold]SUPERVISOR[/color]"))
+#
+#	target = target.replace(tr("TARGETS"), tr("[color=firebrick]TARGETS[/color]"))
+#	target = target.replace(tr("TARGET"), tr("[color=firebrick]TARGET[/color]"))
+#	target = target.replace(tr("BALANCE"), tr("[color=green]BALANCE[/color]"))
+#
+#
+#	target = target.replace(tr("TRADING"), tr("[color=gold]TRADING[/color]"))
+#	target = target.replace(tr("TRADES"), tr("[color=gold]TRADES[/color]"))
+#	target = target.replace(tr("TRADE"), tr("[color=gold]TRADE[/color]"))
+#
+#	target = target.replace(tr("SKIPPING"), tr("[color=gold]SKIPPING[/color]"))
+#	target = target.replace(tr("SKIPS"), tr("[color=gold]SKIPS[/color]"))
+#	target = target.replace(tr("SKIP"), tr("[color=gold]SKIP[/color]"))
+#
+#	target = target.replace(tr("MODIFICATIONS"), tr("[color=gold]MODIFICATIONS[/color]"))
+#	target = target.replace(tr("MODIFICATION"), tr("[color=gold]MODIFICATION[/color]"))
+#	target = target.replace(tr("MODIFIED"), tr("[color=gold]MODIFIED[/color]"))
+#	target = target.replace(tr("MODIFYING"), tr("[color=gold]MODIFYING[/color]"))
+#	target = target.replace(tr("MODIFY"), tr("[color=gold]MODIFY[/color]"))
+#
+##	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
+##	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
+##	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
+##	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
+#
+#	target = target.replace(tr("DEBUFFED"), tr("[color=gold]DEBUFFED[/color]"))
+#	target = target.replace(tr("DEBUFFING"), tr("[color=gold]DEBUFFING[/color]"))
+#	target = target.replace(tr("DEBUFFS"), tr("[color=gold]DEBUFFS[/color]"))
+#	target = target.replace(tr("DEBUFF"), tr("[color=gold]DEBUFF[/color]"))
+#
+#	target = target.replace(tr("BUFFED"), tr("[color=gold]BUFFED[/color]"))
+#	target = target.replace(tr("BUFFING"), tr("[color=gold]BUFFING[/color]"))
+#	target = target.replace(tr("BUFFS"), tr("[color=gold]BUFFS[/color]"))
+#	target = target.replace(tr("BUFF"), tr("[color=gold]BUFF[/color]"))
+#
+#	target = target.replace(tr("PILLS"), tr("[color=gold]PILLS[/color]"))
+#	target = target.replace(tr("PILL"), tr("[color=gold]PILL[/color]"))
+#
+#	target = target.replace(tr("COMBOS"), tr("[color=gold]COMBOS[/color]"))
+#	target = target.replace(tr("COMBO"), tr("[color=gold]COMBO[/color]"))
+#
+#	target = target.replace(tr("TOTAL ASSETS"), tr("[color=gold]TOTAL ASSETS[/color]"))
+#	target = target.replace(tr("TOTAL ASSET"), tr("[color=gold]TOTAL ASSET[/color]"))
+#
+#	target = target.replace(tr("DELETED"), tr("[color=firebrick]DELETED[/color]"))
+#	target = target.replace(tr("DELETES"), tr("[color=firebrick]DELETES[/color]"))
+#	target = target.replace(tr("DELETE"), tr("[color=firebrick]DELETE[/color]"))
+#
+#
+#
+#
+#
+#	target = target.replace("SHARES", tr("[color=Mediumaquamarine]SHARES[/color]"))
+#	target = target.replace("SHARE", tr("[color=Mediumaquamarine]SHARE[/color]"))
+#
+#	target = target.replace("LEVERAGE RATIO", tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
+#	target = target.replace("LEVERAGE", tr("[color=Darkorange]LEVERAGE[/color]"))
+#
+#	target = target.replace("PRICE", tr("[color=Royalblue]PRICE[/color]"))
+#
+#	target = target.replace("QUEUED COMMANDS", tr("[color=gold]QUEUED COMMANDS[/color]"))
+#	target = target.replace("COMMANDS", tr("[color=gold]COMMANDS[/color]"))
+#	target = target.replace("COMMAND", tr("[color=gold]COMMAND[/color]"))
+#
+#	target = target.replace("GOLD", tr("[color=gold]GOLD[/color]"))
+#	target = target.replace("(", "[color=darkgray](")
+#	target = target.replace(")", ")[/color]")
+#
+#	target = target.replace("DISCARD PILE", tr("[color=gold]DISCARD PILE[/color]"))
+#	target = target.replace("DISCARDED", tr("[color=gold]DISCARDED[/color]"))
+#	target = target.replace("DISCARD", tr("[color=gold]DISCARD[/color]"))
+#
+#	target = target.replace("DECK", tr("[color=gold]DECK[/color]"))
+#	target = target.replace("REMAINING", tr("[color=gold]REMAINING[/color]"))
+#
+#	target = target.replace("REROLLING", tr("[color=gold]REROLLING[/color]"))
+#	target = target.replace("REROLLED", tr("[color=gold]REROLLED[/color]"))
+#	target = target.replace("REROLLS", tr("[color=gold]REROLLS[/color]"))
+#	target = target.replace("REROLL", tr("[color=gold]REROLL[/color]"))
+#
+#	target = target.replace("SHORT SELLING", tr("[color=gold]SHORT SELLING[/color]"))
+#	target = target.replace("SHORT SELLS", tr("[color=gold]SHORT SELL[/color]"))
+#	target = target.replace("SHORT SELL", tr("[color=gold]SHORT SELL[/color]"))
+#
+#	target = target.replace("STACKS", tr("[color=gold]STACKS[/color]"))
+#	target = target.replace("STACK", tr("[color=gold]STACK[/color]"))
+#
+#	target = target.replace("SHOP", tr("[color=gold]SHOP[/color]"))
+#
+#	target = target.replace("CONSUMABLES", tr("[color=gold]CONSUMABLES[/color]"))
+#	target = target.replace("CONSUMABLE", tr("[color=gold]CONSUMABLE[/color]"))
+#
+#	target = target.replace("TOKENS", tr("[color=gold]TOKENS[/color]"))
+#	target = target.replace("TOKEN", tr("[color=gold]TOKEN[/color]"))
+#
+##	# CARD TYPES
+##	target = target.replace("UNCOMMON", tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
+##	target = target.replace("RARE", tr("[color=goldenrod][b]RARE[/b][/color]"))
+##	target = target.replace("UNIQUE", tr("[color=aqua][b]UNIQUE[/b][/color]"))
+##	target = target.replace("CURSED", tr("[color=Mediumorchid][b]CURSED[/b][/color]"))
+#
+#	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
+#	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
+#	target = target.replace("BIRDS", tr("[color=Dodgerblue]BIRDS[/color]"))
+#	target = target.replace("SYSTEMS", tr("[color=Peachpuff]SYSTEMS[/color]"))
+#	target = target.replace("INVESTORS", tr("[color=Lightsalmon]INVESTORS[/color]"))
+#	target = target.replace("???", "[color=Lightcyan]???[/color]")
+#	target = target.replace("MONKEYS", tr("[color=chocolate]MONKEYS[/color]"))
+#	target = target.replace("GLITCHES", tr("[color=magenta]GLITCHES[/color]"))
+#	target = target.replace(tr("AUTHORITIES"), tr("[color=Orchid]AUTHORITIES[/color]"))
+#	target = target.replace(tr("PHARMAS"), tr("[color=Mediumaquamarine]PHARMAS[/color]"))
+#	target = target.replace(tr("IDEOLOGIES"), tr("[color=Lightsteelblue]IDEOLOGIES[/color]"))
+#	target = target.replace(tr("TOOLS"), tr("[color=Orangered]TOOLS[/color]"))
+#
+#	target = target.replace("BULLISH", tr("[color=Lime]BULLISH[/color]"))
+#	target = target.replace("BULL", tr("[color=Lime]BULL[/color]"))
+#	target = target.replace("BEARISH", tr("[color=firebrick]BEARISH[/color]"))
+#	target = target.replace("BEAR", tr("[color=firebrick]BEAR[/color]"))
+#	target = target.replace("BIRD", tr("[color=Dodgerblue]BIRD[/color]"))
+#	target = target.replace("SYSTEM", tr("[color=Peachpuff]SYSTEM[/color]"))
+#	target = target.replace("INVESTOR", tr("[color=Lightsalmon]INVESTOR[/color]"))
+#	target = target.replace("TRAP", tr("[color=Orchid]TRAP[/color]"))
+#	target = target.replace("???", "[color=Lightcyan]???[/color]")
+#	target = target.replace("MONKEY", tr("[color=chocolate]MONKEY[/color]"))
+#	target = target.replace("GLITCH", tr("[color=magenta]GLITCH[/color]"))
+#	target = target.replace(tr("AUTHORITY"), tr("[color=Orchid]AUTHORITY[/color]"))
+#	target = target.replace(tr("PHARMA"), tr("[color=Mediumaquamarine]PHARMA[/color]"))
+#	target = target.replace(tr("IDEOLOGY"), tr("[color=Lightsteelblue]IDEOLOGY[/color]"))
+#	target = target.replace(tr("TOOL"), tr("[color=Orangered]TOOL[/color]"))
+#
+#
+#	target = target.replace("INTERN", tr("[color=gold]INTERN[/color]"))
+#	target = target.replace("SUPERVISOR", tr("[color=gold]SUPERVISOR[/color]"))
+#
+#	target = target.replace("TARGET", tr("[color=firebrick]TARGET[/color]"))
+#	target = target.replace("BALANCE", tr("[color=green]BALANCE[/color]"))
+#
+#	target = target.replace("TRADING", tr("[color=gold]TRADING[/color]"))
+#	target = target.replace("TRADES", tr("[color=gold]TRADES[/color]"))
+#	target = target.replace("TRADE", tr("[color=gold]TRADE[/color]"))
+#
+#	target = target.replace("SKIPPING", tr("[color=gold]SKIPPING[/color]"))
+#	target = target.replace("SKIPS", tr("[color=gold]SKIPS[/color]"))
+#	target = target.replace("SKIP", tr("[color=gold]SKIP[/color]"))
+#
+#	target = target.replace("LOCKING", tr("[color=gold]LOCKING[/color]"))
+#	target = target.replace("LOCKED", tr("[color=gold]LOCKED[/color]"))
+#	target = target.replace("LOCK", tr("[color=gold]LOCK[/color]"))
+#
+#	target = target.replace("MODIFICATIONS", tr("[color=gold]MODIFICATIONS[/color]"))
+#	target = target.replace("MODIFICATION", tr("[color=gold]MODIFICATION[/color]"))
+#	target = target.replace("MODIFIED", tr("[color=gold]MODIFIED[/color]"))
+#	target = target.replace("MODIFYING", tr("[color=gold]MODIFYING[/color]"))
+#	target = target.replace("MODIFY", tr("[color=gold]MODIFY[/color]"))
+#
+#	target = target.replace("COMBOS", tr("[color=gold]COMBOS[/color]"))
+#	target = target.replace("COMBO", tr("[color=gold]COMBO[/color]"))
+#
+#	target = target.replace("TOTAL ASSETS", tr("[color=gold]TOTAL ASSETS[/color]"))
+#	target = target.replace("TOTAL ASSET", tr("[color=gold]TOTAL ASSET[/color]"))
+#
+#	target = target.replace("DELETED", tr("[color=firebrick]DELETED[/color]"))
+#	target = target.replace("DELETES", tr("[color=firebrick]DELETES[/color]"))
+#	target = target.replace("DELETE", tr("[color=firebrick]DELETE[/color]"))
+#
+#
+#	#TAGS
+##	target = target.replace("MADNESS", "[color=red]MADNESS")
+##	target = target.replace("WHIPSAW", "[color=yellow]WHIPSAW")
+##	target = target.replace("ONE UP+", "[color=skyblue]ONE UP+")
+##	target = target.replace("REPEAT", "[color=orange]REPEAT")
+##	target = target.replace("QUICK", "[color=purple]QUICK")
+##	target = target.replace("PANIC", "[color=orange]PANIC")
+##	target = target.replace("VOLATILE", "[color=skyblue]VOLATILE")
+##
+#	return target
+#
+#
+
+
+#func format_text(target: String):
+#
+#	target = target.replace(tr("SHARES"), "[color=Mediumaquamarine]" + tr("SHARES") + "[/color]")
+#
+#	target = target.replace(tr("SHARE"), "[color=Mediumaquamarine]" + tr("SHARE") + "[/color]")
+#
+#	target = target.replace(tr("LEVERAGE RATIO"), "[color=Darkorange]" + tr("LEVERAGE RATIO") + "[/color]")
+#	target = target.replace(tr("LEVERAGE"), "[color=Darkorange]" + tr("LEVERAGE") + "[/color]")
+#
+#	if TranslationServer.get_locale() != "ja":
+#		target = target.replace(tr("PRICES"), "[color=Royalblue]" + tr("PRICES") + "[/color]")
+#		target = target.replace(tr("PRICE"), "[color=Royalblue]" + tr("PRICE") + "[/color]")
+#
+#	target = target.replace(tr("QUEUED COMMANDS"), "[color=gold]" + tr("QUEUED COMMANDS") + "[/color]")
+#	target = target.replace(tr("COMMANDS"), "[color=gold]" + tr("COMMANDS") + "[/color]")
+#	target = target.replace(tr("COMMAND"), "[color=gold]" + tr("COMMAND") + "[/color]")
+#
+#
+#	target = target.replace(tr("GOLD"), "[color=gold]" + tr("GOLD") + "[/color]")
+#	target = target.replace(tr("("), "[color=darkgray]" + tr("("))
+#	target = target.replace(tr(")"), tr(")") + "[/color]")
+#
+#	target = target.replace(tr("DISCARD PILE"), "[color=gold]" + tr("DISCARD PILE") + "[/color]")
+#	target = target.replace(tr("DISCARDED"), "[color=gold]" + tr("DISCARDED") + "[/color]")
+#	target = target.replace(tr("DISCARD"), "[color=gold]" + tr("DISCARD") + "[/color]")
+#
+#
+#
+#	target = target.replace(tr("DECK"), "[color=gold]" + tr("DECK") + "[/color]")
+#
+#	target = target.replace(tr("REMAINING"), "[color=gold]" + tr("REMAINING") + "[/color]")
+#
+#	target = target.replace(tr("REROLLING"), "[color=gold]" + tr("REROLLING") + "[/color]")
+#	target = target.replace(tr("REROLLED"), "[color=gold]" + tr("REROLLED") + "[/color]")
+#	target = target.replace(tr("REROLLS"), "[color=gold]" + tr("REROLLS") + "[/color]")
+#	target = target.replace(tr("REROLL"), "[color=gold]" + tr("REROLL") + "[/color]")
+#
+#	target = target.replace(tr("SHORT SELLING"), "[color=gold]" + tr("SHORT SELLING") + "[/color]")
+#	target = target.replace(tr("SHORT SELLS"), "[color=gold]" + tr("SHORT SELL") + "[/color]")
+#	target = target.replace(tr("SHORT SELL"), "[color=gold]" + tr("SHORT SELL") + "[/color]")
+#
+#	target = target.replace(tr("STACKS"), "[color=gold]" + tr("STACKS") + "[/color]")
+#	target = target.replace(tr("STACK"), "[color=gold]" + tr("STACK") + "[/color]")
+#
+#	target = target.replace(tr("SHOP"), "[color=gold]" + tr("SHOP") + "[/color]")
+#
+#	target = target.replace(tr("CONSUMABLES"), "[color=gold]" + tr("CONSUMABLES") + "[/color]")
+#	target = target.replace(tr("CONSUMABLE"), "[color=gold]" + tr("CONSUMABLE") + "[/color]")
+#
+#	target = target.replace(tr("TOKENS"), "[color=gold]" + tr("TOKENS") + "[/color]")
+#	target = target.replace(tr("TOKEN"), "[color=gold]" + tr("TOKEN") + "[/color]")
+#
+#
+#	target = target.replace(tr("BULLS"), "[color=Lime]" + tr("BULLS") + "[/color]")
+#	target = target.replace(tr("BEARS"), "[color=firebrick]" + tr("BEARS") + "[/color]")
+#	target = target.replace(tr("BIRDS"), "[color=Dodgerblue]" + tr("BIRDS") + "[/color]")
+#	target = target.replace(tr("DISRUPTIONS"), "[color=Indianred]" + tr("DISRUPTIONS") + "[/color]")
+#	target = target.replace(tr("INVESTORS"), "[color=Lightsalmon]" + tr("INVESTORS") + "[/color]")
+#	target = target.replace(tr("TRAPS"), "[color=Orchid]" + tr("TRAPS") + "[/color]")
+#	target = target.replace(tr("???"), "[color=Lightcyan]" + tr("???") + "[/color]")
+#	target = target.replace(tr("MONKEYS"), "[color=chocolate]" + tr("MONKEYS") + "[/color]")
+#	target = target.replace(tr("GLITCHES"), "[color=magenta]" + tr("GLITCHES") + "[/color]")
+#
+#
+#	target = target.replace(tr("BULL"), "[color=Lime]" + tr("BULL") + "[/color]")
+#	target = target.replace(tr("BEAR"), "[color=firebrick]" + tr("BEAR") + "[/color]")
+#	target = target.replace(tr("BIRD"), "[color=Dodgerblue]" + tr("BIRD") + "[/color]")
+#	target = target.replace(tr("DISRUPTION"), "[color=Indianred]" + tr("DISRUPTION") + "[/color]")
+#	target = target.replace(tr("INVESTOR"), "[color=Lightsalmon]" + tr("INVESTOR") + "[/color]")
+#	target = target.replace(tr("JUNK"), "[color=Cornflowerblue]" + tr("JUNK") + "[/color]")
+#	target = target.replace(tr("???"), "[color=Lightcyan]" + tr("???") + "[/color]")
+#	target = target.replace(tr("MONKEY"), "[color=chocolate]" + tr("MONKEY") + "[/color]")
+#	target = target.replace(tr("GLITCH"), "[color=magenta]" + tr("GLITCH") + "[/color]")
+#
+#
+#	target = target.replace(tr("INTERN"), "[color=gold]" + tr("INTERN") + "[/color]")
+#	target = target.replace(tr("SUPERVISOR"), "[color=gold]" + tr("SUPERVISOR") + "[/color]")
+#
+#	target = target.replace(tr("TARGETS"), "[color=firebrick]" + tr("TARGETS") + "[/color]")
+#	target = target.replace(tr("TARGET"), "[color=firebrick]" + tr("TARGET") + "[/color]")
+#	target = target.replace(tr("BALANCE"), "[color=green]" + tr("BALANCE") + "[/color]")
+#
+#
+#	target = target.replace(tr("TRADING"), "[color=gold]" + tr("TRADING") + "[/color]")
+#	target = target.replace(tr("TRADES"), "[color=gold]" + tr("TRADES") + "[/color]")
+#	target = target.replace(tr("TRADE"), "[color=gold]" + tr("TRADE") + "[/color]")
+#
+#	target = target.replace(tr("SKIPPING"), "[color=gold]" + tr("SKIPPING") + "[/color]")
+#	target = target.replace(tr("SKIPS"), "[color=gold]" + tr("SKIPS") + "[/color]")
+#	target = target.replace(tr("SKIP"), "[color=gold]" + tr("SKIP") + "[/color]")
+#
+#	target = target.replace(tr("MODIFICATIONS"), "[color=gold]" + tr("MODIFICATIONS") + "[/color]")
+#	target = target.replace(tr("MODIFICATION"), "[color=gold]" + tr("MODIFICATION") + "[/color]")
+#	target = target.replace(tr("MODIFIED"), "[color=gold]" + tr("MODIFIED") + "[/color]")
+#	target = target.replace(tr("MODIFYING"), "[color=gold]" + tr("MODIFYING") + "[/color]")
+#	target = target.replace(tr("MODIFY"), "[color=gold]" + tr("MODIFY") + "[/color]")
+#
+#
+#	target = target.replace(tr("DEBUFFED"), "[color=gold]" + tr("DEBUFFED") + "[/color]")
+#	target = target.replace(tr("DEBUFFING"), "[color=gold]" + tr("DEBUFFING") + "[/color]")
+#	target = target.replace(tr("DEBUFFS"), "[color=gold]" + tr("DEBUFFS") + "[/color]")
+#	target = target.replace(tr("DEBUFF"), "[color=gold]" + tr("DEBUFF") + "[/color]")
+#
+#	target = target.replace(tr("BUFFED"), "[color=gold]" + tr("BUFFED") + "[/color]")
+#	target = target.replace(tr("BUFFING"), "[color=gold]" + tr("BUFFING") + "[/color]")
+#	target = target.replace(tr("BUFFS"), "[color=gold]" + tr("BUFFS") + "[/color]")
+#	target = target.replace(tr("BUFF"), "[color=gold]" + tr("BUFF") + "[/color]")
+#
+#	target = target.replace(tr("PILLS"), "[color=gold]" + tr("PILLS") + "[/color]")
+#	target = target.replace(tr("PILL"), "[color=gold]" + tr("PILL") + "[/color]")
+#
+#	target = target.replace(tr("COMBOS"), "[color=gold]" + tr("COMBOS") + "[/color]")
+#	target = target.replace(tr("COMBO"), "[color=gold]" + tr("COMBO") + "[/color]")
+#
+#	target = target.replace(tr("TOTAL ASSETS"), "[color=gold]" + tr("TOTAL ASSETS") + "[/color]")
+#	target = target.replace(tr("TOTAL ASSET"), "[color=gold]" + tr("TOTAL ASSET") + "[/color]")
+#
+#	target = target.replace(tr("DELETED"), "[color=firebrick]" + tr("DELETED") + "[/color]")
+#	target = target.replace(tr("DELETES"), "[color=firebrick]" + tr("DELETES") + "[/color]")
+#	target = target.replace(tr("DELETE"), "[color=firebrick]" + tr("DELETE") + "[/color]")
+#
+#
+#
+#
+#
+#	target = target.replace(tr("SHARES"), "[color=Mediumaquamarine]" + tr("SHARES") + "[/color]")
+#	target = target.replace(tr("SHARE"), "[color=Mediumaquamarine]" + tr("SHARE") + "[/color]")
+#
+#	target = target.replace(tr("LEVERAGE RATIO"), "[color=Darkorange]" + tr("LEVERAGE RATIO") + "[/color]")
+#	target = target.replace(tr("LEVERAGE"), "[color=Darkorange]" + tr("LEVERAGE") + "[/color]")
+#
+#	target = target.replace(tr("PRICE"), "[color=Royalblue]" + tr("PRICE") + "[/color]")
+#
+#	target = target.replace(tr("QUEUED COMMANDS"), "[color=gold]" + tr("QUEUED COMMANDS") + "[/color]")
+#	target = target.replace(tr("COMMANDS"), "[color=gold]" + tr("COMMANDS") + "[/color]")
+#	target = target.replace(tr("COMMAND"), "[color=gold]" + tr("COMMAND") + "[/color]")
+#
+#	target = target.replace(tr("GOLD"), "[color=gold]" + tr("GOLD") + "[/color]")
+#	target = target.replace(tr("("), "[color=darkgray]" + tr("("))
+#	target = target.replace(tr(")"), tr(")") + "[/color]")
+#
+#	target = target.replace(tr("DISCARD PILE"), "[color=gold]" + tr("DISCARD PILE") + "[/color]")
+#	target = target.replace(tr("DISCARDED"), "[color=gold]" + tr("DISCARDED") + "[/color]")
+#	target = target.replace(tr("DISCARD"), "[color=gold]" + tr("DISCARD") + "[/color]")
+#
+#	target = target.replace(tr("DECK"), "[color=gold]" + tr("DECK") + "[/color]")
+#	target = target.replace(tr("REMAINING"), "[color=gold]" + tr("REMAINING") + "[/color]")
+#
+#	target = target.replace(tr("REROLLING"), "[color=gold]" + tr("REROLLING") + "[/color]")
+#	target = target.replace(tr("REROLLED"), "[color=gold]" + tr("REROLLED") + "[/color]")
+#	target = target.replace(tr("REROLLS"), "[color=gold]" + tr("REROLLS") + "[/color]")
+#	target = target.replace(tr("REROLL"), "[color=gold]" + tr("REROLL") + "[/color]")
+#
+#	target = target.replace(tr("SHORT SELLING"), "[color=gold]" + tr("SHORT SELLING") + "[/color]")
+#	target = target.replace(tr("SHORT SELLS"), "[color=gold]" + tr("SHORT SELL") + "[/color]")
+#	target = target.replace(tr("SHORT SELL"), "[color=gold]" + tr("SHORT SELL") + "[/color]")
+#
+#	target = target.replace(tr("STACKS"), "[color=gold]" + tr("STACKS") + "[/color]")
+#	target = target.replace(tr("STACK"), "[color=gold]" + tr("STACK") + "[/color]")
+#
+#	target = target.replace(tr("SHOP"), "[color=gold]" + tr("SHOP") + "[/color]")
+#
+#	target = target.replace(tr("CONSUMABLES"), "[color=gold]" + tr("CONSUMABLES") + "[/color]")
+#	target = target.replace(tr("CONSUMABLE"), "[color=gold]" + tr("CONSUMABLE") + "[/color]")
+#
+#	target = target.replace(tr("TOKENS"), "[color=gold]" + tr("TOKENS") + "[/color]")
+#	target = target.replace(tr("TOKEN"), "[color=gold]" + tr("TOKEN") + "[/color]")
+#
+#	target = target.replace(tr("BULLS"), "[color=Lime]" + tr("BULLS") + "[/color]")
+#	target = target.replace(tr("BEARS"), "[color=firebrick]" + tr("BEARS") + "[/color]")
+#	target = target.replace(tr("BIRDS"), "[color=Dodgerblue]" + tr("BIRDS") + "[/color]")
+#	target = target.replace(tr("SYSTEMS"), "[color=Peachpuff]" + tr("SYSTEMS") + "[/color]")
+#	target = target.replace(tr("INVESTORS"), "[color=Lightsalmon]" + tr("INVESTORS") + "[/color]")
+#	target = target.replace(tr("TRAPS"), "[color=Orchid]" + tr("TRAPS") + "[/color]")
+#	target = target.replace(tr("???"), "[color=Lightcyan]" + tr("???") + "[/color]")
+#	target = target.replace(tr("MONKEYS"), "[color=chocolate]" + tr("MONKEYS") + "[/color]")
+#	target = target.replace(tr("GLITCHES"), "[color=magenta]" + tr("GLITCHES") + "[/color]")
+#	target = target.replace(tr("AUTHORITIES"), "[color=Orchid]" + tr("AUTHORITIES") + "[/color]")
+#	target = target.replace(tr("PHARMAS"), "[color=Mediumaquamarine]" + tr("PHARMAS") + "[/color]")
+#	target = target.replace(tr("IDEOLOGIES"), "[color=Lightsteelblue]" + tr("IDEOLOGIES") + "[/color]")
+#	target = target.replace(tr("TOOLS"), "[color=Orangered]" + tr("TOOLS") + "[/color]")
+#
+#	target = target.replace(tr("BULLISH"), "[color=Lime]" + tr("BULLISH") + "[/color]")
+#	target = target.replace(tr("BULL"), "[color=Lime]" + tr("BULL") + "[/color]")
+#	target = target.replace(tr("BEARISH"), "[color=firebrick]" + tr("BEARISH") + "[/color]")
+#	target = target.replace(tr("BEAR"), "[color=firebrick]" + tr("BEAR") + "[/color]")
+#	target = target.replace(tr("BIRD"), "[color=Dodgerblue]" + tr("BIRD") + "[/color]")
+#	target = target.replace(tr("SYSTEM"), "[color=Peachpuff]" + tr("SYSTEM") + "[/color]")
+#	target = target.replace(tr("INVESTOR"), "[color=Lightsalmon]" + tr("INVESTOR") + "[/color]")
+#	target = target.replace(tr("TRAP"), "[color=Orchid]" + tr("TRAP") + "[/color]")
+#	target = target.replace(tr("???"), "[color=Lightcyan]" + tr("???") + "[/color]")
+#	target = target.replace(tr("MONKEY"), "[color=chocolate]" + tr("MONKEY") + "[/color]")
+#	target = target.replace(tr("GLITCH"), "[color=magenta]" + tr("GLITCH") + "[/color]")
+#	target = target.replace(tr("AUTHORITY"), "[color=Orchid]" + tr("AUTHORITY") + "[/color]")
+#	target = target.replace(tr("PHARMA"), "[color=Mediumaquamarine]" + tr("PHARMA") + "[/color]")
+#	target = target.replace(tr("IDEOLOGY"), "[color=Lightsteelblue]" + tr("IDEOLOGY") + "[/color]")
+#	target = target.replace(tr("TOOL"), "[color=Orangered]" + tr("TOOL") + "[/color]")
+#
+#
+#	target = target.replace(tr("INTERN"), "[color=gold]" + tr("INTERN") + "[/color]")
+#	target = target.replace(tr("SUPERVISOR"), "[color=gold]" + tr("SUPERVISOR") + "[/color]")
+#
+#	target = target.replace(tr("TARGET"), "[color=firebrick]" + tr("TARGET") + "[/color]")
+#	target = target.replace(tr("BALANCE"), "[color=green]" + tr("BALANCE") + "[/color]")
+#
+#	target = target.replace(tr("TRADING"), "[color=gold]" + tr("TRADING") + "[/color]")
+#	target = target.replace(tr("TRADES"), "[color=gold]" + tr("TRADES") + "[/color]")
+#	target = target.replace(tr("TRADE"), "[color=gold]" + tr("TRADE") + "[/color]")
+#
+#	target = target.replace(tr("SKIPPING"), "[color=gold]" + tr("SKIPPING") + "[/color]")
+#	target = target.replace(tr("SKIPS"), "[color=gold]" + tr("SKIPS") + "[/color]")
+#	target = target.replace(tr("SKIP"), "[color=gold]" + tr("SKIP") + "[/color]")
+#
+#	target = target.replace(tr("LOCKING"), "[color=gold]" + tr("LOCKING") + "[/color]")
+#	target = target.replace(tr("LOCKED"), "[color=gold]" + tr("LOCKED") + "[/color]")
+#	target = target.replace(tr("LOCK"), "[color=gold]" + tr("LOCK") + "[/color]")
+#
+#	target = target.replace(tr("MODIFICATIONS"), "[color=gold]" + tr("MODIFICATIONS") + "[/color]")
+#	target = target.replace(tr("MODIFICATION"), "[color=gold]" + tr("MODIFICATION") + "[/color]")
+#	target = target.replace(tr("MODIFIED"), "[color=gold]" + tr("MODIFIED") + "[/color]")
+#	target = target.replace(tr("MODIFYING"), "[color=gold]" + tr("MODIFYING") + "[/color]")
+#	target = target.replace(tr("MODIFY"), "[color=gold]" + tr("MODIFY") + "[/color]")
+#
+#	target = target.replace(tr("COMBOS"), "[color=gold]" + tr("COMBOS") + "[/color]")
+#	target = target.replace(tr("COMBO"), "[color=gold]" + tr("COMBO") + "[/color]")
+#
+#	target = target.replace(tr("TOTAL ASSETS"), "[color=gold]" + tr("TOTAL ASSETS") + "[/color]")
+#	target = target.replace(tr("TOTAL ASSET"), "[color=gold]" + tr("TOTAL ASSET") + "[/color]")
+#
+#	target = target.replace(tr("DELETED"), "[color=firebrick]" + tr("DELETED") + "[/color]")
+#	target = target.replace(tr("DELETES"), "[color=firebrick]" + tr("DELETES") + "[/color]")
+#	target = target.replace(tr("DELETE"), "[color=firebrick]" + tr("DELETE") + "[/color]")
+#
+#
+#	return target
+
+
 func format_text(target: String):
+	# Finance & Core Stats
+	target = target.replace(tr("SHARES"), "[color=Mediumaquamarine]" + tr("SHARES") + "[/color]")
+	target = target.replace(tr("SHARE"), "[color=Mediumaquamarine]" + tr("SHARE") + "[/color]")
 	
-	target = target.replace(tr("SHARES"), tr("[color=Mediumaquamarine]SHARES[/color]"))
-	
-	target = target.replace(tr("SHARE"), tr("[color=Mediumaquamarine]SHARE[/color]"))
-	
-	target = target.replace(tr("LEVERAGE RATIO"), tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
-	target = target.replace(tr("LEVERAGE"), tr("[color=Darkorange]LEVERAGE[/color]"))
+	target = target.replace(tr("LEVERAGE RATIO"), "[color=Darkorange]" + tr("LEVERAGE RATIO") + "[/color]")
+	target = target.replace(tr("LEVERAGE"), "[color=Darkorange]" + tr("LEVERAGE") + "[/color]")
 	
 	if TranslationServer.get_locale() != "ja":
-		target = target.replace(tr("PRICES"), tr("[color=Royalblue]PRICES[/color]"))
-		target = target.replace(tr("PRICE"), tr("[color=Royalblue]PRICE[/color]"))
+		target = target.replace(tr("PRICES"), "[color=Royalblue]" + tr("PRICES") + "[/color]")
+		target = target.replace(tr("PRICE"), "[color=Royalblue]" + tr("PRICE") + "[/color]")
 	
-	target = target.replace(tr("QUEUED COMMANDS"), tr("[color=gold]QUEUED COMMANDS[/color]"))
-	target = target.replace(tr("COMMANDS"), tr("[color=gold]COMMANDS[/color]"))
-	target = target.replace(tr("COMMAND"), tr("[color=gold]COMMAND[/color]"))
-	
-	
-	target = target.replace(tr("GOLD"), tr("[color=gold]GOLD[/color]"))
-	target = target.replace("(", "[color=darkgray](")
-	target = target.replace(")", ")[/color]")
-	
-	target = target.replace(tr("DISCARD PILE"), tr("[color=gold]DISCARD PILE[/color]"))
-	target = target.replace(tr("DISCARDED"), tr("[color=gold]DISCARDED[/color]"))
-	target = target.replace(tr("DISCARD"), tr("[color=gold]DISCARD[/color]"))
-	
-	
-	
-	target = target.replace(tr("DECK"), tr("[color=gold]DECK[/color]"))
-	
-	target = target.replace(tr("REMAINING"), tr("[color=gold]REMAINING[/color]"))
-	
-	target = target.replace(tr("REROLLING"), tr("[color=gold]REROLLING[/color]"))
-	target = target.replace(tr("REROLLED"), tr("[color=gold]REROLLED[/color]"))
-	target = target.replace(tr("REROLLS"), tr("[color=gold]REROLLS[/color]"))
-	target = target.replace(tr("REROLL"), tr("[color=gold]REROLL[/color]"))
-	
-	target = target.replace(tr("SHORT SELLING"), tr("[color=gold]SHORT SELLING[/color]"))
-	target = target.replace(tr("SHORT SELLS"), tr("[color=gold]SHORT SELL[/color]"))
-	target = target.replace(tr("SHORT SELL"), tr("[color=gold]SHORT SELL[/color]"))
-	
-	target = target.replace(tr("STACKS"), tr("[color=gold]STACKS[/color]"))
-	target = target.replace(tr("STACK"), tr("[color=gold]STACK[/color]"))
-	
-	target = target.replace(tr("SHOP"), tr("[color=gold]SHOP[/color]"))
-	
-	target = target.replace(tr("CONSUMABLES"), tr("[color=gold]CONSUMABLES[/color]"))
-	target = target.replace(tr("CONSUMABLE"), tr("[color=gold]CONSUMABLE[/color]"))
-	
-	target = target.replace(tr("TOKENS"), tr("[color=gold]TOKENS[/color]"))
-	target = target.replace(tr("TOKEN"), tr("[color=gold]TOKEN[/color]"))
-	
-	
-	#CARD TYPES
-	target = target.replace(tr("UNCOMMON"), tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
-	target = target.replace(tr("RARE"), tr("[color=goldenrod][b]RARE[/b][/color]"))
-	
-	
-	target = target.replace(tr("BULLS"), tr("[color=Lime]BULLS[/color]"))
-	target = target.replace(tr("BEARS"), tr("[color=firebrick]BEARS[/color]"))
-	target = target.replace(tr("BIRDS"), tr("[color=Dodgerblue]BIRDS[/color]"))
-	target = target.replace(tr("DISRUPTIONS"), tr("[color=Indianred]DISRUPTIONS[/color]"))
-	target = target.replace(tr("INVESTORS"), tr("[color=Lightsalmon]INVESTORS[/color]"))
-	target = target.replace(tr("TRAPS"), tr("[color=Orchid]TRAPS[/color]"))
-	target = target.replace("???", "[color=Lightcyan]???[/color]")
-	target = target.replace(tr("MONKEYS"), tr("[color=chocolate]MONKEYS[/color]"))
-	target = target.replace(tr("GLITCHES"), tr("[color=magenta]GLITCHES[/color]"))
-	
-	
-	target = target.replace(tr("BULL"), tr("[color=Lime]BULL[/color]"))
-	target = target.replace(tr("BEAR"), tr("[color=firebrick]BEAR[/color]"))
-	target = target.replace(tr("BIRD"), tr("[color=Dodgerblue]BIRD[/color]"))
-	target = target.replace(tr("DISRUPTION"), tr("[color=Indianred]DISRUPTION[/color]"))
-	target = target.replace(tr("INVESTOR"), tr("[color=Lightsalmon]INVESTOR[/color]"))
-	target = target.replace(tr("JUNK"), tr("[color=Cornflowerblue]JUNK[/color]"))
-	target = target.replace("???", "[color=Lightcyan]???[/color]")
-	target = target.replace(tr("MONKEY"), tr("[color=chocolate]MONKEY[/color]"))
-	target = target.replace(tr("GLITCH"), tr("[color=magenta]GLITCH[/color]"))
-	
-	
-	target = target.replace(tr("INTERN"), tr("[color=gold]INTERN[/color]"))
-	target = target.replace(tr("SUPERVISOR"), tr("[color=gold]SUPERVISOR[/color]"))
-	
-	target = target.replace(tr("TARGETS"), tr("[color=firebrick]TARGETS[/color]"))
-	target = target.replace(tr("TARGET"), tr("[color=firebrick]TARGET[/color]"))
-	target = target.replace(tr("BALANCE"), tr("[color=green]BALANCE[/color]"))
-	
-	
-	target = target.replace(tr("TRADING"), tr("[color=gold]TRADING[/color]"))
-	target = target.replace(tr("TRADES"), tr("[color=gold]TRADES[/color]"))
-	target = target.replace(tr("TRADE"), tr("[color=gold]TRADE[/color]"))
-	
-	target = target.replace(tr("SKIPPING"), tr("[color=gold]SKIPPING[/color]"))
-	target = target.replace(tr("SKIPS"), tr("[color=gold]SKIPS[/color]"))
-	target = target.replace(tr("SKIP"), tr("[color=gold]SKIP[/color]"))
-	
-	target = target.replace(tr("MODIFICATIONS"), tr("[color=gold]MODIFICATIONS[/color]"))
-	target = target.replace(tr("MODIFICATION"), tr("[color=gold]MODIFICATION[/color]"))
-	target = target.replace(tr("MODIFIED"), tr("[color=gold]MODIFIED[/color]"))
-	target = target.replace(tr("MODIFYING"), tr("[color=gold]MODIFYING[/color]"))
-	target = target.replace(tr("MODIFY"), tr("[color=gold]MODIFY[/color]"))
-	
-#	target = target.replace(tr("BOOSTER"), tr("[color=gold]BOOSTER[/color]"))
-#	target = target.replace(tr("BOOSTED"), tr("[color=gold]BOOSTED[/color]"))
-#	target = target.replace(tr("BOOSTS"), tr("[color=gold]BOOSTS[/color]"))
-#	target = target.replace(tr("BOOST"), tr("[color=gold]BOOST[/color]"))
-	
-	target = target.replace(tr("DEBUFFED"), tr("[color=gold]DEBUFFED[/color]"))
-	target = target.replace(tr("DEBUFFING"), tr("[color=gold]DEBUFFING[/color]"))
-	target = target.replace(tr("DEBUFFS"), tr("[color=gold]DEBUFFS[/color]"))
-	target = target.replace(tr("DEBUFF"), tr("[color=gold]DEBUFF[/color]"))
-	
-	target = target.replace(tr("BUFFED"), tr("[color=gold]BUFFED[/color]"))
-	target = target.replace(tr("BUFFING"), tr("[color=gold]BUFFING[/color]"))
-	target = target.replace(tr("BUFFS"), tr("[color=gold]BUFFS[/color]"))
-	target = target.replace(tr("BUFF"), tr("[color=gold]BUFF[/color]"))
-	
-	target = target.replace(tr("PILLS"), tr("[color=gold]PILLS[/color]"))
-	target = target.replace(tr("PILL"), tr("[color=gold]PILL[/color]"))
-	
-	target = target.replace(tr("COMBOS"), tr("[color=gold]COMBOS[/color]"))
-	target = target.replace(tr("COMBO"), tr("[color=gold]COMBO[/color]"))
-	
-	target = target.replace(tr("TOTAL ASSETS"), tr("[color=gold]TOTAL ASSETS[/color]"))
-	target = target.replace(tr("TOTAL ASSET"), tr("[color=gold]TOTAL ASSET[/color]"))
+	target = target.replace(tr("BALANCE"), "[color=green]" + tr("BALANCE") + "[/color]")
+	target = target.replace(tr("TOTAL ASSETS"), "[color=gold]" + tr("TOTAL ASSETS") + "[/color]")
+	target = target.replace(tr("TOTAL ASSET"), "[color=gold]" + tr("TOTAL ASSET") + "[/color]")
 
-	target = target.replace(tr("DELETED"), tr("[color=firebrick]DELETED[/color]"))
-	target = target.replace(tr("DELETES"), tr("[color=firebrick]DELETES[/color]"))
-	target = target.replace(tr("DELETE"), tr("[color=firebrick]DELETE[/color]"))
+	# Deck & Card Mechanics
+	target = target.replace(tr("QUEUED COMMANDS"), "[color=gold]" + tr("QUEUED COMMANDS") + "[/color]")
+	target = target.replace(tr("COMMANDS"), "[color=gold]" + tr("COMMANDS") + "[/color]")
+	target = target.replace(tr("COMMAND"), "[color=gold]" + tr("COMMAND") + "[/color]")
 	
+	target = target.replace(tr("DISCARD PILE"), "[color=gold]" + tr("DISCARD PILE") + "[/color]")
+	target = target.replace(tr("DISCARDED"), "[color=gold]" + tr("DISCARDED") + "[/color]")
+	target = target.replace(tr("DISCARD"), "[color=gold]" + tr("DISCARD") + "[/color]")
 	
+	target = target.replace(tr("DECK"), "[color=gold]" + tr("DECK") + "[/color]")
+	target = target.replace(tr("REMAINING"), "[color=gold]" + tr("REMAINING") + "[/color]")
+	target = target.replace(tr("STACKS"), "[color=gold]" + tr("STACKS") + "[/color]")
+	target = target.replace(tr("STACK"), "[color=gold]" + tr("STACK") + "[/color]")
+	target = target.replace(tr("COMBOS"), "[color=gold]" + tr("COMBOS") + "[/color]")
+	target = target.replace(tr("COMBO"), "[color=gold]" + tr("COMBO") + "[/color]")
+
+	# Actions & Status
+	target = target.replace(tr("REROLLING"), "[color=gold]" + tr("REROLLING") + "[/color]")
+	target = target.replace(tr("REROLLED"), "[color=gold]" + tr("REROLLED") + "[/color]")
+	target = target.replace(tr("REROLLS"), "[color=gold]" + tr("REROLLS") + "[/color]")
+	target = target.replace(tr("REROLL"), "[color=gold]" + tr("REROLL") + "[/color]")
 	
+	target = target.replace(tr("SHORT SELLING"), "[color=gold]" + tr("SHORT SELLING") + "[/color]")
+	target = target.replace(tr("SHORT SELLS"), "[color=gold]" + tr("SHORT SELLS") + "[/color]")
+	target = target.replace(tr("SHORT SELL"), "[color=gold]" + tr("SHORT SELL") + "[/color]")
 	
+	target = target.replace(tr("TRADING"), "[color=gold]" + tr("TRADING") + "[/color]")
+	target = target.replace(tr("TRADES"), "[color=gold]" + tr("TRADES") + "[/color]")
+	target = target.replace(tr("TRADE"), "[color=gold]" + tr("TRADE") + "[/color]")
 	
-	target = target.replace("SHARES", tr("[color=Mediumaquamarine]SHARES[/color]"))
-	target = target.replace("SHARE", tr("[color=Mediumaquamarine]SHARE[/color]"))
+	target = target.replace(tr("SKIPPING"), "[color=gold]" + tr("SKIPPING") + "[/color]")
+	target = target.replace(tr("SKIPS"), "[color=gold]" + tr("SKIPS") + "[/color]")
+	target = target.replace(tr("SKIP"), "[color=gold]" + tr("SKIP") + "[/color]")
 
-	target = target.replace("LEVERAGE RATIO", tr("[color=Darkorange]LEVERAGE RATIO[/color]"))
-	target = target.replace("LEVERAGE", tr("[color=Darkorange]LEVERAGE[/color]"))
+	target = target.replace(tr("LOCKING"), "[color=gold]" + tr("LOCKING") + "[/color]")
+	target = target.replace(tr("LOCKED"), "[color=gold]" + tr("LOCKED") + "[/color]")
+	target = target.replace(tr("LOCK"), "[color=gold]" + tr("LOCK") + "[/color]")
 
-	target = target.replace("PRICE", tr("[color=Royalblue]PRICE[/color]"))
-
-	target = target.replace("QUEUED COMMANDS", tr("[color=gold]QUEUED COMMANDS[/color]"))
-	target = target.replace("COMMANDS", tr("[color=gold]COMMANDS[/color]"))
-	target = target.replace("COMMAND", tr("[color=gold]COMMAND[/color]"))
-
-	target = target.replace("GOLD", tr("[color=gold]GOLD[/color]"))
-	target = target.replace("(", "[color=darkgray](")
-	target = target.replace(")", ")[/color]")
-
-	target = target.replace("DISCARD PILE", tr("[color=gold]DISCARD PILE[/color]"))
-	target = target.replace("DISCARDED", tr("[color=gold]DISCARDED[/color]"))
-	target = target.replace("DISCARD", tr("[color=gold]DISCARD[/color]"))
-
-	target = target.replace("DECK", tr("[color=gold]DECK[/color]"))
-	target = target.replace("REMAINING", tr("[color=gold]REMAINING[/color]"))
-
-	target = target.replace("REROLLING", tr("[color=gold]REROLLING[/color]"))
-	target = target.replace("REROLLED", tr("[color=gold]REROLLED[/color]"))
-	target = target.replace("REROLLS", tr("[color=gold]REROLLS[/color]"))
-	target = target.replace("REROLL", tr("[color=gold]REROLL[/color]"))
-
-	target = target.replace("SHORT SELLING", tr("[color=gold]SHORT SELLING[/color]"))
-	target = target.replace("SHORT SELLS", tr("[color=gold]SHORT SELL[/color]"))
-	target = target.replace("SHORT SELL", tr("[color=gold]SHORT SELL[/color]"))
-
-	target = target.replace("STACKS", tr("[color=gold]STACKS[/color]"))
-	target = target.replace("STACK", tr("[color=gold]STACK[/color]"))
-
-	target = target.replace("SHOP", tr("[color=gold]SHOP[/color]"))
-
-	target = target.replace("CONSUMABLES", tr("[color=gold]CONSUMABLES[/color]"))
-	target = target.replace("CONSUMABLE", tr("[color=gold]CONSUMABLE[/color]"))
-
-	target = target.replace("TOKENS", tr("[color=gold]TOKENS[/color]"))
-	target = target.replace("TOKEN", tr("[color=gold]TOKEN[/color]"))
-
-	# CARD TYPES
-	target = target.replace("UNCOMMON", tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]"))
-	target = target.replace("RARE", tr("[color=goldenrod][b]RARE[/b][/color]"))
-	target = target.replace("UNIQUE", tr("[color=aqua][b]UNIQUE[/b][/color]"))
-	target = target.replace("CURSED", tr("[color=Mediumorchid][b]CURSED[/b][/color]"))
-
-	target = target.replace("BULLS", tr("[color=Lime]BULLS[/color]"))
-	target = target.replace("BEARS", tr("[color=firebrick]BEARS[/color]"))
-	target = target.replace("BIRDS", tr("[color=Dodgerblue]BIRDS[/color]"))
-	target = target.replace("SYSTEMS", tr("[color=Peachpuff]SYSTEMS[/color]"))
-	target = target.replace("INVESTORS", tr("[color=Lightsalmon]INVESTORS[/color]"))
-	target = target.replace("TRAPS", tr("[color=Orchid]TRAPS[/color]"))
-	target = target.replace("???", "[color=Lightcyan]???[/color]")
-	target = target.replace("MONKEYS", tr("[color=chocolate]MONKEYS[/color]"))
-	target = target.replace("GLITCHES", tr("[color=magenta]GLITCHES[/color]"))
-	target = target.replace(tr("AUTHORITIES"), tr("[color=Orchid]AUTHORITIES[/color]"))
-	target = target.replace(tr("PHARMAS"), tr("[color=Mediumaquamarine]PHARMAS[/color]"))
-	target = target.replace(tr("IDEOLOGIES"), tr("[color=Lightsteelblue]IDEOLOGIES[/color]"))
-	target = target.replace(tr("TOOLS"), tr("[color=Orangered]TOOLS[/color]"))
+	target = target.replace(tr("DELETED"), "[color=firebrick]" + tr("DELETED") + "[/color]")
+	target = target.replace(tr("DELETES"), "[color=firebrick]" + tr("DELETES") + "[/color]")
+	target = target.replace(tr("DELETE"), "[color=firebrick]" + tr("DELETE") + "[/color]")
 	
-	target = target.replace("BULLISH", tr("[color=Lime]BULLISH[/color]"))
-	target = target.replace("BULL", tr("[color=Lime]BULL[/color]"))
-	target = target.replace("BEARISH", tr("[color=firebrick]BEARISH[/color]"))
-	target = target.replace("BEAR", tr("[color=firebrick]BEAR[/color]"))
-	target = target.replace("BIRD", tr("[color=Dodgerblue]BIRD[/color]"))
-	target = target.replace("SYSTEM", tr("[color=Peachpuff]SYSTEM[/color]"))
-	target = target.replace("INVESTOR", tr("[color=Lightsalmon]INVESTOR[/color]"))
-	target = target.replace("TRAP", tr("[color=Orchid]TRAP[/color]"))
-	target = target.replace("???", "[color=Lightcyan]???[/color]")
-	target = target.replace("MONKEY", tr("[color=chocolate]MONKEY[/color]"))
-	target = target.replace("GLITCH", tr("[color=magenta]GLITCH[/color]"))
-	target = target.replace(tr("AUTHORITY"), tr("[color=Orchid]AUTHORITY[/color]"))
-	target = target.replace(tr("PHARMA"), tr("[color=Mediumaquamarine]PHARMA[/color]"))
-	target = target.replace(tr("IDEOLOGY"), tr("[color=Lightsteelblue]IDEOLOGY[/color]"))
-	target = target.replace(tr("TOOL"), tr("[color=Orangered]TOOL[/color]"))
+	# Modification & Buffs
+	target = target.replace(tr("MODIFICATIONS"), "[color=gold]" + tr("MODIFICATIONS") + "[/color]")
+	target = target.replace(tr("MODIFICATION"), "[color=gold]" + tr("MODIFICATION") + "[/color]")
+	target = target.replace(tr("MODIFIED"), "[color=gold]" + tr("MODIFIED") + "[/color]")
+	target = target.replace(tr("MODIFYING"), "[color=gold]" + tr("MODIFYING") + "[/color]")
+	target = target.replace(tr("MODIFY"), "[color=gold]" + tr("MODIFY") + "[/color]")
+
+	target = target.replace(tr("DEBUFFED"), "[color=gold]" + tr("DEBUFFED") + "[/color]")
+	target = target.replace(tr("DEBUFFING"), "[color=gold]" + tr("DEBUFFING") + "[/color]")
+	target = target.replace(tr("DEBUFFS"), "[color=gold]" + tr("DEBUFFS") + "[/color]")
+	target = target.replace(tr("DEBUFF"), "[color=gold]" + tr("DEBUFF") + "[/color]")
 	
+	target = target.replace(tr("BUFFED"), "[color=gold]" + tr("BUFFED") + "[/color]")
+	target = target.replace(tr("BUFFING"), "[color=gold]" + tr("BUFFING") + "[/color]")
+	target = target.replace(tr("BUFFS"), "[color=gold]" + tr("BUFFS") + "[/color]")
+	target = target.replace(tr("BUFF"), "[color=gold]" + tr("BUFF") + "[/color]")
+
+	# Entity Types
+	target = target.replace(tr("BULLISH"), "[color=Lime]" + tr("BULLISH") + "[/color]")
+	target = target.replace(tr("BULLS"), "[color=Lime]" + tr("BULLS") + "[/color]")
+	target = target.replace(tr("BULL"), "[color=Lime]" + tr("BULL") + "[/color]")
 	
-	target = target.replace("INTERN", tr("[color=gold]INTERN[/color]"))
-	target = target.replace("SUPERVISOR", tr("[color=gold]SUPERVISOR[/color]"))
-
-	target = target.replace("TARGET", tr("[color=firebrick]TARGET[/color]"))
-	target = target.replace("BALANCE", tr("[color=green]BALANCE[/color]"))
-
-	target = target.replace("TRADING", tr("[color=gold]TRADING[/color]"))
-	target = target.replace("TRADES", tr("[color=gold]TRADES[/color]"))
-	target = target.replace("TRADE", tr("[color=gold]TRADE[/color]"))
-
-	target = target.replace("SKIPPING", tr("[color=gold]SKIPPING[/color]"))
-	target = target.replace("SKIPS", tr("[color=gold]SKIPS[/color]"))
-	target = target.replace("SKIP", tr("[color=gold]SKIP[/color]"))
+	target = target.replace(tr("BEARISH"), "[color=firebrick]" + tr("BEARISH") + "[/color]")
+	target = target.replace(tr("BEARS"), "[color=firebrick]" + tr("BEARS") + "[/color]")
+	target = target.replace(tr("BEAR"), "[color=firebrick]" + tr("BEAR") + "[/color]")
 	
-	target = target.replace("LOCKING", tr("[color=gold]LOCKING[/color]"))
-	target = target.replace("LOCKED", tr("[color=gold]LOCKED[/color]"))
-	target = target.replace("LOCK", tr("[color=gold]LOCK[/color]"))
-
-	target = target.replace("MODIFICATIONS", tr("[color=gold]MODIFICATIONS[/color]"))
-	target = target.replace("MODIFICATION", tr("[color=gold]MODIFICATION[/color]"))
-	target = target.replace("MODIFIED", tr("[color=gold]MODIFIED[/color]"))
-	target = target.replace("MODIFYING", tr("[color=gold]MODIFYING[/color]"))
-	target = target.replace("MODIFY", tr("[color=gold]MODIFY[/color]"))
-
-	target = target.replace("COMBOS", tr("[color=gold]COMBOS[/color]"))
-	target = target.replace("COMBO", tr("[color=gold]COMBO[/color]"))
-
-	target = target.replace("TOTAL ASSETS", tr("[color=gold]TOTAL ASSETS[/color]"))
-	target = target.replace("TOTAL ASSET", tr("[color=gold]TOTAL ASSET[/color]"))
-
-	target = target.replace("DELETED", tr("[color=firebrick]DELETED[/color]"))
-	target = target.replace("DELETES", tr("[color=firebrick]DELETES[/color]"))
-	target = target.replace("DELETE", tr("[color=firebrick]DELETE[/color]"))
-
+	target = target.replace(tr("BIRDS"), "[color=Dodgerblue]" + tr("BIRDS") + "[/color]")
+	target = target.replace(tr("BIRD"), "[color=Dodgerblue]" + tr("BIRD") + "[/color]")
 	
-	#TAGS
-#	target = target.replace("MADNESS", "[color=red]MADNESS")
-#	target = target.replace("WHIPSAW", "[color=yellow]WHIPSAW")
-#	target = target.replace("ONE UP+", "[color=skyblue]ONE UP+")
-#	target = target.replace("REPEAT", "[color=orange]REPEAT")
-#	target = target.replace("QUICK", "[color=purple]QUICK")
-#	target = target.replace("PANIC", "[color=orange]PANIC")
-#	target = target.replace("VOLATILE", "[color=skyblue]VOLATILE")
-#
+	target = target.replace(tr("SYSTEMS"), "[color=Peachpuff]" + tr("SYSTEMS") + "[/color]")
+	target = target.replace(tr("SYSTEM"), "[color=Peachpuff]" + tr("SYSTEM") + "[/color]")
+	
+	target = target.replace(tr("INVESTORS"), "[color=Lightsalmon]" + tr("INVESTORS") + "[/color]")
+	target = target.replace(tr("INVESTOR"), "[color=Lightsalmon]" + tr("INVESTOR") + "[/color]")
+	
+	target = target.replace(tr("PHARMAS"), "[color=Mediumaquamarine]" + tr("PHARMAS") + "[/color]")
+	target = target.replace(tr("PHARMA"), "[color=Mediumaquamarine]" + tr("PHARMA") + "[/color]")
+	
+	target = target.replace(tr("IDEOLOGIES"), "[color=Lightsteelblue]" + tr("IDEOLOGIES") + "[/color]")
+	target = target.replace(tr("IDEOLOGY"), "[color=Lightsteelblue]" + tr("IDEOLOGY") + "[/color]")
+	
+	target = target.replace(tr("TOOLS"), "[color=Orangered]" + tr("TOOLS") + "[/color]")
+	target = target.replace(tr("TOOL"), "[color=Orangered]" + tr("TOOL") + "[/color]")
+	
+	target = target.replace(tr("MONKEYS"), "[color=chocolate]" + tr("MONKEYS") + "[/color]")
+	target = target.replace(tr("MONKEY"), "[color=chocolate]" + tr("MONKEY") + "[/color]")
+	
+	target = target.replace(tr("GLITCHES"), "[color=magenta]" + tr("GLITCHES") + "[/color]")
+	target = target.replace(tr("GLITCH"), "[color=magenta]" + tr("GLITCH") + "[/color]")
+	
+	target = target.replace(tr("AUTHORITIES"), "[color=Orchid]" + tr("AUTHORITIES") + "[/color]")
+	target = target.replace(tr("AUTHORITY"), "[color=Orchid]" + tr("AUTHORITY") + "[/color]")
+	
+	target = target.replace(tr("TRAPS"), "[color=Orchid]" + tr("TRAPS") + "[/color]")
+	target = target.replace(tr("TRAP"), "[color=Orchid]" + tr("TRAP") + "[/color]")
+
+	target = target.replace(tr("DISRUPTIONS"), "[color=Indianred]" + tr("DISRUPTIONS") + "[/color]")
+	target = target.replace(tr("???"), "[color=Lightcyan]" + tr("???") + "[/color]")
+	
+	# Items & Roles
+	target = target.replace(tr("SHOP"), "[color=gold]" + tr("SHOP") + "[/color]")
+	target = target.replace(tr("CONSUMABLES"), "[color=gold]" + tr("CONSUMABLES") + "[/color]")
+	target = target.replace(tr("CONSUMABLE"), "[color=gold]" + tr("CONSUMABLE") + "[/color]")
+	target = target.replace(tr("TOKENS"), "[color=gold]" + tr("TOKENS") + "[/color]")
+	target = target.replace(tr("TOKEN"), "[color=gold]" + tr("TOKEN") + "[/color]")
+	target = target.replace(tr("PILLS"), "[color=gold]" + tr("PILLS") + "[/color]")
+	target = target.replace(tr("PILL"), "[color=gold]" + tr("PILL") + "[/color]")
+	target = target.replace(tr("INTERN"), "[color=gold]" + tr("INTERN") + "[/color]")
+	target = target.replace(tr("SUPERVISOR"), "[color=gold]" + tr("SUPERVISOR") + "[/color]")
+	
+	target = target.replace(tr("TARGETS"), "[color=firebrick]" + tr("TARGETS") + "[/color]")
+	target = target.replace(tr("TARGET"), "[color=firebrick]" + tr("TARGET") + "[/color]")
+	
+	# Punctuation
+	target = target.replace(("("), "[color=darkgray](")
+	target = target.replace((")"), ")[/color]")
+	target = target.replace(("（"), "[color=darkgray]（")
+	target = target.replace(("）"), "）[/color]")
+	
+	target = target.replace(("PERMANENTLY"), "PERMENENTLY")
+	
 	return target
-
-
-
-
-
-
-
 
 func _on_preview_hover_button_toggled(button_pressed):
 	if button_pressed == true:
@@ -4118,9 +4639,163 @@ func _on_unlock_all_button_pressed():
 
 func _on_steam_link_pressed():
 	var isrunning = Steam.isSteamRunning()
-	var id = OS.get_environment("SteamAppID")
+	var has_product = Steam.isSubscribed()
+	var id = 3166810#OS.get_environment("SteamAppID")
 	print("gggggg", id)
-	if isrunning == false:
-		OS.shell_open("https://store.steampowered.com/app/" + str(id) + "/Insider_Trading_Demo/")
-	else:	
+	if isrunning == true and has_product == true:
 		Steam.activateGameOverlayToStore(int(id))
+	else:
+		OS.shell_open("https://store.steampowered.com/app/" + str(id))
+
+
+
+func demo_translation_text():
+	var trans1 = tr("BUY NOW")
+	var trans2 = tr("FULL VERSION")
+	var trans3 = tr("FOR THE FULL GAME")
+	
+
+
+func _on_delete_history_button_pressed():
+	trigger_simple_popup(tr("DELETE ALL HISTORY"), tr("DO YOU REALLY WISH TO DELETE ALL HISTORY? \nTHIS WILL DELETE ALL ARCHIVED GAME FILES."), 2)
+	for x in history_container.get_child_count():
+		var target = history_container.get_child(x)
+		target.queue_free()
+	
+	history_window.visible = false
+
+func _on_reset_winrate_button_pressed():
+	trigger_simple_popup(tr("RESET WIN RATE"), tr("DO YOU REALLY WISH TO RESET WIN RATE? \nTHIS WILL RESET GAME COUNT TO ZERO."), 3)
+	for x in history_container.get_child_count():
+		var target = history_container.get_child(x)
+		target.queue_free()
+	
+	history_window.visible = false
+
+
+
+
+
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("BBBBBBBB get_content_height, ", target.get_content_height())
+	
+	target.text = initial_text
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		while target.get_line_count() > 1:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+	
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	
+	var initial_text : String = target.text
+	var initial_offset = 0
+	var initial_size = target.size.y
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	target.text = initial_text
+	
+	
+#	var max_line = 1
+#
+#	max_line += target.text.count(" ")
+#
+#
+	
+	if target.get_content_height() > initial_size:
+		
+		print("xxxxx 1")
+		var x = 0
+		
+		if target.text.count(" ") == 1:
+			print("xxxxx 2")
+			target.text = target.text.replace(" ", "\n")
+		
+		while target.get_content_height() > initial_size:
+			print("xxxxx 3")
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			
+	var new_offset = initial_size - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2	
+
+
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+	
+	
+	
+@onready var credits_title = $Credits/Panel/CreditsTitle
+@onready var credits_sub_title = $Credits/Panel/CreditsSubTitle
+@onready var delete_history_button = $HistoryWindow/HBoxContainer/DeleteHistoryButton
+@onready var reset_winrate_button = $HistoryWindow/HBoxContainer/ResetWinrateButton
+
+func setup_text_ui():
+	adjust_font_size_multline(credits_title)
+	credits_sub_title.text = credits_sub_title.text.replace("GAMES", "STUDIO")
+	
+	
+	adjust_font_size(save_number_1, 40)
+	adjust_font_size(save_number_2, 40)
+	adjust_font_size(save_number_3, 40)
+	
+	adjust_font_size(confirm_no_data_5, 20)
+	
+	
+	adjust_font_size_button(delete_history_button, 16, 160, 180)
+	adjust_font_size_button(reset_winrate_button, 16, 160, 180)
+	
+	adjust_font_size(winrate_label, 24, 8, 6)
+	

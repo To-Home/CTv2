@@ -1,6 +1,6 @@
 [gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://dgf7gukpu5kxk" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://dk6hxpk846362" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -925,9 +925,9 @@ script = ExtResource("10_xnsd4")
 [node name="MasterSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 151.0
+offset_top = 155.0
 offset_right = 280.0
-offset_bottom = 170.0
+offset_bottom = 174.0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")
@@ -940,9 +940,9 @@ value = 22.0
 [node name="SfxSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 201.0
+offset_top = 214.0
 offset_right = 280.0
-offset_bottom = 219.0
+offset_bottom = 232.0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")
@@ -955,9 +955,9 @@ value = 22.0
 [node name="MusicSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 252.0
+offset_top = 274.0
 offset_right = 280.0
-offset_bottom = 270.0
+offset_bottom = 292.0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")

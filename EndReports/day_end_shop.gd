@@ -372,7 +372,7 @@ func _ready():
 	if mainscreen.temp_additional_perk_cost == 0:
 		perk_price_text.text = "[center]" + str(perk_cost_real) + tr(" TOKENS")
 	else:
-		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + tr("[/color] TOKENS")
+		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + "[/color]" + tr(" TOKENS")
 		
 		
 		

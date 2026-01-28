@@ -344,7 +344,7 @@ var norm_items : Dictionary = {
 	"2001" : {
 		"name" : tr("RECYCLER"),
 		"thumbnail" : load("res://Graphics/UI/remakeperkicons/recycle.png"),
-		"desc" : "EVERYTIME A QUEUED CARD IS REMOVED, PRICE +9%",
+		"desc" : "EVERY TIME A QUEUED CARD IS REMOVED, PRICE +9%",
 		"price" : 7,
 		"sellprice" : 0,
 		"TYPE" : "PASSIVE",
@@ -1921,7 +1921,7 @@ func passive_item_12(mainscreen: main = null, mybutton = null):
 func setup_desc_12(mainscreen: main = null, mybutton = null) -> String:
 	var xxx = str(mainscreen.tokens)
 	
-	var desc = "1.1x LEVERAGE, EVERYTIME THE SHARE AMOUNT CHANGES"
+	var desc = "1.1x LEVERAGE, EVERY TIME THE SHARE AMOUNT CHANGES"
 	
 	return desc
 	
@@ -1946,7 +1946,7 @@ func setup_desc_13(mainscreen: main = null, mybutton = null) -> String:
 	
 	var xxx = str(1.5 + x)
 	
-	var desc = xxx + "x LEVERAGE ON DAY END.\n\nGAIN AMOUNT INCREASES BY 0.5x FOR EVERY $10 UNDER $100 OF CURRENT PRICE"
+	var desc = xxx + "x LEVERAGE ON DAY END.\n\nGAIN AMOUNT INCREASES BY 0.5x FOR EACH $10 UNDER $100 OF CURRENT PRICE"
 	
 	return desc
 	
@@ -1973,7 +1973,7 @@ func setup_desc_14(mainscreen: main = null, mybutton = null) -> String:
 	
 	var xxx = str(x)
 	
-	var desc = "+" + xxx + " SHARES ON DAY END.\n\nGAIN AMOUNT INCREASES BY 5 FOR EVERY $50 OF CURRENT PRICE"
+	var desc = "+" + xxx + " SHARES ON DAY END.\n\nGAIN AMOUNT INCREASES BY 5 FOR EACH $50 OF CURRENT PRICE"
 	
 	return desc
 
@@ -2004,7 +2004,7 @@ func setup_desc_15(mainscreen: main = null, mybutton = null) -> String:
 	var xxx = str(x)
 	
 	
-	var desc = "+" + xxx + "% PRICE ON DAY START.\n\nGAIN AMOUNT INCREASES BY 1% FOR EVERY COMMAND IN FULL DECK"
+	var desc = "+" + xxx + "% PRICE ON DAY START.\n\nGAIN AMOUNT INCREASES BY 1% FOR EACH COMMAND IN FULL DECK"
 	
 	return desc
 
@@ -2255,11 +2255,11 @@ func passive_item_107(mainscreen: main = null, mybutton = null):
 	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
 	
 func setup_desc_107(mainscreen: main = null, mybutton = null) -> String:
-	var desc = "GAIN +$77 EVERYTIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
+	var desc = "GAIN +$77 EVERY TIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
 	
 	if mybutton is MyPassiveButton:
 		var stack = 77 + (mybutton.stack * 7)
-		desc = "BALANCE +$" + str(mainscreen.format_number_big_with_k(stack)) + " EVERYTIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
+		desc = "BALANCE +$" + str(mainscreen.format_number_big_with_k(stack)) + " EVERY TIME CARD '7' IS TRIGGERED.\n INCREASE GAIN AMOUNT BY $7." 
 	
 	return desc
 
@@ -2287,7 +2287,7 @@ func passive_item_108(mainscreen: main = null, mybutton = null):
 	mainscreen.format_new_log("TRIGGERED 'EXTENSION'!")
 	
 func setup_desc_108(mainscreen: main = null, mybutton = null) -> String:
-	var desc = "EVERYTIME CARD '1' IS TRIGGERED, GAIN 1 TOKEN BY 50% CHANCE" 
+	var desc = "EVERY TIME CARD '1' IS TRIGGERED, GAIN 1 TOKEN BY 50% CHANCE" 
 	
 	return desc
 
@@ -2547,7 +2547,7 @@ func passive_item_2001(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2001(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n\nEVERYTIME A CARD IS DELETED IN QUEUE, BUFF PERMANENTLY INCREASED BY +0.01X")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n\nEVERY TIME A CARD IS DELETED IN QUEUE, BUFF PERMANENTLY INCREASED BY +0.01X.")
 	
 	if mybutton is MyPassiveButton:
 		var replacetext = str((mybutton.stack)/100)
@@ -2593,7 +2593,7 @@ func passive_item_2002(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2002(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nFIRST CARD IN QUEUE GETS +2 TRIGGERS")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("FIRST CARD IN QUEUE GETS +2 TRIGGERS.")
 	
 	return desc
 		
@@ -2632,7 +2632,7 @@ func passive_item_2003(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2003(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("IF PRICE DROPS -10% OR MORE IN A SINGLE TICK, +7% PRICE")
+	var desc = ("IF PRICE DROPS -10% OR MORE IN A SINGLE TICK, +7% PRICE")
 	
 	return desc
 		
@@ -2668,7 +2668,7 @@ func passive_item_2004(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2004(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, +5% MARKET VALUE")
+	var desc = ("IF A SINGLE CARD TRIGGERED 3 TIMES IN THE SAME DAY, +5% MARKET VALUE")
 	
 	return desc
 		
@@ -2749,7 +2749,7 @@ func passive_item_2006(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2006(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\n1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO BE DELETED UPON TRIGGERING.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO BE DELETED UPON TRIGGERING.")
 	
 	return desc	
 	
@@ -2794,7 +2794,7 @@ func passive_item_2007(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2007(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE IS INSUFFICIENT\n(ONLY TRIGGERS WHEN HOLDING AT LEAST 1 SHARE)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE IS INSUFFICIENT.\n(ONLY TRIGGERS WHEN HOLDING AT LEAST 1 SHARE)")
 	
 	return desc	
 	
@@ -2826,7 +2826,7 @@ func passive_item_2008(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2008(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nBALANCE CAN GO EXTRA \n-$1000 WHEN BUYING SHARES")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("BALANCE CAN GO EXTRA \n-$1000 WHEN BUYING SHARES.")
 	
 	return desc
 		
@@ -2892,7 +2892,7 @@ func passive_item_2009(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2009(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nIF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD TWO STACKS TO ANOTHER RANDOM NON-CURSED PERK.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND ADD TWO STACKS TO ANOTHER RANDOM NON-CURSED PERK.")
 	
 	return desc	
 		
@@ -2945,12 +2945,12 @@ func passive_item_2010(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2010(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("GAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)")
 	
 	if mybutton is MyPassiveButton:
 		
 
-		desc = tr("RARE\n\nGAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)\n\n(CURRENT STACK IS xxx)")
+		desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("GAIN A STACK EVERY TIME THE PRICE FALLS.\n\nUPON REACHING 50 STACKS, DOUBLE THE AMOUNT OF OWNED TOKENS AND DELETE THIS PERK.\n(MAX +50)\n\n(CURRENT STACK IS xxx)")
 		
 		desc = desc.replace("xxx", str(mybutton.stack))
 		
@@ -2988,7 +2988,7 @@ func passive_item_2011(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2011(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nREQUIRED CARD COUNT TO TRIGGER COMBOS -1\n(MINIMUM: 2)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("REQUIRED CARD COUNT TO TRIGGER COMBOS -1.\n(MINIMUM: 2)")
 	
 	return desc
 		
@@ -3098,10 +3098,10 @@ func passive_item_2013(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2013(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+20 TOKENS IF YOU LOSE MONEY IN TRADE")
+	var desc = ("+20 TOKENS IF YOU LOSE MONEY IN TRADE")
 	
 	if mybutton != null:
-		desc = tr("+20 TOKENS IF YOU LOSE MONEY IN TRADE")
+		desc = ("+20 TOKENS IF YOU LOSE MONEY IN TRADE")
 	
 	return desc
 		
@@ -3189,7 +3189,7 @@ func passive_item_2015(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2015(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nINVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A VITAMIN PILL ON TRIGGER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A VITAMIN PILL ON TRIGGER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
 	
 	return desc
 		
@@ -3252,7 +3252,7 @@ func passive_item_2016(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2016(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF ALL QUEUED CARDS ARE MONKEYS WHEN MARKET CLOSES, DELETE 5 RANDOM MONKEYS IN QUEUE AND GAIN +100% MARKET VALUE.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + ("IF ALL QUEUED CARDS ARE MONKEYS WHEN MARKET CLOSES, DELETE 5 RANDOM MONKEYS IN QUEUE AND GAIN +100% MARKET VALUE.")
 	
 	return desc
 		
@@ -3293,7 +3293,7 @@ func passive_item_2017(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2017(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF PRICE IS UNDER $10, +3% MARKET VALUE EVERYTIME ANY CARD TRIGGERS.")
+	var desc = ("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF PRICE IS UNDER $10, +3% MARKET VALUE EVERY TIME ANY CARD TRIGGERS.")
 	
 	return desc
 		
@@ -3348,7 +3348,7 @@ func passive_item_2018(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2018(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nEVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARD'S PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +0.01X.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARDS' PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +0.01X.")
 	
 	return desc
 		
@@ -3411,7 +3411,7 @@ func passive_item_2019(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2019(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nDELETE THE FIRST MONKEY CARD TRIGGERED EACH DAY.\n\nALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BUFF TO THEIR EFFECTS.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("DELETE THE FIRST MONKEY CARD TRIGGERED EACH DAY.\n\nALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BUFF TO THEIR EFFECTS.")
 	
 	return desc
 		
@@ -3473,7 +3473,7 @@ func passive_item_2020(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2020(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nALL CARDS GAIN +1 TRIGGER COUNT.\n\nTRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT BE ALLOWED.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("ALL CARDS GAIN +1 TRIGGER COUNT.\n\nTRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT BE ALLOWED.")
 	
 	return desc
 		
@@ -3517,10 +3517,10 @@ func passive_item_2021(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2021(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n+1000% MARKET VALUE IF PRICE IS UNDER $10 AT MARKET CLOSE.\n\nTHE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\nDELETES ITSELF IF PRICE IS UNDER $0.001.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("+1000% MARKET VALUE IF PRICE IS UNDER $10 AT MARKET CLOSE.\n\nTHE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\nDELETES ITSELF IF PRICE IS UNDER $0.001.")
 	
 	if mybutton is MyPassiveButton:
-		desc = tr("RARE\n\n+1000% MARKET VALUE IF PRICE IS UNDER $xxx AT MARKET CLOSE.\n\nTHE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\n(DELETES ITSELF IF PRICE IS UNDER $0.001.)")
+		desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("+1000% MARKET VALUE IF PRICE IS UNDER $xxx AT MARKET CLOSE.\n\nTHE THRESHOLD IS DIVIDED BY 10 AFTER THIS PERK TRIGGERS.\n(DELETES ITSELF IF PRICE IS UNDER $0.001.)")
 		desc = desc.replace("xxx", str(100.0/mybutton.stack))
 		
 	return desc
@@ -3568,10 +3568,10 @@ func passive_item_2022(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2022(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\n+1% MARKET VALUE EVERYTIME A TRAP CARD TRIGGERS.\nTHIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n\n1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("+1% MARKET VALUE EVERY TIME A TRAP CARD TRIGGERS.\nTHIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n\n1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING.")
 	
 	if mybutton is MyPassiveButton:
-		desc = tr("RARE\n\n+xxx% TOTAL ASSET EVERYTIME A TRAP CARD TRIGGERS.\nTHIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n\n1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING.")
+		desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("+xxx% TOTAL ASSET EVERY TIME A TRAP CARD TRIGGERS.\nTHIS EFFECT INCREASES BY +1% ON EVERY TRIGGER.\n\n1 IN 3 CHANCE FOR TRAP CARDS TO BE DELETED AFTER TRIGGERING.")
 		desc = desc.replace("xxx", str(mybutton.stack))
 		
 	return desc
@@ -3606,7 +3606,7 @@ func passive_item_2023(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2023(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT")
+	var desc = tr("LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT.")
 	
 	return desc
 		
@@ -3648,7 +3648,7 @@ func passive_item_2024(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2024(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("GAIN +1 TOKEN WHEN YOU SELL PILLS.")
+	var desc = ("GAIN +1 TOKEN WHEN YOU SELL PILLS.")
 	
 	return desc
 
@@ -3699,7 +3699,7 @@ func passive_item_2025(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2025(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nGAIN A RANDOM PILL AT THE START OF THE DAY, IF THERE IS A REMAINING SLOT.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("GAIN A RANDOM PILL AT THE START OF THE DAY, IF THERE IS A REMAINING SLOT.")
 	
 	return desc	
 	
@@ -3742,7 +3742,7 @@ func passive_item_2026(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2026(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("GAIN +1 MAX PILL SLOT")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("GAIN +1 MAX PILL SLOT.")
 	
 	return desc
 
@@ -3835,7 +3835,7 @@ func passive_item_2027(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2027(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n\nEVERYTIME A PILL IS USED, BUFF PERMANENTLY INCREASED BY +0.02X")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n\nEVERY TIME A PILL IS USED, BUFF PERMANENTLY INCREASED BY +0.02X.")
 	
 	if mybutton is MyPassiveButton:
 		var replacetext = str((mybutton.stack)/100)
@@ -3914,7 +3914,7 @@ func passive_item_2028(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2028(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\n+1 CARD QUEUE SLOT")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("+1 CARD QUEUE SLOT.")
 	
 	return desc
 
@@ -3953,7 +3953,7 @@ func passive_item_2029(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2029(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS.")
+	var desc = tr("EVERY TIME A COMBO IS TRIGGERED, +3 TOKENS.")
 	
 	return desc
 		
@@ -4040,7 +4040,7 @@ func passive_item_2031(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2031(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("ALL CARD'S PRICE MODIFYING EFFECTS ARE BUFFED BY +0.07X")
+	var desc = tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.07X.")
 	
 	return desc
 
@@ -4100,7 +4100,7 @@ func passive_item_2032(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2032(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nEVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE DECK.\n(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("EVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE DECK.\n(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)")
 	
 	return desc
 		
@@ -4170,7 +4170,7 @@ func passive_item_2033(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2033(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nADD 'THE POLICE' CARD TO THE DECK.\n\nWHEN 'THE POLICE' CARD TRIGGERS, -xxx% PRICE, AND PERMANENTLY INCREASE THIS PERK'S EFFECT BY -3%.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + ("ADD 'THE POLICE' CARD TO THE DECK.\n\nWHEN 'THE POLICE' CARD TRIGGERS, -xxx% PRICE, AND PERMANENTLY INCREASE THIS PERK'S EFFECT BY -3%.")
 	
 	
 	
@@ -4257,7 +4257,7 @@ func passive_item_2034(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2034(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF THERE IS ONLY ONE PHARMA TYPE CARD IN QUEUE, DELETE IT AFTER IT TRIGGERS.\nTHEN, GAIN A RANDOM PILL IF THERE IS AN EMPTY PILL SLOT.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF THERE IS ONLY ONE PHARMA TYPE CARD IN QUEUE, DELETE IT AFTER IT TRIGGERS.\nTHEN, GAIN A RANDOM PILL IF THERE IS AN EMPTY PILL SLOT.")
 	
 	return desc	
 	
@@ -4458,7 +4458,7 @@ func passive_item_2038(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2038(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF THERE IS ONLY ONE SYSTEM TYPE CARD IN QUEUE, DELETE IT AFTER IT TRIGGERS.\nTHEN, BUY EXTRA SHARES EQUAL TO 20% OF SHARE AMOUNT HELD.\n\nSHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF THERE IS ONLY ONE SYSTEM TYPE CARD IN QUEUE, DELETE IT AFTER IT TRIGGERS.\nTHEN, BUY EXTRA SHARES EQUAL TO 20% OF SHARE AMOUNT HELD.\n\nSHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT.")
 	
 	return desc	
 	
@@ -4621,7 +4621,7 @@ func passive_item_2046(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2046(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIMMEDIATELY GAIN WHITE POWDER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IMMEDIATELY GAIN WHITE POWDER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
 	
 	return desc
 
@@ -4669,7 +4669,7 @@ func passive_item_2047(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2047(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nPERK PRICE -3 TOKENS.\n\n(PERK PRICE CANNOT GO BELOW 0)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("PERK PRICE -3 TOKENS.\n\n(PERK PRICE CANNOT GO BELOW 0)")
 	
 	return desc
 
@@ -4804,7 +4804,7 @@ func passive_item_2050(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2050(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nNEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\nTHEN, DELETE THIS PERK.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + ("NEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\nTHEN, DELETE THIS PERK.")
 	
 	return desc
 		
@@ -4905,7 +4905,7 @@ func passive_item_2052(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2052(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nDOUBLE TOKENS.\n(MAXIMUM: +100)")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("DOUBLE TOKENS.\n(MAXIMUM: +100)")
 	
 	return desc
 
@@ -4980,7 +4980,7 @@ func passive_item_2053(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2053(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nADD 'RESET' CARD TO THE DECK.\n\nRESET CARD WILL SET THE PRICE TO $100 UPON TRIGGERING, THEN DELETE ITSELF.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("ADD 'RESET' CARD TO THE DECK.\n\nRESET CARD WILL SET THE PRICE TO $100 UPON TRIGGERING, THEN DELETE ITSELF.")
 	
 	
 	
@@ -5028,7 +5028,7 @@ func passive_item_2054(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2054(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("FIRST RED(NEGATIVE) CARD IN QUEUE GETS +1 TRIGGER")
+	var desc = tr("FIRST RED(NEGATIVE) CARD IN QUEUE GETS +1 TRIGGER.")
 	
 	return desc
 		
@@ -5067,7 +5067,7 @@ func passive_item_2055(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2055(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("FIRST GREEN(POSITIVE) CARD IN QUEUE GETS +1 TRIGGER")
+	var desc = tr("FIRST GREEN(POSITIVE) CARD IN QUEUE GETS +1 TRIGGER.")
 	
 	return desc
 		
@@ -5117,21 +5117,26 @@ func passive_item_2056(mainscreen: main = null, mybutton = null):
 	
 	var target = mainscreen.current_queue_skill
 	
+	#isremoved
+	
+	
 	target.level += 2
 	target.remaining_repeat_count += 2
-	target.animation_player.play("inactive_bounce")
-	mainscreen.full_deck.erase(str(target.mydictkey))
+	#target.animation_player.play("inactive_bounce")
 	
-	mainscreen.full_deck[str(target.mydictkey)] = {
-		"index": target.myindex,
-		"stack": target.stack,
-		"tags": {},
-		"level": target.level
-	}
-	
+	if target.remove_queued == false:
+		mainscreen.full_deck.erase(str(target.mydictkey))
+		
+		mainscreen.full_deck[str(target.mydictkey)] = {
+			"index": target.myindex,
+			"stack": target.stack,
+			"tags": {},
+			"level": target.level
+		}
+		
 	target.setup_button()
 	
-	mainscreen.current_queue_skill.remaining_repeat_count += 1
+	#mainscreen.current_queue_skill.remaining_repeat_count += 1
 	
 	mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -5140,7 +5145,7 @@ func passive_item_2056(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2056(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nIF EXACTLY ONE GREEN CARD, OR ONE RED CARD IS IN QUEUE, IT GETS PERMANENT +2 TRIGGER COUNT.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF EXACTLY ONE GREEN CARD, OR ONE RED CARD IS IN QUEUE, IT GETS PERMANENT +2 TRIGGER COUNT.")
 	
 	return desc
 
@@ -5217,16 +5222,19 @@ func passive_item_2057(mainscreen: main = null, mybutton = null):
 		
 		target.level += 1
 		target.remaining_repeat_count += 1
-		target.animation_player.play("inactive_bounce")
-		mainscreen.full_deck.erase(str(target.mydictkey))
+		#target.animation_player.play("inactive_bounce")
 		
-		mainscreen.full_deck[str(target.mydictkey)] = {
-			"index": target.myindex,
-			"stack": target.stack,
-			"tags": {},
-			"level": target.level
-		}
-		
+		if target.remove_queued == false:
+			mainscreen.full_deck.erase(str(target.mydictkey))
+			
+			
+			mainscreen.full_deck[str(target.mydictkey)] = {
+				"index": target.myindex,
+				"stack": target.stack,
+				"tags": {},
+				"level": target.level
+			}
+			
 		target.setup_button()
 		
 		mainscreen.current_queue_skill.remaining_repeat_count += 1
@@ -5238,7 +5246,7 @@ func passive_item_2057(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2057(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("RARE\n\nIF THREE IDENTICAL CARDS ARE QUEUED IN A ROW, DELETE THE FIRST TWO, AND GIVE THE LAST ONE PERMANENT +1 TRIGGER COUNT.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF THREE IDENTICAL CARDS ARE QUEUED IN A ROW, DELETE THE FIRST TWO, AND GIVE THE LAST ONE PERMANENT +1 TRIGGER COUNT.")
 	
 	return desc
 
@@ -5276,7 +5284,7 @@ func passive_item_2058(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2058(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\nAT THE START OF THE DAY, MARK A RANDOM SLOT IN QUEUE AND DRAW AN ARROW ON IT.\nCARD IN THE MARKED SLOT WILL GET +2 TRIGGERS.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("AT THE START OF THE DAY, MARK A RANDOM QUEUE SLOT.\nCARD IN THE MARKED SLOT WILL GET +2 TRIGGERS.")
 	
 	return desc	
 	
@@ -5323,7 +5331,7 @@ func passive_item_2501(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2501(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nLAST FOUR CARDS IN QUEUE GETS +1 TRIGGER COUNT.\n\n-2 CARD QUEUE SLOT.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("LAST FOUR CARDS IN QUEUE GETS +1 TRIGGER COUNT.\n\n-2 CARD QUEUE SLOT.")
 	
 	return desc
 		
@@ -5419,7 +5427,7 @@ func passive_item_2502(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2502(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nFIRST CARD IN QUEUE GETS +6 TRIGGERS.\n\nALL WEEKLY TARGETS INCREASED BY +200%.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("FIRST CARD IN QUEUE GETS +6 TRIGGERS.\n\nALL WEEKLY TARGETS INCREASED BY +200%.")
 	
 	return desc
 	
@@ -5456,7 +5464,7 @@ func passive_item_2503(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2503(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nEVERY TIME A CARD TRIGGERS, -1 TOKEN.\n\nEVERY TIME A COMBO IS TRIGGERED, +30 TOKENS.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + ("EVERY TIME A CARD TRIGGERS, -1 TOKEN.\n\nEVERY TIME A COMBO IS TRIGGERED, +30 TOKENS.")
 	
 	return desc
 		
@@ -5501,7 +5509,7 @@ func passive_item_2504(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2504(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nSKIPPING GRANTS YOU EXTRA +20 TOKENS.\n\nDAILY TOKEN REWARD -5.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + ("SKIPPING GRANTS YOU EXTRA +20 TOKENS.\n\nDAILY TOKEN REWARD -5.")
 	
 	return desc
 		
@@ -5543,7 +5551,7 @@ func passive_item_2505(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2505(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("GAIN +3 MAX PILL SLOT.\n\nPILL PRICE +3 TOKENS.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("GAIN +3 MAX PILL SLOT.\n\nPILL PRICE +3 TOKENS.")
 	
 	return desc
 
@@ -5612,7 +5620,7 @@ func passive_item_2506(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2506(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNCOMMON\n\n+3 CARD QUEUE SLOT.\n\nADD A NULL CARD TO THE DECK AT THE START OF EVERY DAY.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("+3 CARD QUEUE SLOT.\n\nADD A NULL CARD TO THE DECK AT THE START OF EVERY DAY.")
 	
 	return desc
 
@@ -5662,7 +5670,7 @@ func passive_item_2508(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2508(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nNEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\nTHEN, DELETE THIS PERK.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("NEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\nTHEN, DELETE THIS PERK.")
 	
 	return desc
 		
@@ -5707,7 +5715,7 @@ func setup_desc_2508(mainscreen: main = null, mybutton = null) -> String:
 #
 #func setup_desc_2508(mainscreen: main = null, mybutton = null) -> String:
 #
-#	var desc = tr("CURSED\n\nPERK PRICE +25.\n\nEVERY TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.")
+#	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("PERK PRICE +25.\n\nEVERY TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.")
 #
 #	return desc
 #
@@ -5757,7 +5765,7 @@ func passive_item_2510(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2510(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nDELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
 	
 	return desc
 
@@ -5836,7 +5844,7 @@ func passive_item_2511(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2511(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nDELETE ALL PERKS AND GAIN +30 TOKENS FOR EACH PERK DELETED.\n(THIS PERK CANNOT BE DUPLICATED THROUGH OTHER PERKS OR CARDS.)")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("DELETE ALL PERKS AND GAIN +30 TOKENS FOR EACH PERK DELETED.\n(THIS PERK CANNOT BE DUPLICATED THROUGH OTHER PERKS OR CARDS.)")
 	
 	return desc
 	
@@ -5881,7 +5889,7 @@ func passive_item_2512(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2512(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\n+15% CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("+15% CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP.")
 	
 	return desc
 
@@ -5931,7 +5939,7 @@ func passive_item_2513(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2513(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CURSED\n\nALL CARD'S PRICE MODIFYING EFFECTS ARE xxxed BY +0.5X.\n\nAT THE END OF EVERY DAY, ALL CARD'S PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.05X.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE xxxed BY +0.5X.\n\nAT THE END OF EVERY DAY, ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.05X.")
 	
 	if mybutton != null:
 		if mybutton is MyPassiveButton:
@@ -5940,13 +5948,15 @@ func setup_desc_2513(mainscreen: main = null, mybutton = null) -> String:
 			if stack > 0:
 				desc = desc.replace("0.5", str(stack/100))
 				desc = desc.replace("xxxed", tr("BUFFED"))
+				desc = desc.replace("xxx", tr("BUFFED"))
 			else:
 				desc = desc.replace("+0.5", str(stack/100))
 				desc = desc.replace("xxxed", tr("DEBUFFED"))
-		
+				desc = desc.replace("xxx", tr("DEBUFFED"))
 
 	
 	desc = desc.replace("xxxed", tr("BUFFED"))	
+	desc = desc.replace("xxx", tr("BUFFED"))	
 	
 	return desc
 
@@ -5985,10 +5995,10 @@ func passive_item_10001(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10001(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 	if mybutton != null:
-		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 		
 		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
@@ -6038,10 +6048,10 @@ func passive_item_10002(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10002(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("-5 TOKENS EVERYTIME A COMBO IS TRIGGERED\n\n(EFFECT REMOVED IN 5 DAYS)")
+	var desc = ("-5 TOKENS EVERY TIME A COMBO IS TRIGGERED\n\n(EFFECT REMOVED IN 5 DAYS)")
 	
 	if mybutton != null:
-		desc = tr("-5 TOKENS EVERYTIME A COMBO IS TRIGGERED\n\n(EFFECT REMOVED IN xxx DAYS)")
+		desc = ("-5 TOKENS EVERY TIME A COMBO IS TRIGGERED\n\n(EFFECT REMOVED IN xxx DAYS)")
 		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return desc	
 	
@@ -6100,10 +6110,10 @@ func passive_item_10003(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10003(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n\nNULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n\nNULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 	if mybutton != null:
-		desc = tr("2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n\nNULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+		desc = tr("2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n\nNULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return desc	
 	
@@ -6233,10 +6243,10 @@ func passive_item_10004(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10004(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("+5 DAILY TOKENS. WEEKLY TARGET INCREASED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 	if mybutton != null:
-		desc = tr("+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+		desc = tr("+5 DAILY TOKENS. WEEKLY TARGET INCREASED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return desc	
 	
@@ -6276,7 +6286,7 @@ func passive_item_10005(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10005(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CARDS NEEDED FOR COMBO -1\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = ("CARDS NEEDED FOR COMBO -1\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("CARDS NEEDED FOR COMBO -1\n\n(EFFECT REMOVED IN xxx DAYS)")
@@ -6324,10 +6334,10 @@ func passive_item_10006(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10006(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECEIVE NO INTEREST.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
-#		desc = tr("GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
+#		desc = tr("GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECEIVE NO INTEREST.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
 #		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 	return desc
 		
@@ -6392,7 +6402,7 @@ func passive_item_10008(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10008(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("CARDS QUEUED IN THE FIRST HALF WILL HAVE NO EFFECT. ALL OTHER CARDS WILL GET +1 TRIGGER COUNT.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("CARDS QUEUED IN THE FIRST HALF WILL HAVE NO EFFECT. ALL OTHER CARDS WILL GET +1 TRIGGER COUNT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL GET +1 TRIGGER COUNT.\n\n(EFFECT REMOVED IN xxx DAYS)")
@@ -6440,7 +6450,7 @@ func passive_item_10009(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10009(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = ("SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n\n(EFFECT REMOVED IN xxx DAYS)")
@@ -6545,7 +6555,7 @@ func passive_item_10012(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10012(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = ("IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
@@ -6618,10 +6628,10 @@ func passive_item_10013(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10013(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = ("DELETE A RANDOM CARD IN QUEUE EVERY TIME A COMBO IS TRIGGERED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 	if mybutton != null:
-		desc = tr("DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+		desc = ("DELETE A RANDOM CARD IN QUEUE EVERY TIME A COMBO IS TRIGGERED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return desc	
@@ -6735,7 +6745,7 @@ func setup_desc_10014(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("LAST CARD IN QUEUE WILL DELETE ITSELF AFTER TRIGGERING.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 #
 #	if mybutton != null:
-#		desc = tr("EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
+#		desc = tr("EVERY TIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
 #		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return desc	
@@ -6917,7 +6927,7 @@ func passive_item_10017(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10017(mainscreen: main = null, mybutton = null) -> String:
 
-	var desc = tr("ALL CARD'S PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
@@ -6959,7 +6969,7 @@ func passive_item_10018(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10018(mainscreen: main = null, mybutton = null) -> String:
 
-	var desc = tr("-2 CARD QUEUE SLOT.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("-2 CARD QUEUE SLOT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
@@ -6999,7 +7009,7 @@ func passive_item_10019(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10019(mainscreen: main = null, mybutton = null) -> String:
 
-	var desc = tr("CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP IS SIGNIFICANTLY INCREASED.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP IS SIGNIFICANTLY INCREASED.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
@@ -7038,7 +7048,7 @@ func passive_item_10020(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_10020(mainscreen: main = null, mybutton = null) -> String:
 
-	var desc = tr("REQUIRED CARD COUNT TO TRIGGER COMBOS +2.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("REQUIRED CARD COUNT TO TRIGGER COMBOS +2.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 	
 #	if mybutton != null:
 #		desc = tr("CANNOT SKIP THIS WEEK.\n\nINSTEAD, YOU GET THE OPTION TO SHORT SELL.\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
@@ -7132,10 +7142,10 @@ func passive_item_10022(mainscreen: main = null, mybutton = null):
 func setup_desc_10022(mainscreen: main = null, mybutton = null) -> String:
 	
 	#var desc = tr("LAST GREEN CARD IN QUEUE WILL PLAY NO EFFECT.\nLAST RED CARD IN QUEUE WILL PLAY NO EFFECT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
-	var desc = tr("RED CARDS HAVE 1 IN 2 CHANCE TO GET +1 TRIGGER COUNT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
+	var desc = tr("RED (NEGATIVE) CARDS HAVE 1 IN 2 CHANCE TO GET +1 TRIGGER COUNT.") + tr("\n\n(EFFECT REMOVED WHEN THIS WEEK ENDS)")
 #
 #	if mybutton != null:
-#		desc = tr("EVERYTIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
+#		desc = tr("EVERY TIME A QUEUED CARD IS DELETED,  ADD A COPY OF A RANDOM QUEUED CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
 #		desc = desc.replace("xxx", str((mybutton.stack- mainscreen.today_rework_day) + 1))
 		
 	return desc	
@@ -7167,7 +7177,7 @@ func passive_item_20000(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20000(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nAT THE END OF EACH WEEK, GAIN EXTRA TOKENS BASED ON HOW MUCH YOU OVERACHIEVED THE TARGET.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("AT THE END OF EACH WEEK, GAIN EXTRA TOKENS BASED ON HOW MUCH YOU OVERACHIEVED THE TARGET.")
 	
 	return desc	
 	
@@ -7191,7 +7201,7 @@ func passive_item_20001(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20001(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nSHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("SHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK.")
 	
 	return desc	
 	
@@ -7219,7 +7229,7 @@ func passive_item_20002(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20002(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nYOU CAN ALWAYS CHOOSE TO SHORT SELL.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("YOU CAN ALWAYS CHOOSE TO SHORT SELL.")
 	
 	return desc	
 	
@@ -7248,7 +7258,7 @@ func passive_item_20003(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20003(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nSKIPPING DAYS ARE DISALLOWED.\nREGULAR TRADING WILL GIVE +5 TOKENS INSTEAD.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("SKIPPING DAYS ARE DISALLOWED.\nREGULAR TRADING WILL GIVE +5 TOKENS INSTEAD.")
 	
 	return desc	
 
@@ -7274,10 +7284,10 @@ func passive_item_20004(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20004(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nYOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nYOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6.")
 
 	return desc	
 
@@ -7303,7 +7313,7 @@ func passive_item_20005(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20005(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nAT THE END OF EACH WEEK, GAIN +1 TOKEN FOR EVERY TWO CARDS IN DECK.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("AT THE END OF EACH WEEK, GAIN +1 TOKEN FOR EVERY TWO CARDS IN DECK.")
 	
 	return desc	
 	
@@ -7343,7 +7353,7 @@ func passive_item_20006(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20006(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nAT THE END OF EACH WEEK, GAIN +1 MAX PILL SLOT.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("AT THE END OF EACH WEEK, GAIN +1 MAX PILL SLOT.")
 	
 #	if mybutton != null:
 #		desc = tr("AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE DECK.") + tr("\n\n(EFFECT REMOVED IN xxx DAYS)")
@@ -7370,7 +7380,7 @@ func passive_item_20007(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20007(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nSELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2.")
 	
 
 
@@ -7403,7 +7413,7 @@ func passive_item_20008(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20008(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nMARKED CARDS MAY APPEAR IN CARD SELECTION.\nFOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n\n(" + str(mybutton.stack) + " MARKED CARDS SELECTED SO FAR.)")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("MARKED CARDS MAY APPEAR IN CARD SELECTION.\nFOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n\n(" + str(mybutton.stack) + " MARKED CARDS SELECTED SO FAR.)")
 	
 	
 	return desc	
@@ -7437,7 +7447,7 @@ func passive_item_20009(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20009(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCARDS MAY BE UPGRADED TO RECIEVE PERMANENT +1 TRIGGER COUNT.\n\nUPGRADING CARDS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\n\nUPGRADING CARDS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
 	
 	return desc
 		
@@ -7464,7 +7474,7 @@ func passive_item_20010(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20010(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCARDS FROM ALL TYPES MAY APPEAR IN THE SHOP.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("CARDS FROM ALL TYPES MAY APPEAR IN THE SHOP.")
 	
 	return desc	
 
@@ -7489,7 +7499,7 @@ func passive_item_20011(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20011(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCONNECTIONS MAY NOT BE FORMED OR BROKEN.\nA PILL WILL STILL BE GIFTED AT THE END OF EVERY WEEK.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("CONNECTIONS MAY NOT BE FORMED OR BROKEN.\nA PILL WILL STILL BE GIFTED AT THE END OF EVERY WEEK.")
 	
 	return desc	
 
@@ -7514,7 +7524,7 @@ func passive_item_20012(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20012(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCHANCE TO FIND UNCOMMON AND RARE CARDS HAVE BEEN SLIGHTLY INCREASED.\n\nCHANCE TO FIND UNCOMMON AND RARE PERKS HAVE BEEN SLIGHTLY INCREASED.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("CHANCE TO FIND UNCOMMON AND RARE CARDS HAVE BEEN SLIGHTLY INCREASED.\n\nCHANCE TO FIND UNCOMMON AND RARE PERKS HAVE BEEN SLIGHTLY INCREASED.")
 	
 
 
@@ -7548,7 +7558,7 @@ func passive_item_20013(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20013(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCOST TO MOVE, DISCARD, OR UPGRADE CARDS START FROM 1 EACH DAY.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("COST TO MOVE, DISCARD, OR UPGRADE CARDS START FROM 1 EACH DAY.")
 	
 	return desc
 		
@@ -7582,7 +7592,7 @@ func passive_item_20100(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20100(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nEVERYTIME A COMBO IS TRIGGERED, +3 TOKENS.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("EVERY TIME A COMBO IS TRIGGERED, +3 TOKENS.")
 	
 	return desc
 		
@@ -7619,10 +7629,10 @@ func passive_item_30000(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_30000(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nWEEK 8 IS THE NEW TARGET.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEK 8 IS THE NEW TARGET.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nWEEK 8 IS THE NEW TARGET.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEK 8 IS THE NEW TARGET.")
 
 	return desc	
 
@@ -7648,10 +7658,10 @@ func passive_item_30001(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_30001(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 3.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("DAILY TOKENS REDUCED TO 3.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nDAILY TOKENS REDUCED TO 3.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("DAILY TOKENS REDUCED TO 3.")
 
 	return desc	
 
@@ -7676,10 +7686,10 @@ func passive_item_30002(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_30002(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nWEEKLY TARGETS INCREASED.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEKLY TARGETS INCREASED.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nWEEKLY TARGETS INCREASED.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEKLY TARGETS INCREASED.")
 
 	return desc	
 
@@ -7703,10 +7713,10 @@ func passive_item_30003(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_30003(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nCOST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("COST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nCOST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("COST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER.")
 
 	return desc	
 
@@ -7734,9 +7744,9 @@ func passive_item_30004(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_30004(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("UNIQUE\n\nWEEKLY TARGETS FURTHER INCREASED.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEKLY TARGETS FURTHER INCREASED.")
 	
 	if mybutton != null:
-		desc = tr("UNIQUE\n\nWEEKLY TARGETS FURTHER INCREASED.")
+		desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEKLY TARGETS FURTHER INCREASED.")
 
 	return desc	
