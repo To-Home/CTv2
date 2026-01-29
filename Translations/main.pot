@@ -3121,7 +3121,7 @@ msgstr ""
 #: EndReports/day_end_shop.tscn
 #: MySkills/my_skill_0.tscn
 msgid ""
-"[center]NAME\n"
+"[center]NAME"
 ""
 msgstr ""
 
@@ -3146,7 +3146,7 @@ msgstr ""
 #: EndReports/day_end_shop.tscn
 #: MySkills/my_skill_0.tscn
 msgid ""
-"[center]TYPE\n"
+"[center]TYPE"
 ""
 msgstr ""
 

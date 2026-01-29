@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://dk6hxpk846362" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://be1w6milodiaa" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -2226,7 +2226,7 @@ text = "TUTORIAL:"
 
 [node name="ProfileNameDataLock" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData_Locked"]
 clip_contents = false
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
 offset_left = -281.0
 offset_top = 280.0
@@ -2490,7 +2490,7 @@ layout_mode = 0
 offset_left = -373.0
 offset_top = 183.0
 offset_right = -158.0
-offset_bottom = 204.0
+offset_bottom = 213.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
@@ -2589,8 +2589,8 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 offset_left = -108.0
 offset_top = 110.0
-offset_right = 692.0
-offset_bottom = 143.0
+offset_right = 18.0
+offset_bottom = 135.0
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 0.623529, 0.368627, 1)
@@ -4389,10 +4389,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 230028.0
-offset_top = 115083.0
-offset_right = 115282.0
-offset_bottom = 115375.0
+offset_left = 232660.0
+offset_top = 116399.0
+offset_right = 116598.0
+offset_bottom = 116691.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4429,10 +4429,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 230028.0
-offset_top = 115081.0
-offset_right = 115282.0
-offset_bottom = 115373.0
+offset_left = 232660.0
+offset_top = 116397.0
+offset_right = 116598.0
+offset_bottom = 116689.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -5909,8 +5909,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]NAME
-"
+text = "[center]NAME"
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
@@ -5923,8 +5922,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]DESC
-"
+text = "[center]DESC"
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0/PassiveTooltip1"]
 visible = false

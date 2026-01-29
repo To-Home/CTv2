@@ -810,7 +810,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_1.text = tr("[right][EMPTY]")
-		adjust_font_size(save_info_1, 40)
+		adjust_font_size(save_info_1, 40, 8, -8)
 		
 	if FileAccess.file_exists("user://save2/savegame2.tres"):
 		var save_data : SaveLoader = SafeResourceLoader.load("user://save2/savegame2.tres") as SaveLoader
@@ -834,7 +834,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_2.text = tr("[right][EMPTY]")
-		adjust_font_size(save_info_2, 40)
+		adjust_font_size(save_info_2, 40, 8, 21)
 		
 		
 	if FileAccess.file_exists("user://save3/savegame3.tres"):
@@ -858,7 +858,7 @@ func save_info_refresh():
 	
 	else:
 		save_info_3.text = tr("[right][EMPTY]")
-		adjust_font_size(save_info_3, 40)
+		adjust_font_size(save_info_3, 40, 8, 51)
 	
 	
 
@@ -871,7 +871,7 @@ func _on_save_1_pressed():
 	select_data.visible = false
 	control.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 1")
-	adjust_font_size(confirm_title, 32)
+	adjust_font_size(confirm_title, 32, 8. -19)
 	update_portrait()
 	display_save_info()
 	
@@ -938,7 +938,7 @@ func display_save_info():
 			confirm_text_data.text += tr("\n[right]OLIGARCH")
 			
 		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + str(total_play_min) + ":" + str(total_play_sec) 
-		adjust_font_size(confirm_title, 32)
+		adjust_font_size(confirm_title, 32, 8, -19)
 		confirm_data.visible = true
 		confirm_no_data.visible = false
 		confirm_no_data_locked.visible = false
@@ -981,7 +981,7 @@ func display_save_info():
 		confirm_delete.disabled = true
 		
 		confirm_title.text = tr("[center]SAVE ") + str(SaveNum.save_number) + " - " + tr("<EMPTY>")
-		adjust_font_size(confirm_title, 32)
+		adjust_font_size(confirm_title, 32, 8, -19)
 
 func _on_save_2_pressed():
 	click_audio.play()
@@ -989,7 +989,7 @@ func _on_save_2_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 2")
-	adjust_font_size(confirm_title, 32)
+	adjust_font_size(confirm_title, 32, 8, -19)
 	control.visible = false
 	update_portrait()
 	display_save_info()
@@ -1001,7 +1001,7 @@ func _on_save_3_pressed():
 	confirm_screen.visible = true
 	select_data.visible = false
 	confirm_title.text = tr("[center]SAVE SLOT 3")
-	adjust_font_size(confirm_title, 32)
+	adjust_font_size(confirm_title, 32, 8, -19)
 	control.visible = false
 	update_portrait()
 	display_save_info()
@@ -1244,8 +1244,8 @@ func update_portrait():
 	profile_name_data_lock.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
 	confirm_name_data.text = "[center]" + tr(str(SaveNum.prof_names[portrait_id]["name"]))
 	
-	adjust_font_size(profile_name_data, 20,8)
-	adjust_font_size(profile_name_data_lock, 20,8)
+	adjust_font_size(profile_name_data, 20,8,183)
+	adjust_font_size(profile_name_data_lock, 20,8,280)
 	
 	
 	check_can_start()
@@ -4676,14 +4676,14 @@ func _on_reset_winrate_button_pressed():
 
 
 
-
-
 func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
 	else:
 		target.add_theme_font_size_override("normal_font_size", original_size)
-	
+		target.add_theme_font_size_override("bold_font_size", original_size)
 	if y_pos != 0:
 		target.position.y = y_pos
 		
@@ -4693,28 +4693,38 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
 	
-	print("BBBBBBBB get_content_height, ", target.get_content_height())
-	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
 	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
 	
 	
 	if target.get_line_count() > 1:
 		var x = 0
-		while target.get_line_count() > 1:
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
 			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
 			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
 			
 	var new_offset = target.size.y - target.get_content_height()
 	
 	
 		
 	target.position.y += (new_offset - initial_offset) / 2	
-
 	
-func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
 	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
 	var initial_text : String = target.text
 	var initial_offset = 0
 	var initial_size = target.size.y
@@ -4740,7 +4750,7 @@ func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, m
 			print("xxxxx 2")
 			target.text = target.text.replace(" ", "\n")
 		
-		while target.get_content_height() > initial_size:
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
 			print("xxxxx 3")
 			print("xxxxx height ", target.get_content_height())
 			print("xxxxx size", initial_size)
@@ -4768,7 +4778,7 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 
 	if target.size.x > max_size:
 		var x = 0
-		while target.size.x > max_size:
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
 			target.add_theme_font_size_override("font_size", original_font_size - x)
 			x += 1
 			target.size.x = 0
@@ -4783,15 +4793,16 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 @onready var reset_winrate_button = $HistoryWindow/HBoxContainer/ResetWinrateButton
 
 func setup_text_ui():
-	adjust_font_size_multline(credits_title)
+	#adjust_font_size_multline(credits_title)
 	credits_sub_title.text = credits_sub_title.text.replace("GAMES", "STUDIO")
 	
+	adjust_font_size(credits_title, 40, 8, -13)
 	
-	adjust_font_size(save_number_1, 40)
-	adjust_font_size(save_number_2, 40)
-	adjust_font_size(save_number_3, 40)
+	adjust_font_size(save_number_1, 40, 8, -8)
+	adjust_font_size(save_number_2, 40, 8, 20)
+	adjust_font_size(save_number_3, 40, 8, 52)
 	
-	adjust_font_size(confirm_no_data_5, 20)
+	adjust_font_size(confirm_no_data_5, 20, 8, 80)
 	
 	
 	adjust_font_size_button(delete_history_button, 16, 160, 180)
@@ -4799,3 +4810,4 @@ func setup_text_ui():
 	
 	adjust_font_size(winrate_label, 24, 8, 6)
 	
+	adjust_font_size(confirm_no_data_3, 20, 8, 110)

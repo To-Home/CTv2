@@ -199,6 +199,7 @@ var reroll_cost :
 	set(value):
 		reroll_cost = value
 		reroll_cost_text.text = tr("[center]") + str(reroll_cost) + tr(" TOKENS")
+		adjust_font_size(reroll_cost_text, 18, 8, 55)
 		
 var rare_reroll_cost :
 	set(value):
@@ -310,47 +311,164 @@ var perk_cursed = false:
 
 @onready var card_sel_title_text = $Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/CardSelTitleText
 
-func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
 	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
 	var initial_text : String = target.text
 	var initial_offset = 0
 	
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
 	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
 	target.text = initial_text
 	
-	print("BBBBBBB FONT HEIGHT = ", target.get_content_height())
-	print("BBBBBBB LABEL SIZE Y = ", target.size.y)
-	print("BBBBBBB LINE COUNT = ", target.get_line_count())
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
 	
 	if target.get_line_count() > 1:
 		var x = 0
-		while target.get_line_count() > 1:
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
 			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
 			x += 1
-			print("2BBBBBBB FONT HEIGHT = ", target.get_content_height())
-			print("2BBBBBBB LABEL SIZE Y = ", target.size.y)
-			print("2BBBBBBB NEW SIZE = ", original_size - x)
-			print("2BBBBBBB LINECOUNT = ", target.get_line_count())
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
 			
-#	if target.get_content_height() > target.size.y:
-#		var x = 0
-#		while target.get_content_height() >= target.size.y or original_size - x == minimum_size:
-#			target.add_theme_font_size_override("normal", original_size - x)
-#			print("2BBBBBBB FONT HEIGHT = ", target.get_content_height())
-#			print("2BBBBBBB LABEL SIZE Y = ", target.size.y)
-#			print("2BBBBBBB NEW SIZE = ", original_size - x)
-#
-#			x += 1
-#
-	
 	var new_offset = target.size.y - target.get_content_height()
 	
+	
+		
 	target.position.y += (new_offset - initial_offset) / 2	
 
+
+func adjust_font_size_2_line(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0\n0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("BBBBBBBB get_content_height, ", target.get_content_height())
+	
+	target.text = initial_text
+	
+	
+	if target.get_line_count() > 2:
+		var x = 0
+		while target.get_line_count() > 2 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+
+
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0, initial_size = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset : float = 0
+	
+	if initial_size != 0:
+		initial_size = target.size.y
+	
+	print("xxxxx 1; ", target)
+	
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("xxxxx size ; ", target.size.y)
+	print("xxxxx height ; ", target.get_content_height())
+	print("xxxxx ini offset ; ", initial_offset)
+	
+	target.text = initial_text
+	
+	
+#	var max_line = 1
+#
+#	max_line += target.text.count(" ")
+#
+#
+	
+	if target.get_content_height() > initial_size:
+		
+		
+		var x = 0
+		
+		if target.text.count(" ") == 1:
+			print("xxxxx 2")
+			target.text = target.text.replace(" ", "\n")
+		
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
+			print("xxxxx 3")
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			
+	var new_offset = initial_size - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2
+	
+	print("xxxxx position diff ", (new_offset - initial_offset) / 2)
+	
+	
+	print("xxxxx position ", target.position.y)
+	
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+	
 func _ready():
 	
 	set_all_scales(mainscreen.bigger_tooltips)
@@ -363,7 +481,7 @@ func _ready():
 	
 	if mainscreen.portrait_id == 7:
 		card_sel_title_text.size.x = 250
-	adjust_font_size(card_sel_title_text)
+	adjust_font_size(card_sel_title_text, 36,8,13)
 	
 	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
 	if perk_cost_real < 0:
@@ -374,7 +492,7 @@ func _ready():
 	else:
 		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + "[/color]" + tr(" TOKENS")
 		
-		
+	adjust_font_size(perk_price_text, 18, 8, 3)
 		
 	mainscreen.shop_rerolled.emit()
 	reroll_cost = mainscreen.start_reroll_cost
@@ -382,7 +500,7 @@ func _ready():
 	
 	reroll_cost_text.text = tr("[center]") + str(reroll_cost) + tr(" TOKENS")
 	reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
-	
+	adjust_font_size(reroll_cost_text, 18, 8, 55)
 	#if mainscreen.difficulty > 0:
 	if SaveNum.current_char != 3:
 		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -1124,7 +1242,10 @@ func _ready():
 	
 	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
 
-
+	
+	adjust_font_size(pill_price_1, 18, 8, 91)
+	adjust_font_size(pill_price_2, 18, 8, 91)
+	
 
 	update_card_collection()
 	
@@ -1292,6 +1413,8 @@ func _ready():
 #		load_card_pool_selection()
 		
 	
+	setup_text_ui()
+	setup_tooltip_ui()
 	
 	GodotLogger.info("SHOP LOADED", self)
 	#_on_slot_4_button_pressed()
@@ -2813,6 +2936,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				animation_player.play("reroll_cards")
 			
 			update_card_collection()
+			setup_tooltip_ui()
 			
 			mainscreen.save()
 		else:
@@ -2948,6 +3072,8 @@ func _on_slot_1_button_mouse_entered():
 	
 	tooltip_desc_1.text = await mainscreen.wrap_text(tooltip_desc_1)
 	
+	setup_tooltip_ui()
+	
 func _on_slot_1_button_mouse_exited():
 	skill_tooltip_1.visible = false
 
@@ -2994,7 +3120,9 @@ func _on_slot_2_button_mouse_entered():
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
 	tooltip_desc_2.text = await mainscreen.wrap_text(tooltip_desc_2)
-
+	
+	setup_tooltip_ui()
+	
 func _on_slot_2_button_mouse_exited():
 	skill_tooltip_2.visible = false
 
@@ -3040,6 +3168,7 @@ func _on_slot_3_button_mouse_entered():
 	tooltip_desc_3.text = mainscreen.format_text(tooltip_desc_3.text)
 	type_desc_3.text = mainscreen.format_text(type_desc_3.text)
 	
+	setup_tooltip_ui()
 
 func _on_slot_3_button_mouse_exited():
 	skill_tooltip_3.visible = false
@@ -3093,7 +3222,7 @@ func _on_slot_4_button_mouse_entered():
 	tooltip_desc_4.text = mainscreen.format_text(tooltip_desc_4.text)
 	type_desc_4.text = mainscreen.format_text(type_desc_4.text)
 	
-	
+	setup_tooltip_ui()
 	
 	
 #	OBSOLETE, TO BE USED WITH TAGS
@@ -3272,7 +3401,7 @@ func _on_slot_5_button_mouse_entered():
 	tooltip_desc_5.text = mainscreen.format_text(tooltip_desc_5.text)
 	type_desc_5.text = mainscreen.format_text(type_desc_5.text)
 	
-	
+	setup_tooltip_ui()
 func _on_slot_5_button_mouse_exited():
 	skill_tooltip_5.visible = false
 
@@ -3317,7 +3446,7 @@ func _on_slot_6_button_mouse_entered():
 	tooltip_desc_6.text = mainscreen.format_text(tooltip_desc_6.text)
 	type_desc_6.text = mainscreen.format_text(type_desc_6.text)
 	
-
+	setup_tooltip_ui()
 func _on_slot_6_button_mouse_exited():
 	skill_tooltip_6.visible = false
 
@@ -3342,7 +3471,7 @@ func _on_slot_p_1_button_mouse_entered():
 	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
 	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 60
 
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_p_1_button_mouse_exited():
@@ -3365,7 +3494,7 @@ func _on_slot_p_2_button_mouse_entered():
 	passive_tooltip_2.size.y = passive_desc_tooltip_frame_2.size.y + 60
 
 
-	
+	setup_tooltip_ui()
 
 func _on_slot_p_2_button_mouse_exited():
 	passive_tooltip_2.visible = false
@@ -3388,7 +3517,7 @@ func _on_slot_p_3_button_mouse_entered():
 	passive_desc_tooltip_frame_3.size.y = passive_tooltip_desc_3.get_content_height() + 20
 	passive_tooltip_3.size.y = passive_desc_tooltip_frame_3.size.y + 60
 
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_p_3_button_mouse_exited():
@@ -3532,7 +3661,7 @@ func _on_pill_button_mouse_entered():
 		pill_tooltip_1.size.y = pill_desc_tooltip_frame_1.size.y + 58
 		#pill_tooltip.global_position.y = self.global_position.y - (pill_tooltip.size.y + 10)
 
-
+		setup_tooltip_ui()
 
 func _on_pill_button_mouse_exited():
 	pill_tooltip_1.visible = false
@@ -3558,7 +3687,7 @@ func _on_pill_button_2_mouse_entered():
 		pill_tooltip_2.size.y = pill_desc_tooltip_frame_2.size.y + 58
 		#pill_tooltip.global_position.y = self.global_position.y - (pill_tooltip.size.y + 10)
 
-
+		setup_tooltip_ui()
 
 func _on_pill_button_2_mouse_exited():
 	pill_tooltip_2.visible = false
@@ -4806,7 +4935,8 @@ func reroll_perks():
 		perk_2_price += 10
 	
 	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
-
+	
+	setup_tooltip_ui()
 
 func reroll_cursed_perks():
 	slot_p_1_button.disabled = false
@@ -4874,7 +5004,9 @@ func reroll_cursed_perks():
 		perk_2_price += 10
 	
 	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
-
+	
+	setup_tooltip_ui()
+	
 
 
 func reroll_real_shop():
@@ -5127,7 +5259,8 @@ func reroll_real_shop():
 	pill_price_1.text = tr("[center]xxx TOKENS")
 	pill_price_1.text = pill_price_1.text.replace("xxx", str(mainscreen.pill_buy_cost))
 
-
+	adjust_font_size(pill_price_1, 18, 8, 91)
+	adjust_font_size(pill_price_2, 18, 8, 91)
 
 func _on_enter_shop_button_pressed():
 		if mainscreen.enable_flash == true:
@@ -5327,6 +5460,8 @@ func _on_buy_perk_button_pressed():
 		
 		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + tr("[/color] TOKENS")
 		
+		adjust_font_size(perk_price_text, 18, 8, 3)
+		
 		#shop_perk_panel.bounce()
 		#buy_perk_button.disabled = true
 #		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -5397,7 +5532,7 @@ func _on_slot_event_button_mouse_entered():
 	event_desc_tooltip_frame.size.y = event_tooltip_desc.get_content_height() + 20
 	event_tooltip.size.y = event_desc_tooltip_frame.size.y + 60
 	
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_event_button_mouse_exited():
@@ -5511,7 +5646,8 @@ func _on_reroll_event_button_pressed(free = false):
 		update_event_collection()
 		
 		setup_unique_event()
-	
+		setup_tooltip_ui()
+		
 	reroll_event_cost.text = tr("[center]") + str(mainscreen.event_reroll_cost) + tr(" TOKENS")
 		
 
@@ -5713,4 +5849,155 @@ func glitch_setup_pool():
 	confirm_pool_button.visible = false
 	confirm_gift_pool_button.disabled = false
 	discard_gift_pool_button.disabled = false
+	
+
+@onready var pill_title = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Control/Control/PriceVarFrame/PillTitle
+@onready var perk_title = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/Control/PriceVarFrame/PerkTitle
+
+@onready var confirm_label_gift = $Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton/ConfirmLabelGift
+@onready var confirm_label_discard_gift = $Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton/ConfirmLabelDiscardGift
+
+@onready var confirm_label_main = $Shop/ConfirmButton/ConfirmLabelMain
+
+@onready var confirm_label_event = $Shop/WeeklyEvent/ConfirmEvent/ConfirmEventButton/ConfirmLabelEvent
+
+@onready var confirm_label_lost = $Shop/SelectDeletePool/ConfirmPool/DeleteConfirmPoolButton/ConfirmLabelLost
+
+@onready var confirm_perk_label = $Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton/ConfirmPerkLabel
+@onready var skip_perk_label = $Shop/ShopSlots/PassivesPanel/SkipPassiveButton/SkipPerkLabel
+
+
+func setup_text_ui():
+	adjust_font_size(pill_title, 48, 8, 19)
+	adjust_font_size(perk_title, 48, 8, 19)
+	
+	adjust_font_size(pill_price_1, 18, 8, 91)
+	adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(perk_price_text, 18, 8, 3)
+	
+	adjust_font_size(reroll_cost_text, 18, 8, 55)
+	
+	adjust_font_size(nega_card_choose_tooltip, 20, 8, 107)
+	adjust_font_size(posi_card_choose_tooltip, 20, 8, 107)
+	
+	adjust_font_size(chart_title, 35, 8, 231)
+
+	adjust_font_size(confirm_label_gift, 20, 8, 22)	
+	adjust_font_size(confirm_label_discard_gift, 20, 8, 24)
+	adjust_font_size(confirm_label_main, 20, 8, 15)
+	adjust_font_size(confirm_label_event, 20, 8, 61)
+	adjust_font_size(confirm_label_lost, 20, 8, 61)
+	
+	adjust_font_size(pool_1_title, 24, 8, 13)
+	adjust_font_size(pool_2_title, 24, 8, 13)
+	
+	adjust_font_size_2_line(pool_1_desc, 16, 8, 56)
+	adjust_font_size_2_line(pool_2_desc, 16, 8, 56)
+	
+	
+	adjust_font_size_2_line(confirm_perk_label, 24, 8, 20)
+	adjust_font_size(skip_perk_label, 24, 8, 12)
+	
+@onready var tooltip_name_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipNameTagPill1
+@onready var tooltip_desc_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipDescTagPill1
+@onready var tooltip_name_tag_pill_2 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillTooltip2/TooltipNameTagPill2
+@onready var tooltip_desc_tag_pill_2 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillTooltip2/TooltipDescTagPill2
+
+@onready var tooltip_name_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipNameTag1
+@onready var tooltip_desc_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipDescTag1
+@onready var type_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/Type/TypeTag1
+
+@onready var tooltip_name_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipNameTag2
+@onready var tooltip_desc_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipDescTag2
+@onready var type_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/Type/TypeTag2
+
+@onready var tooltip_name_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipNameTag3
+@onready var tooltip_desc_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipDescTag3
+@onready var type_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/Type/TypeTag3
+
+@onready var tooltip_name_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipNameTag4
+@onready var tooltip_desc_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipDescTag4
+@onready var type_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Type/TypeTag4
+
+@onready var tooltip_name_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipNameTag5
+@onready var tooltip_desc_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipDescTag5
+@onready var type_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type/TypeTag5
+
+@onready var tooltip_name_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipNameTag6
+@onready var tooltip_desc_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipDescTag6
+@onready var type_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TypeTag6
+
+@onready var tooltip_name_tag_p_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipNameTagP1
+@onready var tooltip_desc_tag_p_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipDescTagP1
+@onready var tooltip_name_tag_p_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipNameTagP2
+@onready var tooltip_desc_tag_p_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipDescTagP2
+@onready var tooltip_name_tag_p_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipNameTagP3
+@onready var tooltip_desc_tag_p_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipDescTagP3
+
+@onready var tooltip_name_tag_event = $Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip/TooltipNameTagEvent
+@onready var tooltip_desc_tag_event = $Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip/TooltipDescTagEvent
+
+@onready var tooltip_name_tag_g_ift = $Shop/SelectCardPool/PoolGift/GiftPillTooltipUni/TooltipNameTagGIft
+@onready var tooltip_desc_tag_gift = $Shop/SelectCardPool/PoolGift/GiftPillTooltipUni/TooltipDescTagGift
+
+
+func setup_tooltip_ui():
+	adjust_font_size(tooltip_name_tag_pill_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_pill_1, 16, 8, 59)
+	adjust_font_size(pill_tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_pill_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_pill_2, 16, 8, 59)
+	adjust_font_size(pill_tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_1, 16, 8, 104)
+	adjust_font_size(type_tag_1, 16, 8, 16)
+	adjust_font_size(tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_2, 16, 8, 104)
+	adjust_font_size(type_tag_2, 16, 8, 16)
+	adjust_font_size(tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_3, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_3, 16, 8, 104)
+	adjust_font_size(type_tag_3, 16, 8, 16)
+	adjust_font_size(tooltip_name_3, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_4, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_4, 16, 8, 104)
+	adjust_font_size(type_tag_4, 16, 8, 16)
+	adjust_font_size(tooltip_name_4, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_5, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_5, 16, 8, 104)
+	adjust_font_size(type_tag_5, 16, 8, 16)
+	adjust_font_size(tooltip_name_5, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_6, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_6, 16, 8, 104)
+	adjust_font_size(type_tag_6, 16, 8, 60)
+	adjust_font_size(tooltip_name_6, 20, 8, 14)
+	
+	
+	adjust_font_size(tooltip_name_tag_p_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_1, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_p_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_2, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_p_3, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_3, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_3, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_event, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_event, 16, 8, 60)
+	adjust_font_size(event_tooltip_name, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_g_ift, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_gift, 16, 8, 60)
+	adjust_font_size(gift_pill_tooltip_name_1, 16, 8, 14)
 	

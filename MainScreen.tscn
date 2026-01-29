@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://dk6hxpk846362" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://be1w6milodiaa" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -2134,7 +2134,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/6/path = NodePath("TradeScreen/ColorRect/LoadText:modulate")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -2482,7 +2482,7 @@ tracks/34/keys = {
 tracks/35/type = "value"
 tracks/35/imported = false
 tracks/35/enabled = true
-tracks/35/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/35/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/35/interp = 1
 tracks/35/loop_wrap = true
 tracks/35/keys = {
@@ -3226,7 +3226,7 @@ tracks/96/keys = {
 tracks/97/type = "value"
 tracks/97/imported = false
 tracks/97/enabled = true
-tracks/97/path = NodePath("TradeScreen/ColorRect/temtxt2:visible_ratio")
+tracks/97/path = NodePath("TradeScreen/ColorRect/LoadText:visible_ratio")
 tracks/97/interp = 1
 tracks/97/loop_wrap = true
 tracks/97/keys = {
@@ -3326,7 +3326,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -3355,7 +3355,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/5/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -3379,7 +3379,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("TradeScreen/ColorRect/temtxt2:visible_ratio")
+tracks/7/path = NodePath("TradeScreen/ColorRect/LoadText:visible_ratio")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -3479,7 +3479,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -3505,7 +3505,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/5/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -3995,7 +3995,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:modulate")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -4007,7 +4007,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/4/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -4151,7 +4151,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -4215,7 +4215,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -4291,7 +4291,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -4367,7 +4367,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/temtxt2:visible")
+tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -9469,9 +9469,9 @@ auto_translate = false
 [node name="LogContainer" type="VBoxContainer" parent="TradeScreen/ChartPanel"]
 custom_minimum_size = Vector2(400, 500)
 layout_mode = 0
-offset_left = 313.0
+offset_left = 326.0
 offset_top = 350.0
-offset_right = 760.0
+offset_right = 773.0
 offset_bottom = 850.0
 auto_translate = false
 mouse_filter = 2
@@ -9955,7 +9955,7 @@ offset_right = 1178.0
 offset_bottom = 397.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.768627, 0.580392, 0.580392, 1)
-theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/normal_font_size = 15
 bbcode_enabled = true
 text = "[left]THIS WEEK'S TARGET"
 
@@ -11432,10 +11432,10 @@ script = ExtResource("151_hq65x")
 [node name="PriceVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame"]
 clip_contents = false
 layout_mode = 0
-offset_left = 68.0
+offset_left = 127.0
 offset_top = 9.0
 offset_right = 336.0
-offset_bottom = 58.0
+offset_bottom = 40.0
 auto_translate = false
 mouse_filter = 2
 theme = ExtResource("15_n4605")
@@ -11563,7 +11563,7 @@ script = ExtResource("151_hq65x")
 [node name="ShareVarText" type="RichTextLabel" parent="TradeScreen/Control/AssetVars/ShareVar/ShareVarFrame"]
 clip_contents = false
 layout_mode = 0
-offset_left = 85.0
+offset_left = 98.0
 offset_top = 8.0
 offset_right = 338.0
 offset_bottom = 57.0
@@ -12572,9 +12572,9 @@ mouse_filter = 2
 [node name="FrameBone" type="TextureRect" parent="TradeScreen/MySkills/MyCardsFrame"]
 layout_mode = 0
 offset_left = 95.0
-offset_top = 368.0
+offset_top = 371.0
 offset_right = 103.0
-offset_bottom = 392.0
+offset_bottom = 395.0
 mouse_filter = 2
 texture = ExtResource("26_c0egn")
 expand_mode = 1
@@ -12583,9 +12583,9 @@ expand_mode = 1
 clip_contents = false
 layout_mode = 0
 offset_left = 12.0
-offset_top = -4.0
-offset_right = 300.0
-offset_bottom = 39.0
+offset_top = -6.0
+offset_right = 249.0
+offset_bottom = 37.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.556863, 1, 0.396078, 1)
@@ -12661,11 +12661,13 @@ offset_bottom = 31.0
 layout_mode = 0
 offset_top = 6.0
 offset_right = 162.0
-offset_bottom = 46.0
+offset_bottom = 40.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.996078, 0.356863, 0.298039, 0.639216)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
+text = "ddd"
 
 [node name="ButtonControls" type="Control" parent="TradeScreen/MySkills"]
 visible = false
@@ -12710,7 +12712,7 @@ offset_bottom = 29.0
 layout_mode = 0
 offset_top = 7.0
 offset_right = 100.0
-offset_bottom = 40.0
+offset_bottom = 42.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.658824, 0.996078, 0.682353, 1)
@@ -12723,7 +12725,7 @@ layout_mode = 0
 offset_left = 6.0
 offset_top = 50.0
 offset_right = 94.0
-offset_bottom = 90.0
+offset_bottom = 71.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.23516, 0.926832, 0.368269, 1)
@@ -12779,7 +12781,6 @@ theme_override_colors/default_color = Color(0.969322, 0.675938, 0.651514, 1)
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[center]SKIP"
-script = ExtResource("151_hq65x")
 
 [node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton"]
 anchors_preset = 0
@@ -12799,7 +12800,7 @@ offset_bottom = 28.0
 layout_mode = 0
 offset_top = 7.0
 offset_right = 88.0
-offset_bottom = 47.0
+offset_bottom = 30.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
@@ -12916,9 +12917,9 @@ offset_bottom = 29.0
 
 [node name="ShortButtonText" type="RichTextLabel" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
 layout_mode = 0
-offset_top = 9.0
+offset_top = 6.0
 offset_right = 100.0
-offset_bottom = 56.0
+offset_bottom = 42.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.658824, 0.996078, 1, 1)
@@ -12931,7 +12932,7 @@ layout_mode = 0
 offset_left = 6.0
 offset_top = 50.0
 offset_right = 94.0
-offset_bottom = 90.0
+offset_bottom = 71.0
 mouse_filter = 2
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.235294, 0.92549, 0.980392, 1)
@@ -13630,18 +13631,18 @@ offset_right = 1412.0
 offset_bottom = 826.0
 color = Color(0, 0, 0, 1)
 
-[node name="temtxt2" type="RichTextLabel" parent="TradeScreen/ColorRect"]
+[node name="LoadText" type="RichTextLabel" parent="TradeScreen/ColorRect"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 10.0
+offset_left = 493.0
 offset_top = 433.0
-offset_right = 1290.0
+offset_right = 964.0
 offset_bottom = 704.0
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0, 0.623529, 0.239216, 1)
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
-text = "[center]BOOTING..."
+text = "BOOTING..."
 visible_characters = 0
 visible_ratio = 0.0
 
@@ -14145,9 +14146,9 @@ text = "[center]MALADY TOOK YOUR LIFE"
 [node name="GameOverDesc2" type="RichTextLabel" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
 offset_left = 31.0
-offset_top = 161.0
+offset_top = 186.0
 offset_right = 271.0
-offset_bottom = 331.0
+offset_bottom = 356.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.501961, 0.501961, 0.501961, 1)
@@ -14160,6 +14161,7 @@ BALANCE: $20,392
 LEVEL: 5"
 
 [node name="GameOverDesc3" type="RichTextLabel" parent="GameOverScreen/GameOverFrame"]
+visible = false
 layout_mode = 0
 offset_left = 26.0
 offset_top = 293.0
@@ -14178,32 +14180,32 @@ text = "[center]CLEAR RATE: 0.0%
 [node name="SteamIcon" type="TextureRect" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 355.0
+offset_top = 325.0
 offset_right = 139.0
-offset_bottom = 395.0
+offset_bottom = 365.0
 texture = ExtResource("168_0xdrv")
 
 [node name="SteamLink" type="LinkButton" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 355.0
+offset_top = 325.0
 offset_right = 139.0
-offset_bottom = 395.0
+offset_bottom = 365.0
 
 [node name="DiscordIcon" type="TextureRect" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 355.0
+offset_top = 325.0
 offset_right = 201.0
-offset_bottom = 395.0
+offset_bottom = 365.0
 texture = ExtResource("169_f4j4f")
 
 [node name="DiscordLink" type="LinkButton" parent="GameOverScreen/GameOverFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 355.0
+offset_top = 325.0
 offset_right = 201.0
-offset_bottom = 395.0
+offset_bottom = 365.0
 uri = "https://discord.com/invite/AxcWFHCDn5"
 
 [node name="ReplayButton" type="Button" parent="GameOverScreen/GameOverFrame"]
@@ -14271,9 +14273,9 @@ text = "[center]VICTORY"
 [node name="VictoryDesc" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 44.0
-offset_top = 103.0
+offset_top = 114.0
 offset_right = 252.0
-offset_bottom = 179.0
+offset_bottom = 190.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.454902, 0.74902, 0.368627, 1)
@@ -14285,9 +14287,9 @@ DEMO 0.2.0"
 [node name="VictoryDesc2" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 31.0
-offset_top = 161.0
+offset_top = 189.0
 offset_right = 271.0
-offset_bottom = 331.0
+offset_bottom = 359.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.501961, 0.501961, 0.501961, 1)
@@ -14301,6 +14303,7 @@ LEVEL: 10
 "
 
 [node name="VictoryDesc3" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
+visible = false
 layout_mode = 0
 offset_left = 23.0
 offset_top = 287.0
@@ -14320,9 +14323,9 @@ text = "[center]CLEAR RATE: 0.0%
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 422.0
+offset_top = 408.0
 offset_right = 262.0
-offset_bottom = 470.0
+offset_bottom = 456.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
@@ -14332,9 +14335,9 @@ text = "TO INFINITY"
 modulate = Color(0, 0.845985, 0.329363, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 480.0
+offset_top = 473.0
 offset_right = 262.0
-offset_bottom = 528.0
+offset_bottom = 521.0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
@@ -14355,32 +14358,32 @@ text = "MAIN MENU"
 [node name="SteamIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 355.0
+offset_top = 334.0
 offset_right = 139.0
-offset_bottom = 395.0
+offset_bottom = 374.0
 texture = ExtResource("168_0xdrv")
 
 [node name="SteamLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 355.0
+offset_top = 334.0
 offset_right = 139.0
-offset_bottom = 395.0
+offset_bottom = 374.0
 
 [node name="DiscordIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 355.0
+offset_top = 334.0
 offset_right = 201.0
-offset_bottom = 395.0
+offset_bottom = 374.0
 texture = ExtResource("169_f4j4f")
 
 [node name="DiscordLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 355.0
+offset_top = 334.0
 offset_right = 201.0
-offset_bottom = 395.0
+offset_bottom = 374.0
 uri = "https://discord.com/invite/AxcWFHCDn5"
 
 [node name="VicBody" type="Control" parent="VictoryScreen"]

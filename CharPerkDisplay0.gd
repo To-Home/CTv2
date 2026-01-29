@@ -67,11 +67,10 @@ func _on_mouse_entered():
 		
 		passive_tooltip_1.visible = true
 
-
+		setup_textsizes()
+		
 func _on_mouse_exited():
 	passive_tooltip_1.visible = false
-
-
 
 
 
@@ -82,9 +81,11 @@ func _on_mouse_exited():
 func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
 	else:
 		target.add_theme_font_size_override("normal_font_size", original_size)
-	
+		target.add_theme_font_size_override("bold_font_size", original_size)
 	if y_pos != 0:
 		target.position.y = y_pos
 		
@@ -94,16 +95,22 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
 	
-	print("BBBBBBBB get_content_height, ", target.get_content_height())
-	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
 	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
 	
 	
 	if target.get_line_count() > 1:
 		var x = 0
-		while target.get_line_count() > 1 and target.get_content_height() > minimum_size:
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
 			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
 			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
 			
 	var new_offset = target.size.y - target.get_content_height()
 	
@@ -111,9 +118,9 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 		
 	target.position.y += (new_offset - initial_offset) / 2	
 
-
 func setup_textsizes():
 	adjust_font_size(tooltip_name_tag, 16, 8, 17)
 	adjust_font_size(tooltip_desc_tag, 16, 8, 60)
-	adjust_font_size(passive_tooltip_name_1, 16, 8, 14)
+	print("xxxxxxx", passive_tooltip_name_1.text)
+	adjust_font_size(passive_tooltip_name_1, 20, 8, 14)
 	

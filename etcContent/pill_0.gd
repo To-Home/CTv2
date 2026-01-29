@@ -43,7 +43,8 @@ func _on_pill_image_mouse_entered():
 		pill_tooltip.size.y = pill_desc_tooltip_frame.size.y + 58
 		#pill_tooltip.global_position.y = self.global_position.y - (pill_tooltip.size.y + 10)
 
-	
+		setup_text_ui()
+		
 	
 func _on_pill_image_mouse_exited():
 	if interact_button.visible == false:
@@ -175,3 +176,139 @@ func _on_use_button_pressed():
 	audio_pill_use.play()
 	
 	use_pill()
+
+
+
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0, initial_size = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset : float = 0
+	
+	if initial_size != 0:
+		initial_size = target.size.y
+	
+	print("xxxxx 1; ", target)
+	
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("xxxxx size ; ", target.size.y)
+	print("xxxxx height ; ", target.get_content_height())
+	print("xxxxx ini offset ; ", initial_offset)
+	
+	target.text = initial_text
+	
+	
+#	var max_line = 1
+#
+#	max_line += target.text.count(" ")
+#
+#
+	
+	if target.get_content_height() > initial_size:
+		
+		
+		var x = 0
+		
+		if target.text.count(" ") == 1:
+			print("xxxxx 2")
+			target.text = target.text.replace(" ", "\n")
+		
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
+			print("xxxxx 3")
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			
+	var new_offset = initial_size - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2
+	
+	print("xxxxx position diff ", (new_offset - initial_offset) / 2)
+	
+	
+	print("xxxxx position ", target.position.y)
+	
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+
+
+@onready var tooltip_name_tag = $PillTooltip/TooltipNameTag
+@onready var tooltip_desc_tag = $PillTooltip/TooltipDescTag
+
+
+func setup_text_ui():
+	adjust_font_size(tooltip_name_tag, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag, 16, 8, 59)
+	adjust_font_size(pill_tooltip_name, 20, 8, 14)

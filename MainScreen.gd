@@ -51,12 +51,15 @@ var fin_score: float = 0
 @onready var consumable = $TradeScreen/Consumable
 
 
+@onready var load_text = $TradeScreen/ColorRect/LoadText
 
 var cur_version = tr("VERSION 1.0")
 
 func _ready():
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
 	
+	load_text.text = tr("[center]BOOTING...")
+	load_text.text = load_text.text.replace("[center]", "")
 	
 	debug = true
 	
@@ -100,7 +103,7 @@ func _ready():
 	vic_text.visible_ratio = 0
 	
 	set_achievement("ACH_STARTGAME")
-	
+	setup_text_ui()
 	
 	#Steam.uploadLeaderboardScore(fin_score)
 	Input.set_custom_mouse_cursor(temp_cursor)
@@ -161,7 +164,11 @@ func _ready():
 	if temem == 0:
 		temem = 1
 		portrait_id = 1
-		
+	
+	
+	cash_text.text = loc_currency(cash_text.text)
+	
+	
 	chart_char_name_label.text = "[center]" + str(SaveNum.prof_names[temem]["name"])
 	version_label.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])#cur_version
 	
@@ -210,7 +217,9 @@ func _ready():
 	
 	if today_rework_day == 1 and tokens == 5:
 		price_var_text.text = "[right]$100"
-		
+		price_var_text.text = loc_numbers(price_var_text.text)
+		price_var_text.text = loc_currency(price_var_text.text)
+		adjust_font_size(price_var_text, 25, 12, 9)
 	if SaveNum.current_char == 2:
 		buy_queued_button.visible = true
 		skip_round_button.visible = false
@@ -704,7 +713,16 @@ func _input(event):
 			balance *= 10000000000000
 		
 		if event.is_action_pressed("ui_right"):
-			end_day_shop._on_reroll_event_button_pressed(true)
+			#end_day_shop._on_reroll_event_button_pressed(true)
+			
+			full_deck[str(randi_range(100000,10000000000))] = {
+				"index": int(2103),
+				"stack": 100,
+				"tags": {},
+				"level": 10
+				
+			}
+			
 			#balance /= 2
 			#max_pill -= 2
 #			tutorial_enabled = false
@@ -735,12 +753,18 @@ func _input(event):
 		if event.is_action_pressed("ui_left"):
 			
 			discard_button_text.text = "[center]GONNA SKIP"
-			adjust_font_size_multline(discard_button_text, 32)
+			#adjust_font_size_multline(discard_button_text, 32)
 			
 			deal_button_text.text = "[center]AWNWSFFOSNO"
-			adjust_font_size_multline(deal_button_text, 32)
+			#adjust_font_size_multline(deal_button_text, 32)
+			
+			adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
+			adjust_font_size_multline(discard_button_text, 32, 8, 1, 35)
+			#adjust_font_size_multline(short_button_text, 32, 8, 6)
+			
 			
 			cash_text.text = "$" + str(format_number_big(balance))
+			
 			cash_text.text = loc_currency(cash_text.text)
 			
 			if cursed_shop_chance != 100:
@@ -1103,7 +1127,9 @@ var current_price = 0 :
 		if current_price >= 99.98 and current_price <= 100.02:
 			price_var_text.text = "[right]$100"
 		
-		
+		price_var_text.text = loc_numbers(price_var_text.text)
+		price_var_text.text = loc_currency(price_var_text.text)
+		adjust_font_size(price_var_text, 25, 12, 9)
 		
 		
 		setup_spinbox_buy()
@@ -1235,6 +1261,8 @@ func count_balance(target_numb : float):
 #	else:
 	cash_text.text = "$" + str(format_number_big(target_numb))
 	
+	cash_text.text = loc_currency(cash_text.text)
+	
 	balance_desc.shake()
 
 @export var balance : float = 1000 :
@@ -1256,7 +1284,7 @@ func count_balance(target_numb : float):
 		balance_text.text = "CASH: $" + str(format_number_big(snapped(balance, 0.01)))
 		balance_desc.text = str(format_number_big(snapped(balance, 0.01)))
 		
-		
+		balance_desc.text = loc_currency(balance_desc.text)
 		
 		
 		
@@ -1399,6 +1427,9 @@ func format_number_big(n: float) -> String:
 #		# ran FOR EACH number <n> greater or equal to a trillion
 #		var i:float = snapped(float(n)/1_000_000_000_000_000, .01)
 #		return str(i).replace(",", ".") + "Q"
+	
+	var to_return = ""
+	
 	if n == INF:
 		return "INF"
 	
@@ -1425,23 +1456,23 @@ func format_number_big(n: float) -> String:
 				firstpart += str(n)[2]
 				print("firstpart 3 " , str(n)[3])
 			
-		return firstpart + "E" + str(digits)
+		to_return = firstpart + "E" + str(digits)
 	
 	
 	elif n >= 1_000_000_000_000:
 		# ran FOR EACH number <n> greater or equal to a trillion
 		var i:float = snapped(float(n)/1_000_000_000_000, .01)
-		return str(i).replace(",", ".") + "T"
+		to_return =  str(i).replace(",", ".") + "T"
 	elif n >= 1_000_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 Billion
 		var i:float = snapped(float(n)/1_000_000_000, .01)
-		return str(i).replace(",", ".") + "B"
+		to_return =  str(i).replace(",", ".") + "B"
 	elif n >= 1_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000, .01)
-		return str(i).replace(",", ".") + "M"
+		to_return =  str(i).replace(",", ".") + "M"
 	
 	elif n < 1_000_000 and n > -1_000_000:
 		n = snapped(n, 1.0)
@@ -1462,25 +1493,25 @@ func format_number_big(n: float) -> String:
 
 			index += 1
 		
-		return formatted_number
+		to_return =  formatted_number
 	
 	elif n <= -1_000_000 and n > -1_000_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000, .01)
-		return str(i).replace(",", ".") + "M"
+		to_return =  str(i).replace(",", ".") + "M"
 	
 	elif n <= -1_000_000_000 and n > -1_000_000_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000_000, .01)
-		return str(i).replace(",", ".") + "B"
+		to_return =  str(i).replace(",", ".") + "B"
 	
 	elif n <= -1_000_000_000_000 and n > -1_000_000_000_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000_000_000, .01)
-		return str(i).replace(",", ".") + "T"
+		to_return =  str(i).replace(",", ".") + "T"
 		
 	elif n <= -1_000_000_000_000_000.0:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
@@ -1502,7 +1533,7 @@ func format_number_big(n: float) -> String:
 			if str(-n)[2] != "0":
 				firstpart += str(-n)[2]
 			
-		return "-" + firstpart + "E" + str(digits)
+		to_return =  "-" + firstpart + "E" + str(digits)
 	
 	
 	
@@ -1512,29 +1543,36 @@ func format_number_big(n: float) -> String:
 	
 	else:
 		# ran otherwise
-		return str(n)
-
+		to_return = str(n)
+		
+	to_return = loc_numbers(to_return)
+	return to_return
+	
+	
 func format_number_big_with_k(n: int) -> String:
+	
+	var to_return = ""
+	
 	if n >= 1_000_000_000_000:
 		# ran FOR EACH number <n> greater or equal to a trillion
 		var i:float = snapped(float(n)/1_000_000_000_000, .01)
-		return str(i)#.replace(",", ".") + "T"
+		to_return =  str(i)#.replace(",", ".") + "T"
 	elif n >= 1_000_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 Billion
 		var i:float = snapped(float(n)/1_000_000_000, .01)
-		return str(i).replace(",", ".") + "B"
+		to_return =  str(i).replace(",", ".") + "B"
 	elif n >= 1_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000, .01)
-		return str(i).replace(",", ".") + "M"
+		to_return =  str(i).replace(",", ".") + "M"
 	
 	elif n >= 1_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000, .01)
-		return str(i).replace(",", ".") + "K"
+		to_return =  str(i).replace(",", ".") + "K"
 	
 	elif n < 1_000 and n > -1_000_000:
 		var formatted_number := "-" if sign(n) == -1 else ""
@@ -1553,17 +1591,22 @@ func format_number_big_with_k(n: int) -> String:
 
 			index += 1
 		
-		return formatted_number
+		to_return =  formatted_number
 	
 	elif n <= -1_000_000:
 		# ran FOR EACH number <n> smaller than 1 trillion BUT
 		# still greater or equal to 1 million
 		var i:float = snapped(float(n)/1_000_000, .01)
-		return str(i).replace(",", ".") + "M"
+		to_return =  str(i).replace(",", ".") + "M"
 	else:
 		# ran otherwise
-		return str(n)
-		
+		to_return =  str(n)
+	
+	
+	to_return = loc_numbers(to_return)
+	
+	return to_return
+	
 func format_number_small(number: int) -> String:
 	# Handle negative numbers by adding the "minus" sign in advance, as we discard it
 	# when looping over the number.
@@ -1582,6 +1625,9 @@ func format_number_small(number: int) -> String:
 			formatted_number += ","
 
 		index += 1
+	
+	
+	formatted_number = loc_numbers(formatted_number)
 	
 	return formatted_number
 
@@ -2804,7 +2850,8 @@ var day_end_hour = 16:
 	set(value):
 		day_end_hour = value
 		target_text.text = tr("[left]THIS WEEK'S TARGET")
-
+		adjust_font_size(target_text, 18, 8, 317)
+		
 func update_game_time():
 	
 	if today_minute < 54:
@@ -9518,12 +9565,18 @@ func day_ended():
 		var diff : float = ((current_price - opening_price) / opening_price) * 100
 		diff = snappedf(diff, 0.1)
 		
+		price_var_text.text = "[right]$" + str(current_price)
+		
+		price_var_text.text = loc_numbers(price_var_text.text)
+		price_var_text.text = loc_currency(price_var_text.text)
+		
 		if diff > 0 and diff < 999999999:
-			price_var_text.text = "[right]$" + str(current_price) + " [color=green](+" + str(diff) + "%)"
+			price_var_text.text += " [color=green](+" + str(diff) + "%)"
 		elif diff < 0:
-			price_var_text.text = "[right]$" + str(current_price) + " [color=red](" + str(diff) + "%)"
-		else:
-			price_var_text.text = "[right]$" + str(current_price)
+			price_var_text.text += " [color=red](" + str(diff) + "%)"
+
+		
+		adjust_font_size(price_var_text, 25, 12, 9)
 		
 		price_var_frame.bounce()
 		
@@ -9594,6 +9647,7 @@ func _on_pay_debt_pressed():
 func count_debt(target_numb):
 	due_amount_label.text = "[color=red]$" + str(format_number_big(snappedf(week_due_debt, 10)))
 
+	due_amount_label.text = loc_currency(due_amount_label.text)
 	
 	due_amount_label.shake()
 
@@ -11757,12 +11811,16 @@ var start_balance = 1000
 var total_assets : float:
 	set(value):
 		total_assets = snappedf(value, 0.1)
-		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets)) + "\n"
+		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets))
 		
 		if total_assets > 1_000_000_000:
-			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets))
 		elif total_assets <= -1_000_000_000:
-			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets))
+		
+		total_assets_text.text = loc_currency(total_assets_text.text)
+		
+		total_assets_text.text += "\n"
 		
 		total_assets = ((asset_modifier + share_stack) * current_price)
 		
@@ -11788,12 +11846,16 @@ var gain_percent : float:
 		if total_assets == 0:
 			gain_percent = 0
 			
-		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets)) + "\n"
+		total_assets_text.text = "[right]$" + str(format_number_vanilla(total_assets))
 		
 		if total_assets > 1_000_000_000:
-			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets))
 		elif total_assets <= 1_000_000_000_000:
-			total_assets_text.text = "[right]$" + str(format_number_big(total_assets)) + "\n"
+			total_assets_text.text = "[right]$" + str(format_number_big(total_assets))
+		
+		total_assets_text.text = loc_currency(total_assets_text.text)
+		
+		total_assets_text.text += "\n"
 		
 		if gain_percent < pow(10.0, 100):
 			if gain_percent >= 0:
@@ -11938,6 +12000,11 @@ var opening_price : float:
 		if current_price >= 99.98 and current_price <= 100.02:
 			price_var_text.text = "[right]$100"
 		
+		price_var_text.text = loc_numbers(price_var_text.text)
+		price_var_text.text = loc_currency(price_var_text.text)
+		
+		adjust_font_size(price_var_text, 25, 12, 9)
+		
 var week_start_price : float = 100
 
 #var shorts_spawn_chance : float = 10
@@ -12037,7 +12104,8 @@ var short_reward = -5:
 	set(value):
 		short_reward = value
 		short_reward_text.text = "[center]" + str(short_reward) + tr(" TOKENS")
-
+		adjust_font_size(short_reward_text, 16, 8, 50)
+		
 func _on_short_queued_button_pressed():
 	if tokens + short_reward >= 0 and queued_tick == 0:
 		if shop_loaded == false and queued_skills.get_child_count() > 0:
@@ -12219,7 +12287,8 @@ var trade_reward = 0:
 			else:
 				trade_reward_text.text = "[center]" + str(trade_reward) + tr(" TOKENS")
 
-
+		adjust_font_size(trade_reward_text, 16, 8, 50)
+		
 @onready var manual_start_reward_text = $TradeScreen/MySkills/ButtonControls/ManualStartRoundButton/Control/DiscardRemainingFrame/ManualStartRewardText
 
 var skip_reward = 10:
@@ -12240,6 +12309,7 @@ var skip_reward = 10:
 			else:
 				skip_reward_text.text = "[center]" + str(skip_reward) + tr(" TOKENS")
 				manual_start_reward_text.text = "[center]+" + str(skip_reward) + tr(" TOKENS")
+		adjust_font_size(skip_reward_text, 16, 8, 7)
 		
 var is_skipping = false
 @onready var move_mode_button = $TradeScreen/MySkills/CardModes/move_mode_button
@@ -12339,13 +12409,15 @@ func format_new_log(text: String, bold = false):
 		
 		new_log.visible = true
 		var newtext : String
-		if bold == true:
-			newtext += "[font_size=20]"
-		
+#		if bold == true:
+#			newtext += "[font_size=20]"
+#
 		newtext += "[center]" + text
 		new_log.text = newtext
 		
 		new_log.custom_minimum_size.y = 30
+		
+		adjust_font_size(new_log, 20, 8)
 		
 		var size_tween = self.create_tween()
 		size_tween.tween_property(new_log, "visible_ratio", 1, 0.7)
@@ -13188,7 +13260,7 @@ func short_sell_transition():
 		deal_button_text.text = tr("[center]TRADE")
 		total_value_title.text = tr("ASSETS")
 		shorts_tooltip.visible = false
-		
+		adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
 		
 		short_queued_button.visible = false
 		skip_round_button.visible = true
@@ -13871,7 +13943,8 @@ func boost_display_setup():
 		boost_text.text = "[center]" + tr("DEBUFF") + " " + displayed_numb + "X"
 		boost_text.add_theme_color_override("default_color", Color.html("fe5b4ca3"))
 		boost_display_frame.self_modulate = Color.html("a9070771")
-		
+	
+	adjust_font_size(boost_text, 20, 8, 6)
 
 
 var card_modif_add : float = 0
@@ -15811,13 +15884,16 @@ func check_show_vic_text():
 
 
 
-
-
-func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
 	else:
 		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
 		
 	var initial_text : String = target.text
 	var initial_offset = 0
@@ -15825,31 +15901,54 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
 	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
 	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
 	
 	
 	if target.get_line_count() > 1:
 		var x = 0
-		while target.get_line_count() > 1:
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
 			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
 			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
 			
 	var new_offset = target.size.y - target.get_content_height()
 	
+	
+		
 	target.position.y += (new_offset - initial_offset) / 2	
 	
-	
-#SWITCHES SPACEBAR INTO \N AND 
-func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8):
+
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0, initial_size = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
 	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
 	var initial_text : String = target.text
-	var initial_offset = 0
-	var initial_size = target.size.y
+	var initial_offset : float = 0
+	
+	if initial_size != 0:
+		initial_size = target.size.y
+	
+	print("xxxxx 1; ", target)
+	
 	
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
+	
+	print("xxxxx size ; ", target.size.y)
+	print("xxxxx height ; ", target.get_content_height())
+	print("xxxxx ini offset ; ", initial_offset)
 	
 	target.text = initial_text
 	
@@ -15862,14 +15961,14 @@ func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, m
 	
 	if target.get_content_height() > initial_size:
 		
-		print("xxxxx 1")
+		
 		var x = 0
 		
 		if target.text.count(" ") == 1:
 			print("xxxxx 2")
 			target.text = target.text.replace(" ", "\n")
 		
-		while target.get_content_height() > initial_size:
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
 			print("xxxxx 3")
 			print("xxxxx height ", target.get_content_height())
 			print("xxxxx size", initial_size)
@@ -15880,31 +15979,81 @@ func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, m
 			
 	var new_offset = initial_size - target.get_content_height()
 	
-	target.position.y += (new_offset - initial_offset) / 2	
+	target.position.y += (new_offset - initial_offset) / 2
+	
+	print("xxxxx position diff ", (new_offset - initial_offset) / 2)
+	
+	
+	print("xxxxx position ", target.position.y)
+	
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
 
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+	
+	
+	
 
 
 func loc_numbers(target: String) -> String:
 	
-	if TranslationServer.get_locale() == "fr":
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de":
 		target = target.replace(",", " ")
+		target = target.replace(".", ",")
 	
-	if TranslationServer.get_locale() == "pt":
+	elif TranslationServer.get_locale() == "pt_BR" or TranslationServer.get_locale() == "it":
 		# star(*) is temp
 		target = target.replace(".", "*")
 		target = target.replace(",", ".")
 		target = target.replace("*", ",")
+	
 	
 	return target
 	
 	
 func loc_currency(target: String) -> String:
 	
-	#if TranslationServer.get_locale() == "fr":
-	target = target.replace("$", "")
-	target += "$"
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de" or TranslationServer.get_locale() == "it":
+		target = target.replace("$", "")
+		target += " $"
 	
+	elif TranslationServer.get_locale() == "pt_BR":
+		target = target.replace("$", "$ ")
 	
 	return target
 	
 	
+func setup_text_ui():
+	adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
+	adjust_font_size_multline(discard_button_text, 32, 8, 7, 35)
+	adjust_font_size_multline(short_button_text, 32, 8, 6, 35)
+	
+	adjust_font_size(trade_reward_text, 16, 8, 50)
+	adjust_font_size(skip_reward_text, 16, 8, 7)
+	adjust_font_size(short_reward_text, 16, 8, 50)
+	
+	adjust_font_size(cards_title, 35, 8, -6)
+	
+	adjust_font_size(target_text, 18, 8, 317)
+	
+	adjust_font_size(boost_text, 20, 8, 6)
+	
+	adjust_font_size(load_text, 64, 8, 433)
+	
+	adjust_font_size(price_var_text, 25, 12, 9)

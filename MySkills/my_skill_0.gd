@@ -619,9 +619,9 @@ func _on_mouse_entered():
 					type_desc_1.text = ""
 					for x in ItemDic.norm_items[str(myindex)]["brand"].size():
 						if n == 0:
-							type_desc_1.text += ItemDic.norm_items[str(myindex)]["brand"][n]
+							type_desc_1.text += tr(ItemDic.norm_items[str(myindex)]["brand"][n])
 						else:
-							type_desc_1.text += ", " + ItemDic.norm_items[str(myindex)]["brand"][n]
+							type_desc_1.text += ", " + tr(ItemDic.norm_items[str(myindex)]["brand"][n])
 						
 						n += 1
 					
@@ -1860,14 +1860,14 @@ func clear_applied_perk_tooltip():
 
 
 
-
-
 func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
 	if original_size == 0:
 		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
 	else:
 		target.add_theme_font_size_override("normal_font_size", original_size)
-	
+		target.add_theme_font_size_override("bold_font_size", original_size)
 	if y_pos != 0:
 		target.position.y = y_pos
 		
@@ -1877,23 +1877,28 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 	target.text = "0"
 	initial_offset = target.size.y - target.get_content_height()
 	
-	print("BBBBBBBB get_content_height, ", target.get_content_height())
-	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
 	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
 	
 	
 	if target.get_line_count() > 1:
 		var x = 0
-		while target.get_line_count() > 1 and target.get_content_height() > minimum_size:
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
 			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
 			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
 			
 	var new_offset = target.size.y - target.get_content_height()
 	
 	
 		
 	target.position.y += (new_offset - initial_offset) / 2	
-
 	
 	
 @onready var tooltip_name_tag = $SkillTooltip/TooltipNameTag
@@ -1907,5 +1912,5 @@ func _ready():
 func setup_text_size():
 	
 	adjust_font_size(tooltip_desc_tag, 16, 8, 105)
-	adjust_font_size(tooltip_name, 16, 8, 16)
+	adjust_font_size(tooltip_name, 20, 8, 16)
 	adjust_font_size(type_desc_1, 16, 8, 17)
