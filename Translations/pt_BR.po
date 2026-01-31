@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-28 16:50-0500\n"
+"PO-Revision-Date: 2026-01-29 16:38-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -446,7 +446,7 @@ msgid ""
 "PRICE IS HIGHER THAN $1,000!\n"
 "YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS"
 msgstr ""
-"O VALOR É MAIOR DO QUE $1.000!\n"
+"O VALOR É MAIOR DO QUE $1,000!\n"
 "VOCÊ PODE NÃO CONSEGUIR COMPRAR AÇÕES ADICIONAIS."
 
 #: MainScreen.tscn
@@ -459,7 +459,7 @@ msgstr "[center]VALOR DE MERCADO"
 
 #: MainScreen.tscn EndReports/daily_report.tscn
 msgid "[center]MON"
-msgstr "[center]SEG."
+msgstr "[center]SEG"
 
 #: MainScreen.tscn
 msgid "[right]DAY: 1/40"
@@ -981,7 +981,7 @@ msgstr "MODIFICADO"
 
 #: MainScreen.gd start_screen.gd
 msgid "MODIFYING"
-msgstr "MODIFICANDO"
+msgstr "MODIFICADOR"
 
 #: MainScreen.gd start_screen.gd
 msgid "MODIFY"
@@ -1001,7 +1001,7 @@ msgstr "PENALIDADES"
 
 #: MainScreen.gd start_screen.gd
 msgid "DEBUFF"
-msgstr "PENALIZAR"
+msgstr "PENALIZADOR"
 
 #: MainScreen.gd start_screen.gd items/PassiveDic.gd
 msgid "BUFFED"
@@ -1009,7 +1009,7 @@ msgstr "APRIMORADO"
 
 #: MainScreen.gd start_screen.gd
 msgid "BUFFING"
-msgstr "APRIMORANDO"
+msgstr "APRIMORADOR"
 
 #: MainScreen.gd start_screen.gd
 msgid "BUFFS"
@@ -1654,7 +1654,7 @@ msgstr "NEGOCIAÇÃO INICIAL"
 
 #: items/ItemDic.gd
 msgid "1.1X LEVERAGE"
-msgstr "ALAVANCAGEM 1.1x"
+msgstr "ALAVANCAGEM 1,1x"
 
 #: items/ItemDic.gd
 msgid "HIGH FREQUENCY"
@@ -2424,7 +2424,7 @@ msgid ""
 msgstr ""
 "VALOR +xxx%.\n"
 "\n"
-"O EFEITO AUMENTA EM +0.5% PARA CADA CARTA DE PRIMATA NO BARALHO INTEIRO.\n"
+"O EFEITO AUMENTA EM +0,5% PARA CADA CARTA DE PRIMATA NO BARALHO INTEIRO.\n"
 "\n"
 "EXCLUA UMA CARTA ALEATÓRIA NA FILA APÓS A ATIVAÇÃO."
 
@@ -2460,7 +2460,7 @@ msgid ""
 msgstr ""
 "VALOR -xxx%.\n"
 "\n"
-"EFEITO MODIFICADO EM -0.5 POR CADA FICHA POSSUÍDA.\n"
+"EFEITO MODIFICADO EM -0,5 POR CADA FICHA POSSUÍDA.\n"
 "(MÁX. -20%)\n"
 "\n"
 "GANHE UMA FICHA AO ATIVAR."
@@ -2483,7 +2483,7 @@ msgid ""
 msgstr ""
 "VALOR +xxx%.\n"
 "\n"
-"O EFEITO AUMENTA EM +0.5% PARA CADA FICHA.\n"
+"O EFEITO AUMENTA EM +0,5% PARA CADA FICHA.\n"
 "\n"
 "PERCA UM TERÇO DAS FICHAS APÓS A ATIVAÇÃO."
 
@@ -2581,7 +2581,7 @@ msgstr ""
 "+3 FICHAS.\n"
 "\n"
 "TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO PENALIZADOS "
-"PERMANENTEMENTE EM -0.03x."
+"PERMANENTEMENTE EM -0,03x."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2715,10 +2715,10 @@ msgid ""
 msgstr ""
 "VALOR -10%.\n"
 "\n"
-"CONCEDE A TODAS AS CARTAS NA FILA UM APRIMORAMENTO TEMPORÁRIO DE +0.1x AOS "
+"CONCEDE A TODAS AS CARTAS NA FILA UM APRIMORAMENTO TEMPORÁRIO DE +0,1x AOS "
 "EFEITOS.\n"
 "\n"
-"O APRIMORAMENTO AUMENTA EM +0.1x PARA CADA PRIMATA NA FILA."
+"O APRIMORAMENTO AUMENTA EM +0,1x PARA CADA PRIMATA NA FILA."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3213,7 +3213,7 @@ msgid ""
 "ARE PERMANENTLY BUFFED BY +0.01X."
 msgstr ""
 "AO DESCARTAR ESTA CARTA DA FILA, TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE "
-"CARTAS SÃO APRIMORADOS PERMANENTEMENTE EM +0.01x."
+"CARTAS SÃO APRIMORADOS PERMANENTEMENTE EM +0,01x."
 
 #: items/ItemDic.gd
 msgid "WHEN THIS CARD IS DISCARDED FROM QUEUE, DELETE A RANDOM CARD."
@@ -3337,7 +3337,7 @@ msgstr ""
 "-3 FICHAS.\n"
 "\n"
 "TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS "
-"PERMANENTEMENTE EM +0.03x."
+"PERMANENTEMENTE EM +0,03x."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3527,7 +3527,7 @@ msgstr "[center]CRÉDITOS"
 
 #: start_screen.tscn
 msgid "[center]MADE BY NAIIVE GAMES"
-msgstr "[center]CRIADO POR NAIIVE GAMES"
+msgstr "[center]CRIADO POR NAIIVE STUDIO"
 
 #: start_screen.tscn
 msgid "DESIGNED AND DEVELOPED BY"
@@ -4066,19 +4066,19 @@ msgstr "[right]+12 FICHAS"
 
 #: EndReports/daily_report.tscn
 msgid "[center]TUE"
-msgstr "[center]TER."
+msgstr "[center]TER"
 
 #: EndReports/daily_report.tscn
 msgid "[center]WED"
-msgstr "[center]QUA."
+msgstr "[center]QUA"
 
 #: EndReports/daily_report.tscn
 msgid "[center]THU"
-msgstr "[center]QUI."
+msgstr "[center]QUI"
 
 #: EndReports/daily_report.tscn
 msgid "[center]FRI"
-msgstr "[center]SEX."
+msgstr "[center]SEX"
 
 #: EndReports/daily_report.tscn
 msgid "WEEK COMPLETE. COLLECTING BALANCE..."
@@ -4090,7 +4090,7 @@ msgstr "[center]LOJA"
 
 #: EndReports/daily_report.tscn
 msgid "REPORT"
-msgstr "REPORTAR"
+msgstr "RELATÓRIO"
 
 #: EndReports/daily_report.tscn
 msgid "INFLATION HITS THE MARKET..."
@@ -5143,9 +5143,9 @@ msgid ""
 "EVERY TIME A CARD IS DELETED IN QUEUE, BUFF PERMANENTLY INCREASED BY +0.01X."
 msgstr ""
 "TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS EM "
-"+0.00x.\n"
+"+0,00x.\n"
 "\n"
-"CADA VEZ QUE A CARTA FOR EXCLUÍDA NA FILA, AUMENTA PERMANENTEMENTE EM +0.01x."
+"CADA VEZ QUE A CARTA FOR EXCLUÍDA NA FILA, AUMENTA PERMANENTEMENTE EM +0,01x."
 
 #: items/PassiveDic.gd
 msgid "FIRST CARD IN QUEUE GETS +2 TRIGGERS."
@@ -5200,7 +5200,7 @@ msgid ""
 "+0.02X BUFF TO THEIR PRICE MODIFYING EFFECTS."
 msgstr ""
 "CADA VEZ QUE MOVER OU DESCARTAR UMA CARTA POR DIA, TODAS AS CARTAS GANHAM "
-"APRIMORAMENTO DE +0.02x AOS EFEITOS DE MODIFICAÇÃO DE VALOR."
+"APRIMORAMENTO DE +0,02x AOS EFEITOS DE MODIFICAÇÃO DE VALOR."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5240,7 +5240,7 @@ msgid ""
 msgstr ""
 "CADA VEZ QUE UMA CARTA TIPO URSO OU TOURO FOR ATIVADA POR DIA, TODOS OS "
 "EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO TEMPORARIAMENTE APRIMORADOS EM "
-"+0.01x."
+"+0,01x."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5292,9 +5292,9 @@ msgid ""
 "EVERY TIME A PILL IS USED, BUFF PERMANENTLY INCREASED BY +0.02X."
 msgstr ""
 "TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS EM "
-"+0.00x.\n"
+"+0,00x.\n"
 "\n"
-"CADA VEZ QUE USAR UMA PÍLULA, AUMENTA PERMANENTEMENTE EM +0.02x."
+"CADA VEZ QUE USAR UMA PÍLULA, AUMENTA PERMANENTEMENTE EM +0,02x."
 
 #: items/PassiveDic.gd
 msgid "+1 CARD QUEUE SLOT."
@@ -5313,7 +5313,7 @@ msgstr ""
 #: items/PassiveDic.gd
 msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.07X."
 msgstr ""
-"TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS EM +0.07x."
+"TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS EM +0,07x."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5553,10 +5553,10 @@ msgid ""
 "AT THE END OF EVERY DAY, ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY "
 "-0.05X."
 msgstr ""
-"ISTO VAI xxx TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS EM +0.5x.\n"
+"ISTO VAI xxx TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS EM +0,5x.\n"
 "\n"
 "NO FIM DE CADA DIA, TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO "
-"PENALIZADOS EM -0.05x."
+"PENALIZADOS EM -0,05x."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5631,7 +5631,7 @@ msgstr ""
 #: items/PassiveDic.gd
 msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X."
 msgstr ""
-"TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO PENALIZADOS EM -0.25x."
+"TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO PENALIZADOS EM -0,25x."
 
 #: items/PassiveDic.gd
 msgid "-2 CARD QUEUE SLOT."
@@ -5909,7 +5909,7 @@ msgstr ""
 msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X."
 msgstr ""
 "TODOS OS EFEITOS DE MODIFICAÇÃO DE VALOR DE CARTAS SÃO APRIMORADOS "
-"PERMANENTEMENTE EM +0.01x."
+"PERMANENTEMENTE EM +0,01x."
 
 #: items/PillsDic.gd
 msgid ""

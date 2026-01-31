@@ -43,8 +43,7 @@ func setup_tooltip():
 	
 	type_desc.text = start_screen.format_text(type_desc.text)
 	
-	desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
-	skill_tooltip.size.y = desc_tooltip_frame.size.y + 110
+	
 	
 	var n = 0
 	type_desc.text = ""
@@ -61,6 +60,8 @@ func setup_tooltip():
 	
 	tooltip_desc.text = await start_screen.wrap_text(tooltip_desc)
 	
+	desc_tooltip_frame.size.y = tooltip_desc.get_content_height() + 20
+	skill_tooltip.size.y = desc_tooltip_frame.size.y + 110
 	
 	skill_tooltip.global_position = self.global_position
 	

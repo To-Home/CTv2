@@ -1939,7 +1939,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.end_day_shop.card_remove_cost_text.text = "[center]" + str(parsed_save["card_removal_cost"]) + " TOKENS"
 			
 			if main_screen.temp_additional_perk_cost == 0:
-				main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + " TOKENS"
+				main_screen.end_day_shop.perk_price_text.text = "[center]" + str(main_screen.perk_buy_cost) + tr(" TOKENS")
 			else:
 				main_screen.end_day_shop.perk_price_text.text = "[center][color=red]" + str(main_screen.perk_buy_cost + main_screen.temp_additional_perk_cost) + tr("[/color] TOKENS")
 			

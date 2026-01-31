@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-28 16:45-0500\n"
+"PO-Revision-Date: 2026-01-29 16:16-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es_419\n"
@@ -981,7 +981,7 @@ msgstr "SE MODIFICÓ"
 
 #: MainScreen.gd start_screen.gd
 msgid "MODIFYING"
-msgstr "MODIFICANDO"
+msgstr "MODIFICA"
 
 #: MainScreen.gd start_screen.gd
 msgid "MODIFY"
@@ -1251,7 +1251,7 @@ msgid ""
 "AND REDRAW THEM."
 msgstr ""
 "AL USARLO CUANDO EL MERCADO ESTÁ ABIERTO, ELIMINA PERMANENTEMENTE LAS "
-"PRIMERAS 5 CARTAS DE LA COLA Y VUELVE A BARAJAR."
+"PRIMERAS 5 CARTAS DE LA COLA Y VUELVE A SACAR."
 
 #: items/ItemDic.gd items/PillsDic.gd
 msgid "ICE"
@@ -1429,7 +1429,7 @@ msgstr ""
 "LAS CARTAS DE IDEOLOGÍA SE ESPECIALIZAN EN:\n"
 "\n"
 "+DESCARTAR\n"
-"+BARAJAR"
+"+SACAR"
 
 #: items/ItemDic.gd Singletons/SaveNum.gd items/PassiveDic.gd
 msgid "FALLING KNIFE"
@@ -1757,7 +1757,7 @@ msgstr "CAOS"
 
 #: items/ItemDic.gd
 msgid "ALL"
-msgstr "TODO"
+msgstr "TODAS"
 
 #: items/ItemDic.gd
 msgid "THE MIRROR"
@@ -2383,7 +2383,7 @@ msgid ""
 msgstr ""
 "PRECIO +?%.\n"
 "\n"
-"AL BARAJAR, EL EFECTO DE ESTA CARTA PUEDE SER ALEATORIO DEL +1% AL +8%."
+"AL SACAR, EL EFECTO DE ESTA CARTA PUEDE SER ALEATORIO DEL +1% AL +8%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2700,7 +2700,7 @@ msgid ""
 msgstr ""
 "PRECIO -?%.\n"
 "\n"
-"AL BARAJAR, EL EFECTO DE ESTA CARTA PUEDE SER ALEATORIO DEL -1% AL -8%."
+"AL SACAR, EL EFECTO DE ESTA CARTA PUEDE SER ALEATORIO DEL -1% AL -8%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2849,7 +2849,7 @@ msgid ""
 "DELETED FROM DECK AFTER TRIGGERING."
 msgstr ""
 "\n"
-"CADA VEZ QUE SE BARAJA ESTA CARTA, EL EFECTO CAMBIA AL AZAR.\n"
+"CADA VEZ QUE SE SACA ESTA CARTA, EL EFECTO CAMBIA AL AZAR.\n"
 "\n"
 "SE ELIMINA DEL MAZO TRAS LA ACTIVACIÓN."
 
@@ -2998,7 +2998,7 @@ msgid ""
 msgstr ""
 "PRECIO -xxx%.\n"
 "\n"
-"EL EFECTO AUMENTA TEMPORALMENTE EN -3% CADA VEZ QUE SE BARAJA ESTA CARTA.\n"
+"EL EFECTO AUMENTA TEMPORALMENTE EN -3% CADA VEZ QUE SE SACA ESTA CARTA.\n"
 "\n"
 "EL EFECTO SE RESTABLECE A -0% LUEGO DE ACTIVARLA."
 
@@ -3524,7 +3524,7 @@ msgstr "[center]CRÉDITOS"
 
 #: start_screen.tscn
 msgid "[center]MADE BY NAIIVE GAMES"
-msgstr "[center]HECHO POR NAIIVE GAMES"
+msgstr "[center]HECHO POR NAIIVE STUDIO"
 
 #: start_screen.tscn
 msgid "DESIGNED AND DEVELOPED BY"
@@ -3909,7 +3909,7 @@ msgstr "LA MANO"
 
 #: Singletons/SaveNum.gd
 msgid "GET THE STOCK PRICE BELOW $10 TO UNLOCK"
-msgstr "PARA DESBLOQUEAR, HAZ QUE EL PRECIO DE LA ACCIÓN BAJE DE $10"
+msgstr "HAZ QUE EL PRECIO DE LA ACCIÓN BAJE DE $10 PARA DESBLOQUEAR"
 
 #: Singletons/SaveNum.gd
 msgid "WIN A GAME WITH OVER 100 CARDS IN THE DECK"
@@ -4087,7 +4087,7 @@ msgstr "[center]TIENDA"
 
 #: EndReports/daily_report.tscn
 msgid "REPORT"
-msgstr "REPORTE"
+msgstr "INFORME"
 
 #: EndReports/daily_report.tscn
 msgid "INFLATION HITS THE MARKET..."
@@ -4703,7 +4703,7 @@ msgstr "MAZO COMPLETO"
 
 #: deck_display.tscn
 msgid "DRAW PILE"
-msgstr "MAZO PRINCIPAL"
+msgstr "PILA DE SAQUE"
 
 #: deck_display.tscn
 msgid "[right][color=white][b]BUY"
@@ -5923,12 +5923,12 @@ msgid ""
 "REDRAW THEM."
 msgstr ""
 "AL USARLO CUANDO EL MERCADO ESTÁ ABIERTO, ELIMINA PERMANENTEMENTE LAS "
-"PRIMERAS 2 CARTAS DE LA COLA Y VUELVE A BARAJAR."
+"PRIMERAS 2 CARTAS DE LA COLA Y VUELVE A SACAR."
 
 #: items/PillsDic.gd
 msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
 msgstr ""
-"AL USARLO CUANDO EL MERCADO ESTÁ ABIERTO, DESCARTA Y VUELVE A BARAJAR TODAS "
+"AL USARLO CUANDO EL MERCADO ESTÁ ABIERTO, DESCARTA Y VUELVE A SACAR TODAS "
 "LAS CARTAS DE LA COLA."
 
 #: items/PillsDic.gd

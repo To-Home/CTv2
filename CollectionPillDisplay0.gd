@@ -46,6 +46,8 @@ func setup_tooltip():
 	
 	passive_tooltip_desc_1.text = await start_screen.wrap_text(passive_tooltip_desc_1)
 	
+	
+	
 	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
 	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 60
 

@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-28 16:50-0500\n"
+"PO-Revision-Date: 2026-01-29 16:25-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -3464,7 +3464,7 @@ msgstr "[center]クレジット"
 
 #: start_screen.tscn
 msgid "[center]MADE BY NAIIVE GAMES"
-msgstr "[center]NAIIVE GAMES制作"
+msgstr "[center]NAIIVE STUDIO制作"
 
 #: start_screen.tscn
 msgid "DESIGNED AND DEVELOPED BY"
@@ -4026,7 +4026,7 @@ msgstr "[center]ショップ"
 
 #: EndReports/daily_report.tscn
 msgid "REPORT"
-msgstr "レポート"
+msgstr "報告書"
 
 #: EndReports/daily_report.tscn
 msgid "INFLATION HITS THE MARKET..."

@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-28 16:45-0500\n"
+"PO-Revision-Date: 2026-01-29 16:23-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it\n"
@@ -89,7 +89,7 @@ msgid ""
 "YOUR BALANCE WILL RESET TO $1000 EVERY WEEK; STILL, YOU'LL BE GIVEN A BONUS "
 "BASED ON YOUR OVERACHIEVEMENT."
 msgstr ""
-"IL TUO SALDO VERRÀ RIPRISTINATO A $1000 OGNI SETTIMANA; RICEVERAI COMUNQUE "
+"IL TUO SALDO VERRÀ RIPRISTINATO A 1.000 $ OGNI SETTIMANA; RICEVERAI COMUNQUE "
 "UN BONUS SE RAGGIUNGERAI PRESTAZIONI ILLUSTRI."
 
 #: MainScreen.tscn Tutorial.gd
@@ -180,7 +180,7 @@ msgid ""
 msgstr ""
 "SPLENDIDO!\n"
 "UNA PAGA ONESTA PER UN LAVORO ONESTO.\n"
-"HAI GIÀ OTTENUTO [color=gold]$60[/color]."
+"HAI GIÀ OTTENUTO [color=gold]60 $[/color]."
 
 #: MainScreen.tscn Tutorial.gd
 msgid "OK, NOW LET'S HEAD OVER TO THE AFTERMARKET."
@@ -333,8 +333,8 @@ msgid ""
 "YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T "
 "NEED TO TRADE EVERY DAY."
 msgstr ""
-"IL TUO SALDO SI RIPRISTINA A $1000 ALLA FINE DI OGNI SETTIMANA, IL CHE VUOL "
-"DIRE CHE NON DOVRAI OPERARE OGNI GIORNO."
+"IL TUO SALDO SI RIPRISTINA A 1.000 $ ALLA FINE DI OGNI SETTIMANA, IL CHE "
+"VUOL DIRE CHE NON DOVRAI OPERARE OGNI GIORNO."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -451,7 +451,7 @@ msgid ""
 "PRICE IS HIGHER THAN $1,000!\n"
 "YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS"
 msgstr ""
-"IL PREZZO È OLTRE I $1000!\n"
+"IL PREZZO È OLTRE I 1.000 $!\n"
 "RISCHI DI NON POTER COMPRARE AZIONI AGGIUNTIVE"
 
 #: MainScreen.tscn
@@ -2269,7 +2269,7 @@ msgid ""
 "\n"
 "THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
 msgstr ""
-"MODIFICA IL PREZZO DI +$10.\n"
+"MODIFICA IL PREZZO DI +10 $.\n"
 "\n"
 "QUESTA CARTA VIENE ELIMINATA DOPO 3 ATTIVAZIONI."
 
@@ -2279,7 +2279,7 @@ msgid ""
 "\n"
 "OTHERWISE, DOES NOTHING."
 msgstr ""
-"SE IL PREZZO È INFERIORE A $100, +10% AL PREZZO.\n"
+"SE IL PREZZO È INFERIORE A 100 $, +10% AL PREZZO.\n"
 "\n"
 "DIVERSAMENTE, NON FA NULLA."
 
@@ -2293,8 +2293,8 @@ msgid ""
 msgstr ""
 "+10% AL PREZZO.\n"
 "\n"
-"SE IL PREZZO È SUPERIORE A $100 DOPO L'ATTIVAZIONE, MODIFICA PERMANENTEMENTE "
-"L'EFFETTO DI QUESTA CARTA DI -2%.\n"
+"SE IL PREZZO È SUPERIORE A 100 $ DOPO L'ATTIVAZIONE, MODIFICA "
+"PERMANENTEMENTE L'EFFETTO DI QUESTA CARTA DI -2%.\n"
 "(MASSIMO: -30%)"
 
 #: items/ItemDic.gd
@@ -2597,8 +2597,8 @@ msgid ""
 "\n"
 "THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
 msgstr ""
-"MODIFICA IL PREZZO DI -$10.\n"
-"NON PUÒ RIDURRE IL PREZZO A MENO DI $1.\n"
+"MODIFICA IL PREZZO DI -10 $.\n"
+"NON PUÒ RIDURRE IL PREZZO A MENO DI 1 $.\n"
 "\n"
 "QUESTA CARTA VIENE ELIMINATA DOPO 3 ATTIVAZIONI."
 
@@ -2611,8 +2611,8 @@ msgid ""
 msgstr ""
 "-6% AL PREZZO.\n"
 "\n"
-"SE IL PREZZO È INFERIORE A $100 DOPO L'ATTIVAZIONE, MODIFICA PERMANENTEMENTE "
-"L'EFFETTO DI QUESTA CARTA DI +2%."
+"SE IL PREZZO È INFERIORE A 100 $ DOPO L'ATTIVAZIONE, MODIFICA "
+"PERMANENTEMENTE L'EFFETTO DI QUESTA CARTA DI +2%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2630,7 +2630,7 @@ msgid ""
 msgstr ""
 "-5% AL PREZZO.\n"
 "\n"
-"SE IL PREZZO È SUPERIORE A $100 DOPO L'ATTIVAZIONE, SI RIATTIVA FINO A "
+"SE IL PREZZO È SUPERIORE A 100 $ DOPO L'ATTIVAZIONE, SI RIATTIVA FINO A "
 "CINQUE VOLTE AL GIORNO."
 
 #: items/ItemDic.gd
@@ -2891,7 +2891,7 @@ msgid ""
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"IMPOSTA IL PREZZO A $100.\n"
+"IMPOSTA IL PREZZO A 100 $.\n"
 "\n"
 "QUESTA CARTA VIENE ELIMINATA DOPO L'ATTIVAZIONE."
 
@@ -2914,8 +2914,8 @@ msgid ""
 "MODIFY PRICE BY -$1.\n"
 "THIS CARD CANNOT SET PRICE UNDER $10."
 msgstr ""
-"MODIFICA IL PREZZO DI -$1.\n"
-"NON PUÒ RIDURRE IL PREZZO A MENO DI $10."
+"MODIFICA IL PREZZO DI -1 $.\n"
+"NON PUÒ RIDURRE IL PREZZO A MENO DI 10 $."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3358,7 +3358,7 @@ msgid ""
 "GAIN 'SLEEPING PILL', THAT MODIFIES THE PRICE BY -$10."
 msgstr ""
 "-5% AL PREZZO.\n"
-"OTTIENI \"PILLOLA SOPORIFERA\", CHE MODIFICA IL PREZZO DI -$10."
+"OTTIENI \"PILLOLA SOPORIFERA\", CHE MODIFICA IL PREZZO DI -10 $."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3500,7 +3500,7 @@ msgstr "[left][color=white][b]COMPRA"
 
 #: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "[center]DESC"
-msgstr "[center]DESCRIZIONE"
+msgstr "[center]DESCR."
 
 #: start_screen.tscn MySkills/my_skill_0.tscn
 msgid "STOCK PRICE +10 "
@@ -3512,7 +3512,7 @@ msgstr "[center]TIPO"
 
 #: start_screen.tscn EndReports/day_end_shop.tscn
 msgid "[center]DESC\n"
-msgstr "[center]DESCRIZIONE\n"
+msgstr "[center]DESCR.\n"
 
 #: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
 msgid "TRAIT"
@@ -3926,7 +3926,7 @@ msgstr "LA MANO"
 
 #: Singletons/SaveNum.gd
 msgid "GET THE STOCK PRICE BELOW $10 TO UNLOCK"
-msgstr "RIDUCI IL PREZZO DELLE AZIONI A MENO DI $10 PER SBLOCCARE"
+msgstr "RIDUCI IL PREZZO DELLE AZIONI A MENO DI 10 $ PER SBLOCCARE"
 
 #: Singletons/SaveNum.gd
 msgid "WIN A GAME WITH OVER 100 CARDS IN THE DECK"
@@ -3942,7 +3942,7 @@ msgstr "VINCI CON PIÙ DI 15 SLOT PILLOLA PER SBLOCCARE"
 
 #: Singletons/SaveNum.gd
 msgid "WIN WITH MORE THAN $1,000,000 TO UNLOCK"
-msgstr "VINCI CON PIÙ DI $1,000,000 PER SBLOCCARE"
+msgstr "VINCI CON PIÙ DI 1.000.000 $ PER SBLOCCARE"
 
 #: Singletons/SaveNum.gd
 msgid "COMPUTER"
@@ -4104,7 +4104,7 @@ msgstr "[center]NEGOZIO"
 
 #: EndReports/daily_report.tscn
 msgid "REPORT"
-msgstr "SEGNALAZIONE"
+msgstr "RAPPORTO"
 
 #: EndReports/daily_report.tscn
 msgid "INFLATION HITS THE MARKET..."
@@ -4298,7 +4298,7 @@ msgstr "NOME\n"
 
 #: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
 msgid "DESC\n"
-msgstr "DESCRIZIONE\n"
+msgstr "DESCR.\n"
 
 #: EndReports/day_end_shop.tscn
 msgid "[right]x2"
@@ -5193,7 +5193,7 @@ msgid ""
 "BALANCE CAN GO EXTRA \n"
 "-$1000 WHEN BUYING SHARES."
 msgstr ""
-"IL SALDO PUÒ SCENDERE DI -$1.000\n"
+"IL SALDO PUÒ SCENDERE DI -1.000 $\n"
 "EXTRA QUANDO COMPRI QUOTE."
 
 #: items/PassiveDic.gd
@@ -5249,7 +5249,7 @@ msgstr ""
 #: items/PassiveDic.gd
 msgid "IF PRICE IS UNDER $10, +3% MARKET VALUE EVERY TIME ANY CARD TRIGGERS."
 msgstr ""
-"SE IL PREZZO È INFERIORE A $10, +3% AL VALORE DI MERCATO OGNI VOLTA CHE SI "
+"SE IL PREZZO È INFERIORE A 10 $, +3% AL VALORE DI MERCATO OGNI VOLTA CHE SI "
 "ATTIVA UNA CARTA."
 
 #: items/PassiveDic.gd
@@ -5468,7 +5468,7 @@ msgid ""
 msgstr ""
 "AGGIUNGE LA CARTA \"RIPRISTINO\" AL MAZZO.\n"
 "\n"
-"LA CARTA \"RIPRISTINO\" IMPOSTA IL PREZZO A $100 ALL'ATTIVAZIONE, POI VIENE "
+"LA CARTA \"RIPRISTINO\" IMPOSTA IL PREZZO A 100 $ ALL'ATTIVAZIONE, POI VIENE "
 "ELIMINATA."
 
 #: items/PassiveDic.gd
@@ -5892,7 +5892,7 @@ msgid ""
 "\n"
 "THIS PILL CANNOT SET PRICE TO BELOW $1."
 msgstr ""
-"SE LA USI QUANDO IL MERCATO È APERTO, -$10 AL PREZZO.\n"
+"SE LA USI QUANDO IL MERCATO È APERTO, -10 $ AL PREZZO.\n"
 "\n"
 "QUESTA PILLOLA NON PUÒ IMPOSTARE IL PREZZO A MENO DI $1."
 

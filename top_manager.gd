@@ -95,7 +95,11 @@ func setup_fonts():
 		#print("///locale = korean")
 		var newfont: Font = load("res://fonts/fusion-pixel-12px-monospaced-ja.ttf")
 		currenttheme.set_default_font(newfont)
-		
+	elif TranslationServer.get_locale() == "pl":
+		#print("///locale = korean")
+		var newfont: Font = load("res://fonts/Kubasta-Medium.otf")
+		currenttheme.set_default_font(newfont)
+			
 	else:
 		var newfont: Font = load("res://fonts/BIOSfontII.ttf")
 		currenttheme.set_default_font(newfont)

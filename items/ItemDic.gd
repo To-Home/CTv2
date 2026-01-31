@@ -8,6 +8,23 @@ var main_dummy = load("res://MainScreen.tscn")
 var norm_pool : Array = ["101", "102", "103","104", "111", "112", "113"]
 var rare_pool : Array = ["105","121", "122"]
 
+
+func loc_numbers(target: String) -> String:
+	
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de":
+		target = target.replace(",", " ")
+		target = target.replace(".", ",")
+	
+	elif TranslationServer.get_locale() == "pt_BR" or TranslationServer.get_locale() == "it":
+		# star(*) is temp
+		target = target.replace(".", "*")
+		target = target.replace(",", ".")
+		target = target.replace("*", ",")
+	
+	
+	return target
+	
+	
 var norm_posi_pool : Array = []
 #var norm_posi_pool : Array = ["1011","1012","1013","1014","1015","1016","1017","1018","1019","1020","1021","1022","1006"]
 var rare_posi_pool : Array = []
@@ -2701,7 +2718,7 @@ var norm_items : Dictionary = {
 	
 	"2123" : {
 		"name" : tr("COUNTERFEIT BILL"),
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/egg.png"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/counterfeit.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -4365,7 +4382,7 @@ func setup_desc_100(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (0 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
-		desc = desc.replace("0", str(modif_final))
+		desc = desc.replace("0", loc_numbers(str(modif_final)))
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -4403,9 +4420,9 @@ func setup_desc_101(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		if modif_final < 0:
-			desc = desc.replace("+1", str(modif_final))
+			desc = desc.replace("+1", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("1", str(modif_final))
+			desc = desc.replace("1", loc_numbers(str(modif_final)))
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4441,9 +4458,9 @@ func setup_desc_102(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		if modif_final < 0:
-			desc = desc.replace("+2", str(modif_final))
+			desc = desc.replace("+2", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("2", str(modif_final))
+			desc = desc.replace("2", loc_numbers(str(modif_final)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4478,9 +4495,9 @@ func setup_desc_103(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		if modif_final < 0:
-			desc = desc.replace("+3", str(modif_final))
+			desc = desc.replace("+3", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("3", str(modif_final))
+			desc = desc.replace("3", loc_numbers(str(modif_final)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4536,9 +4553,9 @@ func setup_desc_104(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+4%", str(vol*100) + "%")
+			desc = desc.replace("+4", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("4%", str(vol*100) + "%")
+			desc = desc.replace("4", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4573,9 +4590,9 @@ func setup_desc_105(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+5%", str(vol*100) + "%")
+			desc = desc.replace("+5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("5%", str(vol*100) + "%")
+			desc = desc.replace("5", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4612,9 +4629,9 @@ func setup_desc_106(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+6%", str(vol*100) + "%")
+			desc = desc.replace("+6", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("6%", str(vol*100) + "%")
+			desc = desc.replace("6", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4650,9 +4667,9 @@ func setup_desc_107(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+7%", str(vol*100) + "%")
+			desc = desc.replace("+7", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("7%", str(vol*100) + "%")
+			desc = desc.replace("7", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4689,9 +4706,9 @@ func setup_desc_108(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+8%", str(vol*100) + "%")
+			desc = desc.replace("+8", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("8%", str(vol*100) + "%")
+			desc = desc.replace("8", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4732,9 +4749,9 @@ func setup_desc_109(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+9%", str(vol*100) + "%")
+			desc = desc.replace("+9", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("9%", str(vol*100) + "%")
+			desc = desc.replace("9", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4776,9 +4793,9 @@ func setup_desc_110(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.0001)
 
 		if vol < 0:
-			desc = desc.replace("+10%", str(vol*100) + "%")
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("10%", str(vol*100) + "%")
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -4929,9 +4946,9 @@ func setup_desc_112(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(1))
@@ -5070,9 +5087,9 @@ func setup_desc_200(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (-1 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		if modif_final < 0:
-			desc = desc.replace("-0", str(modif_final))
+			desc = desc.replace("-0", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("-0", "+" + str(modif_final))
+			desc = desc.replace("-0", "+" + loc_numbers(str(modif_final)))
 		#desc = "" + str(modif_final) + tr("% PRICE")
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5106,9 +5123,9 @@ func setup_desc_201(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (-1 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		if modif_final < 0:
-			desc = desc.replace("-1", str(modif_final))
+			desc = desc.replace("-1", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("-1", "+" + str(modif_final))
+			desc = desc.replace("-1", "+" + loc_numbers(str(modif_final)))
 		#desc = "" + str(modif_final) + tr("% PRICE")
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5142,9 +5159,9 @@ func setup_desc_202(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (-2 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		if modif_final < 0:
-			desc = desc.replace("-2", str(modif_final))
+			desc = desc.replace("-2", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("-2", "+" + str(modif_final))
+			desc = desc.replace("-2", "+" + loc_numbers(str(modif_final)))
 		#desc = "" + str(modif_final) + tr("% PRICE")
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5178,9 +5195,9 @@ func setup_desc_203(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (-3 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		if modif_final < 0:
-			desc = desc.replace("-3", str(modif_final))
+			desc = desc.replace("-3", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("-3", "+" + str(modif_final))
+			desc = desc.replace("-3", "+" + loc_numbers(str(modif_final)))
 		#desc = "" + str(modif_final) + tr("% PRICE")
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5214,9 +5231,9 @@ func setup_desc_204(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.04 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-4%", str(vol*100) + "%")
+			desc = desc.replace("-4", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-4%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-4", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5249,9 +5266,9 @@ func setup_desc_205(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5%", str(vol*100) + "%")
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-5%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5284,9 +5301,9 @@ func setup_desc_206(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.06 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-6%", str(vol*100) + "%")
+			desc = desc.replace("-6", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-6%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-6", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5319,9 +5336,9 @@ func setup_desc_207(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-7%", str(vol*100) + "%")
+			desc = desc.replace("-7", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-7%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-7", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5354,9 +5371,9 @@ func setup_desc_208(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.08 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-8%", str(vol*100) + "%")
+			desc = desc.replace("-8", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-8%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-8", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5390,9 +5407,9 @@ func setup_desc_209(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.09 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-9%", str(vol*100) + "%")
+			desc = desc.replace("-9", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-9%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-9", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5428,9 +5445,9 @@ func setup_desc_210(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-10%", str(vol*100) + "%")
+			desc = desc.replace("-10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-10%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-10", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5585,9 +5602,9 @@ func setup_desc_212(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-xxx", "+" + str(vol*100))
+			desc = desc.replace("-xxx", "+" + loc_numbers(str(vol*100)))
 		
 	else:
 		desc = desc.replace("-xxx", "-1")
@@ -5877,14 +5894,14 @@ func setup_desc_1002(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		if vol < 0:
-			desc = desc.replace("+5", str(vol*100))
+			desc = desc.replace("+5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("5", str(vol*100))
+			desc = desc.replace("5", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			desc = desc.replace("aaa", str(mybutton.level))
+			desc = desc.replace("aaa", loc_numbers(str(mybutton.level)))
 			
 	return desc
 	
@@ -5915,9 +5932,9 @@ func setup_desc_1003(mainscreen: main = null, mybutton = null) -> String:
 	if mybutton != null:
 		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		if vol < 0:
-			desc = desc.replace("+5", str(vol*100))
+			desc = desc.replace("+5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("5", str(vol*100))
+			desc = desc.replace("5", loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -5957,8 +5974,8 @@ func setup_desc_1004(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		if vol < 0:
-			desc = desc.replace("+7", str(vol*100))
-			desc = desc.replace("3", str(mybutton.stack))
+			desc = desc.replace("+7", loc_numbers(str(vol*100)))
+			desc = desc.replace("3", loc_numbers(str(mybutton.stack)))
 		else:
 			desc = desc.replace("7", str(vol*100))
 			desc = desc.replace("3", str(mybutton.stack))
@@ -8629,9 +8646,9 @@ func setup_desc_1101(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.01)
 		
 		if vol >= 0:
-			desc = desc.replace("+$10", "+$" + str(vol))
+			desc = desc.replace("10", loc_numbers(str(vol)))
 		else:
-			desc = desc.replace("+$10", "-$" + str(abs(vol)))
+			desc = desc.replace("10", loc_numbers(str(abs(vol))))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -8686,11 +8703,11 @@ func setup_desc_1102(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+5%", str(vol*100) + "%")
-			desc = desc.replace("+6%", str(vol*200) + "%")
+			desc = desc.replace("+5", loc_numbers(str(vol*100)))
+			#desc = desc.replace("+6", loc_numbers(str(vol*200)) + "%")
 		else:
-			desc = desc.replace("5%", str(vol*100) + "%")
-			desc = desc.replace("6%", str(vol*200) + "%")
+			desc = desc.replace("5", loc_numbers(str(vol*100)))
+			#desc = desc.replace("6%", loc_numbers(str(vol*200)) + "%")
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -8736,8 +8753,7 @@ func setup_desc_1103(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 
-		desc = desc.replace("10%", str(abs(vol*100)) + "%")
-
+		desc = desc.replace("+10", "+" + loc_numbers(str(abs(vol*100))))
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -8783,9 +8799,9 @@ func setup_desc_1104(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+10%", str(vol*100) + "%")
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("10%", str(vol*100) + "%")
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -8870,9 +8886,9 @@ func setup_desc_1105(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+2", str(vol*100))
+			desc = desc.replace("+2", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("2", str(vol*100))
+			desc = desc.replace("2", loc_numbers(str(vol*100)))
 		
 
 		if mybutton.level > 0:
@@ -8957,9 +8973,9 @@ func setup_desc_1106(mainscreen: main = null, mybutton = null) -> String:
 		
 		
 		if vol < 0:
-			desc = desc.replace("-15", str(vol*100))
+			desc = desc.replace("-15", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-15", "+" + str(vol*100))
+			desc = desc.replace("-15", "+" + loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -9205,9 +9221,9 @@ func setup_desc_1110(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 	
 	
 		if mybutton.level > 0:
@@ -9489,7 +9505,7 @@ func setup_desc_1112(mainscreen: main = null, mybutton = null) -> String:
 	
 	if mybutton != null:
 		
-		desc = desc.replace("+0", "+" + str(mainscreen.cards_selected_prevday))
+		desc = desc.replace("+0", "+" + loc_numbers(str(mainscreen.cards_selected_prevday)))
 		
 #
 #		for x in mainscreen.queued_skills.get_child_count():
@@ -9570,9 +9586,9 @@ func setup_desc_1113(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+?", str(vol*100))
+			desc = desc.replace("+?", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("?", str(vol*100))
+			desc = desc.replace("?", loc_numbers(str(vol*100)))
 			
 		
 	if mybutton != null:
@@ -9626,9 +9642,9 @@ func setup_desc_1114(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-				desc = desc.replace("+1", str(vol*100))
+				desc = desc.replace("+1", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("1", str(vol*100))
+			desc = desc.replace("1", loc_numbers(str(vol*100)))
 			desc = desc.replace("aaa", str(mybutton.level))
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -9980,9 +9996,9 @@ func setup_desc_1116(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.1)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol))
+			desc = desc.replace("+xxx", loc_numbers(str(vol)))
 		else:
-			desc = desc.replace("xxx", str(vol))
+			desc = desc.replace("xxx", loc_numbers(str(vol)))
 			desc = desc.replace("aaa", str(mybutton.level))
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -9993,9 +10009,9 @@ func setup_desc_1116(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 		
 		
 	return desc
@@ -10138,9 +10154,9 @@ func setup_desc_1118(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+1%", str(vol*100) + "%")
+			desc = desc.replace("+1", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("1%", str(vol*100) + "%")
+			desc = desc.replace("1", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -10186,9 +10202,9 @@ func setup_desc_1119(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.08 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+8", str(vol*100))
+			desc = desc.replace("+8", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("+8", "+" + str(vol*100))
+			desc = desc.replace("+8", "+" + loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -10247,17 +10263,17 @@ func setup_desc_1120(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol <= 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 			#desc = desc.replace("yyy", str(vol*50))
 			
 		else:
-			desc = desc.replace("xxx", "+" + str(vol*100))
+			desc = desc.replace("xxx", "+" + loc_numbers(str(vol*100)))
 			#desc = desc.replace("yyy", str(vol*50))
 			
 		#desc = desc.replace("yyy", str(mybutton.stack/2))
 
 	else:
-		desc = desc.replace("xxx", str(0))
+		desc = desc.replace("xxx", loc_numbers(str(0)))
 		#desc = desc.replace("yyy", str(0))
 	
 	if mybutton != null:
@@ -10407,9 +10423,9 @@ func setup_desc_1122(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -10417,9 +10433,9 @@ func setup_desc_1122(mainscreen: main = null, mybutton = null) -> String:
 	else:
 
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 		
 		
 	return desc
@@ -10466,11 +10482,11 @@ func setup_desc_1124(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+7", str(vol*100))
-			desc = desc.replace("3", str(mybutton.stack))
+			desc = desc.replace("+7", loc_numbers(str(vol*100)))
+			desc = desc.replace("3", loc_numbers(str(mybutton.stack)))
 		else:
-			desc = desc.replace("7", str(vol*100))
-			desc = desc.replace("3", str(mybutton.stack))
+			desc = desc.replace("7", loc_numbers(str(vol*100)))
+			desc = desc.replace("3", loc_numbers(str(mybutton.stack)))
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -10522,10 +10538,10 @@ func setup_desc_1125(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+7", str(vol*100))
+			desc = desc.replace("+7", loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 		else:
-			desc = desc.replace("7", str(vol*100))
+			desc = desc.replace("7", loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 	
 	if mybutton != null:
@@ -10660,9 +10676,9 @@ func setup_desc_1127(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+10", str(vol*100))
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("10", str(vol*100))
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
 	
 	if mybutton != null:
 		desc = desc.replace("xxx", str(mybutton.stack))
@@ -11027,10 +11043,10 @@ func setup_desc_1153(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
 			desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -11156,9 +11172,9 @@ func setup_desc_2101(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol , 0.01)
 		
 		if vol >= 0:
-			desc = desc.replace("-$10", "+$" + str(vol))
+			desc = desc.replace("10", loc_numbers(str(vol)))
 		else:
-			desc = desc.replace("-$10", "-$" + str(abs(vol)))
+			desc = desc.replace("10", loc_numbers(str(abs(vol))))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -11219,11 +11235,11 @@ func setup_desc_2102(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5%", str(vol*100) + "%")
-			desc = desc.replace("-6%", str(vol*200) + "%")
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
+			#desc = desc.replace("-6%", str(vol*200) + "%")
 		else:
-			desc = desc.replace("-5%", "+" + str(vol*100) + "%")
-			desc = desc.replace("-6%", "+" + str(vol*200) + "%")
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
+			#desc = desc.replace("-6%", "+" + str(vol*200) + "%")
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -11273,9 +11289,9 @@ func setup_desc_2103(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-6%", str(vol*100) + "%")
+			desc = desc.replace("-6", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-6%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-6", "+" + loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -11535,9 +11551,9 @@ func setup_desc_2105(mainscreen: main = null, mybutton = null) -> String:
 		var modif_final : float = (-5 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)
 		if modif_final < 0:
-			desc = desc.replace("-5", str(modif_final))
+			desc = desc.replace("-5", loc_numbers(str(modif_final)))
 		else:
-			desc = desc.replace("-5", "+" + str(modif_final))
+			desc = desc.replace("-5", "+" + loc_numbers(str(modif_final)))
 		#desc = "" + str(modif_final) + tr("% PRICE")
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -11680,9 +11696,9 @@ func setup_desc_2107(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-10", str(vol*100))
+			desc = desc.replace("-10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-10", "+" + str(vol*100))
+			desc = desc.replace("-10", "+" + loc_numbers(str(vol*100)))
 
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -11733,9 +11749,9 @@ func setup_desc_2108(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-xxx", "+" + str(vol*100))
+			desc = desc.replace("-xxx", "+" + loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -11815,9 +11831,9 @@ func setup_desc_2109(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 
 	if mybutton != null:
@@ -11895,9 +11911,9 @@ func setup_desc_2110(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-10", str(vol*100))
+			desc = desc.replace("-10", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-10", "+" + str(vol*100))
+			desc = desc.replace("-10", "+" + loc_numbers(str(vol*100)))
 			
 	
 	if mybutton != null:
@@ -12109,9 +12125,9 @@ func setup_desc_2113(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (mybutton.temp_stack + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-?", str(vol*100))
+			desc = desc.replace("-?", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-?", "+" + str(vol*100))
+			desc = desc.replace("-?", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -12190,11 +12206,11 @@ func setup_desc_2114(mainscreen: main = null, mybutton = null) -> String:
 			n += 1
 		
 		if vol < 0:
-			desc = desc.replace("-10", str(vol*100))
-			desc = desc.replace("1.1", str(1+total_boost))
+			desc = desc.replace("-10", loc_numbers(str(vol*100)))
+			desc = desc.replace("1.1", loc_numbers(str(1+total_boost)))
 		else:
-			desc = desc.replace("-10", "+" + str(vol*100))
-			desc = desc.replace("1.1", str(1+total_boost))
+			desc = desc.replace("-10", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("1.1", loc_numbers(str(1+total_boost)))
 			
 
 	if mybutton != null:
@@ -12259,9 +12275,9 @@ func setup_desc_2115(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -12352,9 +12368,9 @@ func setup_desc_2116(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 		
 
 		if mybutton.level > 0:
@@ -12414,9 +12430,9 @@ func setup_desc_2117(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-1", str(vol*100))
+			desc = desc.replace("-1", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-1", "+" + str(vol*100))
+			desc = desc.replace("-1", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -12465,9 +12481,9 @@ func setup_desc_2118(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.08 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-8", str(vol*100))
+			desc = desc.replace("-8", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-8", "+" + str(vol*100))
+			desc = desc.replace("-8", "+" + loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -12513,10 +12529,10 @@ func setup_desc_2119(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
 			desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -12566,16 +12582,17 @@ func setup_desc_2120(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+7", str(vol*100))
+			desc = desc.replace("+7", loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 		else:
-			desc = desc.replace("7", str(vol*100))
+			desc = desc.replace("7", loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 	
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
 			desc = desc.replace("aaa", str(mybutton.level))
+			
 	return desc
 	
 	
@@ -12649,9 +12666,9 @@ func setup_desc_2121(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.3 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-30", str(vol*100))
+			desc = desc.replace("-30", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-30", "+" + str(vol*100))
+			desc = desc.replace("-30", "+" + loc_numbers(str(vol*100)))
 	
 	
 	if mybutton != null:
@@ -12713,10 +12730,10 @@ func setup_desc_2122(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-7", str(vol*100))
+			desc = desc.replace("-7", loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 		else:
-			desc = desc.replace("-7", "+" + str(vol*100))
+			desc = desc.replace("-7", "+" + loc_numbers(str(vol*100)))
 			desc = desc.replace("3", str(mybutton.stack))
 		
 	if mybutton != null:
@@ -12773,10 +12790,10 @@ func setup_desc_2123(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			desc = desc.replace("2", str(mybutton.stack))
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
 			desc = desc.replace("2", str(mybutton.stack))
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 		
 	
 	if mybutton != null:
@@ -12875,10 +12892,10 @@ func setup_desc_2124(mainscreen: main = null, mybutton = null) -> String:
 		var vol = ((mybutton.stack/100) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-4", str(vol*100))
+			desc = desc.replace("-4", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("-4", "+" + str(vol*100))
+			desc = desc.replace("-4", "+" + loc_numbers(str(vol*100)))
 	
 		
 	
@@ -12968,9 +12985,9 @@ func setup_desc_2125(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-2", str(vol*100))
+			desc = desc.replace("-2", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-2", "+" + str(vol*100))
+			desc = desc.replace("-2", "+" + loc_numbers(str(vol*100)))
 			
 
 	if mybutton != null:
@@ -13149,10 +13166,10 @@ func setup_desc_2127(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("10", str(vol*100))
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
 			desc = desc.replace("4", str(mybutton.stack))
 		else:
-			desc = desc.replace("+10", str(vol*100))
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
 			desc = desc.replace("4", str(mybutton.stack))
 		
 	if mybutton != null:
@@ -13500,9 +13517,9 @@ func setup_desc_2131(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol , 0.01)
 		
 		if vol >= 0:
-			desc = desc.replace("-$1", "+$" + str(vol))
+			desc = desc.replace("1.", loc_numbers(str(vol)) + ".")
 		else:
-			desc = desc.replace("-$1", "-$" + str(abs(vol)))
+			desc = desc.replace("1.", loc_numbers(str(abs(vol))) + ".")
 
 		
 		
@@ -13657,11 +13674,11 @@ func setup_desc_1133(mainscreen: main = null, mybutton = null) -> String:
 		vol2 = snappedf(vol2, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+3", str(vol*100))
-			desc = desc.replace("+7", str(vol2*100))
+			desc = desc.replace("+3", loc_numbers(str(vol*100)))
+			desc = desc.replace("+7", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("+3", "+" + str(vol*100))
-			desc = desc.replace("+7", "+" + str(vol2*100))
+			desc = desc.replace("+3", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("+7", "+" + loc_numbers(str(vol2*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -13841,9 +13858,9 @@ func setup_desc_1136(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", "0")
@@ -13918,9 +13935,9 @@ func setup_desc_1137(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", "0")
@@ -13998,7 +14015,7 @@ func setup_desc_1138(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		
-		desc = desc.replace("10", str(modif_final))
+		desc = desc.replace("10", loc_numbers(str(modif_final)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -14044,7 +14061,7 @@ func setup_desc_1139(mainscreen: main = null, mybutton = null) -> String:
 		modif_final = snappedf(modif_final, 0.01)
 		#desc = "+" + str(modif_final) + tr("% PRICE")
 		
-		desc = desc.replace("10", str(modif_final))
+		desc = desc.replace("10", loc_numbers(str(modif_final)))
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -14099,9 +14116,9 @@ func setup_desc_1140(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-xxx", "+" + str(vol*100))
+			desc = desc.replace("-xxx", "+" + loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", "0")
@@ -14152,10 +14169,10 @@ func setup_desc_1141(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -14204,10 +14221,10 @@ func setup_desc_1142(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -14256,10 +14273,10 @@ func setup_desc_1143(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+2%", str(vol*100) + "%")
+			desc = desc.replace("+2", loc_numbers(str(vol*100)))
 			
 		else:
-			desc = desc.replace("2%", str(vol*100) + "%")
+			desc = desc.replace("2", loc_numbers(str(vol*100)))
 			
 		
 	if mybutton != null:
@@ -14438,10 +14455,10 @@ func setup_desc_1146(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -14503,10 +14520,10 @@ func setup_desc_1147(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+5%", str(vol*100) + "%")
+			desc = desc.replace("+5", loc_numbers(str(vol*100)))
 			
 		else:
-			desc = desc.replace("5%", str(vol*100) + "%")
+			desc = desc.replace("5", loc_numbers(str(vol*100)))
 			
 		
 	if mybutton != null:
@@ -14561,11 +14578,11 @@ func setup_desc_1148(mainscreen: main = null, mybutton = null) -> String:
 		vol2 = snappedf(vol2, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+3", str(vol*100))
-			desc = desc.replace("+8", str(vol2*100))
+			desc = desc.replace("+3", loc_numbers(str(vol*100)))
+			desc = desc.replace("+8", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("+3", "+" + str(vol*100))
-			desc = desc.replace("+8", "+" + str(vol2*100))
+			desc = desc.replace("+3", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("+8", "+" + loc_numbers(str(vol2*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -14763,10 +14780,10 @@ func setup_desc_1151(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(0))
@@ -14838,10 +14855,10 @@ func setup_desc_1152(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol <= 0:
-			desc = desc.replace("+xxx", str(vol*100))
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
 
 		else:
-			desc = desc.replace("xxx", str(vol*100))
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
 		desc = desc.replace("xxx", str(1))
@@ -14890,9 +14907,9 @@ func setup_desc_1155(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.15 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+15%", str(vol*100) + "%")
+			desc = desc.replace("+15", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("15%", str(vol*100) + "%")
+			desc = desc.replace("15", loc_numbers(str(vol*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -15074,11 +15091,11 @@ func setup_desc_2133(mainscreen: main = null, mybutton = null) -> String:
 		
 		
 		if vol < 0:
-			desc = desc.replace("-7", str(vol*100))
-			desc = desc.replace("-3", str(vol2*100))
+			desc = desc.replace("-7", loc_numbers(str(vol*100)))
+			desc = desc.replace("-3", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("-7", "+" + str(vol*100))
-			desc = desc.replace("-3", str(vol2*100))
+			desc = desc.replace("-7", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("-3", loc_numbers(str(vol2*100)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -15124,9 +15141,9 @@ func setup_desc_2134(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 	
 	if mybutton != null:
@@ -15199,11 +15216,11 @@ func setup_desc_2135(mainscreen: main = null, mybutton = null) -> String:
 		vol2 = snappedf(vol2, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+3", str(vol*100))
-			desc = desc.replace("+7", str(vol2*100))
+			desc = desc.replace("+3", loc_numbers(str(vol*100)))
+			desc = desc.replace("+7", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("+3", "+" + str(vol*100))
-			desc = desc.replace("+7", "+" + str(vol2*100))
+			desc = desc.replace("+3", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("+7", "+" + loc_numbers(str(vol2*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -15281,10 +15298,10 @@ func setup_desc_2136(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
 			#desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-10", str(vol*100))
+			desc = desc.replace("-10", loc_numbers(str(vol*100)))
 		else:
 			#desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-10", "+" + str(vol*100))
+			desc = desc.replace("-10", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -15814,10 +15831,10 @@ func setup_desc_2143(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-2%", str(vol*100) + "%")
+			desc = desc.replace("-2", loc_numbers(str(vol*100)))
 			
 		else:
-			desc = desc.replace("-2%", "+" + str(vol*100) + "%")
+			desc = desc.replace("-2", "+" + loc_numbers(str(vol*100)))
 			
 		
 	if mybutton != null:
@@ -15879,11 +15896,11 @@ func setup_desc_2144(mainscreen: main = null, mybutton = null) -> String:
 		
 		
 		if vol < 0:
-			desc = desc.replace("-1", str(vol*100))
-			desc = desc.replace("-20", str(vol2*100))
+			desc = desc.replace("-1", loc_numbers(str(vol*100)))
+			desc = desc.replace("-20", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("-1", "+" + str(vol*100))
-			desc = desc.replace("-20", str(vol2*100))
+			desc = desc.replace("-1", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("-20", loc_numbers(str(vol2*100)))
 		
 		
 	if mybutton != null:
@@ -15943,11 +15960,11 @@ func setup_desc_2145(mainscreen: main = null, mybutton = null) -> String:
 		
 		
 		if vol < 0:
-			desc = desc.replace("-1", str(vol*100))
-			desc = desc.replace("-40", str(vol2*100))
+			desc = desc.replace("-1", loc_numbers(str(vol*100)))
+			desc = desc.replace("-40", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("-1", "+" + str(vol*100))
-			desc = desc.replace("-40", str(vol2*100))
+			desc = desc.replace("-1", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("-40", loc_numbers(str(vol2*100)))
 		
 		
 	if mybutton != null:
@@ -16010,11 +16027,11 @@ func setup_desc_2146(mainscreen: main = null, mybutton = null) -> String:
 		
 		
 		if vol < 0:
-			desc = desc.replace("-2", str(vol*100))
-			desc = desc.replace("-15", str(vol2*100))
+			desc = desc.replace("-2", loc_numbers(str(vol*100)))
+			desc = desc.replace("-15", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("-2", "+" + str(vol*100))
-			desc = desc.replace("-15", str(vol2*100))
+			desc = desc.replace("-2", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("-15", loc_numbers(str(vol2*100)))
 		
 		
 	if mybutton != null:
@@ -16076,10 +16093,10 @@ func setup_desc_2147(mainscreen: main = null, mybutton = null) -> String:
 
 		
 		if vol < 0:
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 			
 		else:
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 		
 		
@@ -16137,11 +16154,11 @@ func setup_desc_2148(mainscreen: main = null, mybutton = null) -> String:
 		vol2 = snappedf(vol2, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-3", str(vol*100))
-			desc = desc.replace("-8", str(vol2*100))
+			desc = desc.replace("-3", loc_numbers(str(vol*100)))
+			desc = desc.replace("-8", loc_numbers(str(vol2*100)))
 		else:
-			desc = desc.replace("-3", "+" + str(vol*100))
-			desc = desc.replace("-8", "+" + str(vol2*100))
+			desc = desc.replace("-3", "+" + loc_numbers(str(vol*100)))
+			desc = desc.replace("-8", "+" + loc_numbers(str(vol2*100)))
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -16206,9 +16223,9 @@ func setup_desc_2149(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("-7", str(vol*100))
+			desc = desc.replace("-7", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-7", "+" + str(vol*100))
+			desc = desc.replace("-7", "+" + loc_numbers(str(vol*100)))
 			
 	
 	if mybutton != null:
@@ -16278,9 +16295,9 @@ func setup_desc_2150(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+1", str(vol*100))
+			desc = desc.replace("+1", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("1", str(vol*100))
+			desc = desc.replace("1", loc_numbers(str(vol*100)))
 		
 
 		if mybutton.level > 0:
@@ -16379,9 +16396,9 @@ func setup_desc_2151(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-xxx", "+" + str(vol*100))
+			desc = desc.replace("-xxx", "+" + loc_numbers(str(vol*100)))
 		
 
 		if mybutton.level > 0:
@@ -16457,9 +16474,9 @@ func setup_desc_2152(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("-xxx", str(vol*100))
+			desc = desc.replace("-xxx", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("-xxx", "+" + str(vol*100))
+			desc = desc.replace("-xxx", "+" + loc_numbers(str(vol*100)))
 		
 
 		if mybutton.level > 0:
@@ -16569,10 +16586,10 @@ func setup_desc_2154(mainscreen: main = null, mybutton = null) -> String:
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
 		#	desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", str(vol*100))
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
 		else:
 		#	desc = desc.replace("0", str(mybutton.stack))
-			desc = desc.replace("-5", "+" + str(vol*100))
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
 			
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -16662,3 +16679,11 @@ func on_visible_trigger_2155(mainscreen: main = null, mybutton:MySkillButton = s
 		mybutton.scale *= 1.1
 	mybutton.play_bounce()
 	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+
+

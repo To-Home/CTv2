@@ -1,6 +1,6 @@
 [gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://be1w6milodiaa" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://dws6tngo0ya0k" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -126,11 +126,11 @@ scale = Vector2(0.41, 0.29)
 theme = ExtResource("1_mnliy")
 texture = ExtResource("3_y6e1o")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Frame"]
+[node name="SettingTitle" type="RichTextLabel" parent="Frame"]
 layout_mode = 0
-offset_left = 319.0
+offset_left = 305.0
 offset_top = -17.0
-offset_right = 528.0
+offset_right = 542.0
 offset_bottom = 39.0
 mouse_filter = 1
 theme = ExtResource("1_mnliy")
@@ -912,7 +912,7 @@ script = ExtResource("10_xnsd4")
 layout_mode = 0
 offset_left = 38.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 174.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -1054,8 +1054,8 @@ texture = ExtResource("11_ee15n")
 [connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode/card_speed_button" to="." method="_on_card_speed_button_pressed"]
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_mouse_exited"]
-[connection signal="pressed" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_pressed"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_card_speed_button_pressed"]
+[connection signal="pressed" from="Gameplay/VBoxContainer/MoveMode/modifyreset_button" to="." method="_on_modifyreset_button_pressed"]
 [connection signal="mouse_entered" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_mouse_exited"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/DisplayMode2/CardPopupButton" to="." method="_on_card_popup_button_pressed"]

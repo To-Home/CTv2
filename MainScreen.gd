@@ -713,15 +713,15 @@ func _input(event):
 			balance *= 10000000000000
 		
 		if event.is_action_pressed("ui_right"):
-			#end_day_shop._on_reroll_event_button_pressed(true)
+			end_day_shop._on_reroll_event_button_pressed(true)
 			
-			full_deck[str(randi_range(100000,10000000000))] = {
-				"index": int(2103),
-				"stack": 100,
-				"tags": {},
-				"level": 10
-				
-			}
+#			full_deck[str(randi_range(100000,10000000000))] = {
+#				"index": int(2103),
+#				"stack": 100,
+#				"tags": {},
+#				"level": 10
+#
+#			}
 			
 			#balance /= 2
 			#max_pill -= 2
@@ -751,26 +751,28 @@ func _input(event):
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
+			victory_day = 5
+			today_rework_day = 5
 			
-			discard_button_text.text = "[center]GONNA SKIP"
-			#adjust_font_size_multline(discard_button_text, 32)
-			
-			deal_button_text.text = "[center]AWNWSFFOSNO"
-			#adjust_font_size_multline(deal_button_text, 32)
-			
-			adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
-			adjust_font_size_multline(discard_button_text, 32, 8, 1, 35)
-			#adjust_font_size_multline(short_button_text, 32, 8, 6)
-			
-			
-			cash_text.text = "$" + str(format_number_big(balance))
-			
-			cash_text.text = loc_currency(cash_text.text)
-			
-			if cursed_shop_chance != 100:
-				cursed_shop_chance = 100
-			else:
-				cursed_shop_chance = 0
+#			discard_button_text.text = "[center]GONNA SKIP"
+#			#adjust_font_size_multline(discard_button_text, 32)
+#
+#			deal_button_text.text = "[center]AWNWSFFOSNO"
+#			#adjust_font_size_multline(deal_button_text, 32)
+#
+#			adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
+#			adjust_font_size_multline(discard_button_text, 32, 8, 1, 35)
+#			#adjust_font_size_multline(short_button_text, 32, 8, 6)
+#
+#
+#			cash_text.text = "$" + str(format_number_big(balance))
+#
+#			cash_text.text = loc_currency(cash_text.text)
+#
+#			if cursed_shop_chance != 100:
+#				cursed_shop_chance = 100
+#			else:
+#				cursed_shop_chance = 0
 			#skill_slot -= 1
 #			var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 #
@@ -4130,6 +4132,9 @@ func game_over(reason_of_death:String):
 		var desc2_line3 = tr("BALANCE: ") + "$" + str(format_number_big(fin_score))
 		var desc2_line4 = tr("TOKENS: ") + str(tokens)
 		
+		
+		desc2_line3 = loc_currency(desc2_line3)
+		
 		balance = fin_score
 		
 		desc2_text = desc2_line1 + "\n" + desc2_line2 + "\n" + desc2_line3 + "\n" + desc2_line4
@@ -4476,6 +4481,8 @@ func victory(vic_cond : String):
 		var desc2_line3 = tr("BALANCE: ") + "$" + str(format_number_big(fin_score))
 		var desc2_line4 = tr("TOKENS:") + str(tokens)
 		
+		desc2_line3 = loc_currency(desc2_line3)
+		
 		balance = fin_score
 		
 		desc2_text = desc2_line1 + "\n" + desc2_line2 + "\n" + desc2_line3 + "\n" + desc2_line4
@@ -4621,6 +4628,8 @@ func victory(vic_cond : String):
 		var desc2_line2 = tr("DAY: ") + str(today_rework_day)
 		var desc2_line3 = tr("BALANCE: ") + "$" + str(format_number_big(fin_score))
 		var desc2_line4 = tr("TOKENS:") + str(tokens)
+		
+		desc2_line3 = loc_currency(desc2_line3)
 		
 		balance = fin_score
 		
@@ -6729,7 +6738,7 @@ func setup_settings():
 	if global_settings_data["master_vol"] == 0 or global_settings_data["bgm_vol"] == 0:
 		buffer_time = 1
 	else:
-		buffer_time = 0.02
+		buffer_time = 0.01
 	
 	print(AudioServer.get_bus_volume_db(0))
 	
@@ -13987,7 +13996,12 @@ var hand_modify_cost = 0:
 			modify_cost_text.text = tr("[right](MODIFY COST: ") + str(value) + tr(" TOKENS)")
 		else:
 			modify_cost_text.text = tr("[right](MODIFY COST: ") + str(value) + tr(" TOKEN)")
-			
+		
+		
+		adjust_font_size_button(move_mode_button, 16, 140, 140, false)
+		adjust_font_size_button(remove_mode_button, 16, 140, 141, false)
+		adjust_font_size_button(merge_mode_button, 16, 140, 141, false)
+	
 var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 var remove_cursor = load("res://Graphics/UI/Cursors/cursor_remove.png")
 var move_cursor = load("res://Graphics/UI/Cursors/cursor_move.png")
@@ -15120,8 +15134,9 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	label.queue_free()
 	
 	return width
-	
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
 	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
@@ -15129,15 +15144,15 @@ func wrap_text(target: RichTextLabel) -> String:
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
 		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
 		
-		original = original.replace("\n\n", " @")
+		original = original.replace("\n\n", " #")
 		
-		var words := original.replace("\n", " ").split(" ", false)
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
 		
 		for i in range(words.size()):
-			words[i] = words[i].replace("@", "\n")
+			words[i] = words[i].replace("#", "\n")
 		
 		for word in words:
 			var visible_word := strip_bbcode(word)
@@ -15149,11 +15164,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width or word.begins_with("\n"):
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -15163,13 +15179,18 @@ func wrap_text(target: RichTextLabel) -> String:
 
 		result += current_line
 		
-		#result = result.replace("*","\n\n")
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	#print("RECEIVED ", text)
 	var re := RegEx.new()
@@ -15573,7 +15594,7 @@ func add_type_9():
 	ItemDic.rare_posi_pool += ["1126","1127",]
 	ItemDic.legend_posi_pool += ["2127"]
 	
-	ItemDic.norm_nega_pool += ["2122"]
+	ItemDic.norm_nega_pool += ["2122", "2123"]
 	ItemDic.rare_nega_pool += ["2124","2125"]
 	ItemDic.legend_nega_pool += ["2126",]
 	
@@ -15820,11 +15841,15 @@ func show_infoshare():
 
 @onready var interest_tooltip = $TradeScreen/Calendar/TokenControl/InterestTooltip
 
+
+var can_earn_interest = true
+
 func _on_interest_tooltip_mouse_entered():
 	var x = load("res://UIScripts/basic_tooltip.tscn")
 	var xx : basic_tooltip = x.instantiate()
 	xx.mainscreen = self
 	interest_tooltip.add_child(xx)
+	
 	var needs = tr("[b]MAX INTEREST: ") + str(max_token_interest) + "\n[/b]"
 	var expect : float = floorf(tokens/5)
 	
@@ -15832,6 +15857,10 @@ func _on_interest_tooltip_mouse_entered():
 		expect = max_token_interest
 		
 	var needs2 = tr("[b]EXPECTED INTEREST: ") + str(expect) + "\n\n[/b]"
+	if can_earn_interest == false:
+		needs = tr("[b]MAX INTEREST: ") + str(0) + "\n[/b]"
+		needs2 = tr("[b]EXPECTED INTEREST: ") + str(0) + "\n\n[/b]"
+
 	var desc = tr("AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD.")
 	var pos = Vector2(interest_tooltip.global_position.x + (interest_tooltip.size.x/2), interest_tooltip.global_position.y)
 	xx.setup_tooltip_top_left(needs + needs2 + desc, pos)
@@ -15986,9 +16015,9 @@ func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, m
 	
 	print("xxxxx position ", target.position.y)
 	
-func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
-	if original_font_size == 0:
-		target.get_theme_font_size("font_size")
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999, reset_size = true):
+	if original_font_size == 0 or reset_size == false:
+		original_font_size = target.get_theme_font_size("font_size")
 		#original_size = target.get_theme_font_size("normal_font_size")
 	else:
 		target.add_theme_font_size_override("font_size", original_font_size)
@@ -15997,8 +16026,8 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 	var initial_text : String = target.text
 	var initial_offset = 0
 	
-
-	if target.size.x > max_size:
+	
+	if target.size.x > max_size or reset_size == false:
 		var x = 0
 		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
 			target.add_theme_font_size_override("font_size", original_font_size - x)
@@ -16038,8 +16067,20 @@ func loc_currency(target: String) -> String:
 	
 	return target
 	
-	
+
+@onready var replay_button_gameover = $GameOverScreen/GameOverFrame/ReplayButtonGameover
+@onready var mainmenu_button_gameover = $GameOverScreen/GameOverFrame/MainmenuButtonGameover
+
+
 func setup_text_ui():
+	
+	adjust_font_size_button(replay_button_gameover, 30, 224, 225)
+	adjust_font_size_button(mainmenu_button_gameover, 30, 224, 225)
+	adjust_font_size_button(continue_button, 30, 224, 225)
+	adjust_font_size_button(replay_button, 30, 224, 225)
+	adjust_font_size_button(mainmenu_button, 30, 224, 225)
+	
+	
 	adjust_font_size_multline(deal_button_text, 32, 8, 7, 35)
 	adjust_font_size_multline(discard_button_text, 32, 8, 7, 35)
 	adjust_font_size_multline(short_button_text, 32, 8, 6, 35)
@@ -16057,3 +16098,7 @@ func setup_text_ui():
 	adjust_font_size(load_text, 64, 8, 433)
 	
 	adjust_font_size(price_var_text, 25, 12, 9)
+	
+	adjust_font_size_button(move_mode_button, 16, 140, 141, false)
+	adjust_font_size_button(remove_mode_button, 16, 140, 141, false)
+	adjust_font_size_button(merge_mode_button, 16, 140, 141, false)

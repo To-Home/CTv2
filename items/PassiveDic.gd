@@ -2,6 +2,7 @@ extends Node
 
 class_name passivedic
 
+
 var main_dummy = load("res://MainScreen.tscn")
 #var norm_pool : Array = ["2035","2036","2037","2040","2045","2047","2048","2049","2051"]
 var norm_pool : Array = ["2005","2012","2014","2023","2029","2030","2031","2051","2035","2036","2037","2039","2040","2045","2048","2049","2054","2055"]
@@ -19,6 +20,23 @@ var event_pool : Array = ["10001", "10003","10004","10006","10008","10011","1001
 #var all_event_pool : Array = ["10021", "10022","10014"]
 var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","10014","10015","10016","10017","10018","10019","10020","10021","10022"]
 
+
+func loc_numbers(target: String) -> String:
+	
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de":
+		target = target.replace(",", " ")
+		target = target.replace(".", ",")
+	
+	elif TranslationServer.get_locale() == "pt_BR" or TranslationServer.get_locale() == "it":
+		# star(*) is temp
+		target = target.replace(".", "*")
+		target = target.replace(",", ".")
+		target = target.replace("*", ",")
+	
+	
+	return target
+	
+	
 var norm_items : Dictionary = {
 	"0" : {
 		"name" : ("PAWN"),
@@ -2557,7 +2575,7 @@ func setup_desc_2001(mainscreen: main = null, mybutton = null) -> String:
 		while replacetext.length() < 4:
 			replacetext += "0"
 		
-		desc = desc.replace("0.00", replacetext)
+		desc = desc.replace("0.00", loc_numbers(replacetext))
 		
 		
 		
@@ -3066,7 +3084,7 @@ func setup_desc_2012(mainscreen: main = null, mybutton = null) -> String:
 			while changep.length() < 4:
 				changep += "0"
 				
-			desc = desc.replace("XXX", changep + "X")
+			desc = desc.replace("XXX", loc_numbers(changep) + "X")
 		
 		
 		
@@ -3845,7 +3863,7 @@ func setup_desc_2027(mainscreen: main = null, mybutton = null) -> String:
 		while replacetext.length() < 4:
 			replacetext += "0"
 		
-		desc = desc.replace("0.00", replacetext)
+		desc = desc.replace("0.00", loc_numbers(replacetext))
 		
 		
 		
@@ -5946,11 +5964,11 @@ func setup_desc_2513(mainscreen: main = null, mybutton = null) -> String:
 			var stack : float = float(mybutton.stack) * mybutton.perk_count
 			
 			if stack > 0:
-				desc = desc.replace("0.5", str(stack/100))
+				desc = desc.replace("0.5", loc_numbers(str(stack/100)))
 				desc = desc.replace("xxxed", tr("BUFFED"))
 				desc = desc.replace("xxx", tr("BUFFED"))
 			else:
-				desc = desc.replace("+0.5", str(stack/100))
+				desc = desc.replace("+0.5", loc_numbers(str(stack/100)))
 				desc = desc.replace("xxxed", tr("DEBUFFED"))
 				desc = desc.replace("xxx", tr("DEBUFFED"))
 
@@ -6300,8 +6318,9 @@ func setup_desc_10005(mainscreen: main = null, mybutton = null) -> String:
 
 func signal_passive_10006(mainscreen: main = null, mybutton = null):
 	mainscreen.base_token_reward += 3
-	mybutton.alt_stack = mainscreen.max_token_interest
-	mainscreen.max_token_interest = 0
+	#mybutton.alt_stack = mainscreen.max_token_interest
+	#mainscreen.max_token_interest = 0
+	mainscreen.can_earn_interest = false
 	#mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
 #	if mybutton.stack == 5:
 #		mybutton.stack = mainscreen.today_rework_day + 4
@@ -6309,7 +6328,8 @@ func signal_passive_10006(mainscreen: main = null, mybutton = null):
 	
 func disconnect_passive_10006(mainscreen: main = null, mybutton = null):
 	mainscreen.base_token_reward -= 3
-	mainscreen.max_token_interest = mybutton.alt_stack
+	#mainscreen.max_token_interest = mybutton.alt_stack
+	mainscreen.can_earn_interest = true
 	#mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
 	
 func reserve_passive_10006(mainscreen: main = null, mybutton = null):

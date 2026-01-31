@@ -308,6 +308,9 @@ INSIDER TRADING
 		
 		if global_settings_data.has("lang") == false:
 			global_settings_data["lang"] = preset_data.lang
+		elif global_settings_data.has("lang"):
+			if global_settings_data["lang"] == "zh_TW":
+				global_settings_data["lang"] = "zh_CN"
 		
 		if global_settings_data.has("fullscreen") == false:
 			global_settings_data["fullscreen"] = preset_data.fullscreen
@@ -2489,8 +2492,8 @@ func _on_por_button_pressed():
 
 
 func _on_pol_button_pressed():
-	if TranslationServer.get_locale() != "es_419":
-		TranslationServer.set_locale("es_419")
+	if TranslationServer.get_locale() != "pl":
+		TranslationServer.set_locale("pl")
 		Events.change_scene.emit("res://start_screen.tscn")
 
 
@@ -2534,7 +2537,7 @@ func wrap_text(target: RichTextLabel) -> String:
 		
 		original = original.replace("\n\n", " #")
 		
-		var words := original.replace("\n", " ").split(" ", false)
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
@@ -2552,11 +2555,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width or word.begins_with("\n"):
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -2566,13 +2570,18 @@ func wrap_text(target: RichTextLabel) -> String:
 
 		result += current_line
 		
-		#result = result.replace("*","\n\n")
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")

@@ -3,8 +3,52 @@ extends Control
 class_name settings
 
 
+@onready var setting_title = $Frame/SettingTitle
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+	
+	
 
 func _ready():
+	adjust_font_size(setting_title, 40, 8, -17)
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		
 		var global_settings_data = global_settings.new()
@@ -494,20 +538,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -518,11 +568,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -531,12 +582,19 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=555 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=575 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://be1w6milodiaa" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://dws6tngo0ya0k" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -246,6 +246,7 @@
 [ext_resource type="AudioStream" uid="uid://c752bm3phek3g" path="res://SFX/Trig_Positive_10.wav" id="221_wobvm"]
 [ext_resource type="AudioStream" uid="uid://6b1dv5pgyek" path="res://SFX/Trig_Positive_11.wav" id="222_yu5ve"]
 [ext_resource type="AudioStream" uid="uid://c8s7klgdoy6cp" path="res://SFX/Trig_Positive_12.wav" id="223_p8o5n"]
+[ext_resource type="StyleBox" uid="uid://drdt3hv8na8ho" path="res://Graphics/UI/Buttons/GAMEOVER_button.tres" id="236_jyrrd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jn7d8"]
 texture = ExtResource("60_wwkoa")
@@ -5273,11 +5274,53 @@ _data = {
 "ScreenShake_weak": SubResource("Animation_87aie")
 }
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cjxo"]
-texture = ExtResource("44_saaua")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h5vsp"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fdcfm"]
+texture = SubResource("CompressedTexture2D_h5vsp")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5a8sb"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1xph2"]
+texture = SubResource("CompressedTexture2D_5a8sb")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.223529, 0.223529, 0.223529, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ku2b"]
 texture = ExtResource("44_saaua")
+texture_margin_left = 9.0
+texture_margin_right = 10.0
+modulate_color = Color(0.643137, 0.643137, 0.643137, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2e767"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a5dkc"]
+texture = SubResource("CompressedTexture2D_2e767")
+texture_margin_left = 11.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y87sr"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cecjk"]
+texture = SubResource("CompressedTexture2D_y87sr")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.266667, 0.266667, 0.266667, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aw3t1"]
 texture = ExtResource("43_7ifh6")
@@ -5285,6 +5328,69 @@ texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ikpq8"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5t8gr"]
+texture = SubResource("CompressedTexture2D_ikpq8")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v3cc1"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvshn"]
+texture = SubResource("CompressedTexture2D_v3cc1")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.364706, 0.364706, 0.364706, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_akg83"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dpdu5"]
+texture = SubResource("CompressedTexture2D_akg83")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fnqco"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tok4m"]
+texture = SubResource("CompressedTexture2D_fnqco")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.392157, 0.392157, 0.392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wynvx"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4w2ke"]
+texture = SubResource("CompressedTexture2D_wynvx")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j8qcv"]
+load_path = "res://.godot/imported/gameover_buttons.png-f7bfb178cd1c4ccae1090e7949689ab4.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4xrg"]
+texture = SubResource("CompressedTexture2D_j8qcv")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.32549, 0.32549, 0.32549, 1)
 
 [sub_resource type="Animation" id="Animation_u24sh"]
 length = 0.001
@@ -14208,28 +14314,34 @@ offset_right = 201.0
 offset_bottom = 365.0
 uri = "https://discord.com/invite/AxcWFHCDn5"
 
-[node name="ReplayButton" type="Button" parent="GameOverScreen/GameOverFrame"]
+[node name="ReplayButtonGameover" type="Button" parent="GameOverScreen/GameOverFrame"]
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
 offset_left = 38.0
 offset_top = 406.0
 offset_right = 262.0
 offset_bottom = 454.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
+theme_override_styles/normal = ExtResource("236_jyrrd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fdcfm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1xph2")
 text = "REPLAY"
 
-[node name="MainmenuButton" type="Button" parent="GameOverScreen/GameOverFrame"]
+[node name="MainmenuButtonGameover" type="Button" parent="GameOverScreen/GameOverFrame"]
 modulate = Color(0, 0.490196, 0.188235, 1)
 layout_mode = 0
 offset_left = 38.0
 offset_top = 470.0
 offset_right = 262.0
 offset_bottom = 518.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_8ku2b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a5dkc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cecjk")
 text = "MAIN MENU"
 
 [node name="VictoryScreen" type="Control" parent="."]
@@ -14256,7 +14368,7 @@ layout_mode = 0
 offset_left = 499.0
 offset_top = 833.0
 offset_right = 800.0
-offset_bottom = 1460.0
+offset_bottom = 1409.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_aw3t1")
 
 [node name="VictoryTitle" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
@@ -14273,9 +14385,9 @@ text = "[center]VICTORY"
 [node name="VictoryDesc" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 44.0
-offset_top = 114.0
+offset_top = 107.0
 offset_right = 252.0
-offset_bottom = 190.0
+offset_bottom = 183.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.454902, 0.74902, 0.368627, 1)
@@ -14287,9 +14399,9 @@ DEMO 0.2.0"
 [node name="VictoryDesc2" type="RichTextLabel" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 31.0
-offset_top = 189.0
+offset_top = 171.0
 offset_right = 271.0
-offset_bottom = 359.0
+offset_bottom = 341.0
 auto_translate = false
 theme = ExtResource("15_n4605")
 theme_override_colors/default_color = Color(0.501961, 0.501961, 0.501961, 1)
@@ -14323,67 +14435,76 @@ text = "[center]CLEAR RATE: 0.0%
 modulate = Color(0.43, 1, 0.6675, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 408.0
+offset_top = 366.0
 offset_right = 262.0
-offset_bottom = 456.0
+offset_bottom = 414.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
+theme_override_styles/normal = ExtResource("236_jyrrd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5t8gr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kvshn")
 text = "TO INFINITY"
 
 [node name="ReplayButton" type="Button" parent="VictoryScreen/VictoryFrame"]
 modulate = Color(0, 0.845985, 0.329363, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 473.0
+offset_top = 431.0
 offset_right = 262.0
-offset_bottom = 521.0
+offset_bottom = 479.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_2cjxo")
+theme_override_styles/normal = ExtResource("236_jyrrd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dpdu5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tok4m")
 text = "REPLAY"
 
 [node name="MainmenuButton" type="Button" parent="VictoryScreen/VictoryFrame"]
 modulate = Color(0, 0.6, 0.239216, 1)
 layout_mode = 0
 offset_left = 38.0
-offset_top = 538.0
+offset_top = 496.0
 offset_right = 262.0
-offset_bottom = 586.0
+offset_bottom = 544.0
+focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_8ku2b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4w2ke")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d4xrg")
 text = "MAIN MENU"
 
 [node name="SteamIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 334.0
+offset_top = 305.0
 offset_right = 139.0
-offset_bottom = 374.0
+offset_bottom = 345.0
 texture = ExtResource("168_0xdrv")
 
 [node name="SteamLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 99.0
-offset_top = 334.0
+offset_top = 305.0
 offset_right = 139.0
-offset_bottom = 374.0
+offset_bottom = 345.0
 
 [node name="DiscordIcon" type="TextureRect" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 334.0
+offset_top = 305.0
 offset_right = 201.0
-offset_bottom = 374.0
+offset_bottom = 345.0
 texture = ExtResource("169_f4j4f")
 
 [node name="DiscordLink" type="LinkButton" parent="VictoryScreen/VictoryFrame"]
 layout_mode = 0
 offset_left = 161.0
-offset_top = 334.0
+offset_top = 305.0
 offset_right = 201.0
-offset_bottom = 374.0
+offset_bottom = 345.0
 uri = "https://discord.com/invite/AxcWFHCDn5"
 
 [node name="VicBody" type="Control" parent="VictoryScreen"]
@@ -15630,10 +15751,10 @@ color = Color(0, 0, 0, 0.105882)
 [connection signal="pressed" from="giveupScreen/giveupConfirm" to="." method="_on_giveup_confirm_pressed"]
 [connection signal="pressed" from="giveupScreen/giveupBack" to="." method="_on_giveup_back_pressed"]
 [connection signal="pressed" from="GameOverScreen/GameOverFrame/SteamLink" to="." method="_on_steam_link_pressed"]
-[connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/ReplayButton" to="hoverScript" method="_on_replay_button_mouse_entered"]
-[connection signal="pressed" from="GameOverScreen/GameOverFrame/ReplayButton" to="." method="_on_replay_button_pressed"]
-[connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/MainmenuButton" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
-[connection signal="pressed" from="GameOverScreen/GameOverFrame/MainmenuButton" to="." method="_on_mainmenu_button_pressed"]
+[connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/ReplayButtonGameover" to="hoverScript" method="_on_replay_button_mouse_entered"]
+[connection signal="pressed" from="GameOverScreen/GameOverFrame/ReplayButtonGameover" to="." method="_on_replay_button_pressed"]
+[connection signal="mouse_entered" from="GameOverScreen/GameOverFrame/MainmenuButtonGameover" to="hoverScript" method="_on_mainmenu_button_mouse_entered"]
+[connection signal="pressed" from="GameOverScreen/GameOverFrame/MainmenuButtonGameover" to="." method="_on_mainmenu_button_pressed"]
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/ContinueButton" to="hoverScript" method="_on_continue_button_mouse_entered"]
 [connection signal="pressed" from="VictoryScreen/VictoryFrame/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="mouse_entered" from="VictoryScreen/VictoryFrame/ReplayButton" to="hoverScript" method="_on_replay_button_mouse_entered"]

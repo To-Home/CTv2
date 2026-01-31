@@ -233,20 +233,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -257,11 +263,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -270,12 +277,19 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
@@ -3054,8 +3068,7 @@ func _on_slot_1_button_mouse_entered():
 	tooltip_desc_1.text = c.call(mainscreen)
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
-	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
-	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
+	
 	
 	var n = 0
 	type_desc_1.text = ""
@@ -3071,6 +3084,9 @@ func _on_slot_1_button_mouse_entered():
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
 	tooltip_desc_1.text = await mainscreen.wrap_text(tooltip_desc_1)
+	
+	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
+	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
 	
 	setup_tooltip_ui()
 	
@@ -3103,9 +3119,7 @@ func _on_slot_2_button_mouse_entered():
 	tooltip_desc_2.text = c.call(mainscreen)
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
-	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
-	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
-
+	
 	var n = 0
 	type_desc_2.text = ""
 	for x in ItemDic.norm_items[str(index2)]["brand"].size():
@@ -3121,6 +3135,10 @@ func _on_slot_2_button_mouse_entered():
 	
 	tooltip_desc_2.text = await mainscreen.wrap_text(tooltip_desc_2)
 	
+	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
+	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
+
+
 	setup_tooltip_ui()
 	
 func _on_slot_2_button_mouse_exited():
@@ -4061,6 +4079,7 @@ func load_card_pool_selection():
 		pool_1_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
 	pool_1_desc.text = pool_1_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index1]["short_name"]))
 	
+	
 	var tempstring = tr(ItemDic.type_data[pool_index1]["specialty"])
 	
 	
@@ -4082,6 +4101,7 @@ func load_card_pool_selection():
 	pool_2_desc.text = pool_2_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index2]["short_name"]))
 	
 	
+	
 	tempstring = tr(ItemDic.type_data[pool_index2]["specialty"])
 	
 	pool_tooltip_desc_2.text = mainscreen.format_text(tempstring)
@@ -4091,6 +4111,11 @@ func load_card_pool_selection():
 	
 	pt_holder_2.position = Vector2(328,106)
 	
+	adjust_font_size(pool_1_title, 24, 8, 13)
+	adjust_font_size(pool_2_title, 24, 8, 13)
+	
+	adjust_font_size_2_line(pool_1_desc, 16, 8, 56)
+	adjust_font_size_2_line(pool_2_desc, 16, 8, 56)
 	
 	
 	select_card_pool.visible = true

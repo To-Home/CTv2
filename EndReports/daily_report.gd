@@ -40,14 +40,71 @@ var base_daily = 3
 var cur_page = 1
 
 
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+	
+	
+	
+@onready var inflation_title = $InflationReport/InflationTitle
+
 func _ready():
 	var ttttt = tr("+1 INTEREST PER 5 TOKENS(MAX XXX):")
-	ttttt = ttttt.replace("XXX", str(mainscreen.max_token_interest))
+	if mainscreen.can_earn_interest == true:
+		ttttt = ttttt.replace("XXX", str(mainscreen.max_token_interest))
+	else:
+		ttttt = ttttt.replace("XXX", str(0))
+
 	
 	interest_bonus.text = ttttt
 	
 	interest.text = tr("+1 INTEREST PER 5 TOKENS(MAX ") + str(mainscreen.max_token_interest) + "):"
+	if mainscreen.can_earn_interest == false:
+		interest.text = tr("+1 INTEREST PER 5 TOKENS(MAX ") + str(0) + "):"
+	
 	var percent = 0 
+	
+	adjust_font_size(inflation_title, 45, 8, 159)
+	adjust_font_size(week_done_message, 32, 8, 250)
+	
 	if mainscreen.today_rework_day%5 != 0:
 		animation_player.play("ready5")
 	else:
@@ -127,6 +184,8 @@ func _ready():
 	var fin_bonus = floor(bonus/100)
 	var fin_interest = floor(mainscreen.tokens/5)
 	
+	
+	
 	if fin_bonus > 5:
 		fin_bonus = 5
 		
@@ -136,6 +195,9 @@ func _ready():
 	if fin_bonus > 0:
 		mainscreen.target_beaten_100.emit()
 	
+	if mainscreen.can_earn_interest == false:
+		fin_interest = 0
+		
 	
 	
 	remaing_bonus.text = tr("OUTPERFORMED TARGET (+") + str(bonus) + "%)"
@@ -257,12 +319,13 @@ func aftermath():
 	elif mainscreen.balance < 0 and mainscreen.total_assets < 0:
 		await get_tree().create_timer(0.1).timeout
 		week_done_message.text = tr("INSUFFICIENT BALANCE. LIQUIDATED.")
+		adjust_font_size(week_done_message, 32, 8, 250)
 		mainscreen.fin_score = mainscreen.balance
 		week_done_message.visible = true
 		audio.play()
 		await get_tree().create_timer(0.3).timeout
 		mainscreen.game_over(tr("LIQUIDATED ON DAY: ") + str(mainscreen.today_rework_day))
-
+		
 	else:
 		mainscreen.week_finished.emit()
 		
@@ -271,6 +334,7 @@ func aftermath():
 			if mainscreen.has_won == false:
 				await get_tree().create_timer(0.1).timeout
 				week_done_message.text = tr("FAILURE. TARGET UNMET.")
+				adjust_font_size(week_done_message, 32, 8, 250)
 				mainscreen.fin_score = mainscreen.balance
 				week_done_message.visible = true
 				audio.play()
@@ -280,6 +344,7 @@ func aftermath():
 			else:
 				await get_tree().create_timer(0.1).timeout
 				week_done_message.text = tr("RETIRING... TARGET UNMET.")
+				adjust_font_size(week_done_message, 32, 8, 250)
 				mainscreen.fin_score = mainscreen.balance
 				week_done_message.visible = true
 				audio.play()
@@ -319,6 +384,7 @@ func aftermath():
 		elif mainscreen.today_rework_day == mainscreen.victory_day and mainscreen.balance != INF:
 			await get_tree().create_timer(0.1).timeout
 			week_done_message.text = tr("PROMOTION APPROVED.")
+			adjust_font_size(week_done_message, 32, 8, 250)
 			week_done_message.visible = true
 			audio.play()
 			await get_tree().create_timer(0.3).timeout

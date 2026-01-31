@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://be1w6milodiaa" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://dws6tngo0ya0k" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -2228,10 +2228,10 @@ text = "TUTORIAL:"
 clip_contents = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 0
-offset_left = -281.0
+offset_left = -312.0
 offset_top = 280.0
-offset_right = -129.0
-offset_bottom = 302.0
+offset_right = -97.0
+offset_bottom = 310.0
 auto_translate = false
 mouse_filter = 2
 theme = ExtResource("2_qlwv4")
@@ -2914,8 +2914,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]NAME
-"
+text = "[center]NAME"
 
 [node name="TooltipName" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 layout_mode = 0
@@ -2993,8 +2992,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]TYPE
-"
+text = "[center]TYPE"
 
 [node name="TypeDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
 layout_mode = 0
@@ -3158,8 +3156,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]NAME
-"
+text = "[center]NAME"
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
@@ -3172,8 +3169,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]DESC
-"
+text = "[center]DESC"
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 visible = false
@@ -3537,9 +3533,10 @@ auto_translate = false
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "Corvidriot, vonnegut, Jackson Steen, Hotdogman287, Skye4life, Zerahu, Beatkeeper, Christopher Utt-Grubb, msh4n, Gustavo Comparone, Kierllex, Rat Orion, Brennan Brock
+text = "[color=lightgreen]Corvidriot[/color],  vonnegut,  [color=green]Jackson Steen[/color],  Hotdogman287,  [color=lightgreen]Skye4life[/color],  Zerahu, [color=green]Beatkeeper[/color],  Christopher Utt-Grubb,  [color=lightgreen]msh4n[/color],  Gustavo Comparone,  [color=green]Kierllex[/color],  
+Rat Orion,  [color=lightgreen]Brennan Brock[/color],  p4rzival,  [color=green]Ivan K[/color]
 
-...And all other playtesters in our Discord chat that didn't give me their names. Nonetheless, you all are what made Insider Trading possible."
+...And all other playtesters in our Discord chat that didn't give me their names. Nonetheless, you all are the real MVPs."
 scroll_active = false
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
@@ -4389,10 +4386,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 232660.0
-offset_top = 116399.0
-offset_right = 116598.0
-offset_bottom = 116691.0
+offset_left = 242780.0
+offset_top = 121459.0
+offset_right = 121658.0
+offset_bottom = 121751.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4429,10 +4426,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 232660.0
-offset_top = 116397.0
-offset_right = 116598.0
-offset_bottom = 116689.0
+offset_left = 242780.0
+offset_top = 121457.0
+offset_right = 121658.0
+offset_bottom = 121749.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false

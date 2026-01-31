@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-28 16:51-0500\n"
+"PO-Revision-Date: 2026-01-29 16:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -991,7 +991,7 @@ msgstr "增益"
 
 #: MainScreen.gd start_screen.gd
 msgid "BULLISH"
-msgstr "牛"
+msgstr "牛潜力"
 
 #: MainScreen.gd start_screen.gd
 msgid "BULLS"
@@ -1004,7 +1004,7 @@ msgstr "牛"
 
 #: MainScreen.gd start_screen.gd
 msgid "BEARISH"
-msgstr "熊"
+msgstr "熊潜力"
 
 #: MainScreen.gd start_screen.gd
 msgid "BEARS"
@@ -1721,7 +1721,7 @@ msgstr "混乱"
 
 #: items/ItemDic.gd
 msgid "ALL"
-msgstr "全部"
+msgstr "全类型"
 
 #: items/ItemDic.gd
 msgid "THE MIRROR"
@@ -3439,7 +3439,7 @@ msgstr "[center]致谢名单"
 
 #: start_screen.tscn
 msgid "[center]MADE BY NAIIVE GAMES"
-msgstr "[center]NAIIVE GAMES倾情制作"
+msgstr "[center]NAIIVE STUDIO倾情制作"
 
 #: start_screen.tscn
 msgid "DESIGNED AND DEVELOPED BY"
@@ -4733,7 +4733,7 @@ msgstr "才智过人"
 
 #: items/PassiveDic.gd
 msgid "CONSISTENT"
-msgstr "连贯性"
+msgstr "连贯"
 
 #: items/PassiveDic.gd
 msgid "NOT MY BUSINESS"
@@ -4917,7 +4917,7 @@ msgstr "零息利率"
 
 #: items/PassiveDic.gd
 msgid "PICKER'S MARKET"
-msgstr "资方市场"
+msgstr "选股市场"
 
 #: items/PassiveDic.gd
 msgid "ONE SHOT"
@@ -5629,7 +5629,7 @@ msgstr "进一步提高每周目标。"
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=green]DAY "
-msgstr "[right][color=green]天数 "
+msgstr "[right][color=green]天数： "
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right]INTERN"
@@ -5661,7 +5661,7 @@ msgstr "[right][color=green]晋升"
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=red]DAY "
-msgstr "[right][color=red]天数 "
+msgstr "[right][color=red]天数： "
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=red]FIRED"

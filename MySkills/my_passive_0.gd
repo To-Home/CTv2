@@ -155,20 +155,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -179,11 +185,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -192,12 +199,19 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
