@@ -2,7 +2,7 @@ extends Node
 
 class_name pilldic
 #var norm_item_pool : Array = ["1","11",]
-var rare_pill_pool : Array = ["11","0","12","13"]
+var rare_pill_pool : Array = ["11","0"]#,"12","13"]
 var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
 var all_pills: Array = ["0","1","2","3","4","5","6","7","8","9","10",]
 #var norm_item_pool : Array = ["2",]

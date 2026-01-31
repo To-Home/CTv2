@@ -134,7 +134,8 @@ var prof_names : Dictionary ={
 		
 	2 : {
 			"name": tr("THE HAND"),
-			"lock_desc": tr("GET THE STOCK PRICE BELOW $10 TO UNLOCK"),
+			"lock_desc": tr("PLAY 1 GAME TO UNLOCK"),
+			#"lock_desc": tr("GET THE STOCK PRICE BELOW $10 TO UNLOCK"),
 			"starting_pool": [0,1,2]
 		},
 		
@@ -170,7 +171,8 @@ var prof_names : Dictionary ={
 		
 	8 : {
 			"name": tr("TBA"),
-			"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
+			"lock_desc": tr("LOCKED IN DEMO")
+			#"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
 		},
 
 }

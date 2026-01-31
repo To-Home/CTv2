@@ -602,7 +602,7 @@ _data = {
 "load_noflash": SubResource("Animation_1ictp")
 }
 
-[sub_resource type="Shader" id="Shader_wday5"]
+[sub_resource type="Shader" id="Shader_vfp6y"]
 code = "/*
 Shader from Godot Shaders - the free shader library.
 godotshaders.com/shader/VHS-and-CRT-monitor-effect
@@ -836,7 +836,7 @@ void fragment()
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fffxx"]
-shader = SubResource("Shader_wday5")
+shader = SubResource("Shader_vfp6y")
 shader_parameter/overlay = true
 shader_parameter/scanlines_opacity = 0.2
 shader_parameter/scanlines_width = 0.1
@@ -1511,9 +1511,9 @@ offset_bottom = 58.0
 [node name="VBoxContainer" type="VBoxContainer" parent="MainButtons"]
 layout_mode = 0
 offset_left = 167.0
-offset_top = 415.0
+offset_top = 439.0
 offset_right = 785.0
-offset_bottom = 730.0
+offset_bottom = 754.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
@@ -1546,6 +1546,7 @@ text = "[MAJOR UPDATE NOTES!]"
 alignment = 0
 
 [node name="CollectionButton" type="Button" parent="MainButtons/VBoxContainer"]
+visible = false
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
@@ -1882,6 +1883,7 @@ toggle_mode = true
 button_pressed = true
 
 [node name="Char4" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -1902,6 +1904,7 @@ theme_override_styles/disabled = ExtResource("19_hlg6r")
 toggle_mode = true
 
 [node name="Char3" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -1912,6 +1915,7 @@ theme_override_styles/disabled = ExtResource("23_qorne")
 toggle_mode = true
 
 [node name="Char5" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -1922,6 +1926,7 @@ theme_override_styles/disabled = ExtResource("31_ym1at")
 toggle_mode = true
 
 [node name="Char6" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -1932,6 +1937,7 @@ theme_override_styles/disabled = ExtResource("35_lduwr")
 toggle_mode = true
 
 [node name="Char7" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
+visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -1942,7 +1948,6 @@ theme_override_styles/disabled = ExtResource("39_ffta0")
 toggle_mode = true
 
 [node name="Char8" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
-visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -4386,10 +4391,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242780.0
-offset_top = 121459.0
-offset_right = 121658.0
-offset_bottom = 121751.0
+offset_left = 243452.0
+offset_top = 121795.0
+offset_right = 121994.0
+offset_bottom = 122087.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4426,10 +4431,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242780.0
-offset_top = 121457.0
-offset_right = 121658.0
-offset_bottom = 121749.0
+offset_left = 243452.0
+offset_top = 121793.0
+offset_right = 121994.0
+offset_bottom = 122085.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false

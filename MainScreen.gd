@@ -72,8 +72,9 @@ func _ready():
 		victory_day = 15
 		debug = false
 		continue_button.disabled = true
-		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9","6","11","12","13"]
-	
+		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9",]#"6","11","12","13"]
+		
+		cur_version = "DEMO 0.5"
 	
 	if OS.has_feature("debug") == false:
 		debug = false
@@ -15293,7 +15294,9 @@ var prev_bgm = null
 func play_next_bgm(target = null):
 	
 	
-	var bgm_list : Array = [rand_bgm_1,rand_bgm_2,rand_bgm_3,rand_bgm_4,rand_bgm_5,rand_bgm_6,rand_bgm_7,rand_bgm_8,rand_bgm_9,rand_bgm_10]
+	var bgm_list : Array = [rand_bgm_1,rand_bgm_2,rand_bgm_3,rand_bgm_4,rand_bgm_5,rand_bgm_6,rand_bgm_7,]#rand_bgm_8,rand_bgm_9,rand_bgm_10]
+	
+	
 	
 	var new_bgm = bgm_list.pick_random()
 	

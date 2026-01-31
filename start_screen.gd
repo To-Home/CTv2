@@ -61,7 +61,7 @@ INSIDER TRADING
 "
 
 	if OS.has_feature("DEMO") == true:
-		title_info.text = "[right]DEMO 0.4
+		title_info.text = "[right]DEMO 0.5
 
  GAME BY NAIIVE
 INSIDER TRADING
