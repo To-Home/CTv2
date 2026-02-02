@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-30 19:19-0500\n"
+"PO-Revision-Date: 2026-01-31 13:16-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ko\n"
@@ -4674,7 +4674,7 @@ msgstr "승승장구"
 
 #: items/PassiveDic.gd
 msgid "CROWLIKE"
-msgstr "새대가리ㄹ"
+msgstr "새대가리"
 
 #: items/PassiveDic.gd
 msgid "POACHER"
@@ -4710,7 +4710,7 @@ msgstr "광대"
 
 #: items/PassiveDic.gd
 msgid "ANTIWORK"
-msgstr "그냥 쉬었음"
+msgstr "쉬었음 청년"
 
 #: items/PassiveDic.gd
 msgid "SOCIAL BUTTERFLY"

@@ -4639,7 +4639,12 @@ func passive_item_2046(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2046(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IMMEDIATELY GAIN WHITE POWDER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") 
+	var desc2 = tr("IMMEDIATELY GAIN WHITE POWDER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
+	
+	desc2 = desc2.replace("\n\n", "\n" + tr("WHITE POWDER PERMANENTLY DELETES THE FIRST FIVE CARDS IN QUEUE.") + "\n\n")
+	
+	desc = desc + desc2
 	
 	return desc
 
@@ -5783,7 +5788,10 @@ func passive_item_2510(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_2510(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n") + tr("DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
+	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n")
+	var desc2  = tr("DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
+	
+	desc2 = desc2.replace("\n\n", "\n" + tr("WHITE POWDER PERMANENTLY DELETES THE FIRST FIVE CARDS IN QUEUE.") + "\n\n")
 	
 	return desc
 

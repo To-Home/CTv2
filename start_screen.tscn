@@ -4386,10 +4386,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242780.0
-offset_top = 121459.0
-offset_right = 121658.0
-offset_bottom = 121751.0
+offset_left = 242796.0
+offset_top = 121467.0
+offset_right = 121666.0
+offset_bottom = 121759.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4426,10 +4426,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242780.0
-offset_top = 121457.0
-offset_right = 121658.0
-offset_bottom = 121749.0
+offset_left = 242796.0
+offset_top = 121465.0
+offset_right = 121666.0
+offset_bottom = 121757.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -6375,8 +6375,8 @@ columns = 10
 [connection signal="pressed" from="TranslateMenu/GridContainer/ChnSimpButton" to="." method="_on_chn_simp_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/JapaneseButton" to="." method="_on_japanese_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/RusButton" to="." method="_on_rus_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/SpaButton" to="." method="_on_spa_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/FraButton" to="." method="_on_fra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ItaButton" to="." method="_on_ita_button_pressed"]
