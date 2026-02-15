@@ -4642,11 +4642,11 @@ func setup_desc_2046(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") 
 	var desc2 = tr("IMMEDIATELY GAIN WHITE POWDER.\n\n(MUST HAVE EMPTY PILL SLOT.)")
 	
-	desc2 = desc2.replace("\n\n", "\n" + tr("WHITE POWDER PERMANENTLY DELETES THE FIRST FIVE CARDS IN QUEUE.") + "\n\n")
+	desc2 += "\n\n(" + tr("WHITE POWDER") + ": " + tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.") + ")"
 	
-	desc = desc + desc2
+	#desc = desc + desc2
 	
-	return desc
+	return desc + desc2
 
 
 
@@ -5052,7 +5052,7 @@ func passive_item_2054(mainscreen: main = null, mybutton = null):
 func setup_desc_2054(mainscreen: main = null, mybutton = null) -> String:
 	
 	var desc = tr("FIRST RED(NEGATIVE) CARD IN QUEUE GETS +1 TRIGGER.")
-	
+	desc = desc.replace("(", " (")
 	return desc
 		
 
@@ -5091,7 +5091,7 @@ func passive_item_2055(mainscreen: main = null, mybutton = null):
 func setup_desc_2055(mainscreen: main = null, mybutton = null) -> String:
 	
 	var desc = tr("FIRST GREEN(POSITIVE) CARD IN QUEUE GETS +1 TRIGGER.")
-	
+	desc = desc.replace("(", " (")
 	return desc
 		
 
@@ -5791,9 +5791,9 @@ func setup_desc_2510(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n")
 	var desc2  = tr("DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
 	
-	desc2 = desc2.replace("\n\n", "\n" + tr("WHITE POWDER PERMANENTLY DELETES THE FIRST FIVE CARDS IN QUEUE.") + "\n\n")
+	desc2 += "\n\n(" + tr("WHITE POWDER") + ": " + tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.") + ")"
 	
-	return desc
+	return desc + desc2
 
 
 

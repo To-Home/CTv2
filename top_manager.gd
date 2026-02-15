@@ -7,6 +7,7 @@ class_name the_top
 
 var appid = "3166810" #FULL
 #var appid = "3271420" #DEMO
+#var appid = "4096040" #playtest
 
 func _init():
 	if OS.has_feature("DEMO") == true:
@@ -76,13 +77,17 @@ func setup_fonts():
 
 	if TranslationServer.get_locale() == "en":
 		#print("///locale = korean")
-		var newfont: Font = load("res://fonts/BIOSfontII.ttf")
+		var newfont: Font = load("res://fonts/BIOSfontII-Medium.otf")
 		currenttheme.set_default_font(newfont)
 	elif TranslationServer.get_locale() == "ko":
 		#print("///locale = korean")
-		var newfont: Font = load("res://fonts/BIOSfontII.ttf")
+		var newfont: Font = load("res://fonts/BIOSfontII-Medium.otf")
 		currenttheme.set_default_font(newfont)
-	
+	elif TranslationServer.get_locale() == "pt_BR":
+		#print("///locale = korean")
+		var newfont: Font = load("res://fonts/BIOSfontII-Medium.otf")
+		currenttheme.set_default_font(newfont)
+		
 	elif TranslationServer.get_locale() == "zh_CN":
 		#print("///locale = korean")
 		var newfont: Font = load("res://fonts/fusion-pixel-12px-monospaced-zh_hans.ttf")

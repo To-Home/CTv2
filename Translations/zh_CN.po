@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:45-0500\n"
+"PO-Revision-Date: 2026-02-11 17:24-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -418,6 +418,22 @@ msgid ""
 msgstr ""
 "股价高于$1,000！\n"
 "你无法买进额外股票"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"股价高于$500！\n"
+"如果股价高于账户余额，你将无法购买股票。"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"价格过低！\n"
+"你无法进一步降低价格"
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4480,9 +4496,8 @@ msgstr ""
 "此改动需要重新加载存档才会生效。"
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
-msgstr "启用后，禁用或减弱所有屏幕闪烁动画。"
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "启用后，启用所有屏幕闪烁动画。"
 
 #: settings.tscn settings.gd
 msgid ""

@@ -152,7 +152,7 @@ var prof_names : Dictionary ={
 	
 	5 : {
 			"name": tr("BIG PHARMA"),
-			"lock_desc": tr("WIN WITH MORE THAN 15 PILL SLOTS TO UNLOCK"),
+			"lock_desc": tr("WIN WITH MORE THAN 15 PILL SLOTS TO UNLOCK"),#.replace("15", "10"),
 			"starting_pool": [0,1,6]
 		},
 		
@@ -590,7 +590,7 @@ var passives_2 = {
 
 #APE
 var deck_3 : Dictionary = {
-	
+
 	"1": {
 		"index": 101,
 		"stack": 0,
@@ -664,16 +664,103 @@ var deck_3 : Dictionary = {
 		"tags": {},
 		"level": 0
 	},   
-	
+
 	"17": {
 		"index": 1112,
 		"stack": 0,
 		"tags": {},
 		"level": 0
 	},   
-	
-	
+
+
 	}
+
+#var deck_3 : Dictionary = {
+#
+#	"1": {
+#		"index": 1117,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"2": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"3": {
+#		"index": 102,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"4": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#	"5": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},
+#	"6": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	}, 
+#
+#	"11": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"12": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"13": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"14": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"15": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#	"16": {
+#		"index": 1115,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#
+#	"17": {
+#		"index": 1112,
+#		"stack": 0,
+#		"tags": {},
+#		"level": 0
+#	},   
+#
+#
+#	}
+
 
 var passives_3 = {	
 	

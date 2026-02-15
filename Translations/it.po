@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:23-0500\n"
+"PO-Revision-Date: 2026-02-11 17:19-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it\n"
@@ -453,6 +453,22 @@ msgid ""
 msgstr ""
 "IL PREZZO È OLTRE I 1.000 $!\n"
 "RISCHI DI NON POTER COMPRARE AZIONI AGGIUNTIVE"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"IL PREZZO È OLTRE I 500 $!\n"
+"NON POTRAI COMPRARE AZIONI SE IL PREZZO È MAGGIORE DEL TUO SALDO"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"IL PREZZO È TROPPO BASSO!\n"
+"NON PUOI ABBASSARE ULTERIORMENTE IL PREZZO"
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4592,11 +4608,10 @@ msgstr ""
 "RICARICA IL SALVATAGGIO PER APPLICARE QUESTA MODIFICA."
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
 msgstr ""
 "QUANDO È ATTIVA, TUTTE LE ANIMAZIONI LAMPEGGIANTI DELLO SCHERMO VENGONO "
-"DISATTIVATE O ATTENUATE."
+"ATTIVATE."
 
 #: settings.tscn settings.gd
 msgid ""

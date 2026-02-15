@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:15-0500\n"
+"PO-Revision-Date: 2026-02-11 17:18-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -458,6 +458,22 @@ msgid ""
 msgstr ""
 "PRIX SUPÉRIEUR À 1,000 $ !\n"
 "ACHAT D’ACTIONS POTENTIELLEMENT IMPOSSIBLE."
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"PRIX SUPÉRIEUR À 500 $ !\n"
+"VOUS NE POURREZ PAS ACHETER D’ACTIONS SI LE PRIX DÉPASSE VOTRE SOLDE."
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"PRIX TROP BAS !\n"
+"IMPOSSIBLE DE BAISSER DAVANTAGE LE PRIX."
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4584,9 +4600,8 @@ msgstr ""
 "RECHARGE DE LA SAUVEGARDE NÉCESSAIRE POUR APPLIQUER CE CHANGEMENT."
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
-msgstr "DÉSACTIVE OU ATTÉNUE LES EFFETS D’ÉCLAT DE L’ÉCRAN SI ACTIVÉ."
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "ACTIVE TOUS LES EFFETS D’ÉCLAT DE L’ÉCRAN SI ACTIVÉ."
 
 #: settings.tscn settings.gd
 msgid ""

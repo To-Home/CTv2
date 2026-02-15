@@ -778,7 +778,7 @@ func _on_flash_button_pressed():
 
 
 func _on_flash_button_mouse_entered():
-	show_tooltip(tr("WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."), flash_button.global_position)
+	show_tooltip(tr("WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."), flash_button.global_position)
 
 
 func _on_flash_button_mouse_exited():

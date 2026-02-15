@@ -56,6 +56,14 @@ var fin_score: float = 0
 var cur_version = tr("VERSION 1.0")
 
 func _ready():
+	
+	if RenderingServer.get_rendering_device() != null:
+		pass
+	else:
+		var bg_filter = bg.material
+		bg_filter.set("shader_parameter/offset" , Vector2(1,1))
+		
+		
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
 	
 	load_text.text = tr("[center]BOOTING...")
@@ -78,7 +86,7 @@ func _ready():
 	if OS.has_feature("debug") == false:
 		debug = false
 	
-	if OS.has_feature("PLAYTEST") == false:
+	if OS.has_feature("PLAYTEST") == true:
 		cur_version = "PLAYTEST 2.4"
 		
 #	end_alt_data = 0.5
@@ -174,7 +182,7 @@ func _ready():
 	
 	hand_modify_cost = base_hand_modify_cost
 	
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 	#OBSOLETE: FOR DAY BASED
 	#update_calendar_label()
 	disable_all_skill()
@@ -713,7 +721,11 @@ func _input(event):
 			balance *= 10000000000000
 		
 		if event.is_action_pressed("ui_right"):
-			end_day_shop._on_reroll_event_button_pressed(true)
+			
+			victory_day = 5
+			today_rework_day = 5
+			
+			#end_day_shop._on_reroll_event_button_pressed(true)
 			
 #			full_deck[str(randi_range(100000,10000000000))] = {
 #				"index": int(2103),
@@ -751,8 +763,9 @@ func _input(event):
 				#game_over("TEST")
 				
 		if event.is_action_pressed("ui_left"):
-			victory_day = 5
-			today_rework_day = 5
+			card_modif_mult += 10
+			
+			
 			
 #			discard_button_text.text = "[center]GONNA SKIP"
 #			#adjust_font_size_multline(discard_button_text, 32)
@@ -1159,7 +1172,7 @@ YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE")
 			price_warning.visible = true
 			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
 			price_warning_text.text = tr("PRICE IS TOO LOW!
-	YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
+YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
 				
 		else:
 			price_warning.visible = false
@@ -2106,15 +2119,14 @@ func _on_trade_bg_msyncer_timeout():
 	if is_play_queued == true:
 		if combo_tick > 0 or queued_tick > 0 or queued_passive_tick > 0:
 			if new_day_timer.is_stopped() == true:
+				_on_new_day_timer_timeout()
 				new_day_timer.start()
-				#print("_on_trade_bg_msyncer_timeout")			
+				
 		else:
-			print("STOpEPED BGM")
 			new_day_timer.stop()
 			is_play_queued = false
 			enable_all_skill()
-#			if remaining_tick > 0:
-#				enable_all_skill()
+
 			
 		
 
@@ -2303,7 +2315,7 @@ var queued_time_mult = 1:
 		
 
 		
-var queued_time = 1.067/2:
+var queued_time = 0.533:
 	set(value):
 		queued_time = value
 		#queued_time *= queued_time_mult
@@ -2323,9 +2335,9 @@ func _on_play_speed_1_pressed():
 
 func _on_play_speed_2_pressed():
 	if debug == true:
-		queued_time = 1.067/2 * queued_time_mult
+		queued_time = 0.533 * queued_time_mult
 	else:
-		queued_time = 1.067/2 * queued_time_mult
+		queued_time = 0.533 * queued_time_mult
 	if play_speed_1.button_pressed == false:
 		play_speed_2.button_pressed = true
 	
@@ -2451,7 +2463,6 @@ func _on_new_day_timer_timeout():
 	
 
 		else:
-			print("STOpPED TIMER")
 			new_day_timer.stop()
 			is_play_queued = false
 			enable_all_skill()
@@ -4304,7 +4315,7 @@ func victory(vic_cond : String):
 			ach_unlocked(3)
 			set_achievement("ACH_ULC_APE")
 		
-		if max_pill >= 15:
+		if max_pill >= 10:
 			ach_unlocked(5)
 			set_achievement("ACH_ULC_PHARM")
 		
@@ -6735,10 +6746,10 @@ func setup_settings():
 	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"]))
 	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
 	
-	if global_settings_data["master_vol"] == 0 or global_settings_data["bgm_vol"] == 0:
-		buffer_time = 1
-	else:
-		buffer_time = 0.01
+#	if global_settings_data["master_vol"] == 0 or global_settings_data["bgm_vol"] == 0:
+#		buffer_time = 1
+#	else:
+#		buffer_time = 0.01
 	
 	print(AudioServer.get_bus_volume_db(0))
 	
@@ -8377,7 +8388,7 @@ func _process(delta):
 
 	if trade_bgm.playing == true:
 		var current_time = snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
 			print("0.533 synced")
 
 			trade_bg_msyncer.stop()
@@ -8397,7 +8408,7 @@ func _process(delta):
 
 	if bgm_in.playing == true:
 		var current_time = snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
 			print("0.533 synced")
 
 			trade_bg_msyncer.stop()
@@ -8408,7 +8419,7 @@ func _process(delta):
 
 	if rand_bgm_1.playing == true:
 		var current_time = snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8428,7 +8439,7 @@ func _process(delta):
 
 	if rand_bgm_3.playing == true:
 		var current_time = snapped(rand_bgm_3.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8439,7 +8450,7 @@ func _process(delta):
 
 	if rand_bgm_4.playing == true:
 		var current_time = snapped(rand_bgm_4.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8449,7 +8460,7 @@ func _process(delta):
 
 	if rand_bgm_5.playing == true:
 		var current_time = snapped(rand_bgm_5.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8459,7 +8470,7 @@ func _process(delta):
 
 	if rand_bgm_6.playing == true:
 		var current_time = snapped(rand_bgm_6.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8470,17 +8481,17 @@ func _process(delta):
 
 	if rand_bgm_7.playing == true:
 		var current_time = snapped(rand_bgm_7.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
 
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_7.get_playback_position(), 0.1)
-	
+
 	if rand_bgm_8.playing == true:
 		var current_time = snapped(rand_bgm_8.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_8.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_8.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8490,7 +8501,7 @@ func _process(delta):
 
 	if rand_bgm_9.playing == true:
 		var current_time = snapped(rand_bgm_9.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_9.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_9.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8500,7 +8511,7 @@ func _process(delta):
 
 	if rand_bgm_10.playing == true:
 		var current_time = snapped(rand_bgm_10.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
-		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_10.get_playback_position(), 0.1):
+		if fmod(current_time, 0.533) < buffer_time and last_trigger != snapped(rand_bgm_10.get_playback_position(), 0.1):
 			print("0.533 synced")
 			trade_bg_msyncer.stop()
 			_on_trade_bg_msyncer_timeout()
@@ -8508,25 +8519,179 @@ func _process(delta):
 			#trade_bg_msyncer.start(0.267)
 			last_trigger = snapped(rand_bgm_10.get_playback_position(), 0.1)
 
+#
+#func _process(delta):
+##	if trade_bgm.playing == true:
+##		var current_time = snapped(trade_bgm.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001)
+##		#var last_trigger = snapped(trade_bgm.get_playback_position(), 0.1)
+##
+##		if fmod(current_time, 0.533) < 0.01 and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
+##			#print("0.533 synced")
+##			trade_bg_msyncer.stop()
+##			trade_bg_msyncer.start(0.267)
+##			last_trigger = snapped(trade_bgm.get_playback_position(), 0.1)
+#
+##	if bgm_in.playing == true:
+##		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+##			#print("0.533 synced")
+##			trade_bg_msyncer.stop()
+##			trade_bg_msyncer.start(0.267)
+##
+#	var replay_bgm = false
+#
+#	if trade_bgm.playing == true:
+#		var current_time = (trade_bgm.get_playback_position() - AudioServer.get_output_latency())
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(trade_bgm.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(trade_bgm.get_playback_position(), 0.1)
+#
+#
+##	else:
+##		if replay_bgm == false:
+##			replay_bgm = true
+##			await get_tree().create_timer(0.533).timeout
+##
+##			trade_bgm.play()
+##			replay_bgm = false
+#
+#
+#	if bgm_in.playing == true:
+#		var current_time = snapped(bgm_in.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(bgm_in.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(bgm_in.get_playback_position(), 0.1)
+#
+#
+#	if rand_bgm_1.playing == true:
+#		var current_time = snapped(rand_bgm_1.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_1.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_1.get_playback_position(), 0.1)
+#
+#	if rand_bgm_2.playing == true:
+#		var current_time = snapped(rand_bgm_2.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_2.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_2.get_playback_position(), 0.1)
+#
+#	if rand_bgm_3.playing == true:
+#		var current_time = snapped(rand_bgm_3.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_3.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_3.get_playback_position(), 0.1)
+#
+#
+#	if rand_bgm_4.playing == true:
+#		var current_time = snapped(rand_bgm_4.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_4.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_4.get_playback_position(), 0.1)
+#
+#	if rand_bgm_5.playing == true:
+#		var current_time = snapped(rand_bgm_5.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_5.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_5.get_playback_position(), 0.1)
+#
+#	if rand_bgm_6.playing == true:
+#		var current_time = snapped(rand_bgm_6.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_6.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_6.get_playback_position(), 0.1)
+#
+#
+#	if rand_bgm_7.playing == true:
+#		var current_time = snapped(rand_bgm_7.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_7.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_7.get_playback_position(), 0.1)
+#
+#	if rand_bgm_8.playing == true:
+#		var current_time = snapped(rand_bgm_8.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_8.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_8.get_playback_position(), 0.1)
+#
+#	if rand_bgm_9.playing == true:
+#		var current_time = snapped(rand_bgm_9.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_9.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_9.get_playback_position(), 0.1)
+#
+#	if rand_bgm_10.playing == true:
+#		var current_time = snapped(rand_bgm_10.get_playback_position() - AudioServer.get_output_latency(), 0.001)
+#		if fmod(current_time, 0.267) < buffer_time and last_trigger != snapped(rand_bgm_10.get_playback_position(), 0.1):
+#			print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			_on_trade_bg_msyncer_timeout()
+#
+#			#trade_bg_msyncer.start(0.267)
+#			last_trigger = snapped(rand_bgm_10.get_playback_position(), 0.1)
+#
 
-	if bgm_in.playing == true:
-		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-			#print("0.533 synced")
-			trade_bg_msyncer.stop()
-			trade_bg_msyncer.start(0.267)
 
-	if rand_bgm_1.playing == true:
-		if snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-			#print("0.533 synced")
-			trade_bg_msyncer.stop()
-			trade_bg_msyncer.start(0.267)
-
-	if rand_bgm_2.playing == true:
-		if snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
-			#print("0.533 synced")
-			trade_bg_msyncer.stop()
-			trade_bg_msyncer.start(0.267)
-
+#	if bgm_in.playing == true:
+#		if snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(bgm_in.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+#			#print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			trade_bg_msyncer.start(0.267)
+#
+#	if rand_bgm_1.playing == true:
+#		if snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_1.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+#			#print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			trade_bg_msyncer.start(0.267)
+#
+#	if rand_bgm_2.playing == true:
+#		if snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.001) == snapped(rand_bgm_2.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency(), 0.533):
+#			#print("0.533 synced")
+#			trade_bg_msyncer.stop()
+#			trade_bg_msyncer.start(0.267)
+#
 
 
 
@@ -12103,6 +12268,9 @@ func _on_buy_queued_button_pressed():
 
 				else:
 					await immediate_buy_end
+					
+					await get_tree().create_timer(0.533, true).timeout
+					
 					play_queued_cards()
 	
 	else:
@@ -12180,7 +12348,7 @@ func _on_short_queued_button_pressed():
 				
 				else:
 					await immediate_buy_end
-				
+					await get_tree().create_timer(0.533, true).timeout
 					play_queued_cards()
 	
 	else:
@@ -12366,6 +12534,9 @@ func _on_skip_round_button_pressed():
 		
 		tokens += skip_reward
 		is_skipping = true
+		
+		await get_tree().create_timer(0.533, true).timeout
+		
 		play_queued_cards()
 
 
@@ -13391,7 +13562,7 @@ func immediate_buy_trigger(temp_shorting_now = false):
 		format_new_log(temla, true) # TRANSLATORS: CONTEXT HERE IS 'BOUGHT XXX NUMBER OF SHARES'
 		
 		
-		queued_time = 1.067/2 * queued_time_mult
+		queued_time = 0.533 * queued_time_mult
 		
 		if tutorial_enabled == true and tuto_current_step == 12:
 			tuto_current_step += 1
@@ -13432,7 +13603,7 @@ func buy_trigger():
 	
 	phase_is_buy = false
 	
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 
 	end_skill_play()
 
@@ -13516,7 +13687,7 @@ func sell_trigger():
 	
 	phase_is_buy = true
 	
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 	
 	
 		
@@ -13546,7 +13717,7 @@ func end_skill_play():
 	
 	
 	consecutive_play_speed_stack = 0
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 	
 	is_ending_skills = true
 	skill_play_finished.emit()
@@ -13745,7 +13916,7 @@ var passive_103_triggered = false
 
 func reset_all_flags():
 	var n = 0
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 	consecutive_play_speed_stack = 0
 	max_card_count = base_max_card_count
 	
@@ -13870,7 +14041,7 @@ func end_full_turn():
 		
 func reset_to_intrinsic():
 	
-	queued_time = 1.067/2 * queued_time_mult
+	queued_time = 0.533 * queued_time_mult
 	
 	format_new_log(tr("CORRECTING TO INTRINSIC VALUE..."))
 	
@@ -14642,6 +14813,7 @@ func format_text(target: String):
 	
 	target = target.replace(tr("DISCARD PILE"), "[color=gold]" + tr("DISCARD PILE") + "[/color]")
 	target = target.replace(tr("DISCARDED"), "[color=gold]" + tr("DISCARDED") + "[/color]")
+	target = target.replace(tr("DISCARDING"), "[color=gold]" + tr("DISCARDING") + "[/color]")
 	target = target.replace(tr("DISCARD"), "[color=gold]" + tr("DISCARD") + "[/color]")
 	
 	target = target.replace(tr("DECK"), "[color=gold]" + tr("DECK") + "[/color]")
@@ -15381,33 +15553,33 @@ func ach_unlocked(target: int):
 				vic_sender.text = tr("SYSTEM")
 				
 			if target == 1001:
-				vic_text.text += tr(str("\n-DIFFICULTY: JUNIOR"))
+				vic_text.text += "\n-" + tr("DIFFICULTY") + ": " + tr(str("JUNIOR"))
 			elif target == 1002:
-				vic_text.text += tr(str("\n-DIFFICULTY: SENIOR"))
+				vic_text.text += "\n-" + tr("DIFFICULTY") + ": " + tr(str("SENIOR"))
 			elif target == 1003:
-				vic_text.text += tr(str("\n-DIFFICULTY: DIRECTOR"))
+				vic_text.text += "\n-" + tr("DIFFICULTY") + ": " + tr(str("DIRECTOR"))
 			elif target == 1004:
-				vic_text.text += tr(str("\n-DIFFICULTY: CHAIRMAN"))
+				vic_text.text += "\n-" + tr("DIFFICULTY") + ": " + tr(str("CHAIRMAN"))
 			elif target == 1005:
-				vic_text.text += tr(str("\n-DIFFICULTY: OLIGARCH"))
+				vic_text.text += "\n-" + tr("DIFFICULTY") + ": " + tr(str("OLIGARCH"))
 				
 			elif target == 2:
-				vic_text.text += tr(str("\n-NEW CHARACTER: THE HAND"))
+				vic_text.text += "\n-" + tr(str("THE HAND"))
 			
 			elif target == 3:
-				vic_text.text += tr(str("\n-NEW CHARACTER: APE"))
+				vic_text.text += "\n-" + tr(str("APE"))
 			
 			elif target == 4:
-				vic_text.text += tr(str("\n-NEW CHARACTER: BLACK SWAN"))
+				vic_text.text += "\n-" + tr(str("BLACK SWAN"))
 				
 			elif target == 5:
-				vic_text.text += tr(str("\n-NEW CHARACTER: BIG PHARMA"))
+				vic_text.text += "\n-" + tr(str("BIG PHARMA"))
 			
 			elif target == 6:
-				vic_text.text += tr(str("\n-NEW CHARACTER: FALLING KNIFE"))
+				vic_text.text += "\n-" + tr(str("FALLING KNIFE"))
 				
 			elif target == 7:
-				vic_text.text += tr(str("\n-NEW CHARACTER: COMPUTER"))
+				vic_text.text += "\n-" + tr(str("COMPUTER"))
 				
 				
 		var jsonstring = JSON.stringify(parsed_save)

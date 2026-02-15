@@ -45,7 +45,7 @@ var glitch_pool : Array[int] = [1130,1129,1128,1132,  2130,2129,2128,2018]
 var pharma_pool : Array[int] = [1153,1137,1136,1135,1134,1133,  2137,2136,2154,2134,2133]
 var ideology_pool : Array[int] = [1142,1141,2140,1139,1138,  2142,2141,1140,2139,2138]
 var tool_pool : Array[int] = [1147,1146,1145,1144,1143,  2147,2146,2145,2144,2143]
-var authority_pool : Array[int] = [1152,1151,1150,1149,1148,  2152,2151,2150,2149,2148,]
+var authority_pool : Array[int] = [1152,1151,1149,1150,1148,  2152,2151,2150,2149,2148,]
 
 
 
@@ -4066,7 +4066,7 @@ func set_skill_color(mainscreen: main, mybutton: MySkillButton):
 	if mybutton.myindex == 1104:
 		if mybutton.stack < 0:
 			mybutton.mycolor = "RED"
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer.png")
+			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer_nega.png")
 	
 	if mybutton.myindex == 2103:
 		if mybutton.stack > 0:
@@ -9734,7 +9734,7 @@ func active_item_1115(mainscreen: main = null, mybutton = null):
 		if mybutton.get_index() != 0:
 			var index = mybutton.get_index()
 			var target_skill: MySkillButton = mainscreen.queued_skills.get_child(index-1)
-			if target_skill.id.has(8):
+			if target_skill.id.has(8) and target_skill.myindex != 1115:
 				mybutton.remaining_repeat_count += 1
 		
 		mainscreen.new_stock.base_volatility =(0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -16086,7 +16086,7 @@ func active_item_2147(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2147(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("-5% PRICE.\n\nGAIN ADDITIONAL TRIGGER COUNT EQUAL TO HOW MANY TIME THE LEFT ADJACENT CARD HAS TRIGGERED TODAY.")
-	
+	desc = desc.replace(" TIME ", " TIMES ")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)

@@ -47,6 +47,14 @@ var enable_flash = true
 var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 func _ready():
 	
+	if RenderingServer.get_rendering_device() != null:
+		pass
+	else:
+		var bg_filter = color_rect.material
+		bg_filter.set("shader_parameter/offset" , Vector2(1,1))
+		var bg_filter2 = color_rect_no_anim.material
+		bg_filter2.set("shader_parameter/offset" , Vector2(1,1))
+	
 	
 	Input.set_custom_mouse_cursor(temp_cursor)
 	if OS.has_feature("BRICK") == true:
@@ -524,6 +532,7 @@ INSIDER TRADING
 	popup_next_alert()
 	
 	
+	bgm.play()
 	
 var queued_alerts : Array
 @onready var achievement_alert = $AchievementAlert
@@ -690,10 +699,17 @@ func popup_next_alert():
 @onready var timer = $chart/Timer
 
 func _on_timer_timeout():
-	bgstock.add_bar(1)
-	if bgstock.my_data.has(str(bgstock.day + 1)) == false:
-		bgstock.day -= 100
-
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MINIMIZED:
+		bgstock.add_bar(1)
+		if bgstock.my_data.has(str(bgstock.day + 1)) == false:
+			bgstock.day -= 100
+		
+		if bgstock.all_bars.size() > 100:
+			var target = bgstock.all_bars[1]
+			
+			bgstock.all_bars.erase(target)
+			target.queue_free()
+		
 @onready var main_camera = $MainCamera
 
 var mouse_move = true
@@ -1209,7 +1225,7 @@ func update_portrait():
 		confirm_no_data_locked.visible = true
 		
 		confirm_no_data_lock_desc.text = "[center]" + tr(SaveNum.prof_names[portrait_id]["lock_desc"])
-	
+		confirm_no_data_lock_desc.text = confirm_no_data_lock_desc.text.replace("15","10")
 	
 	if portrait_id != 1:
 		tutorial_toggle_button.disabled = true
@@ -2246,7 +2262,9 @@ func setup_settings():
 	AudioServer.set_bus_volume_db(0, db_convert(global_settings_data["master_vol"]))
 	AudioServer.set_bus_volume_db(1, db_convert(global_settings_data["sfx_vol"])) 
 	AudioServer.set_bus_volume_db(2, db_convert(global_settings_data["bgm_vol"]))
-
+	
+	
+	
 	print(AudioServer.get_bus_volume_db(0))
 	
 	var jsonstring = JSON.stringify(global_settings_data)

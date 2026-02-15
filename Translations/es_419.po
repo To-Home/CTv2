@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:16-0500\n"
+"PO-Revision-Date: 2026-02-11 17:16-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es_419\n"
@@ -447,6 +447,22 @@ msgid ""
 msgstr ""
 "¡EL PRECIO SUPERA LOS $1,000!\n"
 "NO PODRÁS COMPRAR ACCIONES ADICIONALES"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"¡EL PRECIO SUPERA LOS $500!\n"
+"NO PODRÁS COMPRAR ACCIONES SI SU PRECIO ES SUPERIOR A TU SALDO"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"¡EL PRECIO ES MUY BAJO!\n"
+"NO PODRÁS BAJAR EL PRECIO MÁS QUE ESTO"
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4577,9 +4593,8 @@ msgstr ""
 "TENDRÁS QUE RECARGAR LA PARTIDA PARA APLICAR EL CAMBIO."
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
-msgstr "AL ACTIVARLO, DESAPARECERÁN TODAS LAS ANIMACIONES FLASH."
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "AL ACTIVARLO, SE ACTIVARÁN TODAS LAS ANIMACIONES FLASH."
 
 #: settings.tscn settings.gd
 msgid ""

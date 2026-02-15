@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://dws6tngo0ya0k" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://cdmhdekqilm4s" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -3527,16 +3527,18 @@ bbcode_enabled = true
 text = "PLAYTESTED BY"
 
 [node name="RichTextLabel26" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
-custom_minimum_size = Vector2(650, 110)
+custom_minimum_size = Vector2(650, 130)
 layout_mode = 2
 auto_translate = false
 theme = ExtResource("2_qlwv4")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=lightgreen]Corvidriot[/color],  vonnegut,  [color=green]Jackson Steen[/color],  Hotdogman287,  [color=lightgreen]Skye4life[/color],  Zerahu, [color=green]Beatkeeper[/color],  Christopher Utt-Grubb,  [color=lightgreen]msh4n[/color],  Gustavo Comparone,  [color=green]Kierllex[/color],  
-Rat Orion,  [color=lightgreen]Brennan Brock[/color],  p4rzival,  [color=green]Ivan K[/color]
+Rat Orion,  [color=lightgreen]Brennan Brock[/color],  p4rzival,  [color=green]Ivan K[/color], Tonetta, 
+[color=lightgreen]Ronnie “MahBearHands” Sena[/color], endicario
 
-...And all other playtesters in our Discord chat that didn't give me their names. Nonetheless, you all are the real MVPs."
++All other playtesters, and the users who gave me valuable feedback.
+You all were the greatest contributers in making Insider Trading possible."
 scroll_active = false
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
@@ -3573,7 +3575,7 @@ auto_translate = false
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
 theme_override_font_sizes/font_size = 16
-text = "ARGF (ALMOST READY GAMES FUND)"
+text = "ALMOST READY GAMES FUND"
 uri = "www.almostready.fund/"
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
@@ -3602,7 +3604,7 @@ auto_translate = false
 theme = ExtResource("2_qlwv4")
 theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
 theme_override_font_sizes/font_size = 16
-text = "ARCUS KEYS"
+text = "ARCUS KEY"
 uri = "https://www.arcuskey.com/"
 
 [node name="RichTextLabel6" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
@@ -3709,6 +3711,16 @@ theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
 theme_override_font_sizes/font_size = 16
 text = "KUBASTA"
 uri = "https://zichy.itch.io/kubasta"
+
+[node name="RichTextLabel27" type="LinkButton" parent="Credits/ScrollContainer/AllCreditsVbox"]
+custom_minimum_size = Vector2(500, 20)
+layout_mode = 2
+auto_translate = false
+theme = ExtResource("2_qlwv4")
+theme_override_colors/font_color = Color(0.0117647, 1, 0.396078, 1)
+theme_override_font_sizes/font_size = 16
+text = "Neo Dunggeunmo"
+uri = "https://neodgm.dalgona.dev/"
 
 [node name="RichTextLabel21" type="LinkButton" parent="Credits/ScrollContainer/AllCreditsVbox"]
 custom_minimum_size = Vector2(500, 30)
@@ -4386,10 +4398,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242796.0
-offset_top = 121467.0
-offset_right = 121666.0
-offset_bottom = 121759.0
+offset_left = 249452.0
+offset_top = 124795.0
+offset_right = 124994.0
+offset_bottom = 125087.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4426,10 +4438,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 242796.0
-offset_top = 121465.0
-offset_right = 121666.0
-offset_bottom = 121757.0
+offset_left = 249452.0
+offset_top = 124793.0
+offset_right = 124994.0
+offset_bottom = 125085.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4441,7 +4453,6 @@ presets_visible = false
 [node name="BGM" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("21_kdgxk")
 volume_db = -3.0
-autoplay = true
 bus = &"bgm"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -6375,8 +6386,8 @@ columns = 10
 [connection signal="pressed" from="TranslateMenu/GridContainer/ChnSimpButton" to="." method="_on_chn_simp_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/JapaneseButton" to="." method="_on_japanese_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/RusButton" to="." method="_on_rus_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/SpaButton" to="." method="_on_spa_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/FraButton" to="." method="_on_fra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ItaButton" to="." method="_on_ita_button_pressed"]

@@ -43,7 +43,7 @@ void fragment() {
 		remapped_position = Position_Min + output_range * Position;
 	}
 	
-	float remapped_time = fma(TIME, Speed, remapped_position);
+	float remapped_time = (TIME * Speed) + remapped_position;
 	remapped_time = fract(remapped_time);
 	{
 		float output_range = 2.0 - (-2.0);

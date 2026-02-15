@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:25-0500\n"
+"PO-Revision-Date: 2026-02-11 17:20-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -434,6 +434,22 @@ msgid ""
 msgstr ""
 "株価が$1000を超えているため、\n"
 "追加購入できない可能があります！"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"株価が$500を超えています！\n"
+"株価が残高より高い場合、株の購入はできません"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"価格が低すぎます！\n"
+"これ以上価格を下げることはできません"
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4508,9 +4524,8 @@ msgstr ""
 "この変更を適用するにはセーブデータの再読み込みが必要。"
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
-msgstr "有効にすると、すべてのフラッシュ演出が無効または弱められる。"
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "有効にすると、すべてのフラッシュ演出が有効になる。"
 
 #: settings.tscn settings.gd
 msgid ""

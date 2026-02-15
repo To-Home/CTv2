@@ -13,7 +13,7 @@ config_version=5
 config/name="Insider Trading"
 run/main_scene="res://top_manager.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="NaiiveGames/Insider Trading/"
+config/custom_user_dir_name="NaiiveGames/Insider Trading"
 config/features=PackedStringArray("4.1", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
@@ -133,4 +133,5 @@ locale/locale_filter_mode=0
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_s3tc_bptc=true
 environment/defaults/default_clear_color=Color(0.301961, 0.301961, 0.301961, 0)

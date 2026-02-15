@@ -393,6 +393,18 @@ msgid ""
 msgstr ""
 
 #: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+
+#: MainScreen.tscn
 msgid "[center]SHARES"
 msgstr ""
 
@@ -4225,7 +4237,7 @@ msgstr ""
 
 #: settings.tscn
 #: settings.gd
-msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
 msgstr ""
 
 #: settings.tscn

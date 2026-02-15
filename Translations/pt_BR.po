@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-01-29 16:38-0500\n"
+"PO-Revision-Date: 2026-02-11 17:23-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -448,6 +448,22 @@ msgid ""
 msgstr ""
 "O VALOR É MAIOR DO QUE $1,000!\n"
 "VOCÊ PODE NÃO CONSEGUIR COMPRAR AÇÕES ADICIONAIS."
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"O VALOR É MAIOR DO QUE $500!\n"
+"NÃO É POSSÍVEL COMPRAR AÇÕES SE O VALOR FOR SUPERIOR AO SEU SALDO."
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"O VALOR ESTÁ MUITO BAIXO!\n"
+"VOCÊ NÃO PODERÁ REDUZIR O PREÇO MAIS DO QUE ISSO."
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -4579,10 +4595,8 @@ msgstr ""
 "VOCÊ PRECISARÁ RECARREGAR O ARQUIVO DE JOGO PARA APLICAR A MUDANÇA."
 
 #: settings.tscn settings.gd
-msgid ""
-"WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE DISABLED OR TONED DOWN."
-msgstr ""
-"AO HABILITAR, AS ANIMAÇÕES DE LAMPEJOS SERÃO DESABILITADAS OU REDUZIDAS."
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "AO HABILITAR, AS ANIMAÇÕES DE LAMPEJOS SERÃO HABILITADAS."
 
 #: settings.tscn settings.gd
 msgid ""
