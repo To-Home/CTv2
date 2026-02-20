@@ -100,7 +100,7 @@ func _ready():
 	if mainscreen.can_earn_interest == false:
 		interest.text = tr("+1 INTEREST PER 5 TOKENS(MAX ") + str(0) + "):"
 	
-	var percent = 0 
+	var percent : float = 0 
 	
 	adjust_font_size(inflation_title, 45, 8, 159)
 	adjust_font_size(week_done_message, 32, 8, 250)
@@ -138,8 +138,10 @@ func _ready():
 		
 		if mainscreen.portrait_id == 2:
 			
-			percent = snappedi(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
+			percent = snappedf(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
 			if percent >= 1000:
+				percent = 999
+			elif percent <= -10000:
 				percent = 999
 			
 				
@@ -352,7 +354,7 @@ func aftermath():
 				mainscreen.game_over(tr("RETIRED ON DAY: ") + str(mainscreen.today_rework_day))
 				
 		#PASS
-		elif mainscreen.today_rework_day != mainscreen.victory_day and mainscreen.today_rework_day != 80  and mainscreen.balance != INF: 
+		elif mainscreen.today_rework_day != mainscreen.victory_day and mainscreen.balance != INF: 
 			
 			await get_tree().create_timer(0.1).timeout
 			

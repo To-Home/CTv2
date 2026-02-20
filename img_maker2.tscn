@@ -5,7 +5,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="3_8iqis"]
 [ext_resource type="Texture2D" uid="uid://pypo0kf75p6u" path="res://Graphics/UI/start/frame_midcut.png" id="4_4gu5u"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_cofl4"]
-[ext_resource type="Theme" uid="uid://cdmhdekqilm4s" path="res://UIScripts/BasicUiTheme.tres" id="5_ny5ep"]
+[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="5_ny5ep"]
 [ext_resource type="Texture2D" uid="uid://c53miurm4e007" path="res://Graphics/UI/FRAMES/text-cn_smallt.png" id="6_qotbd"]
 [ext_resource type="Texture2D" uid="uid://y6xg7krsvxqa" path="res://Graphics/UI/Buttons/steam.png" id="6_wvy8w"]
 [ext_resource type="Texture2D" uid="uid://dxft5yq128vak" path="res://Graphics/UI/Buttons/discord.png" id="7_1yc3k"]
@@ -4400,10 +4400,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 220116.0
-offset_top = 110127.0
-offset_right = 110326.0
-offset_bottom = 110419.0
+offset_left = 220252.0
+offset_top = 110195.0
+offset_right = 110394.0
+offset_bottom = 110487.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("5_ny5ep")
 can_add_swatches = false
@@ -4440,10 +4440,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 220116.0
-offset_top = 110125.0
-offset_right = 110326.0
-offset_bottom = 110417.0
+offset_left = 220252.0
+offset_top = 110193.0
+offset_right = 110394.0
+offset_bottom = 110485.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("5_ny5ep")
 can_add_swatches = false

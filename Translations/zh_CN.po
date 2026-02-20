@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-11 17:24-0500\n"
+"PO-Revision-Date: 2026-02-19 19:04-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -2373,7 +2373,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
 "CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
@@ -3551,7 +3551,7 @@ msgstr "[left]确认删除存档"
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 msgstr ""
 "[center]这么做将永久性删除以下栏位中的\n"
@@ -5584,6 +5584,18 @@ msgstr "在每周结束时，获得+1最大药丸栏位。"
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
 msgstr "出售药丸将提供+3代币而不是+2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"标记卡牌可能会出现在卡牌选择界面中。\n"
+"每选择4张标记卡牌，最大利息+1。\n"
+"\n"
+"("
 
 #: items/PassiveDic.gd
 msgid ""

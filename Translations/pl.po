@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-11 17:22-0500\n"
+"PO-Revision-Date: 2026-02-19 19:01-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -2423,7 +2423,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
 "CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
@@ -3638,7 +3638,7 @@ msgstr "[left]POTWIERDŹ USUNIĘCIE ZAPISU"
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 msgstr ""
 "[center]SPOWODUJE TO TRWAŁE USUNIĘCIE WSZELKICH DANYCH\n"
@@ -5742,6 +5742,18 @@ msgstr "NA KONIEC KAŻDEGO TYGODNIA OTRZYMUJESZ +1 MIEJSCE NA PIGUŁKĘ."
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
 msgstr "SPRZEDAŻ PIGUŁEK ZAPEWNIA 3 ŻETONY ZAMIAST 2."
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"OZNACZONE KARTY MOGĄ POJAWIĆ SIĘ PODCZAS WYBORU KART.\n"
+"ZA KAŻDE 4 WYBRANE OZNACZONE KARTY, +1 DO MAKSYMALNYCH ODSETEK.\n"
+"\n"
+"("
 
 #: items/PassiveDic.gd
 msgid ""

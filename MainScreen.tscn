@@ -1,4 +1,4 @@
-[gd_scene load_steps=575 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=573 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://cdmhdekqilm4s" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -187,6 +187,7 @@
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="150_psjrk"]
 [ext_resource type="Script" path="res://label_resizer.gd" id="151_hq65x"]
 [ext_resource type="PackedScene" uid="uid://dm6b74uiolqoe" path="res://MySkills/perk_0.tscn" id="151_na1xo"]
+[ext_resource type="Material" uid="uid://u67imu6n6obg" path="res://particleSettings/main_particle.tres" id="151_ul72r"]
 [ext_resource type="PackedScene" uid="uid://dg2rw0gxpy1nu" path="res://etcContent/pill_0.tscn" id="152_cspc6"]
 [ext_resource type="Script" path="res://Tutorial.gd" id="153_3dlmq"]
 [ext_resource type="Texture2D" uid="uid://bnk1o7gsxlb6k" path="res://Graphics/UI/popup/message_dir.png" id="154_k8wre"]
@@ -1496,27 +1497,6 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.368627, 1, 1)
-
-[sub_resource type="Gradient" id="Gradient_o3p57"]
-offsets = PackedFloat32Array(0.524444, 1)
-colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ci0v8"]
-gradient = SubResource("Gradient_o3p57")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gsv4q"]
-particle_flag_disable_z = true
-spread = 180.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 60.0
-angular_velocity_max = 100.0
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-angle_min = -30.0
-angle_max = 30.0
-scale_min = 40.0
-scale_max = 40.0
-color_ramp = SubResource("GradientTexture1D_ci0v8")
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_m0tw3"]
 
@@ -3283,6 +3263,246 @@ tracks/101/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/scanlines_opacity")
+tracks/102/interp = 1
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/scanlines_width")
+tracks/103/interp = 1
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/grille_opacity")
+tracks/104/interp = 1
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/resolution")
+tracks/105/interp = 1
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 720)]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/pixelate")
+tracks/106/interp = 1
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/roll")
+tracks/107/interp = 1
+tracks/107/loop_wrap = true
+tracks/107/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/roll_speed")
+tracks/108/interp = 1
+tracks/108/loop_wrap = true
+tracks/108/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.97]
+}
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/roll_size")
+tracks/109/interp = 1
+tracks/109/loop_wrap = true
+tracks/109/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [22.137]
+}
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/roll_variation")
+tracks/110/interp = 1
+tracks/110/loop_wrap = true
+tracks/110/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.8]
+}
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/distort_intensity")
+tracks/111/interp = 1
+tracks/111/loop_wrap = true
+tracks/111/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.05]
+}
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/noise_opacity")
+tracks/112/interp = 1
+tracks/112/loop_wrap = true
+tracks/112/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/noise_speed")
+tracks/113/interp = 1
+tracks/113/loop_wrap = true
+tracks/113/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [5.0]
+}
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/static_noise_intensity")
+tracks/114/interp = 1
+tracks/114/loop_wrap = true
+tracks/114/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/aberration")
+tracks/115/interp = 1
+tracks/115/loop_wrap = true
+tracks/115/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.75e-08]
+}
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/brightness")
+tracks/116/interp = 1
+tracks/116/loop_wrap = true
+tracks/116/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.4]
+}
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/discolor")
+tracks/117/interp = 1
+tracks/117/loop_wrap = true
+tracks/117/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/warp_amount")
+tracks/118/interp = 1
+tracks/118/loop_wrap = true
+tracks/118/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/clip_warp")
+tracks/119/interp = 1
+tracks/119/loop_wrap = true
+tracks/119/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/vignette_intensity")
+tracks/120/interp = 1
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.415]
+}
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("TradeScreen/FilterNoanim:material:shader_parameter/vignette_opacity")
+tracks/121/interp = 1
+tracks/121/loop_wrap = true
+tracks/121/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.288]
 }
 
 [sub_resource type="Animation" id="Animation_vw0wv"]
@@ -11805,7 +12025,7 @@ script = ExtResource("151_hq65x")
 [node name="DayText3" type="RichTextLabel" parent="TradeScreen/ReworkCalendar"]
 clip_contents = false
 layout_mode = 0
-offset_left = -346.0
+offset_left = -344.0
 offset_top = 611.0
 offset_right = -230.0
 offset_bottom = 654.0
@@ -11820,7 +12040,7 @@ script = ExtResource("151_hq65x")
 [node name="DayText4" type="RichTextLabel" parent="TradeScreen/ReworkCalendar"]
 clip_contents = false
 layout_mode = 0
-offset_left = -348.0
+offset_left = -343.0
 offset_top = 631.0
 offset_right = -230.0
 offset_bottom = 674.0
@@ -13051,7 +13271,7 @@ offset_bottom = 30.0
 position = Vector2(0, -23)
 emitting = false
 amount = 2
-process_material = SubResource("ParticleProcessMaterial_gsv4q")
+process_material = ExtResource("151_ul72r")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
@@ -13706,6 +13926,7 @@ offset_bottom = 690.0
 texture = ExtResource("162_geh5g")
 
 [node name="FilterNoanim" type="ColorRect" parent="TradeScreen"]
+visible = false
 z_index = 3555
 material = ExtResource("4_aopvp")
 layout_mode = 0
@@ -13717,7 +13938,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Filter" type="ColorRect" parent="TradeScreen"]
-visible = false
 z_index = 3555
 material = ExtResource("4_aopvp")
 layout_mode = 0

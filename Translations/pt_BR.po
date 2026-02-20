@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-11 17:23-0500\n"
+"PO-Revision-Date: 2026-02-19 19:03-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -2420,7 +2420,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
 "CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
@@ -3639,7 +3639,7 @@ msgstr "[left]CONFIRMAR EXCLUSÃO"
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 msgstr ""
 "[center] ISSO EXCLUIRÁ PERMANENTEMENTE OS DADOS SALVOS\n"
@@ -5721,6 +5721,18 @@ msgstr "NO FIM DE CADA SEMANA, GANHE +1 ESPAÇO DE PÍLULA MÁXIMO."
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
 msgstr "VENDER PÍLULAS CONCEDERÁ +3 FICHAS EM VEZ DE 2."
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"CARTAS MARCADAS PODEM APARECER NA SELEÇÃO DE CARTAS.\n"
+"PARA CADA 4 CARTAS MARCADAS SELECIONADAS, +1 DE JUROS MÁXIMOS.\n"
+"\n"
+"("
 
 #: items/PassiveDic.gd
 msgid ""

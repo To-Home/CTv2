@@ -332,6 +332,9 @@ func add_bar(reapeat_number, delay = false):
 		var display = snappedf(my_data[str(day)]["Close"], 0.01)
 		main_screen.price_var_text.text = "[right]$" + str(display)
 		
+		if display > pow(10, 305):
+			main_screen.price_var_text.text = "[right]$" + str(INF)
+		
 		main_screen.enable_all_skill()
 		main_screen.buy_queued_button.disabled = false
 		main_screen.discard_queued_button.disabled = false
@@ -972,6 +975,19 @@ func gen_next_price_data_specific():
 			change_amount = 1
 		elif main_screen.current_price * change_amount < 0.0000001 and change_amount < 1:
 			change_amount = 0.0000001/main_screen.current_price
+		
+		elif change_amount < 0:
+			change_amount = 0.0000001
+		
+		elif main_screen.current_price > pow(10, 305) and change_amount > 1:
+			change_amount = 1
+			
+		elif (main_screen.current_price * change_amount > pow(10, 307) or main_screen.current_price * change_amount == INF) and change_amount > 1:
+			change_amount = 1
+			#while main_screen.current_price * change_amount > pow(10, 307) and change_amount > 1:
+			#	change_amount -= 0.01
+			
+			#change_amount = pow(10, 307) / main_screen.current_price
 			
 			
 		if base_volatility < 0.1:

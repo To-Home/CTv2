@@ -2731,7 +2731,7 @@ var norm_items : Dictionary = {
 		"modify" :0,
 		"id" : [9],
 		"brand": [tr("JUNK")],
-		"start_stack": 2
+		"start_stack": 0
 	},	
 	
 	"2124" : {
@@ -9753,7 +9753,7 @@ func active_item_1115(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1115(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT.\n\nTHIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT.\n\nTHIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED.")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -13143,7 +13143,9 @@ func on_visible_trigger_2126(mainscreen: main = null, mybutton:MySkillButton = s
 #
 	
 
-
+func on_delete_2127(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	mainscreen.tokens = 0
+	
 
 
 
@@ -13341,7 +13343,7 @@ func active_item_2130(mainscreen: main = null, mybutton = null):
 				target_event = mainscreen.all_passive_buttons[x]
 		
 		if target_event != null:
-			target_event.stack = 99
+			#target_event.stack = 99
 			target_event.temp_disabled = true
 			
 		

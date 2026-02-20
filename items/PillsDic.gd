@@ -832,7 +832,7 @@ func active_pill_13(mainscreen:main, mybutton = null):
 		
 	var target = mainscreen.all_passive_buttons.pick_random()
 	
-	while target.myindex == 2009 or target.myindex >= 2500:
+	while target.myindex == 2020 or target.myindex >= 2500:
 		target = mainscreen.all_passive_buttons.pick_random()
 	
 	mainscreen.add_new_passive_button(target.myindex, true)

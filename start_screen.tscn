@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://cdmhdekqilm4s" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -1511,9 +1511,9 @@ offset_bottom = 58.0
 [node name="VBoxContainer" type="VBoxContainer" parent="MainButtons"]
 layout_mode = 0
 offset_left = 167.0
-offset_top = 415.0
+offset_top = 406.0
 offset_right = 785.0
-offset_bottom = 730.0
+offset_bottom = 721.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
@@ -1942,7 +1942,6 @@ theme_override_styles/disabled = ExtResource("39_ffta0")
 toggle_mode = true
 
 [node name="Char8" type="Button" parent="ConfirmScreen/ScrollContainer/CharContainer"]
-visible = false
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
@@ -3535,7 +3534,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[color=lightgreen]Corvidriot[/color],  vonnegut,  [color=green]Jackson Steen[/color],  Hotdogman287,  [color=lightgreen]Skye4life[/color],  Zerahu, [color=green]Beatkeeper[/color],  Christopher Utt-Grubb,  [color=lightgreen]msh4n[/color],  Gustavo Comparone,  [color=green]Kierllex[/color],  
 Rat Orion,  [color=lightgreen]Brennan Brock[/color],  p4rzival,  [color=green]Ivan K[/color], Tonetta, 
-[color=lightgreen]Ronnie “MahBearHands” Sena[/color], endicario
+[color=lightgreen]Ronnie “MahBearHands” Sena[/color], endicario, [color=green]nac[/color], Krill
 
 +All other playtesters, and the users who gave me valuable feedback.
 You all were the greatest contributers in making Insider Trading possible."
@@ -4398,10 +4397,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 249452.0
-offset_top = 124795.0
-offset_right = 124994.0
-offset_bottom = 125087.0
+offset_left = 252820.0
+offset_top = 126479.0
+offset_right = 126678.0
+offset_bottom = 126771.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4438,10 +4437,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 249452.0
-offset_top = 124793.0
-offset_right = 124994.0
-offset_bottom = 125085.0
+offset_left = 252820.0
+offset_top = 126477.0
+offset_right = 126678.0
+offset_bottom = 126769.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4819,7 +4818,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.65, 1, 0.795833, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = "[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA
+text = "[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA
 IN THE FOLLOWING SLOT
 "
 

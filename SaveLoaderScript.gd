@@ -24,16 +24,16 @@ func save_game():
 	if main_screen.balance != INF and main_screen.balance < pow(10,308) and main_screen.balance != NAN:
 		save_data.balance = main_screen.balance
 	else:
-		save_data.balance = pow(10,300)
+		save_data.balance = INF
 		
 	save_data.total_value = main_screen.total_value
 	save_data.prev_total_value = main_screen.prev_total_value
 	save_data.phase_start_value = main_screen.phase_start_value
 	
-	if main_screen.today_value_change != INF:
-		save_data.today_value_change = main_screen.today_value_change
-	else:
-		save_data.today_value_change = 0
+#	if main_screen.today_value_change != INF and main_screen.today_value_change != NAN:
+#		save_data.today_value_change = main_screen.today_value_change
+#	else:
+	save_data.today_value_change = 0
 	
 	#PLAYER RELATED
 	save_data.health = main_screen.health
@@ -106,9 +106,35 @@ func save_game():
 	var current_stock_numb = 0
 	var dictionary_numb = 0
 	
+	
 	for x in main_screen.all_stocks.size():
 		print(current_stock_numb)
 		current_stock = main_screen.all_stocks[current_stock_numb]
+		
+		var saveequity : float = 0
+		if current_stock.equity != INF and current_stock.equity < pow(10,308) and current_stock.equity != NAN:
+			saveequity = current_stock.equity
+		else:
+			saveequity = 0
+		
+		
+		var savetreturn : float = 0
+		if current_stock.total_return != INF and current_stock.total_return < pow(10,308) and current_stock.total_return != NAN:
+			savetreturn = current_stock.total_return
+		else:
+			savetreturn = 0
+		
+		var savenclose : float = 0
+		if current_stock.next_close != INF and current_stock.next_close < pow(10,308) and current_stock.next_close != NAN:
+			savenclose = current_stock.next_close
+		else:
+			savenclose = pow(10, 307)
+			
+		var savesclose : float = 0
+		if current_stock.standardclose != INF and current_stock.standardclose < pow(10,308) and current_stock.standardclose != NAN:
+			savesclose = current_stock.standardclose
+		else:
+			savesclose = pow(10, 307)
 		
 		save_data.stock_data[dictionary_numb] = {
 		  "stock_id": current_stock.stock_id,
@@ -121,8 +147,8 @@ func save_game():
 		  "amount_bought": current_stock.amount_bought,
 		  "shares": current_stock.shares,
 		  "avg_cost": current_stock.avg_cost,
-		  "equity": current_stock.equity,
-		  "total_return": current_stock.total_return,
+		  "equity": saveequity,
+		  "total_return": savetreturn,
 		  "owned_dur": current_stock.owned_dur,
 		  "prev_close": current_stock.prev_close,
 		  "last_save_day_index": current_stock.last_save_day_index,
@@ -130,9 +156,9 @@ func save_game():
 		  "sector": current_stock.my_sector,
 		  "dividend": current_stock.dividend,
 		  "mytrait": current_stock.mytrait,
-		  "next_close": current_stock.next_close,
+		  "next_close": savenclose,
 		  "paststandardclose": current_stock.paststandardclose,
-		  "standardclose": current_stock.standardclose,
+		  "standardclose": savesclose,
 		  "base_volatility": current_stock.base_volatility
 		
 		  #"stock_data": 188.767502,
@@ -356,14 +382,32 @@ func save_game():
 	#ROUND STAT
 	save_data.base_max_card_count = main_screen.base_max_card_count
 	save_data.max_card_count = main_screen.max_card_count
-	save_data.bought_amount = main_screen.bought_amount
+	#save_data.bought_amount = main_screen.bought_amount
+	
+	if main_screen.bought_amount != INF and main_screen.bought_amount < pow(10,308) and main_screen.bought_amount != NAN:
+		save_data.bought_amount = main_screen.bought_amount
+	else:
+		save_data.bought_amount = 0
+		
 	save_data.game_just_started = main_screen.game_just_started
 	save_data.base_remaining_sells = main_screen.base_remaining_sells
 	save_data.base_remaining_discards = main_screen.base_remaining_discards
 	save_data.start_balance = main_screen.start_balance
-	save_data.total_assets = main_screen.total_assets
-	save_data.gain_percent = main_screen.gain_percent
+	#save_data.total_assets = main_screen.total_assets
 	
+	if main_screen.total_assets != INF and main_screen.total_assets < pow(10,308) and main_screen.total_assets != NAN:
+		save_data.total_assets = main_screen.total_assets
+	else:
+		save_data.total_assets = 0
+		
+	
+#	save_data.gain_percent = main_screen.gain_percent
+#
+	if main_screen.gain_percent != INF and main_screen.gain_percent < pow(10,308) and main_screen.gain_percent != NAN:
+		save_data.gain_percent = main_screen.gain_percent
+	else:
+		save_data.gain_percent = 0
+		
 	
 	
 	
@@ -575,7 +619,7 @@ func save_game():
 	save_data.lev_stack = main_screen.lev_stack
 	save_data.share_stack = main_screen.share_stack
 	save_data.asset_modifier = main_screen.asset_modifier
-	save_data.day_start_grand_total = main_screen.day_start_grand_total
+	save_data.day_start_grand_total = 0#main_screen.day_start_grand_total
 	save_data.tokens = main_screen.tokens
 	save_data.marked_slot_2058 = main_screen.marked_slot_2058
 	save_data.cards_selected_prevday = main_screen.cards_selected_prevday
@@ -633,49 +677,49 @@ func save_game():
 	
 	
 	#NAN ERROR FIX
-	if save_data.gain_percent == NAN:
+	if save_data.gain_percent == NAN or save_data.gain_percent == INF:
 		save_data.gain_percent = 0
-	if save_data.opening_price == NAN:
+	if save_data.opening_price == NAN or save_data.opening_price == INF:
 		save_data.opening_price = 0
 	
-	if main_screen.balance == INF:
-		save_data.balance == -404.404404
+	if main_screen.balance == INF or main_screen.balance == NAN:
+		save_data.balance = -404.404404
 	
-	if save_data.stock_data[0]["equity"] == NAN:
+	if save_data.stock_data[0]["equity"] == NAN or save_data.stock_data[0]["equity"] == INF:
 		save_data.stock_data[0]["equity"] = 0
-	if save_data.stock_data[0]["next_close"] == NAN:
+	if save_data.stock_data[0]["next_close"] == NAN or save_data.stock_data[0]["next_close"] == INF:
 		save_data.stock_data[0]["next_close"] = 0
-	if save_data.stock_data[0]["standardclose"] == NAN:
+	if save_data.stock_data[0]["standardclose"] == NAN or save_data.stock_data[0]["standardclose"] == INF:
 		save_data.stock_data[0]["standardclose"] = 0
-	if save_data.stock_data[0]["total_return"] == NAN:
+	if save_data.stock_data[0]["total_return"] == NAN or save_data.stock_data[0]["total_return"] == INF:
 		save_data.stock_data[0]["total_return"] = 0
 	
-	if save_data.today_value_change == NAN:
+	if save_data.today_value_change == NAN or save_data.today_value_change == INF:
 		save_data.today_value_change = 0
 	
-	if save_data.total_assets == NAN:
+	if save_data.total_assets == NAN or save_data.total_assets == INF:
 		save_data.total_assets = 0
 		
-	if save_data.week_start_price == NAN:
+	if save_data.week_start_price == NAN or save_data.week_start_price == INF:
 		save_data.week_start_price = 0
 	
-	if save_data.day_start_grand_total == NAN:
-		save_data.day_start_grand_total = 0	
+#	if save_data.day_start_grand_total == NAN or save_data.day_start_grand_total == INF:
+#		save_data.day_start_grand_total = 0	
 		
-	if save_data.phase_start_value < -90000000:
+	if save_data.phase_start_value < -90000000 or save_data.phase_start_value == NAN or save_data.phase_start_value == INF:
 		save_data.phase_start_value = 0
 	
-	if save_data.prev_total_value < -90000000:
+	if save_data.prev_total_value < -90000000 or save_data.prev_total_value == NAN or save_data.prev_total_value == INF:
 		save_data.prev_total_value = 0
 		
-	if save_data.total_value < -90000000:
+	if save_data.total_value < -90000000 or save_data.total_value == INF or save_data.total_value == NAN:
 		save_data.total_value = 0
 		
-	if save_data.week_start_price < -90000000:
+	if save_data.week_start_price < -90000000 or save_data.week_start_price == INF or save_data.week_start_price == NAN:
 		save_data.week_start_price = 0	
 			
-	if save_data.day_start_grand_total < -90000000:
-		save_data.day_start_grand_total = 0	
+#	if save_data.day_start_grand_total < -90000000 or save_data.day_start_grand_total == INF or save_data.day_start_grand_total == NAN:
+#		save_data.day_start_grand_total = 0	
 		
 	actual_save(save_data)
 
@@ -1881,7 +1925,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.lev_stack = parsed_save["lev_stack"]
 		main_screen.share_stack = parsed_save["share_stack"]
 		main_screen.asset_modifier = parsed_save["asset_modifier"]
-		main_screen.day_start_grand_total = parsed_save["day_start_grand_total"]
+		main_screen.day_start_grand_total = parsed_save["balance"]
+		if parsed_save["balance"] == -404.404404:
+			main_screen.day_start_grand_total = INF
 		main_screen.tokens = parsed_save["tokens"]
 		
 		if parsed_save.has("cards_selected_prevday"):

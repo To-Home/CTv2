@@ -2879,13 +2879,13 @@ func passive_item_2009(mainscreen: main = null, mybutton = null):
 	var n = 0
 	var has_other_passives = false
 	for x in mainscreen.all_passive_indexes.size():
-		if mainscreen.all_passive_indexes[n] != 2009 and mainscreen.all_passive_indexes[n] < 2500:
+		if mainscreen.all_passive_indexes[n] != 2009 and mainscreen.all_passive_indexes[n] != 2020 and mainscreen.all_passive_indexes[n] < 2500:
 			has_other_passives = true
 		n += 1
 		
 	if has_other_passives == true:
 		target = mainscreen.all_passive_indexes.pick_random()
-		while target == 2009 or target >= 2500:
+		while target == 2009 or target == 2020 or target >= 2500:
 			target = mainscreen.all_passive_indexes.pick_random()
 	
 	else:
@@ -4496,7 +4496,7 @@ func disconnect_passive_2039(mainscreen: main = null, mybutton = null):
 
 
 func reserve_passive_2039(mainscreen: main = null, mybutton = null):
-	if mybutton.temp_disabled == false :
+	if mybutton.temp_disabled == false:
 		for x in mybutton.perk_count:
 			if randi_range(1,1) == 1:
 				mainscreen.queued_passive_list += [mybutton]
@@ -5375,6 +5375,10 @@ func can_spawn_event(mainscreen: main = null, myindex:int = 0):
 			
 	if myindex == 10011:
 		if SaveNum.current_char == 3:
+			alt_cond = false
+	
+	if myindex == 10015:
+		if mainscreen.id_pool.has(0) == false or mainscreen.id_pool.has(1) == false:
 			alt_cond = false
 	
 	return alt_cond
@@ -6872,14 +6876,14 @@ func setup_desc_10015(mainscreen: main = null, mybutton = null) -> String:
 
 func signal_passive_10016(mainscreen: main = null, mybutton = null):
 	#mainscreen.connect("skill_play_finished" , mybutton.trigger_passive)
-	mainscreen.connect("all_skills_finished_triggering" , mybutton.trigger_passive)
+	mainscreen.connect("last_card_finished_trigger" , mybutton.trigger_passive)
 #	if mybutton.stack == 5:
 #		mybutton.stack = mainscreen.today_rework_day + 4
 	
 	
 func disconnect_passive_10016(mainscreen: main = null, mybutton = null):
 	#mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
-	mainscreen.disconnect("all_skills_finished_triggering" , mybutton.trigger_passive)
+	mainscreen.disconnect("last_card_finished_trigger" , mybutton.trigger_passive)
 
 	
 func reserve_passive_10016(mainscreen: main = null, mybutton = null):
@@ -6895,23 +6899,25 @@ func passive_item_10016(mainscreen: main = null, mybutton = null):
 #			mybutton.to_be_deleted = true
 #	else:
 #
-	var cards_to_lock = []
-	
-	for x in mainscreen.queued_skills.get_children():
-		if x is MySkillButton:
-			if x.is_locked == false and x.remove_queued == false:
-				cards_to_lock += [x]
-				
-	
-	while cards_to_lock.size() > 3:
-		cards_to_lock.erase(cards_to_lock.pick_random())
-	
-	for xxx in cards_to_lock:
-		xxx.is_locked = true
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		var cards_to_lock = []
 		
-
-	mybutton.queued_trigger = false
-	
+		for x in mainscreen.queued_skills.get_children():
+			if x is MySkillButton:
+				if x.is_locked == false and x.remove_queued == false:
+					cards_to_lock += [x]
+					
+		
+		while cards_to_lock.size() > 3:
+			cards_to_lock.erase(cards_to_lock.pick_random())
+		
+		for xxx in cards_to_lock:
+			xxx.is_locked = true
+			
+		mybutton.applied_nodes += [mainscreen.current_queue_skill]
+		
+		mybutton.queued_trigger = false
+		
 	
 func setup_desc_10016(mainscreen: main = null, mybutton = null) -> String:
 	
@@ -7441,7 +7447,7 @@ func passive_item_20008(mainscreen: main = null, mybutton = null):
 	
 func setup_desc_20008(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("MARKED CARDS MAY APPEAR IN CARD SELECTION.\nFOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n\n(" + str(mybutton.stack) + " MARKED CARDS SELECTED SO FAR.)")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("MARKED CARDS MAY APPEAR IN CARD SELECTION.\nFOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n\n(") + str(mybutton.stack) + " MARKED CARDS SELECTED SO FAR.)"
 	
 	
 	return desc	

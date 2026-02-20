@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-11 17:20-0500\n"
+"PO-Revision-Date: 2026-02-19 19:02-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -119,11 +119,13 @@ msgstr "毎日の開始時にデッキから10枚のカードが引かれます�
 msgid ""
 "WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO "
 "SEE EACH OF THEIR EFFECTS."
-msgstr "これらのカードを使って、その日の株価をコントロールします。各カー"
+msgstr ""
+"これらのカードを使って、その日の株価をコントロールします。各カードにマウスを"
+"合わせて、それぞれの効果を確認しましょう。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS."
-msgstr "マーケットが開くと、 カー"
+msgstr "マーケットが開くと、カードは左から右へと順番に発動します。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -180,13 +182,15 @@ msgstr "続いて、アフターマーケットに移りましょう。"
 msgid ""
 "WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR "
 "DECK."
-msgstr "1日の終わりに、新しいカー"
+msgstr "1日の終わりに、デッキに追加する新しいカードを2枚選ぶことができます。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
 "SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
 "THEN, PRESS CONFIRM TO CONTINUE."
-msgstr "赤のカー"
+msgstr ""
+"赤のカードを1枚、緑のカードを1枚選択してください。\n"
+"その後、「確定」を押して次に進みます。"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "NEXT, WE HAVE THE SHOP."
@@ -710,7 +714,8 @@ msgid ""
 "CARDS, PERKS, CHARACTERS, DIFFICULTIES, AND MORE!"
 msgstr ""
 "\n"
-"本作を楽しんでいただけたなら、ぜひフルゲームをご購入ください。すべてのカー"
+"本作を楽しんでいただけたなら、ぜひ製品版をご購入ください。すべてのカード、"
+"PERK、キャラクター、難易度などを体験できます！"
 
 #: MainScreen.gd
 msgid "TOKENS:"
@@ -1180,8 +1185,9 @@ msgid ""
 "IN A ROW.\n"
 "ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
 msgstr ""
-"同じ[color=gold]タイプ[/color] のカードを並べて配置するとコンボが成立する。\n"
-"コンボに含まれるカー"
+"同じ[color=gold]タイプ[/color]のカードを並べて配置するとコンボが成立しま"
+"す。\n"
+"コンボに含まれるカードはすべて、もう一度発動します。"
 
 #: MainScreen.gd
 msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
@@ -1346,7 +1352,10 @@ msgid ""
 "INVESTOR CARDS SPECIALIZE IN:\n"
 "\n"
 "+PRICE CONTROL"
-msgstr "投資家タイプのカー"
+msgstr ""
+"投資家タイプのカードの特性：\n"
+"\n"
+"株価操作"
 
 #: items/ItemDic.gd Singletons/SaveNum.gd
 msgid "BIG PHARMA"
@@ -1357,7 +1366,10 @@ msgid ""
 "PHARMA CARDS SPECIALIZE IN:\n"
 "\n"
 "+PILLS"
-msgstr "ファーマタイプのカー"
+msgstr ""
+"ファーマタイプのカードの特性：\n"
+"\n"
+"PILL獲得"
 
 #: items/ItemDic.gd Singletons/SaveNum.gd
 msgid "APE"
@@ -1390,10 +1402,10 @@ msgid ""
 "+LIMITED-USE CARDS\n"
 "+CARD DELETES"
 msgstr ""
-"ジャンクタイプカードの特性：\n"
+"ジャンクタイプカードの特性： \n"
 "\n"
-"+限定使用カード獲得\n"
-"+カー"
+"+限定使用カード獲得 \n"
+"+カード削除"
 
 #: items/ItemDic.gd
 msgid "VIRUS"
@@ -2121,7 +2133,8 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "IF ADJACENT TO BULL CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
-msgstr "ブルカードが隣にある場合、ブルカー"
+msgstr ""
+"隣にブルカードがある場合、そのブルカードとこのカードの両方を削除します。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2285,9 +2298,10 @@ msgid ""
 "DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
 "EACH CARD DELETED THIS WAY."
 msgstr ""
-"株価+4%。\n"
+"株価+4%\n"
 "\n"
-"待機中の投資家をすべて削除し、この方法で削除したカード1枚ごとに、このカー"
+"待機中の投資家をすべて削除し、削除した枚数ごとに、このカードの効果を一時的に2"
+"倍にします。"
 
 #: items/ItemDic.gd
 msgid "-15% PRICE."
@@ -2387,7 +2401,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
 "CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
@@ -2537,7 +2551,9 @@ msgid ""
 "GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
-msgstr "待機中のカー"
+msgstr ""
+"待機中のランダムなカード1枚に永久的な発動回数+1を付与します。\n"
+"このカードは発動後に削除されます。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2653,7 +2669,8 @@ msgstr ""
 msgid ""
 "IF ADJACENT TO A SYSTEM CARD, TRANSFORM THIS CARD INTO A RANDOM GLITCH CARD."
 msgstr ""
-"隣にシステムタイプのカードがある場合、このカードをランダムなグリッチカー"
+"隣にシステムタイプのカードがある場合、このカードをランダムなグリッチカードに"
+"変換します。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3280,7 +3297,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "TRANSFORM ALL CARDS IN QUEUE INTO NULL CARDS."
-msgstr "待機中のすべてのカー"
+msgstr "待機中のすべてのカードをヌルカードに変換します。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3576,7 +3593,7 @@ msgstr "[left]セーブ削除を確定"
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 msgstr ""
 "[center] 以下のスロットのセーブデータを\n"
@@ -5383,7 +5400,9 @@ msgstr "待機中の最初の緑（ポジティヴ）カードは、発動回数
 msgid ""
 "IF EXACTLY ONE GREEN CARD, OR ONE RED CARD IS IN QUEUE, IT GETS PERMANENT +2 "
 "TRIGGER COUNT."
-msgstr "緑カードまたは赤カードが待機中に1枚のみ存在する場合、そのカー"
+msgstr ""
+"待機中に緑カードまたは赤カードが1枚のみ存在する場合、そのカードの発動回数を永"
+"久に+2します。"
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5619,6 +5638,18 @@ msgstr "週の終了時、最大ピルスロット数が1つ増加する。"
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
 msgstr "ピル売却によるTOKEN獲得量が2から3に増加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"カード選択中にマークされたカードが出現することがある。\n"
+"マークされたカードを4枚選択するたびに、最大利息+1。\n"
+"\n"
+"("
 
 #: items/PassiveDic.gd
 msgid ""

@@ -19,6 +19,7 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 boot_splash/image="res://Graphics/Portraits/ape_ui.gif"
 config/icon="res://start.png"
+config/macos_native_icon="res://iconfin2.icns"
 config/windows_native_icon="res://iconfin2.ico"
 
 [autoload]

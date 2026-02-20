@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=52 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
-[ext_resource type="Theme" uid="uid://cdmhdekqilm4s" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://kmhxhxcmo2pl" path="res://Graphics/UI/skills/trash2frame.gif" id="6_sxwjk"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]
@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cqf5pmhm3iyka" path="res://Graphics/UI/skills/skill_condition_met.gif" id="18_a4c3t"]
 [ext_resource type="Texture2D" uid="uid://vtylpc1jflw0" path="res://Graphics/UI/skills/combo_effect.png" id="19_2uuxf"]
 [ext_resource type="Texture2D" uid="uid://ckamax253xaw7" path="res://Graphics/UI/remakeskillicons/mark_arrow.png" id="19_pgvy1"]
+[ext_resource type="Material" uid="uid://qx3ie2hest5l" path="res://particleSettings/my_skill_0.tres" id="20_vbvpq"]
 [ext_resource type="Texture2D" uid="uid://b3rxhwmf35wej" path="res://Graphics/UI/skills/big_gain.png" id="21_1xiud"]
 [ext_resource type="Texture2D" uid="uid://uegi2aajcoto" path="res://Graphics/UI/remakeperkicons/rapidfire.png" id="21_e2xni"]
 [ext_resource type="AudioStream" uid="uid://des63y12p7b66" path="res://SFX/Trig_Huge (1).wav" id="22_nvspb"]
@@ -783,27 +784,6 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
-
-[sub_resource type="Gradient" id="Gradient_tnjnl"]
-offsets = PackedFloat32Array(0.524444, 1)
-colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_e1keq"]
-gradient = SubResource("Gradient_tnjnl")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qjw4t"]
-particle_flag_disable_z = true
-spread = 180.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 60.0
-angular_velocity_max = 100.0
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-angle_min = -30.0
-angle_max = 30.0
-scale_min = 40.0
-scale_max = 40.0
-color_ramp = SubResource("GradientTexture1D_e1keq")
 
 [sub_resource type="Animation" id="Animation_bckyf"]
 length = 0.001
@@ -1600,7 +1580,7 @@ offset_bottom = 30.0
 position = Vector2(0, -57)
 emitting = false
 amount = 2
-process_material = SubResource("ParticleProcessMaterial_qjw4t")
+process_material = ExtResource("20_vbvpq")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0

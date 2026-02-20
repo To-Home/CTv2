@@ -69,7 +69,7 @@ INSIDER TRADING
 "
 
 	if OS.has_feature("DEMO") == true:
-		title_info.text = "[right]DEMO 0.4
+		title_info.text = "[right]DEMO 0.5
 
  GAME BY NAIIVE
 INSIDER TRADING
@@ -3750,7 +3750,7 @@ func format_text(target: String):
 	target = target.replace(("（"), "[color=darkgray]（")
 	target = target.replace(("）"), "）[/color]")
 	
-	target = target.replace(("PERMANENTLY"), "PERMENENTLY")
+	target = target.replace(("PERMENENTLY"), "PERMANENTLY")
 	
 	return target
 

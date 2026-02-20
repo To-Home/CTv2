@@ -75,14 +75,16 @@ func _ready():
 	victory_day = 30
 		
 	if OS.has_feature("DEMO") == true:
-		
+		ach_unlocked(2)
 		end_alt_data = 1.5
 		victory_day = 15
 		debug = false
 		continue_button.disabled = true
-		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9","6","11","12","13"]
+		ItemDic.type_pool = ["0", "1", "2", "3", "4", "8", "9",]#"6","11","12","13"]
 	
-	
+		cur_version = "DEMO 0.51"
+		
+		
 	if OS.has_feature("debug") == false:
 		debug = false
 	
@@ -168,6 +170,10 @@ func _ready():
 	day_text_4.text = tr("[right]WEEK: ") + str(today_rework_week) + "/" + str(ceil(victory_day/5))
 	day_text_3.text = tr("[right]DAY: ") + str(today_rework_day) + "/" + str(victory_day)
 	token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens))
+	
+	adjust_font_size(day_text_3, 20, 8, 611)
+	adjust_font_size(day_text_4, 20, 8, 631)
+	
 	var temem = portrait_id
 	if temem == 0:
 		temem = 1
@@ -227,6 +233,10 @@ func _ready():
 		price_var_text.text = "[right]$100"
 		price_var_text.text = loc_numbers(price_var_text.text)
 		price_var_text.text = loc_currency(price_var_text.text)
+		
+		if current_price >= pow(10, 305):
+			price_var_text.text = "[right]$" + str(INF)
+			
 		adjust_font_size(price_var_text, 25, 12, 9)
 	if SaveNum.current_char == 2:
 		buy_queued_button.visible = true
@@ -359,7 +369,7 @@ func _ready():
 	
 	
 	
-	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)
 	
 	var parsed_save = JSON.parse_string(save_file.get_as_text())
 	
@@ -423,7 +433,7 @@ func _ready():
 	
 	await get_tree().create_timer(Engine.time_scale).timeout
 	
-	setup_pill_ui()		
+	setup_pill_ui()
 	
 	if is_archived == false:
 		format_new_log(tr("AWAITING OPENING BELL..."))
@@ -518,7 +528,8 @@ var archive_id : int
 
 func _on_tree_exiting():
 	
-	
+	if OS.has_feature("DEMO") == true:
+		ach_unlocked(2)
 	
 	print("??? ON TREE EXITING MAINSCREEN")
 #	color_rect.visible = true
@@ -715,25 +726,26 @@ func _input(event):
 			Steam.storeStats()
 			
 			tokens += 100
+			cursed_shop_chance = 100
 			#chart_title.add_theme_font_size_override("normal_font_size", chart_title.get_theme_font_size())
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
-			balance *= 10000000000000
+			balance *= 100
 		
 		if event.is_action_pressed("ui_right"):
 			
-			victory_day = 5
-			today_rework_day = 5
-			
+			#victory_day = 29
+			today_rework_day = 74
+#
 			#end_day_shop._on_reroll_event_button_pressed(true)
 			
-#			full_deck[str(randi_range(100000,10000000000))] = {
-#				"index": int(2103),
-#				"stack": 100,
-#				"tags": {},
-#				"level": 10
-#
-#			}
+			full_deck[str(randi_range(100000,10000000000))] = {
+				"index": int(2103),
+				"stack": 100000,
+				"tags": {},
+				"level": 10
+
+			}
 			
 			#balance /= 2
 			#max_pill -= 2
@@ -1144,6 +1156,11 @@ var current_price = 0 :
 		
 		price_var_text.text = loc_numbers(price_var_text.text)
 		price_var_text.text = loc_currency(price_var_text.text)
+		
+		if current_price >= pow(10, 305):
+			price_var_text.text = "[right]$" + str(INF)
+			
+			
 		adjust_font_size(price_var_text, 25, 12, 9)
 		
 		
@@ -1177,8 +1194,8 @@ YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
 		else:
 			price_warning.visible = false
 			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
-	
-	
+		
+		
 		if current_price < 10:
 			ach_unlocked(2)
 			set_achievement("ACH_ULC_HAND")
@@ -1235,7 +1252,7 @@ func update_price_data():
 	
 
 	if current_price < 0.001:
-		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.0000001)
+		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.000000001)
 	elif current_price < 1:
 		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.0001)
 	else:
@@ -1292,7 +1309,7 @@ func count_balance(target_numb : float):
 		
 		balance = value
 		
-		if balance == NAN:
+		if balance == NAN or balance >= pow(10, 301):
 			balance = INF
 			
 		
@@ -2564,6 +2581,9 @@ var today_rework_day = 1:
 		day_text_4.text = tr("[right]WEEK: ") + str(today_rework_week) + "/" + str(ceil(victory_day/5))
 		day_text_3.text = tr("[right]DAY: ") + str(today_rework_day) + "/" + str(victory_day)
 		
+		adjust_font_size(day_text_3, 20, 8, 611)
+		adjust_font_size(day_text_4, 20, 8, 631)
+		
 		if (today_rework_day-1)%5 == 0:
 			today_rework_week += 1
 #			if today_rework_week <= 4 and portrait_id != 7:
@@ -2592,7 +2612,9 @@ var victory_day = 40:
 		victory_day = value
 		day_text_3.text = tr("[right]DAY: ") + str(today_rework_day) + "/" + str(victory_day)
 		age_text.text = tr("DAY ") + str(today_rework_day) + "/" + str(victory_day)
-
+		
+		adjust_font_size(day_text_3, 20, 8, 611)
+		
 var today_rework_week = 1:
 	set(value):
 		today_rework_week = value
@@ -2604,6 +2626,7 @@ var today_rework_week = 1:
 		month_text.text = tr("WEEK ") + str(today_rework_week)
 		day_text_4.text = tr("[right]WEEK: ") + str(today_rework_week) + "/" + str(ceil(victory_day/5))
 		
+		adjust_font_size(day_text_4, 20, 8, 631)
 		
 var today_weekday = tr("MONDAY")
 var today_hour = 9:
@@ -4300,7 +4323,7 @@ func victory(vic_cond : String):
 		x.is_disabled = true
 		x.interact_button.visible = false
 		
-	if OS.has_feature("DEMO"):	
+	if OS.has_feature("DEMO"):
 		set_achievement("ACH_DEMOEND")
 		#Steam.uploadLeaderboardScore(fin_score)
 		
@@ -4754,7 +4777,9 @@ var on_replay = false
 
 func _on_replay_button_pressed():
 	
-	
+	if OS.has_feature("DEMO") == true:
+		ach_unlocked(2)
+		
 	ap.stop()
 	ap.play("RESET")
 	on_replay = true
@@ -4802,6 +4827,9 @@ func _on_replay_button_pressed():
 	#get_tree().change_scene_to_file("res://scene_reloader.tscn")
 
 func _on_mainmenu_button_pressed():
+	if OS.has_feature("DEMO") == true:
+		ach_unlocked(2)
+		
 	Input.set_custom_mouse_cursor(temp_cursor)
 	can_save = false
 	AudioServer.playback_speed_scale = 1
@@ -4833,17 +4861,20 @@ func _on_continue_button_pressed():
 	#today_rework_day += 1
 	#alt_data += 0.1
 	balance = 1000
-			
+	
+	if daily_report.debt_days.has(str(today_rework_day)) == true :
+		week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
+	else:
+		week_due_debt *= (today_rework_day/2)
+		
+		
 	today_rework_day += 1
 	alt_data += 0.1
 			
 	button_controls.visible = false
 	next_button_control.visible = true
 	
-	if daily_report.debt_days.has(str(today_rework_day)) == true :
-		week_due_debt = daily_report.debt_days[str(today_rework_day)]
-	else:
-		week_due_debt *= (today_rework_day/2)
+	
 	
 	#get_tree().reload_current_scene()
 
@@ -8365,7 +8396,7 @@ func global_save_onsave():
 
 var last_trigger = 0
 
-var buffer_time: float = 0.01
+var buffer_time: float = 0.015
 
 func _process(delta):
 #	if trade_bgm.playing == true:
@@ -9748,7 +9779,9 @@ func day_ended():
 			price_var_text.text += " [color=green](+" + str(diff) + "%)"
 		elif diff < 0:
 			price_var_text.text += " [color=red](" + str(diff) + "%)"
-
+		
+		if current_price >= pow(10, 305):
+			price_var_text.text = "[right]$" + str(INF)
 		
 		adjust_font_size(price_var_text, 25, 12, 9)
 		
@@ -10458,11 +10491,11 @@ func remove_skill(target: MySkillButton, draw_new = true):
 		target.update_cooldown()
 	
 	if draw_new == true and target.remove_queued == false:
-			if ItemDic.has_method("on_discard_" + str(target.myindex)) == true:
-				if target.temp_stack != 1:
-					target.temp_stack = 1
-					var c = Callable(ItemDic, "on_discard_" + str(target.myindex))
-					c.call(self, target)
+		if ItemDic.has_method("on_discard_" + str(target.myindex)) == true:
+			if target.temp_stack != 1:
+				target.temp_stack = 1
+				var c = Callable(ItemDic, "on_discard_" + str(target.myindex))
+				c.call(self, target)
 	
 	
 		
@@ -12177,6 +12210,9 @@ var opening_price : float:
 		price_var_text.text = loc_numbers(price_var_text.text)
 		price_var_text.text = loc_currency(price_var_text.text)
 		
+		if current_price >= pow(10, 305):
+			price_var_text.text = "[right]$" + str(INF)
+			
 		adjust_font_size(price_var_text, 25, 12, 9)
 		
 var week_start_price : float = 100
@@ -12730,7 +12766,7 @@ func play_next_skill(not_skill = false):
 
 							if sum >= min_cards_for_combo:
 							#if n-2 >= min_cards_for_combo:
-								combo_cards += [current_queue_skill] 
+								combo_cards += [current_queue_skill]
 								current_queue_skill.has_repeated = true
 								combo_triggered.emit()
 								#combo_sfx.play()
@@ -13566,7 +13602,7 @@ func immediate_buy_trigger(temp_shorting_now = false):
 		
 		if tutorial_enabled == true and tuto_current_step == 12:
 			tuto_current_step += 1
-			tuto_next.visible = true 
+			tuto_next.visible = true
 			
 		else:
 			immediate_buy_end.emit()
@@ -14322,7 +14358,7 @@ func _on_merge_mode_button_pressed():
 		move_mode_text.text = tr("[center][color=green]SELECTED: UPGRADE[/color]
 [font_size=16](RIGHT CLICK TO CANCEL)")
 		move_mode_anim.play("mode_change")
-		
+			
 	else:
 		hand_mode_merge = true
 		mode_move_target_1 = null
@@ -16270,6 +16306,9 @@ func setup_text_ui():
 	adjust_font_size(load_text, 64, 8, 433)
 	
 	adjust_font_size(price_var_text, 25, 12, 9)
+	
+	adjust_font_size(day_text_3, 20, 8, 611)
+	adjust_font_size(day_text_4, 20, 8, 631)
 	
 	adjust_font_size_button(move_mode_button, 16, 140, 141, false)
 	adjust_font_size_button(remove_mode_button, 16, 140, 141, false)

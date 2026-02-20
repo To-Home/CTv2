@@ -2366,7 +2366,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE CARD ON THE LEFT.\n"
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
 msgstr ""
@@ -3295,7 +3295,7 @@ msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 ""
 msgstr ""
@@ -5199,6 +5199,13 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "MARKED CARDS MAY APPEAR IN CARD SELECTION."
+"\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n("
 msgstr ""
 
 #: items/PassiveDic.gd

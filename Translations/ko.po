@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-11 17:21-0500\n"
+"PO-Revision-Date: 2026-02-19 19:01-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ko\n"
@@ -2394,7 +2394,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMENANTLY TRANSFORM INTO THE "
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
 "CARD ON THE LEFT.\n"
 "\n"
 "THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
@@ -3581,7 +3581,7 @@ msgstr "[left]저장 파일 삭제 확인"
 
 #: start_screen.tscn
 msgid ""
-"[center] THIS WILL PERMENANTLY DELETE ALL SAVED DATA\n"
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
 "IN THE FOLLOWING SLOT\n"
 msgstr ""
 "[center] 다음 파일의 모든 저장 데이터가\n"
@@ -5632,6 +5632,18 @@ msgstr "일주일이 끝날 때마다 최대 알약 슬롯 +1개 획득."
 #: items/PassiveDic.gd
 msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
 msgstr "알약 판매 시 토큰 2개 대신 +3개 획득."
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"카드 선택 중에 표식된 카드가 나타날 수 있습니다.\n"
+"표식된 카드를 4장 선택할 때마다 최대 이자 +1.\n"
+"\n"
+"("
 
 #: items/PassiveDic.gd
 msgid ""
