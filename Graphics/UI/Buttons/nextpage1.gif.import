@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://d3iluihwudemd"
+path="res://.godot/imported/nextpage1.gif-abd8c0545c71be0d87cc0718b919b065.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/Buttons/nextpage1.gif"
+dest_files=["res://.godot/imported/nextpage1.gif-abd8c0545c71be0d87cc0718b919b065.tres"]
+
+[params]
+

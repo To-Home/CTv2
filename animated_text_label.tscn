@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cs4jrd4avipx7"]
 
-[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="1_vb2v8"]
+[ext_resource type="Theme" uid="uid://b42tlyyivhlrm" path="res://UIScripts/BasicUiTheme.tres" id="1_vb2v8"]
 [ext_resource type="Script" path="res://AnimatedTextLabel.gd" id="2_1bjix"]
 
 [sub_resource type="Animation" id="Animation_f1cji"]

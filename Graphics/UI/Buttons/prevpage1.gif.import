@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://jxfqns4w7odu"
+path="res://.godot/imported/prevpage1.gif-3ab96e991ea2aacdca1605d46be78622.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/Buttons/prevpage1.gif"
+dest_files=["res://.godot/imported/prevpage1.gif-3ab96e991ea2aacdca1605d46be78622.tres"]
+
+[params]
+

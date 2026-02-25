@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wisbiycvrhmi"
-path="res://.godot/imported/computer.png-3a38f19616058eb6b051fc27c5dbc17f.ctex"
+uid="uid://cyyas2fiv2xa2"
+path="res://.godot/imported/to_the_moon.png-122e2ed1bff48443e2630096c730be1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://promo/computer.png"
-dest_files=["res://.godot/imported/computer.png-3a38f19616058eb6b051fc27c5dbc17f.ctex"]
+source_file="res://promo/to_the_moon.png"
+dest_files=["res://.godot/imported/to_the_moon.png-122e2ed1bff48443e2630096c730be1c.ctex"]
 
 [params]
 

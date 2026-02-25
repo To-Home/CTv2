@@ -288,11 +288,12 @@ func inflation_display():
 func aftermath():
 	#mainscreen.shop_loaded = true
 	
-	
 			
 	mainscreen.tokens += totalt + mainscreen.base_token_reward
-	
-	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0:
+	if is_nan(mainscreen.balance) == true:
+		mainscreen.balance = INF
+		
+	if mainscreen.today_rework_day%5 != 0 and mainscreen.balance > 0 and mainscreen.balance != INF and mainscreen.balance != NAN:
 		mainscreen.today_rework_day += 1
 		mainscreen.alt_data += 0.1
 		
@@ -354,7 +355,7 @@ func aftermath():
 				mainscreen.game_over(tr("RETIRED ON DAY: ") + str(mainscreen.today_rework_day))
 				
 		#PASS
-		elif mainscreen.today_rework_day != mainscreen.victory_day and mainscreen.balance != INF: 
+		elif mainscreen.today_rework_day != mainscreen.victory_day and mainscreen.balance != INF and mainscreen.balance != NAN: 
 			
 			await get_tree().create_timer(0.1).timeout
 			
@@ -363,7 +364,16 @@ func aftermath():
 			await get_tree().create_timer(0.3).timeout
 			
 			pass_sfx.play()
-			mainscreen.newday_animation.play("ScreenShake_Green")
+			
+			#mainscreen.newday_animation.play("ScreenShake_Green")
+			
+			if mainscreen.enable_flash == true:
+				mainscreen.newday_animation.play("ScreenShake_Green")
+			else:
+				mainscreen.newday_animation.play("ScreenShake_Green_lessflash")
+				
+				
+			
 			mainscreen.balance = 1000
 			
 			mainscreen.today_rework_day += 1
@@ -383,7 +393,7 @@ func aftermath():
 			
 			
 		#VICTORY
-		elif mainscreen.today_rework_day == mainscreen.victory_day and mainscreen.balance != INF:
+		elif mainscreen.today_rework_day == mainscreen.victory_day and mainscreen.balance != INF and mainscreen.balance != NAN:
 			await get_tree().create_timer(0.1).timeout
 			week_done_message.text = tr("PROMOTION APPROVED.")
 			adjust_font_size(week_done_message, 32, 8, 250)
@@ -401,7 +411,9 @@ func aftermath():
 					x.visible = true
 					
 			
-		elif mainscreen.balance == INF:
+		elif mainscreen.balance == INF or mainscreen.balance == NAN:
+			if mainscreen.balance == NAN:
+				mainscreen.balance = INF
 			mainscreen.can_save = false
 			await get_tree().create_timer(0.1).timeout
 			week_done_message.text = tr("PROCESSING...")
@@ -422,15 +434,25 @@ func aftermath():
 	
 	
 	if (mainscreen.today_rework_day - 1)%5 == 0:
-		if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
-			if mainscreen.today_rework_week <= 2:
-				mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+		if mainscreen.difficulty != -1:
+			if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
+				if mainscreen.today_rework_week <= 2:
+					mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+				else:
+					print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
+					mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
 			else:
-				print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
-				mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+				mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
+				
 		else:
-			mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
-	
+			if debt_days_easy.has(str(mainscreen.today_rework_day-1)) == true :
+				if mainscreen.today_rework_week <= 2:
+					mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+				else:
+					print("base target is ", debt_days_easy[str(mainscreen.today_rework_day-1)])
+					mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+			else:
+				mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 		
 	
 
@@ -483,6 +505,27 @@ func progressbar_tween():
 #	"101" : 999999999,
 #	"106" : 9999999999,
 #}
+
+var debt_days_easy : Dictionary = {
+	"0" : 1300,
+	"5" : 1800,
+	"10" : 2500,
+	"15" : 4200,
+	"20" : 10000,
+	"25" : 20000,
+	"30" : 100_000,
+	"35" : 500_000,
+	"40" : 5_000_000,
+	"46" : float(100_000_000),
+	"50" : float(100_000_000_000.00),
+	"55" : float(1_000_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"70" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"75" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"80" : INF,
+}
+
 var debt_days : Dictionary = {
 	"0" : 1400,
 	"5" : 2100,

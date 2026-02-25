@@ -1,9 +1,9 @@
-[gd_scene load_steps=243 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=246 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://b42tlyyivhlrm" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -93,9 +93,12 @@
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="41_l4584"]
 [ext_resource type="Texture2D" uid="uid://dx5ajvgwtmk33" path="res://Graphics/Portraits/char_del_button3.png" id="45_sat8k"]
 [ext_resource type="Texture2D" uid="uid://dx1ftrdkgahix" path="res://Graphics/UI/Buttons/checkmark.gif" id="50_5x1ur"]
+[ext_resource type="Texture2D" uid="uid://d3iluihwudemd" path="res://Graphics/UI/Buttons/nextpage1.gif" id="53_nxpqg"]
+[ext_resource type="Texture2D" uid="uid://jxfqns4w7odu" path="res://Graphics/UI/Buttons/prevpage1.gif" id="54_3kqi3"]
 [ext_resource type="Texture2D" uid="uid://dnjlthlpg1sr0" path="res://Graphics/UI/remakeperkicons/rapidfire+.png" id="71_7kyt8"]
 [ext_resource type="Script" path="res://CollectionPillDisplay0.gd" id="72_jv2qi"]
 [ext_resource type="Texture2D" uid="uid://dwq5pcc4kpgyj" path="res://Graphics/UI/consumable/pill1.png" id="73_pihmx"]
+[ext_resource type="FontFile" uid="uid://c3ydk7hrndnp" path="res://fonts/fusion-pixel-12px-monospaced-ko.ttf" id="88_nqh1j"]
 [ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="93_7vlf7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x5ifu"]
@@ -128,7 +131,7 @@ texture = ExtResource("8_ryp1j")
 texture = ExtResource("9_1tll2")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pwdlg"]
-texture = ExtResource("7_5ekwx")
+texture = ExtResource("53_nxpqg")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mwvsp"]
 texture = ExtResource("8_ryp1j")
@@ -140,7 +143,7 @@ texture = ExtResource("9_1tll2")
 texture = ExtResource("9_1tll2")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3mjs3"]
-texture = ExtResource("10_0nd2q")
+texture = ExtResource("54_3kqi3")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nhp3e"]
 texture = ExtResource("11_au034")
@@ -565,10 +568,10 @@ tracks/2/path = NodePath("ColorRect:material:shader_parameter/colour_2")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.219608, 0.12549, 0.172549, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -4253,9 +4256,9 @@ script = ExtResource("23_di2t0")
 [node name="GridContainer" type="GridContainer" parent="TranslateMenu"]
 layout_mode = 0
 offset_left = 288.0
-offset_top = 266.0
+offset_top = 256.0
 offset_right = 1018.0
-offset_bottom = 390.0
+offset_bottom = 444.0
 theme_override_constants/h_separation = 20
 columns = 5
 
@@ -4292,15 +4295,6 @@ auto_translate = false
 focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "日本語"
-
-[node name="RusButton" type="Button" parent="TranslateMenu/GridContainer"]
-visible = false
-custom_minimum_size = Vector2(130, 60)
-layout_mode = 2
-auto_translate = false
-focus_mode = 0
-theme = ExtResource("2_qlwv4")
-text = "РУССКИЙ"
 
 [node name="DeButton" type="Button" parent="TranslateMenu/GridContainer"]
 custom_minimum_size = Vector2(130, 60)
@@ -4351,6 +4345,16 @@ focus_mode = 0
 theme = ExtResource("2_qlwv4")
 text = "POLSKI"
 
+[node name="RusButton" type="Button" parent="TranslateMenu/GridContainer"]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+auto_translate = false
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_fonts/font = ExtResource("88_nqh1j")
+text = "РУССКИЙ
+(бета)"
+
 [node name="CustomizeBars" type="Control" parent="TranslateMenu"]
 anchors_preset = 0
 offset_top = 121.0
@@ -4397,10 +4401,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 252820.0
-offset_top = 126479.0
-offset_right = 126678.0
-offset_bottom = 126771.0
+offset_left = 257460.0
+offset_top = 128799.0
+offset_right = 128998.0
+offset_bottom = 129091.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4437,10 +4441,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 252820.0
-offset_top = 126477.0
-offset_right = 126678.0
-offset_bottom = 126769.0
+offset_left = 257460.0
+offset_top = 128797.0
+offset_right = 128998.0
+offset_bottom = 129089.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -6384,14 +6388,14 @@ columns = 10
 [connection signal="pressed" from="TranslateMenu/GridContainer/KoreanButton" to="." method="_on_korean_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ChnSimpButton" to="." method="_on_chn_simp_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/JapaneseButton" to="." method="_on_japanese_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/RusButton" to="." method="_on_rus_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/SpaButton" to="." method="_on_spa_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/FraButton" to="." method="_on_fra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ItaButton" to="." method="_on_ita_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/PorButton" to="." method="_on_por_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/PolButton" to="." method="_on_pol_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/RusButton" to="." method="_on_rus_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton" to="." method="_on_positive_bar_color_button_pressed"]
 [connection signal="color_changed" from="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton/PosiBarColorSelect" to="." method="_on_posi_bar_color_select_color_changed"]
 [connection signal="pressed" from="TranslateMenu/CustomizeBars/HBoxContainer/ResetBarColor" to="." method="_on_reset_bar_color_pressed"]

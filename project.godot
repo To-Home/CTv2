@@ -15,6 +15,7 @@ run/main_scene="res://top_manager.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="NaiiveGames/Insider Trading"
 config/features=PackedStringArray("4.1", "Forward Plus")
+run/max_fps=120
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 boot_splash/image="res://Graphics/Portraits/ape_ui.gif"

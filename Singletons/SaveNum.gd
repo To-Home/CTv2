@@ -67,9 +67,16 @@ var difficulty = 0
 
 var all_difficulties = {
 	
+	"-1" : {
+		"name": tr("TRAINEE"),
+		"perks": [],
+		"cleared_chars": [],
+		"lock_status": false
+	},
+	
 	"0" : {
 		"name": tr("INTERN"),
-		"perks": [],
+		"perks": [30006],
 		"cleared_chars": [],
 		"lock_status": false
 	},

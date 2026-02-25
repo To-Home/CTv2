@@ -1,4 +1,4 @@
-[gd_scene load_steps=573 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=580 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -1289,6 +1289,30 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.27451, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s11ym"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0wf34"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3q2d"]
+texture = SubResource("CompressedTexture2D_0wf34")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.87451, 0.345098, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2aq28"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4nby"]
+texture = SubResource("CompressedTexture2D_2aq28")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.479893, 1, 0.570428, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ycit"]
 texture = ExtResource("141_6odpe")
@@ -4098,6 +4122,148 @@ tracks/9/keys = {
 "values": [0.0, 0.139626, 0.0523599, 0.0523599, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_st7nv"]
+resource_name = "game_over_noflash"
+length = 8.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProfileScreen/BG2:material:shader_parameter/colour_2")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameOverScreen/GameOverFrame:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(6.5, 6.6, 6.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverScreen/GameOverCover:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.7, 2.4, 5, 6.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0.219608, 0, 0, 0.65098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GameOverScreen/GameOverFrame:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.2, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GameOverScreen:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2.4, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"game_over_text_tween"
+}, {
+"args": [],
+"method": &"show_infoshare"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MainCamera:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, 0), Vector2(25, 0), Vector2(-10, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GameOverScreen/GameOverText:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.5, 5, 5.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GameOverScreen/GameOverText:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EndVisibility:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = false
+tracks/10/path = NodePath("EndMessage:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 6.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
 [sub_resource type="Animation" id="Animation_rpt25"]
 resource_name = "gameover_rework"
 length = 3.0
@@ -4312,22 +4478,10 @@ tracks/1/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.152941, 0.0823529, 0.117647, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TradeScreen/Filter:material:shader_parameter/aberration")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [4.75e-08, 0.125, 4.75e-08]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_w3twa"]
@@ -4568,42 +4722,30 @@ tracks/1/path = NodePath("TradeScreen/BG:material:shader_parameter/colour_2")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.2, 0.113725, 0.156863, 1), Color(0.0196078, 0.117647, 0, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.0196078, 0.117647, 0, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("TradeScreen/Filter:material:shader_parameter/aberration")
+tracks/2/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [4.75e-08, 0.125, 4.75e-08]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TradeScreen/ColorRect/LoadText:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("TradeScreen/ColorRect:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TradeScreen/ColorRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -5039,6 +5181,135 @@ tracks/9/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_2potw"]
+resource_name = "victory_noflash"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VictoryScreen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VictoryScreen/VictoryCoverer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 4.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0.239216, 0.0705882, 0.811765)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VictoryScreen/VictoryFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4.8, 4.9, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(499, 833), Vector2(499, -50), Vector2(499, 5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VictoryScreen/Arrow:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VictoryScreen/VicBody:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_characters")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("VictoryScreen/VicBody/TutoMessage/VicFrame/TutoDesc/VicDescFrame/VicText:visible_ratio")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(6.6, 7.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("EndVisibility:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = false
+tracks/8/path = NodePath("EndMessage:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(5.3, 6.3),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show_infoshare"
+}, {
+"args": [],
+"method": &"check_show_vic_text"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vv4tf"]
 _data = {
 "NewBar": SubResource("Animation_8csj3"),
@@ -5050,6 +5321,7 @@ _data = {
 "ScreenShake_Green_2": SubResource("Animation_vs2ii"),
 "game_over": SubResource("Animation_sxxyq"),
 "game_over_backup": SubResource("Animation_6ibwp"),
+"game_over_noflash": SubResource("Animation_st7nv"),
 "gameover_rework": SubResource("Animation_rpt25"),
 "intro_skip": SubResource("Animation_l7xvk"),
 "shop_trigger_off": SubResource("Animation_iu1gw"),
@@ -5060,7 +5332,8 @@ _data = {
 "shop_trigger_on_noflash": SubResource("Animation_26y7t"),
 "skill_sel": SubResource("Animation_hdi2u"),
 "skill_show": SubResource("Animation_fabis"),
-"victory": SubResource("Animation_1cbv1")
+"victory": SubResource("Animation_1cbv1"),
+"victory_noflash": SubResource("Animation_2potw")
 }
 
 [sub_resource type="Animation" id="Animation_pp5x6"]
@@ -5165,10 +5438,10 @@ tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.0627451, 0.223529, 0.00784314, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v12sf"]
@@ -5321,10 +5594,10 @@ tracks/0/path = NodePath("../TradeScreen/BG:material:shader_parameter/colour_2")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.207843, 0.117647, 0.168627, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -5417,10 +5690,10 @@ tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.10142, 0.181201, 0.0245918, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_wp21c"]
@@ -5445,10 +5718,10 @@ tracks/1/path = NodePath("../ProfileScreen/BG2:material:shader_parameter/colour_
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.223529, 0.0431373, 0.0705882, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
+"values": [Color(0.133333, 0.0705882, 0.101961, 1), Color(0.133333, 0.0705882, 0.101961, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_87aie"]
@@ -12561,6 +12834,7 @@ offset_bottom = 653.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_colors/font_color = Color(0.816584, 1, 0.834583, 0.823529)
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_0s062")
 theme_override_styles/hover = SubResource("StyleBoxTexture_h3o21")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_25iwi")
@@ -12694,7 +12968,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_bcq7q")
 theme_override_styles/hover = SubResource("StyleBoxTexture_aqpnm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_uw7d8")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_p6p5h")
-disabled = true
 text = "UPGRADE"
 
 [node name="MergeModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/merge_mode_button"]
@@ -12719,7 +12992,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_iw8w1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ka5ls")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_exasq")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_fuawg")
-disabled = true
 text = "MOVE"
 
 [node name="MoveModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/move_mode_button"]
@@ -12744,7 +13016,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_arbvb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_g16uk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jxpvm")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_icmil")
-disabled = true
 text = "DISCARD"
 
 [node name="DiscardModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/remove_mode_button"]
@@ -12888,6 +13159,27 @@ offset_right = 1223.0
 offset_bottom = 662.0
 mouse_filter = 2
 
+[node name="BuyQueuedProgressButton" type="ProgressBar" parent="TradeScreen/MySkills/ButtonControls"]
+layout_mode = 0
+offset_left = -203.0
+offset_top = 37.0
+offset_right = -97.0
+offset_bottom = 119.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_s11ym")
+theme_override_styles/fill = SubResource("StyleBoxTexture_j3q2d")
+fill_mode = 3
+show_percentage = false
+
+[node name="HighlightTradeButton" type="Panel" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+layout_mode = 0
+offset_left = -203.0
+offset_top = 37.0
+offset_right = -97.0
+offset_bottom = 119.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k4nby")
+
 [node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
 modulate = Color(0.47451, 0.47451, 0.47451, 1)
 layout_mode = 0
@@ -12945,9 +13237,14 @@ text = "[center]+0 TOKEN"
 
 [node name="BuyButtonTooltipHolder" type="Control" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 49.0
+offset_top = -4.0
+offset_right = 89.0
+offset_bottom = 36.0
 mouse_filter = 2
+
+[node name="Timer" type="Timer" parent="TradeScreen/MySkills/ButtonControls/BuyQueuedButton"]
+wait_time = 0.5
 
 [node name="Control" type="Control" parent="TradeScreen/MySkills/ButtonControls"]
 visible = false

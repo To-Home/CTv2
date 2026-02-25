@@ -148,6 +148,16 @@ var tags : Dictionary:
 	set(value):
 		tags = value
 		
+		if myindex != null and mainscreen != null and mydictkey != null:
+			mainscreen.full_deck.erase(str(mydictkey))
+			
+			mainscreen.full_deck[str(mydictkey)] = {
+				"index": myindex,
+				"stack": stack,
+				"tags": tags,
+				"level": level
+			}
+			
 
 #		for x in tag_icons.get_children():
 #			tag_icons.remove_child(x)
@@ -193,7 +203,7 @@ var level : int:
 			mainscreen.full_deck[str(mydictkey)] = {
 				"index": myindex,
 				"stack": stack,
-				"tags": {},
+				"tags": tags,
 				"level": level
 			}
 
@@ -231,7 +241,7 @@ var stack : float = 0:
 			mainscreen.full_deck[str(mydictkey)] = {
 				"index": myindex,
 				"stack": stack,
-				"tags": {},
+				"tags": tags,
 				"level": level
 			}
 
@@ -906,7 +916,7 @@ func _on_pressed():
 					mainscreen.full_deck[str(mydictkey)] = {
 						"index": myindex,
 						"stack": stack,
-						"tags": {},
+						"tags": tags,
 						"level": level
 					}
 					

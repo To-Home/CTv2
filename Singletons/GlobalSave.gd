@@ -49,6 +49,7 @@ func update_win_rate():
 @export var card501_locked = false
 
 #META LOCKS
+@export var meta999_locked = false
 @export var meta1001_locked = false
 @export var meta1002_locked = false
 @export var meta1003_locked = false
@@ -122,6 +123,14 @@ func update_win_rate():
 		"unlock_message": tr("[center]NEW CHARACTER 'COMPUTER' HAS BEEN UNLOCKED!")
 	},
 	
+	999 : {
+		"type" : "META",
+		"name" : tr("DIFFICULTY: TRAINEE"),
+		"is_queued" : 0,
+		"id" : 999,
+		"unlock_message": tr("[center]NEW DIFFICULTY UNLOCKED.")
+	},
+	
 	1001 : {
 		"type" : "META",
 		"name" : tr("DIFFICULTY: JUNIOR"),
@@ -168,6 +177,11 @@ func update_win_rate():
 
 
 var difficulty_status = {
+	
+	"-1" : {
+		"lock_status": false,
+		"cleared_chars": []
+	},
 	
 	"0" : {
 		"lock_status": false,

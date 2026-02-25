@@ -8799,9 +8799,9 @@ func setup_desc_1104(mainscreen: main = null, mybutton = null) -> String:
 		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+10", loc_numbers(str(vol*100)))
+			desc = desc.replace("+10%", loc_numbers(str(vol*100)) + "%")
 		else:
-			desc = desc.replace("10", loc_numbers(str(vol*100)))
+			desc = desc.replace("10%", loc_numbers(str(vol*100)) + "%")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -9676,14 +9676,14 @@ func on_visible_trigger_1114(mainscreen: main = null, mybutton:MySkillButton = s
 					mainscreen.full_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
-						"tags": {},
+						"tags": target1.tags,
 						"level": mybutton.level
 					}	
 					
 					mainscreen.current_trash_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
-						"tags": {},
+						"tags": target1.tags,
 						"level": mybutton.level
 					}	
 					
@@ -9703,14 +9703,14 @@ func on_visible_trigger_1114(mainscreen: main = null, mybutton:MySkillButton = s
 					mainscreen.full_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
-						"tags": {},
+						"tags": target1.tags,
 						"level": mybutton.level
 					}	
 					
 					mainscreen.current_trash_deck[str(newkey)] = {
 						"index": target1.myindex,
 						"stack": target1.stack,
-						"tags": {},
+						"tags": target1.tags,
 						"level": mybutton.level
 					}	
 			
@@ -10154,9 +10154,9 @@ func setup_desc_1118(mainscreen: main = null, mybutton = null) -> String:
 		var vol = (0.01 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		if vol < 0:
-			desc = desc.replace("+1", loc_numbers(str(vol*100)))
+			desc = desc.replace("+1%", loc_numbers(str(vol*100)) + "%")
 		else:
-			desc = desc.replace("1", loc_numbers(str(vol*100)))
+			desc = desc.replace("1%", loc_numbers(str(vol*100)) + "%")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -10989,7 +10989,7 @@ func on_visible_trigger_1130(mainscreen: main = null, mybutton:MySkillButton = s
 		mainscreen.full_deck[str(target.mydictkey)] = {
 			"index": target.myindex,
 			"stack": target.stack,
-			"tags": {},
+			"tags": target.tags,
 			"level": target.level
 		}
 		
@@ -11083,6 +11083,10 @@ func on_visible_trigger_1153(mainscreen: main = null, mybutton:MySkillButton = s
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		for x in 1:
 			var target = PillsDic.norm_item_pool.pick_random()
+			
+			if randi_range(1, 200) == 1:
+				target = PillsDic.uncommon_pill_pool.pick_random()
+			
 			if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 				mainscreen.add_new_pill(int(target))
 		
@@ -11621,10 +11625,20 @@ func on_visible_trigger_2106(mainscreen: main = null, mybutton:MySkillButton = s
 			amount = mainscreen.share_stack
 			
 			if mainscreen.gain_percent >= 0:
-				mainscreen.newday_animation.play("ScreenShake_Green")
+				#mainscreen.newday_animation.play("ScreenShake_Green")
+				if mainscreen.enable_flash == true:
+					mainscreen.newday_animation.play("ScreenShake_Green")
+				else:
+					mainscreen.newday_animation.play("ScreenShake_Green_lessflash")
+					
 				mainscreen.sell_positive.play()
-			else:
-				mainscreen.newday_animation.play("ScreenShake")
+			else:				
+				if mainscreen.enable_flash == true:
+					mainscreen.newday_animation.play("ScreenShake")
+				else:
+					mainscreen.newday_animation.play("ScreenShake_lessflash")
+					
+					
 				mainscreen.sell_negative.play()
 			
 				
@@ -11636,10 +11650,18 @@ func on_visible_trigger_2106(mainscreen: main = null, mybutton:MySkillButton = s
 			amount = mainscreen.share_stack
 			
 			if mainscreen.gain_percent >= 0:
-				mainscreen.newday_animation.play("ScreenShake_Green")
+				if mainscreen.enable_flash == true:
+					mainscreen.newday_animation.play("ScreenShake_Green")
+				else:
+					mainscreen.newday_animation.play("ScreenShake_Green_lessflash")
+					
 				mainscreen.sell_positive.play()
 			else:
-				mainscreen.newday_animation.play("ScreenShake")
+				if mainscreen.enable_flash == true:
+					mainscreen.newday_animation.play("ScreenShake")
+				else:
+					mainscreen.newday_animation.play("ScreenShake_lessflash")
+					
 				mainscreen.sell_negative.play()
 			
 				
@@ -12847,7 +12869,7 @@ func on_delete_2124(mainscreen: main = null, mybutton:MySkillButton = skill_dumm
 			mainscreen.full_deck[str(randomnewkey)] = {
 				"index": mybutton.myindex,
 				"stack": mybutton.stack,
-				"tags": {},
+				"tags": mybutton.tags,
 				"level": mybutton.level
 			}
 			mybutton.mydictkey = str(randomnewkey)
@@ -13098,10 +13120,13 @@ func on_visible_trigger_2126(mainscreen: main = null, mybutton:MySkillButton = s
 			if remaining_spot == true:
 				var vv = PillsDic.norm_item_pool.pick_random()
 				
-				if vv == "7" or vv == "3":
-					if randi_range(1,3) == 1:
-						vv = PillsDic.norm_item_pool.pick_random()
-					
+				if randi_range(1, 200) == 1:
+					vv = PillsDic.uncommon_pill_pool.pick_random()
+			
+#				if vv == "7" or vv == "3":
+#					if randi_range(1,3) == 1:
+#						vv = PillsDic.norm_item_pool.pick_random()
+#
 					
 				mainscreen.add_new_pill(int(vv))
 				target.animation_player.play("Shake")
@@ -13259,7 +13284,7 @@ func on_visible_trigger_2128(mainscreen: main = null, mybutton:MySkillButton = s
 			mainscreen.full_deck[str(randomnewkey)] = {
 				"index": target_skill.myindex,
 				"stack": target_skill.stack,
-				"tags": {},
+				"tags": target_skill.tags,
 				"level": target_skill.level,
 			}
 			
@@ -13734,6 +13759,9 @@ func on_visible_trigger_1134(mainscreen: main = null, mybutton:MySkillButton = s
 		
 		var target = PillsDic.norm_item_pool.pick_random()
 		
+		if randi_range(1, 200) == 1:
+			target = PillsDic.uncommon_pill_pool.pick_random()
+			
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 			mainscreen.add_new_pill(int(target))
 			mainscreen.tokens -= 3
@@ -13816,6 +13844,10 @@ func on_visible_trigger_1135(mainscreen: main = null, mybutton:MySkillButton = s
 	if mybutton.stack >= 2:
 		mybutton.stack -= 2
 		var target = PillsDic.norm_item_pool.pick_random()
+		
+		if randi_range(1, 200) == 1:
+			target = PillsDic.uncommon_pill_pool.pick_random()
+			
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 			mainscreen.add_new_pill(int(target))
 			
@@ -14811,12 +14843,13 @@ func on_visible_trigger_1151(mainscreen: main = null, mybutton:MySkillButton = s
 func setup_on_draw_1152(mainscreen: main = null, mybutton = null):
 	
 	print("!!52 draw check-------")
-	if mybutton.tags.has("last_trigger_day") == false:
-		mybutton.stack = 0
-		print("!!52 draw check false")
-	elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
-		mybutton.stack = 0
-		print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+	if mainscreen.end_day_shop == null:
+		if mybutton.tags.has("last_trigger_day") == false:
+			mybutton.stack = 0
+			print("!!52 draw check false")
+		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+			mybutton.stack = 0
+			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
 	
 func active_item_1152(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
@@ -15004,7 +15037,7 @@ func on_visible_trigger_1156(mainscreen: main = null, mybutton:MySkillButton = s
 				mainscreen.full_deck[str(nextskill.mydictkey)] = {
 					"index": nextskill.myindex,
 					"stack": nextskill.stack,
-					"tags": {},
+					"tags": nextskill.tags,
 					"level": nextskill.level
 				}
 				
@@ -15323,6 +15356,9 @@ func on_visible_trigger_2136(mainscreen: main = null, mybutton:MySkillButton = s
 
 func on_delete_2136(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
 	var target = PillsDic.norm_item_pool.pick_random()
+	if randi_range(1, 200) == 1:
+		target = PillsDic.uncommon_pill_pool.pick_random()
+			
 	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 		mainscreen.add_new_pill(int(target))
 		
@@ -15398,6 +15434,10 @@ func on_visible_trigger_2137(mainscreen: main = null, mybutton:MySkillButton = s
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		for x in 3:
 			var target = PillsDic.norm_item_pool.pick_random()
+		
+			if randi_range(1, 200) == 1:
+				target = PillsDic.uncommon_pill_pool.pick_random()
+			
 			if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 				mainscreen.add_new_pill(int(target))
 				

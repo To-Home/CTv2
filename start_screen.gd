@@ -85,7 +85,7 @@ INSIDER TRADING
 	prev_difficulty.disabled = true
 	
 	SaveNum.tutorial_enabled = false
-	SaveNum.difficulty = 0
+	SaveNum.difficulty = -1
 	#SaveNum.current_char = 1
 	
 	
@@ -126,7 +126,7 @@ INSIDER TRADING
 			"char11_locked": global_save_data.char11_locked,
 			"char12_locked": global_save_data.char12_locked,
 			
-			
+			"meta999_locked": global_save_data.meta999_locked,
 			"meta1001_locked": global_save_data.meta1001_locked,
 			"meta1002_locked": global_save_data.meta1002_locked,
 			"meta1003_locked": global_save_data.meta1003_locked,
@@ -162,107 +162,257 @@ INSIDER TRADING
 		var parsed_save = JSON.parse_string(save_file.get_as_text())
 		
 		save_file.close()
-		
-		if parsed_save.has("char1_locked") == false:
-			parsed_save["char1_locked"] = global_save_data.char1_locked
-			parsed_save["char2_locked"] = global_save_data.char2_locked
-			parsed_save["char3_locked"] = global_save_data.char3_locked
-			parsed_save["char4_locked"] = global_save_data.char4_locked
-			parsed_save["char5_locked"] = global_save_data.char5_locked
-			parsed_save["char6_locked"] = global_save_data.char6_locked
-			parsed_save["char7_locked"] = global_save_data.char7_locked
-			parsed_save["char8_locked"] = global_save_data.char8_locked
-			parsed_save["char9_locked"] = global_save_data.char9_locked
-			parsed_save["char10_locked"] = global_save_data.char10_locked
-			parsed_save["char11_locked"] = global_save_data.char11_locked
-			parsed_save["char12_locked"] = global_save_data.char12_locked
-			
-			parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate(true)
-		
-		if parsed_save["ach_queue_dic"].has(4) == false:
-			parsed_save["ach_queue_dic"][4] = global_save_data.ach_queue_dic[4]
-		
-		if parsed_save["ach_queue_dic"].has(5) == false:
-			parsed_save["ach_queue_dic"][5] = global_save_data.ach_queue_dic[5]
-			
-		if parsed_save["ach_queue_dic"].has(6) == false:
-			parsed_save["ach_queue_dic"][6] = global_save_data.ach_queue_dic[6]
-		
-		if parsed_save["ach_queue_dic"].has(7) == false:
-			parsed_save["ach_queue_dic"][7] = global_save_data.ach_queue_dic[7]
-			
-			
-			
-		if parsed_save.has("meta1001_locked") == false:
-			parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
-			parsed_save["ach_queue_dic"][1001] = global_save_data.ach_queue_dic[1001]
-		
-		if parsed_save.has("meta1002_locked") == false:
-			parsed_save["meta1002_locked"] = global_save_data.meta1002_locked
-			parsed_save["ach_queue_dic"][1002] = global_save_data.ach_queue_dic[1002]
-		
-		if parsed_save.has("meta1003_locked") == false:
-			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
-				parsed_save["meta1003_locked"] = true
-				parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
-				parsed_save["ach_queue_dic"][1003]["is_queued"] = 2
-					
-			else:
-				parsed_save["meta1003_locked"] = global_save_data.meta1003_locked
-				parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
-		
-		if parsed_save.has("meta1004_locked") == false:
-			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
-				parsed_save["meta1004_locked"] = true
-				parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
-				parsed_save["ach_queue_dic"][1004]["is_queued"] = 2
-					
-			else:
-				parsed_save["meta1004_locked"] = global_save_data.meta1004_locked
-				parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
-		
-		if parsed_save.has("meta1005_locked") == false:
-			if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
-				parsed_save["meta1005_locked"] = true
-				parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
-				parsed_save["ach_queue_dic"][1005]["is_queued"] = 2
-					
-			else:
-				parsed_save["meta1005_locked"] = global_save_data.meta1005_locked
-				parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+		if parsed_save != null:
+			if parsed_save.has("char1_locked") == false:
+				parsed_save["char1_locked"] = global_save_data.char1_locked
+				parsed_save["char2_locked"] = global_save_data.char2_locked
+				parsed_save["char3_locked"] = global_save_data.char3_locked
+				parsed_save["char4_locked"] = global_save_data.char4_locked
+				parsed_save["char5_locked"] = global_save_data.char5_locked
+				parsed_save["char6_locked"] = global_save_data.char6_locked
+				parsed_save["char7_locked"] = global_save_data.char7_locked
+				parsed_save["char8_locked"] = global_save_data.char8_locked
+				parsed_save["char9_locked"] = global_save_data.char9_locked
+				parsed_save["char10_locked"] = global_save_data.char10_locked
+				parsed_save["char11_locked"] = global_save_data.char11_locked
+				parsed_save["char12_locked"] = global_save_data.char12_locked
 				
-		
-		
-		if parsed_save.has("difficulty_status") == false:
-			parsed_save["difficulty_status"] = global_save_data.difficulty_status.duplicate()
-		if parsed_save["difficulty_status"].has("2") == false:
-			parsed_save["difficulty_status"]["2"] = global_save_data.difficulty_status["2"].duplicate()
-		if parsed_save["difficulty_status"].has("3") == false:
-			parsed_save["difficulty_status"]["3"] = global_save_data.difficulty_status["3"].duplicate()
-		if parsed_save["difficulty_status"].has("4") == false:
-			parsed_save["difficulty_status"]["4"] = global_save_data.difficulty_status["4"].duplicate()
-		if parsed_save["difficulty_status"].has("5") == false:
-			parsed_save["difficulty_status"]["5"] = global_save_data.difficulty_status["5"].duplicate()
+				parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate(true)
 			
-		if parsed_save.has("update_036_booted") == false:
-			parsed_save["update_036_booted"] = global_save_data.update_036_booted
-		
-		if parsed_save.has("update_040_booted") == false:
-			parsed_save["update_040_booted"] = global_save_data.update_040_booted
-		
-		
-		if parsed_save.has("seen_cards") == false:
-			parsed_save["seen_cards"] = global_save_data.seen_cards
-			parsed_save["seen_perks"] = global_save_data.seen_perks
-			parsed_save["seen_pills"] = global_save_data.seen_pills
-		
-		
-		var jsonstring = JSON.stringify(parsed_save)
+			if parsed_save["ach_queue_dic"].has(4) == false:
+				parsed_save["ach_queue_dic"][4] = global_save_data.ach_queue_dic[4]
+			
+			if parsed_save["ach_queue_dic"].has(5) == false:
+				parsed_save["ach_queue_dic"][5] = global_save_data.ach_queue_dic[5]
+				
+			if parsed_save["ach_queue_dic"].has(6) == false:
+				parsed_save["ach_queue_dic"][6] = global_save_data.ach_queue_dic[6]
+			
+			if parsed_save["ach_queue_dic"].has(7) == false:
+				parsed_save["ach_queue_dic"][7] = global_save_data.ach_queue_dic[7]
+				
+				
+			
+			if parsed_save.has("meta999_locked") == false:
+				parsed_save["meta999_locked"] = global_save_data.meta999_locked
+				parsed_save["ach_queue_dic"][999] = global_save_data.ach_queue_dic[999]
+			
+			
+				
+			if parsed_save.has("meta1001_locked") == false:
+				parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
+				parsed_save["ach_queue_dic"][1001] = global_save_data.ach_queue_dic[1001]
+			
+			if parsed_save.has("meta1002_locked") == false:
+				parsed_save["meta1002_locked"] = global_save_data.meta1002_locked
+				parsed_save["ach_queue_dic"][1002] = global_save_data.ach_queue_dic[1002]
+			
+			if parsed_save.has("meta1003_locked") == false:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+					parsed_save["meta1003_locked"] = true
+					parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
+					parsed_save["ach_queue_dic"][1003]["is_queued"] = 2
+						
+				else:
+					parsed_save["meta1003_locked"] = global_save_data.meta1003_locked
+					parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
+			
+			if parsed_save.has("meta1004_locked") == false:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+					parsed_save["meta1004_locked"] = true
+					parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
+					parsed_save["ach_queue_dic"][1004]["is_queued"] = 2
+						
+				else:
+					parsed_save["meta1004_locked"] = global_save_data.meta1004_locked
+					parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
+			
+			if parsed_save.has("meta1005_locked") == false:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+					parsed_save["meta1005_locked"] = true
+					parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+					parsed_save["ach_queue_dic"][1005]["is_queued"] = 2
+						
+				else:
+					parsed_save["meta1005_locked"] = global_save_data.meta1005_locked
+					parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+					
+			
+			
+			if parsed_save.has("difficulty_status") == false:
+				parsed_save["difficulty_status"] = global_save_data.difficulty_status.duplicate()
+			if parsed_save["difficulty_status"].has("-1") == false:
+				parsed_save["difficulty_status"]["-1"] = global_save_data.difficulty_status["-1"].duplicate()
+				
+			if parsed_save["difficulty_status"].has("2") == false:
+				parsed_save["difficulty_status"]["2"] = global_save_data.difficulty_status["2"].duplicate()
+			if parsed_save["difficulty_status"].has("3") == false:
+				parsed_save["difficulty_status"]["3"] = global_save_data.difficulty_status["3"].duplicate()
+			if parsed_save["difficulty_status"].has("4") == false:
+				parsed_save["difficulty_status"]["4"] = global_save_data.difficulty_status["4"].duplicate()
+			if parsed_save["difficulty_status"].has("5") == false:
+				parsed_save["difficulty_status"]["5"] = global_save_data.difficulty_status["5"].duplicate()
+				
+			if parsed_save.has("update_036_booted") == false:
+				parsed_save["update_036_booted"] = global_save_data.update_036_booted
+			
+			if parsed_save.has("update_040_booted") == false:
+				parsed_save["update_040_booted"] = global_save_data.update_040_booted
+			
+			
+			if parsed_save.has("seen_cards") == false:
+				parsed_save["seen_cards"] = global_save_data.seen_cards
+				parsed_save["seen_perks"] = global_save_data.seen_perks
+				parsed_save["seen_pills"] = global_save_data.seen_pills
+			
+			
+			var jsonstring = JSON.stringify(parsed_save)
 
-		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
-		new_save_file.store_string(jsonstring)  # Writes your clean JSON
-		new_save_file.close()
+			var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+			new_save_file.close()
+			
+	
+	#FOR BACKUP SAVE/LOAD
+	if 1 == 1:#FileAccess.file_exists("user://savegame0_backup.save") == false:
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		if parsed_save != null:
+			var jsonstring = JSON.stringify(parsed_save)
+			
+			var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+			new_save_file.close()
+			
+		elif parsed_save == null:
+			#IF THERE IS NO BACKUP, RESET PROGRESSION TO DEFAULT
+			if FileAccess.file_exists("user://savegame0_backup.save") == false:
+				global_save_data = global_save.new()
+				var testsavedata = {
+				"tutorial_complete": global_save_data.tutorial_complete,
+				"game_count": global_save_data.game_count,
+				"win_rate": global_save_data.win_rate,
+				"lose_count": global_save_data.lose_count,
+				"win_count": global_save_data.win_count,
+				
+				"char1_locked": global_save_data.char1_locked,
+				"char2_locked": global_save_data.char2_locked,
+				"char3_locked": global_save_data.char3_locked,
+				"char4_locked": global_save_data.char4_locked,
+				"char5_locked": global_save_data.char5_locked,
+				"char6_locked": global_save_data.char6_locked,
+				"char7_locked": global_save_data.char7_locked,
+				"char8_locked": global_save_data.char8_locked,
+				"char9_locked": global_save_data.char9_locked,
+				"char10_locked": global_save_data.char10_locked,
+				"char11_locked": global_save_data.char11_locked,
+				"char12_locked": global_save_data.char12_locked,
+				
+				
+				"meta999_locked": global_save_data.meta999_locked,
+				"meta1001_locked": global_save_data.meta1001_locked,
+				"meta1002_locked": global_save_data.meta1002_locked,
+				"meta1003_locked": global_save_data.meta1003_locked,
+				"meta1004_locked": global_save_data.meta1004_locked,
+				"meta1005_locked": global_save_data.meta1005_locked,
+				
+				
+				"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
+				"difficulty_status": global_save_data.difficulty_status.duplicate(),
+				
+				"update_036_booted": true,
+				"update_040_booted": true,
+				
+				
+				"seen_cards": global_save_data.seen_cards.duplicate(),
+				"seen_perks": global_save_data.seen_perks.duplicate(),
+				"seen_pills": global_save_data.seen_pills.duplicate(),
+				
+				}
+				
+				var jsonstring = JSON.stringify(testsavedata)
+				
+				var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+				new_save_file.store_string(jsonstring)  # Writes your clean JSON
+				new_save_file.close()
+				
+				var fix_main_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+				fix_main_file.store_string(jsonstring)
+				fix_main_file.close()
+				
+			#IF THERE IS BACKUP, OVERWRITE SAVEGAME0 WITH BACKUP
+			else:
+				var backup_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.READ)	
+		
+				var backup_parsed_save = JSON.parse_string(backup_save_file.get_as_text())
+				
+				backup_save_file.close()
+				
+				if backup_parsed_save != null:
+					
+					var jsonstring = JSON.stringify(backup_parsed_save)
+				
+					var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+					new_save_file.store_string(jsonstring)  # Writes your clean JSON
+					new_save_file.close()
+				
+				else:
+					global_save_data = global_save.new()
+					var testsavedata = {
+					"tutorial_complete": global_save_data.tutorial_complete,
+					"game_count": global_save_data.game_count,
+					"win_rate": global_save_data.win_rate,
+					"lose_count": global_save_data.lose_count,
+					"win_count": global_save_data.win_count,
+					
+					"char1_locked": global_save_data.char1_locked,
+					"char2_locked": global_save_data.char2_locked,
+					"char3_locked": global_save_data.char3_locked,
+					"char4_locked": global_save_data.char4_locked,
+					"char5_locked": global_save_data.char5_locked,
+					"char6_locked": global_save_data.char6_locked,
+					"char7_locked": global_save_data.char7_locked,
+					"char8_locked": global_save_data.char8_locked,
+					"char9_locked": global_save_data.char9_locked,
+					"char10_locked": global_save_data.char10_locked,
+					"char11_locked": global_save_data.char11_locked,
+					"char12_locked": global_save_data.char12_locked,
+					
+					"meta999_locked": global_save_data.meta999_locked,
+					"meta1001_locked": global_save_data.meta1001_locked,
+					"meta1002_locked": global_save_data.meta1002_locked,
+					"meta1003_locked": global_save_data.meta1003_locked,
+					"meta1004_locked": global_save_data.meta1004_locked,
+					"meta1005_locked": global_save_data.meta1005_locked,
+					
+					
+					"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
+					"difficulty_status": global_save_data.difficulty_status.duplicate(),
+					
+					"update_036_booted": true,
+					"update_040_booted": true,
+					
+					
+					"seen_cards": global_save_data.seen_cards.duplicate(),
+					"seen_perks": global_save_data.seen_perks.duplicate(),
+					"seen_pills": global_save_data.seen_pills.duplicate(),
+					
+					}
+					
+					var jsonstring = JSON.stringify(testsavedata)
+					
+					var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+					new_save_file.store_string(jsonstring)  # Writes your clean JSON
+					new_save_file.close()
+					
+					var fix_main_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+					fix_main_file.store_string(jsonstring)
+					fix_main_file.close()
+					
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		var data = global_settings.new()
@@ -567,6 +717,11 @@ func _on_achievement_confirm_button_pressed():
 	
 	elif parsed_save["ach_queue_dic"][str(target)]["type"] == "META":
 		parsed_save[("meta" + str(parsed_save["ach_queue_dic"][str(target)]["id"]) + "_locked")] = false
+		
+		if target == str(999):
+			parsed_save["difficulty_status"][str(-1)]["lock_status"] = false
+			SaveNum.all_difficulties[str(-1)]["lock_status"] = parsed_save["difficulty_status"][str(-1)]["lock_status"]
+		
 		
 		if target == str(1001):
 			parsed_save["difficulty_status"][str(1)]["lock_status"] = false
@@ -943,7 +1098,9 @@ func display_save_info():
 		confirm_text_data.text = "[right]" + str(parsed_save["today_rework_day"])
 		confirm_text_data.text += "\n" + str(format_number_big_with_k(parsed_save["tokens"]))
 		
-		if parsed_save["difficulty"] == 0:
+		if parsed_save["difficulty"] == -1:
+			confirm_text_data.text += "\n[right]" + tr("TRAINEE")
+		elif parsed_save["difficulty"] == 0:
 			confirm_text_data.text += tr("\n[right]INTERN")
 		elif parsed_save["difficulty"] == 1:
 			confirm_text_data.text += tr("\n[right]JUNIOR")
@@ -1158,7 +1315,7 @@ func check_can_start():
 	
 	
 	
-	if confirm_load.disabled == true or portrait_id != 1 or SaveNum.difficulty != 0:
+	if confirm_load.disabled == true or portrait_id != 1 or (SaveNum.difficulty != 0 and SaveNum.difficulty != -1):
 		tutorial_toggle_button.disabled = true
 		tutorial_toggle_button.button_pressed = false
 		
@@ -1477,7 +1634,7 @@ func _on_prev_difficulty_pressed():
 			select_difficulty_text.text = SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"]
 			
 		
-		if SaveNum.difficulty == 0:
+		if SaveNum.difficulty == -1:
 			prev_difficulty.disabled = true
 	
 	else:
@@ -2333,6 +2490,102 @@ func _on_tree_exiting():
 	f_xap.stop()
 	f_xap.play("RESET")
 	save_settings()
+	
+	meta_backup()
+	
+
+#THIS WILL OVERWRITE BACKUP WITH SAVEGAME0 IF SAVEGAME0 IS ALRIGHT, AND OVERWRITE SAVEGAME0 IF THAT'S BROKEN.
+func meta_backup():
+	
+	if FileAccess.file_exists("user://savegame0.save") == true and FileAccess.file_exists("user://savegame0_backup.save") == true:
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		
+		
+		
+		#if savegame0 exists, overwrite backup with current savegame0
+		if parsed_save != null:
+			
+			var jsonstring = JSON.stringify(parsed_save)
+		
+			var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+			new_save_file.close()
+		
+		#if backup exists, but savegame0 is null
+		else:
+			print("CRITICAL WARNING! SAVE WAS BROKEN, RETURNING TO LAST BACKUP...")
+			var save_file_backup = FileAccess.open("user://savegame0_backup.save", FileAccess.READ)	
+			
+			var parsed_save_backup = JSON.parse_string(save_file_backup.get_as_text())
+			
+			save_file_backup.close()
+		
+			if parsed_save == null and parsed_save_backup != null:
+				
+				var jsonstring = JSON.stringify(parsed_save_backup)
+			
+				var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+				new_save_file.store_string(jsonstring)  # Writes your clean JSON
+				new_save_file.close()
+			
+			elif parsed_save == null and parsed_save_backup == null:
+				var global_save_data = global_save.new()
+				var testsavedata = {
+				"tutorial_complete": global_save_data.tutorial_complete,
+				"game_count": global_save_data.game_count,
+				"win_rate": global_save_data.win_rate,
+				"lose_count": global_save_data.lose_count,
+				"win_count": global_save_data.win_count,
+				
+				"char1_locked": global_save_data.char1_locked,
+				"char2_locked": global_save_data.char2_locked,
+				"char3_locked": global_save_data.char3_locked,
+				"char4_locked": global_save_data.char4_locked,
+				"char5_locked": global_save_data.char5_locked,
+				"char6_locked": global_save_data.char6_locked,
+				"char7_locked": global_save_data.char7_locked,
+				"char8_locked": global_save_data.char8_locked,
+				"char9_locked": global_save_data.char9_locked,
+				"char10_locked": global_save_data.char10_locked,
+				"char11_locked": global_save_data.char11_locked,
+				"char12_locked": global_save_data.char12_locked,
+				
+				"meta999_locked": global_save_data.meta999_locked,
+				"meta1001_locked": global_save_data.meta1001_locked,
+				"meta1002_locked": global_save_data.meta1002_locked,
+				"meta1003_locked": global_save_data.meta1003_locked,
+				"meta1004_locked": global_save_data.meta1004_locked,
+				"meta1005_locked": global_save_data.meta1005_locked,
+				
+				
+				"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
+				"difficulty_status": global_save_data.difficulty_status.duplicate(),
+				
+				"update_036_booted": true,
+				"update_040_booted": true,
+				
+				
+				"seen_cards": global_save_data.seen_cards.duplicate(),
+				"seen_perks": global_save_data.seen_perks.duplicate(),
+				"seen_pills": global_save_data.seen_pills.duplicate(),
+				
+				}
+				
+				var jsonstring = JSON.stringify(testsavedata)
+				
+				var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+				new_save_file.store_string(jsonstring)  # Writes your clean JSON
+				new_save_file.close()
+				
+				var fix_main_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+				fix_main_file.store_string(jsonstring)
+				fix_main_file.close()
+				
 
 
 #######################
@@ -4245,6 +4498,8 @@ func collection_progress():
 		
 		for x in PillsDic.rare_pill_pool:
 			all_pills += [int(x)]
+		for x in PillsDic.uncommon_pill_pool:
+			all_pills += [int(x)]
 		for x in PillsDic.norm_item_pool:
 			all_pills += [int(x)]
 			
@@ -4282,7 +4537,9 @@ func _on_collection_pills_button_pressed():
 	
 	for x in PillsDic.rare_pill_pool:
 		total_pool += [int(x)]	
-		
+	for x in PillsDic.uncommon_pill_pool:
+		total_pool += [int(x)]
+			
 	for x in PillsDic.norm_item_pool:
 		total_pool += [int(x)]
 	
@@ -4624,6 +4881,10 @@ func _on_unlock_collections_button_pressed():
 		
 		for x in PillsDic.norm_item_pool:
 			parsed_save["seen_pills"] += [int(x)]	
+			
+		for x in PillsDic.uncommon_pill_pool:
+			parsed_save["seen_pills"] += [int(x)]
+			
 		for x in PillsDic.rare_pill_pool:
 			parsed_save["seen_pills"] += [int(x)]	
 #

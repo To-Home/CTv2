@@ -36,7 +36,7 @@ func confirm_enabler():
 		#mainscreen.start_day_button.disabled = true
 		
 	else:
-		if SaveNum.current_char != 3:
+		if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
 			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 			confirm_shine.visible = false
 			confirm_button.disabled = true
@@ -516,7 +516,7 @@ func _ready():
 	reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
 	adjust_font_size(reroll_cost_text, 18, 8, 55)
 	#if mainscreen.difficulty > 0:
-	if SaveNum.current_char != 3:
+	if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
 		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 		confirm_shine.visible = false
 		confirm_button.disabled = true
@@ -548,7 +548,7 @@ func _ready():
 			
 			current_indexes += [index1]
 		
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index1 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
@@ -610,7 +610,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index2]
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index2 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index2) == true):
@@ -668,7 +668,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index3]
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index3 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index3) == true) :
@@ -728,7 +728,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index4]	
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index4 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index4) == true):
@@ -797,7 +797,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index5]	
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index5 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index5) == true):
@@ -862,7 +862,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index6]	
-		elif randi_range(1,6) != 1:
+		elif randi_range(1,8) != 1:
 			index6 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index6) == true):
@@ -937,11 +937,17 @@ func _ready():
 	
 	if indexpill1 == null:
 		indexpill1 = PillsDic.norm_item_pool.pick_random()
+		if randi_range(1, 200) == 1:
+			indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
 		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
 		approved = c.call(mainscreen)
 	
 		while loopbreaker <= 999 and (approved == false):
 			indexpill1 = PillsDic.norm_item_pool.pick_random()
+			if randi_range(1, 200) == 1:
+				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
 			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
 			approved = c.call(mainscreen)
 	
@@ -958,11 +964,17 @@ func _ready():
 		
 	if indexpill2 == null:
 		indexpill2 = PillsDic.norm_item_pool.pick_random()
+		if randi_range(1, 200) == 1:
+			indexpill2 = PillsDic.uncommon_pill_pool.pick_random()
+			
 		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
 		approved = c.call(mainscreen)
 	
 		while loopbreaker <= 999 and (approved == false):
 			indexpill2 = PillsDic.norm_item_pool.pick_random()
+			if randi_range(1, 200) == 1:
+				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
 			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
 			approved = c.call(mainscreen)
 	
@@ -1257,9 +1269,10 @@ func _ready():
 	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
 
 	
-	adjust_font_size(pill_price_1, 18, 8, 91)
-	adjust_font_size(pill_price_2, 18, 8, 91)
-	
+	#adjust_font_size(pill_price_1, 18, 8, 91)
+	#adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
 
 	update_card_collection()
 	
@@ -2541,7 +2554,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index1]
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index1 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and ((current_indexes.has(index1) == true)):
@@ -2597,7 +2610,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index2]
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index2 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index2) == true):
@@ -2654,7 +2667,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index3]
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index3 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index3) == true):
@@ -2711,7 +2724,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index4]
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index4 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index4) == true):
@@ -2770,7 +2783,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				
 				current_indexes += [index5]
 				
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index5 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index5) == true):
@@ -2827,7 +2840,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index6]
-			elif randi_range(1,6) != 1 and allrare == false:
+			elif randi_range(1,8) != 1 and allrare == false:
 				index6 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index6) == true):
@@ -3994,7 +4007,7 @@ func _on_confirm_button_pressed():
 		reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		#if mainscreen.difficulty > 0:
-		if SaveNum.current_char != 3:
+		if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
 			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 			confirm_shine.visible = false
 			confirm_button.disabled = true
@@ -5284,8 +5297,8 @@ func reroll_real_shop():
 	pill_price_1.text = tr("[center]xxx TOKENS")
 	pill_price_1.text = pill_price_1.text.replace("xxx", str(mainscreen.pill_buy_cost))
 
-	adjust_font_size(pill_price_1, 18, 8, 91)
-	adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
 
 func _on_enter_shop_button_pressed():
 		if mainscreen.enable_flash == true:
@@ -5896,8 +5909,10 @@ func setup_text_ui():
 	adjust_font_size(pill_title, 48, 8, 19)
 	adjust_font_size(perk_title, 48, 8, 19)
 	
-	adjust_font_size(pill_price_1, 18, 8, 91)
-	adjust_font_size(pill_price_2, 18, 8, 91)
+	#adjust_font_size(pill_price_1, 18, 8, 91)
+	#adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
 	adjust_font_size(perk_price_text, 18, 8, 3)
 	
 	adjust_font_size(reroll_cost_text, 18, 8, 55)

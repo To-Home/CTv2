@@ -73,6 +73,8 @@ func _ready():
 	
 	end_alt_data = 3
 	victory_day = 30
+	
+	
 		
 	if OS.has_feature("DEMO") == true:
 		ach_unlocked(2)
@@ -238,12 +240,14 @@ func _ready():
 			price_var_text.text = "[right]$" + str(INF)
 			
 		adjust_font_size(price_var_text, 25, 12, 9)
+		
 	if SaveNum.current_char == 2:
 		buy_queued_button.visible = true
 		skip_round_button.visible = false
 		short_queued_button.visible = true
 		short_sell_lev = 1
-	
+		is_playing_thehand()
+		
 	
 	#TUTORIAL
 	if tutorial_enabled == true:
@@ -563,7 +567,10 @@ func _on_tree_exiting():
 	
 	
 	save_settings()
-	global_save_onsave()
+	
+	meta_backup()
+	
+	#global_save_onsave()
 
 func _on_auto_save_timer_timeout():
 	pass
@@ -726,7 +733,13 @@ func _input(event):
 			Steam.storeStats()
 			
 			tokens += 100
-			cursed_shop_chance = 100
+			#cursed_shop_chance = 100
+			if cursed_shop_chance == 100:
+				cursed_shop_chance = 0
+			else:
+				cursed_shop_chance = 100
+
+			
 			#chart_title.add_theme_font_size_override("normal_font_size", chart_title.get_theme_font_size())
 		if event.is_action_pressed("ui_down"):
 			#print("MY SEED IS " + str(seedtouse))
@@ -735,17 +748,27 @@ func _input(event):
 		if event.is_action_pressed("ui_right"):
 			
 			#victory_day = 29
-			today_rework_day = 74
+			#today_rework_day = 74
 #
-			#end_day_shop._on_reroll_event_button_pressed(true)
-			
-			full_deck[str(randi_range(100000,10000000000))] = {
-				"index": int(2103),
-				"stack": 100000,
-				"tags": {},
-				"level": 10
-
-			}
+			end_day_shop._on_reroll_event_button_pressed(true)
+#
+#			full_deck[str(randi_range(100000,10000000000))] = {
+#				"index": int(2103),
+#				"stack": 100000,
+#				"tags": {},
+#				"level": 10
+#
+#			}
+#
+#
+#			full_deck[str(randi_range(100000,10000000000))] = {
+#				"index": int(1111),
+#				"stack": 100000,
+#				"tags": {},
+#				"level": 10
+#
+#			}
+#
 			
 			#balance /= 2
 			#max_pill -= 2
@@ -776,6 +799,7 @@ func _input(event):
 				
 		if event.is_action_pressed("ui_left"):
 			card_modif_mult += 10
+			#end_day_shop._on_reroll_event_button_pressed(true)
 			
 			
 			
@@ -1134,6 +1158,11 @@ var current_price = 0 :
 			price_rise.emit()
 		else:
 			price_fall.emit()
+		
+		
+		if current_price > 10 and value <= 10:
+			ach_unlocked(2)
+			set_achievement("ACH_ULC_HAND")
 			
 		current_price = value
 		
@@ -1196,9 +1225,7 @@ YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
 			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
 		
 		
-		if current_price < 10:
-			ach_unlocked(2)
-			set_achievement("ACH_ULC_HAND")
+		
 			
 func _on_price_warning_mouse_entered():
 	price_warning_tooltip.visible = true
@@ -1309,7 +1336,7 @@ func count_balance(target_numb : float):
 		
 		balance = value
 		
-		if balance == NAN or balance >= pow(10, 301):
+		if is_nan(balance) == true or balance >= pow(10, 301):
 			balance = INF
 			
 		
@@ -4211,7 +4238,14 @@ func game_over(reason_of_death:String):
 		
 		game_over_desc_3.text = desc3_line1 + "\n" + desc3_line2
 		
-		ap.play("game_over")
+		#ap.play("game_over")
+		
+		if enable_flash == true:
+			ap.play("game_over")
+		else:
+			ap.play("game_over_noflash")
+		
+		
 		
 		end_message_label.text = tr("[shake][color=firebrick][center]FIRED")
 		surrender_button.visible = false
@@ -4572,9 +4606,13 @@ func victory(vic_cond : String):
 		vic_text.visible_ratio = 0
 	
 		await get_tree().create_timer(0.5).timeout
-		ap.play("victory")
+		#ap.play("victory")
 		
 		
+		if enable_flash == true:
+			ap.play("victory")
+		else:
+			ap.play("victory_noflash")
 		
 		
 		
@@ -4719,9 +4757,12 @@ func victory(vic_cond : String):
 		victory_sequence = false
 		
 		await get_tree().create_timer(0.5).timeout
-		ap.play("victory")
+		#ap.play("victory")
 		
-		
+		if enable_flash == true:
+			ap.play("victory")
+		else:
+			ap.play("victory_noflash")
 		
 		
 		
@@ -4807,11 +4848,12 @@ func _on_replay_button_pressed():
 	var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 	global_save_data.close()
 	
-	parsed_save["game_count"] += 1
-	
-	
-	if is_endless == false:
-		parsed_save["lose_count"] += 1
+	if parsed_save != null:
+		parsed_save["game_count"] += 1
+		
+		
+		if is_endless == false:
+			parsed_save["lose_count"] += 1
 		
 	var jsonstring = JSON.stringify(parsed_save)
 	
@@ -4862,11 +4904,17 @@ func _on_continue_button_pressed():
 	#alt_data += 0.1
 	balance = 1000
 	
-	if daily_report.debt_days.has(str(today_rework_day)) == true :
-		week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
+	if difficulty != -1:
+		if daily_report.debt_days.has(str(today_rework_day)) == true :
+			week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
+		else:
+			week_due_debt *= (today_rework_day/2)
 	else:
-		week_due_debt *= (today_rework_day/2)
-		
+		if daily_report.debt_days_easy.has(str(today_rework_day)) == true :
+			week_due_debt = daily_report.debt_days_easy[str(today_rework_day)] * week_debt_mult
+		else:
+			week_due_debt *= (today_rework_day/2)
+			
 		
 	today_rework_day += 1
 	alt_data += 0.1
@@ -10302,7 +10350,6 @@ func add_new_skill_button(dict_key: String, emit_draw_signal = true):
 		
 		current_remaining_deck.erase(dict_key)
 	
-	
 	#PLACEHOLDER IF INSUFFICIENT CARD COUNT
 	elif target != null and dict_key == "NULL":
 		if emit_draw_signal == true:
@@ -12163,6 +12210,16 @@ func _on_buy_queued_button_mouse_entered():
 	if shop_loaded == false and queued_skills.get_child_count() > 0 and buy_queued_button.disabled == false:
 		if queued_skills.get_child_count() <= max_card_count:
 			
+			if balance >= week_due_debt:
+				var x = load("res://UIScripts/basic_tooltip.tscn")
+				var xx : basic_tooltip = x.instantiate()
+				xx.mainscreen = self
+				buy_button_tooltip_holder.add_child(xx)
+				var desc = tr("[center]DO YOU REALLY WISH TO TRADE TODAY?\n\nYOU'VE ALREADY PASSED THE TARGET AMOUNT.")
+				var pos = Vector2(buy_button_tooltip_holder.global_position.x, short_queued_button.global_position.y)
+				xx.setup_tooltip(desc, pos)
+				
+			
 			var amount = "[color=green]+" + format_number_big(snappedf((balance + negative_buy_limit) / current_price, 1.0))
 			
 #			if short_sell_is >= 1:
@@ -12182,6 +12239,10 @@ func _on_buy_queued_button_mouse_entered():
 
 
 func _on_buy_queued_button_mouse_exited():
+
+	buy_queued_progress_button.value = 0
+	highlight_trade_button.visible = false
+
 	if shop_loaded == false and queued_skills.get_child_count() > 0 and buy_queued_button.disabled == false:
 		if queued_skills.get_child_count() <= max_card_count:
 
@@ -12190,7 +12251,8 @@ func _on_buy_queued_button_mouse_exited():
 	if buy_button_tooltip_holder.get_child_count() > 0:
 		for x in buy_button_tooltip_holder.get_child_count():
 			buy_button_tooltip_holder.get_child(x).queue_free()
-
+	
+	
 var opening_price : float:
 	set(value):
 		opening_price = value
@@ -13435,6 +13497,11 @@ func event_pickers_setup():
 
 	#save()
 
+func is_playing_thehand():
+	total_value_title.text = tr("ASSETS / SHORT POSITION")
+	shorts_tooltip.global_position.x = total_value_title.global_position.x + total_value_title.get_content_width() + 15
+	shorts_tooltip.visible = true
+	
 func short_sell_transition():
 	if short_sell_is > 0:
 
@@ -14238,15 +14305,16 @@ var hand_mode_norm = false:
 			discard_mode_highlight.visible = false
 		else:
 			if hand_modify_cost >= 0:
-				token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
-			
-			if hand_mode_merge == true:
-				var cost = 0
-				if hand_modify_cost > 0:
-					cost = hand_modify_cost * 10
-					
-				token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+				if hand_mode_merge == true:
+					var cost = 0
+					if hand_modify_cost > 0:
+						cost = hand_modify_cost * 10
+						
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
 				
+				else:
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
+					
 var hand_mode_move = false:
 	set(value):
 		hand_mode_move = value
@@ -14263,7 +14331,21 @@ var hand_mode_move = false:
 			mode_move_target_1 = null
 			mode_discard_target = null
 			mode_merge_target = null
-			
+		
+		
+		if hand_mode_norm == false:
+			if hand_modify_cost >= 0:
+				if hand_mode_merge == true:
+					var cost = 0
+					if hand_modify_cost > 0:
+						cost = hand_modify_cost * 10
+						
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+				
+				else:
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
+				
+					
 		
 var hand_mode_remove = false:
 	set(value):
@@ -14277,7 +14359,20 @@ var hand_mode_remove = false:
 			Input.set_custom_mouse_cursor(remove_cursor)
 			move_mode_highlight.visible = false
 			discard_mode_highlight.visible = true
-			
+		
+		if hand_mode_norm == false:
+			if hand_modify_cost >= 0:
+				if hand_mode_merge == true:
+					var cost = 0
+					if hand_modify_cost > 0:
+						cost = hand_modify_cost * 10
+						
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+				
+				else:
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
+				
+				
 			
 
 var hand_mode_merge = false:
@@ -14297,7 +14392,19 @@ var hand_mode_merge = false:
 			mode_move_target_1 = null
 			mode_discard_target = null
 			mode_merge_target = null
-
+		
+		if hand_mode_norm == false:
+			if hand_modify_cost >= 0:
+				if hand_mode_merge == true:
+					var cost = 0
+					if hand_modify_cost > 0:
+						cost = hand_modify_cost * 10
+						
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+				
+				else:
+					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
+				
 
 @onready var move_confirmer = $TradeScreen/MySkills/MoveConfirmer
 @onready var move_mode_change_confirm = $TradeScreen/MySkills/MoveConfirmer/MoveModeChangeConfirm
@@ -14964,7 +15071,7 @@ func format_text(target: String):
 	target = target.replace(("（"), "[color=darkgray]（")
 	target = target.replace(("）"), "）[/color]")
 	
-	target = target.replace(("PERMANENTLY"), "PERMENENTLY")
+	target = target.replace(("PERMENENTLY"), "PERMANENTLY")
 	
 	return target
 
@@ -14978,7 +15085,7 @@ var remaining_rare_reroll = 100000000000000
 
 #0108 update to 11, 8
 
-var rare_shop_chance = 11
+var rare_shop_chance = 12
 
 var cursed_shop_chance = 8
 
@@ -15574,6 +15681,9 @@ var has_new_ach = false
 
 func ach_unlocked(target: int):
 	if OS.has_feature("PLAYTEST") == false:
+		meta_backup()
+		
+		
 		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)
 		
 		var parsed_save = JSON.parse_string(save_file.get_as_text())
@@ -15626,7 +15736,9 @@ func ach_unlocked(target: int):
 		new_save_file.store_string(jsonstring)  # Writes your clean JSON
 		new_save_file.close()
 
-
+		
+		
+		meta_backup()
 
 
 var id_pool : Array = []:
@@ -16313,3 +16425,152 @@ func setup_text_ui():
 	adjust_font_size_button(move_mode_button, 16, 140, 141, false)
 	adjust_font_size_button(remove_mode_button, 16, 140, 141, false)
 	adjust_font_size_button(merge_mode_button, 16, 140, 141, false)
+	
+	#adjust_font_size_button(all_cards_button, 20, 207, 208, false)
+	
+	if TranslationServer.get_locale() == "ru":
+		all_cards_button.add_theme_font_size_override("font_size", 16)
+
+#THIS WILL OVERWRITE BACKUP WITH SAVEGAME0 IF SAVEGAME0 IS ALRIGHT, AND OVERWRITE SAVEGAME0 IF THAT'S BROKEN.
+func meta_backup():
+	
+	if FileAccess.file_exists("user://savegame0.save") == true and FileAccess.file_exists("user://savegame0_backup.save") == true:
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+		
+		var parsed_save = JSON.parse_string(save_file.get_as_text())
+		
+		save_file.close()
+		
+		
+		
+		
+		#if savegame0 exists, overwrite backup with current savegame0
+		if parsed_save != null:
+			
+			var jsonstring = JSON.stringify(parsed_save)
+		
+			var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+			new_save_file.store_string(jsonstring)  # Writes your clean JSON
+			new_save_file.close()
+		
+		#if backup exists, but savegame0 is null
+		else:
+			print("CRITICAL WARNING! SAVE WAS BROKEN, RETURNING TO LAST BACKUP...")
+			var save_file_backup = FileAccess.open("user://savegame0_backup.save", FileAccess.READ)	
+			
+			var parsed_save_backup = JSON.parse_string(save_file_backup.get_as_text())
+			
+			save_file_backup.close()
+		
+			if parsed_save == null and parsed_save_backup != null:
+				
+				var jsonstring = JSON.stringify(parsed_save_backup)
+			
+				var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+				new_save_file.store_string(jsonstring)  # Writes your clean JSON
+				new_save_file.close()
+			
+			elif parsed_save == null and parsed_save_backup == null:
+				var global_save_data = global_save.new()
+				var testsavedata = {
+				"tutorial_complete": global_save_data.tutorial_complete,
+				"game_count": global_save_data.game_count,
+				"win_rate": global_save_data.win_rate,
+				"lose_count": global_save_data.lose_count,
+				"win_count": global_save_data.win_count,
+				
+				"char1_locked": global_save_data.char1_locked,
+				"char2_locked": global_save_data.char2_locked,
+				"char3_locked": global_save_data.char3_locked,
+				"char4_locked": global_save_data.char4_locked,
+				"char5_locked": global_save_data.char5_locked,
+				"char6_locked": global_save_data.char6_locked,
+				"char7_locked": global_save_data.char7_locked,
+				"char8_locked": global_save_data.char8_locked,
+				"char9_locked": global_save_data.char9_locked,
+				"char10_locked": global_save_data.char10_locked,
+				"char11_locked": global_save_data.char11_locked,
+				"char12_locked": global_save_data.char12_locked,
+				
+				"meta999_locked": global_save_data.meta999_locked,
+				"meta1001_locked": global_save_data.meta1001_locked,
+				"meta1002_locked": global_save_data.meta1002_locked,
+				"meta1003_locked": global_save_data.meta1003_locked,
+				"meta1004_locked": global_save_data.meta1004_locked,
+				"meta1005_locked": global_save_data.meta1005_locked,
+				
+				
+				"ach_queue_dic": global_save_data.ach_queue_dic.duplicate(),
+				"difficulty_status": global_save_data.difficulty_status.duplicate(),
+				
+				"update_036_booted": true,
+				"update_040_booted": true,
+				
+				
+				"seen_cards": global_save_data.seen_cards.duplicate(),
+				"seen_perks": global_save_data.seen_perks.duplicate(),
+				"seen_pills": global_save_data.seen_pills.duplicate(),
+				
+				}
+				
+				var jsonstring = JSON.stringify(testsavedata)
+				
+				var new_save_file = FileAccess.open("user://savegame0_backup.save", FileAccess.WRITE)  # Clears file
+				new_save_file.store_string(jsonstring)  # Writes your clean JSON
+				new_save_file.close()
+				
+				var fix_main_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)
+				fix_main_file.store_string(jsonstring)
+				fix_main_file.close()
+				
+
+#@onready var buy_queued_progress_button = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton/BuyQueuedProgressButton
+@onready var highlight_trade_button = $TradeScreen/MySkills/ButtonControls/HighlightTradeButton
+@onready var buy_queued_progress_button = $TradeScreen/MySkills/ButtonControls/BuyQueuedProgressButton
+#
+#var hold_tween : Tween
+#
+#var hold_to_press = true
+#
+#func set_highlight_trade_visible():
+#	highlight_trade_button.visible = true
+#
+#func _on_buy_queued_button_button_down():
+#	if tokens + trade_reward >= 0 and queued_tick == 0:
+#		if shop_loaded == false and queued_skills.get_child_count() > 0:
+#			if deck_display_holder.get_child_count() > 0:
+#				print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
+#				deck_display_holder.get_child(0).queue_free()
+#				temp_chart.visible = false
+#
+#
+#			if queued_skills.get_child_count() <= max_card_count:
+#
+#				# 1. Stop any draining animation that might currently be happening
+#				if hold_tween and hold_tween.is_valid():
+#					hold_tween.kill()
+#
+#				hold_tween = create_tween()
+#
+#				var percent_left: float = 1.0 - (buy_queued_progress_button.value / 100.0)
+#				var required_time = 1
+#				var time_to_fill: float = required_time * percent_left
+#
+#				hold_tween.tween_property(buy_queued_progress_button, "value", 100.0, time_to_fill)
+#
+#				hold_tween.tween_callback(set_highlight_trade_visible)
+#
+#
+#func _on_buy_queued_button_button_up():
+#	if hold_to_press == true:
+#		if buy_queued_progress_button.value >= buy_queued_progress_button.max_value:
+#			_on_buy_queued_button_pressed()
+#		else:
+#			if hold_tween and hold_tween.is_valid():
+#				hold_tween.kill()
+#
+#		buy_queued_progress_button.value = 0
+#		highlight_trade_button.visible = false
+#
+#	else:
+#		_on_buy_queued_button_pressed()

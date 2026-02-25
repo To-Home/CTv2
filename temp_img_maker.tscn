@@ -3,9 +3,9 @@
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_sl7ox"]
 [ext_resource type="Script" path="res://start_screen.gd" id="2_na2re"]
 [ext_resource type="Shader" path="res://Shaders/BG.gdshader" id="3_y8cmv"]
-[ext_resource type="Theme" uid="uid://c7hg6o4qaro8c" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
+[ext_resource type="Theme" uid="uid://b42tlyyivhlrm" path="res://UIScripts/BasicUiTheme.tres" id="4_5ry2v"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="5_4aa8n"]
-[ext_resource type="Texture2D" uid="uid://c1vcq8ekdqb8i" path="res://promo/big_pharma.png" id="5_l6q1r"]
+[ext_resource type="Texture2D" uid="uid://4dvvgj6tv56n" path="res://promo/fallknife.png" id="5_h0ewd"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="5_pefmr"]
 [ext_resource type="Texture2D" uid="uid://r3hsj4gqb7r" path="res://promo/ape.png" id="6_6fri4"]
 [ext_resource type="Texture2D" uid="uid://wnl3ela3eaka" path="res://Graphics/UI/FRAMES/argf.png" id="6_bttl1"]
@@ -136,7 +136,7 @@ shader = ExtResource("31_ggif4")
 shader_parameter/overlay = true
 shader_parameter/scanlines_opacity = 0.027
 shader_parameter/scanlines_width = 0.0
-shader_parameter/grille_opacity = 0.05
+shader_parameter/grille_opacity = 0.12
 shader_parameter/resolution = Vector2(1280, 720)
 shader_parameter/pixelate = false
 shader_parameter/roll = false
@@ -144,16 +144,16 @@ shader_parameter/roll_speed = 8.0
 shader_parameter/roll_size = 2.0
 shader_parameter/roll_variation = 1.8
 shader_parameter/distort_intensity = 0.05
-shader_parameter/noise_opacity = 0.0
+shader_parameter/noise_opacity = 0.104
 shader_parameter/noise_speed = 5.0
 shader_parameter/static_noise_intensity = 0.06
-shader_parameter/aberration = 4.75e-08
+shader_parameter/aberration = 0.02
 shader_parameter/brightness = 1.0
 shader_parameter/discolor = false
-shader_parameter/warp_amount = 0.0
+shader_parameter/warp_amount = 0.5
 shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 1.755
-shader_parameter/vignette_opacity = 0.261
+shader_parameter/vignette_opacity = 0.019
 
 [sub_resource type="Shader" id="Shader_ehceg"]
 code = "/*
@@ -515,33 +515,30 @@ wait_time = 0.1
 autostart = true
 
 [node name="ColorRect2" type="ColorRect" parent="."]
-visible = false
 offset_left = -7.0
 offset_top = -23.0
 offset_right = 1307.0
 offset_bottom = 730.0
-color = Color(0.682353, 0.807843, 0.733333, 1)
+color = Color(0.388235, 0.0352941, 0.0352941, 1)
 
 [node name="MAIN" type="TextureRect" parent="."]
-visible = false
-offset_left = 161.0
-offset_top = -15.0
-offset_right = 571.0
-offset_bottom = 586.0
-texture = ExtResource("5_l6q1r")
+offset_left = 445.0
+offset_top = 49.0
+offset_right = 855.0
+offset_bottom = 650.0
+texture = ExtResource("5_h0ewd")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
-visible = false
-offset_left = 208.0
-offset_top = 80.0
-offset_right = 809.0
-offset_bottom = 384.0
+offset_left = 461.0
+offset_top = 65.0
+offset_right = 1062.0
+offset_bottom = 369.0
 theme = ExtResource("4_5ry2v")
 theme_override_colors/default_color = Color(0, 0.110855, 0.0198542, 1)
 theme_override_fonts/normal_font = ExtResource("19_howrt")
 theme_override_font_sizes/normal_font_size = 39
 bbcode_enabled = true
-text = "BIG PHARMA"
+text = "FALLING KNIFE"
 
 [node name="TextureRect2" type="TextureRect" parent="."]
 visible = false
@@ -1870,7 +1867,6 @@ offset_bottom = 989.0
 color = Color(0, 0, 0, 0)
 
 [node name="Filter2" type="ColorRect" parent="."]
-visible = false
 material = SubResource("ShaderMaterial_atksc")
 offset_left = -67.0
 offset_top = -102.0
@@ -2094,10 +2090,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 71052.0
-offset_top = 35595.0
-offset_right = 35794.0
-offset_bottom = 35887.0
+offset_left = 71180.0
+offset_top = 35659.0
+offset_right = 35858.0
+offset_bottom = 35951.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("4_5ry2v")
 can_add_swatches = false
@@ -2134,10 +2130,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 71052.0
-offset_top = 35593.0
-offset_right = 35794.0
-offset_bottom = 35885.0
+offset_left = 71180.0
+offset_top = 35657.0
+offset_right = 35858.0
+offset_bottom = 35949.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("4_5ry2v")
 can_add_swatches = false

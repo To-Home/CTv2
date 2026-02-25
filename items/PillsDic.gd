@@ -2,7 +2,8 @@ extends Node
 
 class_name pilldic
 #var norm_item_pool : Array = ["1","11",]
-var rare_pill_pool : Array = ["11","0","12","13"]
+var rare_pill_pool : Array = ["0"]
+var uncommon_pill_pool : Array = ["11","13"]
 var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
 var all_pills: Array = ["0","1","2","3","4","5","6","7","8","9","10",]
 #var norm_item_pool : Array = ["2",]
@@ -305,10 +306,11 @@ func setup_desc_2(mainscreen:main = null, mybutton = null) -> String:
 	
 	
 func can_be_spawned_3(mainscreen:main, mybutton = null):
-	if randi_range(1,3) == 1:
-		return true
-	else:
-		return false
+#	if randi_range(1,3) == 1:
+#		return true
+#	else:
+#		return false
+	pass
 	
 func active_pill_3(mainscreen:main, mybutton = null):
 	
@@ -490,11 +492,11 @@ func setup_desc_6(mainscreen:main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_7(mainscreen:main, mybutton = null):
-	
-	if randi_range(1,3) == 1:
-		return true
-	else:
-		return false
+	pass
+#	if randi_range(1,3) == 1:
+#		return true
+#	else:
+#		return false
 
 
 func active_pill_7(mainscreen:main, mybutton = null):
@@ -513,9 +515,12 @@ func active_pill_7(mainscreen:main, mybutton = null):
 			
 			var vv = pool.pick_random()
 			
-			if vv == "3":
-				if randi_range(1,3) == 1:
-					vv = pool.pick_random()
+			if randi_range(1,200) == 1:
+				vv = uncommon_pill_pool.pick_random()
+				
+#			if vv == "3":
+#				if randi_range(1,3) == 1:
+#					vv = pool.pick_random()
 				
 			mainscreen.add_new_pill(int(vv))
 			
@@ -708,6 +713,8 @@ func active_pill_10(mainscreen:main, mybutton = null):
 				await get_tree().create_timer(0.1335 * Engine.time_scale).timeout
 			
 			action_done += 1
+		else:
+			target.free()
 	
 	
 	mainscreen.buy_queued_button.disabled = false
@@ -775,7 +782,7 @@ func can_use_11(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_11(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("IF USED WHEN MARKET IS OPEN, ALL CARDS' PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +1.00X FOR THE DAY.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") +tr("IF USED WHEN MARKET IS OPEN, ALL CARDS' PRICE MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +1.00X FOR THE DAY.")
 	
 	return desc
 	
@@ -863,7 +870,7 @@ func can_use_13(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_13(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("ADD A STACK ON A RANDOM NON-CURSED PERK.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("ADD A STACK ON A RANDOM NON-CURSED PERK.")
 	
 	return desc
 

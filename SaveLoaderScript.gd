@@ -506,20 +506,22 @@ func save_game():
 		
 	#DECK
 	save_data.prev_played_cards = main_screen.prev_played_cards
-	save_data.full_deck = main_screen.full_deck
+	save_data.full_deck = main_screen.full_deck.duplicate(true)
 
-	save_data.current_remaining_deck = main_screen.full_deck
-	var temper = main_screen.full_deck.duplicate()
+	save_data.current_remaining_deck = main_screen.full_deck.duplicate(true)
+	var temper = main_screen.full_deck.duplicate(true)
 	var deckindex= 0
 	
 	for x in main_screen.current_trash_deck.size():
 		if temper.has(main_screen.current_trash_deck.keys()[deckindex]):
 			temper.erase(main_screen.current_trash_deck.keys()[deckindex])
 		deckindex += 1
-		
+	
 	save_data.current_remaining_deck = temper	
 	
-	save_data.current_trash_deck = main_screen.current_trash_deck
+	
+	
+	save_data.current_trash_deck = main_screen.current_trash_deck.duplicate(true)
 	save_data.current_hand	= main_screen.current_hand
 	
 	#ACTIVE SKILLS
@@ -624,6 +626,7 @@ func save_game():
 	save_data.marked_slot_2058 = main_screen.marked_slot_2058
 	save_data.cards_selected_prevday = main_screen.cards_selected_prevday
 	save_data.base_token_reward = main_screen.base_token_reward
+	save_data.max_token_interest = main_screen.max_token_interest
 	save_data.base_lev_stack = main_screen.base_lev_stack
 	save_data.base_share_stack = main_screen.base_share_stack
 	save_data.last_used_skill = main_screen.last_used_skill
@@ -1035,6 +1038,7 @@ func actual_save(data : SaveLoader):
 		"cards_selected_prevday": data.cards_selected_prevday,
 		"marked_slot_2058": data.marked_slot_2058,
 		"base_token_reward": data.base_token_reward,
+		"max_token_interest": data.max_token_interest,
 		"base_lev_stack": data.base_lev_stack,
 		"base_share_stack": data.base_share_stack,
 		"last_used_skill": data.last_used_skill,
@@ -1651,7 +1655,12 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.prev_played_cards = parsed_save.prev_played_cards
 		
 		for x in parsed_save["all_skill_indexes"].size():
-			main_screen.add_new_skill_button(parsed_save["all_skill_dickeys"][idnsf])
+			if parsed_save["all_skill_dickeys"].size() > idnsf:
+				main_screen.add_new_skill_button(parsed_save["all_skill_dickeys"][idnsf])
+			else:
+				main_screen.add_new_skill_button("NULL")
+				
+				
 			current_skill_button = main_screen.all_skill_buttons[xx]
 
 			current_skill_button.stack = parsed_save["active_skills_data"][str(xx)]["stack"]
@@ -1833,7 +1842,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				main_screen.end_day_shop.reroll_shop_button.disabled = true
 				main_screen.end_day_shop.reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 				
-				if SaveNum.current_char != 3:
+				if SaveNum.current_char != 3 and main_screen.all_passive_indexes.has(10011) == false:
 					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 					main_screen.end_day_shop.confirm_shine.visible = false
 					main_screen.end_day_shop.confirm_button.disabled = true
@@ -1854,7 +1863,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				#main_screen.start_day_button_shine.visible = true
 				
 			else:
-				if SaveNum.current_char != 3:
+				if SaveNum.current_char != 3 and main_screen.all_passive_indexes.has(10011) == false:
 					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
 					main_screen.end_day_shop.confirm_shine.visible = false
 					main_screen.end_day_shop.confirm_button.disabled = true
@@ -1942,6 +1951,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.last_used_skill = parsed_save["last_used_skill"]
 		main_screen.start_reroll_cost = parsed_save["start_reroll_cost"]
 		main_screen.rare_reroll_cost = parsed_save["rare_reroll_cost"]
+		
+		if parsed_save.has("max_token_interest"):
+			main_screen.max_token_interest = parsed_save["max_token_interest"]
 		
 		main_screen.rare_shop_chance = parsed_save["rare_shop_chance"]
 		
@@ -2050,6 +2062,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		
 		main_screen.tutorial_enabled = SaveNum.tutorial_enabled
 		main_screen.difficulty = SaveNum.difficulty
+		
+		if main_screen.difficulty == -1:
+			main_screen.week_due_debt = 1300
 		
 		main_screen.add_new_stock()
 		

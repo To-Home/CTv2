@@ -401,6 +401,7 @@ class_name SaveLoader
 
 @export var tokens: float
 @export var base_token_reward : int
+@export var max_token_interest: int
 @export var base_lev_stack : float
 @export var base_share_stack : int
 @export var day_start_grand_total : float
