@@ -1,4 +1,4 @@
-[gd_scene load_steps=580 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=585 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -242,6 +242,7 @@
 [ext_resource type="AudioStream" uid="uid://bu3o5ty1ird0s" path="res://SFX/Trig_Positive_5.wav" id="216_5kth6"]
 [ext_resource type="AudioStream" uid="uid://bvoe4r3a6ml1j" path="res://SFX/Trig_Positive_6.wav" id="217_puqx3"]
 [ext_resource type="AudioStream" uid="uid://dqh6dli45pxxj" path="res://SFX/Trig_Positive_7.wav" id="218_jqxci"]
+[ext_resource type="AudioStream" uid="uid://cyy5vkbfykkoa" path="res://SFX/s2/button/3.wav" id="218_y6exr"]
 [ext_resource type="AudioStream" uid="uid://b0qnwfm3i0u2s" path="res://SFX/Trig_Positive_8.wav" id="219_5t4ks"]
 [ext_resource type="AudioStream" uid="uid://bgnfi6fqbxc14" path="res://SFX/Trig_Positive_9.wav" id="220_sb0iu"]
 [ext_resource type="AudioStream" uid="uid://c752bm3phek3g" path="res://SFX/Trig_Positive_10.wav" id="221_wobvm"]
@@ -1303,16 +1304,16 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.87451, 0.345098, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2aq28"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7knbh"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4nby"]
-texture = SubResource("CompressedTexture2D_2aq28")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5u18b"]
+texture = SubResource("CompressedTexture2D_7knbh")
 texture_margin_left = 3.0
 texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
-modulate_color = Color(0.479893, 1, 0.570428, 1)
+modulate_color = Color(0.578851, 1, 0.640234, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ycit"]
 texture = ExtResource("141_6odpe")
@@ -1345,6 +1346,17 @@ texture_margin_top = 3.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 modulate_color = Color(0, 0.623529, 0.235294, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u51ow"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cyq8l"]
+texture = SubResource("CompressedTexture2D_u51ow")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 0.670588, 0.619608, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rntve"]
 texture = ExtResource("141_6odpe")
@@ -1477,6 +1489,17 @@ _data = {
 "RESET": SubResource("Animation_mpqiy"),
 "trade_short_anim": SubResource("Animation_pik8c")
 }
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nxysl"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2r3w0"]
+texture = SubResource("CompressedTexture2D_nxysl")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.649497, 0.852289, 0.990049, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jliyt"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -13160,6 +13183,7 @@ offset_bottom = 662.0
 mouse_filter = 2
 
 [node name="BuyQueuedProgressButton" type="ProgressBar" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
 layout_mode = 0
 offset_left = -203.0
 offset_top = 37.0
@@ -13174,11 +13198,11 @@ show_percentage = false
 [node name="HighlightTradeButton" type="Panel" parent="TradeScreen/MySkills/ButtonControls"]
 visible = false
 layout_mode = 0
-offset_left = -203.0
-offset_top = 37.0
-offset_right = -97.0
-offset_bottom = 119.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_k4nby")
+offset_left = -205.0
+offset_top = 35.0
+offset_right = -95.0
+offset_bottom = 121.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5u18b")
 
 [node name="BuyQueuedButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
 modulate = Color(0.47451, 0.47451, 0.47451, 1)
@@ -13261,6 +13285,15 @@ layout_mode = 0
 offset_right = 100.0
 offset_bottom = 76.0
 
+[node name="HighlightSkipButton" type="Panel" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+layout_mode = 0
+offset_left = -97.0
+offset_top = 35.0
+offset_right = 13.0
+offset_bottom = 121.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_cyq8l")
+
 [node name="SkipRoundButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
 modulate = Color(0.47451, 0.47451, 0.47451, 1)
 layout_mode = 0
@@ -13314,6 +13347,15 @@ theme_override_colors/default_color = Color(0.961801, 0.613108, 0.586811, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]+10 TOKENS"
+
+[node name="SkipButtonTooltipHolder" type="Control" parent="TradeScreen/MySkills/ButtonControls/SkipRoundButton"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 53.0
+offset_top = -4.0
+offset_right = 93.0
+offset_bottom = 36.0
+mouse_filter = 2
 
 [node name="Control2" type="Control" parent="TradeScreen/MySkills/ButtonControls"]
 visible = false
@@ -13393,6 +13435,15 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]+10 TOKENS"
 
+[node name="HighlightShortButton" type="Panel" parent="TradeScreen/MySkills/ButtonControls"]
+visible = false
+layout_mode = 0
+offset_left = -97.0
+offset_top = 35.0
+offset_right = 13.0
+offset_bottom = 121.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2r3w0")
+
 [node name="ShortQueuedButton" type="Button" parent="TradeScreen/MySkills/ButtonControls"]
 visible = false
 modulate = Color(0.47451, 0.47451, 0.47451, 1)
@@ -13450,8 +13501,10 @@ text = "[center]-5 TOKENS"
 [node name="ShortButtonTooltipHolder" type="Control" parent="TradeScreen/MySkills/ButtonControls/ShortQueuedButton"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 50.0
+offset_top = -2.0
+offset_right = 90.0
+offset_bottom = 38.0
 mouse_filter = 2
 
 [node name="SellQueuedButton" type="Button" parent="TradeScreen/MySkills"]
@@ -14160,10 +14213,10 @@ color = Color(1, 1, 1, 0.717647)
 z_index = 5
 layout_mode = 3
 anchors_preset = 0
-offset_left = 229.0
-offset_top = 232.0
-offset_right = 269.0
-offset_bottom = 272.0
+offset_left = 225.0
+offset_top = 230.0
+offset_right = 265.0
+offset_bottom = 270.0
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
@@ -14539,6 +14592,10 @@ bus = &"sfx"
 [node name="nextMonthGood" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("137_4c02n")
 volume_db = 1.0
+bus = &"sfx"
+
+[node name="click_sfx" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("218_y6exr")
 bus = &"sfx"
 
 [node name="CardPlay" type="Node" parent="SFX"]
@@ -16234,6 +16291,8 @@ color = Color(0, 0, 0, 0.105882)
 [connection signal="mouse_entered" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_mouse_entered"]
 [connection signal="mouse_exited" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_mouse_exited"]
 [connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/BuyQueuedButton" to="." method="_on_buy_queued_button_pressed"]
+[connection signal="mouse_entered" from="TradeScreen/MySkills/ButtonControls/SkipRoundButton" to="." method="_on_skip_round_button_mouse_entered"]
+[connection signal="mouse_exited" from="TradeScreen/MySkills/ButtonControls/SkipRoundButton" to="." method="_on_skip_round_button_mouse_exited"]
 [connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/SkipRoundButton" to="." method="_on_skip_round_button_pressed"]
 [connection signal="pressed" from="TradeScreen/MySkills/ButtonControls/ManualStartRoundButton" to="." method="_on_skip_round_button_pressed"]
 [connection signal="mouse_entered" from="TradeScreen/MySkills/ButtonControls/ShortQueuedButton" to="." method="_on_short_queued_button_mouse_entered"]

@@ -213,6 +213,9 @@ func active_pill_1(mainscreen:main, mybutton = null):
 	if target_price < 1.00:
 		target_price = 1.00
 	
+	if mainscreen.current_price < 1:
+		target_price = mainscreen.current_price
+		
 	var vol : float = ((target_price/mainscreen.current_price)-1)
 	
 	mainscreen.pill_tick = true
@@ -306,11 +309,11 @@ func setup_desc_2(mainscreen:main = null, mybutton = null) -> String:
 	
 	
 func can_be_spawned_3(mainscreen:main, mybutton = null):
-#	if randi_range(1,3) == 1:
-#		return true
-#	else:
-#		return false
-	pass
+	if randi_range(1,2) == 1:
+		return true
+	else:
+		return false
+#	pass
 	
 func active_pill_3(mainscreen:main, mybutton = null):
 	
@@ -492,11 +495,11 @@ func setup_desc_6(mainscreen:main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_7(mainscreen:main, mybutton = null):
-	pass
-#	if randi_range(1,3) == 1:
-#		return true
-#	else:
-#		return false
+	#pass
+	if randi_range(1,2) == 1:
+		return true
+	else:
+		return false
 
 
 func active_pill_7(mainscreen:main, mybutton = null):
@@ -684,6 +687,8 @@ func active_pill_10(mainscreen:main, mybutton = null):
 	var action_done = 0
 	var forcount = mainscreen.skill_slot
 	
+	mainscreen.back_to_home_button.disabled = true
+	
 	while action_done < forcount:
 		print("12-22 PILL 10 ACTION COUNT IS ", action_done)
 		var target = mainscreen.queued_skills.get_child(0)
@@ -716,6 +721,7 @@ func active_pill_10(mainscreen:main, mybutton = null):
 		else:
 			target.free()
 	
+	mainscreen.back_to_home_button.disabled = false
 	
 	mainscreen.buy_queued_button.disabled = false
 	mainscreen.skip_round_button.disabled = false

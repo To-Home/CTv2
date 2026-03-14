@@ -483,6 +483,64 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 	else:
 		target.size.x = original_size
 	
+	
+func _input(event):
+	
+
+	if event.is_action_pressed("left_click"):
+
+
+		
+		if mouse_in_perk_buy == false:
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_perk_button.visible = false
+		
+		if mouse_in_pill1 == false:
+			if pill_1_tooltip_holder.get_child_count() > 0:
+				for x in pill_1_tooltip_holder.get_child_count():
+					pill_1_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_1_button.visible = false
+		
+		if mouse_in_pill2 == false:
+			if pill_2_tooltip_holder.get_child_count() > 0:
+				for x in pill_2_tooltip_holder.get_child_count():
+					pill_2_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_2_button.visible = false
+			
+#	if event.is_action_released("left_click"):
+#
+#
+	if event.is_action_pressed("right_click"):
+
+		if mouse_in_perk_buy == false:
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_perk_button.visible = false
+		
+		if mouse_in_pill1 == false:
+			if pill_1_tooltip_holder.get_child_count() > 0:
+				for x in pill_1_tooltip_holder.get_child_count():
+					pill_1_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_1_button.visible = false
+		
+		if mouse_in_pill2 == false:
+			if pill_2_tooltip_holder.get_child_count() > 0:
+				for x in pill_2_tooltip_holder.get_child_count():
+					pill_2_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_2_button.visible = false
+			
+			
+	
+
 func _ready():
 	
 	set_all_scales(mainscreen.bigger_tooltips)
@@ -1363,7 +1421,7 @@ func _ready():
 		
 		_on_new_cards_button_pressed()
 		
-		if mainscreen.tuto_current_step == 18:
+		if mainscreen.tuto_current_step == 18 or mainscreen.tuto_current_step == 18.1 or mainscreen.tuto_current_step == 18.2:
 			#confirm_button.disabled = true
 			reroll_shop_button.disabled = true
 			reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -2453,16 +2511,44 @@ func _on_upgrade_button_3_pressed():
 		mainscreen.token_text.shake_hori()
 				
 
+@onready var pill_1_tooltip_holder = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Pill1TooltipHolder
+@onready var highlight_pill_1_button = $Shop/RealShop/RealShopUI/ShopCardUpgrade/HighlightPill1Button
+@onready var pill_2_tooltip_holder = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Pill2TooltipHolder
+@onready var highlight_pill_2_button = $Shop/RealShop/RealShopUI/ShopCardUpgrade/HighlightPill2Button
+
+
 func _on_pill_button_pressed():
 
 	if mainscreen.tokens >= mainscreen.pill_buy_cost:
 		
 		
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-			buy_sfx.play()
-			mainscreen.add_new_pill(int(indexpill1))
-			mainscreen.tokens -= mainscreen.pill_buy_cost
-			pill_button_1.disabled = true	
+			if mainscreen.tokens <= mainscreen.pill_buy_cost + 5 and highlight_pill_1_button.visible == false and mainscreen.confirm_action == true:
+				var x = load("res://UIScripts/basic_tooltip.tscn")
+				var xx : basic_tooltip = x.instantiate()
+				xx.mainscreen = mainscreen
+				pill_1_tooltip_holder.add_child(xx)
+				var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+				var pos = Vector2(pill_1_tooltip_holder.global_position.x, pill_1_tooltip_holder.global_position.y)
+				xx.setup_tooltip(desc, pos)
+				highlight_pill_1_button.visible = true
+				
+				click_sfx.play()
+			
+			
+			
+			else:
+			
+				if pill_1_tooltip_holder.get_child_count() > 0:
+					for x in pill_1_tooltip_holder.get_child_count():
+						pill_1_tooltip_holder.get_child(x).queue_free()
+				
+				highlight_pill_1_button.visible = false
+				
+				buy_sfx.play()
+				mainscreen.add_new_pill(int(indexpill1))
+				mainscreen.tokens -= mainscreen.pill_buy_cost
+				pill_button_1.disabled = true	
 			
 				
 		else:
@@ -2479,10 +2565,34 @@ func _on_pill_button_2_pressed():
 		
 		
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-			buy_sfx.play()
-			mainscreen.add_new_pill(int(indexpill2))
-			mainscreen.tokens -= mainscreen.pill_buy_cost
-			pill_button_2.disabled = true	
+			
+			if mainscreen.tokens <= mainscreen.pill_buy_cost + 5 and highlight_pill_2_button.visible == false and mainscreen.confirm_action == true:
+				var x = load("res://UIScripts/basic_tooltip.tscn")
+				var xx : basic_tooltip = x.instantiate()
+				xx.mainscreen = mainscreen
+				pill_2_tooltip_holder.add_child(xx)
+				var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+				var pos = Vector2(pill_2_tooltip_holder.global_position.x, pill_2_tooltip_holder.global_position.y)
+				xx.setup_tooltip(desc, pos)
+				highlight_pill_2_button.visible = true
+				
+				click_sfx.play()
+			
+			
+			
+			else:
+			
+				if pill_2_tooltip_holder.get_child_count() > 0:
+					for x in pill_2_tooltip_holder.get_child_count():
+						pill_2_tooltip_holder.get_child(x).queue_free()
+				
+				highlight_pill_2_button.visible = false
+					
+					
+				buy_sfx.play()
+				mainscreen.add_new_pill(int(indexpill2))
+				mainscreen.tokens -= mainscreen.pill_buy_cost
+				pill_button_2.disabled = true	
 			
 				
 		else:
@@ -3675,7 +3785,11 @@ func _on_perk_button_mouse_exited():
 	perk_tooltip.visible = false
 
 
+var mouse_in_pill1 = false
+var mouse_in_pill2 = false
+
 func _on_pill_button_mouse_entered():
+	mouse_in_pill1 = true
 	if indexpill1 != null:
 		pill_tooltip_1.visible = true
 		pill_tooltip_name_1.text = "[b]" + tr(str(PillsDic.norm_items[str(indexpill1)]["name"]))
@@ -3695,6 +3809,7 @@ func _on_pill_button_mouse_entered():
 		setup_tooltip_ui()
 
 func _on_pill_button_mouse_exited():
+	mouse_in_pill1 = false
 	pill_tooltip_1.visible = false
 
 
@@ -3702,6 +3817,7 @@ func _on_pill_button_mouse_exited():
 
 
 func _on_pill_button_2_mouse_entered():
+	mouse_in_pill2 = true
 	if indexpill2 != null:
 		pill_tooltip_2.visible = true
 		pill_tooltip_name_2.text = "[b]" + tr(str(PillsDic.norm_items[str(indexpill2)]["name"]))
@@ -3721,6 +3837,7 @@ func _on_pill_button_2_mouse_entered():
 		setup_tooltip_ui()
 
 func _on_pill_button_2_mouse_exited():
+	mouse_in_pill2 = false
 	pill_tooltip_2.visible = false
 
 
@@ -3934,7 +4051,7 @@ func update_my_slots():
 
 func _on_confirm_button_pressed():
 	
-	if mainscreen.tuto_current_step != 18:
+	if mainscreen.tuto_current_step != 18 and mainscreen.tuto_current_step != 18.1 and mainscreen.tuto_current_step != 18.2:
 		buy_sfx.play()
 		
 		
@@ -5438,6 +5555,19 @@ func _on_upgrade_selected_card_button_pressed():
 @onready var perk_curse_particle_3 = $Shop/ShopSlots/PassiveSlot3/PerkCurseParticle3
 
 
+
+var mouse_in_perk_buy = false
+func _on_perk_buy_button_mouse_entered():
+	mouse_in_perk_buy = true
+
+
+func _on_perk_buy_button_mouse_exited():
+	mouse_in_perk_buy = false
+
+
+@onready var highlight_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/HighlightPerkButton
+@onready var perk_tooltip_holder = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkTooltipHolder
+
 func _on_buy_perk_button_pressed():
 	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
 	if perk_cost_real < 0:
@@ -5448,76 +5578,99 @@ func _on_buy_perk_button_pressed():
 		
 		#update_perk_collection()
 		
-		if mainscreen.next_perk_stack > 1:
-			#perk_select_title.text = tr("[center]SELECT NEW PERK [shake](x" + str(mainscreen.next_perk_stack) + ")")
-			passive_counter_text_1.visible = true
-			passive_counter_text_2.visible = true
-			passive_counter_text_3.visible = true
+		if (mainscreen.tokens <= perk_cost_real + 5 or (mainscreen.today_rework_day == 2 and mainscreen.tokens < perk_cost_real + 10)) and highlight_perk_button.visible == false and mainscreen.confirm_action == true:
+			var x = load("res://UIScripts/basic_tooltip.tscn")
+			var xx : basic_tooltip = x.instantiate()
+			xx.mainscreen = mainscreen
+			perk_tooltip_holder.add_child(xx)
+			var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+			var pos = Vector2(perk_tooltip_holder.global_position.x, perk_tooltip_holder.global_position.y)
+			xx.setup_tooltip(desc, pos)
+			highlight_perk_button.visible = true
 			
-			passive_counter_text_1.text = "[right]x" + str(mainscreen.next_perk_stack)
-			passive_counter_text_2.text = "[right]x" + str(mainscreen.next_perk_stack)
-			passive_counter_text_3.text = "[right]x" + str(mainscreen.next_perk_stack)
+			click_sfx.play()
+		
+		
+		
+		else:
+		
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
 			
-		else:
-			passive_counter_text_1.visible = false
-			passive_counter_text_2.visible = false
-			passive_counter_text_3.visible = false
-		
-		rareshop_sfx.play()
-		mainscreen.tokens -= perk_cost_real
-		
-		
-		mainscreen.temp_additional_perk_cost += 5
-		
-		if perk_cursed == true:
-			reroll_cursed_perks()
-			perk_curse_particle_1.emitting = true
-			perk_curse_particle_2.emitting = true
-			perk_curse_particle_3.emitting = true
+			highlight_perk_button.visible = false
 			
-			slot_p_1_button.self_modulate = Color.html("8685eb")
-			slot_p_2_button.self_modulate = Color.html("8685eb")
-			slot_p_3_button.self_modulate = Color.html("8685eb")
 			
-		else:
-			perk_curse_particle_1.emitting = false
-			perk_curse_particle_2.emitting = false
-			perk_curse_particle_3.emitting = false
-			slot_p_1_button.self_modulate = Color.html("ffc165")
-			slot_p_2_button.self_modulate = Color.html("ffc165")
-			slot_p_3_button.self_modulate = Color.html("ffc165")
-		
-		if mainscreen.cursed_shop_chance > randf_range(1,100):
-			perk_cursed = true
-		else:
-			perk_cursed = false
-		
-		perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
-		if perk_cost_real < 0:
-			perk_cost_real = 0
-		
-		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + tr("[/color] TOKENS")
-		
-		adjust_font_size(perk_price_text, 18, 8, 3)
-		
-		#shop_perk_panel.bounce()
-		#buy_perk_button.disabled = true
-#		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
-#
-		#shop_perk_buy_panel.modulate = Color.DARK_GRAY
-		
-		if mainscreen.enable_flash == true:
-			mainscreen.ap.play("shop_trigger_off")
-		else:
-			mainscreen.ap.play("shop_trigger_off_noflash")
+			if mainscreen.next_perk_stack > 1:
+				#perk_select_title.text = tr("[center]SELECT NEW PERK [shake](x" + str(mainscreen.next_perk_stack) + ")")
+				passive_counter_text_1.visible = true
+				passive_counter_text_2.visible = true
+				passive_counter_text_3.visible = true
+				
+				passive_counter_text_1.text = "[right]x" + str(mainscreen.next_perk_stack)
+				passive_counter_text_2.text = "[right]x" + str(mainscreen.next_perk_stack)
+				passive_counter_text_3.text = "[right]x" + str(mainscreen.next_perk_stack)
+				
+			else:
+				passive_counter_text_1.visible = false
+				passive_counter_text_2.visible = false
+				passive_counter_text_3.visible = false
+			
+			rareshop_sfx.play()
+			mainscreen.tokens -= perk_cost_real
+			
+			
+			mainscreen.temp_additional_perk_cost += 5
+			
+			if perk_cursed == true:
+				reroll_cursed_perks()
+				perk_curse_particle_1.emitting = true
+				perk_curse_particle_2.emitting = true
+				perk_curse_particle_3.emitting = true
+				
+				slot_p_1_button.self_modulate = Color.html("8685eb")
+				slot_p_2_button.self_modulate = Color.html("8685eb")
+				slot_p_3_button.self_modulate = Color.html("8685eb")
+				
+			else:
+				perk_curse_particle_1.emitting = false
+				perk_curse_particle_2.emitting = false
+				perk_curse_particle_3.emitting = false
+				slot_p_1_button.self_modulate = Color.html("ffc165")
+				slot_p_2_button.self_modulate = Color.html("ffc165")
+				slot_p_3_button.self_modulate = Color.html("ffc165")
+			
+			if mainscreen.cursed_shop_chance > randf_range(1,100):
+				perk_cursed = true
+			else:
+				perk_cursed = false
+			
+			perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
+			if perk_cost_real < 0:
+				perk_cost_real = 0
+			
+			perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + tr("[/color] TOKENS")
+			
+			adjust_font_size(perk_price_text, 18, 8, 3)
+			
+			#shop_perk_panel.bounce()
+			#buy_perk_button.disabled = true
+	#		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	#
+			#shop_perk_buy_panel.modulate = Color.DARK_GRAY
+			
+			if mainscreen.enable_flash == true:
+				mainscreen.ap.play("shop_trigger_off")
+			else:
+				mainscreen.ap.play("shop_trigger_off_noflash")
 
-		#await get_tree().create_timer(0.1).timeout 
-		
-		show_passive_selection_screen()
-		update_perk_collection()
-		
-		if mainscreen.tuto_current_step == 22:
-			mainscreen.tuto_current_step += 1
+			#await get_tree().create_timer(0.1).timeout 
+			
+			show_passive_selection_screen()
+			update_perk_collection()
+			
+			if mainscreen.tuto_current_step == 22:
+				mainscreen.tuto_current_step += 1
 		
 	else:
 		nobuy_sfx.play()
@@ -6041,3 +6194,4 @@ func setup_tooltip_ui():
 	adjust_font_size(tooltip_desc_tag_gift, 16, 8, 60)
 	adjust_font_size(gift_pill_tooltip_name_1, 16, 8, 14)
 	
+

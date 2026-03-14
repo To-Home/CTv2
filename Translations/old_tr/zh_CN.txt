@@ -1,0 +1,474 @@
+#: items/PassiveDic.gd
+#| msgid ""
+#| "3 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+#| "\n"
+#| "NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+"\n"
+"NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"+5 DAILY TOKENS. WEEKLY TARGET INCREASED.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "CARDS NEEDED FOR COMBO -1\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"CARDS NEEDED FOR COMBO -1\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECIEVE NO INTEREST."
+msgstr "在每天结束时获得+3额外代币，但无法收到利息。"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "FIRST FIVE CARDS IN QUEUE WILL HAVE NO EFFECT. THE OTHER FIVE CARDS WILL "
+#| "GET +1 TRIGGER COUNT.\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"CARDS QUEUED IN THE FIRST HALF WILL HAVE NO EFFECT. ALL OTHER CARDS WILL GET "
+"+1 TRIGGER COUNT.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"SHARES WILL ONLY BE SOLD AT THE END OF FRIDAY.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr "您必须在选卡时选择额外选项。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF A SINGLE CARD TRIGGERS FIVE OR MORE TIMES IN A SINGLE DAY, DELETE IT."
+msgstr "如果单张卡牌在一天内触发五次或更多次，则将其删除。"
+
+#: items/PassiveDic.gd
+msgid "DELETE A RANDOM CARD IN QUEUE EVERYTIME A COMBO IS TRIGGERED."
+msgstr "每次触发连击时，从队列中随机删除一张卡牌。"
+
+#: items/PassiveDic.gd
+msgid ""
+"LAST GREEN CARD IN QUEUE WILL PLAY NO EFFECT.\n"
+"LAST RED CARD IN QUEUE WILL PLAY NO EFFECT."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE "
+"DECK."
+msgstr "每天结束时，将一张随机编号的公牛或熊卡牌加入卡组。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AFTER ALL CARDS TRIGGER, LOCK THREE RANDOM CARDS.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL THE NEXT DAY."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.05X"
+msgid ""
+"ALL CARD'S PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "CARDS NEEDED FOR COMBO -1\n"
+#| "\n"
+#| "(EFFECT REMOVED IN 5 DAYS)"
+msgid ""
+"-2 CARD QUEUE SLOT.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP IS SIGNIFICANTLY INCREASED.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "REQUIRED CARD COUNT TO TRIGGER COMBOS -1\n"
+#| "(MINIMUM: 2)"
+msgid ""
+"REQUIRED CARD COUNT TO TRIGGER COMBOS +2.\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN EXTRA TOKENS BASED ON HOW MUCH YOU "
+"OVERACHIEVED THE TARGET."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"SHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK."
+msgstr ""
+"独特\n"
+"\n"
+"股份只会在每周结束时自动卖出。"
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU CAN ALWAYS CHOOSE TO SHORT SELL."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "SKIPPING DAYS ARE DISALLOWED.\n"
+#| "TRADING WILL GIVE +3 TOKENS INSTEAD."
+msgid ""
+"UNIQUE\n"
+"\n"
+"SKIPPING DAYS ARE DISALLOWED.\n"
+"REGULAR TRADING WILL GIVE +5 TOKENS INSTEAD."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgid ""
+"UNIQUE\n"
+"\n"
+"YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN +1 TOKEN FOR EVERY TWO CARDS IN DECK."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"AT THE END OF EACH WEEK, GAIN +1 MAX PILL SLOT."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "SKIPPING DAYS ARE DISALLOWED.\n"
+#| "TRADING WILL GIVE +3 TOKENS INSTEAD."
+msgid ""
+"UNIQUE\n"
+"\n"
+"SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid "EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgid ""
+"UNIQUE\n"
+"\n"
+"EVERYTIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEK 8 IS THE NEW TARGET."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"DAILY TOKENS REDUCED TO 3."
+msgstr ""
+"独特\n"
+"\n"
+"每日代币减少至3。"
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "WEEKLY TARGET INCREASED BY +20%."
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEKLY TARGETS INCREASED."
+msgstr ""
+
+#: items/PassiveDic.gd
+msgid ""
+"UNIQUE\n"
+"\n"
+"COST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER."
+msgstr ""
+
+#: items/PassiveDic.gd
+#| msgid ""
+#| "UNIQUE\n"
+#| "\n"
+#| "WEEKLY TARGET INCREASED BY +20%."
+msgid ""
+"UNIQUE\n"
+"\n"
+"WEEKLY TARGETS FURTHER INCREASED."
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]第 "
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]TYPE\n"
+msgid "[right]INTERN"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]NORMAL"
+msgid "[right]JUNIOR"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]NORMAL"
+msgid "[right]SENIOR"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]DEMO 0.2"
+msgid "[right]DIRECTOR"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]HARD"
+msgid "[right]CHAIRMAN"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+#| msgid "[right]NIGHTMARE"
+msgid "[right]OLIGARCH"
+msgstr ""
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]已晋升"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]第 "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]已解雇"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]OVERFLOW"
+msgstr "[right][color=red]溢出"
+
+#: items/PillsDic.gd
+msgid "WHITE POWDER"
+msgstr "白色粉末"
+
+#: items/PillsDic.gd
+msgid "SLEEPING PILL"
+msgstr "安眠药"
+
+#: items/PillsDic.gd
+msgid "PAINKILLER"
+msgstr "止痛药"
+
+#: items/PillsDic.gd
+msgid "ANTI-DEPRESSANT"
+msgstr "抗抑郁药"
+
+#: items/PillsDic.gd
+msgid "RELAXANT"
+msgstr "松弛剂"
+
+#: items/PillsDic.gd
+msgid "STIMULANT"
+msgstr "兴奋剂"
+
+#: items/PillsDic.gd
+msgid "PSYCHEDELIC"
+msgstr "致幻剂"
+
+#: items/PillsDic.gd
+msgid "COCKTAIL"
+msgstr "鸡尾酒"
+
+#: items/PillsDic.gd
+msgid "VITAMINS"
+msgstr "维生素"
+
+#: items/PillsDic.gd
+msgid "DEWORMER"
+msgstr "驱虫药"
+
+#: items/PillsDic.gd
+msgid "DIGESTIVE"
+msgstr "消化药"
+
+#: items/PillsDic.gd
+#| msgid "PRICE"
+msgid "ICE"
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE "
+"AND REDRAW THEM."
+msgstr "若在市场开放时使用，永久删除队列中的前五张卡牌并重新抽取它们。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PRICE -$10.\n"
+"\n"
+"THIS PILL CANNOT SET PRICE TO BELOW $1."
+msgstr ""
+"若在市场开放时使用，股价-$10。\n"
+"\n"
+"此药丸不能使股价低于$1。"
+
+#: items/PillsDic.gd
+msgid "IF USED DURING WEEKLY EVENT SELECTION, REROLL EVENT."
+msgstr "若在每周事件选择期间使用，重新抽取事件。"
+
+#: items/PillsDic.gd
+msgid ""
+"DOUBLES TOKENS. \n"
+"(MAX +25)"
+msgstr ""
+"代币翻倍。\n"
+"(最多+25)"
+
+#: items/PillsDic.gd
+#| msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
+msgid ""
+"IF USED WHEN MARKET IS OPEN, RESET COST FOR MOVING AND DISCARDING CARDS."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST "
+"CARD IN QUEUE."
+msgstr "若在市场开放时使用，给予队列中第一张卡牌永久+1触发次数。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS."
+msgstr "若在卡牌选择期间使用，将所有卡牌替换为随机稀有卡牌。"
+
+#: items/PillsDic.gd
+#| msgid "FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS."
+msgid ""
+"FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS.\n"
+"\n"
+"(CANNOT CREATE ANOTHER COCKTAIL)"
+msgstr ""
+
+#: items/PillsDic.gd
+#| msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE BOOSTED BY +0.05X"
+msgid "ALL CARD'S PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND "
+"REDRAW THEM."
+msgstr "若在市场开放时使用，永久删除队列中的前两张卡牌并重新抽取它们。"
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
+msgstr "若在市场开放时使用，弃掉并重抽队列中的所有卡牌。"
+
+#: items/PillsDic.gd
+#| msgid ""
+#| "UNCOMMON\n"
+#| "\n"
+#| "EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARD'S PRICE "
+#| "MODIFYING EFFECTS ARE TEMPORARILY BOOSTED BY +0.01X."
+msgid ""
+"IF USED WHEN MARKET IS OPEN, ALL CARD'S PRICE MODIFYING EFFECTS ARE "
+"TEMPORARILY BUFFED BY +1.00X FOR THE DAY."
+msgstr ""
+
+#: items/PillsDic.gd
+msgid "PILL NOT FOUND YET"
+msgstr ""
+
+#: etcContent/pill_0.gd
+msgid "SELL (+"
+msgstr "卖出 (+"
+
+#: etcContent/pill_0.tscn
+msgid "USE"
+msgstr "使用"

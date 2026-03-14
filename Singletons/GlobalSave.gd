@@ -2,6 +2,12 @@ extends Resource
 class_name global_save
 
 
+#LATEST GAME
+@export var last_difficulty = -1
+@export var last_char = 1
+
+
+
 #UPDATE NOTE
 @export var update_036_booted = false
 @export var update_040_booted = false

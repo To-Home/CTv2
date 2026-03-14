@@ -381,6 +381,8 @@ func setup_button(internal = false, only_visuals = false):
 			var c = Callable(ItemDic, "setup_on_draw_" + str(myindex))
 			c.call(mainscreen, self)
 			already_drawn = true
+#		elif mainscreen.on_load == true:
+#			already_drawn = true
 		
 func _on_pressed_gen_chart():
 	if myindex != null and cooldown_progress_bar.visible == false:
@@ -549,10 +551,11 @@ func update_cooldown():
 
 
 
-
+var mouse_is_in = false
 
 func _on_mouse_entered():
 	#setup_text_size()
+	mouse_is_in = true
 	
 	if mainscreen != null:
 		if mainscreen.tutorial_enabled == true:
@@ -586,7 +589,7 @@ func _on_mouse_entered():
 					setup_applied_perk_tooltip()
 				
 				
-				if disabled == false:
+				if disabled == false and skill_tooltip_holder.get_child_count() == 0:
 						
 					skill_tooltip.visible = true
 					tooltip_name.text = "[b]" + tr(str(ItemDic.norm_items[str(myindex)]["name"]))
@@ -797,6 +800,7 @@ func _on_mouse_entered():
 
 
 func _on_mouse_exited():
+	mouse_is_in = false
 	if is_dragging == false and mainscreen != null:
 		#self.modulate = Color.BLACK
 #		if view_only == false:
@@ -827,14 +831,16 @@ func _on_mouse_exited():
 		if self == mainscreen.mode_move_target_1 or self == mainscreen.mode_discard_target or self == mainscreen.mode_merge_target:
 			pass
 		else:
-			skillmode_thumb.visible = false
-			skillmode_thumb_outline.visible = false
+			if skill_tooltip_holder.get_child_count() == 0:
+				skillmode_thumb.visible = false
+				skillmode_thumb_outline.visible = false
 		
 var mouse_inside = false
 
 
 @onready var cant_move_audio = $CantMoveAudio
 
+@onready var skill_tooltip_holder = $SkillTooltipHolder
 
 func _on_pressed():
 	
@@ -849,35 +855,63 @@ func _on_pressed():
 				blip.play()
 				
 			elif mainscreen.tokens >= mainscreen.hand_modify_cost and mainscreen.mode_move_target_1 != self:
-				mainscreen.tokens -= mainscreen.hand_modify_cost
-				mainscreen.moved_card.emit()
-				var parent = self.get_parent()
-				var myplace = self.get_index()
-				var targetplace = mainscreen.mode_move_target_1.get_index()
-
-				parent.move_child(self, targetplace)
-				parent.move_child(mainscreen.mode_move_target_1, myplace)
 				
-				
-				skillmode_thumb.visible = false
-				skillmode_thumb_outline.visible = false
-				mainscreen.mode_move_target_1.skillmode_thumb.visible = false
-				mainscreen.mode_move_target_1 = null
-				
-				
-				
-				mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
-				blip.play()
-				if mainscreen.modify_reset == true:
-					mainscreen.hand_mode_norm = true
-#				else:
-#					mainscreen.disable_all_skill()
-#					mainscreen.queue_reenable = true
+				if mainscreen.tokens <= mainscreen.hand_modify_cost + 5 and mainscreen.hand_modify_cost > 5 and skill_tooltip_holder.get_child_count() == 0 and mainscreen.confirm_action == true:
+					skill_tooltip_holder.visible  = true
+					var x = load("res://UIScripts/basic_tooltip.tscn")
+					var xx : basic_tooltip = x.instantiate()
+					xx.mainscreen = mainscreen
+					skill_tooltip_holder.add_child(xx)
+					var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO MOVE?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+					var pos = Vector2(skill_tooltip_holder.global_position.x, skill_tooltip_holder.global_position.y)
+					xx.setup_tooltip_top_right(desc, pos)
+					#highlight_trade_button.visible = true
 					
-				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
-					mainscreen.tutorial.unhighlight_nodes()
-					await get_tree().create_timer(1).timeout
-					mainscreen.tuto_current_step += 1
+					skill_tooltip.visible = false
+					
+					mainscreen.click_sfx.play()
+					
+					skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/moveframe.gif")
+					skillmode_thumb_outline.visible = true
+				
+				else:
+					
+					if skill_tooltip_holder.get_child_count() > 0:
+						for x in skill_tooltip_holder.get_child_count():
+							skill_tooltip_holder.get_child(x).queue_free()
+					
+					skill_tooltip_holder.visible = false
+					
+					
+					mainscreen.tokens -= mainscreen.hand_modify_cost
+					mainscreen.moved_card.emit()
+					var parent = self.get_parent()
+					var myplace = self.get_index()
+					var targetplace = mainscreen.mode_move_target_1.get_index()
+
+					parent.move_child(self, targetplace)
+					parent.move_child(mainscreen.mode_move_target_1, myplace)
+					
+					
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
+					mainscreen.mode_move_target_1.skillmode_thumb.visible = false
+					mainscreen.mode_move_target_1 = null
+					
+					
+					
+					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+					blip.play()
+					if mainscreen.modify_reset == true:
+						mainscreen.hand_mode_norm = true
+	#				else:
+	#					mainscreen.disable_all_skill()
+	#					mainscreen.queue_reenable = true
+						
+					if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
+						mainscreen.tutorial.unhighlight_nodes()
+						await get_tree().create_timer(1).timeout
+						mainscreen.tuto_current_step += 1
 
 				
 			elif mainscreen.mode_move_target_1 == self:
@@ -962,28 +996,54 @@ func _on_pressed():
 #			if mainscreen.mode_discard_target == self:
 #				mainscreen.mode_discard_target = null
 				if mainscreen.tokens >= mainscreen.hand_modify_cost and is_locked == false:
-					mainscreen.tokens -= mainscreen.hand_modify_cost
-					mainscreen.discarded_card.emit()
+					if mainscreen.tokens <= mainscreen.hand_modify_cost + 5 and mainscreen.hand_modify_cost > 5 and skill_tooltip_holder.get_child_count() == 0 and mainscreen.confirm_action == true:
+						skill_tooltip_holder.visible  = true
+						var x = load("res://UIScripts/basic_tooltip.tscn")
+						var xx : basic_tooltip = x.instantiate()
+						xx.mainscreen = mainscreen
+						skill_tooltip_holder.add_child(xx)
+						var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO DISCARD?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+						var pos = Vector2(skill_tooltip_holder.global_position.x, skill_tooltip_holder.global_position.y)
+						xx.setup_tooltip_top_right(desc, pos)
+						#highlight_trade_button.visible = true
+						
+						skill_tooltip.visible = false
+						
+						mainscreen.click_sfx.play()
+						
+						skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/trash2frame.gif")
+						skillmode_thumb_outline.visible = true
 					
-					grey_block.visible = true
-					skillmode_thumb.visible = false
-					skillmode_thumb_outline.visible = false
+					else:
 					
-					mainscreen.remove_skill(self)
-					
-					
-					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
-					
-					blip.play()
-					if mainscreen.modify_reset == true:
-						mainscreen.hand_mode_norm = true
+						if skill_tooltip_holder.get_child_count() > 0:
+							for x in skill_tooltip_holder.get_child_count():
+								skill_tooltip_holder.get_child(x).queue_free()
+						
+						skill_tooltip_holder.visible = false
+						
+						mainscreen.tokens -= mainscreen.hand_modify_cost
+						mainscreen.discarded_card.emit()
+						
+						grey_block.visible = true
+						skillmode_thumb.visible = false
+						skillmode_thumb_outline.visible = false
+						
+						mainscreen.remove_skill(self)
+						
+						
+						mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+						
+						blip.play()
+						if mainscreen.modify_reset == true:
+							mainscreen.hand_mode_norm = true
 
-	#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
-	#					mainscreen.tutorial.unhighlight_nodes()
-	#					await get_tree().create_timer(1).timeout
-	#					mainscreen.tuto_current_step += 1
-					
-					#mainscreen.event_pickers_setup()
+		#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+		#					mainscreen.tutorial.unhighlight_nodes()
+		#					await get_tree().create_timer(1).timeout
+		#					mainscreen.tuto_current_step += 1
+						
+						#mainscreen.event_pickers_setup()
 					
 				else:
 					cant_move_audio.play()
@@ -1056,9 +1116,26 @@ func _input(event):
 #			desc.connected_button = self
 #
 #			if is_dragging == false:
-
+		
+		if event.is_action_pressed("right_click"):
+			if mouse_is_in == false:
+				if skill_tooltip_holder.get_child_count() > 0:
+					for x in skill_tooltip_holder.get_child_count():
+						skill_tooltip_holder.get_child(x).queue_free()
+				
+					skill_tooltip_holder.visible = false
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
+				
 		if event.is_action_pressed("left_click"):
-			pass
+			if mouse_is_in == false:
+				if skill_tooltip_holder.get_child_count() > 0:
+					for x in skill_tooltip_holder.get_child_count():
+						skill_tooltip_holder.get_child(x).queue_free()
+				
+					skill_tooltip_holder.visible = false
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
 #			animation_player.stop()
 #			animation_player.play("inactive_bount")
 #			if mouse_inside == true:

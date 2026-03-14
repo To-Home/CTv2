@@ -1,0 +1,5878 @@
+# LANGUAGE translation for Insider Trading for the following files:
+# res://MainScreen.tscn
+# res://MainScreen.gd
+# res://items/ItemDic.gd
+# res://start_screen.tscn
+# res://start_screen.gd
+# res://Singletons/SaveNum.gd
+# res://Tutorial.gd
+# res://EndReports/daily_report.tscn
+# res://EndReports/daily_report.gd
+# res://EndReports/day_end_shop.gd
+# res://EndReports/day_end_shop.tscn
+# res://MySkills/my_passive_0.tscn
+# res://MySkills/my_passive_0.gd
+# res://MySkills/my_skill_0.tscn
+# res://MySkills/my_skill_0.gd
+# res://settings.tscn
+# res://settings.gd
+# res://deck_display.gd
+# res://deck_display.tscn
+# res://items/PassiveDic.gd
+# res://history_box_0.tscn
+# res://history_box_0.gd
+# res://items/PillsDic.gd
+# res://etcContent/pill_0.gd
+# res://etcContent/pill_0.tscn
+# res://EndReports/PoolIcon0.gd
+#
+# FIRST AUTHOR < EMAIL @ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Insider Trading\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-02-19 19:02-0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "HELLO, INTERN!"
+msgstr "はじめまして、インターンさん。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"WELCOME TO THE TEAM."
+msgstr ""
+"\n"
+"チームへようこそ。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"I'M YOUR SUPERVISOR, AND I'LL GUIDE YOU THROUGH YOUR JOB."
+msgstr ""
+"\n"
+"私は指導担当です。この仕事における業務内容についてご案内します。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOUR GOAL IS TO MAKE MONEY OFF THE MARKET BY TRADING STOCKS."
+msgstr "あなたの仕事は、株式取引を通じてマーケットで利益を上げることです。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AT THE END OF EVERY FRIDAY, WE'LL CHECK IF YOUR BALANCE AT LEAST MEETS THE "
+"TARGET AMOUNT."
+msgstr ""
+"毎週金曜日の業務終了時に、口座残高が所定の最低目標金額に達しているかを確認し"
+"ます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"IF YOU FAIL TO REACH THE TARGET, YOU'LL BE [color=firebrick]FIRED[/color], "
+"IMMEDIATELY."
+msgstr ""
+"目標金額に達しなかった場合は、即座に[color=firebrick]クビ[/color]になります。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"YOUR BALANCE WILL RESET TO $1000 EVERY WEEK; STILL, YOU'LL BE GIVEN A BONUS "
+"BASED ON YOUR OVERACHIEVEMENT."
+msgstr ""
+"毎週、口座残高は$1000にリセットされます。ただし、目標超過達成した場合は、その"
+"達成度合いに応じてボーナスが支給されます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"FOR THE [color=gold]DEMO VERSION[/color], YOU MUST SURVIVE 3 WEEKS, OR 15 "
+"DAYS, TO WIN YOUR [color=green]PROMOTION[/color]."
+msgstr ""
+"[color=gold]体験版[/color]では、 [color=green]昇進[/color]をするために、3週"
+"間、つまり15日間の営業日を耐え抜く必要があります。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AS AN [color=gold]INTERN[/color], YOU MUST SURVIVE 6 WEEKS, OR 30 DAYS, TO "
+"WIN YOUR [color=green]PROMOTION[/color]."
+msgstr ""
+"[color=gold]インターン[/color]としては、 [color=green]昇進[/color]をするため"
+"に、６週間、つまり30日間の営業日を耐え抜く必要があります。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "ENOUGH SAID, LET'S GET INTO WORK. CLICK START TO BEGIN YOUR DAY."
+msgstr ""
+"では、説明は以上です。早速業務を始めましょう。 「スタート」をクリックして、本"
+"日の業務を開始してください。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AT THE START OF EACH DAY, TEN CARDS WILL BE DRAWN FROM YOUR DECK."
+msgstr "毎日の開始時にデッキから10枚のカードが引かれます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WE CONTROL THE DAILY STOCK PRICES THROUGH THESE CARDS. HOVER OVER THEM, TO "
+"SEE EACH OF THEIR EFFECTS."
+msgstr ""
+"これらのカードを使って、その日の株価をコントロールします。各カードにマウスを"
+"合わせて、それぞれの効果を確認しましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "CARDS WILL TRIGGER FROM LEFT TO RIGHT ONCE THE MARKET OPENS."
+msgstr "マーケットが開くと、カードは左から右へと順番に発動します。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"GENERALLY, YOU'D WANT TO `TRADE' WHEN THE PRICE IS EXPECTED TO RISE, AND "
+"`SKIP' IF NOT."
+msgstr ""
+"株価が上がりそうなときは「トレード」、そうでないときは「スキップ」を選びま"
+"す。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AS WE ARE SEEING A LOT OF BULLS TODAY, LET'S GIVE `TRADE' A TRY."
+msgstr "今日はブルのカードが多いので、「トレード」を試してみましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "NOW WATCH HOW THESE NUMBERS MOVE, AS YOU MAKE YOUR PURCHASE..."
+msgstr "それでは、購入しながら数値の動きを見てみましょう・・・"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"CLICKING 'TRADE' WILL BUY AS MANY SHARES AS YOU CAN AFFORD WITH YOUR BALANCE."
+msgstr ""
+"「トレード」をクリックすると、所持金の範囲内で購入可能な最大数の株を自動で購"
+"入します。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AFTERWARDS, YOUR CARDS WILL TRIGGER ONE BY ONE, AFFECTING THE PRICE. LET'S "
+"SEE THEM GO!"
+msgstr "カードが順番に発動し、株価が動いていきます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"ONCE THE CARDS FINISH TRIGGERING, ALL YOUR SHARES WILL BE SOLD AT A NEW "
+"PRICE. LOOK!"
+msgstr ""
+"カードの発動がすべて完了すると、保有している株は新しい株価ですべて売却されま"
+"す。確認してみましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"SPLENDID!\n"
+"HONEST PAY, FOR HONEST WORK.\n"
+"YOU MADE [color=gold]$60[/color], JUST LIKE THAT."
+msgstr ""
+"お見事！\n"
+"正当な働きには、正当な報酬が与えられます。\n"
+"[color=gold]$60[/color]をあっさり獲得しました。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "OK, NOW LET'S HEAD OVER TO THE AFTERMARKET."
+msgstr "続いて、アフターマーケットに移りましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WHEN EACH DAY IS OVER, YOU'LL GET TO CHOOSE TWO NEW CARDS TO ADD TO YOUR "
+"DECK."
+msgstr "1日の終わりに、デッキに追加する新しいカードを2枚選ぶことができます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
+"THEN, PRESS CONFIRM TO CONTINUE."
+msgstr ""
+"赤のカードを1枚、緑のカードを1枚選択してください。\n"
+"その後、「確定」を押して次に進みます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "NEXT, WE HAVE THE SHOP."
+msgstr "次はショップへ。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "HERE, YOU CAN BUY UPGRADES USING TOKENS."
+msgstr "ここでは、TOKENを消費して、アップグレードを購入できます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "PILLS OVER HERE ARE SINGLE USE..."
+msgstr "ピルは、使用すると消費されます・・・"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AND PERKS HERE, LAST FOREVER."
+msgstr "こちらのPERKSは、永久に効果が続きます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"I'LL GIVE YOU A FEW TOKENS, SO YOU CAN GET A FEEL FOR THINGS.\n"
+"WHEN YOU ARE READY, HEAD ON OVER TO THE NEXT DAY."
+msgstr ""
+"TOKENをいくつか渡します。自由に試して、\n"
+"準備ができたら次の日へ進みましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WELCOME TO YET ANOTHER WONDERFUL DAY!"
+msgstr "今日も良い一日のスタートです！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"SOMETHING SEEMS A BIT DIFFERENT TODAY, DOESN'T IT? THOSE CARDS ARE "
+"[color=gold][shake]SHINY!"
+msgstr ""
+"今日は少し様子が違いますね。あのカードが[color=gold][shake]光っています！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WHEN FIVE OR MORE CARDS WITH THE SAME TYPES CONNECT, THEY FORM A COMBO."
+msgstr "同じタイプのカードが5枚以上並ぶと、コンボが発生します。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"CAREFUL, I'M NOT TALKING ABOUT COLORS.\n"
+"I'M TALKING ABOUT TYPES, AS IN BULLS, BEARS, OR INVESTORS!"
+msgstr ""
+"勘違いしないでください。色ではなく「タイプ」です。\n"
+"ブル、ベア、投資家などを指します。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"ALL CARDS IN A COMBO WILL TRIGGER TWICE, AND GIVE YOU +2 TOKENS AS A BONUS."
+msgstr "コンボが発生すると、カードはすべて2回発動し、TOKENを+2獲得できます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"USE THESE COMBOS TO YOUR ADVANTAGE!\n"
+"MARKET IS ALL ABOUT RIDING THAT MOMENTUM."
+msgstr ""
+"コンボを有効に使うことが鍵です！\n"
+"マーケットは勢いに乗ることがすべてです。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"NOW, BEFORE YOU CLICK THAT TRADE BUTTON, I'D ADVISE YOU TO PUSH THIS COMBO "
+"EVEN FURTHER."
+msgstr ""
+"「トレード」をクリックする前に、このコンボをもう一段階伸ばしておきましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU CAN MOVE OR DISCARD CARDS IN YOUR HAND BY USING TOKENS."
+msgstr "手札のカードは、TOKENを消費して移動や破棄ができます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"FIRST ACTION EACH DAY IS FREE.\n"
+"[color=gold]MOVE[/color] THE HIGHLIGHTED CARDS TO EXTEND THE COMBO."
+msgstr ""
+"1日の最初のアクションはコストがかかりません。\n"
+"[color=gold]強調表示されたカードを[/color]移動して、コンボを広げましょう。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WONDERFUL!\n"
+"NOW, CLICK TRADE WHEN YOU ARE READY, AND GO THROUGH THE REST OF THE DAY "
+"ALONE.\n"
+"I'LL COME SEE YOU TOMORROW."
+msgstr ""
+"完璧です！\n"
+"準備ができたら「トレード」を選び、今日は一人で進めてみましょう。\n"
+"また明日、様子を見に来ます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "YOU SEEM TO BEING DOING WELL SO FAR."
+msgstr "ここまでは、問題なく進んでいますね。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"BUT WAIT, YOUR CARDS SEEM TO BE ON THE [color=firebrick]BEARISH[/color] SIDE "
+"TODAY."
+msgstr "ただし、今日はカードが[color=firebrick]弱気[/color]寄りのようです。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
+"THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
+msgstr ""
+"ですが、心配はいりません！今週はまだ数日残っていますし、目標金額も十分に達成"
+"できそうです。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
+"THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!"
+msgstr ""
+"でも、心配はいりません！今週はまだ数日残っていますし、すでに目標金額は達成し"
+"ています！"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING."
+msgstr "ここは一度落ち着いて、「スキップ」を選ぶのが良さそうです。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T "
+"NEED TO TRADE EVERY DAY."
+msgstr ""
+"毎週の終わりに所持金は$１０００にリセットされます。そのため、毎日トレードする"
+"必要はありません。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA "
+"TOKENS."
+msgstr ""
+"私としては、できるだけスキップすることをおすすめします。スキップすると、10 "
+"TOKENが追加で獲得できます。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING."
+msgstr "ちなみに・・・スキップするなら株価は下げておく方が有利です。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE "
+"THAN THEY COULD AFFORD!\n"
+"YOU DON'T WANT TO BE IN THAT POSITION, DO YOU?"
+msgstr ""
+"昔、株価を上げすぎて手が出なくなったインターンがいたそうです！\n"
+"そんな状況にはなりたくないでしょう？"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T."
+msgstr ""
+"忘れないでください。所持金は毎週リセットされますが、株価はリセットされませ"
+"ん。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"DON'T WORRY IF THIS SOUNDS CONFUSING AT THE MOMENT.\n"
+"ALL WILL MAKE SENSE IN TIME."
+msgstr ""
+"今は少し分かりづらく感じるかもしれませんが、心配はいりません。\n"
+"いずれすべて理解できるようになります。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WELL THEN, THAT'S ALL I HAD TO SAY FOR NOW.\n"
+"I'LL LEAVE THE REST FOR YOU TO FIGURE OUT ON YOUR OWN."
+msgstr ""
+"今回の説明はここまでです。\n"
+"あとは自分なりに試してみてください。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid "THANKS FOR HEARING ME OUT."
+msgstr "最後まで説明を聞いていただき、ありがとうございました。"
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"PLEASE TRY NOT TO GET FIRED.\n"
+"I WISH YOU THE BEST OF LUCK!"
+msgstr ""
+"クビにならないように気をつけてください。\n"
+"応援しています。"
+
+#: MainScreen.tscn EndReports/daily_report.tscn
+msgid "START"
+msgstr "スタート"
+
+#: MainScreen.tscn
+msgid "NEXT"
+msgstr "次へ"
+
+#: MainScreen.tscn
+msgid "BUY"
+msgstr "購入"
+
+#: MainScreen.tscn
+msgid "PASS"
+msgstr "パス"
+
+#: MainScreen.tscn
+msgid "SELL"
+msgstr "売却"
+
+#: MainScreen.tscn
+msgid " INTEREST"
+msgstr " リターン"
+
+#: MainScreen.tscn
+msgid "DAY SEPARATORS"
+msgstr "日付区切り"
+
+#: MainScreen.tscn
+msgid "CHART"
+msgstr "チャート"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "BALANCE"
+msgstr "口座残高"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "TARGET"
+msgstr "目標金額"
+
+#: MainScreen.tscn
+msgid "[left]AVAILABLE"
+msgstr "[left]利用可能"
+
+#: MainScreen.tscn
+msgid "[left]THIS WEEK'S TARGET"
+msgstr "[left]今週の目標"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "ASSETS"
+msgstr "資産"
+
+#: MainScreen.tscn
+msgid "[center]PRICE"
+msgstr "[center]株価"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $1,000!\n"
+"YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS"
+msgstr ""
+"株価が$1000を超えているため、\n"
+"追加購入できない可能があります！"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS HIGHER THAN $500!\n"
+"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
+msgstr ""
+"株価が$500を超えています！\n"
+"株価が残高より高い場合、株の購入はできません"
+
+#: MainScreen.tscn
+msgid ""
+"PRICE IS TOO LOW!\n"
+"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
+msgstr ""
+"価格が低すぎます！\n"
+"これ以上価格を下げることはできません"
+
+#: MainScreen.tscn
+msgid "[center]SHARES"
+msgstr "[center]株"
+
+#: MainScreen.tscn
+msgid "[center]MARKET VALUE"
+msgstr "[center]時価総額"
+
+#: MainScreen.tscn EndReports/daily_report.tscn
+msgid "[center]MON"
+msgstr "[center]月"
+
+#: MainScreen.tscn
+msgid "[right]DAY: 1/40"
+msgstr "[right]日数：1／40"
+
+#: MainScreen.tscn
+msgid "[right]WEEK: 1/8"
+msgstr "[right]週数：1／8"
+
+#: MainScreen.tscn start_screen.tscn start_screen.gd
+msgid "PERKS"
+msgstr "PERKS"
+
+#: MainScreen.tscn
+msgid "VIEW DECK"
+msgstr "デッキを表示"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd deck_display.gd
+#: deck_display.tscn
+msgid "REMAINING"
+msgstr "残り"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd deck_display.gd
+#: deck_display.tscn
+msgid "DISCARDED"
+msgstr "捨て札"
+
+#: MainScreen.tscn
+msgid "UPGRADE"
+msgstr "アップグレード"
+
+#: MainScreen.tscn MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "MOVE"
+msgstr "移動"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "DISCARD"
+msgstr "捨てる"
+
+#: MainScreen.tscn
+msgid "[right](MODIFY COST: "
+msgstr "[right]（コストの変更： "
+
+#: MainScreen.tscn
+msgid "QUEUED CARDS"
+msgstr "待機中のカード"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "COMBOS"
+msgstr "コンボ"
+
+#: MainScreen.tscn MainScreen.gd
+msgid "[center]TRADE"
+msgstr "[center]取引"
+
+#: MainScreen.tscn
+msgid "[center]+0 TOKEN"
+msgstr "[center]+0 TOKEN"
+
+#: MainScreen.tscn EndReports/day_end_shop.tscn
+msgid "[center]SKIP"
+msgstr "[center]スキップ"
+
+#: MainScreen.tscn
+msgid "[center]+10 TOKENS"
+msgstr "[center]TOKEN+10"
+
+#: MainScreen.tscn
+msgid "[center]START"
+msgstr "[center]スタート"
+
+#: MainScreen.tscn
+msgid "[center][shake]SHORT"
+msgstr "[center][shake]ショート"
+
+#: MainScreen.tscn
+msgid "[center]-5 TOKENS"
+msgstr "[center]TOKEN - 5"
+
+#: MainScreen.tscn
+msgid ""
+"[center][color=aqua]CURRENTLY: DISCARDING[/color]\n"
+"[font_size=16](RIGHT CLICK TO CANCEL)"
+msgstr ""
+"[center][color=aqua]現在：削除中[/color]\n"
+"[font_size=16]（右クリック：キャンセル）"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd
+msgid "SUPERVISOR"
+msgstr "指導担当"
+
+#: MainScreen.tscn
+msgid "[center]NEXT"
+msgstr "[center]次へ"
+
+#: MainScreen.tscn
+msgid "[center]BOOTING..."
+msgstr "[center]起動中・・・"
+
+#: MainScreen.tscn MainScreen.gd
+msgid ""
+"[center]QUICK RESTART\n"
+"[font_size=20]\n"
+"THIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
+msgstr ""
+"[center]クイックリスタート\n"
+"[font_size=20]\n"
+"現在インフィニティモードのため、実行しても生涯敗北回数は増加しません。"
+
+#: MainScreen.tscn start_screen.tscn
+msgid "CONFIRM"
+msgstr "確認"
+
+#: MainScreen.tscn start_screen.tscn
+msgid "BACK"
+msgstr "戻る"
+
+#: MainScreen.tscn
+msgid "[center]GAME OVER"
+msgstr "[center]ゲームオーバー"
+
+#: MainScreen.tscn
+msgid "REPLAY"
+msgstr "リプレイ"
+
+#: MainScreen.tscn
+msgid "MAIN MENU"
+msgstr "メインメニュー"
+
+#: MainScreen.tscn
+msgid "[center]VICTORY"
+msgstr "[center]勝利"
+
+#: MainScreen.tscn
+msgid "TO INFINITY"
+msgstr "無限へ"
+
+#: MainScreen.tscn
+msgid "DEVELOPER"
+msgstr "開発者"
+
+#: MainScreen.tscn
+msgid "[center][shake]PROMOTED"
+msgstr "[center][shake]昇進"
+
+#: MainScreen.gd
+msgid "VERSION 1.0"
+msgstr "バージョン1.0"
+
+#: MainScreen.gd
+msgid "[right]TOKENS: "
+msgstr "[right]TOKENS： "
+
+#: MainScreen.gd items/PassiveDic.gd
+msgid "[right]WEEK: "
+msgstr "[right]週数： "
+
+#: MainScreen.gd items/PassiveDic.gd
+msgid "[right]DAY: "
+msgstr "[right]日数： "
+
+#: MainScreen.gd
+msgid "SLOTS: "
+msgstr "スロット： "
+
+#: MainScreen.gd
+msgid "[shake][center]PROMOTED"
+msgstr "[shake][center]昇進"
+
+#: MainScreen.gd
+msgid "[color=firebrick][shake][center]FIRED"
+msgstr "[color=firebrick][shake][center]クビ"
+
+#: MainScreen.gd
+msgid "AWAITING OPENING BELL..."
+msgstr "取引開始のベルを待っています・・・"
+
+#: MainScreen.gd
+msgid "[shake][color=green]CONGRATULATIONS. YOU HAVE BEEN PROMOTED"
+msgstr "[shake][color=green]昇進しました！おめでとうございます。"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick]YOU HAVE BEEN FIRED."
+msgstr "[shake][color=firebrick]クビになりました。"
+
+#: MainScreen.gd
+msgid "COMBO!"
+msgstr "コンボ！"
+
+#: MainScreen.gd
+msgid "MONDAY"
+msgstr "月曜日"
+
+#: MainScreen.gd
+msgid "END OF DEMO"
+msgstr "体験版終了"
+
+#: MainScreen.gd
+msgid "[center]PLAY TIME: "
+msgstr "[center]プレイ時間： "
+
+#: MainScreen.gd
+msgid "DAY: "
+msgstr "日数： "
+
+#: MainScreen.gd
+msgid "BALANCE: "
+msgstr "残高： "
+
+#: MainScreen.gd
+msgid "TOKENS: "
+msgstr "TOKEN： "
+
+#: MainScreen.gd
+msgid "[center]WIN RATE: "
+msgstr "[center]勝率： "
+
+#: MainScreen.gd start_screen.gd
+msgid " WINS "
+msgstr " 勝利数 "
+
+#: MainScreen.gd
+msgid " LOSSES)"
+msgstr " 敗北数"
+
+#: MainScreen.gd
+msgid "[shake][color=firebrick][center]FIRED"
+msgstr "[shake][color=firebrick][center]クビ"
+
+#: MainScreen.gd
+msgid "THANK YOU FOR PLAYING!"
+msgstr "プレイして頂き、ありがとうございます！"
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"YOU'VE BEATEN THE DEMO."
+msgstr ""
+"\n"
+"体験版をクリアしました。"
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"IF YOU'VE ENJOYED PLAYING, BUY NOW TO EXPERIENCE FULL GAMEPLAY WITH ALL THE "
+"CARDS, PERKS, CHARACTERS, DIFFICULTIES, AND MORE!"
+msgstr ""
+"\n"
+"本作を楽しんでいただけたなら、ぜひ製品版をご購入ください。すべてのカード、"
+"PERK、キャラクター、難易度などを体験できます！"
+
+#: MainScreen.gd
+msgid "TOKENS:"
+msgstr "TOKEN："
+
+#: MainScreen.gd
+msgid ""
+"\n"
+"\n"
+"IF YOU'VE ENJOYED INSIDER TRADING, LEAVE YOUR THOUGHTS ON STEAM OR OUR "
+"DISCORD!"
+msgstr ""
+"\n"
+"\n"
+"「インサイダー・トレーディング」を楽しんでいただけたら、ぜひSteamのレビュー、"
+"または公式Discordでご感想をお聞かせください！"
+
+#: MainScreen.gd
+msgid "[center]END OF DEMO"
+msgstr "[center]体験版終了"
+
+#: MainScreen.gd
+msgid "AVAILABLE"
+msgstr "利用可能"
+
+#: MainScreen.gd
+msgid "MARKET OPEN. AWAITING ACTION."
+msgstr "マーケットが開場しました。行動を選択してください。"
+
+#: MainScreen.gd
+msgid "GAME CLEAR"
+msgstr "ゲームクリア"
+
+#: MainScreen.gd
+msgid "FAILED DAY "
+msgstr "一日が失敗に終わった・・・ "
+
+#: MainScreen.gd
+msgid "SKIPPING DAY..."
+msgstr "今日をスキップ中・・・"
+
+#: MainScreen.gd
+msgid "ASSETS / SHORT POSITION"
+msgstr "資産 ／ 空売りポジション"
+
+#: MainScreen.gd
+msgid ""
+"[b]HOW SHORT SELLING WORKS:[/b]\n"
+"\n"
+"SHORT SELLING FLIPS AROUND TRADING ORDER.\n"
+"\n"
+"YOU SELL THE SHARES FIRST, AND BUY THEM BACK AFTER THE CARDS TRIGGER.\n"
+"IF THE PRICE FALLS IN BETWEEN, THAT BECOMES YOUR PROFIT."
+msgstr ""
+"[b]空売りの仕組み：[/b]\n"
+"\n"
+"空売りでは、通常の取引順序が逆になります。\n"
+"\n"
+"最初に株を売却し、カードが発動した後に買い戻します。\n"
+"その間に株価が下落すれば、その差額が利益になります。"
+
+#: MainScreen.gd
+msgid "BOUGHT XXX SHARES!"
+msgstr "XXX株を購入しました！"
+
+#: MainScreen.gd
+msgid "SOLD FOR +XXX% !!!"
+msgstr "+XXX%で売却しました！"
+
+#: MainScreen.gd
+msgid "TRADED FOR +XXX%!!!"
+msgstr "+XXX%で取引しました！"
+
+#: MainScreen.gd
+msgid "SOLD FOR XXX% !!!"
+msgstr "XXX%で売却しました！"
+
+#: MainScreen.gd
+msgid "TRADED FOR XXX%!!!"
+msgstr "XXX%で取引しました！"
+
+#: MainScreen.gd
+msgid "[right][color=red]QUEUED CARDS: "
+msgstr "[right][color=red]待機中のカード： "
+
+#: MainScreen.gd
+msgid "[right][color=green]QUEUED CARDS: "
+msgstr "[right][color=green]待機中のカード： "
+
+#: MainScreen.gd
+msgid "CORRECTING TO INTRINSIC VALUE..."
+msgstr "本質的価値へ修正中・・・"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=aqua]SELECTED: MOVE[/color]\n"
+"[font_size=16](RIGHT CLICK TO CANCEL)"
+msgstr ""
+"[center][color=aqua]選択中：移動[/color]\n"
+"[font_size=16]（右クリック：キャンセル）"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=green]SELECTED: UPGRADE[/color]\n"
+"[font_size=16](RIGHT CLICK TO CANCEL)"
+msgstr ""
+"[center][color=green]選択中：アップグレード[/color]\n"
+"[font_size=16]（右クリック：キャンセル）"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=red]SELECTED: REMOVE[/color]\n"
+"[font_size=16](RIGHT CLICK TO CANCEL)"
+msgstr ""
+"[center][color=red]選択中：削除[/color]\n"
+"[font_size=16]（右クリック：キャンセル）"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHARES"
+msgstr "株"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHARE"
+msgstr "株"
+
+#: MainScreen.gd start_screen.gd
+msgid "LEVERAGE RATIO"
+msgstr "レバレッジ比率"
+
+#: MainScreen.gd start_screen.gd
+msgid "LEVERAGE"
+msgstr "レバレッジ"
+
+#: MainScreen.gd start_screen.gd
+msgid "PRICES"
+msgstr "株価"
+
+#: MainScreen.gd start_screen.gd
+msgid "PRICE"
+msgstr "株価"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOTAL ASSETS"
+msgstr "総資産"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOTAL ASSET"
+msgstr "総資産"
+
+#: MainScreen.gd start_screen.gd
+msgid "QUEUED COMMANDS"
+msgstr "待機中のアクション"
+
+#: MainScreen.gd start_screen.gd
+msgid "COMMANDS"
+msgstr "アクション"
+
+#: MainScreen.gd start_screen.gd
+msgid "COMMAND"
+msgstr "アクション"
+
+#: MainScreen.gd start_screen.gd
+msgid "DISCARD PILE"
+msgstr "捨て札"
+
+#: MainScreen.gd start_screen.gd
+msgid "DECK"
+msgstr "デッキ"
+
+#: MainScreen.gd start_screen.gd
+msgid "STACKS"
+msgstr "スタック"
+
+#: MainScreen.gd start_screen.gd
+msgid "STACK"
+msgstr "スタック"
+
+#: MainScreen.gd start_screen.gd
+msgid "COMBO"
+msgstr "コンボ"
+
+#: MainScreen.gd start_screen.gd
+msgid "REROLLING"
+msgstr "リロール中"
+
+#: MainScreen.gd start_screen.gd
+msgid "REROLLED"
+msgstr "リロール済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "REROLLS"
+msgstr "リロール回数"
+
+#: MainScreen.gd start_screen.gd
+msgid "REROLL"
+msgstr "リロール"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHORT SELLING"
+msgstr "空売り"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHORT SELLS"
+msgstr "空売り回数"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHORT SELL"
+msgstr "空売り"
+
+#: MainScreen.gd start_screen.gd
+msgid "TRADING"
+msgstr "取引"
+
+#: MainScreen.gd start_screen.gd
+msgid "TRADES"
+msgstr "取引回数"
+
+#: MainScreen.gd start_screen.gd
+msgid "TRADE"
+msgstr "取引"
+
+#: MainScreen.gd start_screen.gd
+msgid "SKIPPING"
+msgstr "スキップ"
+
+#: MainScreen.gd start_screen.gd
+msgid "SKIPS"
+msgstr "スキップ回数"
+
+#: MainScreen.gd start_screen.gd
+msgid "SKIP"
+msgstr "スキップ"
+
+#: MainScreen.gd start_screen.gd
+msgid "LOCKING"
+msgstr "ロック中"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.gd items/PassiveDic.gd
+#: items/PillsDic.gd
+msgid "LOCKED"
+msgstr "ロック済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "LOCK"
+msgstr "ロック"
+
+#: MainScreen.gd start_screen.gd
+msgid "DELETED"
+msgstr "削除済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "DELETES"
+msgstr "削除する"
+
+#: MainScreen.gd start_screen.tscn start_screen.gd
+msgid "DELETE"
+msgstr "削除"
+
+#: MainScreen.gd start_screen.gd
+msgid "MODIFICATIONS"
+msgstr "変更"
+
+#: MainScreen.gd start_screen.gd
+msgid "MODIFICATION"
+msgstr "変更"
+
+#: MainScreen.gd start_screen.gd
+msgid "MODIFIED"
+msgstr "変更済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "MODIFYING"
+msgstr "変更中"
+
+#: MainScreen.gd start_screen.gd
+msgid "MODIFY"
+msgstr "変更する"
+
+#: MainScreen.gd start_screen.gd items/PassiveDic.gd
+msgid "DEBUFFED"
+msgstr "弱体化済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFFING"
+msgstr "弱体化中"
+
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFFS"
+msgstr "弱体化"
+
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFF"
+msgstr "弱体化"
+
+#: MainScreen.gd start_screen.gd items/PassiveDic.gd
+msgid "BUFFED"
+msgstr "強化済み"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFFING"
+msgstr "強化中"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFFS"
+msgstr "強化"
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFF"
+msgstr "強化"
+
+#: MainScreen.gd start_screen.gd
+msgid "BULLISH"
+msgstr "強気"
+
+#: MainScreen.gd start_screen.gd
+msgid "BULLS"
+msgstr "ブル"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "BULL"
+msgstr "ブル"
+
+#: MainScreen.gd start_screen.gd
+msgid "BEARISH"
+msgstr "弱気"
+
+#: MainScreen.gd start_screen.gd
+msgid "BEARS"
+msgstr "ベア"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.gd
+msgid "BEAR"
+msgstr "ベア"
+
+#: MainScreen.gd start_screen.gd
+msgid "BIRDS"
+msgstr "バード"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "BIRD"
+msgstr "バード"
+
+#: MainScreen.gd start_screen.gd
+msgid "SYSTEMS"
+msgstr "システム"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "SYSTEM"
+msgstr "システム"
+
+#: MainScreen.gd start_screen.gd
+msgid "INVESTORS"
+msgstr "投資家"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "INVESTOR"
+msgstr "投資家"
+
+#: MainScreen.gd start_screen.gd
+msgid "PHARMAS"
+msgstr "ファーマ"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "PHARMA"
+msgstr "ファーマ"
+
+#: MainScreen.gd start_screen.gd
+msgid "IDEOLOGIES"
+msgstr "思想"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "IDEOLOGY"
+msgstr "思想"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOOLS"
+msgstr "ツール"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "TOOL"
+msgstr "ツール"
+
+#: MainScreen.gd start_screen.gd
+msgid "MONKEYS"
+msgstr "モンキー"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "MONKEY"
+msgstr "モンキー"
+
+#: MainScreen.gd start_screen.gd
+msgid "GLITCHES"
+msgstr "グリッチ"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "GLITCH"
+msgstr "グリッチ"
+
+#: MainScreen.gd start_screen.gd
+msgid "AUTHORITIES"
+msgstr "当局"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "AUTHORITY"
+msgstr "当局"
+
+#: MainScreen.gd start_screen.gd
+msgid "TRAPS"
+msgstr "トラップ"
+
+#: MainScreen.gd items/ItemDic.gd start_screen.gd
+msgid "TRAP"
+msgstr "トラップ"
+
+#: MainScreen.gd start_screen.gd
+msgid "DISRUPTIONS"
+msgstr "混乱"
+
+#: MainScreen.gd start_screen.gd
+msgid "???"
+msgstr "？？？"
+
+#: MainScreen.gd start_screen.gd
+msgid "SHOP"
+msgstr "ショップ"
+
+#: MainScreen.gd start_screen.gd
+msgid "CONSUMABLES"
+msgstr "消耗品"
+
+#: MainScreen.gd start_screen.gd
+msgid "CONSUMABLE"
+msgstr "消耗品"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOKENS"
+msgstr "TOKENS"
+
+#: MainScreen.gd start_screen.gd
+msgid "TOKEN"
+msgstr "TOKEN"
+
+#: MainScreen.gd start_screen.tscn start_screen.gd
+msgid "PILLS"
+msgstr "PILLS"
+
+#: MainScreen.gd start_screen.gd
+msgid "PILL"
+msgstr "PILL"
+
+#: MainScreen.gd start_screen.gd Singletons/SaveNum.gd
+msgid "INTERN"
+msgstr "インターン"
+
+#: MainScreen.gd start_screen.gd
+msgid "TARGETS"
+msgstr "目標金額"
+
+#: MainScreen.gd
+msgid "[b]CARDS NEEDED FOR COMBO: "
+msgstr "[b]コンボに必要なカード： "
+
+#: MainScreen.gd
+msgid ""
+"COMBOS ARE CREATED WHEN CARDS OF THE SAME [color=gold]TYPE[/color] ARE SET "
+"IN A ROW.\n"
+"ALL CARDS IN A COMBO WILL TRIGGER ONCE MORE."
+msgstr ""
+"同じ[color=gold]タイプ[/color]のカードを並べて配置するとコンボが成立しま"
+"す。\n"
+"コンボに含まれるカードはすべて、もう一度発動します。"
+
+#: MainScreen.gd
+msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
+msgstr "[color=gold]アンロックした：[/color]"
+
+#: MainScreen.gd
+msgid ""
+"CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\n"
+"THIS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS."
+msgstr ""
+"カードをアップグレードすると、発動回数を永久的に+1になる。\n"
+"カー"
+
+#: MainScreen.gd
+msgid "[b]MAX INTEREST: "
+msgstr "[b]最大リターン： "
+
+#: MainScreen.gd
+msgid "[b]EXPECTED INTEREST: "
+msgstr "[b]想定リターン： "
+
+#: MainScreen.gd
+msgid "AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD."
+msgstr "1日の終わりに、残っている5 TOKENごとにTOKENを1つ獲得する。"
+
+#: MainScreen.gd
+msgid "CONTINUE"
+msgstr "続ける"
+
+#: MainScreen.gd
+msgid "MAX"
+msgstr "最大"
+
+#: MainScreen.gd
+msgid ""
+"[center]QUICK RESTART\n"
+"[font_size=20]\n"
+"THIS WILL NOT INCREASE YOUR LIFETIME LOSS COUNT, AS YOU ARE IN INFINITY MODE."
+msgstr ""
+"[center]クイックリスタート\n"
+"[font_size=20]\n"
+"現在インフィニティモードのため、実行しても生涯敗北回数は増加しない。"
+
+#: MainScreen.gd
+msgid "[color=lightblue]SMALL"
+msgstr "[color=lightblue]小"
+
+#: MainScreen.gd
+msgid "[color=lightyellow]LARGE"
+msgstr "[color=lightyellow]大"
+
+#: items/ItemDic.gd
+msgid "UNKNOWN"
+msgstr "不明"
+
+#: items/ItemDic.gd
+msgid "NOTHING"
+msgstr "なし"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "WHITE POWDER"
+msgstr "ホワイトパウダー"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE "
+"AND REDRAW THEM."
+msgstr ""
+"マーケットが開いている間に使用する場合、待機中の先頭5枚のカードを永久に削除"
+"し、新たに引きます。"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "ICE"
+msgstr "氷"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, ALL CARDS' PRICE MODIFYING EFFECTS ARE "
+"TEMPORARILY BUFFED BY +1.00X FOR THE DAY."
+msgstr ""
+"マーケットが開いている間に使用すると、すべてのカードの価格変更効果がその日中"
+"+1.00x一時的に強化される。"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "PANACEA"
+msgstr "万能薬"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "+20 TOKENS."
+msgstr "TOKEN +20"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "POISON PILL"
+msgstr "ポイズンピル"
+
+#: items/ItemDic.gd items/PillsDic.gd
+msgid "ADD A STACK ON A RANDOM NON-CURSED PERK."
+msgstr "呪われていないランダムなPERKにスタックを1つ追加する。"
+
+#: items/ItemDic.gd
+msgid "THE BULL"
+msgstr "ブル"
+
+#: items/ItemDic.gd
+msgid ""
+"BULL CARDS SPECIALIZE IN:\n"
+"LIFTING STOCK PRICES"
+msgstr ""
+"ブルタイプカードの特性：\n"
+"「強気」で、株価の押し上げ"
+
+#: items/ItemDic.gd
+msgid "THE BEAR"
+msgstr "ベア"
+
+#: items/ItemDic.gd
+msgid ""
+"BEAR CARDS SPECIALIZE IN:\n"
+"\n"
+"LOWERING STOCK PRICES"
+msgstr ""
+"ベアタイプカードの特性：\n"
+"\n"
+"「弱気」で、株価の引き下げ"
+
+#: items/ItemDic.gd
+msgid "HAND"
+msgstr "手札"
+
+#: items/ItemDic.gd
+msgid ""
+"SYSTEM CARDS SPECIALIZE IN:\n"
+"\n"
+"+ORDER BASED CARDS\n"
+"+BUFFS"
+msgstr ""
+"システムタイプのカードの特性：\n"
+"\n"
+"+順序依存カード\n"
+"+強化"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "BLACK SWAN"
+msgstr "ブラックスワン"
+
+#: items/ItemDic.gd
+msgid ""
+"BIRD CARDS SPECIALIZE IN:\n"
+"\n"
+"+TOKEN MANIPULATION"
+msgstr ""
+"バードタイプのカードの特性：\n"
+"\n"
+"+TOKEN操作"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "INSIDER"
+msgstr "インサイダー"
+
+#: items/ItemDic.gd
+msgid ""
+"INVESTOR CARDS SPECIALIZE IN:\n"
+"\n"
+"+PRICE CONTROL"
+msgstr ""
+"投資家タイプのカードの特性：\n"
+"\n"
+"株価操作"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "BIG PHARMA"
+msgstr "メガファーマ"
+
+#: items/ItemDic.gd
+msgid ""
+"PHARMA CARDS SPECIALIZE IN:\n"
+"\n"
+"+PILLS"
+msgstr ""
+"ファーマタイプのカードの特性：\n"
+"\n"
+"PILL獲得"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "APE"
+msgstr "モンキー"
+
+#: items/ItemDic.gd
+msgid ""
+"MONKEY CARDS SPECIALIZE IN:\n"
+"\n"
+"+DECK THICKENING\n"
+"+MONKEY DUPLICATION"
+msgstr ""
+"モンキータイプカードの特性：\n"
+"\n"
+"+デッキ肥大化\n"
+"+モンキー複製"
+
+#: items/ItemDic.gd
+msgid "FLY"
+msgstr "ハエ"
+
+#: items/ItemDic.gd start_screen.tscn start_screen.gd
+msgid "JUNK"
+msgstr "ジャンク"
+
+#: items/ItemDic.gd
+msgid ""
+"JUNK CARDS SPECIALIZE IN:\n"
+"\n"
+"+LIMITED-USE CARDS\n"
+"+CARD DELETES"
+msgstr ""
+"ジャンクタイプカードの特性： \n"
+"\n"
+"+限定使用カード獲得 \n"
+"+カード削除"
+
+#: items/ItemDic.gd
+msgid "VIRUS"
+msgstr "ウイルス"
+
+#: items/ItemDic.gd
+msgid ""
+"GLITCH CARDS SPECIALIZE IN:\n"
+"\n"
+"+RARE CARDS"
+msgstr ""
+"グリッチタイプのカードの特性：\n"
+"\n"
+"+レアカード獲得"
+
+#: items/ItemDic.gd
+msgid "THE PEOPLE"
+msgstr "人民"
+
+#: items/ItemDic.gd
+msgid ""
+"IDEOLOGY CARDS SPECIALIZE IN:\n"
+"\n"
+"+DISCARDING CARDS\n"
+"+DRAWING CARDS"
+msgstr ""
+"思想カードの特化内容：\n"
+"\n"
+"+破棄量増加\n"
+"+引く枚数増加"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd items/PassiveDic.gd
+msgid "FALLING KNIFE"
+msgstr "落ちるナイフ"
+
+#: items/ItemDic.gd
+msgid ""
+"TOOL CARDS SPECIALIZE IN:\n"
+"\n"
+"+RETRIGGERS"
+msgstr ""
+"ツールカードの特化内容：\n"
+"\n"
+"+再発動回数増加"
+
+#: items/ItemDic.gd
+msgid "AGITATOR"
+msgstr "アジテーター"
+
+#: items/ItemDic.gd
+msgid ""
+"AUTHORITY CARDS SPECIALIZE IN:\n"
+"\n"
+"+LOCKING CARDS IN QUEUE"
+msgstr ""
+"権威タイプカードの特化内容：\n"
+"\n"
+"+待機中のカードをロック"
+
+#: items/ItemDic.gd
+msgid "BULL: 0"
+msgstr "ブル：0"
+
+#: items/ItemDic.gd
+msgid "BULL: I"
+msgstr "ブル：I"
+
+#: items/ItemDic.gd
+msgid "BULL: II"
+msgstr "ブル：II"
+
+#: items/ItemDic.gd
+msgid "BULL: III"
+msgstr "ブル：III"
+
+#: items/ItemDic.gd
+msgid "BULL: IV"
+msgstr "ブル：IV"
+
+#: items/ItemDic.gd
+msgid "BULL: V"
+msgstr "ブル：V"
+
+#: items/ItemDic.gd
+msgid "BULL: VI"
+msgstr "ブル：VI"
+
+#: items/ItemDic.gd
+msgid "BULL: VII"
+msgstr "ブル：VII"
+
+#: items/ItemDic.gd
+msgid "BULL: VIII"
+msgstr "ブル：VIII"
+
+#: items/ItemDic.gd
+msgid "BULL: IX"
+msgstr "ブル：IX"
+
+#: items/ItemDic.gd
+msgid "BULL: X"
+msgstr "ブル：X"
+
+#: items/ItemDic.gd
+msgid "BULLTRAP"
+msgstr "ブルトラップ"
+
+#: items/ItemDic.gd
+msgid "CALF"
+msgstr "子牛"
+
+#: items/ItemDic.gd
+msgid "BULL STATUE"
+msgstr "ブル像"
+
+#: items/ItemDic.gd
+msgid "BEAR: 0"
+msgstr "ベア：0"
+
+#: items/ItemDic.gd
+msgid "BEAR: I"
+msgstr "ベア：I"
+
+#: items/ItemDic.gd
+msgid "BEAR: II"
+msgstr "ベア：II"
+
+#: items/ItemDic.gd
+msgid "BEAR: III"
+msgstr "ベア：III"
+
+#: items/ItemDic.gd
+msgid "BEAR: IV"
+msgstr "ベア：IV"
+
+#: items/ItemDic.gd
+msgid "BEAR: V"
+msgstr "ベア：V"
+
+#: items/ItemDic.gd
+msgid "BEAR: VI"
+msgstr "ベア：VI"
+
+#: items/ItemDic.gd
+msgid "BEAR: VII"
+msgstr "ベア：VII"
+
+#: items/ItemDic.gd
+msgid "BEAR: VIII"
+msgstr "ベア：VIII"
+
+#: items/ItemDic.gd
+msgid "BEAR: IX"
+msgstr "ベア：IX"
+
+#: items/ItemDic.gd
+msgid "BEAR: X"
+msgstr "ベア：X"
+
+#: items/ItemDic.gd
+msgid "BEARTRAP"
+msgstr "ベアトラップ"
+
+#: items/ItemDic.gd
+msgid "CUB"
+msgstr "子熊"
+
+#: items/ItemDic.gd
+msgid "BEAR STATUE"
+msgstr "ベアの像"
+
+#: items/ItemDic.gd
+msgid "REPEATER"
+msgstr "リピーター"
+
+#: items/ItemDic.gd
+msgid "20: ADAPTIVE"
+msgstr "20：適応型"
+
+#: items/ItemDic.gd
+msgid "NULL"
+msgstr "ヌル"
+
+#: items/ItemDic.gd
+msgid "DISRUPTION"
+msgstr "混乱"
+
+#: items/ItemDic.gd
+msgid "THE WHALE"
+msgstr "ホエール"
+
+#: items/ItemDic.gd
+msgid "THE FLOCK"
+msgstr "群集"
+
+#: items/ItemDic.gd
+msgid "CHAMP"
+msgstr "王者"
+
+#: items/ItemDic.gd
+msgid "OPTIMIST"
+msgstr "楽観主義者"
+
+#: items/ItemDic.gd
+msgid "THE TRIBE"
+msgstr "共同体"
+
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "NONE"
+msgstr "なし"
+
+#: items/ItemDic.gd
+msgid "THE ORACLE"
+msgstr "賢者"
+
+#: items/ItemDic.gd
+msgid "OVERCHARGE"
+msgstr "過剰充電"
+
+#: items/ItemDic.gd
+msgid "WHITE SWAN"
+msgstr "ホワイトスワン"
+
+#: items/ItemDic.gd
+msgid "THE INSIDER"
+msgstr "インサイダー"
+
+#: items/ItemDic.gd
+msgid "THE GREEDY"
+msgstr "強欲家"
+
+#: items/ItemDic.gd
+msgid "THE OPPORTUNIST"
+msgstr "便乗主義者"
+
+#: items/ItemDic.gd
+msgid "SURFER"
+msgstr "サーファー"
+
+#: items/ItemDic.gd
+msgid "THE DOOMSAYER"
+msgstr "破滅論者"
+
+#: items/ItemDic.gd
+msgid "BUY LIMIT ORDER"
+msgstr "指値買い注文"
+
+#: items/ItemDic.gd
+msgid "OPENING TRADE"
+msgstr "寄り付き取引"
+
+#: items/ItemDic.gd
+msgid "1.1X LEVERAGE"
+msgstr "レバレッジx1.1"
+
+#: items/ItemDic.gd
+msgid "HIGH FREQUENCY"
+msgstr "高頻度取引"
+
+#: items/ItemDic.gd
+msgid "2X LEVERAGE"
+msgstr "レバレッジx2"
+
+#: items/ItemDic.gd
+msgid "THE APE"
+msgstr "モンキー"
+
+#: items/ItemDic.gd
+msgid "MATING SEASON"
+msgstr "繁殖期"
+
+#: items/ItemDic.gd
+msgid "CLONE"
+msgstr "クローン"
+
+#: items/ItemDic.gd
+msgid "TRIBE"
+msgstr "共同体"
+
+#: items/ItemDic.gd
+msgid "DEVOLUTION"
+msgstr "退化"
+
+#: items/ItemDic.gd
+msgid "CROW"
+msgstr "カラス"
+
+#: items/ItemDic.gd
+msgid "DOVE"
+msgstr "白いハト"
+
+#: items/ItemDic.gd
+msgid "PELICAN"
+msgstr "ペリカン"
+
+#: items/ItemDic.gd
+msgid "DINOSAUR"
+msgstr "恐竜"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid "RECYCLER"
+msgstr "リサイクラー"
+
+#: items/ItemDic.gd
+msgid "NEW MEDIA"
+msgstr "ニューメディア"
+
+#: items/ItemDic.gd
+msgid "LOTTERY TICKET"
+msgstr "宝くじ券"
+
+#: items/ItemDic.gd
+msgid "FUEL"
+msgstr "燃料"
+
+#: items/ItemDic.gd
+msgid "BUBBLES"
+msgstr "バブル"
+
+#: items/ItemDic.gd
+msgid "LEVEL UP"
+msgstr "レベルアップ"
+
+#: items/ItemDic.gd
+msgid "INVISIBLE HAND"
+msgstr "見えざる手"
+
+#: items/ItemDic.gd
+msgid "APES"
+msgstr "モンキー"
+
+#: items/ItemDic.gd start_screen.tscn
+msgid "RESET"
+msgstr "リセット"
+
+#: items/ItemDic.gd
+msgid "CHIMP"
+msgstr "チンパンジー"
+
+#: items/ItemDic.gd
+msgid "PESSIMIST"
+msgstr "悲観主義者"
+
+#: items/ItemDic.gd
+msgid "TRADE GURU"
+msgstr "取引の達人"
+
+#: items/ItemDic.gd
+msgid "MONKEY BUSINESS"
+msgstr "モンキービジネス"
+
+#: items/ItemDic.gd
+msgid "CHAOS"
+msgstr "カオス"
+
+#: items/ItemDic.gd
+msgid "ALL"
+msgstr "すべて"
+
+#: items/ItemDic.gd
+msgid "THE MIRROR"
+msgstr "鏡"
+
+#: items/ItemDic.gd
+msgid "THE OUTSIDER"
+msgstr "アウトサイダー"
+
+#: items/ItemDic.gd
+msgid "THE FEARFUL"
+msgstr "恐れる者"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid "BOTTOM FISHER"
+msgstr "底値拾い"
+
+#: items/ItemDic.gd
+msgid "THE POLICE"
+msgstr "警察"
+
+#: items/ItemDic.gd
+msgid "THE REBEL"
+msgstr "反逆者"
+
+#: items/ItemDic.gd
+msgid "LIMIT ORDER"
+msgstr "指値注文"
+
+#: items/ItemDic.gd
+msgid "CLOSING TRADE"
+msgstr "引け取引"
+
+#: items/ItemDic.gd
+msgid "NOISE"
+msgstr "ノイズ"
+
+#: items/ItemDic.gd
+msgid "REVALUATION"
+msgstr "再評価"
+
+#: items/ItemDic.gd
+msgid "SCALE IN"
+msgstr "段階的に買い増し"
+
+#: items/ItemDic.gd
+msgid "BUG"
+msgstr "バグ"
+
+#: items/ItemDic.gd
+msgid "FLATTENING"
+msgstr "フラット化"
+
+#: items/ItemDic.gd
+msgid "MONKEY'S PAW"
+msgstr "モンキーの手"
+
+#: items/ItemDic.gd
+msgid "RAVEN"
+msgstr "ワタリガラス"
+
+#: items/ItemDic.gd
+msgid "HAWK"
+msgstr "タカ"
+
+#: items/ItemDic.gd
+msgid "EGG"
+msgstr "卵"
+
+#: items/ItemDic.gd
+msgid "GOOSE"
+msgstr "ガチョウ"
+
+#: items/ItemDic.gd
+msgid "OLD MEDIA"
+msgstr "オールドメディア"
+
+#: items/ItemDic.gd
+msgid "COUNTERFEIT BILL"
+msgstr "偽札"
+
+#: items/ItemDic.gd
+msgid "PLASTIC BOTTLES"
+msgstr "ペットボトル"
+
+#: items/ItemDic.gd
+msgid "FLIES"
+msgstr "ハエ"
+
+#: items/ItemDic.gd
+msgid "LOOTBOX"
+msgstr "ルートボックス"
+
+#: items/ItemDic.gd
+msgid "TAXIDERMY"
+msgstr "剥製"
+
+#: items/ItemDic.gd
+msgid "MIRROR"
+msgstr "鏡"
+
+#: items/ItemDic.gd
+msgid "NEGATE"
+msgstr "無効化"
+
+#: items/ItemDic.gd
+msgid "THE CONTROLLER"
+msgstr "コントローラー"
+
+#: items/ItemDic.gd
+msgid "LONER"
+msgstr "孤立者"
+
+#: items/ItemDic.gd
+msgid "DUMMY DATA"
+msgstr "テストデータ"
+
+#: items/ItemDic.gd
+msgid "CLINICAL SUCCESS"
+msgstr "臨床成功"
+
+#: items/ItemDic.gd
+msgid "HEALTH INSURANCE"
+msgstr "健康保険"
+
+#: items/ItemDic.gd
+msgid "PUBLIC HEALTHCARE"
+msgstr "公的医療"
+
+#: items/ItemDic.gd
+msgid "PANDEMIC"
+msgstr "パンデミック"
+
+#: items/ItemDic.gd
+msgid "EVERGREENING"
+msgstr "エバーグリーニング"
+
+#: items/ItemDic.gd
+msgid "OPTIMISM"
+msgstr "楽観主義"
+
+#: items/ItemDic.gd
+msgid "CORPORATISM"
+msgstr "コーポラティズム"
+
+#: items/ItemDic.gd
+msgid "POPULISM"
+msgstr "ポピュリズム"
+
+#: items/ItemDic.gd
+msgid "TRANSHUMANISM"
+msgstr "トランスヒューマニズム"
+
+#: items/ItemDic.gd
+msgid "CAPITALISM"
+msgstr "資本主義"
+
+#: items/ItemDic.gd
+msgid "LADDER"
+msgstr "ラダー"
+
+#: items/ItemDic.gd
+msgid "METRONOME"
+msgstr "メトロノーム"
+
+#: items/ItemDic.gd
+msgid "SLEDGEHAMMER"
+msgstr "スレッジハンマー"
+
+#: items/ItemDic.gd
+msgid "CLOCKWORK"
+msgstr "クロックワーク"
+
+#: items/ItemDic.gd
+msgid "THE CUP"
+msgstr "カップ"
+
+#: items/ItemDic.gd
+msgid "MISINFORMATION"
+msgstr "誤情報"
+
+#: items/ItemDic.gd
+msgid "ENFORCEMENT"
+msgstr "取締り"
+
+#: items/ItemDic.gd
+msgid "CURFEW"
+msgstr "外出禁止令"
+
+#: items/ItemDic.gd
+msgid "BRAINWASH"
+msgstr "洗脳"
+
+#: items/ItemDic.gd
+msgid "FANATICS"
+msgstr "狂信者"
+
+#: items/ItemDic.gd
+msgid "SYNTHESIZE"
+msgstr "合成"
+
+#: items/ItemDic.gd
+msgid "OSTRICH"
+msgstr "ダチョウ"
+
+#: items/ItemDic.gd
+msgid "STITCH"
+msgstr "縫合"
+
+#: items/ItemDic.gd
+msgid "RANDOM"
+msgstr "ランダム"
+
+#: items/ItemDic.gd
+msgid "CLINICAL FAILURE"
+msgstr "臨床失敗"
+
+#: items/ItemDic.gd
+msgid "SIDE-EFFECTS"
+msgstr "副作用"
+
+#: items/ItemDic.gd
+msgid "TRIAL"
+msgstr "治験"
+
+#: items/ItemDic.gd
+msgid "VACCINE"
+msgstr "ワクチン"
+
+#: items/ItemDic.gd
+msgid "OFF-LABEL"
+msgstr "適応外使用"
+
+#: items/ItemDic.gd
+msgid "PESSIMISM"
+msgstr "悲観主義"
+
+#: items/ItemDic.gd
+msgid "UTILITARIANISM"
+msgstr "功利主義"
+
+#: items/ItemDic.gd
+msgid "ABSOLUTISM"
+msgstr "絶対主義"
+
+#: items/ItemDic.gd
+msgid "COMMUNISM"
+msgstr "共産主義"
+
+#: items/ItemDic.gd
+msgid "ANARCHISM"
+msgstr "無政府主義"
+
+#: items/ItemDic.gd
+msgid "ROPE"
+msgstr "命綱"
+
+#: items/ItemDic.gd
+msgid "DYNAMITE"
+msgstr "爆薬"
+
+#: items/ItemDic.gd
+msgid "ANCHOR"
+msgstr "アンカー"
+
+#: items/ItemDic.gd
+msgid "CATALYST"
+msgstr "触媒"
+
+#: items/ItemDic.gd
+msgid "REVOLVING DOOR"
+msgstr "回転ドア"
+
+#: items/ItemDic.gd
+msgid "DISINFORMATION"
+msgstr "偽情報"
+
+#: items/ItemDic.gd
+msgid "SECURITY"
+msgstr "有価証券"
+
+#: items/ItemDic.gd
+msgid "CONSCRIPTION"
+msgstr "徴用"
+
+#: items/ItemDic.gd
+msgid "TARIFFS"
+msgstr "関税"
+
+#: items/ItemDic.gd
+msgid "CENSORSHIP"
+msgstr "検閲"
+
+#: items/ItemDic.gd
+msgid "PRESCRIPTION"
+msgstr "処方"
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"THIS CARD WILL BE DELETED UPON TRIGGERING."
+msgstr ""
+"効果なし。\n"
+"発動後、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid "+0% PRICE"
+msgstr "株価-0%"
+
+#: items/ItemDic.gd
+msgid "TRIGGER COUNT +aaa"
+msgstr "発動回数+aaa"
+
+#: items/ItemDic.gd
+msgid "+1% PRICE"
+msgstr "株価+1%"
+
+#: items/ItemDic.gd
+msgid "+2% PRICE"
+msgstr "株価+2%"
+
+#: items/ItemDic.gd
+msgid "+3% PRICE"
+msgstr "株価+3%"
+
+#: items/ItemDic.gd
+msgid "+4% PRICE."
+msgstr "株価+4%"
+
+#: items/ItemDic.gd
+msgid "+5% PRICE."
+msgstr "株価+5%"
+
+#: items/ItemDic.gd
+msgid "+6% PRICE."
+msgstr "株価+6%"
+
+#: items/ItemDic.gd
+msgid "+7% PRICE."
+msgstr "株価+7%"
+
+#: items/ItemDic.gd
+msgid "+8% PRICE."
+msgstr "株価+8%"
+
+#: items/ItemDic.gd
+msgid "+9% PRICE."
+msgstr "株価+9%"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid ""
+"[color=Paleturquoise][b]UNCOMMON[/b][/color]\n"
+"\n"
+msgstr ""
+"[color=Paleturquoise][b]アンコモン[/b][/color]\n"
+"\n"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価+10%。\n"
+"\n"
+"発動後にこのカードを削除。"
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO BULL CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr ""
+"隣にブルカードがある場合、そのブルカードとこのカードの両方を削除します。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% FOR EACH BULL CARD QUEUED."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"待機中のブルカード1枚ごとに効果が+1%増加。"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid ""
+"[color=goldenrod][b]RARE[/b][/color]\n"
+"\n"
+msgstr ""
+"[color=goldenrod][b]レア[/b][/color]\n"
+"\n"
+
+#: items/ItemDic.gd
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
+msgstr "隣のカードをランダムなブルタイプカードに変換。"
+
+#: items/ItemDic.gd
+msgid "-0% PRICE"
+msgstr "株価-0%"
+
+#: items/ItemDic.gd
+msgid "-1% PRICE"
+msgstr "株価-1%"
+
+#: items/ItemDic.gd
+msgid "-2% PRICE."
+msgstr "株価-2%"
+
+#: items/ItemDic.gd
+msgid "-3% PRICE"
+msgstr "株価-3%"
+
+#: items/ItemDic.gd
+msgid "-4% PRICE."
+msgstr "株価-4%"
+
+#: items/ItemDic.gd
+msgid "-5% PRICE."
+msgstr "株価-5%"
+
+#: items/ItemDic.gd
+msgid "-6% PRICE."
+msgstr "株価-6%"
+
+#: items/ItemDic.gd
+msgid "-7% PRICE."
+msgstr "株価-7%"
+
+#: items/ItemDic.gd
+msgid "-8% PRICE."
+msgstr "株価-8%"
+
+#: items/ItemDic.gd
+msgid "-9% PRICE."
+msgstr "株価-9%"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価-10%。\n"
+"\n"
+"発動後にこのカードを削除。"
+
+#: items/ItemDic.gd
+msgid "IF ADJACENT TO BEAR CARD(S), DELETE THEM, AND DELETE THIS CARD AS WELL."
+msgstr "ベアカードが隣にある場合、ベアカー"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -1% FOR EACH BEAR CARD QUEUED."
+msgstr ""
+"株価-xxx%。\n"
+"\n"
+"待機中のベアカード1枚ごとに効果が-1%修正。"
+
+#: items/ItemDic.gd
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
+msgstr "隣のカードをランダムなベアカードに変換。"
+
+#: items/ItemDic.gd
+msgid "CARD NOT FOUND YET."
+msgstr "このカードはまだ発見されていない。"
+
+#: items/ItemDic.gd
+msgid ""
+"\n"
+"\n"
+"(TRIGGER COUNT +"
+msgstr ""
+"\n"
+"\n"
+"発動回数+"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"THIS CARD IS CONSIDERED TO HAVE ALL TYPES."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"このカードはすべてのタイプとして扱われる。"
+
+#: items/ItemDic.gd items/PassiveDic.gd
+msgid ""
+"[color=aqua][b]UNIQUE[/b][/color]\n"
+"\n"
+msgstr ""
+"[color=aqua][b]ユニーク[/b][/color]\n"
+"\n"
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY +$10.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"株価+$10修正。\n"
+"\n"
+"3回発動後に削除。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF PRICE IS UNDER $100, +10% PRICE.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"株価が$100未満の場合、株価+10%\n"
+"\n"
+"株価が$100を超える場合、効果なし。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
+"EFFECT BY -2%.\n"
+"(MAX: -30%)"
+msgstr ""
+"株価+10%。\n"
+"\n"
+"発動後に株価が$100を超えている場合、このカードの効果を-2%で永久に修正。\n"
+"(最大30%)"
+
+#: items/ItemDic.gd
+msgid ""
+"+4% PRICE.\n"
+"\n"
+"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
+"EACH CARD DELETED THIS WAY."
+msgstr ""
+"株価+4%\n"
+"\n"
+"待機中の投資家をすべて削除し、削除した枚数ごとに、このカードの効果を一時的に2"
+"倍にします。"
+
+#: items/ItemDic.gd
+msgid "-15% PRICE."
+msgstr "株価-15%。"
+
+#: items/ItemDic.gd
+msgid ""
+"BUY MAXIMUM AMOUNT OF SHARES POSSIBLE. IF OWNING NEGATIVE AMOUNT OF SHARES, "
+"BUY THEM BACK INSTEAD.\n"
+"\n"
+"(THIS CARD CANNOT BE DELETED OR TRANSFORMED)"
+msgstr ""
+"購入可能な最大数の株を購入する。株数が0以下の場合は、代わりにそれらを買い戻"
+"す。\n"
+"\n"
+" （このカードは削除・変化できない）"
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN FIRST SLOT, PRICE +10%.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"このカードが先頭スロットにある場合、株価+10%\n"
+"\n"
+" それ以外の場合、効果は発動しない。"
+
+#: items/ItemDic.gd
+msgid ""
+"BUY EXTRA SHARES EQUAL TO 10% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+"現在の保有株数の10%に相当する株を追加購入する。\n"
+"\n"
+" 残高が不足していても購入は行われる。"
+
+#: items/ItemDic.gd
+msgid ""
+"PRICE +xxx%\n"
+"\n"
+"IF QUEUED IN ONE OF FIRST THREE SLOTS, GIVE +1 TRIGGER COUNT TO THE CARD ON "
+"THE RIGHT."
+msgstr ""
+"株価+xxx%\n"
+"\n"
+"このカードが先頭から3スロット以内にある場合、右隣のカードの発動回数+1。"
+
+#: items/ItemDic.gd
+msgid ""
+"BUY EXTRA SHARES EQUAL TO THE SHARE AMOUNT HELD, EVEN IF BALANCE IS "
+"INSUFFICIENT.\n"
+"\n"
+"THEN, SHUFFLE ALL OTHER CARD'S POSITIONS."
+msgstr ""
+"保有株数と同数の株を追加購入する。残高が不足していても購入は行われる。\n"
+"\n"
+"その後、他のすべてのカードをシャッフルする。"
+
+#: items/ItemDic.gd
+msgid ""
+"+0 TOKENS.\n"
+"RECEIVE TOKENS EQUAL TO THE AMOUNT OF CARDS SELECTED IN THE PREVIOUS "
+"SELECTION.\n"
+"\n"
+"THIS CARD CAN GIVE TOKENS ONLY ONCE EACH DAY."
+msgstr ""
+"TOKEN+0。\n"
+"直前のカード選択で選んだ枚数と同数のTOKENを獲得する。\n"
+"\n"
+"このカードの効果は1日1回まで。"
+
+#: items/ItemDic.gd
+msgid ""
+"+?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN +1% TO +8% UPON DRAWING."
+msgstr ""
+"株価+?%。\n"
+"\n"
+"このカードの効果は、カードを引く時に+1%～8%の間でランダムに決定される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1% PRICE.\n"
+"\n"
+"ADD A COPY OF ADJACENT MONKEY CARDS THAT IS NOT NAMED MATING SEASON, INTO "
+"THE DECK.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+"株価+1。\n"
+"\n"
+"交尾期」以外の隣接モンキーカードを1枚複製し、デッキに加える。\n"
+"\n"
+"（複製カードは捨て札に追加）"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE CARD ON THE LEFT HAS A MONKEY TYPE, PERMANENTLY TRANSFORM INTO THE "
+"CARD ON THE LEFT.\n"
+"\n"
+"THIS CARD WILL RETRIGGER AFTER IT HAS TRANSFORMED."
+msgstr ""
+"左隣のカードがモンキータイプの場合、そのカードに永久変化する。\n"
+"\n"
+"その後、このカードは再発動する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.5% FOR EACH MONKEY CARD IN WHOLE DECK.\n"
+"\n"
+"DELETE A RANDOM CARD IN QUEUE AFTER TRIGGERING."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"デッキ内のモンキータイプのカード1枚ごとに効果が+0.5%増加する。\n"
+"\n"
+"発動後に、待機中のカードをランダムに1枚削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
+"CARDS."
+msgstr ""
+"待機中にあるすべてのモンキータイプ以外のカードを、ランダムなコモンとアンコモ"
+"ンのモンキーカードに変換する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1% PRICE.\n"
+"GAIN +1 TOKENS."
+msgstr ""
+"株価+1%。\n"
+"TOKENを1つ獲得する。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR MORE TOKENS, PRICE +8%. OTHERWISE, DOES NOTHING."
+msgstr ""
+"TOKENを10以上保有している場合、株価+8%。それ以外の場合、効果は発動しない。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -0.5% PER OWNED TOKEN.\n"
+"(MAX -20%)\n"
+"\n"
+"GAIN A TOKEN ON TRIGGER."
+msgstr ""
+"株価－-xxx%。\n"
+"\n"
+"保有TOKEN 1つにつき効果が－0.5%減少する。\n"
+"（最大－20%）\n"
+"\n"
+"発動時、TOKENを獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"DELETE ADJACENT BIRDS.\n"
+"GAIN +5 TOKENS FOR EACH BIRD DELETED THIS WAY."
+msgstr ""
+"隣のバードタイプのカードを削除する。\n"
+"削除した枚数に応じて、1枚につきTOKENを5つ得る。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +0.5% FOR EACH TOKEN.\n"
+"\n"
+"LOSE ONE THIRD OF THE TOKENS AFTER TRIGGERING."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"保有TOKEN 1つにつき効果が+0.5%増加する。\n"
+"\n"
+"発動後、TOKENの3分の1を失う。"
+
+#: items/ItemDic.gd
+msgid ""
+"+7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"株価+7%。\n"
+"\n"
+"3回発動すると、このカードはデッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"効果なし。\n"
+"\n"
+"発動後、このカードはデッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"GRANT +2 TRIGGER COUNTS TO THE CARD ON THE RIGHT.\n"
+"\n"
+"DELETE THIS CARD AND THE CARD TO THE LEFT AFTER TRIGGERING."
+msgstr ""
+"右隣のカードに発動回数+2を付与する。\n"
+"\n"
+"発動後、このカードと左のカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"\n"
+"1 IN xxx CHANCE FOR THIS CARD TO DELETE ITSELF AND MODIFY PRICE BY -50% "
+"INSTEAD.\n"
+"\n"
+"CHANCE INCREASES EVERY TRIGGER."
+msgstr ""
+"株価+10%。\n"
+"\n"
+"1分のxxxの確率で自身を削除し、株価を-50%を適用する。\n"
+"\n"
+"確率は発動ごとに上がる。"
+
+#: items/ItemDic.gd
+msgid ""
+"REPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"このカードの左側にあるすべてのカードを再発動する。\n"
+"その後、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"TRANSFORM ADJACENT CARDS INTO RANDOM RARE CARDS OF ANY TYPE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"隣のカードをランダムなタイプのランダムなレアカードに変換する。\n"
+"\n"
+"その後、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"待機中のランダムなカード1枚に永久的な発動回数+1を付与します。\n"
+"このカードは発動後に削除されます。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN A RANDOM PILL.\n"
+"\n"
+"THIS CARD CAN GIVE UP TO ONLY ONE PILL A DAY."
+msgstr ""
+"ランダムなピルを1つ獲得する。\n"
+"\n"
+"このカードは1日につき1回ピルを出す。"
+
+#: items/ItemDic.gd
+msgid ""
+"+3 TOKENS.\n"
+"\n"
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY DEBUFFED BY -0.03X"
+msgstr ""
+"TOKEN+3。\n"
+"\n"
+"すべてのカードの株価変更効果が永久に-0.03ｘ低下する。"
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY -$10.\n"
+"THIS CARD CANNOT SET PRICE TO BELOW $1.\n"
+"\n"
+"THIS CARD IS DELETED AFTER 3 TRIGGER(S)."
+msgstr ""
+"株価-$10。\n"
+"ただし$1未満にはならない。\n"
+"\n"
+"3回使用すると、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-6% PRICE.\n"
+"\n"
+"IF PRICE IS UNDER $100 AFTER TRIGGERING, PERMANENTLY MODIFY THIS CARD'S "
+"EFFECT BY +2%."
+msgstr ""
+"株価-6%。\n"
+"\n"
+"その後、$100を下回っていれば、効果が永久に+2%強化される。"
+
+#: items/ItemDic.gd
+msgid ""
+"DELETE ADJACENT INVESTORS. IF THERE ARE NO ADJACENT INVESTORS, THIS CARD IS "
+"DELETED INSTEAD."
+msgstr ""
+"隣の投資家タイプのカードを削除する。投資家が存在しない場合、このカードが削除"
+"される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"IF PRICE IS OVER $100 AFTER TRIGGERING, RETRIGGER UP TO FIVE TIMES PER DAY."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"発動後に$100を超えていれば、1日につき最大5回再発動する。"
+
+#: items/ItemDic.gd
+msgid ""
+"IMMEDIATELY EXIT POSITION.\n"
+"\n"
+"SELL ALL SHARES IF HOLDING ANY, OR BUY BACK ALL SHARES IF SHORTING."
+msgstr ""
+"直ちにポジションを終了する。\n"
+"\n"
+"保有株は全売却、空売り中の場合はすべて買い戻す。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN THE LAST SLOT, PRICE -10%.\n"
+"\n"
+"DOES NOTHING OTHERWISE."
+msgstr ""
+"最後のスロットに待機中の場合、株価－10%。\n"
+"\n"
+"それ以外の場合、発動しない。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"FOR EACH QUEUED CARD TO THE RIGHT OF THIS CARD, EFFECT MODIFIED BY -2%."
+msgstr ""
+"株価-xxx%。\n"
+"\n"
+"このカードの右側にある待機中カード1枚ごとに、効果が-2%修正される。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THERE ARE THREE OR MORE CARDS QUEUED TO THE LEFT OF THIS CARD, DELETE A "
+"RANDOM CARD TO THE LEFT."
+msgstr ""
+"左側に待機中のカードが3枚以上ある場合、左側のカードをランダムに1枚削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"IF ADJACENT TO A SYSTEM CARD, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +1% "
+"AFTER TRIGGERING."
+msgstr ""
+"株価-10%。\n"
+"\n"
+"システムタイプのカードに隣接している場合、発動後、このカードの効果は永久に+1%"
+"修正される。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF ADJACENT TO A SYSTEM CARD, TRANSFORM THIS CARD INTO A RANDOM GLITCH CARD."
+msgstr ""
+"隣にシステムタイプのカードがある場合、このカードをランダムなグリッチカードに"
+"変換します。"
+
+#: items/ItemDic.gd
+msgid ""
+"RESET THE PRICE BACK TO TODAY'S OPENING PRICE.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価を今日の始値にリセットする。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-?% PRICE.\n"
+"\n"
+"THIS CARD'S EFFECT IS RANDOMLY DECIDED BETWEEN -1% TO -8% UPON DRAWING."
+msgstr ""
+"-株価？%。\n"
+"\n"
+"このカードの効果は、引いたときに－1～8%の間でランダムに決定される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"GIVE ALL QUEUED CARDS A TEMPORARY +0.1X BUFF TO THEIR EFFECTS.\n"
+"\n"
+"BUFF INCREASES BY +0.1X FOR EACH MONKEY IN QUEUE."
+msgstr ""
+"株価-10%。\n"
+"\n"
+"待機中のカードすべてに一時的な+0.1Xの効果強化を付与する。\n"
+"\n"
+"待機中のモンキーカード1枚ごとに、強化量が+0.1ｘ増加する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"隣にモンキーカードがある場合、そのカードを削除し、株価を+10%修正する。"
+
+#: items/ItemDic.gd
+msgid ""
+"DELETE ALL MONKEYS IN QUEUE.\n"
+"\n"
+"MODIFY PRICE BY -5% FOR EACH MONKEY DELETED THIS WAY."
+msgstr ""
+"待機中のすべてのモンキーカードを削除する。\n"
+"\n"
+"この効果で削除されたモンキー1枚につき、株価が-5%される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-1% PRICE.\n"
+"GAIN +1 TOKENS."
+msgstr ""
+"株価－1%。\n"
+"TOKENを1つ獲得する。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING 10 OR MORE TOKENS, -8% PRICE. OTHERWISE, DOES NOTHING."
+msgstr "TOKENが10以上ある場合、株価-8%。それ以外の場合、効果は発動しない。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"GAIN +0 TOKEN(S) WHEN THIS CARD IS DELETED IN QUEUE.\n"
+"\n"
+"REWARD INCREASES BY +3 ON TRIGGER."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"このカードが待機中で削除された場合、TOKENの獲得は0。\n"
+"\n"
+"発動回数に応じて報酬が+3増加する。"
+
+#: items/ItemDic.gd
+msgid "ADD AN EGG TO THE DECK."
+msgstr "デッキに卵を追加する。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF HOLDING LESS THAN 10 TOKENS, -30%.\n"
+"\n"
+"OTHERWISE, MODIFY PRICE BY +15% INSTEAD AND TRANSFORM INTO A WHITE SWAN."
+msgstr ""
+"10未満のTOKENを保有している場合、株価-30%。\n"
+"\n"
+"そ例外の場合、株価+15%を適用し、ホワイトスワンへ変換する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-7% PRICE.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)"
+msgstr ""
+"株価-7%。\n"
+"\n"
+"3回発動後、このカードはデッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1 TOKEN.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"TOKEN+1。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"PRICE -4%.\n"
+"\n"
+"WHEN THIS CARD GETS DELETED, RESTORE THIS CARD TO ADD IT BACK INTO THE "
+"DECK.\n"
+"THEN, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +2%"
+msgstr ""
+"株価-4%。\n"
+"\n"
+"このカードが削除された場合、このカードをデッキに戻す。\n"
+"その後、このカードの効果を永久的に+2%修正する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"\n"
+"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE."
+msgstr ""
+"株価-2%。\n"
+"\n"
+"待機中で削除されたカード1枚ごとに、効果が-5%ずつ修正される。"
+
+#: items/ItemDic.gd
+msgid "GAIN TOKENS, PILLS, OR PERKS ON TRIGGER."
+msgstr "発動すると、TOKEN、ピル、またはPERKを獲得する。"
+
+#: items/ItemDic.gd
+msgid "DUPLICATE A NON-CURSED PERK."
+msgstr "呪われていないPERKを1つ複製する。"
+
+#: items/ItemDic.gd
+msgid "GAIN +10 TOKENS."
+msgstr "TOKENを10つ獲得する。"
+
+#: items/ItemDic.gd
+msgid "GAIN A RANDOM PILL."
+msgstr "ランダムなピルを1つ獲得する。"
+
+#: items/ItemDic.gd
+msgid "DOES NOTHING."
+msgstr "効果なし。"
+
+#: items/ItemDic.gd
+msgid ""
+"\n"
+"THIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"DELETED FROM DECK AFTER TRIGGERING."
+msgstr ""
+"\n"
+"このカードは引かれるたびに、効果がランダムに変化する。\n"
+"\n"
+"発動後、デッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"GAIN +20 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
+"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+msgstr ""
+"株価+10%。\n"
+"TOKENを20獲得する。\n"
+"\n"
+"発動回数が4回に達すると、このカードはデッキから削除される。\n"
+"待機中に削除された場合、TOKENをすべて失う。"
+
+#: items/ItemDic.gd
+msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
+msgstr "発動すると、このカードは左側のカードに永久に変化する。"
+
+#: items/ItemDic.gd
+msgid ""
+"SET PRICE TO $100.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価を$100にする。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"REMOVE CURRENT EVENT.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"現在のイベントを解除する。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid "+1 TOKEN."
+msgstr "TOKEN+1"
+
+#: items/ItemDic.gd
+msgid ""
+"MODIFY PRICE BY -$1.\n"
+"THIS CARD CANNOT SET PRICE UNDER $10."
+msgstr ""
+"株価を-$1修正する。\n"
+"このカードは株価を$10未満にならない。"
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"IF ADJACENT TO A MONKEY CARD, THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価-3%。\n"
+"隣にモンキーカードがある場合、発動後、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"DOES NOTHING.\n"
+"\n"
+"THIS CARD WILL BE DELETED UPON TRIGGERING."
+msgstr ""
+"効果なし。\n"
+"\n"
+"発動後、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+3% PRICE.\n"
+"\n"
+"IF ALL PILL SLOTS ARE FILLED, DO +7% PRICE INSTEAD."
+msgstr ""
+"株価+3%。\n"
+"\n"
+"すべてのピルスロットが埋まっている場合、株価+7%に置き換える。"
+
+#: items/ItemDic.gd
+msgid ""
+"-3 TOKENS.\n"
+"\n"
+"GAIN A RANDOM PILL ON TRIGGER."
+msgstr ""
+"TOKEN- 3。\n"
+"\n"
+"発動すると、ランダムなピルを1つ獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF ADJACENT TO PHARMA CARD(S), DELETE THEM.\n"
+"FOR EVERY TWO PHARMA CARDS DELETED THIS WAY, GAIN A RANDOM PILL."
+msgstr ""
+"隣にあるファーマタイプのカードを削除する。\n"
+"削除したファーマカードが2枚ごとに、ランダムなピルを1つ得る。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +4% FOR EVERY PILL OWNED."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"保有しているピルの数に応じて、1つごとに効果+4%。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF ALL PILL SLOTS ARE FILLED, DELETE ALL PILLS AND GAIN +1 MAX PILL SLOT.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"すべてのピルスロットが満杯の場合、すべてのピルを削除し、最大ピルスロットを1つ"
+"増やす。\n"
+"\n"
+"3回発動すると、このカードはデッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, -3 TOKENS."
+msgstr ""
+"株価+10%。\n"
+"\n"
+"このカードが待機中で捨てられた場合、TOKEN -3。"
+
+#: items/ItemDic.gd
+msgid "EVERY TIME THIS CARD IS DRAWN FROM DECK, +2 TOKEN."
+msgstr "このカードがデッキから引かれるたびに、TOKEN+2。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT TEMPORARILY INCREASES BY -3% EVERY TIME THIS CARD IS DRAWN.\n"
+"\n"
+"EFFECT RESETS TO -0% AFTER TRIGGERING."
+msgstr ""
+"株価-xxx%。\n"
+"\n"
+"このカードが引かれるたびに、効果が一時的に-3%増加する。\n"
+"\n"
+"発動後、効果は-0%に戻る。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT PERMANENTLY INCREASES BY +1% EVERY TIME THIS CARD IS DISCARDED."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"このカードが破棄されるたびに、効果が永久に+1%強化される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY +1% PER COST NEEDED TO MOVE OR DISCARD QUEUED CARDS."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"待機中カードの移動または捨てるコスト1につき、効果が+1%増加する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"ON FIRST TRIGGER EACH DAY, TRIGGER ONCE MORE."
+msgstr ""
+"株価+2%。\n"
+"\n"
+"1日の最初の発動時、この効果は一回再発動する。"
+
+#: items/ItemDic.gd
+msgid "IF THE RIGHT ADJACENT CARD HAS A TOOL TYPE, GIVE IT +1 TRIGGER COUNT."
+msgstr "右側のカードがツールタイプであれば、そのカードに発動回数+1を付与する。"
+
+#: items/ItemDic.gd
+msgid "ON THE THIRD TRIGGER OF EACH DAY, DELETE ADJACENT CARDS."
+msgstr "1日の3回目の発動時、隣のカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT TEMPORARILY INCREASES BY +1% ON EVERY TRIGGER.\n"
+"RESETS EVERY DAY."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"発動するたびに、効果が一時的に+1%増加する。\n"
+"効果は日ごとにリセットされる。"
+
+#: items/ItemDic.gd
+msgid ""
+"+5% PRICE.\n"
+"\n"
+"IF ALL CARDS ON THE LEFT ARE RED, GAIN +1 TRIGGER COUNT FOR EACH ONE OF THEM."
+msgstr ""
+"株価+5%。\n"
+"\n"
+"左側のカードが全て赤の場合、その枚数分、発動回数が+1される。"
+
+#: items/ItemDic.gd
+msgid ""
+"+3% PRICE.\n"
+"\n"
+"IF THIS CARD HAS TRIGGERED IN THE PREVIOUS DAY, DO +8% PRICE INSTEAD."
+msgstr ""
+"株価+3%。\n"
+"\n"
+"前日にこのカードが発動していれば、株価+8%に置き換える。"
+
+#: items/ItemDic.gd
+msgid ""
+"PRICE +5%.\n"
+"\n"
+"LOCK ALL CARDS ON THE RIGHT.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価+5%。\n"
+"\n"
+"右側のすべてのカードをロックする。\n"
+"ロック中のカードは翌日まで待機中に留まる。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE CARD ON THE RIGHT IS NOT LOCKED, LOCK IT, AND GIVE IT +1 TRIGGER "
+"COUNT.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL TOMORROW."
+msgstr ""
+"右側のカードが未ロックの場合、そのカードをロックし、発動回数を+1する。\n"
+"ロックされたカードは翌日まで待機中に留まる。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT PERMANENTLY INCREASES BY +2% EVERY TIME THIS CARD GETS LOCKED."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"このカードがロックされるたびに、効果が永久的に+2%増加する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+xxx% PRICE.\n"
+"\n"
+"EFFECT DOUBLED FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"(CURRENTLY: yyy)\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"株価+xxx%。\n"
+"\n"
+"このカードが連続して発動した日数1日ごとに、効果が2倍になる。\n"
+"（現在：yyy）\n"
+"\n"
+"連続が途切れると効果はリセットされる。"
+
+#: items/ItemDic.gd
+msgid ""
+"+15% PRICE.\n"
+"-2 TOKENS."
+msgstr ""
+"株価+15%。\n"
+"TOKEN- 2。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE LEFT ADJACENT CARD AND THE RIGHT ADJACENT CARD IS IDENTICAL, DELETE "
+"THE LEFT ADJACENT CARD AND GIVE PERMANENT +1 TRIGGER COUNT TO THE RIGHT "
+"ADJACENT CARD."
+msgstr ""
+"左右に隣接するカードが同じである場合、左側のカードを削除し、右側のカードに永"
+"久的な発動回数+1を付与する。"
+
+#: items/ItemDic.gd
+msgid ""
+"THIS CARD TRANSFORMS INTO A RANDOM GREEN (POSITIVE) RARE CARD WHEN THE GAME "
+"STARTS."
+msgstr ""
+"ゲーム開始時に、このカードはランダムな緑（ポジティヴ）のレアカードに変化す"
+"る。"
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"\n"
+"IF ALL PILL SLOTS ARE FILLED, DO -7% PRICE INSTEAD."
+msgstr ""
+"株価-3%。\n"
+"\n"
+"すべてのピルスロットが埋まっている場合、代わりに株価－7%となる。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"IF ADJACENT TO A PHARMA TYPE CARD, THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"隣にファーマタイプのカードがある場合、発動後にこのカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DELETED, GAIN A RANDOM PILL."
+msgstr ""
+"株価-10%。\n"
+"\n"
+"このカードが削除された場合、ランダムなピルを1つ獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN UP TO 3 RANDOM PILLS.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"ランダムなピルを最大3つ獲得する。\n"
+"\n"
+"その後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-10% PRICE.\n"
+"\n"
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, -3 TOKENS."
+msgstr ""
+"株価-10%。\n"
+"\n"
+"待機中にこのカードが捨てられると、TOKEN-3。"
+
+#: items/ItemDic.gd
+msgid ""
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, ALL CARDS' PRICE MODIFYING EFFECTS "
+"ARE PERMANENTLY BUFFED BY +0.01X."
+msgstr ""
+"このカードが待機中で捨てられると、すべてのカードの株価変更効果を永久に+0.01x"
+"強化される。"
+
+#: items/ItemDic.gd
+msgid "WHEN THIS CARD IS DISCARDED FROM QUEUE, DELETE A RANDOM CARD."
+msgstr "このカードが待機中で破棄された場合、ランダムなカードを1枚削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"WHEN THIS CARD IS DISCARDED FROM QUEUE, DISCARD ALL OTHER CARDS THAT ARE NOT "
+"RED."
+msgstr "待機中にこのカードが破棄されると、赤以外のすべてのカードが破棄される。"
+
+#: items/ItemDic.gd
+msgid ""
+"SHUFFLE ALL OTHER CARD'S POSITIONS.\n"
+"\n"
+"DELETE THIS CARD, THEN RETRIGGER EVERY CARD IN QUEUE."
+msgstr ""
+"他のすべてのカードをシャッフルする。\n"
+"\n"
+"このカードを削除した後、待機中のすべてのカードを再発動する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"\n"
+"ON FIRST TRIGGER EACH DAY, TRIGGER ONCE MORE."
+msgstr ""
+"株価-2%。\n"
+"\n"
+"1日の最初の発動時、もう一度発動する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-1% PRICE.\n"
+"\n"
+"ON EVERY SECOND TRIGGER EACH DAY, DO -20% PRICE INSTEAD."
+msgstr ""
+"株価-1%。\n"
+"\n"
+"1日の2回目の発動時、代わりに株価－20%を適用する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-1% PRICE.\n"
+"\n"
+"ON EVERY THIRD TRIGGER EACH DAY, DO -40% PRICE INSTEAD."
+msgstr ""
+"株価-1%。\n"
+"\n"
+"本日の3回目の発動時は、代わりに株価-40%を適用する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-2% PRICE.\n"
+"\n"
+"IF THE CARD TO THE LEFT HAS TRIGGERED 3 OR MORE TIMES, DO -15% PRICE INSTEAD."
+msgstr ""
+"株価-2%。\n"
+"\n"
+"左のカードが本日3回以上発動している場合、代わりに株価-15%を適用する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"\n"
+"GAIN ADDITIONAL TRIGGER COUNT EQUAL TO HOW MANY TIME THE LEFT ADJACENT CARD "
+"HAS TRIGGERED TODAY."
+msgstr ""
+"株価-5%。\n"
+"\n"
+"左のカードが本日発動した回数と同じ数だけ、発動回数を追加で獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-3% PRICE.\n"
+"\n"
+"IF THIS CARD HAS TRIGGERED IN THE PREVIOUS DAY, DO -8% PRICE INSTEAD."
+msgstr ""
+"株価-3%。\n"
+"\n"
+"このカードが前日に発動済みの場合、代わりに株価-8%を適用する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-7% PRICE, IF ADJACENT TO A LOCKED CARD.\n"
+"\n"
+"OTHERWISE, DOES NOTHING."
+msgstr ""
+"隣のカードがロックされている場合、株価-7%。\n"
+"\n"
+"それ以外の場合、効果は発動しない。"
+
+#: items/ItemDic.gd
+msgid "DELETE ALL LOCKED CARDS IN QUEUE."
+msgstr "待機中のロックされたカードをすべて削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-xxx% PRICE.\n"
+"\n"
+"EFFECT INCREASES BY -3% FOR EACH LOCKED CARD IN QUEUE."
+msgstr ""
+"株価-xxx%。\n"
+"\n"
+"待機中のロックカード1枚ごとに、効果が－3%修正される。"
+
+#: items/ItemDic.gd
+msgid "TRANSFORM ALL CARDS IN QUEUE INTO NULL CARDS."
+msgstr "待機中のすべてのカードをヌルカードに変換します。"
+
+#: items/ItemDic.gd
+msgid ""
+"-3 TOKENS.\n"
+"\n"
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.03X"
+msgstr ""
+"TOKEN -3。\n"
+"\n"
+"すべてのカードの株価変更効果を永久的+0.03x強化する。"
+
+#: items/ItemDic.gd
+msgid ""
+"-5% PRICE.\n"
+"GAIN 'SLEEPING PILL', THAT MODIFIES THE PRICE BY -$10."
+msgstr ""
+"株価-5%。\n"
+"株価を-$10修正する「睡眠薬」を獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"THIS CARD TRANSFORMS INTO A RANDOM RED (NEGATIVE) RARE CARD WHEN THE GAME "
+"STARTS."
+msgstr ""
+"ゲーム開始時に、このカードはランダムな赤（ネガティヴ）のレアカードに変化す"
+"る。"
+
+#: start_screen.tscn
+msgid "[PLAY]"
+msgstr "[プレイ]"
+
+#: start_screen.tscn
+msgid "[MAJOR UPDATE NOTES!]"
+msgstr "[大型アップデート内容]"
+
+#: start_screen.tscn
+msgid "[COLLECTION]"
+msgstr "[コレクション]"
+
+#: start_screen.tscn
+msgid "STATS"
+msgstr "ステータス"
+
+#: start_screen.tscn
+msgid "[GAME HISTORY]"
+msgstr "[ゲーム履歴]"
+
+#: start_screen.tscn
+msgid "[CREDITS]"
+msgstr "[クレジット]"
+
+#: start_screen.tscn
+msgid "[EXIT]"
+msgstr "[終了]"
+
+#: start_screen.tscn
+msgid "RETURN TO MENU"
+msgstr "メニューに戻る"
+
+#: start_screen.tscn
+msgid "SAVE 1"
+msgstr "セーブ1"
+
+#: start_screen.tscn start_screen.gd
+msgid "[right][EMPTY]"
+msgstr "[right][空]"
+
+#: start_screen.tscn
+msgid "SAVE 2"
+msgstr "セーブ2"
+
+#: start_screen.tscn
+msgid "SAVE 3"
+msgstr "セーブ3"
+
+#: start_screen.tscn
+msgid "[center]SELECT SAVE"
+msgstr "[center]セーブを選択"
+
+#: start_screen.tscn
+msgid "[center]SAVE 1 - <EMPTY>"
+msgstr "[center]セーブ1 - < NO DATA >"
+
+#: start_screen.tscn
+msgid "[left]PLAY TIME :"
+msgstr "[left]プレイ時間："
+
+#: start_screen.tscn
+msgid ""
+"[left]DAY\n"
+"TOKENS\n"
+"DIFFICULTY\n"
+msgstr ""
+"[left]日数\n"
+"TOKEN\n"
+"難易度\n"
+
+#: start_screen.tscn
+msgid ""
+"[right]DISABLED\n"
+"NORMAL"
+msgstr ""
+"[right]無効\n"
+"ノーマル"
+
+#: start_screen.tscn
+msgid "[center]INSIDER\n"
+msgstr "[center]インサイダー\n"
+
+#: start_screen.tscn start_screen.gd
+msgid "NEW GAME"
+msgstr "ニューゲーム"
+
+#: start_screen.tscn
+msgid "[right]<EMPTY>"
+msgstr "[right]< NO DATA >"
+
+#: start_screen.tscn
+msgid "STARTING DECK:"
+msgstr "開始デッキ："
+
+#: start_screen.tscn
+msgid "PLAY TIME:"
+msgstr "プレイ時間："
+
+#: start_screen.tscn
+msgid "TUTORIAL"
+msgstr "チュートリアル"
+
+#: start_screen.tscn
+msgid "DIFFICULTY"
+msgstr "難易度"
+
+#: start_screen.tscn
+msgid "DECK PREVIEW"
+msgstr "デッキプレビュー"
+
+#: start_screen.tscn start_screen.gd
+msgid "[center]INTERN"
+msgstr "[center]インターン"
+
+#: start_screen.tscn
+msgid "PREVIEW"
+msgstr "プレビュー"
+
+#: start_screen.tscn
+msgid "CARDS"
+msgstr "カード"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]NAME"
+msgstr "[center]名前"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[left][color=white][b]BUY"
+msgstr "[left][color=white][b]購入"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]DESC"
+msgstr "[center]詳細"
+
+#: start_screen.tscn MySkills/my_skill_0.tscn
+msgid "STOCK PRICE +10 "
+msgstr "株価+10 "
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[center]TYPE"
+msgstr "[center]タイプ"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "[center]DESC\n"
+msgstr "[center]詳細\n"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "TRAIT"
+msgstr "特性"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid "[left][color=white][b]RISK TAKER"
+msgstr "[left][color=white][b]リスクテイカー"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+msgid ""
+"[color=darkgoldenrod]NONE[/color]\n"
+"EARNED IN 3 DAY(S)"
+msgstr ""
+"3日の獲得：\n"
+"[color=darkgoldenrod]なし！[/color]"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "X2 LEVERAGE ON SELL."
+msgstr "売却時にレバレッジx2"
+
+#: start_screen.tscn
+msgid "[center]CREDITS"
+msgstr "[center]クレジット"
+
+#: start_screen.tscn
+msgid "[center]MADE BY NAIIVE GAMES"
+msgstr "[center]NAIIVE STUDIO制作"
+
+#: start_screen.tscn
+msgid "DESIGNED AND DEVELOPED BY"
+msgstr "デザイン・開発："
+
+#: start_screen.tscn
+msgid "CONSULTED BY"
+msgstr "リサーチ協力："
+
+#: start_screen.tscn
+msgid "SUPPORTED BY"
+msgstr "サポート："
+
+#: start_screen.tscn
+msgid "MARKETING BY"
+msgstr "マーケティング："
+
+#: start_screen.tscn
+msgid "LOCALIZATIONS BY"
+msgstr "ローカライズ："
+
+#: start_screen.tscn
+msgid "ORIGINAL THEME MUSIC BY"
+msgstr "テーマ音楽："
+
+#: start_screen.tscn
+msgid "PLAYTESTED BY"
+msgstr "プレイテスト："
+
+#: start_screen.tscn
+msgid "ADDITIONAL TRACKS & SFX BY"
+msgstr "作曲・ＳＦＸ"
+
+#: start_screen.tscn
+msgid "FONT BY"
+msgstr "フォント："
+
+#: start_screen.tscn
+msgid "FEW ICONS BY"
+msgstr "一部アイコン："
+
+#: start_screen.tscn
+msgid ""
+"[right]Version 1.0\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+msgstr ""
+"[right]バージョン1.0\n"
+"\n"
+" NAIIVE制作\n"
+"INSIDER TRADING\n"
+
+#: start_screen.tscn
+msgid "[center]NEW UNLOCK"
+msgstr "[center]新しいアンロック"
+
+#: start_screen.tscn
+msgid "[center]LANGUAGE"
+msgstr "[center]言語"
+
+#: start_screen.tscn
+msgid "[center]CHART CUSTOMIZATION"
+msgstr "[center]チャートカスタマイズ"
+
+#: start_screen.tscn
+msgid "+POSITIVE CANDLES"
+msgstr "+陽線"
+
+#: start_screen.tscn
+msgid " -NEGATIVE CANDLES"
+msgstr " -陰線"
+
+#: start_screen.tscn
+msgid "[center]GAME HISTORY"
+msgstr "[center]ゲーム履歴"
+
+#: start_screen.tscn start_screen.gd
+msgid "DELETE ALL HISTORY"
+msgstr "すべての履歴を削除"
+
+#: start_screen.tscn start_screen.gd
+msgid "RESET WIN RATE"
+msgstr "勝率をリセット"
+
+#: start_screen.tscn
+msgid "[center]<EMPTY>"
+msgstr "[center]< NO DATA >"
+
+#: start_screen.tscn
+msgid "[left]CONFIRM DELETE SAVE"
+msgstr "[left]セーブ削除を確定"
+
+#: start_screen.tscn
+msgid ""
+"[center] THIS WILL PERMANENTLY DELETE ALL SAVED DATA\n"
+"IN THE FOLLOWING SLOT\n"
+msgstr ""
+"[center] 以下のスロットのセーブデータを\n"
+"完全に削除します\n"
+
+#: start_screen.tscn
+msgid "[left]COLLECTIONS"
+msgstr "[left]コレクション"
+
+#: start_screen.tscn start_screen.gd
+msgid "BULL/BEAR"
+msgstr "ブル・ベア"
+
+#: start_screen.gd
+msgid "[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!"
+msgstr "[center]新しいxxx1、「xxx2」がアンロックされました！"
+
+#: start_screen.gd
+msgid "[right]"
+msgstr "[right]"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 1"
+msgstr "[center]セーブスロット1"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]INTERN"
+msgstr ""
+"\n"
+"[right]インターン"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]JUNIOR"
+msgstr ""
+"\n"
+"[right]ジュニア"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]SENIOR"
+msgstr ""
+"\n"
+"[right]シニア"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]DIRECTOR"
+msgstr ""
+"\n"
+"[right]取締役"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]CHAIRMAN"
+msgstr ""
+"\n"
+"[right]会長"
+
+#: start_screen.gd
+msgid ""
+"\n"
+"[right]OLIGARCH"
+msgstr ""
+"\n"
+"[right]寡頭資本家"
+
+#: start_screen.gd
+msgid "[center]SAVE "
+msgstr "[center]セーブ "
+
+#: start_screen.gd
+msgid "LOAD"
+msgstr "ロード"
+
+#: start_screen.gd
+msgid "<EMPTY>"
+msgstr "< NO DATA >"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 2"
+msgstr "[center]スロット2"
+
+#: start_screen.gd
+msgid "[center]SAVE SLOT 3"
+msgstr "[center]スロット3"
+
+#: start_screen.gd
+msgid "[center]DEMO"
+msgstr "[center]体験版"
+
+#: start_screen.gd
+msgid "LOCKED IN DEMO"
+msgstr "体験版ではロックされています"
+
+#: start_screen.gd
+msgid "DELETE SAVE "
+msgstr "セーブデータを削除 "
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO DELETE SAVE? \n"
+"THIS WILL ADD A LOSS TO YOUR LIFE TIME STATISTICS."
+msgstr ""
+"セーブデータを本当に削除してもよろしいですか？\n"
+"生涯統計に敗北が1回加算されます。"
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO DELETE SAVE? \n"
+"(THIS GAME IS IN INFINITY MODE, AND WILL NOT COUNT AS A LOSS EVEN IF "
+"DELETED)."
+msgstr ""
+"セーブデータを本当に削除してもよろしいですか？\n"
+"現在インフィニティモードのため、削除しても敗北として記録されません。"
+
+#: start_screen.gd
+msgid ""
+"ERROR: STEAM IS NOT RUNNING.\n"
+"\n"
+"PLEASE START STEAM AND RESTART THE PROGRAMME.\n"
+"\n"
+"IF YOU BELIEVE THIS IS A FALSE REPORT, PLEASE REPORT THROUGH DISCORD."
+msgstr ""
+"エラー：Steamが現在起動していません。\n"
+"\n"
+"Steamを起動し、アプリケーションを再起動してください。\n"
+"\n"
+"この表示が誤りだと思われる場合は、Discordでご報告ください。"
+
+#: start_screen.gd
+msgid " (WIN RATE: "
+msgstr " (勝率： "
+
+#: start_screen.gd
+msgid " LOSSES"
+msgstr " 敗北数"
+
+#: start_screen.gd
+msgid ""
+"CARDS\n"
+"\n"
+"("
+msgstr ""
+"カード\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"PERKS\n"
+"\n"
+"("
+msgstr ""
+"PERKS\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"EVENTS\n"
+"\n"
+"("
+msgstr ""
+"イベント\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"CURSED\n"
+"PERKS\n"
+"\n"
+"("
+msgstr ""
+"呪われた\n"
+"PERKS\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid ""
+"PILLS\n"
+"\n"
+"("
+msgstr ""
+"PILLS\n"
+"\n"
+"("
+
+#: start_screen.gd
+msgid "BUY NOW"
+msgstr "今すぐ購入"
+
+#: start_screen.gd
+msgid "FULL VERSION"
+msgstr "フルバージョン"
+
+#: start_screen.gd
+msgid "FOR THE FULL GAME"
+msgstr "フルゲームへ"
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO DELETE ALL HISTORY? \n"
+"THIS WILL DELETE ALL ARCHIVED GAME FILES."
+msgstr ""
+"すべてのアーカイブ済みファイルが削除されます。\n"
+"ゲーム履歴を削除してもよろしいですか？"
+
+#: start_screen.gd
+msgid ""
+"DO YOU REALLY WISH TO RESET WIN RATE? \n"
+"THIS WILL RESET GAME COUNT TO ZERO."
+msgstr ""
+"ゲーム回数がゼロにリセットされます。\n"
+"本当に勝率をリセットしてもよろしいですか？"
+
+#: start_screen.gd
+msgid ""
+"YOU HAVE LAUNCHED THE OUTDATED VERSION.\n"
+"\n"
+"PLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW "
+"PLAYTEST.\n"
+"\n"
+"YOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON "
+"STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE "
+"PROVIDED IN YOUR EMAIL."
+msgstr ""
+"現在、古いバージョンを起動しています。\n"
+"\n"
+"最新のプレイテストに参加するには、Discordチャンネルにて案内をご確認くださ"
+"い。\n"
+"\n"
+"Steamでプレイテストを右クリックし、「プロパティ」＞「ベータ」を開き、メールで"
+"送信されたアクセスコードを入力すると最新のプレイテストに切り替わります。"
+
+#: start_screen.gd
+msgid ""
+"[right]0\n"
+"0\n"
+"0\n"
+msgstr ""
+"[right]0\n"
+"0\n"
+"0\n"
+
+#: start_screen.gd
+msgid "EVENTS"
+msgstr "イベント"
+
+#: start_screen.gd
+msgid "CURSED PERKS"
+msgstr "呪われたPERKS"
+
+#: Singletons/SaveNum.gd
+msgid "JUNIOR"
+msgstr "ジュニア"
+
+#: Singletons/SaveNum.gd
+msgid "SENIOR"
+msgstr "シニア"
+
+#: Singletons/SaveNum.gd
+msgid "DIRECTOR"
+msgstr "取締役"
+
+#: Singletons/SaveNum.gd
+msgid "CHAIRMAN"
+msgstr "会長"
+
+#: Singletons/SaveNum.gd
+msgid "[shake]OLIGARCH"
+msgstr "[shake]寡頭資本家"
+
+#: Singletons/SaveNum.gd
+msgid "THE HAND"
+msgstr "手札"
+
+#: Singletons/SaveNum.gd
+msgid "GET THE STOCK PRICE BELOW $10 TO UNLOCK"
+msgstr "株価を$10未満にするとアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "WIN A GAME WITH OVER 100 CARDS IN THE DECK"
+msgstr "デッキが100枚を超える状態で勝利するとアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "SUCCESSFULLY PASS WEEK 3 TO UNLOCK"
+msgstr "3週目をクリアするとアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "WIN WITH MORE THAN 15 PILL SLOTS TO UNLOCK"
+msgstr "ピルスロットが15を超えると勝利でアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "WIN WITH MORE THAN $1,000,000 TO UNLOCK"
+msgstr "$1000000を超えると勝利でアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "COMPUTER"
+msgstr "コンピューター"
+
+#: Singletons/SaveNum.gd
+msgid "BEAT THE HIGHEST DIFFICULTY TO UNLOCK"
+msgstr "最高難易度をクリアするとアンロック"
+
+#: Singletons/SaveNum.gd
+msgid "TBA"
+msgstr "未定"
+
+#: Singletons/SaveNum.gd
+msgid "MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES"
+msgstr "今後のアップデートでキャラクターを追加予定"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "+1 INTEREST PER 5 TOKENS(MAX XXX):"
+msgstr "保有TOKEN 5つにつきリターン+1（最大 XXX）："
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "+1 INTEREST PER 5 TOKENS(MAX "
+msgstr "保有TOKEN 5つにつきリターン+1（最大）： "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OVERACHIEVEMENT BONUS (+"
+msgstr "目標超過達成ボーナス (+"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "[right]+10 TOKENS"
+msgstr "[right]+10 TOKEN"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OVERACHIEVEMENT BONUS(+0%):"
+msgstr "目標超過達成ボーナス(+0%):"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "[right]+0 TOKEN"
+msgstr "[right]TOKEN +0"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "WEEKLY BONUS:"
+msgstr "週間のボーナス:"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid " GOLD"
+msgstr " ゴールド"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid " TOKENS"
+msgstr " TOKEN"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "OUTPERFORMED TARGET (+"
+msgstr "目標超過達成 (+"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid " TOKEN(S)"
+msgstr " TOKEN"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "DAY XXX COMPLETE!"
+msgstr "XXX日目クリア！"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "INSUFFICIENT BALANCE. LIQUIDATED."
+msgstr "残高不足。清算されました。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "LIQUIDATED ON DAY: "
+msgstr "清算日: "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "FAILURE. TARGET UNMET."
+msgstr "失敗。目標未達。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "FIRED ON DAY: "
+msgstr "解雇日: "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "RETIRING... TARGET UNMET."
+msgstr "退職中・・・ 目標未達。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "RETIRED ON DAY: "
+msgstr "退職日： "
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROMOTION APPROVED."
+msgstr "昇進承認。"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROMOTED"
+msgstr "昇進"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "PROCESSING..."
+msgstr "処理中・・・"
+
+#: EndReports/daily_report.tscn EndReports/daily_report.gd
+msgid "ASCENDED"
+msgstr "上昇"
+
+#: EndReports/daily_report.tscn
+msgid "PAY BILL"
+msgstr "支払い"
+
+#: EndReports/daily_report.tscn
+msgid "CLEAR REWARD:"
+msgstr "クリア報酬："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+5 TOKENS"
+msgstr "[right]TOKENS +5"
+
+#: EndReports/daily_report.tscn
+msgid "OUTPERFORMED TARGET (+300%):"
+msgstr "目標超過達成 （+300%）："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+2 TOKENS"
+msgstr "[right]TOKENS +2"
+
+#: EndReports/daily_report.tscn
+msgid "INTEREST (MAX 10):"
+msgstr "リターン（最大10）："
+
+#: EndReports/daily_report.tscn
+msgid "[right]+12 TOKENS"
+msgstr "[right]TOKENS +12"
+
+#: EndReports/daily_report.tscn
+msgid "[center]TUE"
+msgstr "[center]火"
+
+#: EndReports/daily_report.tscn
+msgid "[center]WED"
+msgstr "[center]水"
+
+#: EndReports/daily_report.tscn
+msgid "[center]THU"
+msgstr "[center]木"
+
+#: EndReports/daily_report.tscn
+msgid "[center]FRI"
+msgstr "[center]金"
+
+#: EndReports/daily_report.tscn
+msgid "WEEK COMPLETE. COLLECTING BALANCE..."
+msgstr "週が終了しました。残高を集計中・・・"
+
+#: EndReports/daily_report.tscn EndReports/day_end_shop.tscn
+msgid "[center]SHOP"
+msgstr "[center]ショップ"
+
+#: EndReports/daily_report.tscn
+msgid "REPORT"
+msgstr "報告書"
+
+#: EndReports/daily_report.tscn
+msgid "INFLATION HITS THE MARKET..."
+msgstr "インフレがマーケットを直撃・・・"
+
+#: EndReports/daily_report.tscn
+msgid "PERK PRICES HAVE INCREASED!"
+msgstr "PERKの価格が上昇しました！"
+
+#: EndReports/daily_report.tscn
+msgid "PILL PRICES HAVE INCREASED!"
+msgstr "PILLの価格が上昇しました！"
+
+#: EndReports/daily_report.tscn
+msgid "WEEKLY TARGET HAS INCREASED!"
+msgstr "週間目標金額が増加した！"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]"
+msgstr "[center]"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"RARE\n"
+"SHOP\n"
+"("
+msgstr ""
+"レア\n"
+"ショップ\n"
+"の("
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid " TOKEN)"
+msgstr " TOKEN)"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]xxx TOKENS"
+msgstr "[center]xxxTOKEN"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx NEGATIVE CARDS"
+msgstr "[center]ネガティヴカードをxxx選択"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE xxx POSITIVE CARDS"
+msgstr "[center]ポジティヴカードをxxx選択"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "PREMARKET"
+msgstr "プレマーケット取引"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]NEW BEGINNINGS"
+msgstr "[center]次なる始まり"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE YOUR NEW CONNECTIONS"
+msgstr "[center]新しい関係を選択"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]PERK SELECTED"
+msgstr "[center]PERKSを選択しました"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]RARE UPGRADES IN "
+msgstr "[center]レアアップグレード出現： "
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid " REROLLS"
+msgstr " リロール"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center][color=lightgreen]RARE CARDS HAVE SPAWNED"
+msgstr "[center][color=lightgreen]レアカードが出現しました"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"[right]ADD TO SHOP:\n"
+" xxx TYPE CARDS"
+msgstr ""
+"[right]ショップに追加：\n"
+"xxxタイプのカード"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"[right]YOU ARE OFFERED A GIFT:\n"
+"NEW PILL"
+msgstr ""
+"[right]ギフトを提供されました：\n"
+"新しいピル"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "REMOVE xxx TYPE CARDS FROM THE SHOP."
+msgstr "ショップからxxxタイプのカードを削除する。"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[/color] TOKENS"
+msgstr "[/color]TOKEN"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "REROLLING IS DISABLED IN TUTORIAL."
+msgstr "チュートリアル中はリロールできません。"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]NEW GIFT"
+msgstr "[center]新しいギフト"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]YOUR CONNECTIONS OFFER YOU OPTIONS"
+msgstr "[center]コネクションが選択肢を提示しています"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]BUY CURSED UPGRADES"
+msgstr "[center]呪われたアップグレードを購入"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid "[center]NEW WEEKLY EVENT"
+msgstr "[center]新しいウイークリーイベント"
+
+#: EndReports/day_end_shop.tscn EndReports/PoolIcon0.gd
+msgid "xxx TYPE CARDS MAY SPAWN"
+msgstr "xxxタイプのカードが出現することがある"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left]CHOOSE NEW CARDS"
+msgstr "[left]カードを選択"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PERKS CANNOT BE REROLLED\n"
+msgstr "[center]PERKはリロール不可\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL TYPE CARDS MAY SPAWN"
+msgstr "ブルタイプのカードが出現する場合がある"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE ONE NEGATIVE CARD"
+msgstr "[center]ネガティヴカードを1枚選択"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CHOOSE ONE POSITIVE CARD"
+msgstr "[center]ポジティヴカードを1枚選択"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]SELECT NEW PERK"
+msgstr "[center]PERKを1つ選択"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]MARKET IS SHIFTING..."
+msgstr "[center]マーケットが変動中・・・"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[center]CONFIRM\n"
+"CHOICE"
+msgstr ""
+"[center]選択を\n"
+"確定"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PILLS"
+msgstr "[center]PILLS"
+
+#: EndReports/day_end_shop.tscn
+msgid "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
+msgstr "ティックが1つ経過するたびに、株価+5%"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]5 TOKENS"
+msgstr "[center]TOKENS +5"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]4 TOKENS"
+msgstr "[center]TOKENS +4"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "UPGRADES\n"
+msgstr "アップグレード\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "updfsdf"
+msgstr "updfsdf"
+
+#: EndReports/day_end_shop.tscn
+msgid "EACH CONS"
+msgstr "各短所"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+msgid "NAME\n"
+msgstr "名前\n"
+
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+msgid "DESC\n"
+msgstr "詳細\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[right]x2"
+msgstr "[right]x2"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr "[center]確定"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"rare\n"
+"shop\n"
+"(5 gold)"
+msgstr ""
+"レア\n"
+"ショップ\n"
+"（5ゴールド）"
+
+#: EndReports/day_end_shop.tscn
+msgid "AFTERMARKET"
+msgstr "アフターマーケット"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]WELCOME TO THE SHOP!"
+msgstr "[center]ショップへようこそ！"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]UPGRADE / DELETE A CARD"
+msgstr "[center]カードのアップグレード・削除"
+
+#: EndReports/day_end_shop.tscn
+msgid "+1 TRIGGER COUNT"
+msgstr "発動回数+1"
+
+#: EndReports/day_end_shop.tscn
+msgid "DELETE CARD"
+msgstr "カードを削除する"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]50 TOKENS"
+msgstr "[center]TOKEN x50"
+
+#: EndReports/day_end_shop.tscn
+msgid "+1 [color=gold]TICK[/color]"
+msgstr "[color=gold]ティック[/color]+1"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]BUY CONSUMABLES"
+msgstr "[center]消耗品を購入"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]BUY PERMANENT UPGRADES"
+msgstr "[center]永久アップグレードを購入"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]PERKS"
+msgstr "[center]PERKS"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]10 TOKENS"
+msgstr "[center]TOKEN x10"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center][color=Red]30[/color] TOKENS"
+msgstr "[center][color=Red]30[/color]のTOKEN"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left]FIND A NEW PERK"
+msgstr "[left]新しいPERKを探す"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]EVENT WILL BE ACTIVE FOR 5 DAYS\n"
+"(UNTIL NEXT EVENT)\n"
+msgstr ""
+"[right]イベント開催期間：5日\n"
+"（次のイベントまで）\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]50 TOKEN"
+msgstr "[center]TOKEN x50"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]NEW CONNECTIONS"
+msgstr "[center]新しい関係"
+
+#: EndReports/day_end_shop.tscn
+msgid "[right]THE BULL"
+msgstr "[right]ブル"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]ADD:\n"
+"BULL TYPE CARDS"
+msgstr ""
+"[right]追加：\n"
+"ブルタイプのカード"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white]BULL CARDS MAY APPEAR IF YOU SELECT THIS OPTION"
+msgstr ""
+"[left][color=white]このオプションを選択すると、ブルタイプのカードが出現する可"
+"能性がある"
+
+#: EndReports/day_end_shop.tscn
+msgid "BULL CARDS MAY APPEAR IN CARD SELECTION IF YOU SELECT THIS SPONSOR"
+msgstr "このスポンサーを選択すると、ブルタイプのカードが出現する可能性がある"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]SPECIALIZES IN:\n"
+"THIN DECKS"
+msgstr ""
+"[right]専門分野：\n"
+"薄いデッキ"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ADD NEW CARD TYPES TO YOUR POOL"
+msgstr "[center]カードプールに新タイプを追加"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]ACCEPT"
+msgstr "[center]もらう"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]DISCARD"
+msgstr "[center]捨てる"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"[right]YOUR NEW FRIEND OFFERS YOU A GIFT\n"
+"(EMPTY PILL SLOT IS NEEDED TO ACCEPT)"
+msgstr ""
+"[right]新しい仲間がギフトを提供しています\n"
+"（空きピルスロットが必要）"
+
+#: EndReports/day_end_shop.tscn
+msgid "ACCEPT"
+msgstr "もらう"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]CONNECTION LOST"
+msgstr "[center]関係が途絶えた"
+
+#: EndReports/day_end_shop.tscn
+msgid "REMOVE BULL TYPE CARDS FROM THE SHOP."
+msgstr "ブルタイプのカードをショップから削除する。"
+
+#: EndReports/day_end_shop.tscn
+msgid "[center]OPTIMIZE YOUR RELATIONS"
+msgstr "[center]関係を最適化"
+
+#: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center]8"
+msgstr "[center]8"
+
+#: MySkills/my_passive_0.tscn
+msgid "FIRE"
+msgstr "クビ"
+
+#: MySkills/my_passive_0.tscn MySkills/my_skill_0.tscn
+msgid "[center][color=green]+5%"
+msgstr "[center][color=green]+5%"
+
+#: MySkills/my_passive_0.tscn
+msgid "[right]60"
+msgstr "[right]60"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid " TOKEN"
+msgstr " TOKEN"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "MERGE"
+msgstr "統合"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "REPLACE"
+msgstr "置換"
+
+#: MySkills/my_skill_0.tscn
+msgid "ACTIVATE"
+msgstr "有効化"
+
+#: MySkills/my_skill_0.tscn
+msgid "INFO"
+msgstr "情報"
+
+#: MySkills/my_skill_0.tscn
+msgid "[left]0"
+msgstr "[left]0"
+
+#: MySkills/my_skill_0.tscn
+msgid "[center]ACTION TYPE"
+msgstr "[center]アクションタイプ"
+
+#: MySkills/my_skill_0.tscn
+msgid "6 TOKENS"
+msgstr "TOKEN x6"
+
+#: MySkills/my_skill_0.tscn
+msgid "[center]COST"
+msgstr "[center]コスト"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, GAME WILL BE DISPLAYED IN FULLSCREEN MODE."
+msgstr "有効にすると、画面表示がフルスクリーンになる。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, SCREEN WILL SHIFT BASED ON THE CURSOR MOVEMENT.\n"
+"\n"
+"DISABLING IS RECOMMENDED ON SMALLER DISPLAYS."
+msgstr ""
+"有効にすると、カーソル移動に合わせて画面が移動する。\n"
+"\n"
+"画面が小さい場合は無効がおすすめ。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, NOISE EFFECT WILL OVERLAY THE SCREEN."
+msgstr "有効にすると、画面にノイズ効果がオーバーレイ表示される。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, GRILLE EFFECT WILL OVERLAY THE SCREEN.\n"
+"\n"
+"DISABLING IS RECOMMENDED ON SMALLER DISPLAYS."
+msgstr ""
+"有効にすると、画面にグリル効果がオーバーレイ表示される。\n"
+"\n"
+"画面が小さい場合は無効がおすすめ。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, GLOW EFFECT WILL OVERLAY THE SCREEN."
+msgstr "有効にすると、画面にグロー効果がオーバーレイ表示される。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, CARDS AND PERKS WILL TRIGGER WITH LONGER DELAYS IN BETWEEN."
+msgstr "有効にすると、カードとPERKの発動間隔が長くなる。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, POPUPS SHOWING PRICE CHANGES WILL BE DISPLAYED OVER CARDS WHEN "
+"THEY TRIGGER."
+msgstr "有効にすると、カードが発動した際に価格変動ポップアップが表示される。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, SCREEN WILL HAVE A SLIGHT SHAKE ANIMATION EACH TIME CARD'S "
+"TRIGGER."
+msgstr "有効にすると、カードの発動ごとに画面が少し揺れる。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, TOOLTIPS ON PERKS, CARDS, AND EVENTS WILL BE ENLARGED."
+msgstr "有効にすると、PERK、カード、イベントの説明が拡大表示される。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN NORMAL SPEED."
+msgstr "有効にすると、ゲームは通常速度で動く。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN 2X SPEED."
+msgstr "有効にすると、ゲームは2倍速で動く。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, THE GAME WILL RUN IN 4X SPEED."
+msgstr "有効にすると、ゲームは4倍速で動く。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, ADVANCED OPTIONS WILL BE DISPLAYED IN CHART"
+msgstr "有効にすると、チャートに詳細オプションが表示される。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, COLORS WILL BE MORE SATURATED"
+msgstr "有効にすると、表示色の彩度が強調される。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, ONLY THE MAIN THEME WILL PLAY IN THE BACKGROUND.\n"
+"YOU MUST RELOAD THE SAVE TO APPLY THIS CHANGE."
+msgstr ""
+"有効にすると、BGMはメインテーマのみになる。\n"
+"この変更を適用するにはセーブデータの再読み込みが必要。"
+
+#: settings.tscn settings.gd
+msgid "WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."
+msgstr "有効にすると、すべてのフラッシュ演出が有効になる。"
+
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, CARD MOVE/DISCARD MODE WILL RESET AFTER MAKING EACH MOVE "
+"INSTEAD OF STAYING IN THE SAME MODE."
+msgstr "有効にすると、カード操作後に移動／破棄モードが自動的に解除される。"
+
+#: settings.tscn
+msgid "[center]SETTINGS"
+msgstr "[center]設定"
+
+#: settings.tscn
+msgid "[SOUND]"
+msgstr "[サウンド]"
+
+#: settings.tscn
+msgid "GENERAL"
+msgstr "一般設定"
+
+#: settings.tscn
+msgid "[right]10%"
+msgstr "[right]10%"
+
+#: settings.tscn
+msgid "SFX"
+msgstr "SFX"
+
+#: settings.tscn
+msgid "MUSIC"
+msgstr "音楽"
+
+#: settings.tscn
+msgid "SIMPLE BGM"
+msgstr "シンプルBGM"
+
+#: settings.tscn
+msgid "[DISPLAY]"
+msgstr "[ディスプレイ]"
+
+#: settings.tscn
+msgid "FULLSCREEN"
+msgstr "フルスクリーン"
+
+#: settings.tscn
+msgid "SCREEN-MOUSE MOVEMENT"
+msgstr "マウス連動画面移動"
+
+#: settings.tscn
+msgid "NOISE FILTER"
+msgstr "ノイズフィルター"
+
+#: settings.tscn
+msgid "GRILLE FILTER"
+msgstr "グリルフィルター"
+
+#: settings.tscn
+msgid "GLOW FILTER"
+msgstr "グローフィルター"
+
+#: settings.tscn
+msgid "SATURATED COLORS"
+msgstr "彩度強調"
+
+#: settings.tscn
+msgid "[GAMEPLAY]"
+msgstr "[ゲームプレイ]"
+
+#: settings.tscn
+msgid "SLOWER CARD TRIGGER"
+msgstr "遅いカード発動"
+
+#: settings.tscn
+msgid "MODIFY MODE RESETS"
+msgstr "モードリセットを変更する"
+
+#: settings.tscn
+msgid "CARD POPUPS ON TRIGGER"
+msgstr "カード発動ポップアップ表示"
+
+#: settings.tscn
+msgid "SCREENSHAKE"
+msgstr "画面揺れ"
+
+#: settings.tscn
+msgid "SCREEN FLASH"
+msgstr "画面フラッシュ"
+
+#: settings.tscn
+msgid "BIGGER TOOLTIP DESC."
+msgstr "説明を大きく表示"
+
+#: settings.tscn
+msgid "ADVANCED CHART OPTIONS"
+msgstr "チャート詳細設定"
+
+#: settings.tscn
+msgid "[center]1x"
+msgstr "[center]1x"
+
+#: settings.tscn
+msgid "[center]2x"
+msgstr "[center]2x"
+
+#: settings.tscn
+msgid "[center]4x"
+msgstr "[center]4x"
+
+#: settings.tscn
+msgid "GAME SPEED"
+msgstr "ゲーム速度"
+
+#: settings.tscn
+msgid "TOGGLES FULLSCREEN"
+msgstr "フルスクリーン切り替え"
+
+#: deck_display.gd deck_display.tscn
+msgid "FULL DECK"
+msgstr "フルデッキ"
+
+#: deck_display.tscn
+msgid "DRAW PILE"
+msgstr "山札"
+
+#: deck_display.tscn
+msgid "[right][color=white][b]BUY"
+msgstr "[right][color=white][b]購入"
+
+#: deck_display.tscn
+msgid "[center]NO AVAILABLE CARDS"
+msgstr "[center]使用可能なカードがない"
+
+#: deck_display.tscn
+msgid "[center]1/1"
+msgstr "[center]1/1"
+
+#: deck_display.tscn
+msgid "DISCARDED CARDS"
+msgstr "捨て札"
+
+#: deck_display.tscn
+msgid "REMAINING CARDS"
+msgstr "残りのカード"
+
+#: items/PassiveDic.gd
+msgid "RAPIDFIRE"
+msgstr "ラピッドファイア"
+
+#: items/PassiveDic.gd
+msgid "REBOUND"
+msgstr "反発"
+
+#: items/PassiveDic.gd
+msgid "ON THE ROLL"
+msgstr "絶好調"
+
+#: items/PassiveDic.gd
+msgid "CROWLIKE"
+msgstr "カラスっぽい"
+
+#: items/PassiveDic.gd
+msgid "POACHER"
+msgstr "密猟者"
+
+#: items/PassiveDic.gd
+msgid "FOMO"
+msgstr "取り残される恐怖"
+
+#: items/PassiveDic.gd
+msgid "RISK TAKER"
+msgstr "リスクテイカー"
+
+#: items/PassiveDic.gd
+msgid "ONE TRICK PONY"
+msgstr "一発屋"
+
+#: items/PassiveDic.gd
+msgid "CONTRARIAN"
+msgstr "逆張り派"
+
+#: items/PassiveDic.gd
+msgid "EFFICIENT"
+msgstr "効率重視"
+
+#: items/PassiveDic.gd
+msgid "STRATEGIST"
+msgstr "戦略家"
+
+#: items/PassiveDic.gd
+msgid "CLOWN"
+msgstr "ピエロ"
+
+#: items/PassiveDic.gd
+msgid "ANTIWORK"
+msgstr "反労働"
+
+#: items/PassiveDic.gd
+msgid "SOCIAL BUTTERFLY"
+msgstr "社交的"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER STRONG"
+msgstr "団結は力なり"
+
+#: items/PassiveDic.gd
+msgid "FEEDER"
+msgstr "フィーダー"
+
+#: items/PassiveDic.gd
+msgid "GORILLA MARKETING"
+msgstr "「ゴリラ」マーケティング"
+
+#: items/PassiveDic.gd
+msgid "PAY TO WORK"
+msgstr "お金で働く"
+
+#: items/PassiveDic.gd
+msgid "OPTIONEER"
+msgstr "几帳面"
+
+#: items/PassiveDic.gd
+msgid "SCHEMER"
+msgstr "策士"
+
+#: items/PassiveDic.gd
+msgid "FINAL SPRINT"
+msgstr "ラストスパート"
+
+#: items/PassiveDic.gd
+msgid "DEALER"
+msgstr "ディーラー"
+
+#: items/PassiveDic.gd
+msgid "ADDICT"
+msgstr "中毒者"
+
+#: items/PassiveDic.gd
+msgid "PHARMACIST"
+msgstr "薬剤師"
+
+#: items/PassiveDic.gd
+msgid "OVERDOSE"
+msgstr "過剰摂取"
+
+#: items/PassiveDic.gd
+msgid "BIGGER BRAIN"
+msgstr "天才肌"
+
+#: items/PassiveDic.gd
+msgid "CONSISTENT"
+msgstr "安定型"
+
+#: items/PassiveDic.gd
+msgid "NOT MY BUSINESS"
+msgstr "関知しない"
+
+#: items/PassiveDic.gd
+msgid "ACCELERATE"
+msgstr "加速"
+
+#: items/PassiveDic.gd
+msgid "COPYCAT"
+msgstr "コピーキャット"
+
+#: items/PassiveDic.gd
+msgid "CORRUPTED"
+msgstr "汚染された"
+
+#: items/PassiveDic.gd
+msgid "HOSTILE TAKEOVER"
+msgstr "敵対的買収"
+
+#: items/PassiveDic.gd
+msgid "REVOLUTIONARY"
+msgstr "革命的"
+
+#: items/PassiveDic.gd
+msgid "ONE TOOL"
+msgstr "単一ツール"
+
+#: items/PassiveDic.gd
+msgid "CONSUMERIST"
+msgstr "消費主義的"
+
+#: items/PassiveDic.gd
+msgid "AUTOMATIVE"
+msgstr "自動化志向"
+
+#: items/PassiveDic.gd
+msgid "CONTROL FREAK"
+msgstr "支配欲の強い"
+
+#: items/PassiveDic.gd
+msgid "DATA MINER"
+msgstr "データマイナー"
+
+#: items/PassiveDic.gd
+msgid "PERSISTENT"
+msgstr "持続的"
+
+#: items/PassiveDic.gd
+msgid "COMMON GROUND"
+msgstr "共通基盤"
+
+#: items/PassiveDic.gd
+msgid "VIP"
+msgstr "VIP"
+
+#: items/PassiveDic.gd
+msgid "HOT TEMPERED"
+msgstr "短気"
+
+#: items/PassiveDic.gd
+msgid "RUNNERS UP"
+msgstr "準優勝者"
+
+#: items/PassiveDic.gd
+msgid "DOUBLE DOWN"
+msgstr "ダブルダウン"
+
+#: items/PassiveDic.gd
+msgid "LUCKY"
+msgstr "幸運"
+
+#: items/PassiveDic.gd
+msgid "RICH GET RICHER"
+msgstr "富める者はさらに富む"
+
+#: items/PassiveDic.gd
+msgid "RESETTER"
+msgstr "リセッター"
+
+#: items/PassiveDic.gd
+msgid "THE SHORT"
+msgstr "ショート"
+
+#: items/PassiveDic.gd
+msgid "THE LONG"
+msgstr "ロング"
+
+#: items/PassiveDic.gd
+msgid "UNDERDOG"
+msgstr "アンダードッグ"
+
+#: items/PassiveDic.gd
+msgid "JOKER"
+msgstr "ジョーカー"
+
+#: items/PassiveDic.gd
+msgid "ARCHER"
+msgstr "アーチャー"
+
+#: items/PassiveDic.gd
+msgid "FINAL SPRINT+"
+msgstr "ラストスパート+"
+
+#: items/PassiveDic.gd
+msgid "RAPIDFIRE+"
+msgstr "ラピッドファイア+"
+
+#: items/PassiveDic.gd
+msgid "CONSISTENCE+"
+msgstr "一貫性+"
+
+#: items/PassiveDic.gd
+msgid "ANTIWORK+"
+msgstr "反労働+"
+
+#: items/PassiveDic.gd
+msgid "PHARMACIST+"
+msgstr "薬剤師+"
+
+#: items/PassiveDic.gd
+msgid "BIGGER BRAIN+"
+msgstr "高知能+"
+
+#: items/PassiveDic.gd
+msgid "NAIVE"
+msgstr "ナイーブ"
+
+#: items/PassiveDic.gd
+msgid "DOUBLE DOWN+"
+msgstr "ダブルダウン+"
+
+#: items/PassiveDic.gd
+msgid "FICKLE"
+msgstr "気まぐれ"
+
+#: items/PassiveDic.gd
+msgid "JUNKY"
+msgstr "中毒者"
+
+#: items/PassiveDic.gd
+msgid "ANNIHILATE"
+msgstr "せんめつ"
+
+#: items/PassiveDic.gd
+msgid "SEEKER"
+msgstr "探索者"
+
+#: items/PassiveDic.gd
+msgid "ACCELERATE+"
+msgstr "加速+"
+
+#: items/PassiveDic.gd
+msgid "placeholder"
+msgstr "プレースホルダー"
+
+#: items/PassiveDic.gd
+msgid "RECESSION"
+msgstr "景気後退"
+
+#: items/PassiveDic.gd
+msgid "UNUSUAL ACTIVITY"
+msgstr "異常な動き"
+
+#: items/PassiveDic.gd
+msgid "UNCERTAINTY"
+msgstr "不確実性"
+
+#: items/PassiveDic.gd
+msgid "UPTURN"
+msgstr "景気回復"
+
+#: items/PassiveDic.gd
+msgid "VOLATILE"
+msgstr "高い変動性"
+
+#: items/PassiveDic.gd
+msgid "ZERO-INTEREST"
+msgstr "リターンゼロ"
+
+#: items/PassiveDic.gd
+msgid "PICKER'S MARKET"
+msgstr "買い手市場"
+
+#: items/PassiveDic.gd
+msgid "ONE SHOT"
+msgstr "一発勝負"
+
+#: items/PassiveDic.gd
+msgid "none"
+msgstr "なし"
+
+#: items/PassiveDic.gd
+msgid "CHOICES MATTER"
+msgstr "選択が重要"
+
+#: items/PassiveDic.gd
+msgid "OVERHEATED"
+msgstr "過熱"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLY"
+msgstr "独占"
+
+#: items/PassiveDic.gd
+msgid "RESTRUCTURING"
+msgstr "リストラ"
+
+#: items/PassiveDic.gd
+msgid "STAMPEDE"
+msgstr "暴走"
+
+#: items/PassiveDic.gd
+msgid "LOCKDOWN"
+msgstr "ロックダウン"
+
+#: items/PassiveDic.gd
+msgid "DULL MARKET"
+msgstr "低迷市場"
+
+#: items/PassiveDic.gd
+msgid "HOLIDAYS"
+msgstr "祝日"
+
+#: items/PassiveDic.gd
+msgid "CURSED"
+msgstr "呪われた"
+
+#: items/PassiveDic.gd
+msgid "INEFFICIENT"
+msgstr "非効率"
+
+#: items/PassiveDic.gd
+msgid "BLACK FRIDAY"
+msgstr "ブラックフライデー"
+
+#: items/PassiveDic.gd
+msgid "OIL SHOCK"
+msgstr "オイルショック"
+
+#: items/PassiveDic.gd
+msgid "MANUAL TRADING - III"
+msgstr "マニュアル取引 - III"
+
+#: items/PassiveDic.gd
+msgid "MANUAL TRADING - I"
+msgstr "マニュアル取引 - I"
+
+#: items/PassiveDic.gd
+msgid "MANUAL TRADING - II"
+msgstr "マニュアル取引 - II"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER STRONG I"
+msgstr "団結は力なり - I"
+
+#: items/PassiveDic.gd
+msgid "TOGETHER STRONG II"
+msgstr "団結は力なり - II"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLIZE I"
+msgstr "独占化 - I"
+
+#: items/PassiveDic.gd
+msgid "MONOPOLIZE II"
+msgstr "独占化 - II"
+
+#: items/PassiveDic.gd
+msgid "BIRD IN HAND"
+msgstr "手中の一バード"
+
+#: items/PassiveDic.gd
+msgid "GRINDSTONE I"
+msgstr "砥石 I"
+
+#: items/PassiveDic.gd
+msgid "GLITCHED I"
+msgstr "グリッチ I"
+
+#: items/PassiveDic.gd
+msgid "GLITCHED II"
+msgstr "グリッチ II"
+
+#: items/PassiveDic.gd
+msgid "GLITCHED III"
+msgstr "グリッチ III"
+
+#: items/PassiveDic.gd
+msgid "GRINDSTONE II"
+msgstr "砥石 II"
+
+#: items/PassiveDic.gd
+msgid "INSIDER TRADING"
+msgstr "インサイダー・トレーディング"
+
+#: items/PassiveDic.gd
+msgid "DIFFICULTY MODIFIER"
+msgstr "難易度補正"
+
+#: items/PassiveDic.gd
+msgid ""
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n"
+"\n"
+"EVERY TIME A CARD IS DELETED IN QUEUE, BUFF PERMANENTLY INCREASED BY +0.01X."
+msgstr ""
+"すべてのカードの株価変更効果が+0.00x強化される。\n"
+"\n"
+"待機中でカードが削除されるごとに、この強化は永久に+0.01xずつ増加する。"
+
+#: items/PassiveDic.gd
+msgid "FIRST CARD IN QUEUE GETS +2 TRIGGERS."
+msgstr "待機中のカードの先頭スロットにあるカードの発動回数+2。"
+
+#: items/PassiveDic.gd
+msgid "1 IN 3 CHANCE TO GAIN A TOKEN WHEN A BIRD CARD TRIGGERS."
+msgstr ""
+"バードタイプのカードが発動するたびに、3分の1の確率でTOKENを1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"1 IN 5 CHANCE FOR BULL AND BEAR TYPE CARDS TO BE DELETED UPON TRIGGERING."
+msgstr "ブルタイプとベアタイプのカードは、発動時に1／5の確率で削除される。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF PRICE RISES +5% OR MORE IN A SINGLE TICK, BUY +1 SHARE, EVEN IF BALANCE "
+"IS INSUFFICIENT.\n"
+"(ONLY TRIGGERS WHEN HOLDING AT LEAST 1 SHARE)"
+msgstr ""
+"1ティック中に株価が+5%以上上昇した場合、1株を追加購入する。\n"
+"（株を1株以上保有している場合のみ発動）。残高が不足していても購入は行われる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"BALANCE CAN GO EXTRA \n"
+"-$1000 WHEN BUYING SHARES."
+msgstr ""
+"株を購入する際、残高は最大で\n"
+"-$1000まで超過して使用できる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF A CARD TRIGGERS MORE THAN 5 TIMES IN A SINGLE DAY, REMOVE THIS PERK AND "
+"ADD TWO STACKS TO ANOTHER RANDOM NON-CURSED PERK."
+msgstr ""
+"同じカードが1日に6回以上発動した場合、このPERKを削除し、ランダムな非呪いPERK"
+"へスタックを2つ移す。"
+
+#: items/PassiveDic.gd
+msgid ""
+"REQUIRED CARD COUNT TO TRIGGER COMBOS -1.\n"
+"(MINIMUM: 2)"
+msgstr ""
+"コンボ発動に必要なカード枚数-1。\n"
+"（最低2枚）"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME YOU MOVE OR DISCARD A CARD EACH DAY, ALL CARDS TEMPORARILY GAIN "
+"+0.02X BUFF TO THEIR PRICE MODIFYING EFFECTS."
+msgstr ""
+"1日にカードを移動または捨てるたび、すべてのカードが一時的に+0.02xの株価効果強"
+"化を得る。"
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"CURRENTLY +XXX"
+msgstr ""
+"\n"
+"\n"
+"現在： +XXX"
+
+#: items/PassiveDic.gd
+msgid "SKIPPING GRANTS YOU EXTRA +3 TOKENS."
+msgstr "スキップすると、追加でTOKENを3つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"INVESTOR CARDS HAVE 1 IN 5 CHANCE TO GIVE A VITAMIN PILL ON TRIGGER.\n"
+"\n"
+"(MUST HAVE EMPTY PILL SLOT.)"
+msgstr ""
+"投資家タイプのカードは、発動時に5分の1の確率でビタミンピルを1つ獲得する。\n"
+"\n"
+"（空きピルスロットが必要）"
+
+#: items/PassiveDic.gd
+msgid "IF PRICE IS UNDER $10, +3% MARKET VALUE EVERY TIME ANY CARD TRIGGERS."
+msgstr "株価が$10を下回っている間、カードが発動するごとに株価+3%。"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME A BULL OR A BEAR TYPE CARD TRIGGERS EACH DAY, ALL CARDS' PRICE "
+"MODIFYING EFFECTS ARE TEMPORARILY BUFFED BY +0.01X."
+msgstr ""
+"ブルタイプまたはベアタイプのカードの発動ごとに、その日中は全カードの株価変更"
+"効果が一時的に+0.01x 強化される。"
+
+#: items/PassiveDic.gd
+msgid ""
+"DELETE THE FIRST MONKEY CARD TRIGGERED EACH DAY.\n"
+"\n"
+"ALL OTHER MONKEYS IN QUEUE RECEIVE A TEMPORARY 2X BUFF TO THEIR EFFECTS."
+msgstr ""
+"1日の中で最初に発動するモンキータイプのカードを削除する。\n"
+"\n"
+"その後、待機中の他のモンキータイプのカードの効果が一時的に2xになる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"[color=Mediumorchid][b]CURSED[/b][/color]\n"
+"\n"
+msgstr ""
+"[color=Mediumorchid][b]呪われた[/b][/color]\n"
+"\n"
+
+#: items/PassiveDic.gd
+msgid ""
+"ALL CARDS GAIN +1 TRIGGER COUNT.\n"
+"\n"
+"TRADING COSTS +10 TOKENS. IF HOLDING LESS THEN 10 TOKENS, TRADING WILL NOT "
+"BE ALLOWED."
+msgstr ""
+"すべてのカードの発動回数+1。\n"
+"\n"
+"トレードコスト+10 TOKEN。TOKENが10未満の場合はトレード不可。"
+
+#: items/PassiveDic.gd
+msgid "LAST TWO CARDS IN QUEUE GETS +1 TRIGGER COUNT."
+msgstr "待機中の最後の2枚のカードの発動回数+1。"
+
+#: items/PassiveDic.gd
+msgid ""
+"GAIN A RANDOM PILL AT THE START OF THE DAY, IF THERE IS A REMAINING SLOT."
+msgstr "毎日の開始時、ピルスロットに空きがあればランダムなピルを1つ得る。"
+
+#: items/PassiveDic.gd
+msgid "GAIN +1 MAX PILL SLOT."
+msgstr "最大ピルスロット数+1。"
+
+#: items/PassiveDic.gd
+msgid ""
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.00X.\n"
+"\n"
+"EVERY TIME A PILL IS USED, BUFF PERMANENTLY INCREASED BY +0.02X."
+msgstr ""
+"すべてのカードの株価変更効果が+0.00x 強化される。\n"
+"\n"
+"ピルを使うたび、強化量が永久に+0.02x 増加する。"
+
+#: items/PassiveDic.gd
+msgid "+1 CARD QUEUE SLOT."
+msgstr "カード待機スロット+1。"
+
+#: items/PassiveDic.gd
+msgid "EVERY TIME A COMBO IS TRIGGERED, +3 TOKENS."
+msgstr "コンボが発動するたびに、TOKENを3つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF YOU OWN NO SHARES, -5% PRICE EVERY TIME THE LAST CARD IN QUEUE TRIGGERS."
+msgstr "株を保有していない間、待機中の最後のカード発動ごとに株価が5%下落する。"
+
+#: items/PassiveDic.gd
+msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE BUFFED BY +0.07X."
+msgstr "すべてのカードの株価変更効果が+0.07x 強化される。"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME THE FIRST CARD IN QUEUE IS TRIGGERED, ADD A COPY OF IT TO THE "
+"DECK.\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+"待機中の先頭カードが発動するたび、その複製を1枚デッキへ追加する。\n"
+"（複製されたカードは捨て札に追加される）"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF THERE IS ONLY ONE PHARMA TYPE CARD IN QUEUE, DELETE IT AFTER IT "
+"TRIGGERS.\n"
+"THEN, GAIN A RANDOM PILL IF THERE IS AN EMPTY PILL SLOT."
+msgstr ""
+"待機中にファーマタイプのカードが1枚のみ存在する場合、そのカードは発動後に削除"
+"される。\n"
+"その後、空きスロットがあればランダムなピルを1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid "1 IN 2 CHANCE TO GAIN A TOKEN WHEN DISCARDING AN IDEOLOGY TYPED CARD."
+msgstr "思想タイプのカードを破棄するたびに、2分の1の確率でTOKENを1つ得る。"
+
+#: items/PassiveDic.gd
+msgid "IF THERE IS ONLY ONE TOOL TYPE CARD IN QUEUE, IT GETS +1 TRIGGER."
+msgstr ""
+"待機中のツールタイプのカードが1枚のみ存在する場合、そのカードの発動回数+1。"
+
+#: items/PassiveDic.gd
+msgid ""
+"JUNK TYPE CARD GET 1 IN 2 CHANCE TO DELETE ITSELF AFTER TRIGGERING.\n"
+"\n"
+"IF A JUNK CARD GOT DELETED THIS WAY, +1 TOKEN."
+msgstr ""
+"ジャンクタイプのカードは、発動後に2文の1の確率で自身を削除する。\n"
+"\n"
+"削除された場合、TOKENを1つ得る。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF THERE IS ONLY ONE SYSTEM TYPE CARD IN QUEUE, DELETE IT AFTER IT "
+"TRIGGERS.\n"
+"THEN, BUY EXTRA SHARES EQUAL TO 20% OF SHARE AMOUNT HELD.\n"
+"\n"
+"SHARES WILL BE BOUGHT EVEN IF BALANCE IS INSUFFICIENT."
+msgstr ""
+"待機中のシステムタイプのカードが1枚だけの場合、発動後に削除する。\n"
+"その後、保有株数の20%分の株を追加購入する。\n"
+"\n"
+"残高が不足していても実行される。"
+
+#: items/PassiveDic.gd
+msgid "+1 TOKEN EVERY TIME A CARD GETS LOCKED."
+msgstr "カードがロックされるたびに、TOKENを1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"EVERY TIME A GLITCH CARD TRIGGERS, SLIGHTLY REDUCE CHANCE FOR COMMON CARDS "
+"AND PERKS TO APPEAR IN SHOP."
+msgstr ""
+"グリッチタイプのカードが発動するたびに、ショップに並ぶコモンカードとPERKの確"
+"率が少し低下する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IMMEDIATELY GAIN +5 TOKENS.\n"
+"\n"
+"MAX INTEREST +2."
+msgstr ""
+"即座にTOKENを5つ獲得する。\n"
+"\n"
+"最大リターン+2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IMMEDIATELY GAIN WHITE POWDER.\n"
+"\n"
+"(MUST HAVE EMPTY PILL SLOT.)"
+msgstr ""
+"即座にホワイトパウダーを1つ獲得する。\n"
+"\n"
+"（ピルスロットに空きが必要）"
+
+#: items/PassiveDic.gd
+msgid ""
+"PERK PRICE -3 TOKENS.\n"
+"\n"
+"(PERK PRICE CANNOT GO BELOW 0)"
+msgstr ""
+"PERKの値段は3 TOKEN減少する。\n"
+"\n"
+"（0未満にはならない）"
+
+#: items/PassiveDic.gd
+msgid ""
+"LAST CARD IN QUEUE GETS 1 IN 3 CHANCE TO DELETE ITSELF AFTER TRIGGERING."
+msgstr "待機中の最後のカードは、発動後に3分の1の確率で自身を削除する。"
+
+#: items/PassiveDic.gd
+msgid "+1 TOKEN EVERY TIME THE SECOND CARD IN QUEUE TRIGGERS."
+msgstr "待機中の2枚目のカードが発動するたび、TOKENを1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid "1 IN 5 CHANCE FOR COST TO NOT INCREASE WHEN MOVING OR DISCARDING CARDS."
+msgstr "カードの移動と破棄時、5分の1の確率でコスト増加を無効にする。"
+
+#: items/PassiveDic.gd
+msgid ""
+"DOUBLE TOKENS.\n"
+"(MAXIMUM: +100)"
+msgstr ""
+"TOKENの獲得数を2倍にする。\n"
+"（最大：+100）"
+
+#: items/PassiveDic.gd
+msgid ""
+"ADD 'RESET' CARD TO THE DECK.\n"
+"\n"
+"RESET CARD WILL SET THE PRICE TO $100 UPON TRIGGERING, THEN DELETE ITSELF."
+msgstr ""
+"「リセット」カードをデッキに追加する。\n"
+"\n"
+"リセットカードは発動時、株価を$100にし、その後削除される。"
+
+#: items/PassiveDic.gd
+msgid "FIRST RED(NEGATIVE) CARD IN QUEUE GETS +1 TRIGGER."
+msgstr "待機中の最初の赤（ネガティヴ）カードは、発動回数を1得る。"
+
+#: items/PassiveDic.gd
+msgid "FIRST GREEN(POSITIVE) CARD IN QUEUE GETS +1 TRIGGER."
+msgstr "待機中の最初の緑（ポジティヴ）カードは、発動回数を1得る。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF EXACTLY ONE GREEN CARD, OR ONE RED CARD IS IN QUEUE, IT GETS PERMANENT +2 "
+"TRIGGER COUNT."
+msgstr ""
+"待機中に緑カードまたは赤カードが1枚のみ存在する場合、そのカードの発動回数を永"
+"久に+2します。"
+
+#: items/PassiveDic.gd
+msgid ""
+"IF THREE IDENTICAL CARDS ARE QUEUED IN A ROW, DELETE THE FIRST TWO, AND GIVE "
+"THE LAST ONE PERMANENT +1 TRIGGER COUNT."
+msgstr ""
+"同じカードが3枚連続して待機している場合、先頭の2枚を削除し、最後のカードの発"
+"動回数を永久に+1。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE START OF THE DAY, MARK A RANDOM QUEUE SLOT.\n"
+"CARD IN THE MARKED SLOT WILL GET +2 TRIGGERS."
+msgstr ""
+"1日の開始時、待機スロットをランダムに1つ指定する。\n"
+"そのスロットのカードは発動回数+2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"LAST FOUR CARDS IN QUEUE GETS +1 TRIGGER COUNT.\n"
+"\n"
+"-2 CARD QUEUE SLOT."
+msgstr ""
+"待機中の最後の4枚のカードの発動回数+1。\n"
+"\n"
+"カード待機スロット-2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"FIRST CARD IN QUEUE GETS +6 TRIGGERS.\n"
+"\n"
+"ALL WEEKLY TARGETS INCREASED BY +200%."
+msgstr ""
+"待機中の先頭カードに発動回数+6。\n"
+"\n"
+"週間目標金額がすべて200%増加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"GAIN +3 MAX PILL SLOT.\n"
+"\n"
+"PILL PRICE +3 TOKENS."
+msgstr ""
+"最大ピルスロット数+3。\n"
+"\n"
+"ピルの価格+3 TOKEN。"
+
+#: items/PassiveDic.gd
+msgid ""
+"+3 CARD QUEUE SLOT.\n"
+"\n"
+"ADD A NULL CARD TO THE DECK AT THE START OF EVERY DAY."
+msgstr ""
+"カード待機スロット数+3。\n"
+"\n"
+"毎日開始時にヌルカードをデッキに1枚追加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"NEXT TIME A PERK IS BOUGHT FROM THE SHOP, GET +1 EXTRA COPY OF IT.\n"
+"THEN, DELETE THIS PERK."
+msgstr ""
+"次回ショップでPERKを購入すると、そのPERKを追加で1つ獲得する。\n"
+"その後、このPERKは削除される。"
+
+#: items/PassiveDic.gd
+msgid ""
+"DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n"
+"\n"
+"-1 MAX PILL SLOT."
+msgstr ""
+"すべてのピルを削除し、すべてのピルスロットをホワイトパウダーで満たす。\n"
+"\n"
+"最大ピルスロット数-1。"
+
+#: items/PassiveDic.gd
+msgid ""
+"DELETE ALL PERKS AND GAIN +30 TOKENS FOR EACH PERK DELETED.\n"
+"(THIS PERK CANNOT BE DUPLICATED THROUGH OTHER PERKS OR CARDS.)"
+msgstr ""
+"すべてのPERKを削除する。削除したPERK 1つにつきTOKENを30獲得する。\n"
+"（このPERKは複製不可）"
+
+#: items/PassiveDic.gd
+msgid "+15% CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP."
+msgstr "ショップに呪われたPERKが並ぶ確率が15%増加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE xxxed BY +0.5X.\n"
+"\n"
+"AT THE END OF EVERY DAY, ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY "
+"-0.05X."
+msgstr ""
+"すべてのカードの株価変更効果が+0.5x xxx強化される。\n"
+"\n"
+"1日の終了時、すべてのカードの株価変更効果を－0.05x 弱体化する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"CANNOT SKIP THIS WEEK.\n"
+"\n"
+"INSTEAD, YOU GET THE OPTION TO SHORT SELL."
+msgstr ""
+"今週はスキップ不可。\n"
+"\n"
+"代わりに、空売りを選択できる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"(EFFECT REMOVED WHEN THIS WEEK ENDS)"
+msgstr ""
+"\n"
+"\n"
+"（この効果は週の終了とともに解除される）"
+
+#: items/PassiveDic.gd
+msgid ""
+"2 NULL CARDS WILL BE ADDED TO THE DECK ON DAY START.\n"
+"\n"
+"NULL CARDS HAVE NO EFFECT, AND WILL BE DELETED UPON TRIGGERING"
+msgstr ""
+"毎日の開始時に、ヌルカードを2枚デッキに加える。\n"
+"\n"
+"ヌルカードは効果がなく、発動後に削除される。"
+
+#: items/PassiveDic.gd
+msgid "+5 DAILY TOKENS. WEEKLY TARGET INCREASED."
+msgstr "毎日TOKENを5つ獲得する。週間目標金額が増加する。"
+
+#: items/PassiveDic.gd
+msgid "GAIN +3 EXTRA TOKENS AT THE END OF THE DAY, BUT RECEIVE NO INTEREST."
+msgstr "毎日終了時に+3TOKENを追加獲得する。ただし、リターンは発生しない。"
+
+#: items/PassiveDic.gd
+msgid ""
+"CARDS QUEUED IN THE FIRST HALF WILL HAVE NO EFFECT. ALL OTHER CARDS WILL GET "
+"+1 TRIGGER COUNT."
+msgstr "待機中の前半のカードは無効化される。残りのカードは発動回数+1。"
+
+#: items/PassiveDic.gd
+msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
+msgstr "カード選択中に、追加オプションを選択する必要がある。"
+
+#: items/PassiveDic.gd
+msgid "LAST CARD IN QUEUE WILL DELETE ITSELF AFTER TRIGGERING."
+msgstr "待機中の最後のカードは、発動後に削除される。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE END OF EVERY DAY, ADD A RANDOM NUMBERED BULL OR A BEAR CARD TO THE "
+"DECK."
+msgstr ""
+"1日の終わりに、番号付きのブルかベアカードをランダムに1枚デッキに追加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AFTER ALL CARDS TRIGGER, LOCK THREE RANDOM CARDS.\n"
+"LOCKED CARDS WILL STAY IN QUEUE UNTIL THE NEXT DAY."
+msgstr ""
+"すべてのカードが発動後、ランダムなカードを3枚ロックする。\n"
+"ロックされたカードは次の日まで待機中に留まる。"
+
+#: items/PassiveDic.gd
+msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE DEBUFFED BY -0.25X."
+msgstr "すべてのカードの株価変更効果が-0.25x低下する。"
+
+#: items/PassiveDic.gd
+msgid "-2 CARD QUEUE SLOT."
+msgstr "カード待機スロット数-2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"CHANCE FOR CURSED PERKS TO BE OFFERED IN SHOP IS SIGNIFICANTLY INCREASED."
+msgstr "ショップに呪われたPERKが並ぶ確率が大きく増加する。"
+
+#: items/PassiveDic.gd
+msgid "REQUIRED CARD COUNT TO TRIGGER COMBOS +2."
+msgstr "コンボ発動条件の必要なカード数+2。"
+
+#: items/PassiveDic.gd
+msgid ""
+"SKIPPING GIVES YOU 5 LESS TOKENS.\n"
+"HOWEVER, SKIPPING ON FRIDAY THIS WEEK WILL GIVE +20 EXTRA TOKENS."
+msgstr ""
+"スキップによるTOKEN獲得量が－5となる。\n"
+"ただし、今週の金曜日にスキップするとTOKENを20得る。"
+
+#: items/PassiveDic.gd
+msgid "RED (NEGATIVE) CARDS HAVE 1 IN 2 CHANCE TO GET +1 TRIGGER COUNT."
+msgstr "赤（ネガティヴ）カードが、2分の1の確率で発動回数を1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"AT THE END OF EACH WEEK, GAIN EXTRA TOKENS BASED ON HOW MUCH YOU "
+"OVERACHIEVED THE TARGET."
+msgstr "毎週の終了時、目標をどれだけ上回ったかに応じて追加TOKENを獲得する。"
+
+#: items/PassiveDic.gd
+msgid "SHARES WILL ONLY AUTOMATICALLY BE SOLD AT END OF THE WEEK."
+msgstr "株は週の終わりにのみ自動的に売却される。"
+
+#: items/PassiveDic.gd
+msgid "YOU CAN ALWAYS CHOOSE TO SHORT SELL."
+msgstr "空売りは常に選択できる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"SKIPPING DAYS ARE DISALLOWED.\n"
+"REGULAR TRADING WILL GIVE +5 TOKENS INSTEAD."
+msgstr ""
+"日のスキップは禁止される。\n"
+"代わりに、通常取引でTOKENを5つ得る。"
+
+#: items/PassiveDic.gd
+msgid "YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6."
+msgstr "カード選択では、0～6枚まで自由にカードを選べる。"
+
+#: items/PassiveDic.gd
+msgid "YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6."
+msgstr "カード選択では、0～6枚まで自由にカードを選べる。"
+
+#: items/PassiveDic.gd
+msgid "AT THE END OF EACH WEEK, GAIN +1 TOKEN FOR EVERY TWO CARDS IN DECK."
+msgstr "週の終了時、デッキのカード2枚ごとにTOKENを1つ獲得する。"
+
+#: items/PassiveDic.gd
+msgid "AT THE END OF EACH WEEK, GAIN +1 MAX PILL SLOT."
+msgstr "週の終了時、最大ピルスロット数が1つ増加する。"
+
+#: items/PassiveDic.gd
+msgid "SELLING PILLS WILL GIVE +3 TOKENS INSTEAD OF 2."
+msgstr "ピル売却によるTOKEN獲得量が2から3に増加する。"
+
+#: items/PassiveDic.gd
+msgid ""
+"MARKED CARDS MAY APPEAR IN CARD SELECTION.\n"
+"FOR EVERY 4 MARKED CARDS SELECTED, +1 MAX INTEREST.\n"
+"\n"
+"("
+msgstr ""
+"カード選択中にマークされたカードが出現することがある。\n"
+"マークされたカードを4枚選択するたびに、最大利息+1。\n"
+"\n"
+"("
+
+#: items/PassiveDic.gd
+msgid ""
+"CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\n"
+"\n"
+"UPGRADING CARDS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD "
+"CARDS."
+msgstr ""
+"すべてのカードはアップグレードすることで、発動回数を永久に+1できる。\n"
+"\n"
+"すべてのカードのアップグレードには、移動または破棄に必要なTOKEN数の10倍が必"
+"要。"
+
+#: items/PassiveDic.gd
+msgid "CARDS FROM ALL TYPES MAY APPEAR IN THE SHOP."
+msgstr "あらゆるタイプのカードがショップに並ぶ可能性がある。"
+
+#: items/PassiveDic.gd
+msgid ""
+"CONNECTIONS MAY NOT BE FORMED OR BROKEN.\n"
+"A PILL WILL STILL BE GIFTED AT THE END OF EVERY WEEK."
+msgstr ""
+"関係の作成と解除は不可。\n"
+"それでも、週の終了時にはピルを取得できる。"
+
+#: items/PassiveDic.gd
+msgid ""
+"CHANCE TO FIND UNCOMMON AND RARE CARDS HAVE BEEN SLIGHTLY INCREASED.\n"
+"\n"
+"CHANCE TO FIND UNCOMMON AND RARE PERKS HAVE BEEN SLIGHTLY INCREASED."
+msgstr ""
+"アンコモンとレアカードの出現率がわずかに上がる。\n"
+"\n"
+"アンコモンとレアPERKの出現率も上昇する。"
+
+#: items/PassiveDic.gd
+msgid "COST TO MOVE, DISCARD, OR UPGRADE CARDS START FROM 1 EACH DAY."
+msgstr "カード移動、破棄とアップグレードのコストは、日ごとに1から始まる。"
+
+#: items/PassiveDic.gd
+msgid "WEEK 8 IS THE NEW TARGET."
+msgstr "第8週が次の目標に設定された。"
+
+#: items/PassiveDic.gd
+msgid "DAILY TOKENS REDUCED TO 3."
+msgstr "1日あたりのTOKEN獲得数が3に減少した。"
+
+#: items/PassiveDic.gd
+msgid "WEEKLY TARGETS INCREASED."
+msgstr "週間目標金額が増加した。"
+
+#: items/PassiveDic.gd
+msgid "COST FOR MOVING AND DISCARDING CARDS IN QUEUE SCALE FASTER."
+msgstr "待機中のカードの移動と破棄に必要なコストがより早く増加する。"
+
+#: items/PassiveDic.gd
+msgid "WEEKLY TARGETS FURTHER INCREASED."
+msgstr "週間目標金額がさらに増加した。"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]DAY "
+msgstr "[right][color=green]日数： "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]INTERN"
+msgstr "[right]インターン"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]JUNIOR"
+msgstr "[right]ジュニア"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]SENIOR"
+msgstr "[right]シニア"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]DIRECTOR"
+msgstr "[right]取締役"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]CHAIRMAN"
+msgstr "[right]会長"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right]OLIGARCH"
+msgstr "[right]寡頭資本家"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=green]PROMOTED"
+msgstr "[right][color=green]昇進"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]DAY "
+msgstr "[right][color=red]日数： "
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]FIRED"
+msgstr "[right][color=red]クビ"
+
+#: history_box_0.tscn history_box_0.gd
+msgid "[right][color=red]OVERFLOW"
+msgstr "[right][color=red]超過"
+
+#: items/PillsDic.gd
+msgid "SLEEPING PILL"
+msgstr "睡眠薬"
+
+#: items/PillsDic.gd
+msgid "PAINKILLER"
+msgstr "鎮痛剤"
+
+#: items/PillsDic.gd
+msgid "ANTI-DEPRESSANT"
+msgstr "抗うつ剤"
+
+#: items/PillsDic.gd
+msgid "RELAXANT"
+msgstr "鎮静剤"
+
+#: items/PillsDic.gd
+msgid "STIMULANT"
+msgstr "興奮剤"
+
+#: items/PillsDic.gd
+msgid "PSYCHEDELIC"
+msgstr "幻覚剤"
+
+#: items/PillsDic.gd
+msgid "COCKTAIL"
+msgstr "カクテル"
+
+#: items/PillsDic.gd
+msgid "VITAMINS"
+msgstr "ビタミン剤"
+
+#: items/PillsDic.gd
+msgid "DEWORMER"
+msgstr "駆虫薬"
+
+#: items/PillsDic.gd
+msgid "DIGESTIVE"
+msgstr "消化薬"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PRICE -$10.\n"
+"\n"
+"THIS PILL CANNOT SET PRICE TO BELOW $1."
+msgstr ""
+"マーケットが開いている間に使用すると、株価が$10下がる。\n"
+"\n"
+"このPILLによって株価は$1未満にはならない。"
+
+#: items/PillsDic.gd
+msgid "IF USED DURING WEEKLY EVENT SELECTION, REROLL EVENT."
+msgstr "ウイークリーイベント選択中に使用すると、イベントをリロールする。"
+
+#: items/PillsDic.gd
+msgid ""
+"DOUBLES TOKENS. \n"
+"(MAX +25)"
+msgstr ""
+"獲得TOKENが2倍になる。\n"
+"（最大+25）"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, RESET COST FOR MOVING AND DISCARDING CARDS."
+msgstr ""
+"マーケットが開いている間に使用すると、カードの移動と破棄にかかるコストがリ"
+"セットされる。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHILE MARKET IS OPEN, GIVE PERMANENT +1 TRIGGER COUNT TO THE FIRST "
+"CARD IN QUEUE."
+msgstr ""
+"マーケットが開いている間に使用すると、待機中の先頭カードの発動回数が永久的に"
+"+1になる。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS."
+msgstr ""
+"カード選択中に使用すると、表示されているカードはすべてランダムなレアカードに"
+"置き換わる。"
+
+#: items/PillsDic.gd
+msgid ""
+"FILL UP ALL EMPTY PILL SLOTS WITH RANDOM PILLS.\n"
+"\n"
+"(CANNOT CREATE ANOTHER COCKTAIL)"
+msgstr ""
+"使用すると、空きのあるピルスロットがすべてランダムなピルで埋まる。\n"
+"\n"
+"（新たなカクテルは作成できない）"
+
+#: items/PillsDic.gd
+msgid "ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.01X."
+msgstr "すべてのカードの株価変更効果が永久に+0.01xの強化を受ける。"
+
+#: items/PillsDic.gd
+msgid ""
+"IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST TWO CARDS IN QUEUE AND "
+"REDRAW THEM."
+msgstr ""
+"マーケットが開いている間に使うと、待機中の先頭2枚のカードを永久に削除し、新た"
+"に引き直す。"
+
+#: items/PillsDic.gd
+msgid "IF USED WHEN MARKET IS OPEN, DISCARD AND REDRAW ALL CARDS IN QUEUE."
+msgstr ""
+"マーケットが開いている間に使うと、待機中のすべてのカードを破棄し、新たに引き"
+"直す。"
+
+#: items/PillsDic.gd
+msgid "PILL NOT FOUND YET"
+msgstr "このピルはまだ発見されていない。"
+
+#: etcContent/pill_0.gd
+msgid "SELL (+"
+msgstr "売却(+"
+
+#: etcContent/pill_0.tscn
+msgid "USE"
+msgstr "使う"

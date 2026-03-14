@@ -85,6 +85,7 @@ func save_settings_as_json(data):
 		"queued_time_mult" : data.queued_time_mult,
 		"card_popup" : data.card_popup,
 		"modify_reset": data.modify_reset,
+		"confirm_action": data.confirm_action,
 		"positive_candle_color_new" : data.positive_candle_color_new,
 		"negative_candle_color_new" : data.negative_candle_color_new,
 		
@@ -211,6 +212,8 @@ func update_settings_load():
 	if global_settings_data["modify_reset"] == true:
 		modifyreset_button.button_pressed = true
 	
+	if global_settings_data["confirm_action"] == true:
+		confirm_action_button.button_pressed = true
 	
 	
 	if global_settings_data["advanced_chart_options"] == true:
@@ -347,6 +350,12 @@ func update_settings_save():
 		global_settings_data["modify_reset"] = true
 	else:
 		global_settings_data["modify_reset"] = false
+	
+	if confirm_action_button.button_pressed == true:
+		global_settings_data["confirm_action"] = true
+	else:
+		global_settings_data["confirm_action"] = false
+	
 	
 	
 	
@@ -487,6 +496,11 @@ func _on_chart_option_button_pressed():
 	update_settings_save()
 
 
+
+func _on_confirm_action_button_pressed():
+	update_settings_save()
+	
+	
 func _on_game_speed_button_1_pressed():
 	if game_speed_button_2.button_pressed == false and game_speed_button_4.button_pressed == false:
 		game_speed_button_1.button_pressed = true
@@ -793,4 +807,15 @@ func _on_modifyreset_button_mouse_entered():
 
 
 func _on_modifyreset_button_mouse_exited():
+	tooltip.visible = false
+
+
+@onready var confirm_action_button = $Gameplay/VBoxContainer/ConfirmPress/ConfirmActionButton
+
+
+func _on_confirm_action_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, CERTAIN ACTIONS WILL ASK FOR CLICKING ONCE MORE TO PROCEED IN SUBOPTIMAL SITUATIONS."), confirm_action_button.global_position)
+
+
+func _on_confirm_action_button_mouse_exited():
 	tooltip.visible = false

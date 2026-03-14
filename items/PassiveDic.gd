@@ -23,7 +23,7 @@ var all_event_pool : Array = ["10001", "10003","10004","10006","10008","10011","
 
 func loc_numbers(target: String) -> String:
 	
-	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de":
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de" or TranslationServer.get_locale() == "ru":
 		target = target.replace(",", " ")
 		target = target.replace(".", ",")
 	
@@ -4747,9 +4747,10 @@ func reserve_passive_2048(mainscreen: main = null, mybutton = null):
 func passive_item_2048(mainscreen: main = null, mybutton = null):
 	
 	if mainscreen.current_queue_skill.remove_queued == false:
-		mainscreen.full_deck.erase(str(mainscreen.current_queue_skill.mydictkey))
-		mainscreen.current_queue_skill.remove_queued = true
-		mainscreen.removed_card.emit()
+		if mainscreen.current_queue_skill.get_index() == mainscreen.skill_slot - 1:
+			mainscreen.full_deck.erase(str(mainscreen.current_queue_skill.mydictkey))
+			mainscreen.current_queue_skill.remove_queued = true
+			mainscreen.removed_card.emit()
 	
 	#mybutton.applied_nodes += [mainscreen.current_queue_skill]
 	
@@ -5782,6 +5783,23 @@ func can_be_spawned_2510(mainscreen: main = null) -> bool:
 	
 func signal_passive_2510(mainscreen: main = null, mybutton = null):
 	if mainscreen.on_load == false:
+		
+		for x in mainscreen.all_pill_buttons:
+			x.is_disabled = true
+			x.interact_button.visible = false
+
+			#x.audio_pill_delete.play()
+			
+			mainscreen.all_pill_indexes.erase(x.myindex)
+			
+			x.myindex = null
+			x.interact_button.visible = false
+			
+			x.setup()
+			
+			mainscreen.pill_hbox.move_child(x, 0)
+			mainscreen.tokens += 2
+		
 		while mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
 			mainscreen.add_new_pill(0)
 		
@@ -5815,7 +5833,7 @@ func passive_item_2510(mainscreen: main = null, mybutton = null):
 func setup_desc_2510(mainscreen: main = null, mybutton = null) -> String:
 	
 	var desc = tr("[color=Mediumorchid][b]CURSED[/b][/color]\n\n")
-	var desc2  = tr("DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
+	var desc2  = tr("SELL ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n\n-1 MAX PILL SLOT.")
 	
 	desc2 += "\n\n(" + tr("WHITE POWDER") + ": " + tr("IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE AND REDRAW THEM.") + ")"
 	
@@ -6532,7 +6550,7 @@ func signal_passive_10011(mainscreen: main = null, mybutton = null):
 func disconnect_passive_10011(mainscreen: main = null, mybutton = null):
 	#mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
 	mainscreen.add_count = 1
-	mainscreen.start_reroll_cost += 2
+	mainscreen.start_reroll_cost -= 2
 	
 func reserve_passive_10011(mainscreen: main = null, mybutton = null):
 	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:

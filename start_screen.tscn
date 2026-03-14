@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://b42tlyyivhlrm" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -3494,7 +3494,7 @@ layout_mode = 0
 offset_left = -418.0
 offset_top = -217.0
 offset_right = 271.0
-offset_bottom = 183.0
+offset_bottom = 181.0
 theme = ExtResource("2_qlwv4")
 
 [node name="AllCreditsVbox" type="VBoxContainer" parent="Credits/ScrollContainer"]
@@ -3617,6 +3617,15 @@ theme_override_colors/default_color = Color(0.0117647, 1, 0.403922, 0.443137)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "LOCALIZATIONS BY"
+
+[node name="RichTextLabel28" type="RichTextLabel" parent="Credits/ScrollContainer/AllCreditsVbox"]
+custom_minimum_size = Vector2(500, 20)
+layout_mode = 2
+auto_translate = false
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Russian translation by Munzy"
 
 [node name="RichTextLabel17" type="LinkButton" parent="Credits/ScrollContainer/AllCreditsVbox"]
 custom_minimum_size = Vector2(500, 30)
@@ -4401,10 +4410,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 257460.0
-offset_top = 128799.0
-offset_right = 128998.0
-offset_bottom = 129091.0
+offset_left = 262036.0
+offset_top = 131087.0
+offset_right = 131286.0
+offset_bottom = 131379.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4441,10 +4450,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 257460.0
-offset_top = 128797.0
-offset_right = 128998.0
-offset_bottom = 129089.0
+offset_left = 262036.0
+offset_top = 131085.0
+offset_right = 131286.0
+offset_bottom = 131377.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4866,9 +4875,9 @@ texture = ExtResource("5_6p7mm")
 layout_mode = 3
 anchors_preset = 0
 offset_left = 213.0
-offset_top = 237.0
+offset_top = 188.0
 offset_right = 253.0
-offset_bottom = 277.0
+offset_bottom = 228.0
 mouse_filter = 2
 
 [node name="SettingCoverer" type="Button" parent="SettingHolder"]

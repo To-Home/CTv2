@@ -53,7 +53,7 @@ var fin_score: float = 0
 
 @onready var load_text = $TradeScreen/ColorRect/LoadText
 
-var cur_version = tr("VERSION 1.0")
+var cur_version = tr("VERSION 1.1")
 
 func _ready():
 	
@@ -63,7 +63,11 @@ func _ready():
 		var bg_filter = bg.material
 		bg_filter.set("shader_parameter/offset" , Vector2(1,1))
 		
-		
+	
+	var filter_shader = filter.material
+	filter_shader.set("shader_parameter/aberration", 0)
+	
+	
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
 	
 	load_text.text = tr("[center]BOOTING...")
@@ -531,7 +535,25 @@ var is_archived = false
 var archive_id : int
 
 func _on_tree_exiting():
+	var global_save_data = global_save.new()
+		
+	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
 	
+	var parsed_save = JSON.parse_string(save_file.get_as_text())
+	
+	save_file.close()
+	
+	if parsed_save != null:
+		
+		parsed_save["last_difficulty"] = SaveNum.difficulty
+		parsed_save["last_char"] = SaveNum.current_char
+		
+		var jsonstring = JSON.stringify(parsed_save)
+
+		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		new_save_file.store_string(jsonstring)  # Writes your clean JSON
+		new_save_file.close()
+		
 	if OS.has_feature("DEMO") == true:
 		ach_unlocked(2)
 	
@@ -676,6 +698,7 @@ var debug = true
 var mouse_move = true
 
 #var queue_reenable = false
+@onready var click_sfx = $SFX/click_sfx
 
 func _input(event):
 	
@@ -712,10 +735,55 @@ func _input(event):
 		spin_box_sell.get_line_edit().release_focus()
 			
 		set_mouse_price()
-	
+		
+		if mouse_in_buy_button == false:
+			if buy_button_tooltip_holder.get_child_count() > 0:
+				for x in buy_button_tooltip_holder.get_child_count():
+					buy_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_trade_button.visible = false
+		
+		if mouse_in_skip_button == false:
+			if skip_button_tooltip_holder.get_child_count() > 0:
+				for x in skip_button_tooltip_holder.get_child_count():
+					skip_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_skip_button.visible = false
+		
+		if mouse_in_short_button == false:
+			if short_button_tooltip_holder.get_child_count() > 0:
+				for x in short_button_tooltip_holder.get_child_count():
+					short_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_short_button.visible = false
+			
+#	if event.is_action_released("left_click"):
+#
+#
 	if event.is_action_pressed("right_click"):
 		hand_mode_norm = true
-
+		
+		if mouse_in_buy_button == false:
+			if buy_button_tooltip_holder.get_child_count() > 0:
+				for x in buy_button_tooltip_holder.get_child_count():
+					buy_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_trade_button.visible = false
+		
+		if mouse_in_skip_button == false:
+			if skip_button_tooltip_holder.get_child_count() > 0:
+				for x in skip_button_tooltip_holder.get_child_count():
+					skip_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_skip_button.visible = false
+		
+		if mouse_in_short_button == false:
+			if short_button_tooltip_holder.get_child_count() > 0:
+				for x in short_button_tooltip_holder.get_child_count():
+					short_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_short_button.visible = false
+	
 	var replay_pressed = false
 	var replay_timer_tween
 	
@@ -732,7 +800,7 @@ func _input(event):
 			Steam.clearAchievement("ACH_STARTGAME")
 			Steam.storeStats()
 			
-			tokens += 100
+			tokens += 500
 			#cursed_shop_chance = 100
 			if cursed_shop_chance == 100:
 				cursed_shop_chance = 0
@@ -750,15 +818,24 @@ func _input(event):
 			#victory_day = 29
 			#today_rework_day = 74
 #
-			end_day_shop._on_reroll_event_button_pressed(true)
-#
-#			full_deck[str(randi_range(100000,10000000000))] = {
-#				"index": int(2103),
-#				"stack": 100000,
-#				"tags": {},
-#				"level": 10
-#
-#			}
+			if end_day_shop != null:
+				end_day_shop._on_reroll_event_button_pressed(true)
+
+			else:
+				full_deck[str(randi_range(100000,10000000000))] = {
+					"index": int(2103),
+					"stack": 100000,
+					"tags": {},
+					"level": 10
+				}
+				
+				full_deck[str(randi_range(100000,10000000000))] = {
+					"index": int(2129),
+					"stack": 100000,
+					"tags": {},
+					"level": 10
+				}
+				
 #
 #
 #			full_deck[str(randi_range(100000,10000000000))] = {
@@ -1278,9 +1355,9 @@ func update_price_data():
 	var current_txt = "CURRENT PRICE: " + str(snapped(selected_stock.my_data[str(selected_stock.selected_day)]["Close"],0.01))
 	
 
-	if current_price < 0.001:
+	if selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier < 0.001:
 		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.000000001)
-	elif current_price < 1:
+	elif selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier < 1:
 		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.0001)
 	else:
 		current_price = snapped(selected_stock.my_data[str(selected_stock.day)]["Close"]*selected_stock.price_multiplier,0.01)
@@ -6599,6 +6676,7 @@ var global_setting_data : global_settings
 
 var card_popup = true
 var modify_reset = false
+var confirm_action = false
 
 var bigger_tooltips = false:
 	set(value):
@@ -6670,6 +6748,7 @@ func setup_settings():
 			"queued_time_mult" : data.queued_time_mult,
 			"card_popup" : data.card_popup,
 			"modify_reset" : data.modify_reset,
+			"confirm_action" : data.confirm_action,
 			"positive_candle_color_new" : data.positive_candle_color_new,
 			"negative_candle_color_new" : data.negative_candle_color_new,
 			
@@ -6739,6 +6818,11 @@ func setup_settings():
 	else:
 		modify_reset = false
 	
+	if global_settings_data["confirm_action"] == true:
+		confirm_action = true
+	else:
+		confirm_action = false
+		
 	if global_settings_data["mouse_move"] == true:
 		mouse_move = true
 	else:
@@ -9508,10 +9592,10 @@ func _on_start_day_button_pressed():
 				tuto_current_step += 1
 
 			
-			if tutorial_enabled == true and tuto_current_step == 32:
+			if tutorial_enabled == true and tuto_current_step == 32.1:
 				tutorial.visible = true
 				tutorial.unhighlight_nodes()
-				tuto_current_step += 1
+				tuto_current_step += 0.9
 			
 			
 			await get_tree().create_timer(0.2).timeout
@@ -9589,61 +9673,65 @@ func _on_start_day_button_pressed():
 	#mainmenu_button.disabled = false
 	
 func _on_reroll_hand():
-	
-	for x in queued_skills.get_children():
-		if x is MySkillButton:
-			x.conditional_arrow.visible = false
-	
-	#play_button.button_pressed = true
-	trade_bgm.volume_db -= 5
-	bgm_in.volume_db -= 5
-	rand_bgm_1.volume_db -= 5
-	rand_bgm_2.volume_db -= 5
-	rand_bgm_3.volume_db -= 5
-	rand_bgm_4.volume_db -= 5
-	rand_bgm_5.volume_db -= 5
-	rand_bgm_6.volume_db -= 5
-	rand_bgm_7.volume_db -= 5
-	rand_bgm_8.volume_db -= 5
-	rand_bgm_9.volume_db -= 5
-	rand_bgm_10.volume_db -= 5
-	
-	#today_weekday_numb += 1
-	
-	#THIS MAY BE EXECUTED ON DAY START/END EVENTS
-	end_day_button.visible = false
-#	remaining_cards_button.disabled = true
-#	discard_cards_button.disabled = true
-	
-	var index = 0
-	for x in queued_skills.get_children():
-		if x.myindex != null:
-			if ItemDic.has_method("on_day_end_" + str(x.myindex)) == true:
-				var c = Callable(ItemDic, "on_day_end_" + str(x.myindex))
-				c.call(self, x)
-			
-			if x.is_locked == false or x.remove_queued == true:
-					
-				remove_skill(x, false)
-				await remove_skill_done
-				index += 1
-			
-			
+	if tuto_current_step == 37.1:
+		tuto_current_step = 37.2
+		tutorial.visible = true
+		
+	else:
+		for x in queued_skills.get_children():
+			if x is MySkillButton:
+				x.conditional_arrow.visible = false
+		
+		#play_button.button_pressed = true
+		trade_bgm.volume_db -= 5
+		bgm_in.volume_db -= 5
+		rand_bgm_1.volume_db -= 5
+		rand_bgm_2.volume_db -= 5
+		rand_bgm_3.volume_db -= 5
+		rand_bgm_4.volume_db -= 5
+		rand_bgm_5.volume_db -= 5
+		rand_bgm_6.volume_db -= 5
+		rand_bgm_7.volume_db -= 5
+		rand_bgm_8.volume_db -= 5
+		rand_bgm_9.volume_db -= 5
+		rand_bgm_10.volume_db -= 5
+		
+		#today_weekday_numb += 1
+		
+		#THIS MAY BE EXECUTED ON DAY START/END EVENTS
+		end_day_button.visible = false
+	#	remaining_cards_button.disabled = true
+	#	discard_cards_button.disabled = true
+		
+		var index = 0
+		for x in queued_skills.get_children():
+			if x.myindex != null:
+				if ItemDic.has_method("on_day_end_" + str(x.myindex)) == true:
+					var c = Callable(ItemDic, "on_day_end_" + str(x.myindex))
+					c.call(self, x)
+				
+				if x.is_locked == false or x.remove_queued == true:
+						
+					remove_skill(x, false)
+					await remove_skill_done
+					index += 1
+				
+				
 
-	#reroll_remaining_deck()
-	
-	
-	day_ended()
-	await get_tree().create_timer(1).timeout
-	
-#	if today_weekday_numb == 1:
-#		pay_debt.visible = true
-#	else:
-	
-	#next_button.visible = true
-	
-	
-	#start_day_button.visible = true
+		#reroll_remaining_deck()
+		
+		
+		day_ended()
+		await get_tree().create_timer(1).timeout
+		
+	#	if today_weekday_numb == 1:
+	#		pay_debt.visible = true
+	#	else:
+		
+		#next_button.visible = true
+		
+		
+		#start_day_button.visible = true
 	
 var shop_loaded = false
 
@@ -9658,13 +9746,13 @@ func _on_next_button_pressed():
 			
 			tuto_current_step += 1
 			tutorial.visible = true
-			load_day_end_shop("212","2131","203","111","1103","1102","2002","2026","2049",null,null,null,null,null,null,3)
+			load_day_end_shop("212","2131","203","111","1103","1102","2002","2026","2049",null,null,null,null,null,9,3)
 		
-		elif tutorial_enabled == true and tuto_current_step == 32:
+		elif tutorial_enabled == true and tuto_current_step == 32.1:
 			
 			await get_tree().create_timer(0.2).timeout
 			tutorial.visible = false
-			load_day_end_shop("212","2103","2102","1104","103","2104","2029","2011","2047",null,null,null,null,null,null,5)
+			load_day_end_shop("212","2103","2102","1104","103","2104","2029","2011","2047",null,null,null,null,null,4,5)
 		
 		else:
 			generic_button_audio.play()
@@ -10800,7 +10888,7 @@ func starting_hand():
 			
 			n += 1
 	
-	elif tutorial_enabled == true and tuto_current_step == 32:
+	elif tutorial_enabled == true and tuto_current_step == 32.1:
 		current_trash_deck.clear()
 		current_remaining_deck.clear()
 		current_remaining_deck.merge(full_deck)
@@ -10923,7 +11011,25 @@ func starting_hand():
 				else:
 					print("add new NULL CARD")
 					add_new_skill_button("NULL")
-	
+		
+		
+		#ADDED TO PREVENT NULL SLOTS HAPPENING
+		for x in queued_skills.get_children():
+			if x is MySkillButton:
+				if x.myindex == null:
+					if current_remaining_deck.size() > 0:
+						var target = current_remaining_deck.keys().pick_random()
+						add_new_skill_button(str(target), false)
+					else:
+						reroll_remaining_deck()
+						if current_remaining_deck.size() > 0:
+							var target = current_remaining_deck.keys().pick_random()
+							print("RESHUFFLE / add new skill button")
+							add_new_skill_button(str(target), false)
+						else:
+							print("add new NULL CARD")
+							add_new_skill_button("NULL")
+		
 	hand_fully_drawn.emit()
 	
 var skill_triggered = false
@@ -12205,20 +12311,15 @@ var day_start_cash = 1000
 
 
 var trade_tooltip
+var mouse_in_buy_button = false
 
 func _on_buy_queued_button_mouse_entered():
+	
+	mouse_in_buy_button = true
 	if shop_loaded == false and queued_skills.get_child_count() > 0 and buy_queued_button.disabled == false:
 		if queued_skills.get_child_count() <= max_card_count:
 			
-			if balance >= week_due_debt:
-				var x = load("res://UIScripts/basic_tooltip.tscn")
-				var xx : basic_tooltip = x.instantiate()
-				xx.mainscreen = self
-				buy_button_tooltip_holder.add_child(xx)
-				var desc = tr("[center]DO YOU REALLY WISH TO TRADE TODAY?\n\nYOU'VE ALREADY PASSED THE TARGET AMOUNT.")
-				var pos = Vector2(buy_button_tooltip_holder.global_position.x, short_queued_button.global_position.y)
-				xx.setup_tooltip(desc, pos)
-				
+			
 			
 			var amount = "[color=green]+" + format_number_big(snappedf((balance + negative_buy_limit) / current_price, 1.0))
 			
@@ -12239,18 +12340,16 @@ func _on_buy_queued_button_mouse_entered():
 
 
 func _on_buy_queued_button_mouse_exited():
-
+	mouse_in_buy_button = false
 	buy_queued_progress_button.value = 0
-	highlight_trade_button.visible = false
+	#highlight_trade_button.visible = false
 
 	if shop_loaded == false and queued_skills.get_child_count() > 0 and buy_queued_button.disabled == false:
 		if queued_skills.get_child_count() <= max_card_count:
 
 			share_var_text.text = "[right]" + str(share_stack)
 	
-	if buy_button_tooltip_holder.get_child_count() > 0:
-		for x in buy_button_tooltip_holder.get_child_count():
-			buy_button_tooltip_holder.get_child(x).queue_free()
+	
 	
 	
 var opening_price : float:
@@ -12307,69 +12406,125 @@ func shorts_spawn_chance() -> float:
 	
 	print("SHORTS SPAWN CHANCE IS ", fin)
 	return fin
-	
+
+
 func _on_buy_queued_button_pressed():
 	if tokens + trade_reward >= 0 and queued_tick == 0:
 		if shop_loaded == false and queued_skills.get_child_count() > 0:
-			if deck_display_holder.get_child_count() > 0:
-				print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
-				deck_display_holder.get_child(0).queue_free()
-				temp_chart.visible = false
-			
-			
 			if queued_skills.get_child_count() <= max_card_count:
+				if deck_display_holder.get_child_count() > 0:
+					print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
+					deck_display_holder.get_child(0).queue_free()
+					temp_chart.visible = false
 				
+				var totalred = 0
+				var totalgreen = 0
 				
+				for x in queued_skills.get_children():
+					if x is MySkillButton:
+						if x.mycolor == "RED":
+							totalred += 1
 				
-				queued_tick = 0
-				queued_passive_tick = 0
-				combo_tick = 0
-				queued_passive_list.clear()
-				#opening_price = current_price
-				
-				my_cards_frame.modulate = Color(1,1,1,0.2)
-				discard_queued_button.disabled = true
-				skip_round_button.disabled = true
-				skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				buy_queued_button.disabled = true
-				buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				sell_queued_button.disabled = true
-				short_queued_button.disabled = true
-				short_queued_button.modulate = Color(0.5,0.5,0.5,1)
-				
-				all_cards_button.disabled = true
-				discard_cards_button.disabled = true
-				remaining_cards_button.disabled = true
+				if current_price > balance + negative_buy_limit and highlight_trade_button.visible == false and confirm_action == true:
+					var x = load("res://UIScripts/basic_tooltip.tscn")
+					var xx : basic_tooltip = x.instantiate()
+					xx.mainscreen = self
+					buy_button_tooltip_holder.add_child(xx)
+					var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n\n(YOU CAN'T AFFORD TO BUY ANY SHARES!)")
+					var pos = Vector2(buy_button_tooltip_holder.global_position.x, short_queued_button.global_position.y)
+					xx.setup_tooltip(desc, pos)
+					highlight_trade_button.visible = true
 					
-				hand_mode_norm = true
-				move_mode_button.disabled = true
-				remove_mode_button.disabled = true
-				merge_mode_button.disabled = true
+					click_sfx.play()
+					
+					
+				elif balance >= week_due_debt and short_queued_button.visible == false and highlight_trade_button.visible == false and confirm_action == true:
+					var x = load("res://UIScripts/basic_tooltip.tscn")
+					var xx : basic_tooltip = x.instantiate()
+					xx.mainscreen = self
+					buy_button_tooltip_holder.add_child(xx)
+					var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n\n(YOU'VE ALREADY PASSED THE TARGET.)")
+					var pos = Vector2(buy_button_tooltip_holder.global_position.x, short_queued_button.global_position.y)
+					xx.setup_tooltip(desc, pos)
+					highlight_trade_button.visible = true
+					
+					click_sfx.play()
 				
-				day_start_cash = balance
-				if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+				
+				
+				elif totalred >= (float(skill_slot) * 0.7) and highlight_trade_button.visible == false and confirm_action == true:
+					var x = load("res://UIScripts/basic_tooltip.tscn")
+					var xx : basic_tooltip = x.instantiate()
+					xx.mainscreen = self
+					buy_button_tooltip_holder.add_child(xx)
+					var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n\n(QUEUE SEEMS BEARISH.)")
+					var pos = Vector2(buy_button_tooltip_holder.global_position.x, short_queued_button.global_position.y)
+					xx.setup_tooltip(desc, pos)
+					highlight_trade_button.visible = true
+					
+					click_sfx.play()
+				
+				
+				
+				
+				else:
+				
+					if buy_button_tooltip_holder.get_child_count() > 0:
+						for x in buy_button_tooltip_holder.get_child_count():
+							buy_button_tooltip_holder.get_child(x).queue_free()
+					
+					highlight_trade_button.visible = false
+					
+					
+					queued_tick = 0
+					queued_passive_tick = 0
+					combo_tick = 0
+					queued_passive_list.clear()
+					#opening_price = current_price
+					
+					my_cards_frame.modulate = Color(1,1,1,0.2)
+					discard_queued_button.disabled = true
+					skip_round_button.disabled = true
+					skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
+					buy_queued_button.disabled = true
+					buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
+					sell_queued_button.disabled = true
+					short_queued_button.disabled = true
+					short_queued_button.modulate = Color(0.5,0.5,0.5,1)
+					
+					all_cards_button.disabled = true
+					discard_cards_button.disabled = true
+					remaining_cards_button.disabled = true
+						
+					hand_mode_norm = true
+					move_mode_button.disabled = true
+					remove_mode_button.disabled = true
+					merge_mode_button.disabled = true
+					
 					day_start_cash = balance
-					day_start_grand_total = balance
-				else:
-					day_start_grand_total = (share_stack * current_price) + balance
-				tokens += trade_reward
-	#			buy_queued_button.visible = false
-	#			sell_queued_button.visible = true
-				disable_all_skill()
-				
-				immediate_buy_trigger()
-				
-				
-				
-				if tutorial_enabled == true and tuto_current_step <= 13:
-					pass
+					if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+						day_start_cash = balance
+						day_start_grand_total = balance
+					else:
+						day_start_grand_total = (share_stack * current_price) + balance
+					tokens += trade_reward
+		#			buy_queued_button.visible = false
+		#			sell_queued_button.visible = true
+					disable_all_skill()
+					
+					immediate_buy_trigger()
+					
+					
+					
+					if tutorial_enabled == true and tuto_current_step <= 13:
+						pass
 
-				else:
-					await immediate_buy_end
-					
-					await get_tree().create_timer(0.533, true).timeout
-					
-					play_queued_cards()
+					else:
+						await immediate_buy_end
+						
+						await get_tree().create_timer(0.533, true).timeout
+						
+						play_queued_cards()
 	
 	else:
 		nobuy_sfx.play()
@@ -12380,7 +12535,10 @@ var short_reward = -5:
 		short_reward = value
 		short_reward_text.text = "[center]" + str(short_reward) + tr(" TOKENS")
 		adjust_font_size(short_reward_text, 16, 8, 50)
-		
+
+
+var mouse_in_short_button = false
+
 func _on_short_queued_button_pressed():
 	if tokens + short_reward >= 0 and queued_tick == 0:
 		if shop_loaded == false and queued_skills.get_child_count() > 0:
@@ -12404,51 +12562,82 @@ func _on_short_queued_button_pressed():
 				
 				#total_value_title.text = tr("SHORT POSITION")
 				
+				var totalred = 0
+				var totalgreen = 0
 				
-				my_cards_frame.modulate = Color(1,1,1,0.2)
-				discard_queued_button.disabled = true
-				skip_round_button.disabled = true
-				skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				buy_queued_button.disabled = true
-				buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				sell_queued_button.disabled = true
-				short_queued_button.disabled = true
-				short_queued_button.modulate = Color(0.5,0.5,0.5,1)
-				
-				all_cards_button.disabled = true
-				discard_cards_button.disabled = true
-				remaining_cards_button.disabled = true
+				for x in queued_skills.get_children():
+					if x is MySkillButton:
+						if x.mycolor == "RED":
+							totalred += 1
+							
+							
+				if totalred <= (float(skill_slot) * 0.3) and highlight_short_button.visible == false and confirm_action == true:
+					var x = load("res://UIScripts/basic_tooltip.tscn")
+					var xx : basic_tooltip = x.instantiate()
+					xx.mainscreen = self
+					short_button_tooltip_holder.add_child(xx)
+					var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO SHORT TODAY?[/color]\n\n(QUEUE SEEMS BULLISH.)")
+					var pos = Vector2(short_button_tooltip_holder.global_position.x, short_button_tooltip_holder.global_position.y)
+					xx.setup_tooltip_top_left(desc, pos)
+					highlight_short_button.visible = true
 					
-				hand_mode_norm = true
-				move_mode_button.disabled = true
-				remove_mode_button.disabled = true
-				merge_mode_button.disabled = true
+					click_sfx.play()
 				
-				day_start_cash = balance
-				if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+				
+				
+				else:
+				
+					if short_button_tooltip_holder.get_child_count() > 0:
+						for x in short_button_tooltip_holder.get_child_count():
+							short_button_tooltip_holder.get_child(x).queue_free()
+					
+					highlight_short_button.visible = false
+							
+				
+					my_cards_frame.modulate = Color(1,1,1,0.2)
+					discard_queued_button.disabled = true
+					skip_round_button.disabled = true
+					skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
+					buy_queued_button.disabled = true
+					buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
+					sell_queued_button.disabled = true
+					short_queued_button.disabled = true
+					short_queued_button.modulate = Color(0.5,0.5,0.5,1)
+					
+					all_cards_button.disabled = true
+					discard_cards_button.disabled = true
+					remaining_cards_button.disabled = true
+						
+					hand_mode_norm = true
+					move_mode_button.disabled = true
+					remove_mode_button.disabled = true
+					merge_mode_button.disabled = true
+					
 					day_start_cash = balance
-					day_start_grand_total = balance
-				else:
-					day_start_grand_total = (share_stack * current_price) + balance
-				
-				
-				tokens += short_reward
-	#			buy_queued_button.visible = false
-	#			sell_queued_button.visible = true
-				disable_all_skill()
-				
-				
-				
-				immediate_buy_trigger(true)
-				
-				if tutorial_enabled == true and (tuto_current_step == 11 or tuto_current_step == 12):
-					pass
-				
-				else:
-					await immediate_buy_end
-					await get_tree().create_timer(0.533, true).timeout
-					play_queued_cards()
-	
+					if sell_enabled == 0 and (gain_percent < -99999999 or gain_percent > 99999999 or gain_percent == 0.00):
+						day_start_cash = balance
+						day_start_grand_total = balance
+					else:
+						day_start_grand_total = (share_stack * current_price) + balance
+					
+					
+					tokens += short_reward
+		#			buy_queued_button.visible = false
+		#			sell_queued_button.visible = true
+					disable_all_skill()
+					
+					
+					
+					immediate_buy_trigger(true)
+					
+					if tutorial_enabled == true and (tuto_current_step == 11 or tuto_current_step == 12):
+						pass
+					
+					else:
+						await immediate_buy_end
+						await get_tree().create_timer(0.533, true).timeout
+						play_queued_cards()
+		
 	else:
 		nobuy_sfx.play()
 		token_text.shake_hori()
@@ -12456,31 +12645,32 @@ func _on_short_queued_button_pressed():
 
 
 func _on_short_queued_button_mouse_entered():
-	if shop_loaded == false and queued_skills.get_child_count() > 0 and short_queued_button.disabled == false and short_reward < 0:
-		if queued_skills.get_child_count() <= max_card_count:
-
-			var amount = "[color=green]+" + format_number_big(floori((balance + negative_buy_limit) / current_price))
-
-			amount = "[color=firebrick]" + format_number_big(-floori(((balance * short_sell_lev) + negative_buy_limit) / current_price))
-
-			var x = load("res://UIScripts/basic_tooltip.tscn")
-			var xx : basic_tooltip = x.instantiate()
-			xx.mainscreen = self
-			short_button_tooltip_holder.add_child(xx)
-			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS.\n\nSHORT SELLING WILL PROFIT YOU BY THE PERCENTAGE THE PRICE FALLS.")
-			var pos = Vector2(short_queued_button.global_position.x, short_queued_button.global_position.y + (short_queued_button.size.y/2))
-			xx.setup_tooltip_left(desc, pos)
-
-
-			share_var_text.text = "[right]" + str(share_stack) + "(" + str(amount) + ")"
+	mouse_in_short_button = true
+#	if shop_loaded == false and queued_skills.get_child_count() > 0 and short_queued_button.disabled == false and short_reward < 0:
+#		if queued_skills.get_child_count() <= max_card_count:
+#
+#			var amount = "[color=green]+" + format_number_big(floori((balance + negative_buy_limit) / current_price))
+#
+#			amount = "[color=firebrick]" + format_number_big(-floori(((balance * short_sell_lev) + negative_buy_limit) / current_price))
+#
+#			var x = load("res://UIScripts/basic_tooltip.tscn")
+#			var xx : basic_tooltip = x.instantiate()
+#			xx.mainscreen = self
+#			short_button_tooltip_holder.add_child(xx)
+#			var desc = tr("THIS ACTION WILL COST YOU " + str(short_reward * -1) + " TOKENS.\n\nSHORT SELLING WILL PROFIT YOU BY THE PERCENTAGE THE PRICE FALLS.")
+#			var pos = Vector2(short_queued_button.global_position.x, short_queued_button.global_position.y + (short_queued_button.size.y/2))
+#			xx.setup_tooltip_left(desc, pos)
+#
+#
+#			share_var_text.text = "[right]" + str(share_stack) + "(" + str(amount) + ")"
 
 
 
 func _on_short_queued_button_mouse_exited():
-
-	if short_button_tooltip_holder.get_child_count() > 0:
-		for x in short_button_tooltip_holder.get_child_count():
-			short_button_tooltip_holder.get_child(x).queue_free()
+	mouse_in_short_button = false
+#	if short_button_tooltip_holder.get_child_count() > 0:
+#		for x in short_button_tooltip_holder.get_child_count():
+#			short_button_tooltip_holder.get_child(x).queue_free()
 
 
 
@@ -12591,6 +12781,15 @@ var is_skipping = false
 @onready var remove_mode_button = $TradeScreen/MySkills/CardModes/remove_mode_button
 @onready var merge_mode_button = $TradeScreen/MySkills/CardModes/merge_mode_button
 
+var mouse_in_skip_button = false
+func _on_skip_round_button_mouse_entered():
+	mouse_in_skip_button = true
+
+
+func _on_skip_round_button_mouse_exited():
+	mouse_in_skip_button = false
+
+
 func _on_skip_round_button_pressed():
 	if queued_tick == 0 and shop_loaded == false and queued_skills.get_child_count() > 0:
 		if deck_display_holder.get_child_count() > 0:
@@ -12603,39 +12802,84 @@ func _on_skip_round_button_pressed():
 			tutorial.visible = false
 			
 		
-		queued_tick = 0
-		queued_passive_tick = 0
-		combo_tick = 0
-		combo_cards.clear()
-		queued_passive_list.clear()
+		var totalred = 0
+		var totalgreen = 0
 		
-		my_cards_frame.modulate = Color(1,1,1,0.2)
+		for x in queued_skills.get_children():
+			if x is MySkillButton:
+				if x.mycolor == "RED":
+					totalred += 1
+					
+					
+		if balance < week_due_debt and today_rework_day%5 == 0 and highlight_skip_button.visible == false and confirm_action == true:
+			var x = load("res://UIScripts/basic_tooltip.tscn")
+			var xx : basic_tooltip = x.instantiate()
+			xx.mainscreen = self
+			skip_button_tooltip_holder.add_child(xx)
+			var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO SKIP TODAY?[/color]\n\n(THIS IS THE LAST DAY OF THE WEEK!)")
+			var pos = Vector2(skip_button_tooltip_holder.global_position.x, skip_round_button.global_position.y)
+			xx.setup_tooltip_top_left(desc, pos)
+			highlight_skip_button.visible = true
+			
+			click_sfx.play()
 		
-		format_new_log(tr("SKIPPING DAY..."))
-		#opening_price = current_price
 		
-		skip_round_button.disabled = true
-		skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
-		short_queued_button.disabled = true
-		short_queued_button.modulate = Color(0.5,0.5,0.5,1)
-		buy_queued_button.disabled = true
-		buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
-		all_cards_button.disabled = true
-		discard_cards_button.disabled = true
-		remaining_cards_button.disabled = true
+		elif balance < week_due_debt and totalred <= (float(skill_slot) * 0.3) and highlight_skip_button.visible == false and confirm_action == true:
+			var x = load("res://UIScripts/basic_tooltip.tscn")
+			var xx : basic_tooltip = x.instantiate()
+			xx.mainscreen = self
+			skip_button_tooltip_holder.add_child(xx)
+			var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO SKIP TODAY?[/color]\n\n(QUEUE SEEMS BULLISH.)")
+			var pos = Vector2(skip_button_tooltip_holder.global_position.x, skip_round_button.global_position.y)
+			xx.setup_tooltip_top_left(desc, pos)
+			highlight_skip_button.visible = true
+			
+			click_sfx.play()
 		
-		hand_mode_norm = true
-		move_mode_button.disabled = true
-		remove_mode_button.disabled = true
-		merge_mode_button.disabled = true
 		
-		tokens += skip_reward
-		is_skipping = true
 		
-		await get_tree().create_timer(0.533, true).timeout
+		else:
 		
-		play_queued_cards()
+			if skip_button_tooltip_holder.get_child_count() > 0:
+				for x in skip_button_tooltip_holder.get_child_count():
+					skip_button_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_skip_button.visible = false
+					
+			queued_tick = 0
+			queued_passive_tick = 0
+			combo_tick = 0
+			combo_cards.clear()
+			queued_passive_list.clear()
+			
+			my_cards_frame.modulate = Color(1,1,1,0.2)
+			
+			format_new_log(tr("SKIPPING DAY..."))
+			#opening_price = current_price
+			
+			skip_round_button.disabled = true
+			skip_round_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			short_queued_button.disabled = true
+			short_queued_button.modulate = Color(0.5,0.5,0.5,1)
+			buy_queued_button.disabled = true
+			buy_queued_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			
+			all_cards_button.disabled = true
+			discard_cards_button.disabled = true
+			remaining_cards_button.disabled = true
+			
+			hand_mode_norm = true
+			move_mode_button.disabled = true
+			remove_mode_button.disabled = true
+			merge_mode_button.disabled = true
+			
+			tokens += skip_reward
+			is_skipping = true
+			
+			await get_tree().create_timer(0.533, true).timeout
+			
+			play_queued_cards()
 
 
 func play_queued_cards():
@@ -13196,7 +13440,7 @@ func play_next_skill2():
 #			#...OR ALTERNATIVELY, SELLING
 #			sell_trigger()
 		
-		if short_sell_is > 0:
+		if short_sell_is > 0 or portrait_id == 2:
 
 			total_value_title.text = tr("ASSETS / SHORT POSITION")
 				
@@ -14957,7 +15201,14 @@ func format_text(target: String):
 	target = target.replace(tr("DISCARD PILE"), "[color=gold]" + tr("DISCARD PILE") + "[/color]")
 	target = target.replace(tr("DISCARDED"), "[color=gold]" + tr("DISCARDED") + "[/color]")
 	target = target.replace(tr("DISCARDING"), "[color=gold]" + tr("DISCARDING") + "[/color]")
+	target = target.replace(tr("DISCARDS"), "[color=gold]" + tr("DISCARDS") + "[/color]")
 	target = target.replace(tr("DISCARD"), "[color=gold]" + tr("DISCARD") + "[/color]")
+	
+#	target = target.replace(tr("MOVED"), "[color=gold]" + tr("MOVED") + "[/color]")
+#	target = target.replace(tr("MOVING"), "[color=gold]" + tr("MOVING") + "[/color]")
+#	target = target.replace(tr("MOVES"), "[color=gold]" + tr("MOVES") + "[/color]")
+#	target = target.replace(tr("MOVE"), "[color=gold]" + tr("MOVE") + "[/color]")
+#
 	
 	target = target.replace(tr("DECK"), "[color=gold]" + tr("DECK") + "[/color]")
 	target = target.replace(tr("REMAINING"), "[color=gold]" + tr("REMAINING") + "[/color]")
@@ -15014,9 +15265,10 @@ func format_text(target: String):
 	target = target.replace(tr("BULLS"), "[color=Lime]" + tr("BULLS") + "[/color]")
 	target = target.replace(tr("BULL"), "[color=Lime]" + tr("BULL") + "[/color]")
 	
-	target = target.replace(tr("BEARISH"), "[color=firebrick]" + tr("BEARISH") + "[/color]")
-	target = target.replace(tr("BEARS"), "[color=firebrick]" + tr("BEARS") + "[/color]")
-	target = target.replace(tr("BEAR"), "[color=firebrick]" + tr("BEAR") + "[/color]")
+	if target.find(tr("BEAR")) == 0 or target[target.find(tr("BEAR")) - 1] == " ":
+		target = target.replace(tr("BEARISH"), "[color=firebrick]" + tr("BEARISH") + "[/color]")
+		target = target.replace(tr("BEARS"), "[color=firebrick]" + tr("BEARS") + "[/color]")
+		target = target.replace(tr("BEAR"), "[color=firebrick]" + tr("BEAR") + "[/color]")
 	
 	target = target.replace(tr("BIRDS"), "[color=Dodgerblue]" + tr("BIRDS") + "[/color]")
 	target = target.replace(tr("BIRD"), "[color=Dodgerblue]" + tr("BIRD") + "[/color]")
@@ -15060,6 +15312,7 @@ func format_text(target: String):
 	target = target.replace(tr("PILLS"), "[color=gold]" + tr("PILLS") + "[/color]")
 	target = target.replace(tr("PILL"), "[color=gold]" + tr("PILL") + "[/color]")
 	target = target.replace(tr("INTERN"), "[color=gold]" + tr("INTERN") + "[/color]")
+	target = target.replace(tr("TRAINEE"), "[color=gold]" + tr("TRAINEE") + "[/color]")
 	target = target.replace(tr("SUPERVISOR"), "[color=gold]" + tr("SUPERVISOR") + "[/color]")
 	
 	target = target.replace(tr("TARGETS"), "[color=firebrick]" + tr("TARGETS") + "[/color]")
@@ -15389,6 +15642,15 @@ func _on_tutorial_next_button_pressed():
 			tutorial.visible = false
 			#tuto_next.visible = false
 			end_skill_play()
+		
+		elif tuto_current_step == 18:
+			tuto_current_step += 0.1
+			
+		elif tuto_current_step == 18.1:
+			tuto_current_step += 0.9
+			
+		elif tuto_current_step == 18.2:
+			tuto_current_step += 0.8
 			
 		elif tuto_current_step == 22:
 			tuto_current_step += 0.1
@@ -15409,11 +15671,30 @@ func _on_tutorial_next_button_pressed():
 		
 		elif tuto_current_step == 26.1:
 			tuto_current_step += 0.9
+		
+		elif tuto_current_step ==32:
+			tuto_current_step += 0.1
 			
-		elif tuto_current_step == 32:
+				
+		elif tuto_current_step == 32.1:
 			tutorial.unhighlight_nodes()
 			tutorial.visible = false
 			buy_queued_button.disabled = false
+		
+		elif tuto_current_step == 37:
+			tuto_current_step += 0.1
+			
+		elif tuto_current_step == 37.1:
+			tutorial.unhighlight_nodes()
+			tutorial.visible = false
+			buy_queued_button.disabled = true
+			skip_round_button.disabled = false
+		
+		elif tuto_current_step == 37.2:
+			tuto_current_step = 38
+			
+		elif tuto_current_step == 41:
+			tuto_current_step += 2
 			
 			
 		else:
@@ -15911,11 +16192,11 @@ func add_type_9():
 	type_pool.erase("9")
 	
 	ItemDic.norm_posi_pool += ["1124", "1125"]
-	ItemDic.rare_posi_pool += ["1126","1127",]
+	ItemDic.rare_posi_pool += ["2124","1127",]
 	ItemDic.legend_posi_pool += ["2127"]
 	
 	ItemDic.norm_nega_pool += ["2122", "2123"]
-	ItemDic.rare_nega_pool += ["2124","2125"]
+	ItemDic.rare_nega_pool += ["1126","2125"]
 	ItemDic.legend_nega_pool += ["2126",]
 	
 #
@@ -16362,7 +16643,7 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 
 func loc_numbers(target: String) -> String:
 	
-	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de":
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de" or TranslationServer.get_locale() == "ru":
 		target = target.replace(",", " ")
 		target = target.replace(".", ",")
 	
@@ -16378,7 +16659,7 @@ func loc_numbers(target: String) -> String:
 	
 func loc_currency(target: String) -> String:
 	
-	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de" or TranslationServer.get_locale() == "it":
+	if TranslationServer.get_locale() == "pl" or TranslationServer.get_locale() == "fr" or TranslationServer.get_locale() == "de" or TranslationServer.get_locale() == "it" or TranslationServer.get_locale() == "ru":
 		target = target.replace("$", "")
 		target += " $"
 	
@@ -16506,7 +16787,9 @@ func meta_backup():
 				"update_036_booted": true,
 				"update_040_booted": true,
 				
-				
+				"last_difficulty": -1,
+				"last_char": 1,
+			
 				"seen_cards": global_save_data.seen_cards.duplicate(),
 				"seen_perks": global_save_data.seen_perks.duplicate(),
 				"seen_pills": global_save_data.seen_pills.duplicate(),
@@ -16527,50 +16810,8 @@ func meta_backup():
 #@onready var buy_queued_progress_button = $TradeScreen/MySkills/ButtonControls/BuyQueuedButton/BuyQueuedProgressButton
 @onready var highlight_trade_button = $TradeScreen/MySkills/ButtonControls/HighlightTradeButton
 @onready var buy_queued_progress_button = $TradeScreen/MySkills/ButtonControls/BuyQueuedProgressButton
-#
-#var hold_tween : Tween
-#
-#var hold_to_press = true
-#
-#func set_highlight_trade_visible():
-#	highlight_trade_button.visible = true
-#
-#func _on_buy_queued_button_button_down():
-#	if tokens + trade_reward >= 0 and queued_tick == 0:
-#		if shop_loaded == false and queued_skills.get_child_count() > 0:
-#			if deck_display_holder.get_child_count() > 0:
-#				print("LOG: DECK DISPLAY CLOSED THROUGH BUY")
-#				deck_display_holder.get_child(0).queue_free()
-#				temp_chart.visible = false
-#
-#
-#			if queued_skills.get_child_count() <= max_card_count:
-#
-#				# 1. Stop any draining animation that might currently be happening
-#				if hold_tween and hold_tween.is_valid():
-#					hold_tween.kill()
-#
-#				hold_tween = create_tween()
-#
-#				var percent_left: float = 1.0 - (buy_queued_progress_button.value / 100.0)
-#				var required_time = 1
-#				var time_to_fill: float = required_time * percent_left
-#
-#				hold_tween.tween_property(buy_queued_progress_button, "value", 100.0, time_to_fill)
-#
-#				hold_tween.tween_callback(set_highlight_trade_visible)
-#
-#
-#func _on_buy_queued_button_button_up():
-#	if hold_to_press == true:
-#		if buy_queued_progress_button.value >= buy_queued_progress_button.max_value:
-#			_on_buy_queued_button_pressed()
-#		else:
-#			if hold_tween and hold_tween.is_valid():
-#				hold_tween.kill()
-#
-#		buy_queued_progress_button.value = 0
-#		highlight_trade_button.visible = false
-#
-#	else:
-#		_on_buy_queued_button_pressed()
+@onready var highlight_short_button = $TradeScreen/MySkills/ButtonControls/HighlightShortButton
+@onready var highlight_skip_button = $TradeScreen/MySkills/ButtonControls/HighlightSkipButton
+@onready var skip_button_tooltip_holder = $TradeScreen/MySkills/ButtonControls/SkipRoundButton/SkipButtonTooltipHolder
+
+

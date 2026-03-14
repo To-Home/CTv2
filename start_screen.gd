@@ -61,19 +61,21 @@ func _ready():
 		crash_error.visible = true
 		error_message.text = "YOU HAVE LAUNCHED THE OUTDATED VERSION.\n\nPLEASE FOLLOW THE GUIDE PROVIDED IN THE DISCORD CHANNEL TO ACCESS THE NEW PLAYTEST.\n\nYOU CAN NAVIGATE TO THE LATEST PLAYTEST BY RIGHT CLICKING THE PLAYTEST ON STEAM, THEN GOING THROUGH PROPERTIES > BETAS, AND ENTERING THE ACCESS CODE PROVIDED IN YOUR EMAIL."
 	
-	if OS.has_feature("PLAYTEST") == true:
+	elif OS.has_feature("PLAYTEST") == true:
 		title_info.text = "[right]PLAYTEST 2.4
 
  GAME BY NAIIVE
 INSIDER TRADING
 "
 
-	if OS.has_feature("DEMO") == true:
+	elif OS.has_feature("DEMO") == true:
 		title_info.text = "[right]DEMO 0.5
 
  GAME BY NAIIVE
 INSIDER TRADING
 "
+	else:
+		title_info.text = title_info.text.replace("1.0","1.1")
 	print("??? START SCREEN READY")
 	f_xap.play("RESET")
 	#title_info.add_theme_font_override("normal_font", load("res://fonts/Kubasta.ttf"))
@@ -139,6 +141,10 @@ INSIDER TRADING
 			
 			"update_036_booted": true,
 			"update_040_booted": true,
+			
+			"last_difficulty": -1,
+			"last_char": 1,
+
 			
 			
 			"seen_cards": global_save_data.seen_cards.duplicate(),
@@ -259,6 +265,12 @@ INSIDER TRADING
 			if parsed_save.has("update_040_booted") == false:
 				parsed_save["update_040_booted"] = global_save_data.update_040_booted
 			
+			if parsed_save.has("last_difficulty") == false:
+				parsed_save["last_difficulty"] = global_save_data.last_difficulty
+			if parsed_save.has("last_char") == false:
+				parsed_save["last_char"] = global_save_data.last_char
+			
+			
 			
 			if parsed_save.has("seen_cards") == false:
 				parsed_save["seen_cards"] = global_save_data.seen_cards
@@ -272,7 +284,11 @@ INSIDER TRADING
 			new_save_file.store_string(jsonstring)  # Writes your clean JSON
 			new_save_file.close()
 			
-	
+		SaveNum.difficulty = parsed_save["last_difficulty"]
+		SaveNum.current_char = parsed_save["last_char"]
+		
+		
+		
 	#FOR BACKUP SAVE/LOAD
 	if 1 == 1:#FileAccess.file_exists("user://savegame0_backup.save") == false:
 		var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
@@ -327,6 +343,9 @@ INSIDER TRADING
 				"update_036_booted": true,
 				"update_040_booted": true,
 				
+				"last_difficulty": -1,
+				"last_char": 1,
+			
 				
 				"seen_cards": global_save_data.seen_cards.duplicate(),
 				"seen_perks": global_save_data.seen_perks.duplicate(),
@@ -396,6 +415,9 @@ INSIDER TRADING
 					"update_036_booted": true,
 					"update_040_booted": true,
 					
+					"last_difficulty": -1,
+					"last_char": 1,
+			
 					
 					"seen_cards": global_save_data.seen_cards.duplicate(),
 					"seen_perks": global_save_data.seen_perks.duplicate(),
@@ -413,6 +435,16 @@ INSIDER TRADING
 					fix_main_file.store_string(jsonstring)
 					fix_main_file.close()
 					
+	
+	
+	
+	if SaveNum.difficulty == -1:
+		prev_difficulty.disabled = true
+		next_difficulty.disabled = false
+	elif SaveNum.difficulty == 5:
+		prev_difficulty.disabled = false
+		next_difficulty.disabled = true
+	
 	
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		var data = global_settings.new()
@@ -439,6 +471,7 @@ INSIDER TRADING
 			"queued_time_mult" : data.queued_time_mult,
 			"card_popup" : data.card_popup,
 			"modify_reset": data.modify_reset,
+			"confirm_action": data.confirm_action,
 			"positive_candle_color_new" : data.positive_candle_color_new,
 			"negative_candle_color_new" : data.negative_candle_color_new,
 			
@@ -520,6 +553,8 @@ INSIDER TRADING
 		if global_settings_data.has("modify_reset") == false:
 			global_settings_data["modify_reset"] = preset_data.modify_reset
 		
+		if global_settings_data.has("confirm_action") == false:
+			global_settings_data["confirm_action"] = preset_data.confirm_action
 		
 		
 		if global_settings_data.has("desaturate") == false:
@@ -638,6 +673,10 @@ INSIDER TRADING
 		
 	if OS.has_feature("DEMO") == true:
 		select_difficulty_text.text = "[center]DEMO"
+	
+	
+	portrait_id = SaveNum.current_char
+	
 	
 	#QUEUE UP ALL ACH ALERTS
 	var n = 0
@@ -1065,6 +1104,7 @@ func display_save_info():
 		SaveNum.current_char = int(parsed_save["portrait_id"])
 		portrait_id = int(parsed_save["portrait_id"])
 		
+		SaveNum.difficulty = int(parsed_save["difficulty"])
 		
 		for x in char_container.get_children():
 			
@@ -1137,6 +1177,8 @@ func display_save_info():
 			
 			var parsed_save = JSON.parse_string(savefile.get_as_text())
 			
+			savefile.close()
+			
 			if parsed_save["tutorial_complete"] == false:
 				tutorial_toggle_button.button_pressed = true
 			else:
@@ -1145,10 +1187,18 @@ func display_save_info():
 		for x in char_container.get_children():
 			x.disabled = false
 			
-		SaveNum.current_char = 1
-		portrait_id = 1
+#		SaveNum.current_char = 1
+#		portrait_id = 1
 		
-		
+		if SaveNum.difficulty == -1:
+			prev_difficulty.disabled = true
+			next_difficulty.disabled = false
+		elif SaveNum.difficulty == 5:
+			prev_difficulty.disabled = false
+			next_difficulty.disabled = true
+		else:
+			prev_difficulty.disabled = false
+			next_difficulty.disabled = false
 
 		confirm_text_data.text = "[right]0\n0\n0\n"
 		confirm_data.visible = false
@@ -1192,15 +1242,22 @@ var portrait_id : int = 1:
 	set(value):
 		portrait_id = value
 		
+#		for x in char_container.get_children():
+#
+#			var targetchild = portrait_id - 1
+#
+#			if x.get_index() != targetchild:
+#				x.button_pressed = false
+#			else:
+#				x.button_pressed = true
+		
 		for x in char_container.get_children():
-		
-			var targetchild = portrait_id - 1
 			
-			if x.get_index() != targetchild:
-				x.button_pressed = false
-			else:
+			if x.name == "Char" + str(portrait_id):
 				x.button_pressed = true
-		
+			else:
+				x.button_pressed = false
+				
 		
 		
 			
@@ -1547,6 +1604,50 @@ func update_colors():
 		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
 	
+	if char_lock_status[1] == false:
+		char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char1_norm.tres"))
+		char_1.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char1_hover.tres"))
+		char_1.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char1_pressed.tres"))
+		char_1.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char1_disable.tres"))
+	
+	if char_lock_status[2] == false:
+		char_2.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char2_norm.tres"))
+		char_2.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char2_hover.tres"))
+		char_2.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char2_pressed.tres"))
+		char_2.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char2_disable.tres"))
+		
+	if char_lock_status[3] == false:
+		char_3.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char3_norm.tres"))
+		char_3.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char3_hover.tres"))
+		char_3.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char3_pressed.tres"))
+		char_3.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char3_disable.tres"))
+		
+	if char_lock_status[4] == false:
+		char_4.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char4_norm.tres"))
+		char_4.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char4_hover.tres"))
+		char_4.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char4_pressed.tres"))
+		char_4.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char4_disable.tres"))
+	
+	if char_lock_status[5] == false:
+		char_5.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char5_norm.tres"))
+		char_5.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char5_hover.tres"))
+		char_5.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char5_pressed.tres"))
+		char_5.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char5_disable.tres"))
+	
+	if char_lock_status[6] == false:
+		char_6.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char6_norm.tres"))
+		char_6.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char6_hover.tres"))
+		char_6.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char6_pressed.tres"))
+		char_6.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char6_disable.tres"))	
+		
+	if char_lock_status[7] == false:
+		char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char7_norm.tres"))
+		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
+		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
+		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+		
+		
+			
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
 
@@ -2374,6 +2475,9 @@ func setup_settings():
 	if global_settings_data["card_popup"] == true:
 		pass
 		
+	if global_settings_data["confirm_action"] == true:
+		pass
+		
 		
 		
 	if global_settings_data["modify_reset"] == true:
@@ -2489,6 +2593,27 @@ func save_settings():
 func _on_tree_exiting():
 	f_xap.stop()
 	f_xap.play("RESET")
+	
+#	var global_save_data = global_save.new()
+#
+#	var save_file = FileAccess.open("user://savegame0.save", FileAccess.READ)	
+#
+#	var parsed_save = JSON.parse_string(save_file.get_as_text())
+#
+#	save_file.close()
+#
+#	if parsed_save != null:
+#
+#		parsed_save["last_difficulty"] = SaveNum.difficulty
+#
+#		parsed_save["last_char"] = SaveNum.current_char
+#
+#		var jsonstring = JSON.stringify(parsed_save)
+#
+#		var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+#		new_save_file.store_string(jsonstring)  # Writes your clean JSON
+#		new_save_file.close()
+#
 	save_settings()
 	
 	meta_backup()

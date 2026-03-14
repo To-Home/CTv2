@@ -249,6 +249,8 @@ func trigger_next_tutorial():
 		mainscreen.tuto_desc_text.text += tr("\nWELCOME TO THE TEAM.")
 		mainscreen.tuto_desc_text.text += tr("\nI'M YOUR SUPERVISOR, AND I'LL GUIDE YOU THROUGH YOUR JOB.")
 		
+		if mainscreen.difficulty == -1:
+			mainscreen.tuto_desc_text.text = mainscreen.tuto_desc_text.text.replace(tr("INTERN"), tr("TRAINEE"))
 		resize_tuto_text()
 		
 		mainscreen.tuto_desc_text.visible_ratio = 0
@@ -389,6 +391,9 @@ func trigger_next_tutorial():
 		else:
 			mainscreen.tuto_desc_text.text = tr("AS AN [color=gold]INTERN[/color], YOU MUST SURVIVE 6 WEEKS, OR 30 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
 		
+			if mainscreen.difficulty == -1:
+				mainscreen.tuto_desc_text.text = tr("AS A [color=gold]TRAINEE[/color], YOU MUST SURVIVE 6 WEEKS, OR 30 DAYS, TO WIN YOUR [color=green]PROMOTION[/color].")
+			
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		
@@ -961,6 +966,94 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_next.visible = true
 		
+	elif mainscreen.tuto_current_step == 18.1:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		arrow.visible = false
+		
+#		tween_position(Vector2(876,64))
+#		await tween_position_finished
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("GREEN CARDS WILL HELP YOU RAISE THE PRICE; RED CARDS WILL HELP YOU CRASH IT.")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		
+		
+		unhighlight_nodes()
+		
+		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
+		
+		#highlight_node(mainscreen.all_skills_box)
+		
+		
+		#set_arrow_pos(Vector2(674,598))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		highlight_node(mainscreen.day_end_holder)
+		
+		
+		mainscreen.tuto_next.visible = true
+		
+	elif mainscreen.tuto_current_step == 18.2:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		arrow.visible = false
+		
+#		tween_position(Vector2(876,64))
+#		await tween_position_finished
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("WE'LL GET TO IT LATER, BUT THE ABILITY TO CRASH THE MARKET IS JUST AS IMPORTANT TO BECOMING A SUCCESSFUL INSIDER.")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		
+		
+		unhighlight_nodes()
+		
+		mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
+		
+		#highlight_node(mainscreen.all_skills_box)
+		
+		
+		#set_arrow_pos(Vector2(674,598))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		highlight_node(mainscreen.day_end_holder)
+		
+		
+		mainscreen.tuto_next.visible = true
+		
+	
+	
 	
 	elif mainscreen.tuto_current_step == 19:
 		#SETUP TEXT + HIGHLIGHTS
@@ -1126,7 +1219,7 @@ func trigger_next_tutorial():
 
 		mainscreen.tuto_desc_text.text = ""
 		mainscreen.tuto_desc_text.text = tr("AND PERKS HERE, LAST FOREVER.")
-		
+		mainscreen.tuto_desc_text.text += tr("\nTHERE'S NO LIMIT TO HOW MANY PERKS YOU CAN OWN.")
 	
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
@@ -1622,6 +1715,7 @@ func trigger_next_tutorial():
 		mainscreen.hand_mode_norm = true
 		unhighlight_nodes()
 		highlight_node(mainscreen.buy_queued_button)
+		#highlight_node(mainscreen.buy_queued_button)
 		#highlight_node(mainscreen.all_skills_box)
 		#highlight_node(mainscreen.button_controls)
 		#highlight_node(mainscreen.next_button)
@@ -1639,7 +1733,7 @@ func trigger_next_tutorial():
 		
 		#highlight_node(mainscreen.all_skills_box)
 		
-		set_arrow_pos(Vector2(1048,476))
+		#set_arrow_pos(Vector2(1048,476))
 		
 		resize_tuto_text()
 		
@@ -1655,6 +1749,56 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_next.visible = true		
 		
+	elif mainscreen.tuto_current_step == 32.1:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		#arrow_texture.rotation_degrees = 90
+		arrow.visible = false
+		
+		tween_position()
+		await tween_position_finished
+		
+		mainscreen.tuto_desc_text.text = ""
+		mainscreen.tuto_desc_text.text = tr("JUST REMEMBER NOT TO OVERSPEND YOUR TOKENS LATER IN THE SHOP.\nYOU’LL ALWAYS WANT TO SAVE A FEW FOR NEXT DAY'S '[color=gold]MOVES[/color]' AND 'DISCARDS'.\n\nPLAN AHEAD!")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		mainscreen.hand_mode_norm = true
+		unhighlight_nodes()
+		highlight_node(mainscreen.buy_queued_button)
+		#highlight_node(mainscreen.all_skills_box)
+		#highlight_node(mainscreen.button_controls)
+		#highlight_node(mainscreen.next_button)
+		mainscreen.enable_all_skill()
+		mainscreen.remove_mode_button.disabled = false
+		
+		for x in mainscreen.queued_skills.get_children():
+			x.modulate = Color(1,1,1,1)
+
+		
+		mainscreen.buy_queued_button.disabled = true
+		mainscreen.skip_round_button.disabled = true
+		
+		#mainscreen.next_button_shine.visible = true
+		
+		#highlight_node(mainscreen.all_skills_box)
+		
+		#set_arrow_pos(Vector2(1048,476))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true		
+		
+	
 	
 	
 	
@@ -1743,11 +1887,13 @@ func trigger_next_tutorial():
 
 		mainscreen.tuto_desc_text.text = ""
 		
-		if mainscreen.balance < mainscreen.week_due_debt:
-			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
-		else:
-			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!")
-			
+#		if mainscreen.balance < mainscreen.week_due_debt:
+#			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND THE TARGET SEEMS WITHIN REACH.")
+#		else:
+#			mainscreen.tuto_desc_text.text = tr("WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!")
+#
+		mainscreen.tuto_desc_text.text = tr("WELL, HOW CONVENIENT!\nTHIS GIVES US A PERFECT OPPORTUNITY TO LET THE RED CARDS SHINE WHILE WE COLLECT EXTRA TOKENS AND SKIP THE DAY!")
+		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
@@ -1758,6 +1904,7 @@ func trigger_next_tutorial():
 		
 	
 		#arrow.visible = false
+		set_arrow_pos(Vector2(1159,492))
 		#set_arrow_pos(Vector2(318,490))
 		
 		resize_tuto_text()
@@ -1783,20 +1930,23 @@ func trigger_next_tutorial():
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING.")
+#		mainscreen.tuto_desc_text.text = tr("THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING.")
+		mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS EVERY WEEK TO $1,000, BUT WE DON'T GET ANYTHING FOR EXCEEDING THE TARGET.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
 		highlight_node(mainscreen.all_skills_box)
-		highlight_node(mainscreen.button_controls)
+		highlight_node(mainscreen.trade_asset)
+		#highlight_node(mainscreen.all_skills_box)
+		#highlight_node(mainscreen.button_controls)
 		
 		
 		mainscreen.buy_queued_button.disabled = true
 		mainscreen.skip_round_button.disabled = true
 	
-		#arrow.visible = false
-		set_arrow_pos(Vector2(1159,492))
+		arrow.visible = false
+		#set_arrow_pos(Vector2(1159,492))
 		
 		resize_tuto_text()
 		
@@ -1820,8 +1970,9 @@ func trigger_next_tutorial():
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T NEED TO TRADE EVERY DAY.")
+		#mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T NEED TO TRADE EVERY DAY.")
 		
+		mainscreen.tuto_desc_text.text = tr("SO, IDEALLY, YOU WANT TO DO THE BARE MINIMUM TO HIT THE TARGET AND SPEND THE OTHER DAYS SKIPPING AND CRASHING THE MARKET.")
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
@@ -1851,6 +2002,82 @@ func trigger_next_tutorial():
 		
 		mainscreen.tuto_next.visible = true
 
+	
+	elif mainscreen.tuto_current_step == 37.1:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+
+		mainscreen.tuto_desc_text.text = ""
+		#mainscreen.tuto_desc_text.text = tr("YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T NEED TO TRADE EVERY DAY.")
+		
+		mainscreen.tuto_desc_text.text = tr("WHEN YOU ARE READY, PRESS SKIP AND WITNESS THE PRICE DROP.")
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		unhighlight_nodes()
+		highlight_node(mainscreen.skip_round_button)
+		#highlight_node(mainscreen.trade_asset)
+		
+		
+		#mainscreen.next_button.disabled = false
+		#mainscreen.next_button_shine.visible = true
+		
+	
+		arrow.visible = false
+		#set_arrow_pos(Vector2(318,490))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
+
+	elif mainscreen.tuto_current_step == 37.2:
+		#SETUP TEXT + HIGHLIGHTS
+		#mainscreen.tuto_desc_text.visible_ratio = 0
+		
+		
+		
+		
+		mainscreen.tuto_desc_text.text = ""
+		#mainscreen.tuto_desc_text.text = tr("MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS.")
+		mainscreen.tuto_desc_text.text = tr("THAT WAS A CLEAN PRICE CORRECTION!\n\nNOW, YOU MAY STILL BE WONDERING THOUGH... WHY SHOULD ONE CRASH THE MARKET WHEN YOU SKIP?")
+		
+		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
+		
+		unhighlight_nodes()
+		#highlight_node(mainscreen.all_skills_box)
+		#highlight_node(mainscreen.token_text)
+		highlight_node(mainscreen.price_var)
+		highlight_node(mainscreen.cash_title)
+		
+	
+		arrow.visible = false
+		#set_arrow_pos(Vector2(318,490))
+		
+		resize_tuto_text()
+		
+		mainscreen.tuto_desc_text.visible_ratio = 0
+		
+
+		#DISPLAY TEXT
+		mainscreen.new_message.play()
+		var desc_tween = mainscreen.tuto_desc_text.create_tween()
+		desc_tween.tween_property(mainscreen.tuto_desc_text, "visible_ratio", 1, 0.4).from(0.0)
+		
+		await get_tree().create_timer(0.4).timeout
+		mainscreen.new_message.stop()
+		
+		mainscreen.tuto_next.visible = true
 
 	
 	elif mainscreen.tuto_current_step == 38:
@@ -1861,14 +2088,16 @@ func trigger_next_tutorial():
 		
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS.")
+		#mainscreen.tuto_desc_text.text = tr("MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA TOKENS.")
+		mainscreen.tuto_desc_text.text = tr("AND I'LL TELL YOU - IT'S BECAUSE IF THE PRICE GOES HIGHER THAN YOUR BALANCE, YOU WON'T BE ABLE TO BUY ANY STOCKS!")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
-		highlight_node(mainscreen.all_skills_box)
-		highlight_node(mainscreen.token_text)
-		
+		#highlight_node(mainscreen.all_skills_box)
+		#highlight_node(mainscreen.token_text)
+		highlight_node(mainscreen.price_var)
+		highlight_node(mainscreen.cash_title)
 		
 	
 		arrow.visible = false
@@ -1899,14 +2128,16 @@ func trigger_next_tutorial():
 		await tween_position_finished
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING.")
+		#mainscreen.tuto_desc_text.text = tr("AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING.")
+		mainscreen.tuto_desc_text.text = tr("SINCE OUR BALANCE RESETS TO $1,000 EVERY WEEK, YOU’D GENERALLY WANT TO KEEP THE PRICE BELOW $1,000.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
 		#highlight_node(mainscreen.all_skills_box)
 
-		
+		highlight_node(mainscreen.price_var)
+		highlight_node(mainscreen.cash_title)
 		
 	
 		arrow.visible = false
@@ -1938,13 +2169,16 @@ func trigger_next_tutorial():
 		
 
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT TO BE IN THAT POSITION, DO YOU?")
+		#mainscreen.tuto_desc_text.text = tr("THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE THAN THEY COULD AFFORD!\nYOU DON'T WANT TO BE IN THAT POSITION, DO YOU?")
+		mainscreen.tuto_desc_text.text = tr("IF THIS SOUNDS CONFUSING RIGHT NOW, JUST REMEMBER THIS:\nCRASH THE PRICE AS HARD AS YOU CAN WHEN YOU SKIP, AND RAISE THE PRICE AS MUCH AS YOU CAN WHEN YOU TRADE.")
 		
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
-		highlight_node(mainscreen.asset_vars)
-		highlight_node(mainscreen.cash_title)
+		highlight_node(mainscreen.price_var)
+		#highlight_node(mainscreen.cash_title)
+		#highlight_node(mainscreen.asset_vars)
+		#highlight_node(mainscreen.cash_title)
 
 		
 		
@@ -1974,13 +2208,14 @@ func trigger_next_tutorial():
 		#tween_position(Vector2(466,220))
 		
 		mainscreen.tuto_desc_text.text = ""
-		mainscreen.tuto_desc_text.text = tr("REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T.")
-
+		#mainscreen.tuto_desc_text.text = tr("REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T.")
+		mainscreen.tuto_desc_text.text = tr("VOLATILITY IS OUR BEST FRIEND.\nJUICY RED CARDS CAN BE AS USEFUL AS JUICY GREEN CARDS.")
 		mainscreen.tuto_desc_text.text = mainscreen.format_text(mainscreen.tuto_desc_text.text)
 		
 		unhighlight_nodes()
-		highlight_node(mainscreen.price_var)
-		highlight_node(mainscreen.cash_title)
+		highlight_node(mainscreen.stock_list)
+		#highlight_node(mainscreen.price_var)
+		#highlight_node(mainscreen.cash_title)
 
 	
 		arrow.visible = false
@@ -2155,6 +2390,9 @@ func trigger_next_tutorial():
 		else:
 			mainscreen.set_achievement("ACH_TUTO")
 		self.visible = false
+		
+		await get_tree().create_timer(0.5).timeout
+		mainscreen._on_reroll_hand()
 		
 		
 		#TUTORIAL COMPLETE

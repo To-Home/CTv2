@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-19 19:02-0500\n"
+"PO-Revision-Date: 2026-03-02 15:47-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it\n"
@@ -61,6 +61,16 @@ msgid ""
 msgstr ""
 "\n"
 "IN QUALITÀ DI RESPONSABILE, TI GUIDERÒ PASSO PASSO NEL TUO LAVORO."
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd Singletons/SaveNum.gd
+#: Tutorial.gd
+msgid "INTERN"
+msgstr "TIROCINANTE"
+
+#: MainScreen.tscn MainScreen.gd start_screen.gd Singletons/SaveNum.gd
+#: Tutorial.gd
+msgid "TRAINEE"
+msgstr "APPRENDISTA"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "YOUR GOAL IS TO MAKE MONEY OFF THE MARKET BY TRADING STOCKS."
@@ -106,6 +116,14 @@ msgid ""
 "WIN YOUR [color=green]PROMOTION[/color]."
 msgstr ""
 "IN QUANTO [color=gold]TIROCINANTE[/color], DOVRAI SOPRAVVIVERE 6 SETTIMANE, "
+"O 30 GIORNI, PER GUADAGNARTI LA [color=green]PROMOZIONE[/color]."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"AS A [color=gold]TRAINEE[/color], YOU MUST SURVIVE 6 WEEKS, OR 30 DAYS, TO "
+"WIN YOUR [color=green]PROMOTION[/color]."
+msgstr ""
+"IN QUANTO [color=gold]APPRENDISTA[/color], DOVRAI SOPRAVVIVERE 6 SETTIMANE, "
 "O 30 GIORNI, PER GUADAGNARTI LA [color=green]PROMOZIONE[/color]."
 
 #: MainScreen.tscn Tutorial.gd
@@ -196,6 +214,21 @@ msgstr ""
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
+"GREEN CARDS WILL HELP YOU RAISE THE PRICE; RED CARDS WILL HELP YOU CRASH IT."
+msgstr ""
+"LE CARTE VERDI TI AIUTERANNO AD ALZARE IL PREZZO; LE CARTE ROSSE TI "
+"AIUTERANNO A FARLO CROLLARE."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"WE'LL GET TO IT LATER, BUT THE ABILITY TO CRASH THE MARKET IS JUST AS "
+"IMPORTANT TO BECOMING A SUCCESSFUL INSIDER."
+msgstr ""
+"NE PARLEREMO PIÙ AVANTI, MA LA CAPACITÀ DI FAR CROLLARE IL MERCATO È "
+"ALTRETTANTO IMPORTANTE PER DIVENTARE UN INSIDER DI SUCCESSO."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
 "SELECT ONE RED CARD, AND ONE GREEN CARD.\n"
 "THEN, PRESS CONFIRM TO CONTINUE."
 msgstr ""
@@ -217,6 +250,14 @@ msgstr "LE PILLOLE SONO MONOUSO..."
 #: MainScreen.tscn Tutorial.gd
 msgid "AND PERKS HERE, LAST FOREVER."
 msgstr "MENTRE I BENEFICI SONO PERMANENTI."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"\n"
+"THERE'S NO LIMIT TO HOW MANY PERKS YOU CAN OWN."
+msgstr ""
+"\n"
+"NON C'È ALCUN LIMITE AL NUMERO DI BENEFICI CHE PUOI POSSEDERE."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -298,6 +339,20 @@ msgstr ""
 "CI RIVEDREMO DOMANI."
 
 #: MainScreen.tscn Tutorial.gd
+msgid ""
+"JUST REMEMBER NOT TO OVERSPEND YOUR TOKENS LATER IN THE SHOP.\n"
+"YOU’LL ALWAYS WANT TO SAVE A FEW FOR NEXT DAY'S '[color=gold]MOVES[/color]' "
+"AND 'DISCARDS'.\n"
+"\n"
+"PLAN AHEAD!"
+msgstr ""
+"RICORDA SOLO DI NON SPENDERE TROPPI GETTONI PIÙ TARDI NEL NEGOZIO.\n"
+"TI CONVIENE SEMPRE RISPARMIARNE QUALCUNO PER GLI '[color=gold]SPOSTAMENTI[/"
+"color]' E GLI 'SCARTI' DEL GIORNO SUCCESSIVO.\n"
+"\n"
+"PIANIFICA IN ANTICIPO!"
+
+#: MainScreen.tscn Tutorial.gd
 msgid "YOU SEEM TO BEING DOING WELL SO FAR."
 msgstr "TE LA SEI CAVATA BENE, FINORA."
 
@@ -310,57 +365,80 @@ msgstr ""
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
-"THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
+"WELL, HOW CONVENIENT!\n"
+"THIS GIVES US A PERFECT OPPORTUNITY TO LET THE RED CARDS SHINE WHILE WE "
+"COLLECT EXTRA TOKENS AND SKIP THE DAY!"
 msgstr ""
-"BEH, NON C'È DA PREOCCUPARSI! QUESTA SETTIMANA NON È ANCORA FINITA E "
-"L'OBIETTIVO NON È LONTANO."
+"BENE, CHE COMODITÀ!\n"
+"QUESTA È L'OCCASIONE PERFETTA PER FAR BRILLARE LE CARTE ROSSE, MENTRE "
+"RACCOGLIAMO GETTONI EXTRA E SALTIAMO LA GIORNATA!"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
-"THIS WEEK, AND YOU'VE ALREADY REACHED THE TARGET!"
+"YOUR BALANCE RESETS EVERY WEEK TO $1,000, BUT WE DON'T GET ANYTHING FOR "
+"EXCEEDING THE TARGET."
 msgstr ""
-"BEH, NON C'È DA PREOCCUPARSI! QUESTA SETTIMANA NON È ANCORA FINITA E HAI GIÀ "
-"RAGGIUNTO L'OBIETTIVO!"
-
-#: MainScreen.tscn Tutorial.gd
-msgid "THIS IS THE PERFECT OPPORTUNITY TO LAY BACK, AND `SKIP' TRADING."
-msgstr "È L'OCCASIONE PERFETTA PER RILASSARTI E PREMERE IL PULSANTE \"SALTA\"."
+"IL TUO SALDO SI AZZERA OGNI SETTIMANA A 1.000 $, MA NON OTTENIAMO NULLA SE "
+"SUPERIAMO L'OBIETTIVO."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"YOUR BALANCE RESETS TO $1000 AT THE END OF EVERY WEEK, MEANING YOU DON'T "
-"NEED TO TRADE EVERY DAY."
+"SO, IDEALLY, YOU WANT TO DO THE BARE MINIMUM TO HIT THE TARGET AND SPEND THE "
+"OTHER DAYS SKIPPING AND CRASHING THE MARKET."
 msgstr ""
-"IL TUO SALDO SI RIPRISTINA A 1.000 $ ALLA FINE DI OGNI SETTIMANA, IL CHE "
-"VUOL DIRE CHE NON DOVRAI OPERARE OGNI GIORNO."
+"QUINDI, L'IDEALE SAREBBE FARE IL MINIMO INDISPENSABILE PER RAGGIUNGERE "
+"L'OBIETTIVO E TRASCORRERE GLI ALTRI GIORNI SALTANDO E FACENDO CROLLARE IL "
+"MERCATO."
+
+#: MainScreen.tscn Tutorial.gd
+msgid "WHEN YOU ARE READY, PRESS SKIP AND WITNESS THE PRICE DROP."
+msgstr "QUANDO È TUTTO PRONTO, PREMI \"SALTA\" E ASSISTI AL CALO DEL PREZZO."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"MY ADVICE IS TO SKIP WHENEVER YOU CAN. DOING SO WILL EVEN GIVE YOU 10 EXTRA "
-"TOKENS."
+"THAT WAS A CLEAN PRICE CORRECTION!\n"
+"\n"
+"NOW, YOU MAY STILL BE WONDERING THOUGH... WHY SHOULD ONE CRASH THE MARKET "
+"WHEN YOU SKIP?"
 msgstr ""
-"TI CONSIGLIO DI SALTARE OGNI VOLTA CHE PUOI. FACENDOLO, OTTERRAI ANCHE 10 "
-"GETTONI EXTRA."
-
-#: MainScreen.tscn Tutorial.gd
-msgid "AS A TIP... IT'S BETTER TO LOWER THE PRICE WHEN YOU'RE SKIPPING."
-msgstr "SOLO UNA COSA... È CONSIGLIABILE ABBASSARE IL PREZZO QUANDO SALTI."
+"È STATA UNA CORREZIONE DI PREZZO NETTA!\n"
+"\n"
+"ORA, PERÒ, POTRESTI ANCORA CHIEDERTI... PERCHÉ SI DOVREBBE FAR CROLLARE IL "
+"MERCATO QUANDO SI SALTA?"
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
-"THERE ONCE WAS AN INTERN THAT WENT NUTS AND MADE THE STOCK MORE EXPENSIVE "
-"THAN THEY COULD AFFORD!\n"
-"YOU DON'T WANT TO BE IN THAT POSITION, DO YOU?"
+"AND I'LL TELL YOU - IT'S BECAUSE IF THE PRICE GOES HIGHER THAN YOUR BALANCE, "
+"YOU WON'T BE ABLE TO BUY ANY STOCKS!"
 msgstr ""
-"UNA VOLTA UN TIROCINANTE HA ESAGERATO E HA ALZATO IL PREZZO DELLE AZIONI A "
-"BEN OLTRE QUANTO POTESSE PERMETTERSI!\n"
-"NON VORRAI FARE COME LUI, VERO?"
+"TE LO SPIEGO SUBITO: È PERCHÉ SE IL PREZZO SUPERA IL TUO SALDO, NON POTRAI "
+"COMPRARE ALCUNA AZIONE!"
 
 #: MainScreen.tscn Tutorial.gd
-msgid "REMEMBER, YOUR BALANCE RESETS EVERY WEEK, BUT THE PRICE DOESN'T."
-msgstr "RICORDA, IL SALDO SI RIPRISTINA OGNI SETTIMANA, MA IL PREZZO NO."
+msgid ""
+"SINCE OUR BALANCE RESETS TO $1,000 EVERY WEEK, YOU’D GENERALLY WANT TO KEEP "
+"THE PRICE BELOW $1,000."
+msgstr ""
+"DATO CHE IL NOSTRO SALDO SI AZZERA A 1.000 $ OGNI SETTIMANA, IN GENERE "
+"CONVIENE MANTENERE IL PREZZO SOTTO I 1.000 $."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"IF THIS SOUNDS CONFUSING RIGHT NOW, JUST REMEMBER THIS:\n"
+"CRASH THE PRICE AS HARD AS YOU CAN WHEN YOU SKIP, AND RAISE THE PRICE AS "
+"MUCH AS YOU CAN WHEN YOU TRADE."
+msgstr ""
+"SE ORA TI SEMBRA CONFUSO, RICORDA SOLO QUESTO:\n"
+"FAI CROLLARE IL PREZZO IL PIÙ POSSIBILE QUANDO SALTI E ALZALO IL PIÙ "
+"POSSIBILE QUANDO OPERI."
+
+#: MainScreen.tscn Tutorial.gd
+msgid ""
+"VOLATILITY IS OUR BEST FRIEND.\n"
+"JUICY RED CARDS CAN BE AS USEFUL AS JUICY GREEN CARDS."
+msgstr ""
+"LA VOLATILITÀ È LA NOSTRA MIGLIORE AMICA.\n"
+"LE SUCCOSE CARTE ROSSE POSSONO ESSERE UTILI QUANTO LE SUCCOSE CARTE VERDI."
 
 #: MainScreen.tscn Tutorial.gd
 msgid ""
@@ -389,6 +467,18 @@ msgid ""
 msgstr ""
 "CERCA DI NON FARTI LICENZIARE.\n"
 "TI AUGURO BUONA FORTUNA!"
+
+#: MainScreen.tscn
+msgid "100"
+msgstr "100"
+
+#: MainScreen.tscn
+msgid "[center]AVG."
+msgstr "[center]MEDIA"
+
+#: MainScreen.tscn
+msgid "[center]$99,9.99"
+msgstr "[center]99,9.99 $"
 
 #: MainScreen.tscn EndReports/daily_report.tscn
 msgid "START"
@@ -431,6 +521,10 @@ msgid "TARGET"
 msgstr "OBIETTIVO"
 
 #: MainScreen.tscn
+msgid "[right]+$29 (8.2%)"
+msgstr "[right]+29 $ (8,2%)"
+
+#: MainScreen.tscn
 msgid "[left]AVAILABLE"
 msgstr "[left]DISPONIBILITÀ"
 
@@ -443,8 +537,16 @@ msgid "ASSETS"
 msgstr "RISORSE"
 
 #: MainScreen.tscn
+msgid "?"
+msgstr "?"
+
+#: MainScreen.tscn
 msgid "[center]PRICE"
 msgstr "[center]PREZZO"
+
+#: MainScreen.tscn
+msgid "!"
+msgstr "!"
 
 #: MainScreen.tscn
 msgid ""
@@ -453,22 +555,6 @@ msgid ""
 msgstr ""
 "IL PREZZO È OLTRE I 1.000 $!\n"
 "RISCHI DI NON POTER COMPRARE AZIONI AGGIUNTIVE"
-
-#: MainScreen.tscn
-msgid ""
-"PRICE IS HIGHER THAN $500!\n"
-"YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE"
-msgstr ""
-"IL PREZZO È OLTRE I 500 $!\n"
-"NON POTRAI COMPRARE AZIONI SE IL PREZZO È MAGGIORE DEL TUO SALDO"
-
-#: MainScreen.tscn
-msgid ""
-"PRICE IS TOO LOW!\n"
-"YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS."
-msgstr ""
-"IL PREZZO È TROPPO BASSO!\n"
-"NON PUOI ABBASSARE ULTERIORMENTE IL PREZZO"
 
 #: MainScreen.tscn
 msgid "[center]SHARES"
@@ -508,6 +594,14 @@ msgstr "RIMANENTI"
 msgid "DISCARDED"
 msgstr "SCARTATE"
 
+#: MainScreen.tscn start_screen.tscn
+msgid "<"
+msgstr "<"
+
+#: MainScreen.tscn
+msgid ">"
+msgstr ">"
+
 #: MainScreen.tscn
 msgid "UPGRADE"
 msgstr "POTENZIA"
@@ -531,6 +625,10 @@ msgstr "CARTE IN CODA"
 #: MainScreen.tscn MainScreen.gd start_screen.gd
 msgid "COMBOS"
 msgstr "COMBO"
+
+#: MainScreen.tscn
+msgid "ddd"
+msgstr "ddd"
 
 #: MainScreen.tscn MainScreen.gd
 msgid "[center]TRADE"
@@ -577,8 +675,12 @@ msgid "[center]NEXT"
 msgstr "[center]AVANTI"
 
 #: MainScreen.tscn
-msgid "[center]BOOTING..."
-msgstr "[center]AVVIO..."
+msgid "[right]DEMO 0.2"
+msgstr "[right]DEMO 0.2"
+
+#: MainScreen.tscn
+msgid "BOOTING..."
+msgstr "AVVIO..."
 
 #: MainScreen.tscn MainScreen.gd
 msgid ""
@@ -626,9 +728,13 @@ msgstr "STUDIO DI SVILUPPO"
 msgid "[center][shake]PROMOTED"
 msgstr "[center][shake]PROMOZIONE"
 
+#: MainScreen.tscn MainScreen.gd
+msgid "[center]BOOTING..."
+msgstr "[center]AVVIO..."
+
 #: MainScreen.gd
-msgid "VERSION 1.0"
-msgstr "VERSIONE 1.0"
+msgid "VERSION 1.1"
+msgstr "VERSIONE 1.1"
 
 #: MainScreen.gd
 msgid "[right]TOKENS: "
@@ -769,6 +875,66 @@ msgid "FAILED DAY "
 msgstr "GIORNO NON SUPERATO "
 
 #: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n"
+"\n"
+"(YOU CAN'T AFFORD TO BUY ANY SHARES!)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO OPERARE OGGI?[/color]\n"
+"\n"
+"(NON PUOI PERMETTERTI DI COMPRARE ALCUNA QUOTA!)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n"
+"\n"
+"(YOU'VE ALREADY PASSED THE TARGET.)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO OPERARE OGGI?[/color]\n"
+"\n"
+"(HAI GIÀ SUPERATO L'OBIETTIVO.)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO TRADE TODAY?[/color]\n"
+"\n"
+"(QUEUE SEEMS BEARISH.)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO OPERARE OGGI?[/color]\n"
+"\n"
+"(LA CODA SEMBRA RIBASSISTA.)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO SHORT TODAY?[/color]\n"
+"\n"
+"(QUEUE SEEMS BULLISH.)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO ANDARE ALLO SCOPERTO OGGI?[/color]\n"
+"\n"
+"(LA CODA SEMBRA RIALZISTA.)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO SKIP TODAY?[/color]\n"
+"\n"
+"(THIS IS THE LAST DAY OF THE WEEK!)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO SALTARE OGGI?[/color]\n"
+"\n"
+"(QUESTO È L'ULTIMO GIORNO DELLA SETTIMANA!)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO SKIP TODAY?[/color]\n"
+"\n"
+"(QUEUE SEEMS BULLISH.)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO SALTARE OGGI?[/color]\n"
+"\n"
+"(LA CODA SEMBRA RIALZISTA.)"
+
+#: MainScreen.gd
 msgid "SKIPPING DAY..."
 msgstr "GIORNO SALTATO..."
 
@@ -824,6 +990,14 @@ msgstr "[right][color=green]CARTE NELLA CODA: "
 #: MainScreen.gd
 msgid "CORRECTING TO INTRINSIC VALUE..."
 msgstr "CORREZIONE AL VALORE INTRINSECO..."
+
+#: MainScreen.gd start_screen.gd
+msgid "BUFF"
+msgstr "MIGLIORIA"
+
+#: MainScreen.gd start_screen.gd
+msgid "DEBUFF"
+msgstr "PENALITÀ"
 
 #: MainScreen.gd
 msgid ""
@@ -896,6 +1070,14 @@ msgstr "COMANDO"
 #: MainScreen.gd start_screen.gd
 msgid "DISCARD PILE"
 msgstr "PILA DEGLI SCARTI"
+
+#: MainScreen.gd
+msgid "DISCARDING"
+msgstr "SCARTO"
+
+#: MainScreen.gd
+msgid "DISCARDS"
+msgstr "SCARTI"
 
 #: MainScreen.gd start_screen.gd
 msgid "DECK"
@@ -1022,10 +1204,6 @@ msgstr "PENALIZZAZIONE"
 msgid "DEBUFFS"
 msgstr "PENALITÀ"
 
-#: MainScreen.gd start_screen.gd
-msgid "DEBUFF"
-msgstr "PENALITÀ"
-
 #: MainScreen.gd start_screen.gd items/PassiveDic.gd
 msgid "BUFFED"
 msgstr "MIGLIORATE"
@@ -1037,10 +1215,6 @@ msgstr "MIGLIORAMENTO"
 #: MainScreen.gd start_screen.gd
 msgid "BUFFS"
 msgstr "MIGLIORIE"
-
-#: MainScreen.gd start_screen.gd
-msgid "BUFF"
-msgstr "MIGLIORIA"
 
 #: MainScreen.gd start_screen.gd
 msgid "BULLISH"
@@ -1055,6 +1229,10 @@ msgstr "TORI"
 msgid "BULL"
 msgstr "TORO"
 
+#: MainScreen.gd items/ItemDic.gd start_screen.gd
+msgid "BEAR"
+msgstr "ORSO"
+
 #: MainScreen.gd start_screen.gd
 msgid "BEARISH"
 msgstr "RIBASSISTA"
@@ -1062,10 +1240,6 @@ msgstr "RIBASSISTA"
 #: MainScreen.gd start_screen.gd
 msgid "BEARS"
 msgstr "ORSI"
-
-#: MainScreen.gd items/ItemDic.gd start_screen.gd
-msgid "BEAR"
-msgstr "ORSO"
 
 #: MainScreen.gd start_screen.gd
 msgid "BIRDS"
@@ -1183,10 +1357,6 @@ msgstr "PILLOLE"
 msgid "PILL"
 msgstr "PILLOLA"
 
-#: MainScreen.gd start_screen.gd Singletons/SaveNum.gd
-msgid "INTERN"
-msgstr "TIROCINANTE"
-
 #: MainScreen.gd start_screen.gd
 msgid "TARGETS"
 msgstr "OBIETTIVI"
@@ -1209,6 +1379,10 @@ msgstr ""
 msgid "[color=gold]THE FOLLOWING HAS BEEN UNLOCKED:[/color]"
 msgstr "[color=gold]HAI SBLOCCATO:[/color]"
 
+#: MainScreen.gd start_screen.tscn
+msgid "DIFFICULTY"
+msgstr "DIFFICOLTÀ"
+
 #: MainScreen.gd
 msgid ""
 "CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\n"
@@ -1229,6 +1403,22 @@ msgstr "[b]INTERESSI PREVISTI: "
 #: MainScreen.gd
 msgid "AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD."
 msgstr "ALLA FINE DI OGNI GIORNO, OTTIENI +1 GETTONE OGNI 5 GETTONI POSSEDUTI."
+
+#: MainScreen.gd
+msgid "10000"
+msgstr "10000"
+
+#: MainScreen.gd
+msgid "[right]$100"
+msgstr "[right]100 $"
+
+#: MainScreen.gd start_screen.tscn start_screen.gd EndReports/daily_report.tscn
+#: EndReports/daily_report.gd EndReports/day_end_shop.gd
+#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+#: MySkills/my_passive_0.gd MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+#: settings.tscn settings.gd etcContent/pill_0.gd
+msgid "0"
+msgstr "0"
 
 #: MainScreen.gd
 msgid "CONTINUE"
@@ -1257,6 +1447,10 @@ msgstr "[color=lightblue]PICCOLA"
 msgid "[color=lightyellow]LARGE"
 msgstr "[color=lightyellow]GRANDE"
 
+#: MainScreen.gd
+msgid "RUN DATA COPIED TO CLIPBOARD!"
+msgstr "DATI DELLA PARTITA COPIATI NEGLI APPUNTI!"
+
 #: items/ItemDic.gd
 msgid "UNKNOWN"
 msgstr "IGNOTO"
@@ -1265,11 +1459,11 @@ msgstr "IGNOTO"
 msgid "NOTHING"
 msgstr "NIENTE"
 
-#: items/ItemDic.gd items/PillsDic.gd
+#: items/ItemDic.gd items/PassiveDic.gd items/PillsDic.gd
 msgid "WHITE POWDER"
 msgstr "POLVERE BIANCA"
 
-#: items/ItemDic.gd items/PillsDic.gd
+#: items/ItemDic.gd items/PassiveDic.gd items/PillsDic.gd
 msgid ""
 "IF USED WHEN MARKET IS OPEN, PERMANENTLY DELETE FIRST FIVE CARDS IN QUEUE "
 "AND REDRAW THEM."
@@ -2165,7 +2359,7 @@ msgstr ""
 "\n"
 "L'EFFETTO AUMENTA DI +1% PER OGNI CARTA TORO NELLA CODA."
 
-#: items/ItemDic.gd items/PassiveDic.gd
+#: items/ItemDic.gd items/PassiveDic.gd items/PillsDic.gd
 msgid ""
 "[color=goldenrod][b]RARE[/b][/color]\n"
 "\n"
@@ -2513,23 +2707,23 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+7% PRICE.\n"
+"+8% PRICE.\n"
 "\n"
 "DELETED FROM DECK AFTER 3 TRIGGER(S)."
 msgstr ""
-"+7% AL PREZZO.\n"
+"+8% AL PREZZO.\n"
 "\n"
 "VIENE ELIMINATA DAL MAZZO DOPO 3 ATTIVAZIONI."
 
 #: items/ItemDic.gd
 msgid ""
-"DOES NOTHING.\n"
+"DELETED FROM DECK AFTER TRIGGERING.\n"
 "\n"
-"DELETED FROM DECK AFTER TRIGGERING."
+"1 IN 5 CHANCE TO GIVE +12 TOKENS WHEN THIS CARD IS DELETED."
 msgstr ""
-"NON FA NULLA.\n"
+"VIENE ELIMINATA DAL MAZZO DOPO L'ATTIVAZIONE.\n"
 "\n"
-"VIENE ELIMINATA DAL MAZZO DOPO L'ATTIVAZIONE."
+"1 PROBABILITÀ SU 5 DI DARE +12 GETTONI QUANDO QUESTA CARTA VIENE ELIMINATA."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2597,14 +2791,14 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+3 TOKENS.\n"
+"+4 TOKENS.\n"
 "\n"
-"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY DEBUFFED BY -0.03X"
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY DEBUFFED BY -0.04X"
 msgstr ""
-"+3 GETTONI.\n"
+"+4 GETTONI.\n"
 "\n"
-"GLI EFFETTI DI MODIFICA DEL PREZZO DI TUTTE LE CARTE SONO PERMANENTEMENTE "
-"PENALIZZATI DI -0,03X"
+"GLI EFFETTI DI MODIFICA DEL PREZZO DI TUTTE LE CARTE SONO PENALIZZATI "
+"PERMANENTEMENTE DI -0,04X"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2807,13 +3001,13 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"-7% PRICE.\n"
+"-8% PRICE.\n"
 "\n"
-"DELETED FROM DECK AFTER 3 TRIGGER(S)"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
 msgstr ""
-"-7% AL PREZZO.\n"
+"-8% AL PREZZO.\n"
 "\n"
-"VIENE ELIMINATA DAL MAZZO DOPO 3 ATTIVAZIONI"
+"VIENE ELIMINATA DAL MAZZO DOPO 3 ATTIVAZIONI."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2827,17 +3021,17 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"PRICE -4%.\n"
+"PRICE xxx%.\n"
 "\n"
 "WHEN THIS CARD GETS DELETED, RESTORE THIS CARD TO ADD IT BACK INTO THE "
 "DECK.\n"
-"THEN, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +2%"
+"THEN, PERMANENTLY MODIFY THIS CARD'S EFFECT BY +3%"
 msgstr ""
-"-4% AL PREZZO.\n"
+"xxx% AL PREZZO.\n"
 "\n"
-"QUANDO QUESTA CARTA VIENE ELIMINATA, LA RIPRISTINI PER RIMETTERLA NEL "
-"MAZZO.\n"
-"POI, MODIFICA PERMANENTEMENTE L'EFFETTO DI QUESTA CARTA DI +2%"
+"QUANDO QUESTA CARTA VIENE ELIMINATA, LA RIPRISTINA PER AGGIUNGERLA "
+"NUOVAMENTE AL MAZZO.\n"
+"POI, MODIFICA PERMANENTEMENTE L'EFFETTO DI QUESTA CARTA DI +3%"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2927,11 +3121,11 @@ msgstr "+1 GETTONE."
 
 #: items/ItemDic.gd
 msgid ""
-"MODIFY PRICE BY -$1.\n"
-"THIS CARD CANNOT SET PRICE UNDER $10."
+"MODIFY PRICE BY -$2.\n"
+"THIS CARD CANNOT SET PRICE UNDER $5."
 msgstr ""
-"MODIFICA IL PREZZO DI -1 $.\n"
-"NON PUÒ RIDURRE IL PREZZO A MENO DI 10 $."
+"MODIFICA IL PREZZO DI -2 $.\n"
+"NON PUÒ RIDURRE IL PREZZO A MENO DI 5 $."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2956,11 +3150,11 @@ msgstr ""
 msgid ""
 "+3% PRICE.\n"
 "\n"
-"IF ALL PILL SLOTS ARE FILLED, DO +7% PRICE INSTEAD."
+"IF ALL PILL SLOTS ARE FILLED, DO +10% PRICE INSTEAD."
 msgstr ""
 "+3% AL PREZZO.\n"
 "\n"
-"IN ALTERNATIVA, SE TUTTI GLI SLOT PILLOLA SONO PIENI, +7% AL PREZZO."
+"SE TUTTI GLI SLOT PILLOLA SONO PIENI, IN ALTERNATIVA +10% AL PREZZO."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3013,8 +3207,10 @@ msgstr ""
 "QUANDO QUESTA CARTA VIENE SCARTATA DALLA CODA, -3 GETTONI."
 
 #: items/ItemDic.gd
-msgid "EVERY TIME THIS CARD IS DRAWN FROM DECK, +2 TOKEN."
-msgstr "OGNI VOLTA CHE QUESTA CARTA VIENE PESCATA DAL MAZZO, +2 GETTONI."
+msgid "WHEN THIS CARD IS DISCARDED FROM DECK, +5 TOKENS, AND DELETE THIS CARD."
+msgstr ""
+"QUANDO QUESTA CARTA VIENE SCARTATA DAL MAZZO, +5 GETTONI ED ELIMINA QUESTA "
+"CARTA."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3134,11 +3330,11 @@ msgstr ""
 msgid ""
 "+xxx% PRICE.\n"
 "\n"
-"EFFECT PERMANENTLY INCREASES BY +2% EVERY TIME THIS CARD GETS LOCKED."
+"EFFECT PERMANENTLY INCREASES BY +3% EVERY TIME THIS CARD GETS LOCKED."
 msgstr ""
 "+xxx% AL PREZZO.\n"
 "\n"
-"L'EFFETTO AUMENTA PERMANENTEMENTE DI +2% OGNI VOLTA CHE QUESTA CARTA VIENE "
+"L'EFFETTO AUMENTA PERMANENTEMENTE DI +3% OGNI VOLTA CHE QUESTA CARTA VIENE "
 "BLOCCATA."
 
 #: items/ItemDic.gd
@@ -3187,11 +3383,11 @@ msgstr ""
 msgid ""
 "-3% PRICE.\n"
 "\n"
-"IF ALL PILL SLOTS ARE FILLED, DO -7% PRICE INSTEAD."
+"IF ALL PILL SLOTS ARE FILLED, DO -10% PRICE INSTEAD."
 msgstr ""
 "-3% AL PREZZO.\n"
 "\n"
-"IN ALTERNATIVA, SE TUTTI GLI SLOT PILLOLA SONO PIENI, -7% AL PREZZO."
+"SE TUTTI GLI SLOT PILLOLA SONO PIENI, IN ALTERNATIVA -10% AL PREZZO."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3237,10 +3433,10 @@ msgstr ""
 #: items/ItemDic.gd
 msgid ""
 "WHEN THIS CARD IS DISCARDED FROM QUEUE, ALL CARDS' PRICE MODIFYING EFFECTS "
-"ARE PERMANENTLY BUFFED BY +0.01X."
+"ARE PERMANENTLY BUFFED BY +0.03X."
 msgstr ""
 "QUANDO QUESTA CARTA VIENE SCARTATA DALLA CODA, GLI EFFETTI DI MODIFICA DEL "
-"PREZZO DI TUTTE LE CARTE VENGONO PERMANENTEMENTE MIGLIORATI DI +0,01X."
+"PREZZO DI TUTTE LE CARTE SONO MIGLIORATI PERMANENTEMENTE DI +0,03X."
 
 #: items/ItemDic.gd
 msgid "WHEN THIS CARD IS DISCARDED FROM QUEUE, DELETE A RANDOM CARD."
@@ -3359,14 +3555,14 @@ msgstr "TRASFORMA TUTTE LE CARTE NELLA CODA IN CARTE NULLE."
 
 #: items/ItemDic.gd
 msgid ""
-"-3 TOKENS.\n"
+"-4 TOKENS.\n"
 "\n"
-"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.03X"
+"ALL CARDS' PRICE MODIFYING EFFECTS ARE PERMANENTLY BUFFED BY +0.04X"
 msgstr ""
-"-3 GETTONI.\n"
+"-4 GETTONI.\n"
 "\n"
-"GLI EFFETTI DI MODIFICA DEL PREZZO DI TUTTE LE CARTE SONO PERMANENTEMENTE "
-"MIGLIORATI DI +0,03X"
+"GLI EFFETTI DI MODIFICA DEL PREZZO DI TUTTE LE CARTE SONO MIGLIORATI "
+"PERMANENTEMENTE DI +0,04X"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3383,6 +3579,10 @@ msgid ""
 msgstr ""
 "QUESTA CARTA SI TRASFORMA IN UNA CARTA RARA ROSSA (NEGATIVA) CASUALE "
 "ALL'INIZIO DELLA PARTITA."
+
+#: start_screen.tscn
+msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
+msgstr "[DEBUG: SBLOCCA TUTTI I PERSONAGGI E LE DIFFICOLTÀ]"
 
 #: start_screen.tscn
 msgid "[PLAY]"
@@ -3445,6 +3645,20 @@ msgid "[left]PLAY TIME :"
 msgstr "[left]TEMPO DI GIOCO:"
 
 #: start_screen.tscn
+msgid "[right] 30:29"
+msgstr "[right] 30:29"
+
+#: start_screen.tscn
+msgid ""
+"[center]------------\n"
+"------------\n"
+"------------\n"
+msgstr ""
+"[center]------------\n"
+"------------\n"
+"------------\n"
+
+#: start_screen.tscn
 msgid ""
 "[left]DAY\n"
 "TOKENS\n"
@@ -3487,12 +3701,16 @@ msgid "TUTORIAL"
 msgstr "TUTORIAL"
 
 #: start_screen.tscn
-msgid "DIFFICULTY"
-msgstr "DIFFICOLTÀ"
+msgid "[center]-----------------"
+msgstr "[center]-----------------"
 
 #: start_screen.tscn
 msgid "DECK PREVIEW"
 msgstr "ANTEPRIMA MAZZO"
+
+#: start_screen.tscn
+msgid "[center]-------"
+msgstr "[center]-------"
 
 #: start_screen.tscn start_screen.gd
 msgid "[center]INTERN"
@@ -3502,11 +3720,16 @@ msgstr "[center]TIROCINANTE"
 msgid "PREVIEW"
 msgstr "ANTEPRIMA"
 
+#: start_screen.tscn deck_display.tscn
+msgid "X"
+msgstr "X"
+
 #: start_screen.tscn
 msgid "CARDS"
 msgstr "CARTE"
 
-#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+#: MySkills/my_skill_0.tscn
 msgid "[center]NAME"
 msgstr "[center]NOME"
 
@@ -3514,7 +3737,8 @@ msgstr "[center]NOME"
 msgid "[left][color=white][b]BUY"
 msgstr "[left][color=white][b]COMPRA"
 
-#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
+#: MySkills/my_skill_0.tscn
 msgid "[center]DESC"
 msgstr "[center]DESCR."
 
@@ -3525,10 +3749,6 @@ msgstr "PREZZO DELLE AZIONI +10 "
 #: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "[center]TYPE"
 msgstr "[center]TIPO"
-
-#: start_screen.tscn EndReports/day_end_shop.tscn
-msgid "[center]DESC\n"
-msgstr "[center]DESCR.\n"
 
 #: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
 msgid "TRAIT"
@@ -3563,6 +3783,10 @@ msgid "DESIGNED AND DEVELOPED BY"
 msgstr "PROGETTAZIONE E SVILUPPO DI"
 
 #: start_screen.tscn
+msgid "PLAYTESTED BY"
+msgstr "TEST DI GIOCO DI"
+
+#: start_screen.tscn
 msgid "CONSULTED BY"
 msgstr "CONSULENZA DI"
 
@@ -3581,10 +3805,6 @@ msgstr "LOCALIZZAZIONE DI"
 #: start_screen.tscn
 msgid "ORIGINAL THEME MUSIC BY"
 msgstr "COLONNA SONORA ORIGINALE DI"
-
-#: start_screen.tscn
-msgid "PLAYTESTED BY"
-msgstr "TEST DI GIOCO DI"
 
 #: start_screen.tscn
 msgid "ADDITIONAL TRACKS & SFX BY"
@@ -3617,6 +3837,10 @@ msgstr "[center]NUOVO SBLOCCO"
 #: start_screen.tscn
 msgid "[center]LANGUAGE"
 msgstr "[center]LINGUA"
+
+#: start_screen.tscn
+msgid "[center]<TRANSLATIONS ARE IN BETA STAGE>"
+msgstr "[center]<LE TRADUZIONI SONO IN FASE BETA>"
 
 #: start_screen.tscn
 msgid "[center]CHART CUSTOMIZATION"
@@ -3662,9 +3886,73 @@ msgstr ""
 msgid "[left]COLLECTIONS"
 msgstr "[left]COLLEZIONI"
 
+#: start_screen.tscn
+msgid ""
+"CARDS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"CARTE\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"PERKS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"BENEFICI\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"EVENTS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"EVENTI\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"CURSED\n"
+"PERKS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"BENEFICI\n"
+"MALEDETTI\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid ""
+"PILLS\n"
+"\n"
+"(2/10)"
+msgstr ""
+"PILLOLE\n"
+"\n"
+"(2/10)"
+
+#: start_screen.tscn
+msgid "DEBUG (REVEAL ALL)"
+msgstr "DEBUG (RIVELA TUTTO)"
+
 #: start_screen.tscn start_screen.gd
 msgid "BULL/BEAR"
 msgstr "RIALZO/RIBASSO"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "[center]NAME\n"
+msgstr "[center]NOME\n"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn
+msgid "[center]DESC\n"
+msgstr "[center]DESCR.\n"
 
 #: start_screen.gd
 msgid "[center]NEW xxx1 'xxx2' HAS BEEN UNLOCKED!"
@@ -3897,6 +4185,30 @@ msgstr ""
 "PUOI TROVARE L'ULTIMO TEST DI GIOCO FACENDO CLIC DESTRO SUL TEST DI GIOCO SU "
 "STEAM, POI ANDANDO SU PROPRIETÀ > VERSIONI E BETA DEL GIOCO E INSERENDO IL "
 "CODICE DI ACCESSO CHE HAI RICEVUTO PER E-MAIL."
+
+#: start_screen.gd
+msgid ""
+"[right]PLAYTEST 2.4\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+msgstr ""
+"[right]PLAYTEST 2.4\n"
+"\n"
+" UN GIOCO DI NAIIVE\n"
+"INSIDER TRADING\n"
+
+#: start_screen.gd
+msgid ""
+"[right]DEMO 0.5\n"
+"\n"
+" GAME BY NAIIVE\n"
+"INSIDER TRADING\n"
+msgstr ""
+"[right]DEMO 0.5\n"
+"\n"
+" UN GIOCO DI NAIIVE\n"
+"INSIDER TRADING\n"
 
 #: start_screen.gd
 msgid ""
@@ -4181,6 +4493,16 @@ msgid "[center]CHOOSE YOUR NEW CONNECTIONS"
 msgstr "[center]SCEGLI I TUOI NUOVI CONTATTI"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n"
+"\n"
+"(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO COMPRARE?[/color]\n"
+"\n"
+"(QUESTO TI LASCERÀ CON POCHI GETTONI!)"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]PERK SELECTED"
 msgstr "[center]BENEFICIO SELEZIONATO"
 
@@ -4231,6 +4553,14 @@ msgstr "[center]NUOVO REGALO"
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]YOUR CONNECTIONS OFFER YOU OPTIONS"
 msgstr "[center]I TUOI CONTATTI TI OFFRONO OPZIONI"
+
+#: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
+msgid ""
+"0\n"
+"0"
+msgstr ""
+"0\n"
+"0"
 
 #: EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]BUY CURSED UPGRADES"
@@ -4288,6 +4618,14 @@ msgstr "[center]PILLOLE"
 msgid "EACH CONSUMED TICK INCREASES THE PRICE BY +5%"
 msgstr "OGNI ISTANZA CONSUMATA AUMENTA IL PREZZO DI +5%"
 
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[color=red]TICK ⧖"
+msgstr "[color=red]ISTANZA ⧖"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "3 TICKS x [color=green](+5%)"
+msgstr "3 ISTANZE x [color=green](+5%)"
+
 #: EndReports/day_end_shop.tscn
 msgid "[center]5 TOKENS"
 msgstr "[center]5 GETTONI"
@@ -4296,9 +4634,31 @@ msgstr "[center]5 GETTONI"
 msgid "[center]4 TOKENS"
 msgstr "[center]4 GETTONI"
 
+#: EndReports/day_end_shop.tscn
+msgid "+49%"
+msgstr "+49%"
+
 #: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
 msgid "UPGRADES\n"
 msgstr "POTENZIAMENTI\n"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "UPGRADE X+1"
+msgstr "POTENZIAMENTO X+1"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "[left][color=white][b]PANIC"
+msgstr "[left][color=white][b]PANICO"
+
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid ""
+"MULTIPLY PRICE CHANGE BY 2. \n"
+"\n"
+"ADD A SINGLEUSE PANIC CARD TO DECK."
+msgstr ""
+"MOLTIPLICA LA VARIAZIONE DI PREZZO PER 2.\n"
+"\n"
+"AGGIUNGE UNA CARTA PANICO MONOUSO AL MAZZO."
 
 #: EndReports/day_end_shop.tscn
 msgid "updfsdf"
@@ -4308,13 +4668,27 @@ msgstr "updfsdf"
 msgid "EACH CONS"
 msgstr "EACH CONS"
 
-#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+#: EndReports/day_end_shop.tscn deck_display.tscn
 msgid "NAME\n"
 msgstr "NOME\n"
 
-#: EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn deck_display.tscn
+#: EndReports/day_end_shop.tscn deck_display.tscn
 msgid "DESC\n"
 msgstr "DESCR.\n"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white][b]CRISIS"
+msgstr "[left][color=white][b]CRISI"
+
+#: EndReports/day_end_shop.tscn
+msgid ""
+"+5 [color=gold]TICKS⧗[/color]\n"
+"\n"
+"DELETE [color=gold]FIRST CARD[/color] PLAYED EVERY DAY."
+msgstr ""
+"+5 [color=gold]ISTANZE⧗[/color]\n"
+"\n"
+"ELIMINA LA [color=gold]PRIMA CARTA[/color] GIOCATA OGNI GIORNO."
 
 #: EndReports/day_end_shop.tscn
 msgid "[right]x2"
@@ -4346,6 +4720,10 @@ msgstr "[center]ECCO IL NEGOZIO!"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]POTENZIAMENTO/ELIMINA UNA CARTA"
 
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+msgid "+"
+msgstr "+"
+
 #: EndReports/day_end_shop.tscn
 msgid "+1 TRIGGER COUNT"
 msgstr "+1 ATTIVAZIONE"
@@ -4357,6 +4735,10 @@ msgstr "ELIMINA CARTA"
 #: EndReports/day_end_shop.tscn
 msgid "[center]50 TOKENS"
 msgstr "[center]50 GETTONI"
+
+#: EndReports/day_end_shop.tscn
+msgid "[left][color=white][b]CAFFEINE"
+msgstr "[left][color=white][b]CAFFEINA"
 
 #: EndReports/day_end_shop.tscn
 msgid "+1 [color=gold]TICK[/color]"
@@ -4456,6 +4838,14 @@ msgid "ACCEPT"
 msgstr "ACCETTA"
 
 #: EndReports/day_end_shop.tscn
+msgid "NAME"
+msgstr "NOME"
+
+#: EndReports/day_end_shop.tscn
+msgid "DESC"
+msgstr "DESCR."
+
+#: EndReports/day_end_shop.tscn
 msgid "[center]CONNECTION LOST"
 msgstr "[center]CONTATTO PERSO"
 
@@ -4494,6 +4884,26 @@ msgstr "UNISCI"
 #: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
 msgid "REPLACE"
 msgstr "SOSTITUISCI"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO MOVE?[/color]\n"
+"\n"
+"(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO SPOSTARE?[/color]\n"
+"\n"
+"(QUESTO TI LASCERÀ CON POCHI GETTONI!)"
+
+#: MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid ""
+"[center][color=firebrick]DO YOU REALLY WISH TO DISCARD?[/color]\n"
+"\n"
+"(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)"
+msgstr ""
+"[center][color=firebrick]VUOI DAVVERO SCARTARE?[/color]\n"
+"\n"
+"(QUESTO TI LASCERÀ CON POCHI GETTONI!)"
 
 #: MySkills/my_skill_0.tscn
 msgid "ACTIVATE"
@@ -4621,6 +5031,14 @@ msgstr ""
 "QUANDO È ATTIVA, LA MODALITÀ SPOSTA/SCARTA CARTE SI RIPRISTINA DOPO OGNI "
 "MOSSA INVECE DI RIMANERE NELLA STESSA MODALITÀ."
 
+#: settings.tscn settings.gd
+msgid ""
+"WHEN ENABLED, CERTAIN ACTIONS WILL ASK FOR CLICKING ONCE MORE TO PROCEED IN "
+"SUBOPTIMAL SITUATIONS."
+msgstr ""
+"QUANDO È ATTIVA, ALCUNE AZIONI RICHIEDERANNO UN ULTERIORE CLIC PER PROCEDERE "
+"IN SITUAZIONI NON OTTIMALI."
+
 #: settings.tscn
 msgid "[center]SETTINGS"
 msgstr "[center]IMPOSTAZIONI"
@@ -4686,6 +5104,10 @@ msgid "SLOWER CARD TRIGGER"
 msgstr "ATTIVAZIONE CARTE LENTA"
 
 #: settings.tscn
+msgid "RE-CONFIRM ACTION"
+msgstr "RICONFERMA AZIONE"
+
+#: settings.tscn
 msgid "MODIFY MODE RESETS"
 msgstr "RIPRISTINI MODALITÀ MODIFICA"
 
@@ -4738,8 +5160,26 @@ msgid "DRAW PILE"
 msgstr "PILA DELLA PESCA"
 
 #: deck_display.tscn
+msgid "[color=red]COST ⧖"
+msgstr "[color=red]COST ⧖"
+
+#: deck_display.tscn
 msgid "[right][color=white][b]BUY"
 msgstr "[right][color=white][b]COMPRA"
+
+#: deck_display.tscn
+msgid "[right]1 TICK ↗"
+msgstr "[right]1 ISTANZA ↗"
+
+#: deck_display.tscn
+msgid ""
+"[right]Buy [color=gold]1[/color] share [color=gold] (-$10)[/color]\n"
+"\n"
+"[color=darkgray]If balance is insufficent, pass.[/color]"
+msgstr ""
+"[right]Compra [color=gold]1[/color] quota [color=gold] (-10 $)[/color]\n"
+"\n"
+"[color=darkgray]Se il saldo è insufficiente, passa.[/color]"
 
 #: deck_display.tscn
 msgid "[center]NO AVAILABLE CARDS"
@@ -5569,14 +6009,13 @@ msgstr ""
 
 #: items/PassiveDic.gd
 msgid ""
-"DELETE ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n"
+"SELL ALL PILLS AND FILL UP EVERY PILL SLOT WITH WHITE POWDER.\n"
 "\n"
 "-1 MAX PILL SLOT."
 msgstr ""
-"ELIMINA TUTTE LE PILLOLE E RIEMPIE TUTTI GLI SLOT PILLOLA CON \"POLVERE "
-"BIANCA\".\n"
+"VENDI TUTTE LE PILLOLE E RIEMPI OGNI SLOT PILLOLA CON POLVERE BIANCA.\n"
 "\n"
-"-1 SLOT PILLOLA MASSIMI."
+"-1 SLOT PILLOLA MAX."
 
 #: items/PassiveDic.gd
 msgid ""
@@ -5651,8 +6090,20 @@ msgstr ""
 "OTTENGONO +1 ATTIVAZIONE."
 
 #: items/PassiveDic.gd
-msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
-msgstr "DEVI SELEZIONARE OPZIONI EXTRA NELLA SELEZIONE DELLE CARTE."
+msgid "YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6."
+msgstr ""
+"PUOI SCEGLIERE UN NUMERO DI CARTE QUALSIASI TRA 0 E 6 NELLA SELEZIONE DELLE "
+"CARTE."
+
+#: items/PassiveDic.gd
+msgid ""
+"\n"
+"\n"
+"COST TO REROLL CARDS INCREASED BY +2."
+msgstr ""
+"\n"
+"\n"
+"COSTO PER CAMBIARE CARTE AUMENTATO DI +2."
 
 #: items/PassiveDic.gd
 msgid "LAST CARD IN QUEUE WILL DELETE ITSELF AFTER TRIGGERING."
@@ -5731,12 +6182,6 @@ msgid ""
 msgstr ""
 "NON PUOI SALTARE I GIORNI.\n"
 "IN ALTERNATIVA, LA COMPRAVENDITA NORMALE TI DÀ +5 GETTONI."
-
-#: items/PassiveDic.gd
-msgid "YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECTION, BETWEEN 0 TO 6."
-msgstr ""
-"PUOI SCEGLIERE UN NUMERO DI CARTE QUALSIASI TRA 0 E 6 NELLA SELEZIONE DELLE "
-"CARTE."
 
 #: items/PassiveDic.gd
 msgid "YOU CAN SELECT ANY AMOUNT OF CARDS IN CARD SELECT, BETWEEN 0 TO 6."
@@ -5828,6 +6273,14 @@ msgstr ""
 #: items/PassiveDic.gd
 msgid "WEEKLY TARGETS FURTHER INCREASED."
 msgstr "OBIETTIVI SETTIMANALI AUMENTATI ANCORA."
+
+#: items/PassiveDic.gd
+msgid "WEEKLY TARGETS DECREASED."
+msgstr "OBIETTIVI SETTIMANALI DIMINUITI."
+
+#: items/PassiveDic.gd
+msgid "WEEK 6 IS THE NEW TARGET."
+msgstr "LA SETTIMANA 6 È IL NUOVO OBIETTIVO."
 
 #: history_box_0.tscn history_box_0.gd
 msgid "[right][color=green]DAY "

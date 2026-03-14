@@ -141,8 +141,10 @@ func _ready():
 			percent = snappedf(((mainscreen.balance - mainscreen.week_due_debt) / mainscreen.week_due_debt) * 100, 1)
 			if percent >= 1000:
 				percent = 999
-			elif percent <= -10000:
-				percent = 999
+			elif percent <= 0:
+				percent = 0
+#			elif percent <= -10000:
+#				percent = 999
 			
 				
 			overachieve_bonus.text = tr("OVERACHIEVEMENT BONUS (+") + str(percent) + "%):"
@@ -508,10 +510,10 @@ func progressbar_tween():
 
 var debt_days_easy : Dictionary = {
 	"0" : 1300,
-	"5" : 1800,
-	"10" : 2500,
-	"15" : 4200,
-	"20" : 10000,
+	"5" : 1900,
+	"10" : 2800,
+	"15" : 4300,
+	"20" : 8500,
 	"25" : 20000,
 	"30" : 100_000,
 	"35" : 500_000,

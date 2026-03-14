@@ -1,4 +1,4 @@
-[gd_scene load_steps=205 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=209 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Script" path="res://EndReports/PoolIcon0.gd" id="6_ji8a1"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://b42tlyyivhlrm" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -401,6 +401,17 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.317647, 0.0352941, 0.0352941, 1)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ommyx"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_unx3f"]
+texture = SubResource("CompressedTexture2D_ommyx")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.420149, 1, 0.533022, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sg0lb"]
 texture = ExtResource("29_6aue8")
 
@@ -504,6 +515,17 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.411765, 0.145098, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2fu3e"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t0tvi"]
+texture = SubResource("CompressedTexture2D_2fu3e")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 0.586315, 0.446573, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_catq2"]
 texture = ExtResource("24_abq0v")
@@ -5398,6 +5420,23 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]5 TOKENS"
 
+[node name="Pill1TooltipHolder" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 245.0
+offset_top = 8.0
+offset_right = 285.0
+offset_bottom = 48.0
+
+[node name="HighlightPill1Button" type="Panel" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
+visible = false
+layout_mode = 0
+offset_left = 200.0
+offset_top = 9.0
+offset_right = 286.0
+offset_bottom = 96.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_unx3f")
+
 [node name="PillSlot1" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
 layout_mode = 3
 anchors_preset = 0
@@ -5590,6 +5629,23 @@ theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]5 TOKENS"
+
+[node name="Pill2TooltipHolder" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 350.0
+offset_top = 8.0
+offset_right = 390.0
+offset_bottom = 48.0
+
+[node name="HighlightPill2Button" type="Panel" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
+visible = false
+layout_mode = 0
+offset_left = 305.0
+offset_top = 9.0
+offset_right = 391.0
+offset_bottom = 96.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_unx3f")
 
 [node name="PillSlot2" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade"]
 layout_mode = 3
@@ -6061,6 +6117,22 @@ offset_top = -3.0
 offset_right = 271.0
 offset_bottom = 77.0
 texture = ExtResource("32_kdkdr")
+
+[node name="PerkTooltipHolder" type="Control" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+anchors_preset = 0
+offset_left = 233.0
+offset_top = -18.0
+offset_right = 273.0
+offset_bottom = 22.0
+
+[node name="HighlightPerkButton" type="Panel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
+visible = false
+layout_mode = 0
+offset_left = 184.0
+offset_top = -12.0
+offset_right = 282.0
+offset_bottom = 86.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_t0tvi")
 
 [node name="PerkShopTexture" type="TextureRect" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
 modulate = Color(0.631373, 0.631373, 0.631373, 1)
@@ -8603,6 +8675,8 @@ bus = &"sfx"
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_pressed"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton" to="." method="_on_buy_perk_button_pressed"]
+[connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_mouse_entered"]
+[connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_buy_perk_button_pressed"]
 [connection signal="mouse_entered" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_exited"]
@@ -8625,10 +8699,10 @@ bus = &"sfx"
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_pill_button_mouse_exited"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_mouse_exited"]
-[connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_entered"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_exited"]
+[connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_exited"]
+[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_toggled"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_exited"]
