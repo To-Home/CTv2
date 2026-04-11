@@ -73,3 +73,11 @@ func _on_mouse_entered():
 
 func _on_mouse_exited():
 	passive_tooltip_1.visible = false
+
+
+func _on_focus_entered():
+	_on_mouse_entered()
+
+
+func _on_focus_exited():
+	_on_mouse_exited()

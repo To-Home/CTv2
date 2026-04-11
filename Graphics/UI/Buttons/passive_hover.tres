@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://uix5ku2k0ocs"]
+
+[ext_resource type="Texture2D" uid="uid://crxu8oqhtodj1" path="res://Graphics/UI/skills/hover_passive1.png" id="1_kbf6l"]
+
+[resource]
+texture = ExtResource("1_kbf6l")

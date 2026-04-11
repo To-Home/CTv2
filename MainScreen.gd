@@ -3,6 +3,9 @@ extends Node2D
 class_name main
 
 #ESSENTIALS
+
+
+
 @onready var main_camera = $MainCamera
 @onready var no_shake_camera = $NoShakeCamera
 
@@ -53,7 +56,7 @@ var fin_score: float = 0
 
 @onready var load_text = $TradeScreen/ColorRect/LoadText
 
-var cur_version = tr("VERSION 1.1")
+var cur_version = tr("VERSION 1.2")
 
 func _ready():
 	
@@ -68,12 +71,15 @@ func _ready():
 	filter_shader.set("shader_parameter/aberration", 0)
 	
 	
+	
+		
+	
 	ItemDic.type_pool = ["0", "1", "2", "3", "4", "6", "8", "9", "11", "12", "13"]
 	
 	load_text.text = tr("[center]BOOTING...")
 	load_text.text = load_text.text.replace("[center]", "")
 	
-	debug = true
+	#debug = true
 	
 	end_alt_data = 3
 	victory_day = 30
@@ -466,8 +472,18 @@ func _ready():
 
 	trade_bg_msyncer.start()
 	
+#	if tutorial.visible == false:
+#		start_day_button.grab_focus()
 	
-	
+#	var connected_joypads = Input.get_connected_joypads()
+#
+#	if connected_joypads.size() > 0:
+#		is_controller = true
+#
+#		if tutorial.visible == false:
+#			start_day_button.grab_focus()
+#		else:
+#			tutorial_next_button.grab_focus()
 	
 	
 	
@@ -692,18 +708,152 @@ func add_match_history():
 @onready var bg = $TradeScreen/BG
 @onready var chart_title = $TradeScreen/ChartPanel/ChartTitle
 
-var debug = true
+@export var debug = true
 
 
 var mouse_move = true
 
 #var queue_reenable = false
 @onready var click_sfx = $SFX/click_sfx
+@onready var view_deck_prev_button = $TradeScreen/MySkills/ViewDeckPrevButton
+@onready var view_deck_next_button = $TradeScreen/MySkills/ViewDeckNextButton
+
+@onready var cursor_hide_timer = $CursorHideTimer
+
 
 func _input(event):
 	
 	#update_ui()
 	
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.2):
+		if is_controller == false:
+			is_controller = true
+			#Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+			print("SWAPPED TO JOYPAD")
+		
+		cursor_hide_timer.wait_time = 3
+		cursor_hide_timer.start()
+		
+		#IF NO BUTTON IS FOCUSED, THOUGH MENU NAVIGATION BUTTON WAS PRESSED
+		if get_viewport().gui_get_focus_owner() == null:
+			if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down") or event.is_action_pressed("ui_left"):
+#				if temp_focus_button.focus_mode == 0:
+#					recursive_update_button_focus(self, 2)
+#					temp_focus_button.grab_focus()
+#				else:
+				
+				
+				if back_to_home_button.focus_mode == 0:
+					if tutorial_enabled == false and setting_coverer_trade.visible == false and giveup_screen.visible == false and victory_screen.visible == false and game_over_screen.visible == false:
+						recursive_update_button_focus(self, 2)
+				if queued_skills.get_child(0) is MySkillButton:
+					if queued_skills.get_child(0).myindex != null:
+						queued_skills.get_child(0).grab_focus()
+					else:
+						move_mode_button.grab_focus()
+						
+				else:
+					temp_focus_button.grab_focus()
+			
+	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventScreenDrag or (event is InputEventMouseMotion and event.relative.length() > 2.0):	
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		cursor_hide_timer.stop()
+	#elif event is InputEventKey or (event is InputEventMouseMotion and event.relative.length() > 2.0) or event is InputEventMouseButton or event is InputEventMouseMotion:
+		
+#		if is_controller == true:
+#			is_controller = false
+#			print("SWAPPED TO KEYMOU")
+#
+		
+#	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+#		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+#		print("SWAPPED TO TOUCH")
+		
+	#CONTROLLER SETTINGS
+	
+	if event.is_action_pressed("ControllerPill"):
+		if pill_hbox.get_child_count() > 0:
+			if pill_hbox.get_child(pill_hbox.get_child_count() - 1) is pill:
+				pill_hbox.get_child(pill_hbox.get_child_count() - 1).focus_button.grab_focus()
+				
+	if event.is_action_pressed("ControllerRt"):
+		if next_button_control.visible == true:
+			if next_button.disabled == false:
+				next_button.grab_focus()
+		elif start_day_button.visible == true:
+			if start_day_button.disabled == false:
+				start_day_button.grab_focus()
+				
+	if event.is_action_pressed("ControllerModif"):
+		if (remove_mode_button.has_focus() == false and merge_mode_button.has_focus() == false) or (move_mode_button.has_focus() == true and merge_mode_button.visible == false):
+			remove_mode_button.grab_focus()
+			#print("&&&&&&&&1")
+		elif remove_mode_button.has_focus() == true and merge_mode_button.visible == false:
+			move_mode_button.grab_focus()
+			#print("&&&&&&&&2")
+		elif remove_mode_button.has_focus() == true and merge_mode_button.visible == true:
+			merge_mode_button.grab_focus()
+			#print("&&&&&&&&3")
+		elif merge_mode_button.has_focus() == true:
+			move_mode_button.grab_focus()
+			#print("&&&&&&&&4")
+		elif move_mode_button.has_focus() == true:
+			remove_mode_button.grab_focus()
+			#print("&&&&&&&&5")
+		
+#		if merge_mode_button.visible == true:
+#			merge_mode_button.grab_focus()
+#		else:
+#			move_mode_button.grab_focus()
+	
+	if event.is_action_pressed("ControllerDeck"):
+		if all_cards_button.visible == true:
+			all_cards_button.grab_focus()
+		elif remaining_cards_button.visible == true:
+			remaining_cards_button.grab_focus()
+		elif discard_cards_button.visible == true:
+			discard_cards_button.grab_focus()
+		
+	if event.is_action_pressed("ControllerX"):
+		if button_controls.visible == true:
+			buy_queued_button.grab_focus()
+	
+	if event.is_action_pressed("ControllerY"):
+		if skip_round_button.visible == true:
+			skip_round_button.grab_focus()
+		elif short_queued_button.visible == true:
+			short_queued_button.grab_focus()
+	
+	if event.is_action_pressed("ControllerHome"):
+		_on_back_to_home_button_pressed()
+	if event.is_action_pressed("ControllerSettings"):
+		_on_settings_button_pressed()
+	if event.is_action_pressed("ControllerReplay"):
+		_on_surrender_button_pressed()
+	
+	
+	if Input.is_action_just_pressed("ControllerAltNext", false):
+		if view_deck_next_button.disabled == false:
+			_on_view_deck_next_button_pressed()
+			
+	if Input.is_action_just_pressed("ControllerAltPrev", false):
+		if view_deck_next_button.disabled == false:
+			_on_view_deck_prev_button_pressed()
+			
+	
+	if event.is_action_pressed("ControllerCancel"):
+		if setting_coverer_trade.visible == true:
+			_on_setting_coverer_trade_pressed()
+		elif giveup_screen.visible == true:
+			_on_giveup_coverer_pressed()
+		elif deck_display_holder.get_child_count() > 0:
+			temp_chart.visible = false
+			deck_display_holder.get_child(0).queue_free()
+		elif hand_mode_norm == false:
+			hand_mode_norm = true
+			
+	
+			
 	if event is InputEventMouseMotion:
 #		if queue_reenable == true:
 #			#enable_all_skill()
@@ -4322,6 +4472,13 @@ func game_over(reason_of_death:String):
 		else:
 			ap.play("game_over_noflash")
 		
+		recursive_update_button_focus(self, 0)
+		
+		if is_controller == true:
+			replay_button_gameover.focus_mode = 2
+			mainmenu_button_gameover.focus_mode = 2
+			
+			replay_button_gameover.grab_focus()
 		
 		
 		end_message_label.text = tr("[shake][color=firebrick][center]FIRED")
@@ -4692,6 +4849,14 @@ func victory(vic_cond : String):
 			ap.play("victory_noflash")
 		
 		
+		recursive_update_button_focus(self, 0)
+		
+		if is_controller == true:
+			continue_button.focus_mode = 2
+			replay_button.focus_mode = 2
+			mainmenu_button.focus_mode = 2
+		
+			continue_button.grab_focus()
 		
 		
 		
@@ -4841,6 +5006,14 @@ func victory(vic_cond : String):
 		else:
 			ap.play("victory_noflash")
 		
+		recursive_update_button_focus(self, 0)
+		
+		if is_controller == true:
+			continue_button.focus_mode = 2
+			replay_button.focus_mode = 2
+			mainmenu_button.focus_mode = 2
+			
+			continue_button.grab_focus()
 		
 		
 		
@@ -4966,6 +5139,10 @@ var is_endless = false:
 @onready var end_visibility = $EndVisibility
 
 func _on_continue_button_pressed():
+	
+	if is_controller == true:
+		recursive_update_button_focus(self, 2)
+	
 	game_data_copy.visible = false
 	
 	is_endless = true
@@ -4998,6 +5175,8 @@ func _on_continue_button_pressed():
 			
 	button_controls.visible = false
 	next_button_control.visible = true
+	
+	next_button.grab_focus()
 	
 	
 	
@@ -6619,6 +6798,9 @@ func _on_back_to_home_button_pressed():
 
 var settings_scene : settings
 func _on_settings_button_pressed():
+	
+	recursive_update_button_focus(self, 0)
+	
 	settings_button.visible = false
 	settings_button_2.visible = false
 	
@@ -6628,9 +6810,13 @@ func _on_settings_button_pressed():
 	settings_holder_trade.add_child(settings_scene)
 	settings_scene.mainscreen = self
 	setting_coverer_trade.visible = true
-
+	
+	
 
 func _on_setting_coverer_trade_pressed():
+	if is_controller == true:
+		recursive_update_button_focus(self, 2)
+		
 	settings_button.visible = true
 	settings_button_2.visible = true
 	
@@ -8895,6 +9081,7 @@ var restart_time : float = 3.0:
 
 
 @onready var giveup_text = $giveupScreen/giveupText
+@onready var giveup_confirm = $giveupScreen/giveupConfirm
 
 func _on_surrender_button_pressed():
 	giveup_screen.visible = true
@@ -8906,7 +9093,10 @@ func _on_surrender_button_pressed():
 	else:
 		giveup_text.text = "[center]QUICK RESTART\n[font_size=20]\nTHIS WILL INCREASE YOUR LIFETIME LOSS COUNT."
 		print("GIVING UP IN NORMAL")
-		
+	
+	
+	giveup_confirm.grab_focus()
+	
 
 func _on_surrender_button_shop_pressed():
 	giveup_screen.visible = true
@@ -9753,7 +9943,8 @@ func _on_next_button_pressed():
 			await get_tree().create_timer(0.2).timeout
 			tutorial.visible = false
 			load_day_end_shop("212","2103","2102","1104","103","2104","2029","2011","2047",null,null,null,null,null,4,5)
-		
+			recursive_update_button_focus(self, 2)
+			
 		else:
 			generic_button_audio.play()
 			await get_tree().create_timer(0.1 * Engine.time_scale).timeout
@@ -10616,6 +10807,10 @@ var base_skill_repeat_count = 0
 
 
 func remove_skill(target: MySkillButton, draw_new = true):
+	var is_last = false
+	if queued_skills.get_child_count() == target.get_index() + 1:
+		is_last = true
+	
 	disable_all_skill()
 	
 	if draw_new == true and target.id.has(11):
@@ -10711,6 +10906,14 @@ func remove_skill(target: MySkillButton, draw_new = true):
 		event_pickers_setup()
 	
 	enable_all_skill()
+	
+	if is_last == true:
+		target.grab_focus()
+	
+	for x in queued_skills.get_children():
+		if x is MySkillButton:
+			x.setup_focuses()
+			
 	
 	
 @onready var calendar_frame = $TradeScreen/ReworkCalendar/Control2/CalendarFrame
@@ -12555,6 +12758,7 @@ func _on_short_queued_button_pressed():
 					#tutorial.highlighted_nodes.clear()
 					
 					tutorial.visible = false
+					recursive_update_button_focus(self, 2)
 				
 				
 				#opening_price = current_price
@@ -12800,6 +13004,7 @@ func _on_skip_round_button_pressed():
 		if tutorial_enabled == true and tuto_current_step == 29:
 			tutorial.unhighlight_nodes()
 			tutorial.visible = false
+			recursive_update_button_focus(self, 2)
 			
 		
 		var totalred = 0
@@ -14444,22 +14649,27 @@ var card_modif_mult : float = 1:
 func boost_display_setup():
 	
 			
-	
-	var displayed_numb : String = str(snappedf(card_modif_mult - 1,0.01))
+	var actual_numb = snappedf(card_modif_mult - 1,0.01)
 	
 	if current_queue_skill != null:
-		displayed_numb = str(snappedf(current_queue_skill.price_modifier_mult - 1, 0.01))
+		actual_numb = snappedf(current_queue_skill.price_modifier_mult - 1, 0.01)
+		
+	var displayed_numb : String = str(snappedf(card_modif_mult - 1,0.01))
 	
+	
+	displayed_numb = str("%0.2f" % actual_numb)
+	
+
 	if float(displayed_numb) != 0 or boost_display.visible == true:
 		boost_display.visible = true
 	else:
 		boost_display.visible = false
 	
-	if displayed_numb.length() == 1:
-		displayed_numb += "."
-	
-	while displayed_numb.length() < 4:
-		displayed_numb += "0"
+#	if displayed_numb.length() == 1:
+#		displayed_numb += "."
+#
+#	while displayed_numb.length() < 4:
+#		displayed_numb += "0"
 	
 	if card_modif_mult >= 1:
 		boost_text.text = "[center]" + tr("BUFF") + "+" + displayed_numb + "X"
@@ -14547,6 +14757,12 @@ var hand_mode_norm = false:
 			
 			move_mode_highlight.visible = false
 			discard_mode_highlight.visible = false
+			
+			for x in queued_skills.get_children():
+				if x is MySkillButton:
+					x.skillmode_thumb.visible = false
+					x.skillmode_thumb_outline.visible = false
+			
 		else:
 			if hand_modify_cost >= 0:
 				if hand_mode_merge == true:
@@ -14698,8 +14914,16 @@ func _on_move_mode_button_pressed():
 		mode_move_target_1 = null
 		mode_discard_target = null
 		mode_merge_target = null
-
-
+	
+	if tutorial_enabled == true and tuto_current_step == 31:
+		if is_controller == true:
+			queued_skills.get_child(5).grab_focus()
+	
+#	elif queued_skills.get_child_count() > 0:
+#		if queued_skills.get_child(0) is MySkillButton:
+#			queued_skills.get_child(0).grab_focus()
+	
+	
 func _on_merge_mode_button_pressed():
 	if hand_mode_merge == false:
 		hand_mode_merge = true
@@ -14715,7 +14939,10 @@ func _on_merge_mode_button_pressed():
 		mode_move_target_1 = null
 		mode_discard_target = null
 		mode_merge_target = null
-
+	
+#	if queued_skills.get_child_count() > 0:
+#		if queued_skills.get_child(0) is MySkillButton:
+#			queued_skills.get_child(0).grab_focus()
 
 func _on_remove_mode_button_pressed():
 	if hand_mode_remove == false:
@@ -14734,7 +14961,10 @@ func _on_remove_mode_button_pressed():
 		mode_discard_target = null
 		mode_merge_target = null
 
-
+#	if queued_skills.get_child_count() > 0:
+#		if queued_skills.get_child(0) is MySkillButton:
+#			queued_skills.get_child(0).grab_focus()
+			
 
 
 #
@@ -15586,6 +15816,36 @@ var tuto_current_step : float = 0:
 
 		tutorial.trigger_next_tutorial()
 		
+		if tuto_next.visible == true:
+			if tutorial_next_button.disabled == false:
+				tutorial_next_button.grab_focus()
+		
+		elif tuto_current_step == 6:
+			start_day_button.grab_focus()
+#		elif tuto_current_step == 8:
+#			queued_skills.get_child(0).grab_focus()
+			
+		elif tuto_current_step == 11:
+			buy_queued_button.grab_focus()
+		
+		elif tuto_current_step == 19:
+			end_day_shop.slot_1_button.grab_focus()
+		
+		elif tuto_current_step == 23:
+			end_day_shop.pill_button_1.grab_focus()	
+		
+		elif tuto_current_step == 31:
+			move_mode_button.grab_focus()	
+
+				
+			
+		else:
+			temp_focus_button.focus_mode = 2
+			temp_focus_button.grab_focus()
+
+@onready var temp_focus_button = $TempFocusButton
+
+
 var alt_start_1_current_step : float = 0:
 	set(value):
 		alt_start_1_current_step = value
@@ -15640,6 +15900,7 @@ func _on_tutorial_next_button_pressed():
 			
 		elif tuto_current_step == 17:
 			tutorial.visible = false
+			recursive_update_button_focus(self, 2)
 			#tuto_next.visible = false
 			end_skill_play()
 		
@@ -15661,11 +15922,15 @@ func _on_tutorial_next_button_pressed():
 		elif tuto_current_step == 23:
 			tutorial.unhighlight_nodes()
 			tutorial.visible = false
+			recursive_update_button_focus(self, 2)
+			
 			tutorial.tut_mouse_blocker.visible = false
 			start_day_button.disabled = false
 			#tuto_next.visible = false
 			#end_skill_play()
-		
+			
+			end_day_shop.pill_button_1.grab_focus()	
+			
 		elif tuto_current_step == 26:
 			tuto_current_step += 0.1
 		
@@ -15679,8 +15944,13 @@ func _on_tutorial_next_button_pressed():
 		elif tuto_current_step == 32.1:
 			tutorial.unhighlight_nodes()
 			tutorial.visible = false
+			
 			buy_queued_button.disabled = false
-		
+			
+			recursive_update_button_focus(self, 2)
+			
+			buy_queued_button.grab_focus()
+			
 		elif tuto_current_step == 37:
 			tuto_current_step += 0.1
 			
@@ -15689,6 +15959,10 @@ func _on_tutorial_next_button_pressed():
 			tutorial.visible = false
 			buy_queued_button.disabled = true
 			skip_round_button.disabled = false
+			
+			recursive_update_button_focus(self, 2)
+			skip_round_button.grab_focus()
+			
 		
 		elif tuto_current_step == 37.2:
 			tuto_current_step = 38
@@ -16815,3 +17089,196 @@ func meta_backup():
 @onready var skip_button_tooltip_holder = $TradeScreen/MySkills/ButtonControls/SkipRoundButton/SkipButtonTooltipHolder
 
 
+
+
+
+
+#CONTROLLER
+
+var is_controller = false:
+	set(value):
+		
+			is_controller = value
+			
+			if tutorial_enabled == false:
+				if is_controller == true:
+					toggle_controller()
+					
+				elif is_controller == false:
+					untoggle_controller()
+			
+			elif tutorial_enabled == true:
+				
+				
+				if tutorial.visible == false:
+					recursive_update_button_focus(self, 2)
+				else:
+					recursive_update_button_focus(tutorial, 2)
+				
+					tutorial_next_button.grab_focus()
+			
+	
+func untoggle_controller():
+	
+	recursive_update_button_focus(self, 0)
+
+func toggle_controller():
+	
+	recursive_update_button_focus(self, 2)
+	
+	if tutorial_next_button.visible == true and tutorial_next_button.disabled == false:
+		tutorial_next_button.grab_focus()
+	elif start_button_contro.visible == true:
+		start_day_button.focus_mode = 2
+		start_day_button.grab_focus()
+	elif next_button_control.visible == true:
+		next_button.focus_mode = 2 
+		next_button.grab_focus()
+	elif queued_skills.get_child(0) is MySkillButton:
+		queued_skills.get_child(0).grab_focus()
+	else:
+		temp_focus_button.grab_focus()
+		
+	
+
+@onready var profile_screen = $ProfileScreen
+
+
+func recursive_update_button_focus(target: Node, control_mode: int):
+	if is_controller == true:
+		if target != null and target != profile_screen and target != back_to_home_button and target != surrender_button and target != settings_button:
+			if target is BaseButton:
+				target.focus_mode = control_mode
+				print(target)
+			if target is MySkillButton or target is MyPassiveButton:
+				if target.myindex != null:
+					target.focus_mode = control_mode
+				else:
+					target.focus_mode = 0
+					
+					
+			for x in target.get_children():
+				recursive_update_button_focus(x, control_mode)
+				
+			
+			
+func _on_tuto_next_visibility_changed():
+	if tuto_next.visible == true:
+		if is_controller == true:
+			tutorial_next_button.focus_mode = 2
+			tutorial_next_button.grab_focus()
+
+@onready var controller_pill_hotkey = $TradeScreen/Consumable/ControllerPillHotkey
+
+func _on_pill_hbox_child_order_changed():
+#	for x in pill_hbox.get_children():
+#		if x is pill:
+#			if x.get_index() == pill_hbox.get_child_count() - 1:
+#				x.controller_pill_hotkey.visible = true
+#			else:
+#				x.controller_pill_hotkey.visible = false
+#
+	if controller_pill_hotkey != null:
+		if pill_hbox.get_child_count() == 0 :
+			controller_pill_hotkey.visible = false
+		else:
+			controller_pill_hotkey.visible = true
+		
+		
+func _on_guide_combo_focus_entered():
+	_on_guide_combo_mouse_entered()
+
+
+func _on_guide_combo_focus_exited():
+	_on_guide_combo_mouse_exited()
+	
+
+
+func _on_interest_tooltip_focus_entered():
+	_on_interest_tooltip_mouse_entered()
+
+
+func _on_interest_tooltip_focus_exited():
+	_on_interest_tooltip_mouse_exited()
+
+
+func _on_shorts_tooltip_focus_entered():
+	_on_shorts_tooltip_mouse_entered()
+
+
+func _on_shorts_tooltip_focus_exited():
+	_on_shorts_tooltip_mouse_exited()
+
+
+
+func _on_buy_queued_button_focus_entered():
+	_on_buy_queued_button_mouse_entered()
+
+
+
+func _on_buy_queued_button_focus_exited():
+	_on_buy_queued_button_mouse_exited()
+	#if mouse_in_buy_button == false:
+	if buy_button_tooltip_holder.get_child_count() > 0:
+		for x in buy_button_tooltip_holder.get_child_count():
+			buy_button_tooltip_holder.get_child(x).queue_free()
+	
+	highlight_trade_button.visible = false
+	
+	print("trade exit focus", buy_queued_button.get_child_count())
+	
+	
+
+func _on_skip_round_button_focus_entered():
+	_on_skip_round_button_mouse_entered()
+
+func _on_skip_round_button_focus_exited():
+	_on_skip_round_button_mouse_exited()
+	
+		
+	#if mouse_in_skip_button == false:
+	if skip_button_tooltip_holder.get_child_count() > 0:
+		for x in skip_button_tooltip_holder.get_child_count():
+			skip_button_tooltip_holder.get_child(x).queue_free()
+	
+	highlight_skip_button.visible = false
+	
+	print("skip exit focus", skip_button_tooltip_holder.get_child_count())
+	
+func _on_short_queued_button_focus_entered():
+	_on_short_queued_button_mouse_entered()
+
+func _on_short_queued_button_focus_exited():
+	_on_short_queued_button_mouse_exited()
+	
+	#if mouse_in_short_button == false:
+	if short_button_tooltip_holder.get_child_count() > 0:
+		for x in short_button_tooltip_holder.get_child_count():
+			short_button_tooltip_holder.get_child(x).queue_free()
+	
+	highlight_short_button.visible = false
+
+
+
+
+
+
+
+			
+
+
+#func _on_queued_skills_child_order_changed():
+#	for x in queued_skills.get_children():
+#		if x is MySkillButton:
+#			x.setup_focuses()
+
+
+func _on_temp_focus_button_focus_exited():
+	temp_focus_button.focus_mode = 0
+
+
+func _on_cursor_hide_timer_timeout():
+	if tutorial_enabled == true:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)

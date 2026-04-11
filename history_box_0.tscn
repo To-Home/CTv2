@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://cxxcfqua8hi8t"]
+[gd_scene load_steps=17 format=3 uid="uid://cxxcfqua8hi8t"]
 
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="1_7ehkw"]
 [ext_resource type="Script" path="res://history_box_0.gd" id="1_fagl0"]
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="2_cwhe8"]
+[ext_resource type="Texture2D" uid="uid://cea4k07jsh51v" path="res://Graphics/UI/Buttons/panel_hover.png" id="1_tofsy"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="2_cwhe8"]
 [ext_resource type="Texture2D" uid="uid://bwmbwgp3rsaq3" path="res://Graphics/Portraits/TempPort1.png" id="4_gdphn"]
 [ext_resource type="AudioStream" uid="uid://dy206dcltmed2" path="res://SFX/dddd/dd3.wav" id="5_f3kwn"]
 
@@ -42,6 +43,14 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.341176, 0.0509804, 0.0509804, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k146a"]
+texture = ExtResource("1_tofsy")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.992157, 0.176471, 0.141176, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afs01"]
 texture = ExtResource("1_7ehkw")
 texture_margin_left = 2.0
@@ -66,6 +75,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_bdm5k")
 theme_override_styles/hover = SubResource("StyleBoxTexture_cm21e")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bnokv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_k146a")
 script = ExtResource("1_fagl0")
 
 [node name="HistoryLog1" type="Panel" parent="."]
@@ -252,6 +262,8 @@ volume_db = 3.0
 pitch_scale = 0.5
 bus = &"sfx"
 
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

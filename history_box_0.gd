@@ -6,7 +6,12 @@ class_name history_box
 
 
 
-var mainscreen
+var mainscreen:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			self.focus_mode = 2
 
 @onready var cover_box = $CoverBox
 @onready var cover_box_click = $CoverBoxClick
@@ -15,6 +20,11 @@ var cover_tween
 @onready var play_stop_audio = $playStopAudio
 @onready var portrait = $Portrait
 
+
+#func _ready():
+#	if mainscreen.is_controller == false:
+#		self.focus_mode = 2
+	
 
 func _input(event):
 	if event.is_action_pressed("scroll_up") or event.is_action_pressed("scroll_down"):
@@ -64,25 +74,27 @@ var mouse_in = false:
 
 
 func _on_mouse_entered():
-	mouse_in = true
-	
-	#self.modulate = Color.html("ffffff")
-	setup_preview(parsed_save)
-	
-	
-	if self.global_position.x > 650:
-		mainscreen.save_preview.global_position.x = self.global_position.x - (mainscreen.save_preview.size.x + 4)
-	else:
-		mainscreen.save_preview.global_position.x = self.global_position.x + 284
+	if self.focus_mode != 2:
+		mouse_in = true
 		
-	mainscreen.save_preview.global_position.y = self.global_position.y# + 165
-	
+		#self.modulate = Color.html("ffffff")
+		setup_preview(parsed_save)
+		
+		
+		if self.global_position.x > 650:
+			mainscreen.save_preview.global_position.x = self.global_position.x - (mainscreen.save_preview.size.x + 4)
+		else:
+			mainscreen.save_preview.global_position.x = self.global_position.x + 284
+			
+		mainscreen.save_preview.global_position.y = self.global_position.y# + 165
+		
 func _on_mouse_exited():
-	mouse_in = false
-	cover_box_click.visible = true
-	#self.modulate = Color.html("ffffff99")
-	mainscreen.save_preview.visible = false
-	reset_preview()
+	if self.focus_mode != 2:
+		mouse_in = false
+		cover_box_click.visible = true
+		#self.modulate = Color.html("ffffff99")
+		mainscreen.save_preview.visible = false
+		reset_preview()
 
 @onready var log_text_1 = $LogBox1/LogText1
 @onready var log_text_2 = $LogBox2/LogText2
@@ -302,6 +314,9 @@ func setup_save(myid : String):
 		var new3 : StyleBoxTexture = self.get("theme_override_styles/pressed")
 		new3.modulate_color = Color.html("00a159")
 		
+		var new4 : StyleBoxTexture = self.get("theme_override_styles/focus")
+		new4.modulate_color = Color.html("cdffdc")
+		
 		log_text_1.text = tr("[right][color=green]DAY ") + str(parsed_save["today_rework_day"])# + "/" + str(parsed_save["victory_day"])
 		var difficulty_text : String = ""
 		
@@ -385,3 +400,140 @@ func _on_pressed():
 
 
 	Events.change_scene.emit("res://MainScreen.tscn")
+
+
+func _on_focus_entered():
+	if parsed_save != null:
+		
+		var key = parsed_save["full_deck"].keys()
+		
+		key.sort_custom(sort_type)
+		
+		for x in parsed_save["full_deck"].keys().size():
+			
+			
+			var new = mainscreen.card_display_0.duplicate()
+			mainscreen.card_display_0.add_sibling(new)
+			new.visible = true
+			
+			var target : TextureRect = new.get_child(0)
+			#var keys : Array = parsed_save["full_deck"].keys()
+			print("/////LOADING ARCHIVE KEYS", key)
+			var dict_key = key[x]
+			var index = parsed_save["full_deck"][dict_key]["index"]
+			target.texture = ItemDic.norm_items[str(index)]["thumbnail"]
+		
+		
+		#mainscreen.cards_container.size.x = 0
+		mainscreen.cards_container.size.y = 0
+		
+		#mainscreen.cards_preview.size.x = 0
+		mainscreen.cards_preview.size.y = 0
+		#mainscreen.cards_preview.custom_minimum_size.x = 0
+		mainscreen.cards_preview.custom_minimum_size.y = 0
+		
+		#mainscreen.cards_preview_whole.size.x = 0
+		mainscreen.cards_preview_whole.size.y = 0
+		#mainscreen.cards_preview_whole.custom_minimum_size.x = 0
+		mainscreen.cards_preview_whole.custom_minimum_size.y = 0
+		
+		
+		
+		
+		#mainscreen.cards_preview.custom_minimum_size.x = (mainscreen.cards_container.size.x *0.75) + 20
+		mainscreen.cards_container.size.y = 0
+		mainscreen.cards_preview.size.y =  (mainscreen.cards_container.size.y * 0.75) + 40
+		
+		
+		
+		
+		
+		#mainscreen.cards_preview.size.y = mainscreen.cards_preview.custom_minimum_size.y
+		
+		#mainscreen.cards_preview_whole.custom_minimum_size.x = mainscreen.cards_preview.custom_minimum_size.x
+		mainscreen.cards_preview_whole.custom_minimum_size.y = mainscreen.cards_preview.size.y
+		#mainscreen.cards_preview_whole.size.y = mainscreen.cards_preview.size.y
+#		print("88888 cards_container.size ", mainscreen.cards_container.size.y)
+#		print("88888 CARDS PREVIEW SIZE ", mainscreen.cards_preview.size.y)
+#		print("88888 cards_preview_whole.custom_minimum_size ", mainscreen.cards_preview_whole.custom_minimum_size.y)
+#
+	#	mainscreen.cards_container.size.x = 0
+	#	mainscreen.cards_container.size.y = 0
+	#
+	#	mainscreen.cards_preview_whole.size.x = 0
+	#	mainscreen.cards_preview_whole.size.y = 0
+	#	mainscreen.cards_preview.size.x = 0
+	#	mainscreen.cards_preview.size.y = 0
+		
+		var list : Array = parsed_save["all_passive_indexes"].duplicate()
+		list.sort()
+			
+		for x in list.size():
+			
+				
+			if list[x] < 10000:
+				
+				
+				
+				var new = mainscreen.perk_display_0.duplicate()
+				mainscreen.perk_display_0.add_sibling(new)
+				new.visible = true
+				
+				var target : TextureRect = new.get_child(0)
+				var index = list[x]
+				target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
+				
+				
+				
+				
+		
+	#	mainscreen.perks_container.size.x = 0
+	#	mainscreen.perks_container.size.y = 0
+	#
+	#	mainscreen.perks_preview.custom_minimum_size.x == mainscreen.perks_container.size.x + 20
+	#	mainscreen.perks_preview.custom_minimum_size.y == mainscreen.perks_container.size.y + 40
+	#
+		
+		
+		
+		#mainscreen.perks_container.size.x = 0
+		mainscreen.perks_container.size.y = 0
+		
+		#mainscreen.perks_preview_whole.size.x = 0
+		mainscreen.perks_preview_whole.size.y = 0
+		mainscreen.perks_preview_whole.custom_minimum_size.x = 0
+		mainscreen.perks_preview_whole.custom_minimum_size.y = 0
+		
+		#mainscreen.perks_preview.size.x = 0
+		mainscreen.perks_preview.size.y = 0
+		#mainscreen.perks_preview.custom_minimum_size.x = 0
+		mainscreen.perks_preview.custom_minimum_size.y = 0
+		
+		
+		#mainscreen.perks_preview.custom_minimum_size.x = (mainscreen.perks_container.size.x *0.75) + 20
+		mainscreen.perks_container.size.y = 0
+		mainscreen.perks_preview.size.y = (mainscreen.perks_container.size.y *0.75) + 40
+		
+		#mainscreen.perks_preview_whole.custom_minimum_size.x = mainscreen.perks_preview.custom_minimum_size.x
+		mainscreen.perks_preview_whole.custom_minimum_size.y = mainscreen.perks_preview.size.y
+		
+		
+		mainscreen.save_preview.visible = true
+
+		mouse_in = true
+		if self.global_position.x > 650:
+			mainscreen.save_preview.global_position.x = self.global_position.x - (mainscreen.save_preview.size.x + 4)
+		else:
+			mainscreen.save_preview.global_position.x = self.global_position.x + 284
+			
+		mainscreen.save_preview.global_position.y = self.global_position.y# + 165
+	
+	var scroller : ScrollContainer = self.get_parent().get_parent()
+	scroller.ensure_control_visible(self)
+	
+func _on_focus_exited():
+	mouse_in = false
+	cover_box_click.visible = true
+	#self.modulate = Color.html("ffffff99")
+	mainscreen.save_preview.visible = false
+	reset_preview()

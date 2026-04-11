@@ -1,13 +1,14 @@
-[gd_scene load_steps=52 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=53 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
+[ext_resource type="StyleBox" uid="uid://bdsafmmo3tr8q" path="res://Graphics/UI/Buttons/skill_hover.tres" id="2_6lb8g"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
 [ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://kmhxhxcmo2pl" path="res://Graphics/UI/skills/trash2frame.gif" id="6_sxwjk"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]
@@ -887,6 +888,7 @@ offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
+theme_override_styles/focus = ExtResource("2_6lb8g")
 script = ExtResource("2_ks1l8")
 metadata/_edit_horizontal_guides_ = []
 
@@ -1694,6 +1696,8 @@ offset_right = 80.0
 offset_bottom = 37.0
 mouse_filter = 2
 
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

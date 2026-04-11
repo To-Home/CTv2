@@ -6,7 +6,13 @@ class_name MyPassiveButton
 @onready var skill_thumbnail = $SkillThumbnail
 
 
-var mainscreen : main
+var mainscreen : main:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
+			
 
 var stack : float = 1
 
@@ -44,6 +50,14 @@ var myindex :
 			myindex = int(value)
 		else:
 			myindex = value	
+			
+		
+		if myindex == null:
+			self.focus_mode = 0
+			
+		elif mainscreen != null:
+			if mainscreen.is_controller == true:
+				self.focus_mode = 2
 
 #COUNTER FOR HOW MANY SAME PERKS WE HAVE
 @onready var counter_text = $CounterText
@@ -70,6 +84,7 @@ var perk_count : float = 0:
 		
 		
 		
+
 
 func connect_signal():
 	print("///ADDING PASSIVE: " +  str(myindex) + "myindex")
@@ -564,3 +579,24 @@ func setup_text_ui():
 	adjust_font_size(tooltip_name_tag, 16, 8, 17)
 	adjust_font_size(tooltip_desc_tag, 16, 8, 59)
 	adjust_font_size(tooltip_name, 20, 8, 14)
+
+
+func _on_focus_entered():
+	_on_mouse_entered()
+	
+	var par = get_parent()
+	var ind = get_index()
+	
+	if par.get_child(ind + 1) != null:
+		focus_neighbor_right = par.get_child(ind + 1).get_path()
+	else:
+		focus_neighbor_right = NodePath("")
+		
+	if ind != 0:
+		focus_neighbor_left = par.get_child(ind - 1).get_path()
+	else:
+		focus_neighbor_left = NodePath("")
+		
+
+func _on_focus_exited():
+	_on_mouse_exited()

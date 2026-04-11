@@ -124,3 +124,20 @@ func setup_textsizes():
 	print("xxxxxxx", passive_tooltip_name_1.text)
 	adjust_font_size(passive_tooltip_name_1, 20, 8, 14)
 	
+
+
+func _on_focus_entered():
+	var x = get_parent().get_parent()
+	
+	if x is ScrollContainer:
+		x.ensure_control_visible(self)
+		
+	_on_mouse_entered()
+	
+	
+	
+
+
+func _on_focus_exited():
+	_on_mouse_exited()
+	

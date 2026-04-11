@@ -13,6 +13,9 @@ var mainscreen : main:
 		
 		myparent = get_parent()
 		
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
+		
 		
 @onready var tag_icons = $TagIcons
 
@@ -25,6 +28,15 @@ var mainscreen : main:
 var myindex:
 	set(value):
 		myindex = value
+		
+		
+		if myindex == null:
+			self.focus_mode = 0
+			
+		elif mainscreen != null:
+			if mainscreen.is_controller == true:
+				self.focus_mode = 2
+		
 		
 
 #full deck entry id
@@ -896,6 +908,9 @@ func _on_pressed():
 					skillmode_thumb.visible = false
 					skillmode_thumb_outline.visible = false
 					mainscreen.mode_move_target_1.skillmode_thumb.visible = false
+					
+					mainscreen.mode_move_target_1.grab_focus()
+					
 					mainscreen.mode_move_target_1 = null
 					
 					
@@ -1029,7 +1044,12 @@ func _on_pressed():
 						skillmode_thumb.visible = false
 						skillmode_thumb_outline.visible = false
 						
+						var ind = self.get_index()
+						if mainscreen.queued_skills.get_child(ind+1) != null:
+							mainscreen.queued_skills.get_child(ind+1).grab_focus()
+						
 						mainscreen.remove_skill(self)
+						
 						
 						
 						mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
@@ -1037,7 +1057,10 @@ func _on_pressed():
 						blip.play()
 						if mainscreen.modify_reset == true:
 							mainscreen.hand_mode_norm = true
-
+						
+						
+						
+						
 		#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
 		#					mainscreen.tutorial.unhighlight_nodes()
 		#					await get_tree().create_timer(1).timeout
@@ -1087,7 +1110,10 @@ func _on_pressed():
 		
 		else:
 			cant_move_audio.play()
-	
+
+
+	skill_tooltip.visible = false
+		
 @onready var blip = $blip
 
 @onready var popup = $Popup
@@ -1996,8 +2022,95 @@ func _ready():
 	adjust_font_size(tooltip_name_tag, 16, 8, 17)
 	adjust_font_size(type_tag, 16, 8, 16)
 	
+	
+	
 func setup_text_size():
 	
 	adjust_font_size(tooltip_desc_tag, 16, 8, 105)
 	adjust_font_size(tooltip_name, 20, 8, 16)
 	adjust_font_size(type_desc_1, 16, 8, 17)
+
+
+
+func _on_focus_entered():
+	_on_mouse_entered()
+	setup_focuses()
+	
+func setup_focuses():
+	var par = get_parent()
+	var ind = get_index()
+	
+	if view_only == false:
+		if par.get_child(ind + 1) != null:
+			if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
+				if self.get_index() == 5:
+					focus_neighbor_right = par.get_child(ind + 2).get_path()
+			else:
+				focus_neighbor_right = par.get_child(ind + 1).get_path()
+		else:
+			focus_neighbor_right = NodePath("")
+		if ind != 0:
+			if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 31:
+				if self.get_index() == 7:
+					focus_neighbor_left = par.get_child(ind -2).get_path()
+			else:
+				focus_neighbor_left = par.get_child(ind - 1).get_path()
+		else:
+			focus_neighbor_left = NodePath("")
+		
+		if mainscreen != null:
+			focus_neighbor_bottom = mainscreen.guide_combo.get_path()
+			focus_neighbor_top = mainscreen.remove_mode_button.get_path()
+			
+			
+	elif view_only == true:
+		if par.get_child(ind + 1) != null:
+			if par.get_child(ind + 1).visible == true:
+				focus_neighbor_right = par.get_child(ind + 1).get_path()
+		else:
+			focus_neighbor_right = NodePath("")
+			
+		if ind != 0:
+			if par.get_child(ind - 1).visible == true:
+				focus_neighbor_left = par.get_child(ind - 1).get_path()
+		else:
+			focus_neighbor_left = NodePath("")
+		
+		if par.get_child(ind + 10) != null:
+			if par.get_child(ind + 10).visible == true:
+				focus_neighbor_bottom = par.get_child(ind + 10).get_path()
+		else:
+			if par is deckdis:
+				if par.prev_page_button != null:
+					if ind%10 < 5:
+						focus_neighbor_bottom = par.prev_page_button
+					else:
+						focus_neighbor_bottom = par.next_page_button
+	
+			else:
+				focus_neighbor_bottom = NodePath("")
+		
+		if ind >= 10:
+			if par.get_child(ind - 10).visible == true:
+				focus_neighbor_top = par.get_child(ind - 10).get_path()
+		
+		else:
+			if par is deckdis:
+				if par.close_button != null:
+					focus_neighbor_top = par.close_button
+					
+		
+
+
+func _on_focus_exited():
+	_on_mouse_exited()
+	
+	if mouse_is_in == false:
+		if skill_tooltip_holder.get_child_count() > 0:
+			for x in skill_tooltip_holder.get_child_count():
+				skill_tooltip_holder.get_child(x).queue_free()
+		
+			skill_tooltip_holder.visible = false
+			skillmode_thumb.visible = false
+			skillmode_thumb_outline.visible = false
+			

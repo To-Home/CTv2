@@ -32,11 +32,15 @@ func highlight_node(target_node):
 	}
 	
 	target_node.reparent(mainscreen.highlighted_nodes)
-
+	
+	if tut_mouse_blocker.visible == false:
+		mainscreen.recursive_update_button_focus(target_node, 2)
+	
 func unhighlight_nodes():
 	var key = 0
 	
 	for x in highlighted_nodes.size():
+		mainscreen.recursive_update_button_focus(highlighted_nodes[key]["node"], 0)
 		var target = highlighted_nodes[key]["node"]
 		
 		target.reparent(highlighted_nodes[key]["prev_parent"])
@@ -45,6 +49,9 @@ func unhighlight_nodes():
 		highlighted_nodes.erase(key)
 		
 		key += 1
+	
+	
+	#mainscreen.recursive_update_button_focus(self, 2)
 	
 func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var label := target.duplicate()
@@ -162,6 +169,9 @@ func set_arrow_pos2(arrow_pos: Vector2):
 	
 
 func trigger_next_tutorial():
+	mainscreen.recursive_update_button_focus(mainscreen, 0)
+	mainscreen.recursive_update_button_focus(self, 2)
+		
 	if mainscreen.tuto_current_step == 1:
 		
 		#TUTORIAL COMPLETE
@@ -270,6 +280,8 @@ func trigger_next_tutorial():
 		mainscreen.new_message.stop()
 		
 		mainscreen.tuto_next.visible = true
+		
+		
 	
 	elif mainscreen.tuto_current_step == 2:
 		
@@ -567,6 +579,9 @@ func trigger_next_tutorial():
 		
 		#mainscreen.tuto_next.visible = true
 		
+		if mainscreen.is_controller == true:
+			mainscreen.tuto_next.visible = true
+			
 		
 
 	elif mainscreen.tuto_current_step == 9:
@@ -1185,8 +1200,8 @@ func trigger_next_tutorial():
 		unhighlight_nodes()
 		highlight_node(mainscreen.day_end_holder)
 		
-		mainscreen.end_day_shop.buy_perk_button.disabled = false
-		mainscreen.end_day_shop.buy_perk_button.modulate = Color(1, 1, 1, 1)
+		#mainscreen.end_day_shop.buy_perk_button.disabled = false
+		#mainscreen.end_day_shop.buy_perk_button.modulate = Color(1, 1, 1, 1)
 		
 		
 		#highlight_node(mainscreen.all_skills_box)
@@ -1659,11 +1674,16 @@ func trigger_next_tutorial():
 		highlight_node(mainscreen.token_text)
 		highlight_node(mainscreen.card_modes)
 		
+		mainscreen.recursive_update_button_focus(mainscreen.all_skills_box, 0)
+		
 		for x in mainscreen.queued_skills.get_children():
 			x.disabled = true
 			x.modulate = Color(0.5,0.5,0.5,1)
 			
 			if x.get_index() == 5 or x.get_index() == 7:
+				if mainscreen.is_controller == true:
+					x.focus_mode = 2
+					
 				x.disabled = false
 				x.modulate = Color(1,1,1,1)
 			
@@ -2394,7 +2414,10 @@ func trigger_next_tutorial():
 		await get_tree().create_timer(0.5).timeout
 		mainscreen._on_reroll_hand()
 		
+		if mainscreen.is_controller == true:
+			mainscreen.toggle_controller()
 		
+
 		#TUTORIAL COMPLETE
 		#ran this script at start
 #		if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres") == false:

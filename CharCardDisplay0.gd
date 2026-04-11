@@ -150,3 +150,19 @@ func setup_textsizes():
 	adjust_font_size(type_tag, 16, 8, 16)
 	adjust_font_size(tooltip_name, 20, 8, 14)
 	adjust_font_size(type_desc, 16, 8, 17)
+
+
+func _on_focus_entered():
+	var x = get_parent().get_parent()
+	
+	if x is ScrollContainer:
+		x.ensure_control_visible(self)
+		
+	_on_mouse_entered()
+	
+	
+		
+
+func _on_focus_exited():
+	_on_mouse_exited()
+	

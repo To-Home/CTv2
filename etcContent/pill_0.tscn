@@ -1,14 +1,17 @@
-[gd_scene load_steps=28 format=3 uid="uid://dg2rw0gxpy1nu"]
+[gd_scene load_steps=39 format=3 uid="uid://dg2rw0gxpy1nu"]
 
 [ext_resource type="Script" path="res://etcContent/pill_0.gd" id="1_04pk1"]
 [ext_resource type="Texture2D" uid="uid://bu1arh6xqd0yw" path="res://Graphics/UI/consumable/empty1.png" id="2_jvull"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="3_ep0kv"]
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="4_8g2hw"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="4_8g2hw"]
+[ext_resource type="StyleBox" uid="uid://t6e1c0y5w72l" path="res://Graphics/UI/Buttons/panel_hover.tres" id="5_ycv5n"]
 [ext_resource type="AudioStream" uid="uid://b4wn0lgq663w" path="res://SFX/Pill Use High.wav" id="7_84ruv"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="8_5e8eq"]
 [ext_resource type="AudioStream" uid="uid://b6x6n0mu3nhj0" path="res://SFX/Pill Discard.wav" id="8_r216y"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="9_24htg"]
 [ext_resource type="AudioStream" uid="uid://j05drji43v64" path="res://SFX/Click.wav" id="9_q2wug"]
+[ext_resource type="Texture2D" uid="uid://bpwgl2dnxlk7e" path="res://Graphics/UI/consumable/pill_focus.png" id="10_2aqlg"]
+[ext_resource type="Script" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="12_ti1mr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1gho"]
 texture = ExtResource("3_ep0kv")
@@ -49,6 +52,17 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.517897, 0.1894, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tsy41"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8uiqm"]
+texture = SubResource("CompressedTexture2D_tsy41")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.356863, 1, 0.627451, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nkexd"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -122,6 +136,27 @@ _data = {
 "Shake": SubResource("Animation_se3rj")
 }
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfdyy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cf631"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ptjk6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xd0la"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gdjt"]
+texture = ExtResource("10_2aqlg")
+
+[sub_resource type="Texture2D" id="Texture2D_2icsi"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("12_ti1mr")
+path = "ControllerPill"
+show_mode = 0
+force_controller_icon_style = -1
+force_type = 0
+force_device = 16
+
 [node name="pill0" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -166,6 +201,8 @@ offset_left = 3.0
 offset_top = 3.0
 offset_right = 121.0
 offset_bottom = 35.0
+focus_neighbor_top = NodePath("../../FocusButton")
+focus_neighbor_bottom = NodePath("../SellButton")
 focus_mode = 0
 theme = ExtResource("4_8g2hw")
 theme_override_colors/font_color = Color(0.733333, 1, 0.764706, 0.772549)
@@ -173,6 +210,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_hduev")
 theme_override_styles/hover = SubResource("StyleBoxTexture_j8hen")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8dp62")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8uiqm")
 text = "USE"
 
 [node name="SellButton" type="Button" parent="InteractButton"]
@@ -182,6 +220,7 @@ offset_top = 39.0
 offset_right = 120.0
 offset_bottom = 71.0
 auto_translate = false
+focus_neighbor_top = NodePath("../UseButton")
 focus_mode = 0
 theme = ExtResource("4_8g2hw")
 theme_override_colors/font_color = Color(1, 0.823529, 0.792157, 0.760784)
@@ -189,6 +228,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_5wmnm")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ayib2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_viuaj")
+theme_override_styles/focus = ExtResource("5_ycv5n")
 text = "DISCARD"
 
 [node name="PillTooltip" type="Panel" parent="."]
@@ -332,7 +372,39 @@ libraries = {
 "": SubResource("AnimationLibrary_i4834")
 }
 
+[node name="FocusButton" type="Button" parent="."]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = -19.0
+offset_top = -21.0
+offset_right = 31.0
+offset_bottom = 29.0
+scale = Vector2(0.8, 0.8)
+focus_neighbor_bottom = NodePath("../InteractButton/UseButton")
+focus_mode = 0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kfdyy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cf631")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ptjk6")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xd0la")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3gdjt")
+
+[node name="ControllerPillHotkey" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = -41.0
+offset_right = 114.0
+offset_bottom = 59.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_2icsi")
+
 [connection signal="mouse_entered" from="PillImage" to="." method="_on_pill_image_mouse_entered"]
 [connection signal="mouse_exited" from="PillImage" to="." method="_on_pill_image_mouse_exited"]
+[connection signal="visibility_changed" from="InteractButton" to="." method="_on_interact_button_visibility_changed"]
 [connection signal="pressed" from="InteractButton/UseButton" to="." method="_on_use_button_pressed"]
 [connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed"]
+[connection signal="focus_entered" from="FocusButton" to="." method="_on_focus_button_focus_entered"]
+[connection signal="focus_exited" from="FocusButton" to="." method="_on_focus_button_focus_exited"]
+[connection signal="pressed" from="FocusButton" to="." method="_on_focus_button_pressed"]

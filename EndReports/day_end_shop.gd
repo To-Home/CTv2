@@ -7,6 +7,10 @@ class_name dayend_shop
 var mainscreen : main :
 	set(value):
 		mainscreen = value
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
+			#slot_1_button.grab_focus()
+			
 		#setup()
 
 @onready var confirm_panel = $Shop/ConfirmNode/ConfirmPanel
@@ -483,7 +487,8 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 	else:
 		target.size.x = original_size
 	
-	
+@onready var pool_gift = $Shop/SelectCardPool/PoolGift
+
 func _input(event):
 	
 
@@ -540,7 +545,69 @@ func _input(event):
 			
 			
 	
+	if event.is_action_pressed("ControllerX"):
+		print("@@@@@@@@@@ 0")
+		if select_delete_pool.visible == true:
+			delete_pool_1_button.grab_focus()
+			print("@@@@@@@@@@ 1")
+		
+		elif select_card_pool.visible == true:
+			if pool_choice_1.visible == true:
+				pool_choice_1_button.grab_focus()
+				print("@@@@@@@@@@ 2")
+			elif pool_gift.visible == true:
+				gift_pill_button_1.grab_focus()
+				print("@@@@@@@@@@ 3")
+		
+		elif weekly_event.visible == true:
+			slot_event_button.grab_focus()
+			print("@@@@@@@@@@ 4")
+		elif real_shop.visible == true:
+			pill_button_1.grab_focus()
+			print("@@@@@@@@@@ 5")
+		elif passive_slot_1.visible == true:
+			slot_p_1_button.grab_focus()
+			print("@@@@@@@@@@ 6")
+		elif slot_1.visible == true:
+			slot_1_button.grab_focus()
+			print("@@@@@@@@@@ 7")
+		
+		print("@@@@@@@@@@@", get_viewport().gui_get_focus_owner())
+	
 
+	if event.is_action_pressed("ControllerRt"):
+		if (mainscreen.start_button_contro.visible == false or mainscreen.start_day_button.disabled == true) and (mainscreen.next_button_control.visible == false or mainscreen.next_button.disabled == true):
+			print("@@@@@@@@@@ 0")
+			if select_delete_pool.visible == true:
+				delete_confirm_pool_button.grab_focus()
+				print("@@@@@@@@@@ 1")
+			
+			elif select_card_pool.visible == true:
+				if confirm_pool_button.visible == true:
+					confirm_pool_button.grab_focus()
+					print("@@@@@@@@@@ 2")
+				elif confirm_gift_pool_button.visible == true:
+					confirm_gift_pool_button.grab_focus()
+					print("@@@@@@@@@@ 3")
+			
+			elif weekly_event.visible == true:
+				confirm_event_button.grab_focus()
+				print("@@@@@@@@@@ 4")
+				
+			elif confirm_button.visible == true:
+				confirm_button.grab_focus()
+				print("@@@@@@@@@@ 6")
+				
+			elif passives_panel.visible == true:
+				confirm_passive_button.grab_focus()
+				print("@@@@@@@@@@ 7")
+			
+			print("@@@@@@@@@@@", get_viewport().gui_get_focus_owner())
+		
+		
+			
+			
+		
 func _ready():
 	
 	set_all_scales(mainscreen.bigger_tooltips)
@@ -1420,7 +1487,9 @@ func _ready():
 	elif (mainscreen.today_rework_day - 1)%5 != 0:# or mainscreen.today_rework_day == 1):
 		
 		_on_new_cards_button_pressed()
-		
+		if slot_1_button.visible == true:
+			slot_1_button.grab_focus()
+			
 		if mainscreen.tuto_current_step == 18 or mainscreen.tuto_current_step == 18.1 or mainscreen.tuto_current_step == 18.2:
 			#confirm_button.disabled = true
 			reroll_shop_button.disabled = true
@@ -1454,6 +1523,8 @@ func _ready():
 		passives_panel.visible = false
 		
 		weekly_event.visible = true
+		
+		confirm_event_button.grab_focus()
 		
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
@@ -1497,12 +1568,16 @@ func _ready():
 #
 #		load_card_pool_selection()
 		
+	if mainscreen.is_controller == true:
+		chart_title.text = "[img=35]res://Graphics/UI/controllerIcon/x_shop.tres[/img] " + tr(chart_title.text)
+	
 	
 	setup_text_ui()
 	setup_tooltip_ui()
 	
 	GodotLogger.info("SHOP LOADED", self)
 	#_on_slot_4_button_pressed()
+	
 	
 	
 #		enter_shop_button.disabled = true
@@ -2275,6 +2350,9 @@ var passive_add_target: String = "":
 
 
 func _on_skip_passive_button_pressed():
+	
+	mainscreen.tokens += refund_token
+	
 	click_sfx.play()
 	
 	
@@ -4145,9 +4223,9 @@ func _on_confirm_button_pressed():
 		
 		mainscreen.start_day_button.disabled = false
 		#mainscreen.start_day_button_shine.visible = true
-		
+		pill_button_1.grab_focus()
 		mainscreen.save()
-	
+		
 	if mainscreen.tuto_current_step == 19:
 		mainscreen.tuto_current_step += 1
 		
@@ -4249,6 +4327,8 @@ func load_card_pool_selection():
 	
 	
 	select_card_pool.visible = true
+	pool_choice_1_button.grab_focus()
+	
 	
 
 
@@ -4371,6 +4451,7 @@ func load_delete_pool_screen():
 	
 	
 	select_delete_pool.visible = true
+	delete_pool_1_button.grab_focus()
 	
 	
 @onready var confirm_pool_button = $Shop/SelectCardPool/ConfirmPool/ConfirmPoolButton
@@ -4689,6 +4770,11 @@ func _on_confirm_pool_button_pressed():
 	
 	pool_gift_ani.speed_scale = 1 / Engine.time_scale
 	pool_gift_ani.play("PoolGiftTransition")
+	
+	refund_token = 10
+	
+	confirm_label_discard_gift.text = tr("[center]SKIP") + "\n(+" + str(refund_token) + tr(" TOKENS") + ")"
+
 	event_fin_audio.play()
 
 			
@@ -4847,6 +4933,8 @@ func _on_discard_gift_pool_button_pressed():
 	event_fin_audio.play()
 	pool_already_sel = true
 	
+	mainscreen.tokens += refund_token
+	
 	if mainscreen.today_rework_day == 1:
 		if selected_pool != null and selected_pool < 999:
 			mainscreen.id_pool += [selected_pool]
@@ -4965,7 +5053,7 @@ func reroll_perks():
 
 	slot_p_1_button.disabled = false
 	slot_p_2_button.disabled = false
-	buy_perk_button.disabled = false
+	#buy_perk_button.disabled = false
 	
 	var c
 	var approved
@@ -5096,7 +5184,7 @@ func reroll_perks():
 func reroll_cursed_perks():
 	slot_p_1_button.disabled = false
 	slot_p_2_button.disabled = false
-	buy_perk_button.disabled = false
+	#buy_perk_button.disabled = false
 	
 	var c
 	var approved
@@ -5568,6 +5656,8 @@ func _on_perk_buy_button_mouse_exited():
 @onready var highlight_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/HighlightPerkButton
 @onready var perk_tooltip_holder = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkTooltipHolder
 
+var refund_token = 10
+
 func _on_buy_perk_button_pressed():
 	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
 	if perk_cost_real < 0:
@@ -5619,6 +5709,11 @@ func _on_buy_perk_button_pressed():
 			rareshop_sfx.play()
 			mainscreen.tokens -= perk_cost_real
 			
+			var ttt = roundi(float(perk_cost_real) * 0.5)
+			refund_token = ttt
+			
+			
+			skip_perk_label.text = tr("[center]SKIP") + "\n(+" + str(refund_token) + tr(" TOKENS") + ")"
 			
 			mainscreen.temp_additional_perk_cost += 5
 			
@@ -5671,6 +5766,8 @@ func _on_buy_perk_button_pressed():
 			
 			if mainscreen.tuto_current_step == 22:
 				mainscreen.tuto_current_step += 1
+			
+			
 		
 	else:
 		nobuy_sfx.play()
@@ -5696,6 +5793,9 @@ func show_passive_selection_screen():
 		passive_slot_2.visible = true
 		passive_slot_3.visible = true
 		passives_panel.visible = true
+		
+		slot_p_1_button.grab_focus()
+		
 		
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
@@ -6041,7 +6141,14 @@ func glitch_setup_pool():
 	confirm_gift_pool_button.disabled = false
 	discard_gift_pool_button.disabled = false
 	
-
+	confirm_gift_pool_button.visible = true
+	discard_gift_pool_button.visible = true
+	
+	confirm_gift_pool_button.focus_neighbor_left = pool_choice_2_button.get_path()
+	discard_gift_pool_button.focus_neighbor_left = pool_choice_2_button.get_path()
+	
+	mainscreen.start_day_button.disabled = true
+	
 @onready var pill_title = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Control/Control/PriceVarFrame/PillTitle
 @onready var perk_title = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/Control/PriceVarFrame/PerkTitle
 
@@ -6076,7 +6183,7 @@ func setup_text_ui():
 	adjust_font_size(chart_title, 35, 8, 231)
 
 	adjust_font_size(confirm_label_gift, 20, 8, 22)	
-	adjust_font_size(confirm_label_discard_gift, 20, 8, 24)
+	adjust_font_size_2_line(confirm_label_discard_gift, 20, 8, 12)
 	adjust_font_size(confirm_label_main, 20, 8, 15)
 	adjust_font_size(confirm_label_event, 20, 8, 61)
 	adjust_font_size(confirm_label_lost, 20, 8, 61)
@@ -6088,8 +6195,8 @@ func setup_text_ui():
 	adjust_font_size_2_line(pool_2_desc, 16, 8, 56)
 	
 	
-	adjust_font_size_2_line(confirm_perk_label, 24, 8, 20)
-	adjust_font_size(skip_perk_label, 24, 8, 12)
+	adjust_font_size(confirm_perk_label, 24, 8, 23)
+	adjust_font_size_2_line(skip_perk_label, 24, 8, 12)
 	
 @onready var tooltip_name_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipNameTagPill1
 @onready var tooltip_desc_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipDescTagPill1
@@ -6195,3 +6302,196 @@ func setup_tooltip_ui():
 	adjust_font_size(gift_pill_tooltip_name_1, 16, 8, 14)
 	
 
+
+
+func _on_slot_1_button_focus_entered():
+	_on_slot_1_button_mouse_entered()
+
+
+func _on_slot_1_button_focus_exited():
+	_on_slot_1_button_mouse_exited()
+
+
+func _on_slot_2_button_focus_entered():
+	_on_slot_2_button_mouse_entered()
+
+
+func _on_slot_2_button_focus_exited():
+	_on_slot_2_button_mouse_exited()
+	
+
+func _on_slot_3_button_focus_entered():
+	_on_slot_3_button_mouse_entered()
+
+
+func _on_slot_3_button_focus_exited():
+	_on_slot_3_button_mouse_exited()
+
+
+func _on_slot_4_button_focus_entered():
+	_on_slot_4_button_mouse_entered()
+
+
+func _on_slot_4_button_focus_exited():
+	_on_slot_4_button_mouse_exited()
+	
+
+func _on_slot_5_button_focus_entered():
+	_on_slot_5_button_mouse_entered()
+
+
+func _on_slot_5_button_focus_exited():
+	_on_slot_5_button_mouse_exited()
+
+
+func _on_slot_6_button_focus_entered():
+	_on_slot_6_button_mouse_entered()
+
+
+func _on_slot_6_button_focus_exited():
+	_on_slot_6_button_mouse_exited()
+
+
+
+func _on_slot_event_button_focus_entered():
+	_on_slot_event_button_mouse_entered()
+
+
+func _on_slot_event_button_focus_exited():
+	_on_slot_event_button_mouse_exited()
+
+
+
+
+func _on_slot_p_1_button_focus_entered():
+	_on_slot_p_1_button_mouse_entered()
+
+
+func _on_slot_p_1_button_focus_exited():
+	_on_slot_p_1_button_mouse_exited()
+
+
+
+func _on_slot_p_2_button_focus_entered():
+	_on_slot_p_2_button_mouse_entered()
+
+
+func _on_slot_p_2_button_focus_exited():
+	_on_slot_p_2_button_mouse_exited()
+
+
+func _on_slot_p_3_button_focus_entered():
+	_on_slot_p_3_button_mouse_entered()
+
+
+func _on_slot_p_3_button_focus_exited():
+	_on_slot_p_3_button_mouse_exited()
+
+
+func _on_pill_button_1_focus_entered():
+	_on_pill_button_mouse_entered()
+
+func _on_pill_button_1_focus_exited():
+	_on_pill_button_mouse_exited()
+	
+	if mouse_in_pill1 == false:
+		if pill_1_tooltip_holder.get_child_count() > 0:
+			for x in pill_1_tooltip_holder.get_child_count():
+				pill_1_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_pill_1_button.visible = false
+	
+	
+
+func _on_pill_button_2_focus_entered():
+	_on_pill_button_2_mouse_entered()
+
+
+func _on_pill_button_2_focus_exited():
+	_on_pill_button_2_mouse_exited()
+	
+	if mouse_in_pill2 == false:
+		if pill_2_tooltip_holder.get_child_count() > 0:
+			for x in pill_2_tooltip_holder.get_child_count():
+				pill_2_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_pill_2_button.visible = false
+		
+
+func _on_pool_choice_1_button_focus_entered():
+	_on_pool_choice_1_button_mouse_entered()
+
+
+func _on_pool_choice_1_button_focus_exited():
+	_on_pool_choice_1_button_mouse_exited()
+
+
+func _on_pool_choice_2_button_focus_entered():
+	_on_pool_choice_2_button_mouse_entered()
+
+
+func _on_pool_choice_2_button_focus_exited():
+	_on_pool_choice_2_button_mouse_exited()
+	
+	
+
+
+func _on_gift_pill_button_1_focus_entered():
+	_on_gift_pill_button_1_mouse_entered()
+
+
+func _on_gift_pill_button_1_focus_exited():
+	_on_gift_pill_button_1_mouse_exited()
+
+
+
+func _on_delete_pool_1_button_focus_entered():
+	_on_delete_pool_1_button_mouse_entered()
+
+
+func _on_delete_pool_1_button_focus_exited():
+	_on_delete_pool_1_button_mouse_exited()
+
+
+func _on_delete_pool_2_button_focus_entered():
+	_on_delete_pool_2_button_mouse_entered()
+
+
+func _on_delete_pool_2_button_focus_exited():
+	_on_delete_pool_2_button_mouse_exited()
+
+
+func _on_delete_pool_3_button_focus_entered():
+	_on_delete_pool_3_button_mouse_entered()
+
+
+func _on_delete_pool_3_button_focus_exited():
+	_on_delete_pool_3_button_mouse_exited()
+
+
+func _on_delete_pool_4_button_focus_entered():
+	_on_delete_pool_4_button_mouse_entered()
+
+
+func _on_delete_pool_4_button_focus_exited():
+	_on_delete_pool_4_button_mouse_exited()
+	
+@onready var gift_pill_button_1 = $Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1
+
+func grabfocus_to_giftpill():
+	gift_pill_button_1.grab_focus()
+
+
+
+
+func _on_perk_buy_button_focus_entered():
+	if mainscreen != null:
+		perk_buy_button.focus_neighbor_right = mainscreen.start_day_button.get_path()
+
+func _on_perk_buy_button_focus_exited():
+	if mouse_in_perk_buy == false:
+		if perk_tooltip_holder.get_child_count() > 0:
+			for x in perk_tooltip_holder.get_child_count():
+				perk_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_perk_button.visible = false

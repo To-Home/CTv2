@@ -47,6 +47,13 @@ var enable_flash = true
 var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 func _ready():
 	
+#	var connected_joypads = Input.get_connected_joypads()
+#
+#	if connected_joypads.size() > 0:
+#		is_controller = true
+#
+#		play_button.grab_focus()
+		
 	if RenderingServer.get_rendering_device() != null:
 		pass
 	else:
@@ -267,6 +274,9 @@ INSIDER TRADING
 			
 			if parsed_save.has("last_difficulty") == false:
 				parsed_save["last_difficulty"] = global_save_data.last_difficulty
+			elif parsed_save["last_difficulty"] == null:
+				parsed_save["last_difficulty"] = -1
+				
 			if parsed_save.has("last_char") == false:
 				parsed_save["last_char"] = global_save_data.last_char
 			
@@ -283,8 +293,10 @@ INSIDER TRADING
 			var new_save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
 			new_save_file.store_string(jsonstring)  # Writes your clean JSON
 			new_save_file.close()
+		
+		if parsed_save["last_difficulty"] != null:
+			SaveNum.difficulty = parsed_save["last_difficulty"]
 			
-		SaveNum.difficulty = parsed_save["last_difficulty"]
 		SaveNum.current_char = parsed_save["last_char"]
 		
 		
@@ -887,8 +899,9 @@ func popup_next_alert():
 			char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
 			char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
 			
-			
 	
+		if is_controller == true:
+			achievement_confirm_button.grab_focus()
 
 @onready var timer = $chart/Timer
 
@@ -905,18 +918,124 @@ func _on_timer_timeout():
 			target.queue_free()
 		
 @onready var main_camera = $MainCamera
+@onready var scroll_container_char = $ConfirmScreen/ScrollContainerChar
 
 var mouse_move = true
 
+@onready var cursor_hide_timer = $CursorHideTimer
+
+
 func _input(event):
+	
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.2):
+		if is_controller == false:
+			#Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+				
+			is_controller = true
+			print("SWAPPED TO JOYPAD")
+			
+		cursor_hide_timer.wait_time = 3
+		cursor_hide_timer.start()
+			
+			
+	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventScreenDrag or (event is InputEventMouseMotion and event.relative.length() > 2.0):
+		if is_controller == true:
+			
+			cursor_hide_timer.stop()
+			#cursor_hide_timer.start()
+			
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			#is_controller = false
+			print("SWAPPED TO KEYMOU")
+#
+#	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+#		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+#		print("SWAPPED TO TOUCH")
+		
 	if mouse_move == true:
 		if event is InputEventMouseMotion:
 			var drag_mult = 0.05
 			main_camera.drag_horizontal_offset = (1*drag_mult)*((main_camera.global_position.x - get_global_mouse_position().x) - 640)/ (-640 - 640)-(0.5*drag_mult)
 			main_camera.drag_vertical_offset = (1*drag_mult)*((main_camera.global_position.y - get_global_mouse_position().y) - 180)/ (-180 - 180)-(0.5*drag_mult)
 	
-
+	if event.is_action_pressed("ControllerCancel"):
+		if select_data.visible == true:
+			_on_select_back_pressed()
+			
+		elif confirm_screen.visible == true:
+			if preview_blocker.visible == true:
+				_on_preview_hover_button_mouse_exited()
+				
+			else:
+				_on_confirm_back_pressed()
 	
+		elif credits.visible == true:
+			_on_credits_coverer_pressed()
+		elif translate_menu.visible == true:
+			_on_close_translation_button_pressed()
+		elif history_window.visible == true:
+			_on_close_history_button_pressed()
+		elif collections.visible == true:
+			_on_collections_coverer_pressed()
+		elif setting_coverer.visible == true:
+			_on_setting_coverer_pressed()
+		elif profile_pop_up_window.visible  == true:
+			pop_up_clear_button_2.pressed.emit()
+			
+	if preview_blocker.visible == false and confirm_screen.visible == true and (confirm_no_data.visible == true or confirm_no_data_locked.visible == true):
+		
+		if Input.is_action_just_pressed("ControllerAltNext", false):
+			if next_difficulty.disabled == false:
+				_on_next_difficulty_pressed()
+				
+		if Input.is_action_just_pressed("ControllerAltPrev", false):
+			if prev_difficulty.disabled == false:
+				_on_prev_difficulty_pressed()
+				
+				
+		if Input.is_action_just_pressed("ControllerAltUp", false):
+			if char_container.get_child(0).button_pressed == false:
+				
+				var target = 0
+				for x in char_container.get_children():
+					if x is Button:
+						if x.button_pressed == true:
+							x.button_pressed = false
+							target = x.get_index() - 1
+				
+				char_container.get_child(target).button_pressed = true
+				char_container.get_child(target).pressed.emit()
+				
+				scroll_container_char.ensure_control_visible(char_container.get_child(target))
+				
+				
+		if Input.is_action_just_pressed("ControllerAltDown", false):
+			if char_container.get_child(char_container.get_child_count() - 1).button_pressed == false:
+				
+				
+				var target = 0
+				
+				for x in char_container.get_children():
+					if x is Button:
+						if x.button_pressed == true:
+							x.button_pressed = false
+							target = x.get_index() + 1
+				
+				char_container.get_child(target).button_pressed = true
+				char_container.get_child(target).pressed.emit()
+				
+				scroll_container_char.ensure_control_visible(char_container.get_child(target))
+				
+				
+				
+		
+	if settings_button.visible == true:
+		if event.is_action_pressed("ControllerSettings"):
+			_on_settings_button_pressed()
+			
+				
+		
+		
 #	if event.is_action_pressed("ui_left"):
 #		queued_alerts += ["2"]
 #		queued_alerts += ["3"]
@@ -953,6 +1072,12 @@ func _on_play_button_pressed():
 	title_img.visible = false
 	
 	select_data.visible = true
+	
+	hide_main_buttons()
+	
+	if is_controller == true:
+		save_1.grab_focus()
+		
 
 func _on_exit_button_pressed():
 	click_audio.play()
@@ -1088,6 +1213,9 @@ func _on_save_1_pressed():
 	update_portrait()
 	display_save_info()
 	
+	if is_controller == true:
+		confirm_load.grab_focus()
+	
 	
 func display_save_info():
 	if FileAccess.file_exists("user://save" + str(SaveNum.save_number) + "/savegame" + str(SaveNum.save_number) + ".tres"):
@@ -1220,6 +1348,9 @@ func _on_save_2_pressed():
 	update_portrait()
 	display_save_info()
 	
+	if is_controller == true:
+		confirm_load.grab_focus()
+	
 
 func _on_save_3_pressed():
 	click_audio.play()
@@ -1232,10 +1363,13 @@ func _on_save_3_pressed():
 	update_portrait()
 	display_save_info()
 	
+	if is_controller == true:
+		confirm_load.grab_focus()
+	
 
 @onready var select_profile_pic = $ConfirmScreen/ConfirmNoData/SelectProfilePic
 
-@onready var char_container = $ConfirmScreen/ScrollContainer/CharContainer
+@onready var char_container = $ConfirmScreen/ScrollContainerChar/CharContainer
 
 
 var portrait_id : int = 1:
@@ -1377,8 +1511,14 @@ func check_can_start():
 		tutorial_toggle_button.button_pressed = false
 		
 		confirm_no_data_tut.visible = false
+		
+		if tutorial_toggle_button.has_focus() == true:
+			preview_hover_button.grab_focus()
+			
+		
 		tutorial_toggle_button.visible = false
 		dash_tut.visible = false
+		
 	
 	else:
 		tutorial_toggle_button.disabled = false
@@ -1446,6 +1586,10 @@ func update_portrait():
 		tutorial_toggle_button.button_pressed = false
 		
 		confirm_no_data_tut.visible = false
+		
+		if tutorial_toggle_button.has_focus() == true:
+			preview_hover_button.grab_focus()
+		
 		tutorial_toggle_button.visible = false
 		dash_tut.visible = false
 		
@@ -1510,13 +1654,16 @@ func update_portrait():
 @onready var confirm_close = $ConfirmScreen/ConfirmButtons/ConfirmClose
 @onready var confirm_back = $ConfirmScreen/ConfirmButtons/ConfirmBack
 
-@onready var char_1 = $ConfirmScreen/ScrollContainer/CharContainer/Char1
-@onready var char_2 = $ConfirmScreen/ScrollContainer/CharContainer/Char2
-@onready var char_3 = $ConfirmScreen/ScrollContainer/CharContainer/Char3
-@onready var char_4 = $ConfirmScreen/ScrollContainer/CharContainer/Char4
-@onready var char_5 = $ConfirmScreen/ScrollContainer/CharContainer/Char5
-@onready var char_6 = $ConfirmScreen/ScrollContainer/CharContainer/Char6
-@onready var char_7 = $ConfirmScreen/ScrollContainer/CharContainer/Char7
+
+@onready var char_1 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char1
+@onready var char_4 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char4
+@onready var char_2 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char2
+@onready var char_3 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char3
+@onready var char_5 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char5
+@onready var char_6 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char6
+@onready var char_7 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char7
+@onready var char_8 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char8
+
 
 
 @onready var confirm_name_data = $ConfirmScreen/ConfirmData/ConfirmNameData
@@ -1647,7 +1794,8 @@ func update_colors():
 		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
 		
 		
-			
+		
+		
 @onready var select_difficulty_text = $ConfirmScreen/ConfirmNoData/SelectDifficultyText
 @onready var tutorial_toggle_button = $ConfirmScreen/ConfirmNoData/TutorialToggleButton
 
@@ -1792,6 +1940,9 @@ func _on_select_back_pressed():
 	
 	main_buttons.visible = true
 	control.visible = true
+	
+	show_main_buttons()
+	
 
 
 func _on_profile_pic_frame_mouse_entered():
@@ -1891,10 +2042,15 @@ func _on_confirm_delete_pressed():
 func _on_confirm_back_pressed():
 	#confirm_no_data.visible = true
 	#confirm_no_data_locked.visible = false
+	
+	
+	
 	back_audio.play()
 	confirm_screen.visible = false
 	select_data.visible = true
-
+	
+	if is_controller == true:
+		save_1.grab_focus()
 
 
 
@@ -2242,6 +2398,11 @@ func trigger_simple_popup(title_text:String, desc_text:String, mode = 1):
 	#button_coverer.visible = true
 	popup_mode = mode
 	
+	if is_controller == true:
+		pop_up_clear_button.grab_focus()
+	
+	
+	
 var selected_file : String
 
 func _on_pop_up_clear_button_pressed():
@@ -2292,7 +2453,9 @@ func _on_pop_up_clear_button_pressed():
 		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
 		save_file.store_string(jsonstring)  # Writes your clean JSON
 		save_file.close()
-
+	
+	show_main_buttons()
+	
 
 ## Empty a directory (recursive)
 func empty_dir(input_dir_path: String):
@@ -2318,7 +2481,7 @@ func remove_dir_files(input_dir: String):# does not remove subfolders ugh
 		dir.remove(file)
 
 	return true
-
+	
 
 func _on_pop_up_clear_button_2_pressed():
 	if popup_mode == 1:
@@ -2326,10 +2489,17 @@ func _on_pop_up_clear_button_2_pressed():
 		profile_pop_up_window.visible = false
 		select_data.visible = true
 		control.visible = true
+	
+		if is_controller == true:
+			save_1.grab_focus()
+		
 	else:
+		
 		click_audio.play()
 		profile_pop_up_window.visible = false
-
+		show_main_buttons()
+		
+	
 
 
 
@@ -2425,6 +2595,9 @@ func _on_settings_button_pressed():
 	setting_holder.add_child(settings_scene)
 	settings_scene.mainscreen = self
 	setting_coverer.visible = true
+	
+	hide_main_buttons()
+	
 
 
 @onready var filter_2 = $Filter2
@@ -2560,7 +2733,10 @@ func _on_setting_coverer_pressed():
 		settings_scene.queue_free()
 	
 	setting_coverer.visible = false
-
+	
+	show_main_buttons()
+	
+	
 
 func save_settings():
 	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
@@ -2721,11 +2897,15 @@ func meta_backup():
 func _on_credits_button_pressed():
 	credits.visible = true
 	click_audio.play()
+	hide_main_buttons()
+	
 	
 
 
 func _on_credits_coverer_pressed():
 	credits.visible = false
+	
+	show_main_buttons()
 	
 
 func _on_credits_button_mouse_entered():
@@ -2817,13 +2997,18 @@ func _on_start_screen_tree_exiting():
 
 func _on_translate_button_pressed():
 	translate_menu.visible = true
-
+	
+	hide_main_buttons()
+	
+	if is_controller == true:
+		english_button.grab_focus()
 
 
 func _on_close_translation_button_pressed():
 	translate_menu.visible = false
 	
-
+	show_main_buttons()
+	
 
 
 
@@ -3061,6 +3246,8 @@ func _on_history_button_pressed():
 	
 	click_audio.play()
 	
+	hide_main_buttons()
+	
 	if history_container.get_child_count() == 0:
 		
 		if DirAccess.dir_exists_absolute("user://archive") == false:
@@ -3148,8 +3335,13 @@ func _on_history_button_pressed():
 		
 		winrate_label.text = desc_pt1 + desc_pt2
 		adjust_font_size(winrate_label, 24,8,6)
-			
-
+		
+	
+	if history_container.get_child_count() == 0:
+		delete_history_button.grab_focus()
+	else:
+		history_container.get_child(0).grab_focus()
+	
 
 func _on_history_box_0_mouse_entered():
 	pass # Replace with function body.
@@ -3165,6 +3357,8 @@ func _on_close_history_button_pressed():
 		target.queue_free()
 	
 	history_window.visible = false
+	
+	show_main_buttons()
 	
 	#history_window.get_child(0).queue_free()
 
@@ -3310,6 +3504,21 @@ func _on_preview_hover_button_mouse_entered():
 @onready var preview_frame_cont = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewFrameCont
 
 func _on_preview_hover_button_mouse_exited():
+	if is_controller == true:
+			
+		tutorial_toggle_button.focus_mode = 2
+		preview_hover_button.focus_mode = 2
+		
+		confirm_close.focus_mode = 2
+		confirm_back.focus_mode = 2
+		
+		confirm_load.focus_mode = 2
+		confirm_delete.focus_mode = 2
+		
+		achievement_confirm_button.focus_mode = 2
+		
+		preview_hover_button.grab_focus()
+	
 	preview_blocker.visible= false
 	preview_frame_cont.visible = false
 	for x in char_perks_container.get_child_count() - 1:
@@ -3427,7 +3636,6 @@ func _on_char_7_pressed():
 		update_portrait()
 	
 	
-@onready var char_8 = $ConfirmScreen/ScrollContainer/CharContainer/Char8
 
 func _on_char_8_pressed():
 	if confirm_data.visible == false:
@@ -3467,7 +3675,9 @@ func _on_confirm_close_pressed():
 	back_audio.play()
 	confirm_screen.visible = false
 	control.visible = true
-
+	
+	show_main_buttons()
+	
 
 func _on_update_log_button_pressed():
 	crash_error.visible = true
@@ -4135,6 +4345,8 @@ func format_text(target: String):
 func _on_preview_hover_button_toggled(button_pressed):
 	if button_pressed == true:
 		_on_preview_hover_button_mouse_entered()
+		
+		
 	else:
 		_on_preview_hover_button_mouse_exited()
 
@@ -4154,6 +4366,25 @@ func _on_close_preview_button_pressed():
 func _on_preview_hover_button_pressed():
 	if confirm_load.disabled == false:
 		_on_preview_hover_button_mouse_entered()
+		
+		
+		
+		if is_controller == true:
+			if char_cards_container.get_child(1) is temp_skill:
+				char_cards_container.get_child(1).grab_focus()
+		
+		
+		tutorial_toggle_button.focus_mode = 0
+		preview_hover_button.focus_mode = 0
+		
+		confirm_close.focus_mode = 0
+		confirm_back.focus_mode = 0
+		
+		confirm_load.focus_mode = 0
+		confirm_delete.focus_mode = 0
+		
+		achievement_confirm_button.focus_mode = 0
+	
 	else:
 		cant_click_audio.play()
 
@@ -4172,9 +4403,16 @@ func _on_collection_button_pressed():
 	
 	collections.visible = true
 	collections_categories.visible = true
-
+	
+	
+	hide_main_buttons()
+	
+	if is_controller == true:
+		collection_cards_button.grab_focus()
+		
 func _on_collections_coverer_pressed():
 	close_down_collections()
+	show_main_buttons()
 	
 func close_down_collections():
 	collections.visible = false
@@ -4200,7 +4438,7 @@ func close_down_collections():
 		if x != collection_pill_display_0:
 			x.queue_free()
 			
-			
+	show_main_buttons()	
 
 func _on_collection_cards_close_pressed():
 	close_down_collections()
@@ -4238,6 +4476,11 @@ func _on_collection_cards_button_pressed():
 	
 	type_bullbear_button.button_pressed = true
 	_on_type_bullbear_button_pressed()
+	
+	if is_controller == true:
+		if collection_cards_container.get_child(1) is temp_skill:
+			collection_cards_container.get_child(1).grab_focus()
+			
 	#setup_card_collection_view(ItemDic.bullbear_pool)
 	
 
@@ -4327,6 +4570,10 @@ func _on_collection_perks_button_pressed():
 	
 	setup_perk_collection_view(total_pool)
 	
+	if is_controller == true:
+		if collection_perks_container.get_child(1) is temp_perk:
+			collection_perks_container.get_child(1).grab_focus()
+			
 func _on_collection_events_button_pressed():
 	collections_categories.visible = false
 	collections_perks_menu.visible = true
@@ -4345,6 +4592,11 @@ func _on_collection_events_button_pressed():
 		
 	setup_perk_collection_view(total_pool)
 	
+	if is_controller == true:
+		if collection_perks_container.get_child(1) is temp_perk:
+			collection_perks_container.get_child(1).grab_focus()
+			
+			
 
 func _on_collection_cursed_button_pressed():
 	collections_categories.visible = false
@@ -4365,6 +4617,11 @@ func _on_collection_cursed_button_pressed():
 		
 	setup_perk_collection_view(total_pool)
 	
+	if is_controller == true:
+		if collection_perks_container.get_child(1) is temp_perk:
+			collection_perks_container.get_child(1).grab_focus()
+			
+			
 
 @onready var collection_perk_display_0 = $Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0
 
@@ -4671,7 +4928,12 @@ func _on_collection_pills_button_pressed():
 		
 	setup_pill_collection_view(total_pool)
 
-
+	
+	if is_controller == true:
+		if collection_pills_container.get_child(1) is Button:
+			collection_pills_container.get_child(1).grab_focus()
+			
+			
 
 
 @onready var type_bullbear_button = $Collections/CollectionsCardsMenu/TypesScroll/TypesVboxList/TypeBullbearButton
@@ -5224,3 +5486,362 @@ func setup_text_ui():
 	adjust_font_size(winrate_label, 24, 8, 6)
 	
 	adjust_font_size(confirm_no_data_3, 20, 8, 110)
+
+@onready var achievement_confirm_button = $AchievementAlert/AchievementConfirmButton
+@onready var english_button = $TranslateMenu/GridContainer/EnglishButton
+@onready var controller_default_focus = $ControllerDefaultFocus
+
+@onready var play_button = $MainButtons/VBoxContainer/PlayButton
+@onready var collection_button = $MainButtons/VBoxContainer/CollectionButton
+@onready var history_button = $MainButtons/VBoxContainer/HistoryButton
+@onready var credits_button = $MainButtons/VBoxContainer/CreditsButton
+@onready var exit_button = $MainButtons/VBoxContainer/ExitButton
+
+@onready var settings_button = $Control/SettingsButton
+@onready var translate_button = $Control/TranslateButton
+
+@onready var select_back = $SelectData/SelectBack
+@onready var save_1 = $SelectData/VBoxContainer/Save1
+@onready var save_2 = $SelectData/VBoxContainer/Save2
+@onready var save_3 = $SelectData/VBoxContainer/Save3
+
+@onready var korean_button = $TranslateMenu/GridContainer/KoreanButton
+@onready var chn_simp_button = $TranslateMenu/GridContainer/ChnSimpButton
+@onready var japanese_button = $TranslateMenu/GridContainer/JapaneseButton
+@onready var de_button = $TranslateMenu/GridContainer/DeButton
+@onready var spa_button = $TranslateMenu/GridContainer/SpaButton
+@onready var fra_button = $TranslateMenu/GridContainer/FraButton
+@onready var ita_button = $TranslateMenu/GridContainer/ItaButton
+@onready var por_button = $TranslateMenu/GridContainer/PorButton
+@onready var pol_button = $TranslateMenu/GridContainer/PolButton
+@onready var rus_button = $TranslateMenu/GridContainer/RusButton
+
+@onready var reset_bar_color = $TranslateMenu/CustomizeBars/HBoxContainer/ResetBarColor
+
+@onready var collection_cards_close_main = $Collections/CollectionsCategories/CollectionCardsCloseMain
+@onready var collection_cards_close = $Collections/CollectionsCardsMenu/CollectionCardsTopBar/CollectionCardsClose
+@onready var collection_cards_back = $Collections/CollectionsCardsMenu/CollectionCardsTopBar/CollectionCardsBack
+
+@onready var collection_perks_close = $Collections/CollectionsPerksMenu/CollectionCardsTopBar/CollectionPerksClose
+@onready var collection_perks_back = $Collections/CollectionsPerksMenu/CollectionCardsTopBar/CollectionPerksBack
+
+@onready var collection_pills_close = $Collections/CollectionsPillsMenu/CollectionCardsTopBar/CollectionPillsClose
+@onready var collection_pills_back = $Collections/CollectionsPillsMenu/CollectionCardsTopBar/CollectionPillsBack
+
+
+
+var is_controller = false:
+	set(value):
+		is_controller = value
+		
+		if is_controller == true:
+			toggle_controller()
+			
+		elif is_controller == false:
+			untoggle_controller()
+			
+		
+		
+func untoggle_controller():
+	controller_default_focus.focus_mode = 2
+	controller_default_focus.grab_focus()
+	
+	play_button.focus_mode = 0
+	collection_button.focus_mode = 0
+	history_button.focus_mode = 0
+	credits_button.focus_mode = 0
+	exit_button.focus_mode = 0
+	
+	settings_button.focus_mode = 0
+	translate_button.focus_mode = 0
+	
+	select_back.focus_mode = 0
+	save_1.focus_mode = 0
+	save_2.focus_mode = 0
+	save_3.focus_mode = 0
+	
+	tutorial_toggle_button.focus_mode = 0
+	preview_hover_button.focus_mode = 0
+	
+	confirm_close.focus_mode = 0
+	confirm_back.focus_mode = 0
+	
+	achievement_confirm_button.focus_mode = 0
+	
+	english_button.focus_mode = 0
+	korean_button.focus_mode = 0
+	chn_simp_button.focus_mode = 0
+	japanese_button.focus_mode = 0
+	de_button.focus_mode = 0
+	spa_button.focus_mode = 0
+	fra_button.focus_mode = 0
+	ita_button.focus_mode = 0
+	por_button.focus_mode = 0
+	pol_button.focus_mode = 0
+	rus_button.focus_mode = 0
+	
+	positive_bar_color_button.focus_mode = 0
+	reset_bar_color.focus_mode = 0
+	negative_bar_color_button.focus_mode = 0
+	
+	delete_history_button.focus_mode = 0
+	reset_winrate_button.focus_mode = 0
+	
+	collection_cards_button.focus_mode = 0
+	collection_perks_button.focus_mode = 0
+	collection_events_button.focus_mode = 0
+	collection_cursed_button.focus_mode = 0
+	collection_pills_button.focus_mode = 0
+	
+	type_bullbear_button.focus_mode = 0
+	type_investor_button.focus_mode = 0
+	type_system_button.focus_mode = 0
+	type_monkey_button.focus_mode = 0
+	type_bird_button.focus_mode = 0
+	type_junk_button.focus_mode = 0
+	type_pharma_button.focus_mode = 0
+	type_ideology_button.focus_mode = 0
+	type_tool_button.focus_mode = 0
+	type_authority_button.focus_mode = 0
+	type_glitch_button.focus_mode = 0
+	
+	collection_cards_close_main.focus_mode = 0
+	collection_cards_close.focus_mode = 0
+	collection_cards_back.focus_mode = 0
+	
+	collection_card_display_0.focus_mode = 0
+	collection_perk_display_0.focus_mode = 0
+	collection_pill_display_0.focus_mode = 0
+	
+	collection_perks_close.focus_mode = 0
+	collection_perks_back.focus_mode = 0
+	collection_pills_close.focus_mode = 0
+	collection_pills_back.focus_mode = 0
+
+	pop_up_clear_button.focus_mode = 0
+	pop_up_clear_button_2.focus_mode = 0
+
+	char_card_display_0.focus_mode = 0
+	char_perk_display_0.focus_mode = 0
+	
+	
+
+func toggle_controller():
+	
+	
+	play_button.focus_mode = 2
+	collection_button.focus_mode = 2
+	history_button.focus_mode = 2
+	credits_button.focus_mode = 2
+	exit_button.focus_mode = 2
+	
+	settings_button.focus_mode = 2
+	translate_button.focus_mode = 2
+	
+	select_back.focus_mode = 2
+	save_1.focus_mode = 2
+	save_2.focus_mode = 2
+	save_3.focus_mode = 2
+	
+#	char_1
+#	char_2
+#	char_3
+#	char_4
+#	char_5
+#	char_6
+#	char_7
+#	char_8
+
+	tutorial_toggle_button.focus_mode = 2
+	preview_hover_button.focus_mode = 2
+	
+	confirm_close.focus_mode = 2
+	confirm_back.focus_mode = 2
+	
+	confirm_load.focus_mode = 2
+	confirm_delete.focus_mode = 2
+	
+	achievement_confirm_button.focus_mode = 2
+	
+	english_button.focus_mode = 2
+	korean_button.focus_mode = 2
+	chn_simp_button.focus_mode = 2
+	japanese_button.focus_mode = 2
+	de_button.focus_mode = 2
+	spa_button.focus_mode = 2
+	fra_button.focus_mode = 2
+	ita_button.focus_mode = 2
+	por_button.focus_mode = 2
+	pol_button.focus_mode = 2
+	rus_button.focus_mode = 2
+	
+	positive_bar_color_button.focus_mode = 2
+	reset_bar_color.focus_mode = 2
+	negative_bar_color_button.focus_mode = 2
+	
+	delete_history_button.focus_mode = 2
+	reset_winrate_button.focus_mode = 2
+	
+	collection_cards_button.focus_mode = 2
+	collection_perks_button.focus_mode = 2
+	collection_events_button.focus_mode = 2
+	collection_cursed_button.focus_mode = 2
+	collection_pills_button.focus_mode = 2
+	
+	type_bullbear_button.focus_mode = 2
+	type_investor_button.focus_mode = 2
+	type_system_button.focus_mode = 2
+	type_monkey_button.focus_mode = 2
+	type_bird_button.focus_mode = 2
+	type_junk_button.focus_mode = 2
+	type_pharma_button.focus_mode = 2
+	type_ideology_button.focus_mode = 2
+	type_tool_button.focus_mode = 2
+	type_authority_button.focus_mode = 2
+	type_glitch_button.focus_mode = 2
+	
+	collection_cards_close_main.focus_mode = 2
+	collection_cards_close.focus_mode = 2
+	collection_cards_back.focus_mode = 2
+	
+	collection_card_display_0.focus_mode = 2
+	collection_perk_display_0.focus_mode = 2
+	collection_pill_display_0.focus_mode = 2
+	
+	collection_perks_close.focus_mode = 2
+	collection_perks_back.focus_mode = 2
+	collection_pills_close.focus_mode = 2
+	collection_pills_back.focus_mode = 2
+	
+	pop_up_clear_button.focus_mode = 2
+	pop_up_clear_button_2.focus_mode = 2
+
+	char_card_display_0.focus_mode = 2
+	char_perk_display_0.focus_mode = 2
+	
+	if select_data.visible == false and confirm_screen.visible == false and credits.visible == false and achievement_alert.visible == false and translate_menu.visible == false and history_window.visible == false and collections.visible == false and setting_coverer.visible == false:
+		play_button.grab_focus()
+	else:
+		controller_default_focus.focus_mode = 2
+		
+		controller_default_focus.grab_focus()
+		
+@onready var pop_up_clear_button_2 = $ProfilePopUpWindow/SimplePopUpBox/PopUpClearButton2
+
+
+func _on_char_1_focus_entered():
+	if char_1.button_pressed == false:
+		char_1.button_pressed = true
+
+
+func _on_char_4_focus_entered():
+	if char_4.button_pressed == false:
+		char_4.button_pressed = true
+
+
+func _on_char_2_focus_entered():
+	if char_2.button_pressed == false:
+		char_2.button_pressed = true
+
+
+func _on_char_3_focus_entered():
+	if char_3.button_pressed == false:
+		char_3.button_pressed = true
+
+
+func _on_char_5_focus_entered():
+	if char_5.button_pressed == false:
+		char_5.button_pressed = true
+
+
+func _on_char_6_focus_entered():
+	if char_6.button_pressed == false:
+		char_6.button_pressed = true
+
+
+func _on_char_7_focus_entered():
+	if char_7.button_pressed == false:
+		char_7.button_pressed = true
+
+
+func _on_char_8_focus_entered():
+	if char_8.button_pressed == false:
+		char_8.button_pressed = true
+
+
+func hide_main_buttons():
+	main_buttons.visible = false
+	title.visible = false
+	title_img.visible = false
+	
+	settings_button.visible = false
+	translate_button.visible = false
+	
+func show_main_buttons():
+	main_buttons.visible = true
+	title.visible = true
+	title_img.visible = true
+	
+	settings_button.visible = true
+	translate_button.visible = true
+	
+	if is_controller == true:
+		play_button.grab_focus()
+
+func _on_controller_default_focus_focus_entered():
+	pass
+
+
+func _on_controller_default_focus_focus_exited():
+	controller_default_focus.focus_mode = 0
+
+
+
+@onready var types_scroll = $Collections/CollectionsCardsMenu/TypesScroll
+
+
+func _on_type_bullbear_button_focus_entered():
+	types_scroll.ensure_control_visible(type_bullbear_button)
+
+func _on_type_investor_button_focus_entered():
+	types_scroll.ensure_control_visible(type_investor_button)
+
+
+func _on_type_system_button_focus_entered():
+	types_scroll.ensure_control_visible(type_system_button)
+
+
+func _on_type_monkey_button_focus_entered():
+	types_scroll.ensure_control_visible(type_monkey_button)
+
+
+func _on_type_bird_button_focus_entered():
+	types_scroll.ensure_control_visible(type_bird_button)
+
+
+func _on_type_junk_button_focus_entered():
+	types_scroll.ensure_control_visible(type_junk_button)
+
+
+func _on_type_pharma_button_focus_entered():
+	types_scroll.ensure_control_visible(type_pharma_button)
+
+
+func _on_type_ideology_button_focus_entered():
+	types_scroll.ensure_control_visible(type_ideology_button)
+
+
+func _on_type_tool_button_focus_entered():
+	types_scroll.ensure_control_visible(type_tool_button)
+
+
+func _on_type_authority_button_focus_entered():
+	types_scroll.ensure_control_visible(type_authority_button)
+
+
+func _on_type_glitch_button_focus_entered():
+	types_scroll.ensure_control_visible(type_glitch_button)
+
+
+func _on_cursor_hide_timer_timeout():
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)

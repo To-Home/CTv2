@@ -1,6 +1,6 @@
-[gd_scene load_steps=41 format=3 uid="uid://crh2bqmjqss4q"]
+[gd_scene load_steps=43 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -21,6 +21,12 @@ texture = ExtResource("8_uo40h")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcnmd"]
 texture = ExtResource("9_nmgf8")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2uqmb"]
+load_path = "res://.godot/imported/toggle_focus.png-80cd0d2932aa9837be2d600655c45646.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cotq1"]
+texture = SubResource("CompressedTexture2D_2uqmb")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dgu2m"]
 texture = ExtResource("7_e5foq")
@@ -111,16 +117,16 @@ mouse_filter = 1
 
 [node name="TextureRect" type="TextureRect" parent="Frame"]
 layout_mode = 0
-offset_right = 824.0
+offset_right = 1001.0
 offset_bottom = 363.0
 theme = ExtResource("1_mnliy")
 texture = ExtResource("2_h882l")
 
 [node name="TextureRect" type="TextureRect" parent="Frame/TextureRect"]
 layout_mode = 0
-offset_left = 300.0
+offset_left = 383.0
 offset_top = -26.0
-offset_right = 900.0
+offset_right = 983.0
 offset_bottom = 174.0
 scale = Vector2(0.41, 0.29)
 theme = ExtResource("1_mnliy")
@@ -128,9 +134,9 @@ texture = ExtResource("3_y6e1o")
 
 [node name="SettingTitle" type="RichTextLabel" parent="Frame"]
 layout_mode = 0
-offset_left = 305.0
+offset_left = 388.0
 offset_top = -17.0
-offset_right = 542.0
+offset_right = 625.0
 offset_bottom = 39.0
 mouse_filter = 1
 theme = ExtResource("1_mnliy")
@@ -172,7 +178,7 @@ offset_left = 36.0
 offset_top = 126.0
 offset_right = 246.0
 offset_bottom = 140.0
-scale = Vector2(1.185, 1.185)
+scale = Vector2(1.4, 1.185)
 mouse_filter = 2
 value = 60.0
 texture_under = ExtResource("4_8qmrp")
@@ -192,9 +198,9 @@ text = "GENERAL"
 
 [node name="MasterVolumeCurrent" type="RichTextLabel" parent="Sound/MasterSound"]
 layout_mode = 0
-offset_left = 34.0
+offset_left = 79.0
 offset_top = 109.0
-offset_right = 282.0
+offset_right = 327.0
 offset_bottom = 191.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -216,7 +222,7 @@ offset_left = 36.0
 offset_top = 126.0
 offset_right = 246.0
 offset_bottom = 140.0
-scale = Vector2(1.185, 1.185)
+scale = Vector2(1.4, 1.185)
 mouse_filter = 2
 value = 60.0
 texture_under = ExtResource("4_8qmrp")
@@ -236,9 +242,9 @@ text = "SFX"
 
 [node name="SfxCurrent" type="RichTextLabel" parent="Sound/SFX"]
 layout_mode = 0
-offset_left = 34.0
+offset_left = 79.0
 offset_top = 109.0
-offset_right = 282.0
+offset_right = 327.0
 offset_bottom = 191.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -261,7 +267,7 @@ offset_left = 70.0
 offset_top = 229.0
 offset_right = 280.0
 offset_bottom = 243.0
-scale = Vector2(1.185, 1.185)
+scale = Vector2(1.4, 1.185)
 mouse_filter = 2
 value = 60.0
 texture_under = ExtResource("4_8qmrp")
@@ -281,9 +287,9 @@ text = "MUSIC"
 
 [node name="MusicCurrent" type="RichTextLabel" parent="Sound/MUSIC"]
 layout_mode = 0
-offset_left = 68.0
+offset_left = 113.0
 offset_top = 212.0
-offset_right = 316.0
+offset_right = 361.0
 offset_bottom = 294.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -301,21 +307,22 @@ offset_bottom = -112.0
 modulate = Color(0.0117647, 1, 0.396078, 1)
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 0
-offset_left = 264.0
+offset_left = 309.0
 offset_top = 249.0
-offset_right = 283.0
+offset_right = 328.0
 offset_bottom = 268.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4ph1a")
 theme_override_styles/hover = SubResource("StyleBoxTexture_a1uoj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_gcnmd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Sound/LegacyBgmMode"]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 252.0
-offset_right = 256.0
+offset_right = 303.0
 offset_bottom = 275.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -327,16 +334,16 @@ script = ExtResource("10_xnsd4")
 
 [node name="Display" type="Control" parent="."]
 anchors_preset = 0
-offset_left = -16.0
-offset_right = 24.0
+offset_left = 77.0
+offset_right = 117.0
 offset_bottom = 40.0
 mouse_filter = 2
 
 [node name="DisplayTitle" type="RichTextLabel" parent="Display"]
 layout_mode = 0
-offset_left = 331.0
+offset_left = 277.0
 offset_top = 51.0
-offset_right = 579.0
+offset_right = 525.0
 offset_bottom = 133.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -370,13 +377,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/DisplayMode"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -404,13 +412,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/MouseMovement"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -426,9 +435,9 @@ layout_mode = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/NoiseFilter"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -451,6 +460,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_7rya4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8veio")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_61rm0")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="CrtEffect" type="Control" parent="Display/VBoxContainer"]
@@ -471,13 +481,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/CrtEffect"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -505,13 +516,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/GlowEffect"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -526,9 +538,9 @@ layout_mode = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Display/VBoxContainer/Control"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -14.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 216.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -551,18 +563,20 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_05vxw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_j46er")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xxikr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="Gameplay" type="Control" parent="."]
 anchors_preset = 0
-offset_right = 40.0
+offset_left = 184.0
+offset_right = 224.0
 offset_bottom = 40.0
 
 [node name="DisplayTitle" type="RichTextLabel" parent="Gameplay"]
 layout_mode = 0
-offset_left = 567.0
+offset_left = 481.0
 offset_top = 51.0
-offset_right = 815.0
+offset_right = 729.0
 offset_bottom = 133.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -585,9 +599,9 @@ mouse_filter = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 143.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 166.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -610,6 +624,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_xw01l")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="ConfirmPress" type="Control" parent="Gameplay/VBoxContainer"]
@@ -618,9 +633,9 @@ layout_mode = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/ConfirmPress"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -642,6 +657,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_hkvb5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7sekm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_uexic")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="MoveMode" type="Control" parent="Gameplay/VBoxContainer"]
@@ -651,9 +667,9 @@ mouse_filter = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/MoveMode"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 143.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 166.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -676,6 +692,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_xw01l")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="DisplayMode2" type="Control" parent="Gameplay/VBoxContainer"]
@@ -685,9 +702,9 @@ mouse_filter = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode2"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 143.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 166.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -710,6 +727,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_xw01l")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="FovEffect" type="Control" parent="Gameplay/VBoxContainer"]
@@ -730,13 +748,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/FovEffect"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -764,13 +783,14 @@ theme = ExtResource("1_mnliy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dgu2m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lsuk7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ong5b")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/FovEffect2"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -787,9 +807,9 @@ mouse_filter = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/DisplayMode4"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -812,6 +832,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_xw01l")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b57u3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p0rwa")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="ChartOptions" type="Control" parent="Gameplay/VBoxContainer"]
@@ -820,9 +841,9 @@ layout_mode = 2
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/ChartOptions"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 228.0
+offset_right = 233.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -844,6 +865,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_hkvb5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7sekm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_uexic")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="GameSpeed" type="Control" parent="Gameplay/VBoxContainer"]
@@ -863,6 +885,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton1"]
@@ -893,6 +916,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton2"]
@@ -923,6 +947,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
 toggle_mode = true
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4"]
@@ -942,9 +967,9 @@ script = ExtResource("10_xnsd4")
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="Gameplay/VBoxContainer/GameSpeed"]
 layout_mode = 0
-offset_left = 38.0
+offset_left = -47.0
 offset_top = 144.0
-offset_right = 174.0
+offset_right = 133.0
 offset_bottom = 167.0
 mouse_filter = 2
 theme = ExtResource("1_mnliy")
@@ -957,9 +982,10 @@ script = ExtResource("10_xnsd4")
 [node name="MasterSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 155.0
-offset_right = 280.0
-offset_bottom = 174.0
+offset_top = 166.0
+offset_right = 325.0
+offset_bottom = 185.0
+focus_mode = 0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")
@@ -968,13 +994,45 @@ theme_override_styles/slider = SubResource("StyleBoxEmpty_geb5u")
 theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_n4i7i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_uxl2p")
 value = 22.0
+
+[node name="MasterSliderButtonPlus" type="Button" parent="MasterSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 273.0
+offset_top = 20.0
+offset_right = 296.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "+"
+
+[node name="MasterSliderButtonMinus" type="Button" parent="MasterSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = 20.0
+offset_right = 23.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "-"
 
 [node name="SfxSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 214.0
-offset_right = 280.0
-offset_bottom = 232.0
+offset_top = 235.0
+offset_right = 325.0
+offset_bottom = 253.0
+focus_mode = 0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")
@@ -984,12 +1042,44 @@ theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_n4i7i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_uxl2p")
 value = 22.0
 
+[node name="SfxSliderButtonPlus" type="Button" parent="SfxSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 273.0
+offset_top = 20.0
+offset_right = 296.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "+"
+
+[node name="SfxSliderButtonMinus" type="Button" parent="SfxSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = 20.0
+offset_right = 23.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "-"
+
 [node name="MusicSlider" type="HSlider" parent="."]
 layout_mode = 0
 offset_left = 33.0
-offset_top = 274.0
-offset_right = 280.0
-offset_bottom = 292.0
+offset_top = 301.0
+offset_right = 325.0
+offset_bottom = 319.0
+focus_mode = 0
 theme_override_icons/grabber = SubResource("ImageTexture_y0wtu")
 theme_override_icons/grabber_highlight = SubResource("ImageTexture_4f55q")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_2ou55")
@@ -998,6 +1088,37 @@ theme_override_styles/slider = SubResource("StyleBoxEmpty_geb5u")
 theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_n4i7i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_uxl2p")
 value = 22.0
+
+[node name="MusicSliderButtonPlus" type="Button" parent="MusicSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 273.0
+offset_top = 20.0
+offset_right = 296.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "+"
+
+[node name="MusicSliderButtonMinus" type="Button" parent="MusicSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = 20.0
+offset_right = 23.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_snq7b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v5272")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mkx1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cotq1")
+text = "-"
 
 [node name="Tooltip" type="Control" parent="."]
 visible = false
@@ -1117,7 +1238,13 @@ texture = ExtResource("11_ee15n")
 [connection signal="pressed" from="Gameplay/VBoxContainer/GameSpeed/GameSpeedButton4" to="." method="_on_game_speed_button_4_pressed"]
 [connection signal="drag_ended" from="MasterSlider" to="." method="_on_master_slider_drag_ended"]
 [connection signal="value_changed" from="MasterSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="MasterSlider/MasterSliderButtonPlus" to="." method="_on_master_slider_button_plus_pressed"]
+[connection signal="pressed" from="MasterSlider/MasterSliderButtonMinus" to="." method="_on_master_slider_button_minus_pressed"]
 [connection signal="drag_ended" from="SfxSlider" to="." method="_on_sfx_slider_drag_ended"]
 [connection signal="value_changed" from="SfxSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="SfxSlider/SfxSliderButtonPlus" to="." method="_on_sfx_slider_button_plus_pressed"]
+[connection signal="pressed" from="SfxSlider/SfxSliderButtonMinus" to="." method="_on_sfx_slider_button_minus_pressed"]
 [connection signal="drag_ended" from="MusicSlider" to="." method="_on_music_slider_drag_ended"]
 [connection signal="value_changed" from="MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="pressed" from="MusicSlider/MusicSliderButtonPlus" to="." method="_on_music_slider_button_plus_pressed"]
+[connection signal="pressed" from="MusicSlider/MusicSliderButtonMinus" to="." method="_on_music_slider_button_minus_pressed"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=209 format=3 uid="uid://j3puhwq1sg7b"]
+[gd_scene load_steps=250 format=3 uid="uid://j3puhwq1sg7b"]
 
 [ext_resource type="Script" path="res://EndReports/day_end_shop.gd" id="1_xvgp4"]
 [ext_resource type="Texture2D" uid="uid://byaupete5mbn3" path="res://Graphics/UI/shop/shop9.5.png" id="2_0wfss"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="5_20sic"]
 [ext_resource type="Script" path="res://EndReports/PoolIcon0.gd" id="6_ji8a1"]
 [ext_resource type="Texture2D" uid="uid://dty1xo2y5oo2w" path="res://Graphics/UI/skills/skill_shop_button1.png" id="6_q53dx"]
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="6_t0410"]
 [ext_resource type="Texture2D" uid="uid://b42nd5qy43p5i" path="res://Graphics/UI/skills/skill_shop_button2.png" id="7_0t2vh"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="7_f4q3y"]
 [ext_resource type="Texture2D" uid="uid://cyj7hfmypct5a" path="res://Graphics/UI/skills/skill_shop_button3.png" id="8_xysvs"]
@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="12_os2va"]
 [ext_resource type="Texture2D" uid="uid://bq6uqoe0rul2c" path="res://Graphics/UI/tags/tag2.png" id="13_hql4y"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="13_jnkkf"]
+[ext_resource type="StyleBox" uid="uid://uix5ku2k0ocs" path="res://Graphics/UI/Buttons/passive_hover.tres" id="14_2ealm"]
 [ext_resource type="Texture2D" uid="uid://cilbi6fjt7dwa" path="res://Graphics/UI/remakeskillicons/marked_card.gif" id="14_yey3j"]
 [ext_resource type="AudioStream" uid="uid://bvnyqs83os0ls" path="res://SFX/shop_buy.wav" id="15_rpinl"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="16_46jm0"]
@@ -55,11 +56,15 @@
 [ext_resource type="Texture2D" uid="uid://dshsvidp3ssks" path="res://Graphics/UI/remakeperkicons/qmark.png" id="33_vah76"]
 [ext_resource type="Texture2D" uid="uid://dt5cjddaudqkf" path="res://Graphics/UI/shop/selector_arrow.png" id="34_axyh3"]
 [ext_resource type="Texture2D" uid="uid://bcy4iav0m1ij7" path="res://Graphics/UI/remakeperkicons/skill_condition_met.gif" id="34_ov2lg"]
+[ext_resource type="StyleBox" uid="uid://bdsafmmo3tr8q" path="res://Graphics/UI/Buttons/skill_hover.tres" id="35_ka013"]
 [ext_resource type="AudioStream" uid="uid://b3or1vsr6p2bu" path="res://SFX/Retro7.wav" id="36_4msc6"]
 [ext_resource type="AudioStream" uid="uid://b3blf0uwtv2jy" path="res://SFX/skill/untitled.wav" id="37_8bb2h"]
 [ext_resource type="Texture2D" uid="uid://bnhl1tsnto888" path="res://Graphics/UI/consumable/pill_whitepowder.png" id="41_rk1nh"]
 [ext_resource type="AudioStream" uid="uid://dgl8b1w2jjoj" path="res://SFX/click2.wav" id="45_2xulk"]
+[ext_resource type="Texture2D" uid="uid://uvi0exlkq4ce" path="res://Graphics/UI/shop/shoplegendaryslot4.png" id="46_gbxxq"]
+[ext_resource type="StyleBox" uid="uid://42ap58d0me1i" path="res://Graphics/UI/Buttons/base_hover.tres" id="49_6n2xd"]
 [ext_resource type="AudioStream" uid="uid://bdgbqdd8klklk" path="res://SFX/sel.wav" id="60_b3ad2"]
+[ext_resource type="Script" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="65_of2vi"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gy28"]
 texture = ExtResource("4_etpti")
@@ -155,14 +160,43 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.45098, 0.0117647, 0.0117647, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1orh"]
-texture = ExtResource("6_q53dx")
+[sub_resource type="Texture2D" id="Texture2D_txj11"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("65_of2vi")
+path = "ControllerRt"
+show_mode = 0
+force_controller_icon_style = -1
+force_type = 0
+force_device = 16
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0rp6"]
-texture = ExtResource("7_0t2vh")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m2a1l"]
+load_path = "res://.godot/imported/skill_shop_button1.png-a5442ce3c2baf7f6cae496b60c113467.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dxape"]
-texture = ExtResource("8_xysvs")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxlkl"]
+texture = SubResource("CompressedTexture2D_m2a1l")
+modulate_color = Color(0.301961, 0.027451, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lpjvm"]
+load_path = "res://.godot/imported/skill_shop_button2.png-12dddf81c85b62a41bbdb21b36fc3afe.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_054pk"]
+texture = SubResource("CompressedTexture2D_lpjvm")
+modulate_color = Color(1, 0.48903, 0.393075, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bhx00"]
+load_path = "res://.godot/imported/skill_shop_button3.png-12d86141bbc3f239779466b7f592d1a9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lf7hr"]
+texture = SubResource("CompressedTexture2D_bhx00")
+modulate_color = Color(0.193881, 0.0115644, 1.8049e-08, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8ywwy"]
+load_path = "res://.godot/imported/hover_passive1.png-f2a769411fba167a03271cc119375e0a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3y8hh"]
+texture = SubResource("CompressedTexture2D_8ywwy")
+modulate_color = Color(0.999492, 0.870341, 0.849246, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0105d"]
 texture = ExtResource("7_f4q3y")
@@ -184,6 +218,25 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1orh"]
+texture = ExtResource("6_q53dx")
+modulate_color = Color(0, 0.211765, 0.0588235, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0rp6"]
+texture = ExtResource("7_0t2vh")
+modulate_color = Color(0.419608, 1, 0.533333, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dxape"]
+texture = ExtResource("8_xysvs")
+modulate_color = Color(0, 0.0784314, 0.0117647, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p3wc2"]
+load_path = "res://.godot/imported/hover_passive1.png-f2a769411fba167a03271cc119375e0a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b2hkt"]
+texture = SubResource("CompressedTexture2D_p3wc2")
+modulate_color = Color(0.608487, 1, 0.636894, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5c1ge"]
 texture = ExtResource("7_f4q3y")
@@ -243,6 +296,24 @@ min_value = -1.0
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -0.768421), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qbxyi"]
+load_path = "res://.godot/imported/skill_shop_button1.png-a5442ce3c2baf7f6cae496b60c113467.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lgq1s"]
+texture = SubResource("CompressedTexture2D_qbxyi")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gtaoe"]
+load_path = "res://.godot/imported/skill_shop_button2.png-12dddf81c85b62a41bbdb21b36fc3afe.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ljw4"]
+texture = SubResource("CompressedTexture2D_gtaoe")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xuaru"]
+load_path = "res://.godot/imported/skill_shop_button3.png-12d86141bbc3f239779466b7f592d1a9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fm4an"]
+texture = SubResource("CompressedTexture2D_xuaru")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ksrhu"]
 texture = ExtResource("8_xysvs")
 modulate_color = Color(0.443137, 0.443137, 0.443137, 1)
@@ -268,6 +339,17 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.27451, 0.00392157, 0.00392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x0iyy"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mljy1"]
+texture = SubResource("CompressedTexture2D_x0iyy")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.996078, 0.501961, 0.439216, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rhrnl"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -312,6 +394,27 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.537255, 0.196078, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_65o6f"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l2560"]
+texture = SubResource("CompressedTexture2D_65o6f")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.578851, 1, 0.640234, 1)
+
+[sub_resource type="Texture2D" id="Texture2D_oag7o"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("65_of2vi")
+path = "ControllerX"
+show_mode = 0
+force_controller_icon_style = -1
+force_type = 0
+force_device = 16
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g6uod"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -472,49 +575,16 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.294118, 0.00392157, 0.00392157, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vjy80"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j866i"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bsr84"]
-texture = SubResource("CompressedTexture2D_vjy80")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_karak"]
+texture = SubResource("CompressedTexture2D_j866i")
 texture_margin_left = 3.0
 texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
-modulate_color = Color(0.447059, 0.188235, 0.0352941, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p85bo"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yjdxs"]
-texture = SubResource("CompressedTexture2D_p85bo")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.596078, 0.227451, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c38ie"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33ibw"]
-texture = SubResource("CompressedTexture2D_c38ie")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(1.92523e-07, 0.357222, 0.12136, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_onm0y"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwxae"]
-texture = SubResource("CompressedTexture2D_onm0y")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0, 0.411765, 0.145098, 1)
+modulate_color = Color(0.509804, 0.203922, 0, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2fu3e"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -526,6 +596,24 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(1, 0.586315, 0.446573, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uc5ya"]
+load_path = "res://.godot/imported/skill_shop_button1.png-a5442ce3c2baf7f6cae496b60c113467.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fja07"]
+texture = SubResource("CompressedTexture2D_uc5ya")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wt3wo"]
+load_path = "res://.godot/imported/skill_shop_button2.png-12dddf81c85b62a41bbdb21b36fc3afe.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ly5fa"]
+texture = SubResource("CompressedTexture2D_wt3wo")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ohmxo"]
+load_path = "res://.godot/imported/skill_shop_button3.png-12d86141bbc3f239779466b7f592d1a9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dagtu"]
+texture = SubResource("CompressedTexture2D_ohmxo")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_catq2"]
 texture = ExtResource("24_abq0v")
@@ -545,6 +633,9 @@ texture = ExtResource("28_1dxdy")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_doj6a"]
 texture = ExtResource("26_uo20v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qj45m"]
+texture = ExtResource("46_gbxxq")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gfdm6"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -634,11 +725,32 @@ texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0, 0.317647, 0.105882, 1)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d3sje"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cnj4"]
+texture = SubResource("CompressedTexture2D_d3sje")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.356863, 1, 0.627451, 1)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x6dmj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c170b"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tvhqv"]
+
+[sub_resource type="Texture2D" id="Texture2D_8yxsn"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("65_of2vi")
+path = "ControllerRt"
+show_mode = 0
+force_controller_icon_style = -1
+force_type = 0
+force_device = 16
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_es8x3"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -672,6 +784,17 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.337255, 0, 0.196078, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wdf85"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ar5fp"]
+texture = SubResource("CompressedTexture2D_wdf85")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(1, 0.0431373, 0.619608, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7x3iw"]
 texture = ExtResource("4_etpti")
@@ -709,6 +832,17 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.337255, 0, 0.196078, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p2t3c"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ffjx5"]
+texture = SubResource("CompressedTexture2D_p2t3c")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.356863, 1, 0.627451, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5rauq"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -753,6 +887,17 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.278431, 0.00392157, 0.00392157, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gj33d"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b1o7p"]
+texture = SubResource("CompressedTexture2D_gj33d")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.996078, 0.501961, 0.439216, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0q8we"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -844,10 +989,70 @@ tracks/4/path = NodePath("../ConfirmPool/ConfirmPoolButton:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false]
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../ConfirmPool/DiscardGiftPoolButton:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../ConfirmPool/ConfirmGiftPoolButton:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../PoolChoice1:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../PoolChoice2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_6re5t"]
@@ -900,12 +1105,106 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../ConfirmPool/ConfirmPoolButton:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../ConfirmPool/DiscardGiftPoolButton:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../ConfirmPool/ConfirmGiftPoolButton:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../PoolChoice1:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../PoolChoice2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4wa0v"]
 _data = {
 "PoolGiftTransition": SubResource("Animation_enahd"),
 "RESET": SubResource("Animation_6re5t")
 }
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e4nvw"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8ylx"]
+texture = SubResource("CompressedTexture2D_e4nvw")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(1, 0.0448319, 0.619836, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_55th8"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0w3k2"]
+texture = SubResource("CompressedTexture2D_55th8")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.356863, 1, 0.627451, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8l8n"]
 texture = ExtResource("27_te6rr")
@@ -1369,15 +1668,14 @@ color = Color(0.164706, 0.164706, 0.164706, 1)
 
 [node name="ColorRect" type="TextureRect" parent="Shop"]
 layout_mode = 0
-offset_left = 177.0
-offset_top = 411.0
-offset_right = 999.0
-offset_bottom = 739.0
+offset_left = 176.0
+offset_top = 410.0
+offset_right = 998.0
+offset_bottom = 738.0
 mouse_filter = 2
 texture = ExtResource("2_q6l78")
 
 [node name="ShopSlots" type="Control" parent="Shop"]
-visible = false
 anchors_preset = 0
 offset_left = 266.0
 offset_top = 481.0
@@ -1694,7 +1992,7 @@ modulate = Color(0.439216, 0.439216, 0.439216, 1)
 layout_mode = 0
 offset_left = 665.0
 offset_right = 777.0
-offset_bottom = 86.0
+offset_bottom = 65.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_5s6ao")
 theme_override_styles/hover = SubResource("StyleBoxTexture_cslf4")
@@ -1704,16 +2002,15 @@ disabled = true
 
 [node name="ConfirmPerkLabel" type="RichTextLabel" parent="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton"]
 layout_mode = 0
-offset_top = 20.0
+offset_top = 23.0
 offset_right = 112.0
-offset_bottom = 76.0
+offset_bottom = 52.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.486275, 1, 0.466667, 0.788235)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[center]CONFIRM
-CHOICE"
+text = "[center]CONFIRM"
 
 [node name="ConfirmPassiveShine" parent="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton" instance=ExtResource("3_a7aqe")]
 visible = false
@@ -1726,7 +2023,7 @@ offset_bottom = 86.0
 [node name="SkipPassiveButton" type="Button" parent="Shop/ShopSlots/PassivesPanel"]
 layout_mode = 0
 offset_left = 665.0
-offset_top = 91.0
+offset_top = 72.0
 offset_right = 777.0
 offset_bottom = 137.0
 focus_mode = 0
@@ -1743,9 +2040,10 @@ offset_bottom = 68.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.993359, 0.270997, 0.218532, 0.721569)
-theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "[center]SKIP"
+text = "[center]SKIP
+(+10 TOKENS)"
 
 [node name="ConfirmPassiveShine" parent="Shop/ShopSlots/PassivesPanel/SkipPassiveButton" instance=ExtResource("3_a7aqe")]
 visible = false
@@ -1754,6 +2052,17 @@ material = ExtResource("16_46jm0")
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 137.0
+
+[node name="TextureRect" type="TextureRect" parent="Shop/ShopSlots/PassivesPanel"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 747.0
+offset_top = -13.0
+offset_right = 847.0
+offset_bottom = 87.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_txj11")
 
 [node name="AugmentPanel" type="Control" parent="Shop/ShopSlots"]
 visible = false
@@ -1869,17 +2178,18 @@ mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot1Button" type="Button" parent="Shop/ShopSlots/Slot1"]
-self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 6.0
 offset_right = 86.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_right = NodePath("../../Slot2/Slot2Button")
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wxlkl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_054pk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lf7hr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3y8hh")
 
 [node name="SkillTooltip1" type="Panel" parent="Shop/ShopSlots/Slot1/Slot1Button"]
 visible = false
@@ -2137,17 +2447,19 @@ mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot2Button" type="Button" parent="Shop/ShopSlots/Slot2"]
-self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 185.0
 offset_right = 265.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../Slot1/Slot1Button")
+focus_neighbor_right = NodePath("../../Slot3/Slot3Button")
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wxlkl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_054pk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lf7hr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3y8hh")
 
 [node name="SkillTooltip2" type="Panel" parent="Shop/ShopSlots/Slot2/Slot2Button"]
 visible = false
@@ -2405,17 +2717,19 @@ mouse_filter = 2
 texture = ExtResource("2_0wfss")
 
 [node name="Slot3Button" type="Button" parent="Shop/ShopSlots/Slot3"]
-self_modulate = Color(0.172549, 0.00392157, 0.00392157, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 185.0
 offset_right = 265.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../Slot2/Slot2Button")
+focus_neighbor_right = NodePath("../../Slot4/Slot4Button")
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wxlkl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_054pk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lf7hr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3y8hh")
 
 [node name="SkillTooltip3" type="Panel" parent="Shop/ShopSlots/Slot3/Slot3Button"]
 visible = false
@@ -2693,17 +3007,19 @@ mouse_filter = 2
 theme_override_constants/separation = -12
 
 [node name="Slot4Button" type="Button" parent="Shop/ShopSlots/Slot4"]
-self_modulate = Color(0, 0.101961, 0.0156863, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 6.0
 offset_right = 86.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../Slot3/Slot3Button")
+focus_neighbor_right = NodePath("../../Slot5/Slot5Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/focus = SubResource("StyleBoxTexture_b2hkt")
 
 [node name="SkillTooltip4" type="Panel" parent="Shop/ShopSlots/Slot4/Slot4Button"]
 visible = false
@@ -3078,17 +3394,19 @@ mouse_filter = 2
 texture = ExtResource("12_gw22p")
 
 [node name="Slot5Button" type="Button" parent="Shop/ShopSlots/Slot5"]
-self_modulate = Color(0, 0.101961, 0.0156863, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 185.0
 offset_right = 265.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../Slot4/Slot4Button")
+focus_neighbor_right = NodePath("../../Slot6/Slot6Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/focus = SubResource("StyleBoxTexture_b2hkt")
 
 [node name="SkillTooltip5" type="Panel" parent="Shop/ShopSlots/Slot5/Slot5Button"]
 visible = false
@@ -3421,17 +3739,19 @@ mouse_filter = 2
 texture = ExtResource("12_gw22p")
 
 [node name="Slot6Button" type="Button" parent="Shop/ShopSlots/Slot6"]
-self_modulate = Color(0, 0.101961, 0.0156863, 1)
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 185.0
 offset_right = 265.0
 offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../Slot5/Slot5Button")
+focus_neighbor_right = NodePath("../../../RerollShop/RerollShopButton")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/focus = SubResource("StyleBoxTexture_b2hkt")
 
 [node name="SkillTooltip6" type="Panel" parent="Shop/ShopSlots/Slot6/Slot6Button"]
 visible = false
@@ -4180,10 +4500,11 @@ offset_right = 460.0
 offset_bottom = 82.0
 pivot_offset = Vector2(40, 40)
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lgq1s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ljw4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fm4an")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_ksrhu")
+theme_override_styles/focus = ExtResource("14_2ealm")
 
 [node name="PassiveTooltip1" type="Panel" parent="Shop/ShopSlots/PassiveSlot1/SlotP1Button"]
 visible = false
@@ -4411,9 +4732,10 @@ offset_right = 460.0
 offset_bottom = 82.0
 pivot_offset = Vector2(40, 40)
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lgq1s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ljw4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fm4an")
+theme_override_styles/focus = ExtResource("14_2ealm")
 
 [node name="PassiveTooltip2" type="Panel" parent="Shop/ShopSlots/PassiveSlot2/SlotP2Button"]
 visible = false
@@ -4639,9 +4961,10 @@ offset_top = 2.0
 offset_right = 460.0
 offset_bottom = 82.0
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lgq1s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ljw4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fm4an")
+theme_override_styles/focus = ExtResource("14_2ealm")
 
 [node name="PassiveTooltip3" type="Panel" parent="Shop/ShopSlots/PassiveSlot3/SlotP3Button"]
 visible = false
@@ -5035,12 +5358,15 @@ offset_bottom = 76.0
 layout_mode = 0
 offset_right = 114.0
 offset_bottom = 76.0
+focus_neighbor_left = NodePath("../../ShopSlots/Slot6/Slot6Button")
+focus_neighbor_bottom = NodePath("../../ConfirmButton")
 focus_mode = 0
 theme = ExtResource("6_t0410")
 theme_override_styles/normal = ExtResource("23_xstbb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ywmp1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_tnnnj")
 theme_override_styles/disabled = ExtResource("23_xstbb")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mljy1")
 
 [node name="RerollCostText" type="RichTextLabel" parent="Shop/RerollShop/RerollShopButton"]
 layout_mode = 0
@@ -5093,6 +5419,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_3cp33")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yv7fj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_lf6qu")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_asrms")
+theme_override_styles/focus = SubResource("StyleBoxTexture_l2560")
 disabled = true
 
 [node name="ConfirmLabelMain" type="RichTextLabel" parent="Shop/ConfirmButton"]
@@ -5115,6 +5442,17 @@ material = ExtResource("16_46jm0")
 layout_mode = 0
 offset_right = 112.0
 offset_bottom = 50.0
+
+[node name="TextureRect" type="TextureRect" parent="Shop/ConfirmButton"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 84.0
+offset_top = -14.0
+offset_right = 184.0
+offset_bottom = 86.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_txj11")
 
 [node name="RerollRareShop" type="Button" parent="Shop"]
 visible = false
@@ -5158,16 +5496,29 @@ bbcode_enabled = true
 text = "[center]SHOP"
 
 [node name="ChartTitle" type="RichTextLabel" parent="Shop/UI"]
-layout_mode = 0
-offset_left = 192.0
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+offset_left = 188.0
 offset_top = 231.0
-offset_right = 508.0
-offset_bottom = 274.0
+offset_right = 488.0
+offset_bottom = 277.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
 text = "AFTERMARKET"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Shop/UI"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect2" type="TextureRect" parent="Shop/UI/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Texture2D_oag7o")
 
 [node name="RealShop" type="Control" parent="Shop"]
 visible = false
@@ -5474,11 +5825,13 @@ offset_top = -2.0
 offset_right = 459.0
 offset_bottom = 78.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_right = NodePath("../../PillSlot2/PillButton2")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_sg0lb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qtj26")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_0y8gt")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_qxf1h")
+theme_override_styles/focus = ExtResource("35_ka013")
 
 [node name="Control" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1"]
 anchors_preset = 0
@@ -5684,11 +6037,14 @@ offset_top = -2.0
 offset_right = 459.0
 offset_bottom = 78.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../PillSlot1/PillButton1")
+focus_neighbor_right = NodePath("../../../ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_sg0lb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qtj26")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_0y8gt")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_qxf1h")
+theme_override_styles/focus = ExtResource("35_ka013")
 
 [node name="Control" type="Control" parent="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2"]
 anchors_preset = 0
@@ -6057,16 +6413,12 @@ offset_right = 447.0
 offset_bottom = 41.0
 mouse_filter = 2
 
-[node name="BuyPerkButton" type="Button" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel"]
+[node name="BuyPerkButton" type="Panel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel"]
 layout_mode = 0
 offset_right = 368.0
 offset_bottom = 137.0
-focus_mode = 0
 mouse_filter = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_bsr84")
-theme_override_styles/hover = SubResource("StyleBoxTexture_yjdxs")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_33ibw")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_nwxae")
+theme_override_styles/panel = SubResource("StyleBoxTexture_karak")
 
 [node name="ShopPerkPanel" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton" instance=ExtResource("3_a7aqe")]
 visible = false
@@ -6154,11 +6506,13 @@ offset_top = -3.0
 offset_right = 273.0
 offset_bottom = 77.0
 pivot_offset = Vector2(40, 40)
+focus_neighbor_left = NodePath("../../../../ShopCardUpgrade/PillSlot2/PillButton2")
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_d1orh")
-theme_override_styles/hover = SubResource("StyleBoxTexture_p0rp6")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dxape")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fja07")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ly5fa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dagtu")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_ksrhu")
+theme_override_styles/focus = ExtResource("14_2ealm")
 
 [node name="ConditionalViewer" type="TextureRect" parent="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control"]
 layout_mode = 0
@@ -6492,11 +6846,13 @@ offset_top = 28.0
 offset_right = 115.0
 offset_bottom = 108.0
 pivot_offset = Vector2(50, 50)
+focus_neighbor_right = NodePath("../../ConfirmEvent/ConfirmEventButton")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_y1tl2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3dj6s")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_itqyw")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_doj6a")
+theme_override_styles/focus = SubResource("StyleBoxTexture_qj45m")
 
 [node name="EventTooltip" type="Panel" parent="Shop/WeeklyEvent/NewEventSlot/SlotEventButton"]
 visible = false
@@ -6728,11 +7084,13 @@ layout_mode = 0
 offset_top = -91.0
 offset_right = 122.0
 offset_bottom = 50.0
+focus_neighbor_left = NodePath("../../NewEventSlot/SlotEventButton")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4n03o")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5ear4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_45jsy")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_wt0yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4cnj4")
 
 [node name="ConfirmLabelEvent" type="RichTextLabel" parent="Shop/WeeklyEvent/ConfirmEvent/ConfirmEventButton"]
 layout_mode = 0
@@ -6773,6 +7131,16 @@ offset_bottom = 50.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_x6dmj")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_c170b")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_tvhqv")
+
+[node name="TextureRect" type="TextureRect" parent="Shop/WeeklyEvent"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 747.0
+offset_top = -11.0
+offset_right = 847.0
+offset_bottom = 89.0
+scale = Vector2(0.4, 0.4)
+texture = SubResource("Texture2D_8yxsn")
 
 [node name="SelectCardPool" type="Control" parent="Shop"]
 visible = false
@@ -6848,10 +7216,12 @@ modulate = Color(0.494118, 0.494118, 0.494118, 1)
 layout_mode = 0
 offset_right = 318.0
 offset_bottom = 101.0
+focus_neighbor_right = NodePath("../../../PoolChoice2/Control2/PoolChoice2Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_37kw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_14rk1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cdg8o")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ar5fp")
 toggle_mode = true
 
 [node name="Control" type="Control" parent="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button"]
@@ -7118,6 +7488,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_pox8l")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b7soy")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dscmm")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ar5fp")
 toggle_mode = true
 
 [node name="Control" type="Control" parent="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button"]
@@ -7132,6 +7503,8 @@ self_modulate = Color(0.12549, 0.12549, 0.12549, 0.733333)
 layout_mode = 0
 offset_right = 310.0
 offset_bottom = 92.0
+focus_neighbor_left = NodePath("../../../../../PoolChoice1/hold1/PoolChoice1Button")
+focus_neighbor_right = NodePath("../../../../../ConfirmPool/ConfirmPoolButton")
 
 [node name="Pool2Thumbnail" type="TextureRect" parent="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button"]
 layout_mode = 0
@@ -7424,15 +7797,18 @@ offset_right = 122.0
 offset_bottom = 50.0
 
 [node name="ConfirmGiftPoolButton" type="Button" parent="Shop/SelectCardPool/ConfirmPool"]
+visible = false
 layout_mode = 0
 offset_top = -91.0
 offset_right = 122.0
 offset_bottom = -26.0
+focus_neighbor_left = NodePath("../../PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4n03o")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5ear4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_45jsy")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_wt0yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ffjx5")
 disabled = true
 
 [node name="ConfirmLabelGift" type="RichTextLabel" parent="Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton"]
@@ -7456,29 +7832,45 @@ layout_mode = 0
 offset_right = 122.0
 offset_bottom = 141.0
 
+[node name="TextureRect" type="TextureRect" parent="Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 192.0
+offset_bottom = 92.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_txj11")
+
 [node name="DiscardGiftPoolButton" type="Button" parent="Shop/SelectCardPool/ConfirmPool"]
+visible = false
 layout_mode = 0
 offset_top = -15.0
 offset_right = 122.0
 offset_bottom = 50.0
+focus_neighbor_left = NodePath("../../PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_n1x8i")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5mku0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_gfja5")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_gbr0c")
+theme_override_styles/focus = SubResource("StyleBoxTexture_b1o7p")
 disabled = true
 
 [node name="ConfirmLabelDiscardGift" type="RichTextLabel" parent="Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton"]
 modulate = Color(1, 1, 1, 0.729412)
 layout_mode = 0
-offset_top = 24.0
+offset_top = 12.0
 offset_right = 122.0
-offset_bottom = 67.0
+offset_bottom = 55.0
 mouse_filter = 2
 theme = ExtResource("6_t0410")
 theme_override_colors/default_color = Color(0.986134, 0.0855933, 0.0763164, 1)
+theme_override_font_sizes/normal_font_size = 19
 bbcode_enabled = true
-text = "[center]DISCARD"
+text = "[center]SKIP
+(+10 TOKENS)"
 
 [node name="ConfirmPoolShine" parent="Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton" instance=ExtResource("3_a7aqe")]
 visible = false
@@ -7493,11 +7885,13 @@ layout_mode = 0
 offset_top = -91.0
 offset_right = 122.0
 offset_bottom = 50.0
+focus_neighbor_left = NodePath("../../PoolChoice2/Control2/PoolChoice2Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4n03o")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5ear4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_45jsy")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_wt0yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ffjx5")
 disabled = true
 
 [node name="ConfirmLabel" type="RichTextLabel" parent="Shop/SelectCardPool/ConfirmPool/ConfirmPoolButton"]
@@ -7520,7 +7914,19 @@ layout_mode = 0
 offset_right = 122.0
 offset_bottom = 141.0
 
+[node name="TextureRect" type="TextureRect" parent="Shop/SelectCardPool/ConfirmPool/ConfirmPoolButton"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 192.0
+offset_bottom = 92.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_txj11")
+
 [node name="PoolGift" type="Control" parent="Shop/SelectCardPool"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -7590,7 +7996,9 @@ offset_left = 379.0
 offset_top = -2.0
 offset_right = 459.0
 offset_bottom = 78.0
+focus_neighbor_right = NodePath("../../../../../ConfirmPool/ConfirmGiftPoolButton")
 focus_mode = 0
+theme_override_styles/focus = ExtResource("49_6n2xd")
 
 [node name="GiftTooltipPos" type="Control" parent="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1"]
 anchors_preset = 0
@@ -7851,10 +8259,12 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 90.0
 offset_bottom = 90.0
+focus_neighbor_right = NodePath("../../../DeletePoolChoice2/hold1/DeletePool2Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_37kw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_14rk1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cdg8o")
+theme_override_styles/focus = SubResource("StyleBoxTexture_r8ylx")
 toggle_mode = true
 
 [node name="DeletePool1Thumbnail" type="TextureRect" parent="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button"]
@@ -7942,10 +8352,13 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 90.0
 offset_bottom = 90.0
+focus_neighbor_left = NodePath("../../../DeletePoolChoice1/hold1/DeletePool1Button")
+focus_neighbor_right = NodePath("../../../DeletePoolChoice3/hold1/DeletePool3Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_37kw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_14rk1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cdg8o")
+theme_override_styles/focus = SubResource("StyleBoxTexture_r8ylx")
 toggle_mode = true
 
 [node name="DeletePool2Thumbnail" type="TextureRect" parent="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button"]
@@ -8032,10 +8445,13 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 90.0
 offset_bottom = 90.0
+focus_neighbor_left = NodePath("../../../DeletePoolChoice2/hold1/DeletePool2Button")
+focus_neighbor_right = NodePath("../../../DeletePoolChoice4/hold1/DeletePool4Button")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_37kw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_14rk1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cdg8o")
+theme_override_styles/focus = SubResource("StyleBoxTexture_r8ylx")
 toggle_mode = true
 
 [node name="DeletePool3Thumbnail" type="TextureRect" parent="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button"]
@@ -8122,10 +8538,13 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = 90.0
 offset_bottom = 90.0
+focus_neighbor_left = NodePath("../../../DeletePoolChoice3/hold1/DeletePool3Button")
+focus_neighbor_right = NodePath("../../../../ConfirmPool/DeleteConfirmPoolButton")
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_37kw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_14rk1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cdg8o")
+theme_override_styles/focus = SubResource("StyleBoxTexture_r8ylx")
 toggle_mode = true
 
 [node name="DeletePool4Thumbnail" type="TextureRect" parent="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button"]
@@ -8365,6 +8784,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_4n03o")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5ear4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_45jsy")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_wt0yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_0w3k2")
 disabled = true
 
 [node name="ConfirmLabelLost" type="RichTextLabel" parent="Shop/SelectDeletePool/ConfirmPool/DeleteConfirmPoolButton"]
@@ -8386,6 +8806,17 @@ material = ExtResource("16_46jm0")
 layout_mode = 0
 offset_right = 122.0
 offset_bottom = 141.0
+
+[node name="TextureRect" type="TextureRect" parent="Shop/SelectDeletePool/ConfirmPool/DeleteConfirmPoolButton"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 192.0
+offset_bottom = 92.0
+scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = SubResource("Texture2D_txj11")
 
 [node name="DumpSelection" type="Control" parent="Shop"]
 visible = false
@@ -8614,21 +9045,33 @@ bus = &"sfx"
 [connection signal="mouse_exited" from="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" to="Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0" method="_on_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton" to="." method="_on_confirm_passive_button_pressed"]
 [connection signal="pressed" from="Shop/ShopSlots/PassivesPanel/SkipPassiveButton" to="." method="_on_skip_passive_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot1/Slot1Button" to="." method="_on_slot_1_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot2/Slot2Button" to="." method="_on_slot_2_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot3/Slot3Button" to="." method="_on_slot_3_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot4/Slot4Button" to="." method="_on_slot_4_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot5/Slot5Button" to="." method="_on_slot_5_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/Slot6/Slot6Button" to="." method="_on_slot_6_button_pressed"]
@@ -8644,12 +9087,18 @@ bus = &"sfx"
 [connection signal="mouse_entered" from="Shop/ShopSlots/PerkSlot/PerkButton" to="." method="_on_perk_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/PerkSlot/PerkButton" to="." method="_on_perk_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PerkSlot/PerkButton" to="." method="_on_perk_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PassiveSlot1/SlotP1Button" to="." method="_on_slot_p_1_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PassiveSlot2/SlotP2Button" to="." method="_on_slot_p_2_button_pressed"]
+[connection signal="focus_entered" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_mouse_exited"]
 [connection signal="pressed" from="Shop/ShopSlots/PassiveSlot3/SlotP3Button" to="." method="_on_slot_p_3_button_pressed"]
@@ -8663,29 +9112,40 @@ bus = &"sfx"
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/ShopRemove/RemoveSelectedCardButton" to="." method="_on_remove_selected_card_button_pressed"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillThumbnail1" to="." method="_on_pill_thumbnail_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillThumbnail1" to="." method="_on_pill_thumbnail_mouse_exited"]
+[connection signal="focus_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillButton1" to="." method="_on_pill_button_1_focus_entered"]
+[connection signal="focus_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillButton1" to="." method="_on_pill_button_1_focus_exited"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillButton1" to="." method="_on_pill_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillButton1" to="." method="_on_pill_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillButton1" to="." method="_on_pill_button_pressed"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillThumbnail2" to="." method="_on_pill_thumbnail_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillThumbnail2" to="." method="_on_pill_thumbnail_mouse_exited"]
+[connection signal="focus_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillButton2" to="." method="_on_pill_button_2_focus_entered"]
+[connection signal="focus_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillButton2" to="." method="_on_pill_button_2_focus_exited"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillButton2" to="." method="_on_pill_button_2_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillButton2" to="." method="_on_pill_button_2_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillButton2" to="." method="_on_pill_button_2_pressed"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton" to="." method="_on_real_shop_reroll_button_pressed"]
-[connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton" to="." method="_on_buy_perk_button_pressed"]
+[connection signal="focus_entered" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_perk_buy_button_mouse_exited"]
 [connection signal="pressed" from="Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton" to="." method="_on_buy_perk_button_pressed"]
+[connection signal="focus_entered" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/WeeklyEvent/NewEventSlot/SlotEventButton" to="." method="_on_slot_event_button_mouse_exited"]
 [connection signal="pressed" from="Shop/WeeklyEvent/RerollEvent/RerollEventButton" to="." method="_on_reroll_event_button_pressed"]
 [connection signal="pressed" from="Shop/WeeklyEvent/ConfirmEvent/ConfirmEventButton" to="." method="_on_confirm_event_button_pressed"]
+[connection signal="focus_entered" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_mouse_exited"]
 [connection signal="pressed" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_pressed"]
 [connection signal="toggled" from="Shop/SelectCardPool/PoolChoice1/hold1/PoolChoice1Button" to="." method="_on_pool_choice_1_button_toggled"]
+[connection signal="focus_entered" from="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button" to="." method="_on_pool_choice_2_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button" to="." method="_on_pool_choice_2_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button" to="." method="_on_pool_choice_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button" to="." method="_on_pool_choice_2_button_mouse_exited"]
 [connection signal="pressed" from="Shop/SelectCardPool/PoolChoice2/Control2/PoolChoice2Button" to="." method="_on_pool_choice_2_button_pressed"]
@@ -8695,21 +9155,31 @@ bus = &"sfx"
 [connection signal="pressed" from="Shop/SelectCardPool/ConfirmPool/ConfirmPoolButton" to="." method="_on_confirm_pool_button_pressed"]
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillThumbnail1" to="." method="_on_pill_thumbnail_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillThumbnail1" to="." method="_on_pill_thumbnail_mouse_exited"]
+[connection signal="focus_entered" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_pill_button_mouse_entered"]
 [connection signal="mouse_entered" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_pill_button_mouse_exited"]
 [connection signal="mouse_exited" from="Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1" to="." method="_on_gift_pill_button_1_mouse_exited"]
-[connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_entered"]
+[connection signal="focus_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_exited"]
+[connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_pool_choice_1_button_mouse_exited"]
+[connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice1/hold1/DeletePool1Button" to="." method="_on_delete_pool_1_button_toggled"]
+[connection signal="focus_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice2/hold1/DeletePool2Button" to="." method="_on_delete_pool_2_button_toggled"]
+[connection signal="focus_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button" to="." method="_on_delete_pool_3_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button" to="." method="_on_delete_pool_3_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button" to="." method="_on_delete_pool_3_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button" to="." method="_on_delete_pool_3_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice3/hold1/DeletePool3Button" to="." method="_on_delete_pool_3_button_toggled"]
+[connection signal="focus_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button" to="." method="_on_delete_pool_4_button_focus_entered"]
+[connection signal="focus_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button" to="." method="_on_delete_pool_4_button_focus_exited"]
 [connection signal="mouse_entered" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button" to="." method="_on_delete_pool_4_button_mouse_entered"]
 [connection signal="mouse_exited" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button" to="." method="_on_delete_pool_4_button_mouse_exited"]
 [connection signal="toggled" from="Shop/SelectDeletePool/HBoxContainer/DeletePoolChoice4/hold1/DeletePool4Button" to="." method="_on_delete_pool_4_button_toggled"]

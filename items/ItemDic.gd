@@ -6069,7 +6069,7 @@ func setup_desc_1005(mainscreen: main = null, mybutton = null) -> String:
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1005(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6126,9 +6126,10 @@ func setup_desc_1006(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("0", str(vol*100))
 		
 
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+		if mybutton != null:
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1006(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6222,10 +6223,12 @@ func setup_desc_1007(mainscreen: main = null, mybutton = null) -> String:
 	else:
 		desc = desc.replace("xxx", str(0))
 		
+	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
+		
 	return desc
 	
 	
@@ -6293,9 +6296,9 @@ func active_item_1008(mainscreen: main = null, mybutton = null):
 func setup_desc_1008(mainscreen: main = null, mybutton = null) -> String:
 	var desc = ("IF ADJACENT TO A BEAR, DELETE IT, AND DELETE THIS CARD AS WELL.")
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1008(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6397,9 +6400,9 @@ func active_item_1009(mainscreen: main = null, mybutton = null):
 func setup_desc_1009(mainscreen: main = null, mybutton = null) -> String:
 	var desc = ("RARE\n\nDOES NOT AFFECT THE PRICE.\n\nIF ADJACENT TO A NUMBERED BULL CARD, UPGRADE ITS EFFECT BY +1% (MAX 9)")
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1009(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6481,9 +6484,9 @@ func active_item_1010(mainscreen: main = null, mybutton = null):
 func setup_desc_1010(mainscreen: main = null, mybutton = null) -> String:
 	var desc = ("RARE\n\nREPEATS ALL CARDS ON THE LEFT OF THIS CARD.\n80% CHANCE TO BE DELETED AFTER TRIGGERING.")
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 
 func on_visible_trigger_1010(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6610,9 +6613,9 @@ func setup_desc_1012(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("10%", str(vol*100) + "%")
 			
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1012(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6653,9 +6656,9 @@ func setup_desc_1013(mainscreen: main = null, mybutton = null) -> String:
 		desc =  ("+$5 TO PRICE.\n\nTHIS CARD HAS NO EFFECT IF PRICE IS UNDER $10.")
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 			
 	return desc
 	
@@ -6712,9 +6715,10 @@ func setup_desc_1014(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("3", str(vol*100))
 			desc = desc.replace("7", str(vol2*100))
 
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+		if mybutton != null:
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1014(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -6785,8 +6789,10 @@ func setup_desc_1015(mainscreen: main = null, mybutton = null) -> String:
 		else:
 			desc = desc.replace("xxx", str(vol*100))
 
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+		if mybutton != null:
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	
 	else:
 		
@@ -6867,9 +6873,9 @@ func active_item_1016(mainscreen: main = null, mybutton = null):
 func setup_desc_1016(mainscreen: main = null, mybutton = null) -> String:
 	var desc = ("UNCOMMON\n\nDOES NOT AFFECT THE PRICE.\n\nTRANSFORM ADJACENT INVESTORS INTO BULL[color=green]:V[/color] CARDS.")
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 	
@@ -6992,9 +6998,9 @@ func setup_desc_1017(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("3", str(vol*100))
 
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1017(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7033,9 +7039,9 @@ func setup_desc_1018(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("7", str(vol*100))
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))		
 	return desc
 	
 func on_visible_trigger_1018(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7074,9 +7080,9 @@ func setup_desc_1019(mainscreen: main = null, mybutton = null) -> String:
 		
 
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
 	return desc
 	
 func on_visible_trigger_1019(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7140,9 +7146,9 @@ func setup_desc_1020(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("5", str(vol*100))
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_1020(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7182,9 +7188,10 @@ func setup_desc_1021(mainscreen: main = null, mybutton = null) -> String:
 		desc = desc.replace("5", str(mybutton.stack))
 
 			
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+		if mybutton != null:
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 	
@@ -7250,9 +7257,9 @@ func setup_desc_1022(mainscreen: main = null, mybutton = null) -> String:
 		
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 	
@@ -7297,9 +7304,10 @@ func setup_desc_2001(mainscreen: main = null, mybutton = null) -> String:
 		else:
 			desc = desc.replace("-10", "+" + str(vol*100))
 
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+		if mybutton != null:
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_2001(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7334,9 +7342,9 @@ func setup_desc_2002(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("-5", "+" + str(vol*100))
 			
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))		
 	return desc
 	
 func on_visible_trigger_2002(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7381,9 +7389,9 @@ func active_item_2003(mainscreen: main = null, mybutton = null):
 func setup_desc_2003(mainscreen: main = null, mybutton = null) -> String:
 	var desc = ("IF ADJACENT TO A BULL, DELETE IT, AND DELETE THIS CARD AS WELL.")
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_2003(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7453,9 +7461,9 @@ func setup_desc_2004(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("3", str(mybutton.stack))
 		
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
 	return desc
 	
 func on_visible_trigger_2004(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7528,9 +7536,9 @@ func setup_desc_2005(mainscreen: main = null, mybutton = null) -> String:
 		desc = desc.replace("-xxx", "-1")
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_2005(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7567,9 +7575,9 @@ func setup_desc_2006(mainscreen: main = null, mybutton = null) -> String:
 		
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
 	return desc
 	
 func on_visible_trigger_2006(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7628,9 +7636,9 @@ func setup_desc_2007(mainscreen: main = null, mybutton = null) -> String:
 
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
 	return desc
 	
 func on_visible_trigger_2007(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7679,9 +7687,9 @@ func setup_desc_2008(mainscreen: main = null, mybutton = null) -> String:
 			
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-		
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))
 	return desc
 	
 func on_visible_trigger_2008(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7747,9 +7755,9 @@ func setup_desc_2009(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("-3", "+" + str(vol*100))
 			
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))	
 	return desc
 	
 func on_visible_trigger_2009(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
@@ -7824,9 +7832,9 @@ func setup_desc_2010(mainscreen: main = null, mybutton = null) -> String:
 		desc = ("RARE\n\nSET PRICE TO $100.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
-		if mybutton.level > 0:
-			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-			
+			if mybutton.level > 0:
+				desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+				desc = desc.replace("aaa", str(mybutton.level))		
 			
 	return desc
 	
@@ -10015,10 +10023,15 @@ func setup_desc_1116(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("+xxx", loc_numbers(str(vol)))
 		else:
 			desc = desc.replace("xxx", loc_numbers(str(vol)))
-			desc = desc.replace("aaa", str(mybutton.level))
+#			desc = desc.replace("aaa", str(mybutton.level))
+#		if mybutton.level > 0:
+#			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+#
+
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
-	
+			desc = desc.replace("aaa", str(mybutton.level))
+			
 	
 	else:
 		
@@ -14174,6 +14187,7 @@ func on_discard_1139(mainscreen: main = null, mybutton = null):
 	mainscreen.move_mode_button.disabled = false
 	mainscreen.merge_mode_button.disabled = false
 	
+	mainscreen.hand_mode_remove = true
 	
 	for x in mainscreen.all_pill_buttons:
 		x.is_disabled = false

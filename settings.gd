@@ -45,7 +45,12 @@ func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_si
 		
 	target.position.y += (new_offset - initial_offset) / 2	
 	
-	
+
+@onready var master_slider = $MasterSlider
+@onready var sfx_slider = $SfxSlider
+@onready var music_slider = $MusicSlider
+
+
 
 func _ready():
 	adjust_font_size(setting_title, 40, 8, -17)
@@ -59,7 +64,54 @@ func _ready():
 #		ResourceSaver.save(global_settings_data, "user://settings.tres")
 #
 	update_settings_load()
+
+#	if mainscreen.is_controller == true:
+#		setup_controller()
+		
+		
+func setup_controller():
+	legacy_bgm_button.focus_mode = 2
 	
+	display_mode_button.focus_mode = 2
+	mouse_button.focus_mode = 2
+	noise_button.focus_mode = 2
+	crt_button.focus_mode = 2
+	glow_button.focus_mode = 2
+	desaturate_button.focus_mode = 2
+	
+	card_speed_button.focus_mode = 2
+	confirm_action_button.focus_mode = 2
+	modifyreset_button.focus_mode = 2
+	card_popup_button.focus_mode = 2
+	fov_button.focus_mode = 2
+	flash_button.focus_mode = 2
+	big_tooltip_button.focus_mode = 2
+	chart_option_button.focus_mode = 2
+	
+	game_speed_button_1.focus_mode = 2
+	game_speed_button_2.focus_mode = 2
+	game_speed_button_4.focus_mode = 2
+	
+	#master_slider.focus_mode = 2
+	#sfx_slider.focus_mode = 2
+	#music_slider.focus_mode = 2
+	
+	
+	master_slider_button_plus.focus_mode = 2
+	master_slider_button_minus.focus_mode = 2
+	sfx_slider_button_plus.focus_mode = 2
+	sfx_slider_button_minus.focus_mode = 2
+	music_slider_button_plus.focus_mode = 2
+	music_slider_button_minus.focus_mode = 2
+
+
+	legacy_bgm_button.grab_focus()
+	
+
+
+
+
+
 
 func save_settings_as_json(data):
 	var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)	
@@ -224,11 +276,23 @@ func update_settings_load():
 	sfx_volume_bar.value = global_settings_data["sfx_vol"]
 	music_volume_button.value = global_settings_data["bgm_vol"]
 	
+	master_slider.value = global_settings_data["master_vol"]
+	sfx_slider.value = global_settings_data["sfx_vol"]
+	music_slider.value = global_settings_data["bgm_vol"]
+	
+	
+	
 	master_volume_current.text = "[right]" + str(global_settings_data["master_vol"]) + "%"
 	sfx_current.text = "[right]" + str(global_settings_data["sfx_vol"]) + "%"
 	music_current.text = "[right]" + str(global_settings_data["bgm_vol"]) + "%"
 
-var mainscreen
+var mainscreen:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			setup_controller()
+		
 
 func update_settings_save():
 	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
@@ -389,20 +453,24 @@ func update_settings_save():
 func _on_h_slider_value_changed(value):
 	master_volume_bar.value = value
 	master_volume_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 	
 func _on_sfx_slider_value_changed(value):
 	sfx_volume_bar.value = value
 	sfx_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 	
 
 func _on_music_slider_value_changed(value):
 	music_volume_button.value = value
 	music_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 
 
@@ -816,6 +884,37 @@ func _on_modifyreset_button_mouse_exited():
 func _on_confirm_action_button_mouse_entered():
 	show_tooltip(tr("WHEN ENABLED, CERTAIN ACTIONS WILL ASK FOR CLICKING ONCE MORE TO PROCEED IN SUBOPTIMAL SITUATIONS."), confirm_action_button.global_position)
 
+@onready var master_slider_button_plus = $MasterSlider/MasterSliderButtonPlus
+@onready var master_slider_button_minus = $MasterSlider/MasterSliderButtonMinus
+@onready var sfx_slider_button_plus = $SfxSlider/SfxSliderButtonPlus
+@onready var sfx_slider_button_minus = $SfxSlider/SfxSliderButtonMinus
+@onready var music_slider_button_plus = $MusicSlider/MusicSliderButtonPlus
+@onready var music_slider_button_minus = $MusicSlider/MusicSliderButtonMinus
 
 func _on_confirm_action_button_mouse_exited():
 	tooltip.visible = false
+
+
+func _on_master_slider_button_plus_pressed():
+	master_slider.value += 5
+
+
+func _on_master_slider_button_minus_pressed():
+	master_slider.value -= 5
+	
+
+
+func _on_sfx_slider_button_plus_pressed():
+	sfx_slider.value += 5
+
+
+func _on_sfx_slider_button_minus_pressed():
+	sfx_slider.value -= 5
+
+
+func _on_music_slider_button_plus_pressed():
+	music_slider.value += 5
+
+
+func _on_music_slider_button_minus_pressed():
+	music_slider.value -= 5

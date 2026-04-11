@@ -10,7 +10,12 @@ class_name pill
 
 var mousein = false
 var myindex
-var mainscreen : main
+@export var mainscreen : main:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
 
 
 @onready var pill_tooltip = $PillTooltip
@@ -67,50 +72,54 @@ var is_disabled = false
 func _input(event):
 	if myindex != null:	
 		
-		if event.is_action_released("right_click"):
+		if event.is_action_released("right_click") or event.is_action_pressed("ControllerCancel"):
 			if interact_button.visible == true:
 				interact_button.visible = false
 			
 		if event.is_action_released("left_click"):
+			pressed_pill()
 			
-			if mousein == true and is_disabled == false:
 				
-				if interact_button.visible == false:
-					audio_pill_click.play()
-					for x in mainscreen.all_pill_buttons:
-						x.interact_button.visible = false
-					interact_button.visible = true
-					
-					sell_button.text = tr("SELL (+") + str(mainscreen.pill_sell_price) + ")"
-					
-					var c = Callable(PillsDic, "can_use_" + str(myindex))
-					
-					if c.call(mainscreen, self) == true:
-						use_button.disabled = false
-					else:
-						use_button.disabled = true
-					
-					pill_tooltip.visible = false
-					
-				else:
-					var tween = self.create_tween()
-					tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
-					
-					self.z_index = 0
-					interact_button.visible = false
-					image_clip.visible = true
-					
-			else:
-				
-				if self.scale > Vector2(1,1):
-				
-					var tween = self.create_tween()
-					tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
 
-				self.z_index = 0
-				interact_button.visible = false
-				image_clip.visible = true
-				
+func pressed_pill():
+	if mousein == true and is_disabled == false and myindex != null:
+		
+		if interact_button.visible == false:
+			audio_pill_click.play()
+			for x in mainscreen.all_pill_buttons:
+				x.interact_button.visible = false
+			interact_button.visible = true
+			
+			sell_button.text = tr("SELL (+") + str(mainscreen.pill_sell_price) + ")"
+			
+			var c = Callable(PillsDic, "can_use_" + str(myindex))
+			
+			if c.call(mainscreen, self) == true:
+				use_button.disabled = false
+			else:
+				use_button.disabled = true
+			
+			pill_tooltip.visible = false
+			
+		else:
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+			
+			self.z_index = 0
+			interact_button.visible = false
+			image_clip.visible = true
+			
+	else:
+		
+		if self.scale > Vector2(1,1):
+		
+			var tween = self.create_tween()
+			tween.tween_property(self, "scale", Vector2(1,1), 0.1).from(Vector2(1.1,1.1))
+
+		self.z_index = 0
+		interact_button.visible = false
+		image_clip.visible = true
+
 
 @onready var audio_pill_use = $AudioPillUse
 @onready var audio_pill_delete = $AudioPillDelete
@@ -312,3 +321,45 @@ func setup_text_ui():
 	adjust_font_size(tooltip_name_tag, 16, 8, 17)
 	adjust_font_size(tooltip_desc_tag, 16, 8, 59)
 	adjust_font_size(pill_tooltip_name, 20, 8, 14)
+
+
+func _on_focus_button_pressed():
+	pressed_pill()
+	use_button.grab_focus()
+	
+	
+
+
+
+
+func _on_focus_button_focus_entered():
+	_on_pill_image_mouse_entered()
+	
+	var par = get_parent()
+	var ind = get_index()
+	
+	if par.get_child(ind + 1) != null:
+		focus_button.focus_neighbor_right = par.get_child(ind + 1).focus_button.get_path()
+	else:
+		focus_button.focus_neighbor_right = NodePath("")
+		
+	if ind != 0:
+		focus_button.focus_neighbor_left = par.get_child(ind - 1).focus_button.get_path()
+	else:
+		focus_button.focus_neighbor_left = NodePath("")
+		
+
+func _on_focus_button_focus_exited():
+	_on_pill_image_mouse_exited()
+	
+#	if use_button.has_focus() == false and sell_button.has_focus() == false:
+#		interact_button.visible = false
+		
+@onready var focus_button = $FocusButton
+
+@onready var controller_pill_hotkey = $ControllerPillHotkey
+
+
+func _on_interact_button_visibility_changed():
+	pass
+	

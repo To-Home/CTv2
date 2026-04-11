@@ -463,10 +463,10 @@ func save_game():
 			save_data.reroll_cost = main_screen.end_day_shop.reroll_cost
 			save_data.realshop_reroll_cost = main_screen.end_day_shop.realshop_reroll_cost
 			
-			if main_screen.end_day_shop.buy_perk_button.disabled == true: 
-				save_data.card_already_selected = true
-			else:
-				save_data.card_already_selected = false
+#			if main_screen.end_day_shop.buy_perk_button.disabled == true: 
+#				save_data.card_already_selected = true
+#			else:
+#				save_data.card_already_selected = false
 				
 			if main_screen.end_day_shop.confirm_event_button.disabled == true: 	
 				save_data.event_already_selected = true

@@ -283,6 +283,8 @@ func inflation_display():
 		
 	mainscreen.next_button.disabled = false
 	mainscreen.next_button_shine.visible = true
+	
+	mainscreen.next_button.grab_focus()
 		
 
 
@@ -300,6 +302,8 @@ func aftermath():
 		mainscreen.alt_data += 0.1
 		
 		mainscreen.next_button_control.visible = true
+		
+		mainscreen.next_button.grab_focus()
 		
 		mainscreen.button_controls.visible = false
 		
@@ -382,6 +386,8 @@ func aftermath():
 			mainscreen.alt_data += 0.1
 			mainscreen.next_button_control.visible = true
 			mainscreen.button_controls.visible = false
+			
+			mainscreen.next_button.grab_focus()
 			
 			if mainscreen.today_rework_day == 16:
 				mainscreen.ach_unlocked(4)

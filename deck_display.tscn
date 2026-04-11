@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://bvobq5lu8ti0c"]
+[gd_scene load_steps=59 format=3 uid="uid://bvobq5lu8ti0c"]
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_1fpfk"]
 [ext_resource type="Script" path="res://deck_display.gd" id="1_sqlof"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="3_chihl"]
 [ext_resource type="Script" path="res://CardThumbButton0.gd" id="4_fcu8y"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="5_ovuh5"]
-[ext_resource type="Theme" uid="uid://dvl5fwym5gifr" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
+[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="6_c134k"]
 [ext_resource type="FontFile" uid="uid://dwpl1f7117gb2" path="res://fonts/BIOSfontII.ttf" id="7_222hi"]
 [ext_resource type="PackedScene" uid="uid://ba7ochpm4eltk" path="res://MySkills/my_skill_0.tscn" id="8_lg1yy"]
 [ext_resource type="Texture2D" uid="uid://b3d5p50a8u1tb" path="res://Graphics/UI/FRAMES/downarrow.png" id="9_pcd5l"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="12_hu3mx"]
 [ext_resource type="Texture2D" uid="uid://d2k6o2hmqpbyr" path="res://Graphics/UI/FRAMES/downarrow2.png" id="12_ja0mc"]
 [ext_resource type="Texture2D" uid="uid://xa1os0s6uh6d" path="res://Graphics/UI/Buttons/nextpage1.png" id="13_4m0ph"]
+[ext_resource type="Texture2D" uid="uid://b2u6sf0iof0bi" path="res://Graphics/UI/Buttons/prevpage0.png" id="13_dtpco"]
 [ext_resource type="Texture2D" uid="uid://d2w01vx5hx2lh" path="res://Graphics/UI/FRAMES/downarrow3.png" id="13_k6xq3"]
 [ext_resource type="Texture2D" uid="uid://xxytjj7pvgv2" path="res://Graphics/UI/FRAMES/uparrow1.png" id="14_ardbn"]
 [ext_resource type="Texture2D" uid="uid://cj6l2ghlb5hbh" path="res://Graphics/UI/FRAMES/downarrowsheet.png" id="14_fxdb4"]
@@ -24,6 +25,8 @@
 [ext_resource type="Texture2D" uid="uid://cf1ku5qu63id5" path="res://Graphics/UI/Buttons/nextpage3.png" id="15_3xllp"]
 [ext_resource type="Texture2D" uid="uid://cm3ovodevrskg" path="res://Graphics/UI/FRAMES/uparrow3.png" id="15_ti2af"]
 [ext_resource type="Texture2D" uid="uid://birakl0cgn21t" path="res://Graphics/UI/FRAMES/uparrow2.png" id="16_61hgw"]
+[ext_resource type="Texture2D" uid="uid://b1wrv7tdsqrwy" path="res://Graphics/UI/Buttons/nextpage0.png" id="17_o384m"]
+[ext_resource type="Script" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="27_441bd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tj8af"]
 texture = ExtResource("1_1fpfk")
@@ -62,6 +65,9 @@ texture = ExtResource("12_hu3mx")
 texture = ExtResource("10_kuxir")
 modulate_color = Color(0.509804, 0.509804, 0.509804, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n26fk"]
+texture = ExtResource("13_dtpco")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2kf7"]
 texture = ExtResource("13_4m0ph")
 
@@ -74,6 +80,9 @@ texture = ExtResource("15_3xllp")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0slkb"]
 texture = ExtResource("13_4m0ph")
 modulate_color = Color(0.509804, 0.509804, 0.509804, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gycpt"]
+texture = ExtResource("17_o384m")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gahd"]
 texture = ExtResource("11_5fi3f")
@@ -136,6 +145,27 @@ texture_margin_top = 4.0
 texture_margin_right = 3.0
 texture_margin_bottom = 4.0
 modulate_color = Color(0.443137, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cg30p"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bamgy"]
+texture = SubResource("CompressedTexture2D_cg30p")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.996078, 0.501961, 0.439216, 1)
+
+[sub_resource type="Texture2D" id="Texture2D_l1404"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("27_441bd")
+path = "ControllerAltNext"
+show_mode = 0
+force_controller_icon_style = -1
+force_type = 0
+force_device = 16
 
 [node name="DeckDisplay" type="Control"]
 z_index = 1
@@ -443,6 +473,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_i1ib4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_th2ej")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7xit1")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_2s74f")
+theme_override_styles/focus = SubResource("StyleBoxTexture_n26fk")
 disabled = true
 
 [node name="NextPageButton" type="Button" parent="DeckDisplayFrame/Control"]
@@ -457,6 +488,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_a2kf7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6rpg2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bayxx")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_0slkb")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gycpt")
 
 [node name="ExpandArrow" type="Button" parent="."]
 visible = false
@@ -559,7 +591,17 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_kh8j8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nisvf")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_83hi3")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_xrm72")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bamgy")
 text = "X"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 271.0
+offset_top = -469.0
+offset_right = 371.0
+offset_bottom = -369.0
+scale = Vector2(0.4, 0.4)
+texture = SubResource("Texture2D_l1404")
 
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
 [connection signal="mouse_entered" from="DeckDisplayFrame/CardThumbButton0" to="DeckDisplayFrame/CardThumbButton0" method="_on_mouse_entered"]
