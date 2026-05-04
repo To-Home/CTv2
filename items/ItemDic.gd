@@ -36,16 +36,16 @@ var legend_nega_pool : Array = []
 
 
 var bullbear_pool : Array[int] = [113,112,111,110,103,102,101,  213,212,211,210,203,202,201,]
-var investor_pool : Array[int] = [1101,1105,2104,1104,1103,1102,  2101,1106,2105,2103,2131,2102]
-var system_pool : Array[int] = [1131,1111,2109,1110,1109,1108,  2106,2112,2110,2111,2108,2107]
-var monkey_pool : Array[int] = [1117, 1116, 1115, 1114,1113,   1112,2116,2115,2114,2132,2113]
-var bird_pool : Array[int] = [1154,1155,1122,1121,1119,1118,  2153,2120,2119,1120,2118,2117]
-var junk_pool : Array[int] = [2127,1127,2124,1125,1124,  2126,2125,1126,2123,2122]
+var investor_pool : Array[int] = [1101,1158,1105,2104,1104,1103,1102,  2101,2156,1106,2105,2103,2131,2102]
+var system_pool : Array[int] = [1131,1159,1111,2109,1110,1109,1108,  2106,2157,2112,2110,2111,2108,2107]
+var monkey_pool : Array[int] = [1117, 1160, 1116, 1115, 1114,1113,   1112,2158,2116,2115,2114,2132,2113]
+var bird_pool : Array[int] = [1154,1161,1155,1122,1121,1119,1118,  2153,2159,2120,2119,1120,2118,2117]
+var junk_pool : Array[int] = [2127,1162,1127,2124,1125,1124,  2126,2160,2125,1126,2123,2122]
 var glitch_pool : Array[int] = [1130,1129,1128,1132,  2130,2129,2128,2018]
-var pharma_pool : Array[int] = [1153,1137,1136,1135,1134,1133,  2137,2136,2154,2134,2133]
-var ideology_pool : Array[int] = [1142,1141,2140,1139,1138,  2142,2141,1140,2139,2138]
-var tool_pool : Array[int] = [1156,1147,1146,1145,1144,1143,  2147,2146,2145,2144,2143]
-var authority_pool : Array[int] = [1152,1151,1149,1150,1148,  2152,2151,2150,2149,2148,]
+var pharma_pool : Array[int] = [1153,1163,1137,1136,1135,1134,1133,  2137,2161,2136,2154,2134,2133]
+var ideology_pool : Array[int] = [1142,1164,1141,2140,1139,1138,  2142,2162,2141,1140,2139,2138]
+var tool_pool : Array[int] = [1156,1165,1147,1146,1145,1144,1143,  2147,2163,2146,2145,2144,2143]
+var authority_pool : Array[int] = [1152,1166,1151,1149,1150,1148,  2152,2164,2151,2150,2149,2148,]
 
 
 
@@ -1434,7 +1434,7 @@ var norm_items : Dictionary = {
 		"modify" :0,
 		"id" : [4],
 		"brand": [tr("INVESTOR")],
-		"start_stack": 0
+		"start_stack": 1
 	},	
 	
 	"1106" : {
@@ -2772,7 +2772,7 @@ var norm_items : Dictionary = {
 	
 	"2126" : {
 		"name" : tr("LOOTBOX"),
-		"thumbnail" : load("res://Graphics/UI/remakeskillicons/treasure_chest.png"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/lootbox_perk.png"),
 		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
 		"price" : 1,
 		"sellprice" : 100,
@@ -2804,7 +2804,7 @@ var norm_items : Dictionary = {
 		"modify" :0,
 		"id" : [9],
 		"brand": [tr("JUNK")],
-		"start_stack": 4
+		"start_stack": 3
 	},	
 	
 	"2128" : {
@@ -3369,6 +3369,167 @@ var norm_items : Dictionary = {
 		"start_stack": 0
 	},	
 	
+	"1158" : {
+		"name" : tr("BANKER"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/banker.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [4],
+		"brand": [tr("INVESTOR")],
+		"start_stack": 0
+	},	
+	
+	"1159" : {
+		"name" : tr("ALPHA"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/alpha.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [2],
+		"brand": [tr("SYSTEM")],
+		"start_stack": 1
+	},	
+	
+	"1160" : {
+		"name" : tr("THE KONG"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/kong.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [8],
+		"brand": [tr("APE")],
+		"start_stack": 2
+	},	
+	
+	"1161" : {
+		"name" : tr("ICARUS"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/icarus.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [3],
+		"brand": [tr("BIRD")],
+		"start_stack": 0
+	},	
+	
+	"1162" : {
+		"name" : tr("THIRD WHEEL"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/third_wheel.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [9],
+		"brand": [tr("JUNK")],
+		"start_stack": 0
+	},	
+	
+	"1163" : {
+		"name" : tr("BREAKTHROUGH"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/breakthrough.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [6],
+		"brand": [tr("PHARMA")],
+		"start_stack": 0
+	},	
+	
+	"1164" : {
+		"name" : tr("REFORMISM"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/reformism.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [11],
+		"brand": [tr("IDEOLOGY")],
+		"start_stack": 0
+	},	
+	
+	"1165" : {
+		"name" : tr("CHAINS"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/chains.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [12],
+		"brand": [tr("TOOL")],
+		"start_stack": 0
+	},	
+	
+	"1166" : {
+		"name" : tr("EXTORTION"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/extortion.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [13],
+		"brand": [tr("AUTHORITY")],
+		"start_stack": 0
+	},	
 	
 	"2133" : {
 		"name" : tr("CLINICAL FAILURE"),
@@ -3783,6 +3944,169 @@ var norm_items : Dictionary = {
 		"brand": [tr("GLITCH")],
 		"start_stack": 0
 	},	
+	
+	"2156" : {
+		"name" : tr("REAPER"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/reaper.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [4],
+		"brand": [tr("INVESTOR")],
+		"start_stack": 0
+	},	
+	
+	"2157" : {
+		"name" : tr("SINGULARITY"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/singularity.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [2],
+		"brand": [tr("SYSTEM")],
+		"start_stack": 0
+	},	
+	
+	"2158" : {
+		"name" : tr("WUKONG"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/wukong.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [8],
+		"brand": [tr("MONKEY")],
+		"start_stack": 0
+	},	
+	
+	"2159" : {
+		"name" : tr("PHOENIX"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/phoenix.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [3],
+		"brand": [tr("BIRD")],
+		"start_stack": 0
+	},	
+	
+	"2160" : {
+		"name" : tr("FUTURES"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/futures.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [9],
+		"brand": [tr("JUNK")],
+		"start_stack": 0
+	},	
+	
+	"2161" : {
+		"name" : tr("PEAK SEASON"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/peak_season.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [6],
+		"brand": [tr("PHARMA")],
+		"start_stack": 0
+	},	
+	
+	"2162" : {
+		"name" : tr("HUMANISM"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/humanism.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [11],
+		"brand": [tr("IDEOLOGY")],
+		"start_stack": 0
+	},	
+	
+	"2163" : {
+		"name" : tr("FACTORY"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/factory.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [12],
+		"brand": [tr("TOOL")],
+		"start_stack": 0
+	},	
+	
+	"2164" : {
+		"name" : tr("MARTIAL LAW"),
+		"thumbnail" : load("res://Graphics/UI/remakeskillicons/martial_law.png"),
+		"desc" : "DRAMATICALLY CHANGE STOCK PRICE",
+		"price" : 1,
+		"sellprice" : 100,
+		"cooldown_s" : 0,
+		"is_trigger" : false,
+		"trigger_dur" : 0,
+		"char_skill" : false,
+		"cost" : 1,
+		"cost_dir" : 9,
+		"modify" :0,
+		"id" : [13],
+		"brand": [tr("AUTHORITY")],
+		"start_stack": 0
+	},	
+	
 }
 
 func is_mybutton_active(mybutton: MySkillButton) -> bool:
@@ -3817,6 +4141,7 @@ func check_skill_color(mainscreen: main, index : String):
 			result = "GREEN"
 		else:
 			result = "RED"
+			
 	else:
 		if checker <= 199:
 			result = "GREEN"
@@ -3976,6 +4301,15 @@ func check_condition(mainscreen: main, mybutton : MySkillButton) -> bool :
 				if nextskill.id.has(8):
 					toreturn = true
 		
+		elif index == 2115:
+			if prevskill != null:
+				if prevskill.id.has(8):
+					toreturn = true
+			if nextskill != null:
+				if nextskill.id.has(8):
+					toreturn = true
+		
+		
 		
 		elif index == 1119:
 			if mainscreen.tokens >= 10:
@@ -4030,7 +4364,7 @@ func check_condition(mainscreen: main, mybutton : MySkillButton) -> bool :
 			if all_red == true:
 				toreturn = true
 		
-		elif index == 1148 or index == 2148 or index == 1152:
+		elif index == 1148 or index == 2148 or index == 1152 or index == 1166:
 			if mybutton.tags.has("last_trigger_day"):
 				if mybutton.tags["last_trigger_day"] == mainscreen.today_rework_day - 1:
 					toreturn = true
@@ -4043,6 +4377,51 @@ func check_condition(mainscreen: main, mybutton : MySkillButton) -> bool :
 				if nextskill.is_locked == true:
 					toreturn = true
 		
+		
+		elif index == 1158:
+			if mainscreen.current_price < 100:
+				toreturn = true
+		
+		elif index == 2156:
+			if mainscreen.current_price > 10:
+				toreturn = true
+		
+		elif index == 1159:
+			if mybutton.get_index() == mybutton.stack - 1:
+				toreturn = true
+		
+		elif index == 2157:
+			var all_system = true
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton:
+					if x.id.has(2) == false:
+						all_system = false
+			
+			if all_system == true:
+				toreturn = true
+			
+		elif index == 1160:
+			var no_null = true
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton:
+					if x.myindex == 1000:
+						no_null = false
+			
+			if no_null == true:
+				toreturn = true
+		
+		elif index == 2159:
+			if mainscreen.tokens <= 10:
+				toreturn = true
+		
+		elif index == 1164:
+			if int(mybutton.stack + 1) % 10 == 0:
+				toreturn = true
+		
+		elif index == 2164:
+			if mybutton.stack >= 10:
+				toreturn = true
+				
 		
 	return toreturn
 
@@ -4065,14 +4444,7 @@ func set_skill_color(mainscreen: main, mybutton: MySkillButton):
 		mybutton.mycolor = "BLACK"
 	
 #	if mybutton.myindex == 1112:
-#		mybutton.mycolor = "RED"
-	
-	if mybutton.myindex == 1104:
-		if mybutton.stack < 0:
-			mybutton.mycolor = "RED"
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer_nega.png")
-	
-	if mybutton.myindex == 2103:
+
 		if mybutton.stack > 0:
 			mybutton.mycolor = "GREEN"
 			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/bottom_fisher_green.png")
@@ -4999,7 +5371,7 @@ func active_item_113(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_113(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BULL CARDS.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -5016,7 +5388,7 @@ func on_visible_trigger_113(mainscreen: main = null, mybutton:MySkillButton = sk
 		
 		if mainscreen.queued_skills.get_child_count() > index+1:
 			if mainscreen.queued_skills.get_child(index+1).is_eternal == false:
-				var new_target = randi_range(100, 113)
+				var new_target = randi_range(100, 110)
 				mainscreen.queued_skills.get_child(index+1).myindex = new_target
 				
 				
@@ -5043,7 +5415,7 @@ func on_visible_trigger_113(mainscreen: main = null, mybutton:MySkillButton = sk
 				#mainscreen.play_stop_audio.play()
 		
 		if index != 0:
-			var new_target = randi_range(100, 113)
+			var new_target = randi_range(100, 110)
 			
 			if mainscreen.queued_skills.get_child(index-1).is_eternal == false:
 				mainscreen.queued_skills.get_child(index-1).myindex = new_target
@@ -5654,7 +6026,7 @@ func active_item_213(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_213(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BEAR CARDS.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -5671,7 +6043,7 @@ func on_visible_trigger_213(mainscreen: main = null, mybutton:MySkillButton = sk
 		
 		
 		if mainscreen.queued_skills.get_child_count() > index+1:
-			var new_target = randi_range(200, 213)
+			var new_target = randi_range(200, 210)
 			if mainscreen.queued_skills.get_child(index+1).is_eternal == false:
 				
 				mainscreen.queued_skills.get_child(index+1).myindex = new_target
@@ -5700,7 +6072,7 @@ func on_visible_trigger_213(mainscreen: main = null, mybutton:MySkillButton = sk
 				#mainscreen.play_stop_audio.play()
 		
 		if index != 0:
-			var new_target = randi_range(200, 213)
+			var new_target = randi_range(200, 210)
 			
 			if mainscreen.queued_skills.get_child(index-1).is_eternal == false:
 				mainscreen.queued_skills.get_child(index-1).myindex = new_target
@@ -8860,8 +9232,8 @@ func on_visible_trigger_1104(mainscreen: main = null, mybutton:MySkillButton = s
 
 func active_item_1105(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		var index = mybutton.get_index()
-		var temp_stack:float = 0.0
+		#var index = mybutton.get_index()
+		#var temp_stack:float = 0.0
 #		if index != 0:
 #			if mainscreen.queued_skills.get_child(index-1).id.has(4) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 #				mainscreen.queued_skills.get_child(index-1).deactivate = true
@@ -8872,21 +9244,24 @@ func active_item_1105(mainscreen: main = null, mybutton = null):
 #				mainscreen.queued_skills.get_child(index+1).deactivate = true
 #				temp_stack += 1
 #
-		var n = 0
-		for x in mainscreen.queued_skills.get_child_count():
-			if n != mybutton.get_index():
-				var target = mainscreen.queued_skills.get_child(n)
-				if target.id.has(4) and target.remove_queued == false:
-					temp_stack += 1
-					target.deactivate = true
-			n += 1
+#		var n = 0
+#		for x in mainscreen.queued_skills.get_child_count():
+#			if n != mybutton.get_index():
+#				var target = mainscreen.queued_skills.get_child(n)
+#				if target.id.has(4) and target.remove_queued == false:
+#					temp_stack += 1
+#					target.deactivate = true
+#			n += 1
 		
 		
+		var ori = 0.04
 		
-		var basevol : float =(0.04 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		for x in mybutton.stack:
+			ori *= 2
+			
+		var basevol : float =(ori + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
-		for x in temp_stack:
-			basevol *= 2
+		
 				
 		mainscreen.new_stock.base_volatility = basevol
 		
@@ -8901,43 +9276,65 @@ func active_item_1105(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1105(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+4% PRICE.\n\nDELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR EACH CARD DELETED THIS WAY.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+4% PRICE.\n\nIF THERE IS AT LEAST xxx OTHER INVESTOR IN QUEUE, DELETE ALL INVESTORS AND PERMANENTLY DOUBLE THIS CARD'S EFFECT.\nTHEN, INCREASE THE AMOUNT OF INVESTOR CARDS NEEDED TO UPGRADE THIS CARD BY +1.")
 	
 	if mybutton != null:
-
-		var vol : float = (0.04 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		var ori = 0.04
+		
+		for x in mybutton.stack - 1:
+			ori *= 2
+		
+		var vol : float = (ori + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
-			desc = desc.replace("+2", loc_numbers(str(vol*100)))
+			desc = desc.replace("+4", loc_numbers(str(vol*100)))
 		else:
-			desc = desc.replace("2", loc_numbers(str(vol*100)))
+			desc = desc.replace("4", loc_numbers(str(vol*100)))
 		
+		desc = desc.replace("xxx", loc_numbers(str(mybutton.stack)))
 
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
 			desc = desc.replace("aaa", str(mybutton.level))
+			
+	else:
+		desc = desc.replace("xxx", loc_numbers(str(1)))
+		
 	return desc
+	
 	
 func on_visible_trigger_1105(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
 	check_signal(mainscreen,mybutton)
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		var index = mybutton.get_index()
 		var n = 0
-
-		for x in mainscreen.queued_skills.get_child_count():
-			if n != mybutton.get_index():
-				var target = mainscreen.queued_skills.get_child(n)
-				if target.is_eternal == false and target.id.has(4) and target.remove_queued == false:
-					mainscreen.removed_card.emit()
-					#mainscreen.play_stop_audio.play()
-					target.remove_queued = true
-					mainscreen.full_deck.erase(str(target.mydictkey))
-				
-					target.animation_player.play("inactive_bounce")
 		
-			n += 1
+		
+		var investor_count = 0
+		
+		for x in mainscreen.queued_skills.get_children():
+			if x is MySkillButton and x != mybutton:
+				var target = x
+				if target.is_eternal == false and target.id.has(4) and target.remove_queued == false:
+					
+					investor_count += 1
+					
+		
+		if investor_count >= mybutton.stack:
+			mybutton.stack += 1
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton and x != mybutton:
+					var target = x
+					if target.is_eternal == false and target.id.has(4) and target.remove_queued == false:
+						
+						mainscreen.removed_card.emit()
+						target.remove_queued = true
+						mainscreen.full_deck.erase(str(target.mydictkey))
+					
+						target.animation_player.play("inactive_bounce")
+					
 		
 		
 
@@ -10097,7 +10494,7 @@ func active_item_1117(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1117(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY CARDS.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO CHAMP CARDS, THAT CHANGES THE PRICE BY A RANDOM AMOUNT BETWEEN +1% TO +8%.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -10109,7 +10506,7 @@ func setup_desc_1117(mainscreen: main = null, mybutton = null) -> String:
 func on_visible_trigger_1117(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
 	check_signal(mainscreen,mybutton)
 	
-	var monkey_list = [1113,1114,1115,1116,2113,2132,2114]
+	var monkey_list = [1113]
 	
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		var index = mybutton.get_index()
@@ -10142,6 +10539,8 @@ func on_visible_trigger_1117(mainscreen: main = null, mybutton:MySkillButton = s
 					}
 					change_target.mydictkey = str(randomnewkey)
 					
+					change_target.temp_stack = snappedf(randf_range(0.01,0.08), 0.01)
+					change_target.stack = change_target.temp_stack * 100
 					change_target.deactivate = false
 					change_target.remove_queued = false
 					change_target.price_modifier_mult = 1
@@ -10995,7 +11394,7 @@ func active_item_1130(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_1130(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GIVE PERMANENT +1 TRIGGER COUNT TO ALL CARDS IN QUEUE.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	if mybutton != null:
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
@@ -11010,28 +11409,28 @@ func on_visible_trigger_1130(mainscreen: main = null, mybutton:MySkillButton = s
 	check_signal(mainscreen,mybutton)
 	
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		var index = mybutton.get_index()
-		
-		var target = mainscreen.queued_skills.get_children().pick_random()
-		
-		while target is MySkillButton == false or target.remove_queued == true or target == mybutton:
-			target = mainscreen.queued_skills.get_children().pick_random()
-		
-		target.level += 1
-		target.remaining_repeat_count += 1
-		target.animation_player.play("inactive_bounce")
-		mainscreen.full_deck.erase(str(target.mydictkey))
-		
-		mainscreen.full_deck[str(target.mydictkey)] = {
-			"index": target.myindex,
-			"stack": target.stack,
-			"tags": target.tags,
-			"level": target.level
-		}
-		
-		target.setup_button()
-		#mainscreen.play_stop_audio.play()
+		for target in mainscreen.queued_skills.get_children():
+			#var index = mybutton.get_index()
 			
+			#var target = mainscreen.queued_skills.get_children().pick_random()
+			
+			if target is MySkillButton == true and target != mybutton:
+				
+				target.level += 1
+				target.remaining_repeat_count += 1
+				target.animation_player.play("inactive_bounce")
+				mainscreen.full_deck.erase(str(target.mydictkey))
+				
+				mainscreen.full_deck[str(target.mydictkey)] = {
+					"index": target.myindex,
+					"stack": target.stack,
+					"tags": target.tags,
+					"level": target.level
+				}
+				
+				target.setup_button()
+				#mainscreen.play_stop_audio.play()
+				
 	
 		mainscreen.full_deck.erase(str(mybutton.mydictkey))
 		if mybutton.remove_queued == false:
@@ -11120,7 +11519,7 @@ func on_visible_trigger_1153(mainscreen: main = null, mybutton:MySkillButton = s
 		for x in 1:
 			var target = PillsDic.norm_item_pool.pick_random()
 			
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				target = PillsDic.uncommon_pill_pool.pick_random()
 			
 			if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -12318,15 +12717,15 @@ func active_item_2115(mainscreen: main = null, mybutton = null):
 		var index = mybutton.get_index()
 		var vol:float = -0.05
 		
-		if index != 0:
-			if mainscreen.queued_skills.get_child(index-1).id.has(8):
-				mainscreen.queued_skills.get_child(index-1).deactivate = true
-				vol = 0.1
+#		if index != 0:
+#			if mainscreen.queued_skills.get_child(index-1).id.has(8):
+#				mainscreen.queued_skills.get_child(index-1).deactivate = true
+#				vol = 0.1
 		
-		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:
-			if mainscreen.queued_skills.get_child(index+1).id.has(8):
-				mainscreen.queued_skills.get_child(index+1).deactivate = true
-				vol = 0.1
+#		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:
+#			if mainscreen.queued_skills.get_child(index+1).id.has(8):
+#				mainscreen.queued_skills.get_child(index+1).deactivate = true
+#				vol = 0.1
 			
 		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
@@ -12341,7 +12740,7 @@ func active_item_2115(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2115(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("-5% PRICE.\n\nIF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("-5% PRICE.\n\nDELETE ADJACENT MONKEYS, AND PERMANENTLY BUFF ALL CARD'S PRICE MODIFYING EFFECTS BY +0.02X FOR EACH CARD DELETED THIS WAY.")
 	if mybutton != null:
 		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
@@ -12370,6 +12769,7 @@ func on_visible_trigger_2115(mainscreen: main = null, mybutton:MySkillButton = s
 				if mainscreen.queued_skills.get_child(index-1).remove_queued == false:
 					mainscreen.removed_card.emit()
 					#mainscreen.play_stop_audio.play()
+				mainscreen.card_modif_mult += 0.02	
 				mainscreen.queued_skills.get_child(index-1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index-1).mydictkey))
 
@@ -12378,6 +12778,7 @@ func on_visible_trigger_2115(mainscreen: main = null, mybutton:MySkillButton = s
 				if mainscreen.queued_skills.get_child(index+1).remove_queued == false:
 					mainscreen.removed_card.emit()
 					#mainscreen.play_stop_audio.play()
+				mainscreen.card_modif_mult += 0.02
 				mainscreen.queued_skills.get_child(index+1).remove_queued = true
 				mainscreen.full_deck.erase(str(mainscreen.queued_skills.get_child(index+1).mydictkey))
 				
@@ -13040,7 +13441,7 @@ func active_item_2125(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2125(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("-2% PRICE.\n\nEFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE.")
+	var desc = tr("[color=Paleturquoise][b]UNCOMMON[/b][/color]\n\n") + tr("-2% PRICE.\n\nEFFECT MODIFIED BY -5% FOR EACH DELETED CARD THAT EXISTS IN QUEUE WHEN THIS CARD IS TRIGGERING.")
 	
 	if mybutton != null:
 		var vol : float = -0.02
@@ -13082,23 +13483,23 @@ func on_visible_trigger_2125(mainscreen: main = null, mybutton:MySkillButton = s
 
 
 
-func setup_on_draw_2126(mainscreen: main = null, mybutton: MySkillButton = null):
-	var chance = randi_range(1,10)
-	if mybutton.view_only == false:
-		mybutton.animation_player.play("inactive_bounce")
-		
-		if chance <= 3:
-			mybutton.temp_stack = 1
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_null.png")
-		elif chance <= 6:
-			mybutton.temp_stack = 2
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_pills.png")
-		elif chance <= 9:
-			mybutton.temp_stack = 3
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_tokens.png")
-		else:
-			mybutton.temp_stack = 4
-			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_perk.png")
+#func setup_on_draw_2126(mainscreen: main = null, mybutton: MySkillButton = null):
+#	var chance = randi_range(1,10)
+#	if mybutton.view_only == false:
+#		mybutton.animation_player.play("inactive_bounce")
+#
+#		if chance <= 3:
+#			mybutton.temp_stack = 1
+#			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_null.png")
+#		elif chance <= 6:
+#			mybutton.temp_stack = 2
+#			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_pills.png")
+#		elif chance <= 9:
+#			mybutton.temp_stack = 3
+#			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_tokens.png")
+#		else:
+#			mybutton.temp_stack = 4
+#			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/lootbox_perk.png")
 	
 func active_item_2126(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
@@ -13119,7 +13520,7 @@ func setup_desc_2126(mainscreen: main = null, mybutton = null) -> String:
 	if mybutton != null:
 		if mybutton.view_only == false:
 			if mybutton.temp_stack == 4:
-				desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("DUPLICATE A NON-CURSED PERK.")
+				desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("ADD A STACK TO A RANDOM NON-CURSED PERK.")
 			elif mybutton.temp_stack == 3:
 				desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN +10 TOKENS.")
 			elif mybutton.temp_stack == 2:
@@ -13129,6 +13530,7 @@ func setup_desc_2126(mainscreen: main = null, mybutton = null) -> String:
 		
 	desc += tr("\nTHIS CARD'S EFFECT RANDOMLY CHANGES EVERY TIME THIS CARD IS DRAWN.\n\nDELETED FROM DECK AFTER TRIGGERING.")
 	
+	desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("ADD A STACK TO A RANDOM NON-CURSED PERK.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -13141,50 +13543,50 @@ func on_visible_trigger_2126(mainscreen: main = null, mybutton:MySkillButton = s
 	check_signal(mainscreen,mybutton)
 	
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		if mybutton.temp_stack == 4:
-			var has_other_passives = false
-			var n = 0
+		#if mybutton.temp_stack == 4:
+		var has_other_passives = false
+		var n = 0
+		
+		for x in mainscreen.all_passive_indexes.size():
+			if mainscreen.all_passive_indexes[n] < 2500:
+				has_other_passives = true
+			n += 1
 			
-			for x in mainscreen.all_passive_indexes.size():
-				if mainscreen.all_passive_indexes[n] < 2500:
-					has_other_passives = true
-				n += 1
-				
-			if has_other_passives == true:
-				var target = mainscreen.all_passive_indexes.pick_random()
-				while target >= 2500:
-					target = mainscreen.all_passive_indexes.pick_random()
+		if has_other_passives == true:
+			var target = mainscreen.all_passive_indexes.pick_random()
+			while target >= 2500:
+				target = mainscreen.all_passive_indexes.pick_random()
 
-				mainscreen.add_new_passive_button(target, true)
-				
-				
-		elif mybutton.temp_stack == 3:
-			mainscreen.tokens += 10
-		elif mybutton.temp_stack == 2:
-			var remaining_spot = false
-			var target : pill
+			mainscreen.add_new_passive_button(target, true)
 			
-			for x in mainscreen.all_pill_buttons:
-				if x.myindex == null:
-					remaining_spot = true
-					if target == null:
-						target = x
-			
-			if remaining_spot == true:
-				var vv = PillsDic.norm_item_pool.pick_random()
 				
-				if randi_range(1, 200) == 1:
-					vv = PillsDic.uncommon_pill_pool.pick_random()
-			
-#				if vv == "7" or vv == "3":
-#					if randi_range(1,3) == 1:
-#						vv = PillsDic.norm_item_pool.pick_random()
+#		elif mybutton.temp_stack == 3:
+#			mainscreen.tokens += 10
+#		elif mybutton.temp_stack == 2:
+#			var remaining_spot = false
+#			var target : pill
 #
-					
-				mainscreen.add_new_pill(int(vv))
-				target.animation_player.play("Shake")
-		else:
-			pass
+#			for x in mainscreen.all_pill_buttons:
+#				if x.myindex == null:
+#					remaining_spot = true
+#					if target == null:
+#						target = x
+#
+#			if remaining_spot == true:
+#				var vv = PillsDic.norm_item_pool.pick_random()
+#
+#				if randi_range(1, 200) == 1:
+#					vv = PillsDic.uncommon_pill_pool.pick_random()
+#
+##				if vv == "7" or vv == "3":
+##					if randi_range(1,3) == 1:
+##						vv = PillsDic.norm_item_pool.pick_random()
+##
+#
+#				mainscreen.add_new_pill(int(vv))
+#				target.animation_player.play("Shake")
+#		else:
+#			pass
 		
 		
 		mainscreen.full_deck.erase(str(mybutton.mydictkey))
@@ -13221,15 +13623,15 @@ func on_visible_trigger_2126(mainscreen: main = null, mybutton:MySkillButton = s
 #
 	
 
-func on_delete_2127(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
-	mainscreen.tokens = 0
-	
+#func on_delete_2127(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+#	mainscreen.tokens = 0
+
 
 
 
 func active_item_2127(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		mainscreen.new_stock.base_volatility =(+0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		mainscreen.new_stock.base_volatility =(0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		mainscreen.last_used_skill = mybutton.myindex
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
@@ -13241,7 +13643,7 @@ func active_item_2127(mainscreen: main = null, mybutton = null):
 		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
 		
 func setup_desc_2127(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+10% PRICE.\nGAIN +20 TOKENS.\n\nDELETED FROM DECK AFTER 4 TRIGGER(S).\nLOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN +20 TOKENS.\n\nDELETED FROM DECK AFTER 3 TRIGGER(S).")
 	if mybutton != null:
 		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
@@ -13305,7 +13707,7 @@ func active_item_2128(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_2128(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("AFTER TRIGGERING, PERMANENTLY TRANSFORM ALL CARDS IN QUEUE TO THE CARD ON THE RIGHT.")
 
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -13319,34 +13721,42 @@ func on_visible_trigger_2128(mainscreen: main = null, mybutton:MySkillButton = s
 	check_signal(mainscreen,mybutton)
 	
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		mainscreen.full_deck.erase(mybutton.mydictkey)
+		var index = mybutton.get_index()
 		
-		if mybutton.get_index() != 0:
-			var index = mybutton.get_index()
-			
-			var randomnewkey = randi_range(1,10000)
-						
-			while mainscreen.full_deck.has(str(randomnewkey)):
-				randomnewkey = randi_range(1,10000)
-			
-			#var new_stack = mainscreen.queued_skills.get_child(index-1).stack
-			
-	
+		if index != mainscreen.skill_slot - 1:
 			var target_skill: MySkillButton = mainscreen.queued_skills.get_child(index-1)
 			
-			mainscreen.full_deck[str(randomnewkey)] = {
-				"index": target_skill.myindex,
-				"stack": target_skill.stack,
-				"tags": target_skill.tags,
-				"level": target_skill.level,
-			}
-			
-			mybutton.mydictkey = str(randomnewkey)
-			mybutton.myindex = target_skill.myindex
-			mybutton.stack = target_skill.stack
-			mybutton.level = target_skill.level
-			
-			mybutton.setup_button()
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton and x != target_skill:
+					
+					mainscreen.full_deck.erase(x.mydictkey)
+					
+					var randomnewkey = randi_range(1,10000)
+								
+					while mainscreen.full_deck.has(str(randomnewkey)):
+						randomnewkey = randi_range(1,10000)
+					
+					#var new_stack = mainscreen.queued_skills.get_child(index-1).stack
+					
+					mainscreen.full_deck[str(randomnewkey)] = {
+						"index": target_skill.myindex,
+						"stack": target_skill.stack,
+						"tags": target_skill.tags,
+						"level": target_skill.level,
+					}
+					
+					x.mydictkey = str(randomnewkey)
+					x.myindex = target_skill.myindex
+					x.stack = target_skill.stack
+					x.level = target_skill.level
+					
+					
+					if target_skill.remove_queued == true:
+						mainscreen.removed_card.emit()
+						mainscreen.full_deck.erase(str(x.mydictkey))
+						x.remove_queued = true
+					
+					x.setup_button()
 			
 	if mybutton.scale.x < 3:
 		mybutton.scale *= 1.1
@@ -13836,7 +14246,7 @@ func on_visible_trigger_1134(mainscreen: main = null, mybutton:MySkillButton = s
 		
 		var target = PillsDic.norm_item_pool.pick_random()
 		
-		if randi_range(1, 200) == 1:
+		if randi_range(1, 133) == 1:
 			target = PillsDic.uncommon_pill_pool.pick_random()
 			
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -13922,7 +14332,7 @@ func on_visible_trigger_1135(mainscreen: main = null, mybutton:MySkillButton = s
 		mybutton.stack -= 2
 		var target = PillsDic.norm_item_pool.pick_random()
 		
-		if randi_range(1, 200) == 1:
+		if randi_range(1, 133) == 1:
 			target = PillsDic.uncommon_pill_pool.pick_random()
 			
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -14650,7 +15060,7 @@ func active_item_1147(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		
 		
-		mainscreen.new_stock.base_volatility =(0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		mainscreen.new_stock.base_volatility =(0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		
 		var all_red = true
 		
@@ -14677,7 +15087,7 @@ func active_item_1147(mainscreen: main = null, mybutton = null):
 func setup_desc_1147(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+5% PRICE.\n\nIF ALL CARDS ON THE LEFT ARE RED, GAIN +1 TRIGGER COUNT FOR EACH ONE OF THEM.")
 	if mybutton != null:
-		var vol = (0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		var vol = (0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 		
 		if vol < 0:
@@ -14685,7 +15095,9 @@ func setup_desc_1147(mainscreen: main = null, mybutton = null) -> String:
 			
 		else:
 			desc = desc.replace("5", loc_numbers(str(vol*100)))
-			
+	
+	else:
+		desc = desc.replace("5", loc_numbers(str(7)))
 		
 	if mybutton != null:
 		if mybutton.level > 0:
@@ -14982,7 +15394,7 @@ func active_item_1152(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
 		
 		
-		var vol = 0.01
+		var vol = 0.02
 		
 		for x in mybutton.stack:
 			vol *= 2
@@ -15008,7 +15420,7 @@ func setup_desc_1152(mainscreen: main = null, mybutton = null) -> String:
 	
 			
 			
-		var vol = 0.01
+		var vol = 0.02
 		
 		for x in mybutton.stack:
 			vol *= 2
@@ -15023,7 +15435,7 @@ func setup_desc_1152(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
 
 	else:
-		desc = desc.replace("xxx", str(1))
+		desc = desc.replace("xxx", str(2))
 		desc = desc.replace("yyy", "0")
 		
 	if mybutton != null:
@@ -15484,7 +15896,7 @@ func on_visible_trigger_2136(mainscreen: main = null, mybutton:MySkillButton = s
 
 func on_delete_2136(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
 	var target = PillsDic.norm_item_pool.pick_random()
-	if randi_range(1, 200) == 1:
+	if randi_range(1, 133) == 1:
 		target = PillsDic.uncommon_pill_pool.pick_random()
 			
 	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -15515,7 +15927,7 @@ func active_item_2137(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2137(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN UP TO 3 RANDOM PILLS.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN UP TO 5 RANDOM PILLS.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
 	
 	if mybutton != null:
 		var vol = (-0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -15560,10 +15972,10 @@ func on_visible_trigger_2137(mainscreen: main = null, mybutton:MySkillButton = s
 
 
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
-		for x in 3:
+		for x in 5:
 			var target = PillsDic.norm_item_pool.pick_random()
 		
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				target = PillsDic.uncommon_pill_pool.pick_random()
 			
 			if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -16230,7 +16642,7 @@ func active_item_2147(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		
 		var index = mybutton.get_index()
-		var vol = -0.05
+		var vol = -0.07
 			
 		if mybutton.get_index() > 0:
 			var target : MySkillButton = mainscreen.queued_skills.get_child(mybutton.get_index()-1)
@@ -16258,7 +16670,7 @@ func setup_desc_2147(mainscreen: main = null, mybutton = null) -> String:
 	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("-5% PRICE.\n\nGAIN ADDITIONAL TRIGGER COUNT EQUAL TO HOW MANY TIME THE LEFT ADJACENT CARD HAS TRIGGERED TODAY.")
 	desc = desc.replace(" TIME ", " TIMES ")
 	if mybutton != null:
-		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		var vol = (-0.07 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
 		vol = snappedf(vol, 0.001)
 
 		
@@ -16267,7 +16679,9 @@ func setup_desc_2147(mainscreen: main = null, mybutton = null) -> String:
 			
 		else:
 			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
-			
+	
+	else:
+		desc = desc.replace("-5", loc_numbers(str(-7)))
 		
 		
 	if mybutton != null:
@@ -16855,5 +17269,1356 @@ func on_visible_trigger_2155(mainscreen: main = null, mybutton:MySkillButton = s
 
 
 
+
+func active_item_1158(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		mainscreen.new_stock.base_volatility =(0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_1158(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN +1 TOKEN.\n\nIF PRICE IS UNDER $100, GAIN AN EXTRA +1 TOKEN.\nIF PRICE IS UNDER $10, GAIN AN EXTRA +1 TOKEN.\nIF PRICE IS UNDER $1, GAIN AN EXTRA +1 TOKEN.\nIF PRICE IS UNDER $0.1, GAIN AN EXTRA +1 TOKEN.")
+	if mybutton != null:
+		var vol = (0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("+10000000%", loc_numbers(str(vol*100)) + "%")
+		else:
+			desc = desc.replace("10000000%", loc_numbers(str(vol*100)) + "%")
+
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1158(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mainscreen.tokens += 1
+		
+		if mainscreen.current_price < 100:
+			mainscreen.tokens += 1
+		
+		if mainscreen.current_price < 10:
+			mainscreen.tokens += 1
+		
+		if mainscreen.current_price < 1:
+			mainscreen.tokens += 1
+		
+		if mainscreen.current_price < 0.1:
+			mainscreen.tokens += 1
+		
+		
+		
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+
+func active_item_2156(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+#
+#		var vol : float = ((100/mainscreen.current_price)-1)
+#		mainscreen.new_stock.base_volatility = vol
+#
+#		if vol * mainscreen.current_price > 99 and vol * mainscreen.current_price < 101:
+#			pass
+#		else:
+#			mybutton.remaining_repeat_count += 1
+#
+		if mainscreen.current_price > 10:
+			mainscreen.new_stock.base_volatility = 10
+			mainscreen.last_used_skill = mybutton.myindex
+			mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2129)]["cost_dir"])
+		
+		
+		else:
+			mainscreen.new_stock.base_volatility = 0
+			mainscreen.last_used_skill = mybutton.myindex
+			mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+			
+				
+			
+	
+		
+	else:
+
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+		
+		
+func setup_desc_2156(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n\nTHEN, LOSE ALL TOKENS.")
+	if mybutton != null:
+		desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n\nTHEN, LOSE ALL TOKENS.")
+	
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+			
+	return desc
+	
+func on_visible_trigger_2156(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		if mainscreen.current_price >= 9.999 and mainscreen.current_price <= 10.001:
+			mainscreen.tokens = 0
+#	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+#		if mainscreen.current_price < 101 and mainscreen.current_price > 99:
+#			mainscreen.full_deck.erase(str(mybutton.mydictkey))
+#			if mybutton.remove_queued == false:
+#				mainscreen.removed_card.emit()
+#				#mainscreen.play_stop_audio.play()
+#
+#			mybutton.remove_queued = true
+			
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+	
+
+
+
+
+	
+
+func active_item_1159(mainscreen: main = null, mybutton = null):
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		if mybutton.get_index() == mybutton.stack - 1: 
+			mainscreen.new_stock.base_volatility =((mybutton.stack/100) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		else:
+			mainscreen.new_stock.base_volatility =(0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+			
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_1159(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF QUEUED IN SLOT 1, +?% PRICE AND GAIN +1 TOKEN.\n\nTHEN, INCREASE THE TARGET SLOT NUMBER BY +1, EFFECT BY +1%, AND TOKEN BONUS BY +1.")
+	
+	if mybutton != null:
+		
+		var vol = ((mybutton.stack/100) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		
+		if vol < 0:
+			desc = desc.replace("+?", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("?", loc_numbers(str(vol*100)))
+			
+		desc = desc.replace("1", loc_numbers(str(mybutton.stack)))
+		
+		
+	else:
+		desc = desc.replace("?", loc_numbers(str(1)))
+		
+		
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n(TRIGGER COUNT +" + str(mybutton.level) + ")"
+			
+	return desc
+	
+	
+func on_visible_trigger_1159(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	
+	check_signal(mainscreen,mybutton)
+	
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		if mybutton.get_index() == mybutton.stack - 1:
+			mybutton.stack += 1
+		
+	
+	
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+	
+
+
+
+
+func active_item_2157(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var index = mybutton.get_index()
+		var temp_stack:float = 0.0
+#		if index != 0:
+#			if mainscreen.queued_skills.get_child(index-1).id.has(4) and mainscreen.queued_skills.get_child(index-1).remove_queued == false:
+#				mainscreen.queued_skills.get_child(index-1).deactivate = true
+#				temp_stack += 1
+#
+#		if mainscreen.queued_skills.get_child_count() > index+1:	
+#			if mainscreen.queued_skills.get_child(index+1).id.has(4) and mainscreen.queued_skills.get_child(index+1).remove_queued == false:
+#				mainscreen.queued_skills.get_child(index+1).deactivate = true
+#				temp_stack += 1
+#
+#		var n = 0
+#		for x in mainscreen.queued_skills.get_child_count():
+#			if n != mybutton.get_index():
+#				var target = mainscreen.queued_skills.get_child(n)
+#				if target != self and target.is_eternal == false and target.id.has(8) and target.remove_queued == false:
+#					temp_stack += 1
+#					target.deactivate = true
+#			n += 1
+				
+		mainscreen.new_stock.base_volatility =(0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+func setup_desc_2157(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF ALL CARDS IN QUEUE ARE SYSTEM TYPES, DELETE ALL OTHER CARDS IN QUEUE.\n\nTHEN, ADD TWO STACKS TO A RANDOM NON-CURSED PERK.")
+	
+	if mybutton != null:
+		var vol = (-0.05 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("-5", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("-5", "+" + loc_numbers(str(vol*100)))
+		
+
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_2157(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+
+		var all_system = true
+		var hasno_deleted = false
+		
+		for x in mainscreen.queued_skills.get_children():
+			if x is MySkillButton:
+				var target = x
+				if target.id.has(2) == false:
+					all_system = false
+				if target != mybutton and target.remove_queued == false:
+					hasno_deleted = true
+					
+		if all_system == true and hasno_deleted == true:
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton:
+					var target = x
+					if target != mybutton and target.is_eternal == false and target.remove_queued == false:
+						mainscreen.removed_card.emit()
+						#mainscreen.play_stop_audio.play()
+						target.remove_queued = true
+						mainscreen.full_deck.erase(str(target.mydictkey))
+					
+						target.animation_player.play("inactive_bounce")
+			
+			
+			var has_other_passives = false
+			var n = 0
+			
+			for x in mainscreen.all_passive_indexes.size():
+				if mainscreen.all_passive_indexes[n] < 2500:
+					has_other_passives = true
+				n += 1
+				
+			if has_other_passives == true:
+				var target = mainscreen.all_passive_indexes.pick_random()
+				while target >= 2500:
+					target = mainscreen.all_passive_indexes.pick_random()
+				
+				for x in 2:
+					mainscreen.add_new_passive_button(target, true)
+
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func active_item_1160(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+	
+		#var temp_stack:float = 0.0
+
+				
+		mainscreen.new_stock.base_volatility =((mybutton.stack/100) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+func setup_desc_1160(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+2% PRICE.\n\nIF THERE ARE NO NULL CARDS IN QUEUE, DELETE ALL OTHER CARDS.\nTHEN, PERMANENTLY DOUBLE THIS CARD'S EFFECT.")
+	
+	if mybutton != null:
+		
+		
+		var vol = ((mybutton.stack/100) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		vol = snappedf(vol, 0.001)
+		
+		if vol < 0:
+			desc = desc.replace("+2", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("2", loc_numbers(str(vol*100)))
+		
+
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1160(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+
+		var nonull = true
+		var all_deleted = true
+		
+		for x in mainscreen.queued_skills.get_children():
+			if x is MySkillButton:
+				var target = x
+				if target.myindex == 1000:
+					nonull = false
+				if target != mybutton and target.remove_queued == false:
+					all_deleted = false
+				
+					
+		if nonull == true and all_deleted == false:
+			mybutton.stack *= 2
+			
+			for x in mainscreen.queued_skills.get_children():
+				if x is MySkillButton:
+					var target = x
+					if target != mybutton and target.is_eternal == false and target.remove_queued == false:
+						mainscreen.removed_card.emit()
+						#mainscreen.play_stop_audio.play()
+						target.remove_queued = true
+						mainscreen.full_deck.erase(str(target.mydictkey))
+					
+						target.animation_player.play("inactive_bounce")
+						
+						
+			
+			
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func active_item_2158(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		var index = mybutton.get_index()
+		var vol = 0.00
+		
+
+		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1007)]["cost"], ItemDic.norm_items[str(1007)]["cost_dir"])
+		
+		
+	else:
+		
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+func setup_desc_2158(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("ADD 5 COPIES OF THE RIGHT ADJACENT CARD INTO THE DECK.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.\n\n(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)")
+	var vol = 0.01
+	
+
+	if mybutton != null:
+		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+				desc = desc.replace("+1", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("1", loc_numbers(str(vol*100)))
+			desc = desc.replace("aaa", str(mybutton.level))
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+		
+	return desc
+	
+func on_visible_trigger_2158(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var index = mybutton.get_index()
+		
+
+		if mainscreen.queued_skills.get_child_count() > mybutton.get_index()+1:	
+			if mainscreen.queued_skills.get_child(index+1).remove_queued == false and mainscreen.queued_skills.get_child(index+1).myindex != 1114:
+				var target1 = mainscreen.queued_skills.get_child(index+1)
+				if target1.remove_queued == false:
+					target1.animation_player.play("inactive_bounce")
+					
+					for x in 5:
+						var newkey = randi_range(1,10000)
+				
+						while mainscreen.full_deck.keys().has(str(newkey)):
+							newkey = randi_range(1,10000)
+						
+						mainscreen.full_deck[str(newkey)] = {
+							"index": target1.myindex,
+							"stack": target1.stack,
+							"tags": target1.tags,
+							"level": mybutton.level
+						}	
+						
+						mainscreen.current_trash_deck[str(newkey)] = {
+							"index": target1.myindex,
+							"stack": target1.stack,
+							"tags": target1.tags,
+							"level": mybutton.level
+						}	
+				
+				
+	
+		if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+			mainscreen.full_deck.erase(str(mybutton.mydictkey))
+			if mybutton.remove_queued == false:
+				mainscreen.removed_card.emit()
+				#mainscreen.play_stop_audio.play()
+				
+			mybutton.remove_queued = true
+
+
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+
+func active_item_1161(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		var vol = 0.1
+		for x in floor(mybutton.stack / 50.0):
+			vol *= 2
+		
+		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_1161(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+10% PRICE.\nLOSE ALL TOKENS.\n\nTHIS CARD'S EFFECT IS DOUBLED FOR EVERY 50 TOKENS IT CONSUMED.")
+	if mybutton != null:
+		var ori = 0.1
+		
+		for x in floor(mybutton.stack / 50.0):
+			ori *= 2
+			
+		var vol = (ori + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
+
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1161(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mybutton.stack += mainscreen.tokens
+		mainscreen.tokens = 0
+		
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+func active_item_2159(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		var vol = 0.00
+		
+		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_2159(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF HOLDING LESS THAN 10 TOKENS, GAIN +100 TOKENS AND DELETE THIS CARD.")
+	if mybutton != null:
+		var ori = 0.04
+		
+		for x in floor(mybutton.stack / 100.0):
+			ori *= 2
+			
+		var vol = (ori + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("+4", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("4", loc_numbers(str(vol*100)))
+
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+	
+func on_visible_trigger_2159(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		if mainscreen.tokens <= 10:
+			mainscreen.tokens += 100
+			
+			mainscreen.full_deck.erase(str(mybutton.mydictkey))
+			if mybutton.remove_queued == false:
+				mainscreen.removed_card.emit()
+				#mainscreen.play_stop_audio.play()
+				
+			mybutton.remove_queued = true
+			
+			
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func active_item_1162(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mainscreen.new_stock.base_volatility =(0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
+		
+func setup_desc_1162(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("+1 CARD QUEUE SLOT.\n\nTHIS CARD HAS 4 IN 5 CHANCE TO BE DELETED AFTER TRIGGERING.")
+	if mybutton != null:
+		var vol = (0.1 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("10", loc_numbers(str(vol*100)))
+			desc = desc.replace("4", str(mybutton.stack))
+		else:
+			desc = desc.replace("+10", loc_numbers(str(vol*100)))
+			desc = desc.replace("4", str(mybutton.stack))
+		
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1162(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		#mainscreen.tokens += 20
+		mainscreen.skill_slot += 1
+		
+#		if mybutton.stack > 0:
+#			mybutton.stack -= 1
+			
+		if randi_range(1,5) != 1:
+			mainscreen.full_deck.erase(str(mybutton.mydictkey))
+			if mybutton.remove_queued == false:
+				mainscreen.removed_card.emit()
+				#mainscreen.play_stop_audio.play()
+				
+			mybutton.remove_queued = true
+
+			
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1	
+
+
+
+
+
+
+
+func active_item_2160(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mainscreen.new_stock.base_volatility =(-0.2 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1004)]["cost"], ItemDic.norm_items[str(1004)]["cost_dir"])
+		
+func setup_desc_2160(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("-20% PRICE.\n\nTHIS CARD HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING.")
+	if mybutton != null:
+		var vol = (-0.2 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("-20", loc_numbers(str(vol*100)))
+			#desc = desc.replace("4", str(mybutton.stack))
+		else:
+			desc = desc.replace("-20", "+" + loc_numbers(str(vol*100)))
+			#desc = desc.replace("4", str(mybutton.stack))
+		
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_2160(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		#mainscreen.tokens += 20
+		#mainscreen.skill_slot += 1
+		
+#		if mybutton.stack > 0:
+#			mybutton.stack -= 1
+			
+		if randi_range(1,2) != 1:
+			mainscreen.full_deck.erase(str(mybutton.mydictkey))
+			if mybutton.remove_queued == false:
+				mainscreen.removed_card.emit()
+				#mainscreen.play_stop_audio.play()
+				
+			mybutton.remove_queued = true
+
+			
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1	
+
+
+
+
+
+
+
+func active_item_1163(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+
+		mainscreen.new_stock.base_volatility =(-0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		for x in mainscreen.all_pill_buttons:
+			x.is_disabled = true
+			x.interact_button.visible = false
+			
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+		
+		
+func setup_desc_1163(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN A RANDOM RARE PILL.\n\nTHIS CARD IS DELETED AFTER TRIGGERING.")
+	
+	if mybutton != null:
+		var vol = (-0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("0", str(mybutton.stack))
+			desc = desc.replace("-5", str(vol*100))
+		else:
+			desc = desc.replace("0", str(mybutton.stack))
+			desc = desc.replace("-5", "+" + str(vol*100))
+			
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1163(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+#	var del_targets : Array[pill]
+#
+#	if mainscreen.all_pill_buttons.size() > 0:
+##		for x in mainscreen.all_pill_buttons:
+##			if x.myindex == null:
+##				del_targets += [x]
+##
+##		if del_targets.size() == 0:
+##			for x in mainscreen.all_pill_buttons:
+##				del_targets += [x]
+##
+##		var target = del_targets.pick_random()
+##
+##		target.audio_pill_delete.play()
+##
+##		mainscreen.all_pill_indexes.erase(target.myindex)
+##		mainscreen.all_pill_buttons.erase(target)
+##
+##		target.queue_free()
+#
+
+
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var target = PillsDic.uncommon_pill_pool.pick_random()
+		
+		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+			mainscreen.add_new_pill(int(target))
+			
+		mainscreen.removed_card.emit()
+		#mainscreen.play_stop_audio.play()
+		mybutton.animation_player.play("inactive_bounce")
+		mybutton.remove_queued = true
+		mainscreen.full_deck.erase(str(mybutton.mydictkey))
+
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+
+func active_item_2161(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var n = 0
+		var vol : float = 0.0
+		
+		if mainscreen.all_pill_indexes.size() == mainscreen.max_pill:
+			for x in mainscreen.all_pill_buttons:
+				x.is_disabled = true
+				x.interact_button.visible = false
+				
+				
+		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1005)]["cost"], ItemDic.norm_items[str(1005)]["cost_dir"])
+		
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1005)]["cost"], ItemDic.norm_items[str(1005)]["cost_dir"])
+		
+		
+func setup_desc_2161(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN +4 TOKENS FOR EVERY PILL OWNED.\nTHEN, DELETE ONE RANDOM PILL.")
+	if mybutton != null:
+		var n = 0
+		var vol : float = 0.0
+		
+		vol += mainscreen.all_pill_indexes.size() * 0.02
+		
+		
+		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		
+		if vol < 0:
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
+		else:
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
+
+	else:
+		desc = desc.replace("xxx", "0")
+
+			
+			
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+	
+func on_visible_trigger_2161(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var all_pills : Array
+		
+		for x in mainscreen.all_pill_buttons:
+			if x.myindex != null:
+				
+				all_pills += [x]
+				
+				mainscreen.tokens += 4
+		
+		if all_pills.size() > 0:
+			var x = all_pills.pick_random()
+			x.is_disabled = true
+			x.interact_button.visible = false
+
+			x.audio_pill_delete.play()
+			
+			mainscreen.all_pill_indexes.erase(x.myindex)
+			
+			x.myindex = null
+			x.interact_button.visible = false
+			
+			x.setup()
+			
+			mainscreen.pill_hbox.move_child(x, 0)
+			
+
+			
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+	
+	
+	
+func on_discard_1164(mainscreen: main = null, mybutton = null):
+	mybutton.stack += 1
+	
+	if int(mybutton.stack) % 10 == 0:
+		var has_other_passives = false
+		var n = 0
+		
+		for x in mainscreen.all_passive_indexes.size():
+			if mainscreen.all_passive_indexes[n] < 2500:
+				has_other_passives = true
+			n += 1
+			
+		if has_other_passives == true:
+			var target = mainscreen.all_passive_indexes.pick_random()
+			while target >= 2500:
+				target = mainscreen.all_passive_indexes.pick_random()
+
+			mainscreen.add_new_passive_button(target, true)
+
+func active_item_1164(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		
+		var vol = 0
+		
+		mainscreen.new_stock.base_volatility =(vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+		
+		
+func setup_desc_1164(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("EVERY 10TH TIME THIS CARD IS DISCARDED, ADD A STACK TO A RANDOM NON-CURSED PERK.\n\n(DISCARDED XXX TIMES)")
+	
+	if mybutton != null:
+		var vol = (mybutton.stack)/100
+		
+		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol <= 0:
+			desc = desc.replace("XXX", loc_numbers(str(mybutton.stack)))
+
+		else:
+			desc = desc.replace("XXX", loc_numbers(str(mybutton.stack)))
+
+	else:
+		desc = desc.replace("XXX", str(0))
+
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1164(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+func setup_on_draw_2162(mainscreen: main = null, mybutton = null):
+
+	if mybutton.view_only == false:
+		mybutton.animation_player.play("inactive_bounce")
+		mainscreen.tokens += 5
+		
+#		if mybutton.stack > 3:
+#			mybutton.stack -= 1
+		
+	
+func active_item_2162(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mainscreen.new_stock.base_volatility =(0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(100)]["cost"], ItemDic.norm_items[str(100)]["cost_dir"])
+	else:
+		mainscreen.new_stock.base_volatility =(0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(100)]["cost"], ItemDic.norm_items[str(100)]["cost_dir"])
+
+
+func setup_desc_2162(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("EVERY TIME THIS CARD IS DRAWN FROM THE DECK, +5 TOKENS.")
+#	if mybutton != null:
+#		var modif_final : float = (10 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
+#		modif_final = snappedf(modif_final, 0.01)
+#		#desc = "+" + str(modif_final) + tr("% PRICE")
+#
+		#desc = desc.replace("15", loc_numbers(str(mybutton.stack)))
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_2162(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+	
+	
+
+
+
+func active_item_1165(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var index = mybutton.get_index()
+		
+		
+		mainscreen.new_stock.base_volatility =(0.00 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1009)]["cost"], ItemDic.norm_items[str(1009)]["cost_dir"])
+		
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1006)]["cost"], ItemDic.norm_items[str(1006)]["cost_dir"])
+		
+		
+func setup_desc_1165(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GIVE +1 TRIGGER COUNT TO ALL NON-TOOL CARDS ON THE RIGHT.")
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+	
+	
+func on_visible_trigger_1165(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	
+	check_signal(mainscreen,mybutton)
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		var index = mybutton.get_index()
+		
+		#var target = mainscreen.queued_skills.get_children().pick_random()
+		
+		for target in mainscreen.queued_skills.get_children():
+			if target is MySkillButton:
+				if target.get_index() > mybutton.get_index() and target != mybutton and target.id.has(6) == false:
+					target.remaining_repeat_count += 1
+					target.animation_player.play("inactive_bounce")
+					
+	
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func active_item_2163(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+
+		mainscreen.new_stock.base_volatility =(-0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		
+		for x in mainscreen.all_pill_buttons:
+			x.is_disabled = true
+			x.interact_button.visible = false
+			
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(2001)]["cost"], ItemDic.norm_items[str(2001)]["cost_dir"])
+		
+		
+func setup_desc_2163(mainscreen: main = null, mybutton = null) -> String:
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n\n(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)")
+	
+	if mybutton != null:
+		var vol = (-0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		if vol < 0:
+			desc = desc.replace("0", str(mybutton.stack))
+			desc = desc.replace("-5", str(vol*100))
+		else:
+			desc = desc.replace("0", str(mybutton.stack))
+			desc = desc.replace("-5", "+" + str(vol*100))
+			
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_2163(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	
+	check_signal(mainscreen,mybutton)
+	
+#	var del_targets : Array[pill]
+#
+#	if mainscreen.all_pill_buttons.size() > 0:
+##		for x in mainscreen.all_pill_buttons:
+##			if x.myindex == null:
+##				del_targets += [x]
+##
+##		if del_targets.size() == 0:
+##			for x in mainscreen.all_pill_buttons:
+##				del_targets += [x]
+##
+##		var target = del_targets.pick_random()
+##
+##		target.audio_pill_delete.play()
+##
+##		mainscreen.all_pill_indexes.erase(target.myindex)
+##		mainscreen.all_pill_buttons.erase(target)
+##
+##		target.queue_free()
+#
+
+
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		if randi_range(1,2) == 1:
+
+			if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+				mainscreen.add_new_pill(int(5))
+				
+#		mainscreen.removed_card.emit()
+#		#mainscreen.play_stop_audio.play()
+#		mybutton.animation_player.play("inactive_bounce")
+#		mybutton.remove_queued = true
+#		mainscreen.full_deck.erase(str(mybutton.mydictkey))
+
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+
+
+
+
+func setup_on_draw_1166(mainscreen: main = null, mybutton = null):
+	
+	print("!!52 draw check-------")
+	if mainscreen.end_day_shop == null:
+		if mybutton.tags.has("last_trigger_day") == false:
+			mybutton.stack = 0
+			print("!!52 draw check false")
+		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+			mybutton.stack = 0
+			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+	
+func active_item_1166(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		
+		
+		var vol = 0.0
+		
+		for x in mybutton.stack:
+			vol *= 2
+			
+		mainscreen.new_stock.base_volatility =((vol) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+			
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_1166(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("GAIN +yyy TOKEN(S).\n\nAMOUNT INCREASES BY +1 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n\nEFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN.")
+	if mybutton != null:
+		
+
+		desc = desc.replace("yyy", str(mybutton.stack))
+	
+			
+			
+		var vol = 0.02
+		
+		for x in mybutton.stack:
+			vol *= 2
+			
+		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		
+		if vol <= 0:
+			desc = desc.replace("+xxx", loc_numbers(str(vol*100)))
+
+		else:
+			desc = desc.replace("xxx", loc_numbers(str(vol*100)))
+
+	else:
+		desc = desc.replace("xxx", str(2))
+		desc = desc.replace("yyy", "0")
+		
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_1166(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	mainscreen.full_deck[str(mybutton.mydictkey)]["tags"]["last_trigger_day"] = mainscreen.today_rework_day
+	mybutton.tags["last_trigger_day"] = mainscreen.today_rework_day
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
+		mainscreen.tokens += mybutton.stack
+		
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+func on_day_end_1166(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	mybutton.stack += 1
+
+
+
+
+
+func setup_on_draw_2164(mainscreen: main = null, mybutton = null):
+	
+	print("!!52 draw check-------")
+	if mainscreen.end_day_shop == null:
+		if mybutton.tags.has("last_trigger_day") == false:
+			mybutton.stack = 0
+			print("!!52 draw check false")
+		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+			mybutton.stack = 0
+			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+	
+func active_item_2164(mainscreen: main = null, mybutton = null):
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		
+		
+		var vol = -0.15
+			
+		mainscreen.new_stock.base_volatility =((vol) + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+			
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+	else:
+		mainscreen.new_stock.base_volatility = 0
+		mainscreen.last_used_skill = mybutton.myindex
+		mainscreen.new_stock.check_data(ItemDic.norm_items[str(1002)]["cost"], ItemDic.norm_items[str(1002)]["cost_dir"])
+		
+		
+func setup_desc_2164(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("-15% PRICE.\n\nIF BEING PLAYED FOR 10+ CONSECUTIVE DAYS, ADD A STACK TO A RANDOM NON-CURSED PERK AFTER TRIGGERING.\n(CURRENTLY: yyy)")
+	if mybutton != null:
+		
+
+		desc = desc.replace("yyy", str(mybutton.stack))
+	
+			
+			
+		var vol = -0.15
+		
+			
+		vol = (vol + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
+		vol = snappedf(vol, 0.001)
+		
+		if vol <= 0:
+			desc = desc.replace("-15", loc_numbers(str(vol*100)))
+
+		else:
+			desc = desc.replace("-15", "+" + loc_numbers(str(vol*100)))
+
+	else:
+		#desc = desc.replace("xxx", str(2))
+		desc = desc.replace("yyy", "0")
+		
+	if mybutton != null:
+		if mybutton.level > 0:
+			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
+	return desc
+	
+func on_visible_trigger_2164(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	check_signal(mainscreen,mybutton)
+	mainscreen.full_deck[str(mybutton.mydictkey)]["tags"]["last_trigger_day"] = mainscreen.today_rework_day
+	mybutton.tags["last_trigger_day"] = mainscreen.today_rework_day
+	
+	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
+		if mybutton.stack >= 10:
+			
+			var has_other_passives = false
+			var n = 0
+			
+			for x in mainscreen.all_passive_indexes.size():
+				if mainscreen.all_passive_indexes[n] < 2500:
+					has_other_passives = true
+				n += 1
+				
+			if has_other_passives == true:
+				var target = mainscreen.all_passive_indexes.pick_random()
+				while target >= 2500:
+					target = mainscreen.all_passive_indexes.pick_random()
+
+				mainscreen.add_new_passive_button(target, true)
+				
+				
+	if mybutton.scale.x < 3:
+		mybutton.scale *= 1.1
+	mybutton.play_bounce()
+	mybutton.has_triggered_for += 1
+
+
+func on_day_end_2164(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
+	mybutton.stack += 1
 
 

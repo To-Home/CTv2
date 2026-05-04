@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://cj3ofvws8kvhe" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://dhs1j5wyceehg" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -4367,7 +4367,7 @@ theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.164706, 0.988235, 0.768627, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]Version 1.2
+text = "[right]Version 1.3
 
  GAME BY NAIIVE
 INSIDER TRADING
@@ -4682,10 +4682,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 272580.0
-offset_top = 136359.0
-offset_right = 136558.0
-offset_bottom = 136651.0
+offset_left = 272612.0
+offset_top = 136375.0
+offset_right = 136574.0
+offset_bottom = 136667.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4724,10 +4724,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 272580.0
-offset_top = 136357.0
-offset_right = 136558.0
-offset_bottom = 136649.0
+offset_left = 272612.0
+offset_top = 136373.0
+offset_right = 136574.0
+offset_bottom = 136665.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -6721,8 +6721,8 @@ wait_time = 3.0
 [connection signal="pressed" from="TranslateMenu/GridContainer/KoreanButton" to="." method="_on_korean_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ChnSimpButton" to="." method="_on_chn_simp_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/JapaneseButton" to="." method="_on_japanese_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/SpaButton" to="." method="_on_spa_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/FraButton" to="." method="_on_fra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ItaButton" to="." method="_on_ita_button_pressed"]

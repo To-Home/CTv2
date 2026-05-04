@@ -673,7 +673,7 @@ func _ready():
 			
 			current_indexes += [index1]
 		
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index1 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index1) == true):
@@ -735,7 +735,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index2]
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index2 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index2) == true):
@@ -793,7 +793,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index3]
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index3 = ItemDic.rare_nega_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index3) == true) :
@@ -853,7 +853,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index4]	
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index4 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index4) == true):
@@ -922,7 +922,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index5]	
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index5 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index5) == true):
@@ -987,7 +987,7 @@ func _ready():
 			loopbreaker = 0
 			
 			current_indexes += [index6]	
-		elif randi_range(1,8) != 1:
+		elif randi_range(1,6) != 1:
 			index6 = ItemDic.rare_posi_pool.pick_random()
 			
 			while loopbreaker <= 999 and (current_indexes.has(index6) == true):
@@ -1062,7 +1062,7 @@ func _ready():
 	
 	if indexpill1 == null:
 		indexpill1 = PillsDic.norm_item_pool.pick_random()
-		if randi_range(1, 200) == 1:
+		if randi_range(1, 133) == 1:
 			indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
 			
 		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
@@ -1070,7 +1070,7 @@ func _ready():
 	
 		while loopbreaker <= 999 and (approved == false):
 			indexpill1 = PillsDic.norm_item_pool.pick_random()
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
 			
 			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
@@ -1089,7 +1089,7 @@ func _ready():
 		
 	if indexpill2 == null:
 		indexpill2 = PillsDic.norm_item_pool.pick_random()
-		if randi_range(1, 200) == 1:
+		if randi_range(1, 133) == 1:
 			indexpill2 = PillsDic.uncommon_pill_pool.pick_random()
 			
 		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
@@ -1097,7 +1097,7 @@ func _ready():
 	
 		while loopbreaker <= 999 and (approved == false):
 			indexpill2 = PillsDic.norm_item_pool.pick_random()
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
 			
 			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
@@ -1175,7 +1175,7 @@ func _ready():
 			
 	#slot1
 	if indexp1 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 			if norm_spawn_pool.size() > 0:
 				indexp1 = norm_spawn_pool.pick_random()
 				norm_spawn_pool.erase(indexp1)
@@ -1198,7 +1198,7 @@ func _ready():
 			
 	#slot2
 	if indexp2 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 			if norm_spawn_pool.size() > 0:
 				indexp2 = norm_spawn_pool.pick_random()
 				norm_spawn_pool.erase(indexp2)
@@ -1221,7 +1221,7 @@ func _ready():
 			
 	#slot3
 	if indexp3 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 			if norm_spawn_pool.size() > 0:
 				indexp3 = norm_spawn_pool.pick_random()
 				norm_spawn_pool.erase(indexp3)
@@ -2742,7 +2742,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index1]
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index1 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and ((current_indexes.has(index1) == true)):
@@ -2798,7 +2798,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index2]
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index2 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index2) == true):
@@ -2855,7 +2855,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index3]
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index3 = ItemDic.rare_nega_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index3) == true):
@@ -2912,7 +2912,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index4]
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index4 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index4) == true):
@@ -2971,7 +2971,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				
 				current_indexes += [index5]
 				
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index5 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index5) == true):
@@ -3028,7 +3028,7 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 				loopbreaker = 0
 				
 				current_indexes += [index6]
-			elif randi_range(1,8) != 1 and allrare == false:
+			elif randi_range(1,6) != 1 and allrare == false:
 				index6 = ItemDic.rare_posi_pool.pick_random()
 				
 				while loopbreaker <= 999 and (current_indexes.has(index6) == true):
@@ -5087,7 +5087,7 @@ func reroll_perks():
 			legend_spawn_pool += [x]
 			
 	#slot1
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		if norm_spawn_pool.size() > 0:
 			indexp1 = norm_spawn_pool.pick_random()
 			norm_spawn_pool.erase(indexp1)
@@ -5109,7 +5109,7 @@ func reroll_perks():
 			indexp1 = PassiveDic.norm_pool.pick_random()
 			
 	#slot2
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		if norm_spawn_pool.size() > 0:
 			indexp2 = norm_spawn_pool.pick_random()
 			norm_spawn_pool.erase(indexp2)
@@ -5131,7 +5131,7 @@ func reroll_perks():
 			indexp2 = PassiveDic.norm_pool.pick_random()
 			
 	#slot3
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		if norm_spawn_pool.size() > 0:
 			indexp3 = norm_spawn_pool.pick_random()
 			norm_spawn_pool.erase(indexp3)
@@ -5264,7 +5264,7 @@ func reroll_real_shop():
 	
 	current_passive_indexes.clear()
 	
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp1 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
 		approved = c.call(mainscreen)
@@ -5321,7 +5321,7 @@ func reroll_real_shop():
 		current_passive_indexes += [indexp1]
 	
 
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp2 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
 		approved = c.call(mainscreen)
@@ -5373,7 +5373,7 @@ func reroll_real_shop():
 		current_passive_indexes += [indexp2]
 		
 			
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp3 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
 		approved = c.call(mainscreen)

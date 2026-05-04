@@ -3,8 +3,8 @@ extends Node
 class_name pilldic
 #var norm_item_pool : Array = ["1","11",]
 var rare_pill_pool : Array = ["0"]
-var uncommon_pill_pool : Array = ["11","13"]
-var norm_item_pool : Array = ["1","2","3","4","5","6","7","8","9","10",]
+var uncommon_pill_pool : Array = ["11","13","6"]
+var norm_item_pool : Array = ["1","2","3","4","5","7","8","9","10",]
 var all_pills: Array = ["0","1","2","3","4","5","6","7","8","9","10",]
 #var norm_item_pool : Array = ["2",]
 var norm_items : Dictionary = {
@@ -450,12 +450,13 @@ func setup_desc_5(mainscreen:main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_6(mainscreen:main, mybutton = null):
-	
-	if ItemDic.legend_posi_pool.size() >=3 and ItemDic.legend_nega_pool.size() >=3:
-		return true
-	else:
-		return false
-		
+#
+#	if ItemDic.legend_posi_pool.size() >=3 and ItemDic.legend_nega_pool.size() >=3:
+#		return true
+#	else:
+#		return false
+#
+	return true
 		
 func active_pill_6(mainscreen:main, mybutton = null):
 	
@@ -488,7 +489,7 @@ func can_use_6(mainscreen:main, mybutton = null) -> bool:
 	
 func setup_desc_6(mainscreen:main = null, mybutton = null) -> String:
 
-	var desc = tr("IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS.")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("IF USED DURING CARD SELECTION, REPLACE ALL CARDS WITH RANDOM RARE CARDS.")
 	
 	return desc
 
@@ -514,11 +515,11 @@ func active_pill_7(mainscreen:main, mybutton = null):
 	for x in mainscreen.pill_hbox.get_child_count():
 		var target = mainscreen.pill_hbox.get_child(n)
 		if target.myindex == null:
-			var pool = ["1","2","3","4","5","6","8","9","10",]
+			var pool = ["1","2","3","4","5","8","9","10",]
 			
 			var vv = pool.pick_random()
 			
-			if randi_range(1,200) == 1:
+			if randi_range(1,133) == 1:
 				vv = uncommon_pill_pool.pick_random()
 				
 #			if vv == "3":

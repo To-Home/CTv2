@@ -3720,7 +3720,7 @@ func passive_item_2025(mainscreen: main = null, mybutton = null):
 		if remaining_spot == true:
 			var vv = PillsDic.norm_item_pool.pick_random()
 			
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				vv = PillsDic.uncommon_pill_pool.pick_random()
 			
 #			if vv == "7" or vv == "3":
@@ -4277,7 +4277,7 @@ func passive_item_2034(mainscreen: main = null, mybutton = null):
 		if remaining_spot == true:
 			var vv = PillsDic.norm_item_pool.pick_random()
 			
-			if randi_range(1, 200) == 1:
+			if randi_range(1, 133) == 1:
 				vv = PillsDic.uncommon_pill_pool.pick_random()
 #
 #			if vv == "7" or vv == "3":
@@ -7064,12 +7064,12 @@ func signal_passive_10019(mainscreen: main = null, mybutton = null):
 #		mybutton.stack = mainscreen.today_rework_day + 4
 	
 	
-	mainscreen.cursed_shop_chance += 60
+	mainscreen.cursed_shop_chance += 30
 	
 func disconnect_passive_10019(mainscreen: main = null, mybutton = null):
 	#mainscreen.disconnect("skill_play_finished" , mybutton.trigger_passive)
 	
-	mainscreen.cursed_shop_chance -= 60
+	mainscreen.cursed_shop_chance -= 30
 		
 func passive_item_10019(mainscreen: main = null, mybutton = null):
 	
@@ -7584,10 +7584,10 @@ func setup_desc_20011(mainscreen: main = null, mybutton = null) -> String:
 
 
 func signal_passive_20012(mainscreen: main = null, mybutton = null):
-	mainscreen.rare_shop_chance = 15
+	mainscreen.rare_shop_chance = 21
 	
 func disconnect_passive_20012(mainscreen: main = null, mybutton = null):
-	mainscreen.rare_shop_chance = 15
+	mainscreen.rare_shop_chance = 21
 	
 func reserve_passive_20012(mainscreen: main = null, mybutton = null):
 	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:

@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-03-02 15:48-0500\n"
+"PO-Revision-Date: 2026-05-03 22:49-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -635,7 +635,7 @@ msgstr "[center]TRANSAKCJA"
 msgid "[center]+0 TOKEN"
 msgstr "[center]+0 ŻETONÓW"
 
-#: MainScreen.tscn EndReports/day_end_shop.tscn
+#: MainScreen.tscn EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]SKIP"
 msgstr "[center]POMIŃ"
 
@@ -730,8 +730,8 @@ msgid "[center]BOOTING..."
 msgstr "[center]URUCHAMIANIE..."
 
 #: MainScreen.gd
-msgid "VERSION 1.1"
-msgstr "WERSJA 1.1"
+msgid "VERSION 1.3"
+msgstr "WERSJA 1.3"
 
 #: MainScreen.gd
 msgid "[right]TOKENS: "
@@ -2189,6 +2189,42 @@ msgid "RANDOM"
 msgstr "LOSOWOŚĆ"
 
 #: items/ItemDic.gd
+msgid "BANKER"
+msgstr "BANKIER"
+
+#: items/ItemDic.gd
+msgid "ALPHA"
+msgstr "ALFA"
+
+#: items/ItemDic.gd
+msgid "THE KONG"
+msgstr "KONG"
+
+#: items/ItemDic.gd
+msgid "ICARUS"
+msgstr "IKAR"
+
+#: items/ItemDic.gd
+msgid "THIRD WHEEL"
+msgstr "PIĄTE KOŁO U WOZU"
+
+#: items/ItemDic.gd
+msgid "BREAKTHROUGH"
+msgstr "PRZEŁOM"
+
+#: items/ItemDic.gd
+msgid "REFORMISM"
+msgstr "REFORMIZM"
+
+#: items/ItemDic.gd
+msgid "CHAINS"
+msgstr "ŁAŃCUCHY"
+
+#: items/ItemDic.gd
+msgid "EXTORTION"
+msgstr "WYMUSZENIE"
+
+#: items/ItemDic.gd
 msgid "CLINICAL FAILURE"
 msgstr "NIEPOWODZENIE KLINICZNE"
 
@@ -2271,6 +2307,42 @@ msgstr "CENZURA"
 #: items/ItemDic.gd
 msgid "PRESCRIPTION"
 msgstr "RECEPTA"
+
+#: items/ItemDic.gd
+msgid "REAPER"
+msgstr "ŻNIWIARZ"
+
+#: items/ItemDic.gd
+msgid "SINGULARITY"
+msgstr "OSOBLIWOŚĆ"
+
+#: items/ItemDic.gd
+msgid "WUKONG"
+msgstr "SUN WUKONG"
+
+#: items/ItemDic.gd
+msgid "PHOENIX"
+msgstr "FENIKS"
+
+#: items/ItemDic.gd
+msgid "FUTURES"
+msgstr "FUTURES"
+
+#: items/ItemDic.gd
+msgid "PEAK SEASON"
+msgstr "SZCZYT SEZONU"
+
+#: items/ItemDic.gd
+msgid "HUMANISM"
+msgstr "HUMANIZM"
+
+#: items/ItemDic.gd
+msgid "FACTORY"
+msgstr "FABRYKA"
+
+#: items/ItemDic.gd
+msgid "MARTIAL LAW"
+msgstr "STAN WOJENNY"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2365,8 +2437,8 @@ msgstr ""
 "\n"
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
-msgstr "PRZEKSZTAŁCA SĄSIEDNIE KARTY W LOSOWE BYCZE KARTY."
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BULL CARDS."
+msgstr "PRZEKSZTAŁCA SĄSIADUJĄCE KARTY W LOSOWE NUMEROWANE KARTY BYKA."
 
 #: items/ItemDic.gd
 msgid "-0% PRICE"
@@ -2434,8 +2506,8 @@ msgstr ""
 "EFEKT ULEGA MODYFIKACJI O -1% ZA KAŻDĄ BYCZĄ KARTĘ W KOLEJCE."
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
-msgstr "PRZEKSZTAŁCA SĄSIEDNIE KARTY W LOSOWE NIEDŹWIEDZIE KARTY."
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BEAR CARDS."
+msgstr "PRZEKSZTAŁCA SĄSIADUJĄCE KARTY W LOSOWE NUMEROWANE KARTY NIEDŹWIEDZIA."
 
 #: items/ItemDic.gd
 msgid "CARD NOT FOUND YET."
@@ -2507,13 +2579,17 @@ msgstr ""
 msgid ""
 "+4% PRICE.\n"
 "\n"
-"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
-"EACH CARD DELETED THIS WAY."
+"IF THERE IS AT LEAST xxx OTHER INVESTOR IN QUEUE, DELETE ALL INVESTORS AND "
+"PERMANENTLY DOUBLE THIS CARD'S EFFECT.\n"
+"THEN, INCREASE THE AMOUNT OF INVESTOR CARDS NEEDED TO UPGRADE THIS CARD BY "
+"+1."
 msgstr ""
-"+4% DO CENY\n"
+"+4% DO CENY.\n"
 "\n"
-"USUWA WSZYSTKICH INWESTORÓW W KOLEJCE I TYMCZASOWO PODWAJA EFEKT KARTY ZA "
-"KAŻDĄ USUNIĘTĄ W TEN SPOSÓB."
+"JEŚLI W KOLEJCE ZNAJDUJE SIĘ CO NAJMNIEJ xxx INNYCH INWESTORÓW, USUŃ "
+"WSZYSTKICH INWESTORÓW I TRWALE PODWÓJ EFEKT TEJ KARTY.\n"
+"NASTĘPNIE ZWIĘKSZ LICZBĘ KART INWESTORA WYMAGANĄ DO ULEPSZENIA TEJ KARTY O "
+"+1."
 
 #: items/ItemDic.gd
 msgid "-15% PRICE."
@@ -2641,11 +2717,11 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
-"CARDS."
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO CHAMP CARDS, THAT CHANGES THE "
+"PRICE BY A RANDOM AMOUNT BETWEEN +1% TO +8%."
 msgstr ""
-"PRZEKSZTAŁCENIE WSZYSTKICH NIEMAŁPICH KART W KOLEJCE W LOSOWE POSPOLITE I "
-"NIEPOSPOLITE MAŁPIE KARTY."
+"PRZEKSZTAŁCA WSZYSTKIE KARTY W KOLEJCE NIEBĘDĄCE MAŁPAMI W KARTY "
+"SZYMPMISTRZA, KTÓRE ZMIENIAJĄ CENĘ O LOSOWĄ WARTOŚĆ OD +1% DO +8%."
 
 #: items/ItemDic.gd
 msgid ""
@@ -2764,11 +2840,11 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO ALL CARDS IN QUEUE.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"ZAPEWNIA TRWALE +1 AKTYWACJĘ LOSOWEJ KARCIE W KOLEJCE.\n"
+"TRWALE ZAPEWNIA +1 AKTYWACJĘ WSZYSTKIM KARTOM W KOLEJCE.\n"
 "\n"
 "TA KARTA ZOSTANIE USUNIĘTA PO AKTYWACJI."
 
@@ -2929,11 +3005,13 @@ msgstr ""
 msgid ""
 "-5% PRICE.\n"
 "\n"
-"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+"DELETE ADJACENT MONKEYS, AND PERMANENTLY BUFF ALL CARD'S PRICE MODIFYING "
+"EFFECTS BY +0.02X FOR EACH CARD DELETED THIS WAY."
 msgstr ""
-"-5% DO CENY\n"
+"-5% DO CENY.\n"
 "\n"
-"JEŚLI SĄSIADUJE Z MAŁPĄ, USUWA JĄ I MODYFIKUJE CENĘ O +10%."
+"USUWA SĄSIADUJĄCE MAŁPY I TRWALE WZMOCNIA WSZYSTKIE MODYFIKUJĄCE CENĘ EFEKTY "
+"KART O +0,02X ZA KAŻDĄ KARTĘ USUNIĘTĄ W TEN SPOSÓB."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3023,19 +3101,21 @@ msgstr ""
 msgid ""
 "-2% PRICE.\n"
 "\n"
-"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE."
+"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD THAT EXISTS IN QUEUE WHEN THIS "
+"CARD IS TRIGGERING."
 msgstr ""
-"-2% DO CENY\n"
+"-2% DO CENY.\n"
 "\n"
-"EFEKT ULEGA MODYFIKACJI O -5% ZA KAŻDĄ USUNIĘTĄ KARTĘ W KOLEJCE."
+"EFEKT ULEGA MODYFIKACJI O -5% ZA KAŻDĄ USUNIĘTĄ KARTĘ ZNAJDUJĄCĄ SIĘ W "
+"KOLEJCE W MOMENCIE AKTYWACJI TEJ KARTY."
 
 #: items/ItemDic.gd
 msgid "GAIN TOKENS, PILLS, OR PERKS ON TRIGGER."
 msgstr "ZAPEWNIA PO AKTYWACJI ŻETONY, PIGUŁKI LUB TALENTY."
 
 #: items/ItemDic.gd
-msgid "DUPLICATE A NON-CURSED PERK."
-msgstr "DUPLIKUJE NIEPRZEKLĘTY TALENT."
+msgid "ADD A STACK TO A RANDOM NON-CURSED PERK."
+msgstr "DODAJE KUMULACJĘ DO LOSOWEGO NIEPRZEKLĘTEGO TALENTU."
 
 #: items/ItemDic.gd
 msgid "GAIN +10 TOKENS."
@@ -3063,21 +3143,30 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+10% PRICE.\n"
-"GAIN +20 TOKENS.\n"
+"ADD A STACK TO A RANDOM NON-CURSED PERK.\n"
 "\n"
-"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
-"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+"THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"+10% DO CENY\n"
-"ZAPEWNIA +20 ŻETONÓW.\n"
+"DODAJE KUMULACJĘ DO LOSOWEGO NIEPRZEKLĘTEGO TALENTU.\n"
 "\n"
-"KARTA JEST USUWANA Z TALII PO 4 AKTYWACJACH.\n"
-"KIEDY KARTA ZOSTAJE USUNIĘTA Z KOLEJKI, TRACISZ WSZYSTKIE ŻETONY."
+"TA KARTA ZOSTANIE USUNIĘTA PO AKTYWACJI."
 
 #: items/ItemDic.gd
-msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
-msgstr "PO AKTYWACJI TRWALE PRZEKSZTAŁCA SIĘ W KARTĘ PO LEWEJ."
+msgid ""
+"GAIN +20 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"OTRZYMUJESZ +20 ŻETONÓW.\n"
+"\n"
+"USUWA Z TALII PO 3 AKTYWACJACH."
+
+#: items/ItemDic.gd
+msgid ""
+"AFTER TRIGGERING, PERMANENTLY TRANSFORM ALL CARDS IN QUEUE TO THE CARD ON "
+"THE RIGHT."
+msgstr ""
+"PO AKTYWACJI TRWALE PRZEKSZTAŁCA WSZYSTKIE KARTY W KOLEJCE W KARTĘ PO PRAWEJ."
 
 #: items/ItemDic.gd
 msgid ""
@@ -3394,11 +3483,11 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GAIN UP TO 3 RANDOM PILLS.\n"
+"GAIN UP TO 5 RANDOM PILLS.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"ZAPEWNIA DO 3 LOSOWYCH PIGUŁEK.\n"
+"OTRZYMUJESZ DO 5 LOSOWYCH PIGUŁEK.\n"
 "\n"
 "TA KARTA ZOSTANIE USUNIĘTA PO AKTYWACJI."
 
@@ -3559,6 +3648,194 @@ msgid ""
 msgstr ""
 "KARTA PRZEKSZTAŁCA SIĘ W LOSOWĄ CZERWONĄ (NEGATYWNĄ) RZADKĄ KARTĘ NA "
 "POCZĄTKU GRY."
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +1 TOKEN.\n"
+"\n"
+"IF PRICE IS UNDER $100, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $10, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $1, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $0.1, GAIN AN EXTRA +1 TOKEN."
+msgstr ""
+"OTRZYMUJESZ +1 ŻETON.\n"
+"\n"
+"JEŚLI CENA JEST NIŻSZA NIŻ 100 $, +1 DODATKOWY ŻETON.\n"
+"JEŚLI CENA JEST NIŻSZA NIŻ 10 $, +1 DODATKOWY ŻETON.\n"
+"JEŚLI CENA JEST NIŻSZA NIŻ 1 $, +1 DODATKOWY ŻETON.\n"
+"JEŚLI CENA JEST NIŻSZA NIŻ 0,1 $, +1 DODATKOWY ŻETON."
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n"
+"\n"
+"THEN, LOSE ALL TOKENS."
+msgstr ""
+"JEŚLI CENA PRZEKRACZA 10 $, USTAL CENĘ NA 10 $.\n"
+"\n"
+"NASTĘPNIE TRACISZ WSZYSTKIE ŻETONY."
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN SLOT 1, +?% PRICE AND GAIN +1 TOKEN.\n"
+"\n"
+"THEN, INCREASE THE TARGET SLOT NUMBER BY +1, EFFECT BY +1%, AND TOKEN BONUS "
+"BY +1."
+msgstr ""
+"JEŚLI ZNAJDUJE SIĘ NA 1. MIEJSCU W KOLEJCE, +?% DO CENY I +1 ŻETON.\n"
+"\n"
+"NASTĘPNIE ZWIĘKSZ NUMER DOCELOWEGO MIEJSCA O +1, EFEKT O +1% I PREMIĘ "
+"ŻETONOWĄ O +1."
+
+#: items/ItemDic.gd
+msgid ""
+"IF ALL CARDS IN QUEUE ARE SYSTEM TYPES, DELETE ALL OTHER CARDS IN QUEUE.\n"
+"\n"
+"THEN, ADD TWO STACKS TO A RANDOM NON-CURSED PERK."
+msgstr ""
+"JEŚLI WSZYSTKIE KARTY W KOLEJCE SĄ TYPU SYSTEMOWEGO, USUŃ WSZYSTKIE INNE "
+"KARTY W KOLEJCE.\n"
+"\n"
+"NASTĘPNIE DODAJ DWIE KUMULACJE DO LOSOWEGO NIEPRZEKLĘTEGO TALENTU."
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"IF THERE ARE NO NULL CARDS IN QUEUE, DELETE ALL OTHER CARDS.\n"
+"THEN, PERMANENTLY DOUBLE THIS CARD'S EFFECT."
+msgstr ""
+"+2% DO CENY.\n"
+"\n"
+"JEŚLI W KOLEJCE NIE MA KART PUSTKI, USUŃ WSZYSTKIE INNE KARTY.\n"
+"NASTĘPNIE TRWALE PODWÓJ EFEKT TEJ KARTY."
+
+#: items/ItemDic.gd
+msgid ""
+"ADD 5 COPIES OF THE RIGHT ADJACENT CARD INTO THE DECK.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+"DODAJ 5 KOPII SĄSIEDNIEJ KARTY PO PRAWEJ DO TALII.\n"
+"\n"
+"TA KARTA ZOSTANIE USUNIĘTA PO AKTYWACJI.\n"
+"\n"
+"(SKOPIOWANE KARTY TRAFIĄ NA STOS ODRZUCONYCH)."
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"LOSE ALL TOKENS.\n"
+"\n"
+"THIS CARD'S EFFECT IS DOUBLED FOR EVERY 50 TOKENS IT CONSUMED."
+msgstr ""
+"+10% DO CENY.\n"
+"TRACISZ WSZYSTKIE ŻETONY.\n"
+"\n"
+"EFEKT TEJ KARTY PODWAJA SIĘ ZA KAŻDE 50 SKONSUMOWANYCH ŻETONÓW."
+
+#: items/ItemDic.gd
+msgid "IF HOLDING LESS THAN 10 TOKENS, GAIN +100 TOKENS AND DELETE THIS CARD."
+msgstr "JEŚLI MASZ MNIEJ NIŻ 10 ŻETONÓW, +100 ŻETONÓW I USUŃ TĘ KARTĘ."
+
+#: items/ItemDic.gd
+msgid ""
+"+1 CARD QUEUE SLOT.\n"
+"\n"
+"THIS CARD HAS 4 IN 5 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"+1 MIEJSCE W KOLEJCE KART.\n"
+"\n"
+"TA KARTA MA SZANSĘ 4 NA 5 NA USUNIĘCIE PO AKTYWACJI."
+
+#: items/ItemDic.gd
+msgid ""
+"-20% PRICE.\n"
+"\n"
+"THIS CARD HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"-20% DO CENY.\n"
+"\n"
+"TA KARTA MA SZANSĘ 1 NA 2 NA USUNIĘCIE PO AKTYWACJI."
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN A RANDOM RARE PILL.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"OTRZYMUJESZ LOSOWĄ RZADKĄ PIGUŁKĘ.\n"
+"\n"
+"TA KARTA ZOSTANIE USUNIĘTA PO AKTYWACJI."
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +4 TOKENS FOR EVERY PILL OWNED.\n"
+"THEN, DELETE ONE RANDOM PILL."
+msgstr ""
+"OTRZYMUJESZ +4 ŻETONY ZA KAŻDĄ POSIADANĄ PIGUŁKĘ.\n"
+"NASTĘPNIE USUŃ JEDNĄ LOSOWĄ PIGUŁKĘ."
+
+#: items/ItemDic.gd
+msgid ""
+"EVERY 10TH TIME THIS CARD IS DISCARDED, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK.\n"
+"\n"
+"(DISCARDED XXX TIMES)"
+msgstr ""
+"CO 10 ODRZUCENIE TEJ KARTY, DODAJ KUMULACJĘ DO LOSOWEGO NIEPRZEKLĘTEGO "
+"TALENTU.\n"
+"\n"
+"(ODRZUCONO XXX RAZY)"
+
+#: items/ItemDic.gd
+msgid "EVERY TIME THIS CARD IS DRAWN FROM THE DECK, +5 TOKENS."
+msgstr "ZA KAŻDYM RAZEM, GDY TA KARTA ZOSTANIE DOBRANA Z TALII, +5 ŻETONÓW."
+
+#: items/ItemDic.gd
+msgid "GIVE +1 TRIGGER COUNT TO ALL NON-TOOL CARDS ON THE RIGHT."
+msgstr ""
+"ZAPEWNIA +1 AKTYWACJĘ WSZYSTKIM KARTOM PO PRAWEJ NIEBĘDĄCYM NARZĘDZIAMI."
+
+#: items/ItemDic.gd
+msgid ""
+"1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n"
+"\n"
+"(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
+msgstr ""
+"SZANSA 1 NA 2 NA OTRZYMANIE STYMULANTU PO AKTYWACJI.\n"
+"\n"
+"(STYMULANT TRWALE ZAPEWNIA +2 AKTYWACJE PIERWSZEJ KARCIE W KOLEJCE)."
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +yyy TOKEN(S).\n"
+"\n"
+"AMOUNT INCREASES BY +1 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"OTRZYMUJESZ +yyy ŻETON(ÓW).\n"
+"\n"
+"LICZBA WZRASTA O +1 ZA KAŻDY KOLEJNY DZIEŃ, W KTÓRYM KARTA SIĘ AKTYWOWAŁA.\n"
+"\n"
+"EFEKT RESETUJE SIĘ PO PRZERWANIU SERII."
+
+#: items/ItemDic.gd
+msgid ""
+"-15% PRICE.\n"
+"\n"
+"IF BEING PLAYED FOR 10+ CONSECUTIVE DAYS, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK AFTER TRIGGERING.\n"
+"(CURRENTLY: yyy)"
+msgstr ""
+"-15% DO CENY.\n"
+"\n"
+"JEŚLI KARTA JEST GRANA PRZEZ 10 LUB WIĘCEJ KOLEJNYCH DNI, DODAJ KUMULACJĘ DO "
+"LOSOWEGO NIEPRZEKLĘTEGO TALENTU PO AKTYWACJI.\n"
+"(OBECNIE: yyy)"
 
 #: start_screen.tscn
 msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
@@ -3800,14 +4077,14 @@ msgstr "NIEKTÓRE IKONY"
 
 #: start_screen.tscn
 msgid ""
-"[right]Version 1.0\n"
+"[right]Version 1.3\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
 msgstr ""
-"[right]Wersja 1.0\n"
+"[right]Wersja 1.3\n"
 "\n"
-"GRA OD NAIIVE\n"
+" GRA OD NAIIVE\n"
 "INSIDER TRADING\n"
 
 #: start_screen.tscn
@@ -4583,12 +4860,16 @@ msgid "[center]MARKET IS SHIFTING..."
 msgstr "[center]RYNEK SIĘ ZMIENIA..."
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr "[center]POTWIERDŹ"
+
+#: EndReports/day_end_shop.tscn
 msgid ""
-"[center]CONFIRM\n"
-"CHOICE"
+"[center]SKIP\n"
+"(+10 TOKENS)"
 msgstr ""
-"[center]POTWIERDŹ\n"
-"WYBÓR"
+"[center]POMIŃ\n"
+"(+10 ŻETONÓW)"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]PILLS"
@@ -4675,10 +4956,6 @@ msgid "[right]x2"
 msgstr "[right]x2"
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CONFIRM"
-msgstr "[center]POTWIERDŹ"
-
-#: EndReports/day_end_shop.tscn
 msgid ""
 "rare\n"
 "shop\n"
@@ -4700,7 +4977,7 @@ msgstr "[center]WITAJ W SKLEPIE!"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]ULEPSZ/USUŃ KARTĘ"
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn settings.tscn
 msgid "+"
 msgstr "+"
 
@@ -4804,10 +5081,6 @@ msgstr "[center]DODAJ DO SWOJEJ PULI NOWE TYPY KART"
 #: EndReports/day_end_shop.tscn
 msgid "[center]ACCEPT"
 msgstr "[center]AKCEPTUJ"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]DISCARD"
-msgstr "[center]ODRZUĆ"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
@@ -5136,6 +5409,10 @@ msgstr "[center]4x"
 #: settings.tscn
 msgid "GAME SPEED"
 msgstr "SZYBKOŚĆ GRY"
+
+#: settings.tscn
+msgid "-"
+msgstr "-"
 
 #: settings.tscn
 msgid "TOGGLES FULLSCREEN"
@@ -6433,3 +6710,38 @@ msgstr "SPRZEDAJ (+"
 #: etcContent/pill_0.tscn
 msgid "USE"
 msgstr "UŻYJ"
+
+#~ msgid ""
+#~ "-5% PRICE.\n"
+#~ "\n"
+#~ "IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+#~ msgstr ""
+#~ "-5% DO CENY\n"
+#~ "\n"
+#~ "JEŚLI SĄSIADUJE Z MAŁPĄ, USUWA JĄ I MODYFIKUJE CENĘ O +10%."
+
+#~ msgid "DUPLICATE A NON-CURSED PERK."
+#~ msgstr "DUPLIKUJE NIEPRZEKLĘTY TALENT."
+
+#~ msgid ""
+#~ "+10% PRICE.\n"
+#~ "GAIN +20 TOKENS.\n"
+#~ "\n"
+#~ "DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
+#~ "LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+#~ msgstr ""
+#~ "+10% DO CENY\n"
+#~ "ZAPEWNIA +20 ŻETONÓW.\n"
+#~ "\n"
+#~ "KARTA JEST USUWANA Z TALII PO 4 AKTYWACJACH.\n"
+#~ "KIEDY KARTA ZOSTAJE USUNIĘTA Z KOLEJKI, TRACISZ WSZYSTKIE ŻETONY."
+
+#~ msgid ""
+#~ "[center]CONFIRM\n"
+#~ "CHOICE"
+#~ msgstr ""
+#~ "[center]POTWIERDŹ\n"
+#~ "WYBÓR"
+
+#~ msgid "[center]DISCARD"
+#~ msgstr "[center]ODRZUĆ"

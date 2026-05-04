@@ -56,7 +56,7 @@ var fin_score: float = 0
 
 @onready var load_text = $TradeScreen/ColorRect/LoadText
 
-var cur_version = tr("VERSION 1.2")
+var cur_version = tr("VERSION 1.3")
 
 func _ready():
 	
@@ -952,11 +952,14 @@ func _input(event):
 			
 			tokens += 500
 			#cursed_shop_chance = 100
-			if cursed_shop_chance == 100:
-				cursed_shop_chance = 0
+#			if cursed_shop_chance == 100:
+#				cursed_shop_chance = 0
+#			else:
+#				cursed_shop_chance = 100
+			if rare_shop_chance == 100:
+				rare_shop_chance = 15
 			else:
-				cursed_shop_chance = 100
-
+				rare_shop_chance = 100
 			
 			#chart_title.add_theme_font_size_override("normal_font_size", chart_title.get_theme_font_size())
 		if event.is_action_pressed("ui_down"):
@@ -15568,9 +15571,9 @@ var remaining_rare_reroll = 100000000000000
 
 #0108 update to 11, 8
 
-var rare_shop_chance = 12
+var rare_shop_chance = 15
 
-var cursed_shop_chance = 8
+var cursed_shop_chance = 5
 
 
 var card_removal_cost : int = 5
@@ -16368,11 +16371,11 @@ func add_type_2():
 	
 	ItemDic.norm_posi_pool += ["1108", "1109"]
 	ItemDic.rare_posi_pool += ["1110","2109"]
-	ItemDic.legend_posi_pool += ["1111"]
+	ItemDic.legend_posi_pool += ["1111","1159"]
 	
 	ItemDic.norm_nega_pool += ["2107","2108"]
 	ItemDic.rare_nega_pool += ["2110"]
-	ItemDic.legend_nega_pool += ["2112"]
+	ItemDic.legend_nega_pool += ["2112","2157"]
 	
 	if id_pool.has(7):
 		if ItemDic.rare_nega_pool.has("2111") == false:
@@ -16385,11 +16388,11 @@ func add_type_3():
 	
 	ItemDic.norm_posi_pool += ["1118", "1119"]
 	ItemDic.rare_posi_pool += ["1121","1122"]
-	ItemDic.legend_posi_pool += ["1155"]
+	ItemDic.legend_posi_pool += ["1155","1161"]
 	
 	ItemDic.norm_nega_pool += ["2117","2118"]
 	ItemDic.rare_nega_pool += ["2119","1120"]
-	ItemDic.legend_nega_pool += ["2120",]
+	ItemDic.legend_nega_pool += ["2120","2159"]
 
 
 #INVESTOR
@@ -16398,11 +16401,11 @@ func add_type_4():
 	
 	ItemDic.norm_posi_pool += ["1102", "1103"]
 	ItemDic.rare_posi_pool += ["1104","2104",]
-	ItemDic.legend_posi_pool += ["1105",]
+	ItemDic.legend_posi_pool += ["1105","1158"]
 	
 	ItemDic.norm_nega_pool += ["2102","2131"]
 	ItemDic.rare_nega_pool += ["2105","2103"]
-	ItemDic.legend_nega_pool += ["1106"]
+	ItemDic.legend_nega_pool += ["1106","2156"]
 	
 	
 
@@ -16417,11 +16420,11 @@ func add_type_6():
 	
 	ItemDic.norm_posi_pool += ["1133", "1134"]
 	ItemDic.rare_posi_pool += ["1135","1136",]
-	ItemDic.legend_posi_pool += ["1137"]
+	ItemDic.legend_posi_pool += ["1137","1163"]
 	
 	ItemDic.norm_nega_pool += ["2133","2134"]
 	ItemDic.rare_nega_pool += ["2154","2136"]
-	ItemDic.legend_nega_pool += ["2137"]
+	ItemDic.legend_nega_pool += ["2137","2161"]
 	
 
 	
@@ -16448,11 +16451,11 @@ func add_type_8():
 	type_pool.erase("8")
 	
 	ItemDic.norm_posi_pool += ["1113", "1114"]
-	ItemDic.rare_posi_pool += ["1115","1116",]
+	ItemDic.rare_posi_pool += ["1115","1116","1160"]
 	ItemDic.legend_posi_pool += ["1117"]
 	
 	ItemDic.norm_nega_pool += ["2113","2132"]
-	ItemDic.rare_nega_pool += ["2114","2115"]
+	ItemDic.rare_nega_pool += ["2114","2115","2158"]
 	ItemDic.legend_nega_pool += ["2116"]
 	
 #
@@ -16467,11 +16470,11 @@ func add_type_9():
 	
 	ItemDic.norm_posi_pool += ["1124", "1125"]
 	ItemDic.rare_posi_pool += ["2124","1127",]
-	ItemDic.legend_posi_pool += ["2127"]
+	ItemDic.legend_posi_pool += ["2127","1162"]
 	
 	ItemDic.norm_nega_pool += ["2122", "2123"]
 	ItemDic.rare_nega_pool += ["1126","2125"]
-	ItemDic.legend_nega_pool += ["2126",]
+	ItemDic.legend_nega_pool += ["2126","2160"]
 	
 #
 #	if id_pool.has(3):
@@ -16486,11 +16489,11 @@ func add_type_11():
 	
 	ItemDic.norm_posi_pool += ["1138", "1139"]
 	ItemDic.rare_posi_pool += ["2140","1141",]
-	ItemDic.legend_posi_pool += ["1142"]
+	ItemDic.legend_posi_pool += ["1142","1164"]
 	
 	ItemDic.norm_nega_pool += ["2138","2139"]
 	ItemDic.rare_nega_pool += ["1140","2141"]
-	ItemDic.legend_nega_pool += ["2142"]
+	ItemDic.legend_nega_pool += ["2142","2162"]
 	
 
 #TOOL
@@ -16499,11 +16502,11 @@ func add_type_12():
 	
 	ItemDic.norm_posi_pool += ["1143", "1145"]
 	ItemDic.rare_posi_pool += ["1144","1146",]
-	ItemDic.legend_posi_pool += ["1147"]
+	ItemDic.legend_posi_pool += ["1147","1165"]
 	
 	ItemDic.norm_nega_pool += ["2143","2144"]
 	ItemDic.rare_nega_pool += ["2145","2146"]
-	ItemDic.legend_nega_pool += ["2147"]
+	ItemDic.legend_nega_pool += ["2147","2163"]
 	
 
 #AUTHORITY
@@ -16512,11 +16515,11 @@ func add_type_13():
 	
 	ItemDic.norm_posi_pool += ["1148", "1150"]
 	ItemDic.rare_posi_pool += ["1149", "1151",]
-	ItemDic.legend_posi_pool += ["1152"]
+	ItemDic.legend_posi_pool += ["1152","1166"]
 	
 	ItemDic.norm_nega_pool += ["2148","2149"]
 	ItemDic.rare_nega_pool += ["2150","2151"]
-	ItemDic.legend_nega_pool += ["2152"]
+	ItemDic.legend_nega_pool += ["2152","2164"]
 
 
 var on_pill = false

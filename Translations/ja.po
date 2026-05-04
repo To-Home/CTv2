@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-03-02 15:47-0500\n"
+"PO-Revision-Date: 2026-05-03 22:43-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -620,7 +620,7 @@ msgstr "[center]取引"
 msgid "[center]+0 TOKEN"
 msgstr "[center]+0 TOKEN"
 
-#: MainScreen.tscn EndReports/day_end_shop.tscn
+#: MainScreen.tscn EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]SKIP"
 msgstr "[center]スキップ"
 
@@ -715,8 +715,8 @@ msgid "[center]BOOTING..."
 msgstr "[center]起動中・・・"
 
 #: MainScreen.gd
-msgid "VERSION 1.1"
-msgstr "バージョン 1.1"
+msgid "VERSION 1.3"
+msgstr "バージョン 1.3"
 
 #: MainScreen.gd
 msgid "[right]TOKENS: "
@@ -2169,6 +2169,42 @@ msgid "RANDOM"
 msgstr "ランダム"
 
 #: items/ItemDic.gd
+msgid "BANKER"
+msgstr "バンカー"
+
+#: items/ItemDic.gd
+msgid "ALPHA"
+msgstr "アルファ"
+
+#: items/ItemDic.gd
+msgid "THE KONG"
+msgstr "ザ・コング"
+
+#: items/ItemDic.gd
+msgid "ICARUS"
+msgstr "イカロス"
+
+#: items/ItemDic.gd
+msgid "THIRD WHEEL"
+msgstr "三枚目"
+
+#: items/ItemDic.gd
+msgid "BREAKTHROUGH"
+msgstr "ブレイクスルー"
+
+#: items/ItemDic.gd
+msgid "REFORMISM"
+msgstr "改良主義"
+
+#: items/ItemDic.gd
+msgid "CHAINS"
+msgstr "鎖"
+
+#: items/ItemDic.gd
+msgid "EXTORTION"
+msgstr "搾取"
+
+#: items/ItemDic.gd
 msgid "CLINICAL FAILURE"
 msgstr "臨床失敗"
 
@@ -2251,6 +2287,42 @@ msgstr "検閲"
 #: items/ItemDic.gd
 msgid "PRESCRIPTION"
 msgstr "処方"
+
+#: items/ItemDic.gd
+msgid "REAPER"
+msgstr "死神"
+
+#: items/ItemDic.gd
+msgid "SINGULARITY"
+msgstr "シンギュラリティ"
+
+#: items/ItemDic.gd
+msgid "WUKONG"
+msgstr "孫悟空"
+
+#: items/ItemDic.gd
+msgid "PHOENIX"
+msgstr "フェニックス"
+
+#: items/ItemDic.gd
+msgid "FUTURES"
+msgstr "先物"
+
+#: items/ItemDic.gd
+msgid "PEAK SEASON"
+msgstr "繁忙期"
+
+#: items/ItemDic.gd
+msgid "HUMANISM"
+msgstr "人道主義"
+
+#: items/ItemDic.gd
+msgid "FACTORY"
+msgstr "工場"
+
+#: items/ItemDic.gd
+msgid "MARTIAL LAW"
+msgstr "戒厳令"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2346,8 +2418,8 @@ msgstr ""
 "\n"
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
-msgstr "隣のカードをランダムなブルタイプカードに変換。"
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BULL CARDS."
+msgstr "隣接するカードをランダムな数字のブルカードに変換する。"
 
 #: items/ItemDic.gd
 msgid "-0% PRICE"
@@ -2414,8 +2486,8 @@ msgstr ""
 "待機中のベアカード1枚ごとに効果が-1%修正。"
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
-msgstr "隣のカードをランダムなベアカードに変換。"
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BEAR CARDS."
+msgstr "隣接するカードをランダムな数字のベアカードに変換する。"
 
 #: items/ItemDic.gd
 msgid "CARD NOT FOUND YET."
@@ -2486,13 +2558,16 @@ msgstr ""
 msgid ""
 "+4% PRICE.\n"
 "\n"
-"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
-"EACH CARD DELETED THIS WAY."
+"IF THERE IS AT LEAST xxx OTHER INVESTOR IN QUEUE, DELETE ALL INVESTORS AND "
+"PERMANENTLY DOUBLE THIS CARD'S EFFECT.\n"
+"THEN, INCREASE THE AMOUNT OF INVESTOR CARDS NEEDED TO UPGRADE THIS CARD BY "
+"+1."
 msgstr ""
-"株価+4%\n"
+"株価+4%。\n"
 "\n"
-"待機中の投資家をすべて削除し、削除した枚数ごとに、このカードの効果を一時的に2"
-"倍にします。"
+"待機中に他にxxx枚以上の投資家カードがある場合、すべての投資家カードを削除し、"
+"このカードの効果を永久に2倍にする。\n"
+"その後、このカードのアップグレードに必要な投資家カードの枚数を+1する。"
 
 #: items/ItemDic.gd
 msgid "-15% PRICE."
@@ -2617,11 +2692,11 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
-"CARDS."
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO CHAMP CARDS, THAT CHANGES THE "
+"PRICE BY A RANDOM AMOUNT BETWEEN +1% TO +8%."
 msgstr ""
-"待機中にあるすべてのモンキータイプ以外のカードを、ランダムなコモンとアンコモ"
-"ンのモンキーカードに変換する。"
+"待機中のモンキー以外のすべてのカードを、株価を+1%から+8%の間でランダムに変化"
+"させる「王者」カードに変換する。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2739,12 +2814,13 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO ALL CARDS IN QUEUE.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"待機中のランダムなカード1枚に永久的な発動回数+1を付与します。\n"
-"このカードは発動後に削除されます。"
+"待機中のすべてのカードに永久的な発動回数+1を付与する。\n"
+"\n"
+"発動後、このカードは削除される。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2901,11 +2977,13 @@ msgstr ""
 msgid ""
 "-5% PRICE.\n"
 "\n"
-"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+"DELETE ADJACENT MONKEYS, AND PERMANENTLY BUFF ALL CARD'S PRICE MODIFYING "
+"EFFECTS BY +0.02X FOR EACH CARD DELETED THIS WAY."
 msgstr ""
 "株価-5%。\n"
 "\n"
-"隣にモンキーカードがある場合、そのカードを削除し、株価を+10%修正する。"
+"隣接するモンキーを削除し、この方法で削除されたカード1枚につき、すべてのカード"
+"の株価変更効果を永久に+0.02x強化する。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2994,19 +3072,21 @@ msgstr ""
 msgid ""
 "-2% PRICE.\n"
 "\n"
-"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE."
+"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD THAT EXISTS IN QUEUE WHEN THIS "
+"CARD IS TRIGGERING."
 msgstr ""
 "株価-2%。\n"
 "\n"
-"待機中で削除されたカード1枚ごとに、効果が-5%ずつ修正される。"
+"このカードの発動時に待機中に存在する削除済みカード1枚につき、効果が-5%修正さ"
+"れる。"
 
 #: items/ItemDic.gd
 msgid "GAIN TOKENS, PILLS, OR PERKS ON TRIGGER."
 msgstr "発動すると、TOKEN、ピル、またはPERKを獲得する。"
 
 #: items/ItemDic.gd
-msgid "DUPLICATE A NON-CURSED PERK."
-msgstr "呪われていないPERKを1つ複製する。"
+msgid "ADD A STACK TO A RANDOM NON-CURSED PERK."
+msgstr "呪われていないランダムなPERKにスタックを1つ追加する。"
 
 #: items/ItemDic.gd
 msgid "GAIN +10 TOKENS."
@@ -3034,21 +3114,29 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+10% PRICE.\n"
-"GAIN +20 TOKENS.\n"
+"ADD A STACK TO A RANDOM NON-CURSED PERK.\n"
 "\n"
-"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
-"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+"THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"株価+10%。\n"
-"TOKENを20獲得する。\n"
+"呪われていないランダムなPERKにスタックを1つ追加する。\n"
 "\n"
-"発動回数が4回に達すると、このカードはデッキから削除される。\n"
-"待機中に削除された場合、TOKENをすべて失う。"
+"発動後、このカードは削除される。"
 
 #: items/ItemDic.gd
-msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
-msgstr "発動すると、このカードは左側のカードに永久に変化する。"
+msgid ""
+"GAIN +20 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"TOKENを20獲得する。\n"
+"\n"
+"3回発動するとデッキから削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"AFTER TRIGGERING, PERMANENTLY TRANSFORM ALL CARDS IN QUEUE TO THE CARD ON "
+"THE RIGHT."
+msgstr "発動後、待機中のすべてのカードを右隣のカードに永久的に変換する。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3356,13 +3444,13 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GAIN UP TO 3 RANDOM PILLS.\n"
+"GAIN UP TO 5 RANDOM PILLS.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"ランダムなピルを最大3つ獲得する。\n"
+"ランダムなピルを最大5つ獲得する。\n"
 "\n"
-"その後、このカードは削除される。"
+"発動後、このカードは削除される。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3516,6 +3604,192 @@ msgid ""
 msgstr ""
 "ゲーム開始時に、このカードはランダムな赤（ネガティヴ）のレアカードに変化す"
 "る。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +1 TOKEN.\n"
+"\n"
+"IF PRICE IS UNDER $100, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $10, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $1, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $0.1, GAIN AN EXTRA +1 TOKEN."
+msgstr ""
+"TOKENを1つ獲得する。\n"
+"\n"
+"株価が$100未満なら、さらにTOKENを+1獲得する。\n"
+"株価が$10未満なら、さらにTOKENを+1獲得する。\n"
+"株価が$1を下回るなら、さらにTOKENを+1獲得する。\n"
+"株価が$0.1を下回るなら、さらにTOKENを+1獲得する。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n"
+"\n"
+"THEN, LOSE ALL TOKENS."
+msgstr ""
+"株価が$10を超えている場合、株価を$10にする。\n"
+"\n"
+"その後、すべてのTOKENを失う。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN SLOT 1, +?% PRICE AND GAIN +1 TOKEN.\n"
+"\n"
+"THEN, INCREASE THE TARGET SLOT NUMBER BY +1, EFFECT BY +1%, AND TOKEN BONUS "
+"BY +1."
+msgstr ""
+"スロット1に待機している場合、株価+?%、TOKENを1つ獲得する。\n"
+"\n"
+"その後、対象のスロット番号を+1、効果を+1%、TOKENボーナスを+1増やす。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF ALL CARDS IN QUEUE ARE SYSTEM TYPES, DELETE ALL OTHER CARDS IN QUEUE.\n"
+"\n"
+"THEN, ADD TWO STACKS TO A RANDOM NON-CURSED PERK."
+msgstr ""
+"待機中のすべてのカードがシステムタイプである場合、待機中の他のカードをすべて"
+"削除する。\n"
+"\n"
+"その後、呪われていないランダムなPERKにスタックを2つ追加する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"IF THERE ARE NO NULL CARDS IN QUEUE, DELETE ALL OTHER CARDS.\n"
+"THEN, PERMANENTLY DOUBLE THIS CARD'S EFFECT."
+msgstr ""
+"株価+2%。\n"
+"\n"
+"待機中にヌルカードがない場合、他のすべてのカードを削除する。\n"
+"その後、このカードの効果を永久に2倍にする。"
+
+#: items/ItemDic.gd
+msgid ""
+"ADD 5 COPIES OF THE RIGHT ADJACENT CARD INTO THE DECK.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+"右隣のカードの複製を5枚デッキに追加する。\n"
+"\n"
+"発動後、このカードは削除される。\n"
+"\n"
+"（複製されたカードは捨て札に追加される）"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"LOSE ALL TOKENS.\n"
+"\n"
+"THIS CARD'S EFFECT IS DOUBLED FOR EVERY 50 TOKENS IT CONSUMED."
+msgstr ""
+"株価+10%。\n"
+"すべてのTOKENを失う。\n"
+"\n"
+"このカードの効果は、消費したTOKEN 50個につき2倍になる。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING LESS THAN 10 TOKENS, GAIN +100 TOKENS AND DELETE THIS CARD."
+msgstr "保有TOKENが10未満の場合、TOKENを100獲得し、このカードを削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1 CARD QUEUE SLOT.\n"
+"\n"
+"THIS CARD HAS 4 IN 5 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"カード待機スロット+1。\n"
+"\n"
+"このカードは発動後、4/5の確率で削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"-20% PRICE.\n"
+"\n"
+"THIS CARD HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"株価-20%。\n"
+"\n"
+"このカードは発動後、1/2の確率で削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN A RANDOM RARE PILL.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"ランダムなレアピルを1つ獲得する。\n"
+"\n"
+"発動後、このカードは削除される。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +4 TOKENS FOR EVERY PILL OWNED.\n"
+"THEN, DELETE ONE RANDOM PILL."
+msgstr ""
+"保有しているピル1つにつき、TOKENを4つ獲得する。\n"
+"その後、ランダムなピルを1つ削除する。"
+
+#: items/ItemDic.gd
+msgid ""
+"EVERY 10TH TIME THIS CARD IS DISCARDED, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK.\n"
+"\n"
+"(DISCARDED XXX TIMES)"
+msgstr ""
+"このカードが破棄される回数が10回に達するごとに、呪われていないランダムなPERK"
+"にスタックを1つ追加する。\n"
+"\n"
+"（破棄された回数：xxx回）"
+
+#: items/ItemDic.gd
+msgid "EVERY TIME THIS CARD IS DRAWN FROM THE DECK, +5 TOKENS."
+msgstr "このカードがデッキから引かれるたびに、TOKENを5つ獲得する。"
+
+#: items/ItemDic.gd
+msgid "GIVE +1 TRIGGER COUNT TO ALL NON-TOOL CARDS ON THE RIGHT."
+msgstr "右側にあるツールタイプ以外のすべてのカードに、発動回数+1を付与する。"
+
+#: items/ItemDic.gd
+msgid ""
+"1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n"
+"\n"
+"(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
+msgstr ""
+"発動後、1/2の確率で興奮剤ピルを獲得する。\n"
+"\n"
+"（興奮剤は待機中の先頭カードに永久的な発動回数+2を付与する）"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +yyy TOKEN(S).\n"
+"\n"
+"AMOUNT INCREASES BY +1 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"TOKENをyyy獲得する。\n"
+"\n"
+"獲得量は、このカードが連続して発動した日数1日ごとに+1される。\n"
+"\n"
+"連続記録が途切れると効果はリセットされる。"
+
+#: items/ItemDic.gd
+msgid ""
+"-15% PRICE.\n"
+"\n"
+"IF BEING PLAYED FOR 10+ CONSECUTIVE DAYS, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK AFTER TRIGGERING.\n"
+"(CURRENTLY: yyy)"
+msgstr ""
+"株価-15%。\n"
+"\n"
+"10日以上連続でプレイされている場合、発動後に呪われていないランダムなPERKにス"
+"タックを1つ追加する。\n"
+"（現在：yyy日）"
 
 #: start_screen.tscn
 msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
@@ -3757,12 +4031,12 @@ msgstr "一部アイコン："
 
 #: start_screen.tscn
 msgid ""
-"[right]Version 1.0\n"
+"[right]Version 1.3\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
 msgstr ""
-"[right]バージョン1.0\n"
+"[right]バージョン 1.3\n"
 "\n"
 " NAIIVE制作\n"
 "INSIDER TRADING\n"
@@ -4538,12 +4812,16 @@ msgid "[center]MARKET IS SHIFTING..."
 msgstr "[center]マーケットが変動中・・・"
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr "[center]確定"
+
+#: EndReports/day_end_shop.tscn
 msgid ""
-"[center]CONFIRM\n"
-"CHOICE"
+"[center]SKIP\n"
+"(+10 TOKENS)"
 msgstr ""
-"[center]選択を\n"
-"確定"
+"[center]スキップ\n"
+"（TOKEN+10）"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]PILLS"
@@ -4630,10 +4908,6 @@ msgid "[right]x2"
 msgstr "[right]x2"
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CONFIRM"
-msgstr "[center]確定"
-
-#: EndReports/day_end_shop.tscn
 msgid ""
 "rare\n"
 "shop\n"
@@ -4655,7 +4929,7 @@ msgstr "[center]ショップへようこそ！"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]カードのアップグレード・削除"
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn settings.tscn
 msgid "+"
 msgstr "+"
 
@@ -4756,10 +5030,6 @@ msgstr "[center]カードプールに新タイプを追加"
 #: EndReports/day_end_shop.tscn
 msgid "[center]ACCEPT"
 msgstr "[center]もらう"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]DISCARD"
-msgstr "[center]捨てる"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
@@ -5071,6 +5341,10 @@ msgstr "[center]4x"
 #: settings.tscn
 msgid "GAME SPEED"
 msgstr "ゲーム速度"
+
+#: settings.tscn
+msgid "-"
+msgstr "-"
 
 #: settings.tscn
 msgid "TOGGLES FULLSCREEN"
@@ -6328,6 +6602,41 @@ msgid "USE"
 msgstr "使う"
 
 #~ msgid ""
+#~ "-5% PRICE.\n"
+#~ "\n"
+#~ "IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+#~ msgstr ""
+#~ "株価-5%。\n"
+#~ "\n"
+#~ "隣にモンキーカードがある場合、そのカードを削除し、株価を+10%修正する。"
+
+#~ msgid "DUPLICATE A NON-CURSED PERK."
+#~ msgstr "呪われていないPERKを1つ複製する。"
+
+#~ msgid ""
+#~ "+10% PRICE.\n"
+#~ "GAIN +20 TOKENS.\n"
+#~ "\n"
+#~ "DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
+#~ "LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+#~ msgstr ""
+#~ "株価+10%。\n"
+#~ "TOKENを20獲得する。\n"
+#~ "\n"
+#~ "発動回数が4回に達すると、このカードはデッキから削除される。\n"
+#~ "待機中に削除された場合、TOKENをすべて失う。"
+
+#~ msgid ""
+#~ "[center]CONFIRM\n"
+#~ "CHOICE"
+#~ msgstr ""
+#~ "[center]選択を\n"
+#~ "確定"
+
+#~ msgid "[center]DISCARD"
+#~ msgstr "[center]捨てる"
+
+#~ msgid ""
 #~ "WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
 #~ "THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
 #~ msgstr ""
@@ -6396,9 +6705,6 @@ msgstr "使う"
 #~ "効果なし。\n"
 #~ "\n"
 #~ "発動後、このカードはデッキから削除される。"
-
-#~ msgid "EVERY TIME THIS CARD IS DRAWN FROM DECK, +2 TOKEN."
-#~ msgstr "このカードがデッキから引かれるたびに、TOKEN+2。"
 
 #~ msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
 #~ msgstr "カード選択中に、追加オプションを選択する必要がある。"

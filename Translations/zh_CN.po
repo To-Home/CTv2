@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-03-02 15:51-0500\n"
+"PO-Revision-Date: 2026-05-03 23:09-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -596,7 +596,7 @@ msgstr "[center]交易"
 msgid "[center]+0 TOKEN"
 msgstr "[center]+0代币"
 
-#: MainScreen.tscn EndReports/day_end_shop.tscn
+#: MainScreen.tscn EndReports/day_end_shop.gd EndReports/day_end_shop.tscn
 msgid "[center]SKIP"
 msgstr "[center]跳过"
 
@@ -691,8 +691,8 @@ msgid "[center]BOOTING..."
 msgstr "[center]正在加载……"
 
 #: MainScreen.gd
-msgid "VERSION 1.1"
-msgstr "版本 1.1"
+msgid "VERSION 1.3"
+msgstr "版本 1.3"
 
 #: MainScreen.gd
 msgid "[right]TOKENS: "
@@ -2139,6 +2139,42 @@ msgid "RANDOM"
 msgstr "随机"
 
 #: items/ItemDic.gd
+msgid "BANKER"
+msgstr "银行家"
+
+#: items/ItemDic.gd
+msgid "ALPHA"
+msgstr "阿尔法"
+
+#: items/ItemDic.gd
+msgid "THE KONG"
+msgstr "金刚"
+
+#: items/ItemDic.gd
+msgid "ICARUS"
+msgstr "伊卡洛斯"
+
+#: items/ItemDic.gd
+msgid "THIRD WHEEL"
+msgstr "电灯泡"
+
+#: items/ItemDic.gd
+msgid "BREAKTHROUGH"
+msgstr "突破"
+
+#: items/ItemDic.gd
+msgid "REFORMISM"
+msgstr "改良主义"
+
+#: items/ItemDic.gd
+msgid "CHAINS"
+msgstr "锁链"
+
+#: items/ItemDic.gd
+msgid "EXTORTION"
+msgstr "勒索"
+
+#: items/ItemDic.gd
 msgid "CLINICAL FAILURE"
 msgstr "临床失败"
 
@@ -2221,6 +2257,42 @@ msgstr "审查"
 #: items/ItemDic.gd
 msgid "PRESCRIPTION"
 msgstr "处方药"
+
+#: items/ItemDic.gd
+msgid "REAPER"
+msgstr "死神"
+
+#: items/ItemDic.gd
+msgid "SINGULARITY"
+msgstr "奇点"
+
+#: items/ItemDic.gd
+msgid "WUKONG"
+msgstr "孙悟空"
+
+#: items/ItemDic.gd
+msgid "PHOENIX"
+msgstr "凤凰"
+
+#: items/ItemDic.gd
+msgid "FUTURES"
+msgstr "期货"
+
+#: items/ItemDic.gd
+msgid "PEAK SEASON"
+msgstr "旺季"
+
+#: items/ItemDic.gd
+msgid "HUMANISM"
+msgstr "人文主义"
+
+#: items/ItemDic.gd
+msgid "FACTORY"
+msgstr "工厂"
+
+#: items/ItemDic.gd
+msgid "MARTIAL LAW"
+msgstr "戒严"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2315,8 +2387,8 @@ msgstr ""
 "\n"
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
-msgstr "将相邻位置的卡牌转化为随机“牛”卡牌。"
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BULL CARDS."
+msgstr "将相邻卡牌转化为随机数字的牛卡。"
 
 #: items/ItemDic.gd
 msgid "-0% PRICE"
@@ -2383,8 +2455,8 @@ msgstr ""
 "队列中每有1张“熊”卡牌，效果-1%。"
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
-msgstr "将相邻位置的卡牌转化为随机“熊”卡牌。"
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BEAR CARDS."
+msgstr "将相邻卡牌转化为随机数字的熊卡。"
 
 #: items/ItemDic.gd
 msgid "CARD NOT FOUND YET."
@@ -2455,13 +2527,15 @@ msgstr ""
 msgid ""
 "+4% PRICE.\n"
 "\n"
-"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR "
-"EACH CARD DELETED THIS WAY."
+"IF THERE IS AT LEAST xxx OTHER INVESTOR IN QUEUE, DELETE ALL INVESTORS AND "
+"PERMANENTLY DOUBLE THIS CARD'S EFFECT.\n"
+"THEN, INCREASE THE AMOUNT OF INVESTOR CARDS NEEDED TO UPGRADE THIS CARD BY "
+"+1."
 msgstr ""
-"+4%股价。\n"
+"股价+4%。\n"
 "\n"
-"删除队列中的所有“投资者”卡牌，每通过这种方式删除1张卡牌，则此卡牌的效果暂时翻"
-"倍。"
+"如果队列中至少有 xxx 个其他投资者，删除所有投资者并永久翻倍此卡效果。\n"
+"然后，将升级此卡所需的投资者卡牌数量增加 +1。"
 
 #: items/ItemDic.gd
 msgid "-15% PRICE."
@@ -2585,9 +2659,10 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY "
-"CARDS."
-msgstr "将队列中的所有非“猴子”牌转化为“常见”以及“罕见”品质的随机“猴子”卡牌。"
+"TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO CHAMP CARDS, THAT CHANGES THE "
+"PRICE BY A RANDOM AMOUNT BETWEEN +1% TO +8%."
+msgstr ""
+"将队列中所有非猴子卡牌转化为黑猩猩卡，使股价在 +1% 到 +8% 之间随机变化。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2704,13 +2779,13 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO ALL CARDS IN QUEUE.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"为队列中的1张随机卡牌提供永久+1触发次数。\n"
+"为队列中所有卡牌提供永久 +1 触发次数。\n"
 "\n"
-"触发后删除此卡牌。"
+"此卡牌在触发后会被删除。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2861,11 +2936,13 @@ msgstr ""
 msgid ""
 "-5% PRICE.\n"
 "\n"
-"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+"DELETE ADJACENT MONKEYS, AND PERMANENTLY BUFF ALL CARD'S PRICE MODIFYING "
+"EFFECTS BY +0.02X FOR EACH CARD DELETED THIS WAY."
 msgstr ""
-"-5%股价。\n"
+"股价-5%。\n"
 "\n"
-"如果相邻位置中存在“猴子”卡牌，删除“猴子”卡牌并转而使股价+10%。"
+"删除相邻猴子，每通过此方式删除一张卡牌，所有卡牌的股价修正效果永久获得 "
+"+0.02X 增益。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2954,19 +3031,20 @@ msgstr ""
 msgid ""
 "-2% PRICE.\n"
 "\n"
-"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE."
+"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD THAT EXISTS IN QUEUE WHEN THIS "
+"CARD IS TRIGGERING."
 msgstr ""
-"-2%股价。\n"
+"股价-2%。\n"
 "\n"
-"队列中每有1张卡牌被删除，效果-5%。"
+"此卡触发时，队列中每存在一张已删除的卡牌，效果修正 -5%。"
 
 #: items/ItemDic.gd
 msgid "GAIN TOKENS, PILLS, OR PERKS ON TRIGGER."
 msgstr "触发时获得代币、药丸或者特性。"
 
 #: items/ItemDic.gd
-msgid "DUPLICATE A NON-CURSED PERK."
-msgstr "复制1个非“诅咒”特性。"
+msgid "ADD A STACK TO A RANDOM NON-CURSED PERK."
+msgstr "为一个随机非诅咒特性增加一个堆叠。"
 
 #: items/ItemDic.gd
 msgid "GAIN +10 TOKENS."
@@ -2994,21 +3072,29 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+10% PRICE.\n"
-"GAIN +20 TOKENS.\n"
+"ADD A STACK TO A RANDOM NON-CURSED PERK.\n"
 "\n"
-"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
-"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+"THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"+10%股价。\n"
-"获得+20代币。\n"
+"为一个随机非诅咒特性增加一个堆叠。\n"
 "\n"
-"触发4次后从牌组中删除此卡牌。\n"
-"当这张卡牌在队列中被删除时，失去所有代币。"
+"此卡牌在触发后会被删除。"
 
 #: items/ItemDic.gd
-msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
-msgstr "触发后，永久性转化为左侧的卡牌。"
+msgid ""
+"GAIN +20 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+"获得 +20 代币。\n"
+"\n"
+"触发 3 次后从牌组中删除。"
+
+#: items/ItemDic.gd
+msgid ""
+"AFTER TRIGGERING, PERMANENTLY TRANSFORM ALL CARDS IN QUEUE TO THE CARD ON "
+"THE RIGHT."
+msgstr "触发后，永久将队列中所有卡牌转化为其右侧的卡牌。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3312,13 +3398,13 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GAIN UP TO 3 RANDOM PILLS.\n"
+"GAIN UP TO 5 RANDOM PILLS.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
-"获得至多3个随机药丸。\n"
+"获得最多 5 颗随机药丸。\n"
 "\n"
-"这张卡牌将在触发后被删除。"
+"此卡牌在触发后会被删除。"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3468,6 +3554,189 @@ msgid ""
 "THIS CARD TRANSFORMS INTO A RANDOM RED (NEGATIVE) RARE CARD WHEN THE GAME "
 "STARTS."
 msgstr "游戏开始时，此卡牌将转化为一张随机的红色（阴）稀有卡牌。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +1 TOKEN.\n"
+"\n"
+"IF PRICE IS UNDER $100, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $10, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $1, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $0.1, GAIN AN EXTRA +1 TOKEN."
+msgstr ""
+"获得 +1 代币。\n"
+"\n"
+"如果股价低于 $100，额外获得 +1 代币。\n"
+"如果股价低于 $10，额外获得 +1 代币。\n"
+"如果股价低于 $1，额外获得 +1 代币。\n"
+"如果股价低于 $0.1，额外获得 +1 代币。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n"
+"\n"
+"THEN, LOSE ALL TOKENS."
+msgstr ""
+"如果股价高于 $10，将股价设为 $10。\n"
+"\n"
+"然后，失去所有代币。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN SLOT 1, +?% PRICE AND GAIN +1 TOKEN.\n"
+"\n"
+"THEN, INCREASE THE TARGET SLOT NUMBER BY +1, EFFECT BY +1%, AND TOKEN BONUS "
+"BY +1."
+msgstr ""
+"如果位于队列栏位 1，股价 +?% 并获得 +1 代币。\n"
+"\n"
+"然后，将目标栏位编号增加 +1，效果增加 +1%，代币奖励增加 +1。"
+
+#: items/ItemDic.gd
+msgid ""
+"IF ALL CARDS IN QUEUE ARE SYSTEM TYPES, DELETE ALL OTHER CARDS IN QUEUE.\n"
+"\n"
+"THEN, ADD TWO STACKS TO A RANDOM NON-CURSED PERK."
+msgstr ""
+"如果队列中所有卡牌都是系统类型，删除队列中所有其他卡牌。\n"
+"\n"
+"然后，为一个随机非诅咒特性增加两个堆叠。"
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"IF THERE ARE NO NULL CARDS IN QUEUE, DELETE ALL OTHER CARDS.\n"
+"THEN, PERMANENTLY DOUBLE THIS CARD'S EFFECT."
+msgstr ""
+"股价+2%。\n"
+"\n"
+"如果队列中没有空白卡，删除所有其他卡牌。\n"
+"然后，永久翻倍此卡效果。"
+
+#: items/ItemDic.gd
+msgid ""
+"ADD 5 COPIES OF THE RIGHT ADJACENT CARD INTO THE DECK.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+"将右侧相邻卡牌的 5 份复制加入牌组。\n"
+"\n"
+"此卡牌在触发后会被删除。\n"
+"\n"
+"（复制的卡牌将加入弃牌堆。）"
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"LOSE ALL TOKENS.\n"
+"\n"
+"THIS CARD'S EFFECT IS DOUBLED FOR EVERY 50 TOKENS IT CONSUMED."
+msgstr ""
+"股价+10%。\n"
+"失去所有代币。\n"
+"\n"
+"每消耗 50 个代币，此卡的效果翻倍。"
+
+#: items/ItemDic.gd
+msgid "IF HOLDING LESS THAN 10 TOKENS, GAIN +100 TOKENS AND DELETE THIS CARD."
+msgstr "如果持有的代币少于 10 个，获得 +100 代币并删除此卡。"
+
+#: items/ItemDic.gd
+msgid ""
+"+1 CARD QUEUE SLOT.\n"
+"\n"
+"THIS CARD HAS 4 IN 5 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"+1 卡牌队列栏位。\n"
+"\n"
+"此卡在触发后有 4/5 的几率被删除。"
+
+#: items/ItemDic.gd
+msgid ""
+"-20% PRICE.\n"
+"\n"
+"THIS CARD HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+"股价-20%。\n"
+"\n"
+"此卡在触发后有 1/2 的几率被删除。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN A RANDOM RARE PILL.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+"获得一颗随机稀有药丸。\n"
+"\n"
+"此卡牌在触发后会被删除。"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +4 TOKENS FOR EVERY PILL OWNED.\n"
+"THEN, DELETE ONE RANDOM PILL."
+msgstr ""
+"每拥有一颗药丸，获得 +4 代币。\n"
+"然后，删除一颗随机药丸。"
+
+#: items/ItemDic.gd
+msgid ""
+"EVERY 10TH TIME THIS CARD IS DISCARDED, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK.\n"
+"\n"
+"(DISCARDED XXX TIMES)"
+msgstr ""
+"此卡每被丢弃 10 次，为一个随机非诅咒特性增加一个堆叠。\n"
+"\n"
+"（已丢弃 XXX 次）"
+
+#: items/ItemDic.gd
+msgid "EVERY TIME THIS CARD IS DRAWN FROM THE DECK, +5 TOKENS."
+msgstr "每次从牌组中抽到此卡，获得 +5 代币。"
+
+#: items/ItemDic.gd
+msgid "GIVE +1 TRIGGER COUNT TO ALL NON-TOOL CARDS ON THE RIGHT."
+msgstr "为右侧所有非工具类卡牌提供 +1 触发次数。"
+
+#: items/ItemDic.gd
+msgid ""
+"1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n"
+"\n"
+"(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
+msgstr ""
+"触发后有 1/2 的几率获得一颗兴奋剂药丸。\n"
+"\n"
+"（兴奋剂可为队列中的首张卡牌提供永久 +2 触发次数。）"
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +yyy TOKEN(S).\n"
+"\n"
+"AMOUNT INCREASES BY +1 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"获得 +yyy 代币。\n"
+"\n"
+"此卡每连续触发一天，奖励金额增加 +1。\n"
+"\n"
+"连续记录中断时，效果重置。"
+
+#: items/ItemDic.gd
+msgid ""
+"-15% PRICE.\n"
+"\n"
+"IF BEING PLAYED FOR 10+ CONSECUTIVE DAYS, ADD A STACK TO A RANDOM NON-CURSED "
+"PERK AFTER TRIGGERING.\n"
+"(CURRENTLY: yyy)"
+msgstr ""
+"股价-15%。\n"
+"\n"
+"如果已连续上场 10 天以上，触发后为一个随机非诅咒特性增加一个堆叠。\n"
+"（当前连续：yyy）"
 
 #: start_screen.tscn
 msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
@@ -3709,14 +3978,14 @@ msgstr "少量图标"
 
 #: start_screen.tscn
 msgid ""
-"[right]Version 1.0\n"
+"[right]Version 1.3\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
 msgstr ""
-"[right]1.0版本\n"
+"[right]版本 1.3\n"
 "\n"
-"NAIIVE倾情制作\n"
+" NAIIVE 制作\n"
 "内幕交易\n"
 
 #: start_screen.tscn
@@ -4489,12 +4758,16 @@ msgid "[center]MARKET IS SHIFTING..."
 msgstr "[center]市场正在变化……"
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr "[center]确认"
+
+#: EndReports/day_end_shop.tscn
 msgid ""
-"[center]CONFIRM\n"
-"CHOICE"
+"[center]SKIP\n"
+"(+10 TOKENS)"
 msgstr ""
-"[center]确认\n"
-"选择"
+"[center]跳过\n"
+"(+10 代币)"
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]PILLS"
@@ -4581,10 +4854,6 @@ msgid "[right]x2"
 msgstr "[right]x2"
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CONFIRM"
-msgstr "[center]确认"
-
-#: EndReports/day_end_shop.tscn
 msgid ""
 "rare\n"
 "shop\n"
@@ -4606,7 +4875,7 @@ msgstr "[center]欢迎来到商店！"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]升级/删除1张卡牌"
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn settings.tscn
 msgid "+"
 msgstr "+"
 
@@ -4705,10 +4974,6 @@ msgstr "[center]为牌池中增加新的卡牌类型"
 #: EndReports/day_end_shop.tscn
 msgid "[center]ACCEPT"
 msgstr "[center]接受"
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]DISCARD"
-msgstr "[center]丢弃"
 
 #: EndReports/day_end_shop.tscn
 msgid ""
@@ -5019,6 +5284,10 @@ msgstr "[center]4x"
 #: settings.tscn
 msgid "GAME SPEED"
 msgstr "游戏速度"
+
+#: settings.tscn
+msgid "-"
+msgstr "-"
 
 #: settings.tscn
 msgid "TOGGLES FULLSCREEN"
@@ -6255,6 +6524,41 @@ msgid "USE"
 msgstr "使用"
 
 #~ msgid ""
+#~ "-5% PRICE.\n"
+#~ "\n"
+#~ "IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+#~ msgstr ""
+#~ "-5%股价。\n"
+#~ "\n"
+#~ "如果相邻位置中存在“猴子”卡牌，删除“猴子”卡牌并转而使股价+10%。"
+
+#~ msgid "DUPLICATE A NON-CURSED PERK."
+#~ msgstr "复制1个非“诅咒”特性。"
+
+#~ msgid ""
+#~ "+10% PRICE.\n"
+#~ "GAIN +20 TOKENS.\n"
+#~ "\n"
+#~ "DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
+#~ "LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+#~ msgstr ""
+#~ "+10%股价。\n"
+#~ "获得+20代币。\n"
+#~ "\n"
+#~ "触发4次后从牌组中删除此卡牌。\n"
+#~ "当这张卡牌在队列中被删除时，失去所有代币。"
+
+#~ msgid ""
+#~ "[center]CONFIRM\n"
+#~ "CHOICE"
+#~ msgstr ""
+#~ "[center]确认\n"
+#~ "选择"
+
+#~ msgid "[center]DISCARD"
+#~ msgstr "[center]丢弃"
+
+#~ msgid ""
 #~ "WELL, THAT'S NOTHING TO WORRY ABOUT! WE STILL HAVE A FEW MORE DAYS TO GO "
 #~ "THIS WEEK, AND THE TARGET SEEMS WITHIN REACH."
 #~ msgstr ""
@@ -6318,9 +6622,6 @@ msgstr "使用"
 #~ "没有任何效果。\n"
 #~ "\n"
 #~ "触发后从拍组中删除此卡牌。"
-
-#~ msgid "EVERY TIME THIS CARD IS DRAWN FROM DECK, +2 TOKEN."
-#~ msgstr "每次从牌组中抽出这张卡牌时，+2代币。"
 
 #~ msgid "YOU MUST SELECT EXTRA OPTIONS IN CARD SELECT."
 #~ msgstr "你必须在卡牌选择界面中选择额外选项。"

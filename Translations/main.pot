@@ -575,6 +575,7 @@ msgid "[center]+0 TOKEN"
 msgstr ""
 
 #: MainScreen.tscn
+#: EndReports/day_end_shop.gd
 #: EndReports/day_end_shop.tscn
 msgid "[center]SKIP"
 msgstr ""
@@ -681,7 +682,7 @@ msgid "[center]BOOTING..."
 msgstr ""
 
 #: MainScreen.gd
-msgid "VERSION 1.1"
+msgid "VERSION 1.3"
 msgstr ""
 
 #: MainScreen.gd
@@ -2186,6 +2187,42 @@ msgid "RANDOM"
 msgstr ""
 
 #: items/ItemDic.gd
+msgid "BANKER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "ALPHA"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THE KONG"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "ICARUS"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "THIRD WHEEL"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "BREAKTHROUGH"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "REFORMISM"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "CHAINS"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "EXTORTION"
+msgstr ""
+
+#: items/ItemDic.gd
 msgid "CLINICAL FAILURE"
 msgstr ""
 
@@ -2267,6 +2304,42 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "PRESCRIPTION"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "REAPER"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "SINGULARITY"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "WUKONG"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "PHOENIX"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FUTURES"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "PEAK SEASON"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "HUMANISM"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "FACTORY"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "MARTIAL LAW"
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2355,7 +2428,7 @@ msgid ""
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BULL CARDS."
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BULL CARDS."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2417,7 +2490,7 @@ msgid ""
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ADJACENT CARDS INTO RANDOM BEAR CARDS."
+msgid "TRANSFORM ADJACENT CARDS INTO RANDOM NUMBERED BEAR CARDS."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2472,7 +2545,8 @@ msgstr ""
 msgid ""
 "+4% PRICE.\n"
 "\n"
-"DELETE ALL INVESTORS IN QUEUE, AND TEMPORARILY DOUBLE THIS CARD'S EFFECT FOR EACH CARD DELETED THIS WAY."
+"IF THERE IS AT LEAST xxx OTHER INVESTOR IN QUEUE, DELETE ALL INVESTORS AND PERMANENTLY DOUBLE THIS CARD'S EFFECT.\n"
+"THEN, INCREASE THE AMOUNT OF INVESTOR CARDS NEEDED TO UPGRADE THIS CARD BY +1."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2555,7 +2629,7 @@ msgid ""
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO RANDOM COMMON AND UNCOMMON MONKEY CARDS."
+msgid "TRANSFORM ALL QUEUED NON-MONKEY CARDS INTO CHAMP CARDS, THAT CHANGES THE PRICE BY A RANDOM AMOUNT BETWEEN +1% TO +8%."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2638,7 +2712,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GIVE PERMANENT +1 TRIGGER COUNT TO A RANDOM CARD IN QUEUE.\n"
+"GIVE PERMANENT +1 TRIGGER COUNT TO ALL CARDS IN QUEUE.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
@@ -2746,7 +2820,7 @@ msgstr ""
 msgid ""
 "-5% PRICE.\n"
 "\n"
-"IF ADJACENT TO A MONKEY, DELETE IT, AND MODIFY PRICE BY +10% INSTEAD."
+"DELETE ADJACENT MONKEYS, AND PERMANENTLY BUFF ALL CARD'S PRICE MODIFYING EFFECTS BY +0.02X FOR EACH CARD DELETED THIS WAY."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2812,7 +2886,7 @@ msgstr ""
 msgid ""
 "-2% PRICE.\n"
 "\n"
-"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD IN QUEUE."
+"EFFECT MODIFIED BY -5% FOR EACH DELETED CARD THAT EXISTS IN QUEUE WHEN THIS CARD IS TRIGGERING."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2820,7 +2894,7 @@ msgid "GAIN TOKENS, PILLS, OR PERKS ON TRIGGER."
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "DUPLICATE A NON-CURSED PERK."
+msgid "ADD A STACK TO A RANDOM NON-CURSED PERK."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -2845,15 +2919,20 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"+10% PRICE.\n"
-"GAIN +20 TOKENS.\n"
+"ADD A STACK TO A RANDOM NON-CURSED PERK.\n"
 "\n"
-"DELETED FROM DECK AFTER 4 TRIGGER(S).\n"
-"LOSE ALL TOKENS WHEN THIS CARD IS DELETED IN QUEUE."
+"THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
 
 #: items/ItemDic.gd
-msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM INTO THE CARD ON THE LEFT."
+msgid ""
+"GAIN +20 TOKENS.\n"
+"\n"
+"DELETED FROM DECK AFTER 3 TRIGGER(S)."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "AFTER TRIGGERING, PERMANENTLY TRANSFORM ALL CARDS IN QUEUE TO THE CARD ON THE RIGHT."
 msgstr ""
 
 #: items/ItemDic.gd
@@ -3068,7 +3147,7 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid ""
-"GAIN UP TO 3 RANDOM PILLS.\n"
+"GAIN UP TO 5 RANDOM PILLS.\n"
 "\n"
 "THIS CARD IS DELETED AFTER TRIGGERING."
 msgstr ""
@@ -3178,6 +3257,132 @@ msgstr ""
 
 #: items/ItemDic.gd
 msgid "THIS CARD TRANSFORMS INTO A RANDOM RED (NEGATIVE) RARE CARD WHEN THE GAME STARTS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +1 TOKEN.\n"
+"\n"
+"IF PRICE IS UNDER $100, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $10, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $1, GAIN AN EXTRA +1 TOKEN.\n"
+"IF PRICE IS UNDER $0.1, GAIN AN EXTRA +1 TOKEN."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF THE PRICE IS OVER $10, SET THE PRICE TO $10.\n"
+"\n"
+"THEN, LOSE ALL TOKENS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF QUEUED IN SLOT 1, +?% PRICE AND GAIN +1 TOKEN.\n"
+"\n"
+"THEN, INCREASE THE TARGET SLOT NUMBER BY +1, EFFECT BY +1%, AND TOKEN BONUS BY +1."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"IF ALL CARDS IN QUEUE ARE SYSTEM TYPES, DELETE ALL OTHER CARDS IN QUEUE.\n"
+"\n"
+"THEN, ADD TWO STACKS TO A RANDOM NON-CURSED PERK."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+2% PRICE.\n"
+"\n"
+"IF THERE ARE NO NULL CARDS IN QUEUE, DELETE ALL OTHER CARDS.\n"
+"THEN, PERMANENTLY DOUBLE THIS CARD'S EFFECT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"ADD 5 COPIES OF THE RIGHT ADJACENT CARD INTO THE DECK.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING.\n"
+"\n"
+"(COPIED CARDS WILL BE ADDED TO THE DISCARD PILE.)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+10% PRICE.\n"
+"LOSE ALL TOKENS.\n"
+"\n"
+"THIS CARD'S EFFECT IS DOUBLED FOR EVERY 50 TOKENS IT CONSUMED."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "IF HOLDING LESS THAN 10 TOKENS, GAIN +100 TOKENS AND DELETE THIS CARD."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"+1 CARD QUEUE SLOT.\n"
+"\n"
+"THIS CARD HAS 4 IN 5 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-20% PRICE.\n"
+"\n"
+"THIS CARD HAS 1 IN 2 CHANCE TO BE DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN A RANDOM RARE PILL.\n"
+"\n"
+"THIS CARD IS DELETED AFTER TRIGGERING."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +4 TOKENS FOR EVERY PILL OWNED.\n"
+"THEN, DELETE ONE RANDOM PILL."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"EVERY 10TH TIME THIS CARD IS DISCARDED, ADD A STACK TO A RANDOM NON-CURSED PERK.\n"
+"\n"
+"(DISCARDED XXX TIMES)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "EVERY TIME THIS CARD IS DRAWN FROM THE DECK, +5 TOKENS."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid "GIVE +1 TRIGGER COUNT TO ALL NON-TOOL CARDS ON THE RIGHT."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n"
+"\n"
+"(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"GAIN +yyy TOKEN(S).\n"
+"\n"
+"AMOUNT INCREASES BY +1 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+
+#: items/ItemDic.gd
+msgid ""
+"-15% PRICE.\n"
+"\n"
+"IF BEING PLAYED FOR 10+ CONSECUTIVE DAYS, ADD A STACK TO A RANDOM NON-CURSED PERK AFTER TRIGGERING.\n"
+"(CURRENTLY: yyy)"
 msgstr ""
 
 #: start_screen.tscn
@@ -3434,7 +3639,7 @@ msgstr ""
 
 #: start_screen.tscn
 msgid ""
-"[right]Version 1.0\n"
+"[right]Version 1.3\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
@@ -4184,9 +4389,13 @@ msgid "[center]MARKET IS SHIFTING..."
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
+msgid "[center]CONFIRM"
+msgstr ""
+
+#: EndReports/day_end_shop.tscn
 msgid ""
-"[center]CONFIRM\n"
-"CHOICE"
+"[center]SKIP\n"
+"(+10 TOKENS)"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -4282,10 +4491,6 @@ msgid "[right]x2"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
-msgid "[center]CONFIRM"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
 msgid ""
 "rare\n"
 "shop\n"
@@ -4306,6 +4511,7 @@ msgstr ""
 
 #: EndReports/day_end_shop.tscn
 #: MySkills/my_skill_0.tscn
+#: settings.tscn
 msgid "+"
 msgstr ""
 
@@ -4398,10 +4604,6 @@ msgstr ""
 
 #: EndReports/day_end_shop.tscn
 msgid "[center]ACCEPT"
-msgstr ""
-
-#: EndReports/day_end_shop.tscn
-msgid "[center]DISCARD"
 msgstr ""
 
 #: EndReports/day_end_shop.tscn
@@ -4711,6 +4913,10 @@ msgstr ""
 
 #: settings.tscn
 msgid "GAME SPEED"
+msgstr ""
+
+#: settings.tscn
+msgid "-"
 msgstr ""
 
 #: settings.tscn
