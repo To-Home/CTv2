@@ -129,6 +129,38 @@ func update_win_rate():
 		"unlock_message": tr("[center]NEW CHARACTER 'COMPUTER' HAS BEEN UNLOCKED!")
 	},
 	
+	8 : {
+		"type" : "CHARACTER",
+		"name" : tr("LORD OF FLIES"),
+		"is_queued" : 0,
+		"id" : 8,
+		"unlock_message": tr("[center]NEW CHARACTER 'LORD OF FLIES' HAS BEEN UNLOCKED!")
+	},
+	
+	9 : {
+		"type" : "CHARACTER",
+		"name" : tr("PLUTOCRAT"),
+		"is_queued" : 0,
+		"id" : 9,
+		"unlock_message": tr("[center]NEW CHARACTER 'PLUTOCRAT' HAS BEEN UNLOCKED!")
+	},
+	
+	10 : {
+		"type" : "CHARACTER",
+		"name" : tr("THE CROWD"),
+		"is_queued" : 0,
+		"id" : 10,
+		"unlock_message": tr("[center]NEW CHARACTER 'THE CROWD' HAS BEEN UNLOCKED!")
+	},
+	
+	11 : {
+		"type" : "CHARACTER",
+		"name" : tr("LIMITLESS"),
+		"is_queued" : 0,
+		"id" : 11,
+		"unlock_message": tr("[center]NEW CHARACTER 'LIMITLESS' HAS BEEN UNLOCKED!")
+	},
+	
 	999 : {
 		"type" : "META",
 		"name" : tr("DIFFICULTY: TRAINEE"),

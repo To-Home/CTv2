@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://c5j6vnrsbku2c"]
+
+[ext_resource type="Texture2D" uid="uid://cpww2vn30hfhn" path="res://Graphics/Portraits/limitless.png" id="1_42qg6"]
+
+[resource]
+texture = ExtResource("1_42qg6")
+modulate_color = Color(0.121569, 0.121569, 0.121569, 1)

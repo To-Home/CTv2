@@ -192,63 +192,108 @@ INSIDER TRADING
 				
 				parsed_save["ach_queue_dic"] = global_save_data.ach_queue_dic.duplicate(true)
 			
-			if parsed_save["ach_queue_dic"].has(4) == false:
-				parsed_save["ach_queue_dic"][4] = global_save_data.ach_queue_dic[4]
+			if parsed_save["ach_queue_dic"].has("4") == false:
+				parsed_save["ach_queue_dic"]["4"] = global_save_data.ach_queue_dic[4]
 			
-			if parsed_save["ach_queue_dic"].has(5) == false:
-				parsed_save["ach_queue_dic"][5] = global_save_data.ach_queue_dic[5]
+			if parsed_save["ach_queue_dic"].has("5") == false:
+				parsed_save["ach_queue_dic"]["5"] = global_save_data.ach_queue_dic[5]
 				
-			if parsed_save["ach_queue_dic"].has(6) == false:
-				parsed_save["ach_queue_dic"][6] = global_save_data.ach_queue_dic[6]
+			if parsed_save["ach_queue_dic"].has("6") == false:
+				parsed_save["ach_queue_dic"]["6"] = global_save_data.ach_queue_dic[6]
 			
-			if parsed_save["ach_queue_dic"].has(7) == false:
-				parsed_save["ach_queue_dic"][7] = global_save_data.ach_queue_dic[7]
-				
-				
+			if parsed_save["ach_queue_dic"].has("7") == false:
+				parsed_save["ach_queue_dic"]["7"] = global_save_data.ach_queue_dic[7]
 			
+			if parsed_save["ach_queue_dic"].has("8") == false:
+				parsed_save["ach_queue_dic"]["8"] = global_save_data.ach_queue_dic[8]
+				print("*****************1")
+				var clr_list : Array
+				for x in parsed_save["difficulty_status"].keys():
+					print("*****************2", x)
+					for xx in parsed_save["difficulty_status"][x]["cleared_chars"]:
+						print("*****************3", xx)
+						if clr_list.has(xx) == false:
+							clr_list += [xx]
+							print("*****************4", clr_list)
+				
+				if clr_list.size() >= 3:
+					parsed_save["ach_queue_dic"]["8"]["is_queued"] = 1
+					set_achievement("ACH_ULC_FLY")
+				
+			if parsed_save["ach_queue_dic"].has("9") == false:
+				parsed_save["ach_queue_dic"]["9"] = global_save_data.ach_queue_dic[9]
+				if parsed_save["win_count"] >= 3:
+					parsed_save["ach_queue_dic"]["9"]["is_queued"] = 1
+					set_achievement("ACH_ULC_PLU")
+			
+			if parsed_save["ach_queue_dic"].has("10") == false:
+				parsed_save["ach_queue_dic"]["10"] = global_save_data.ach_queue_dic[10]
+#				if parsed_save["game_count"] > 0:
+#					parsed_save["ach_queue_dic"]["10"]["is_queued"] = 1
+			
+			if parsed_save["ach_queue_dic"].has("11") == false:
+				parsed_save["ach_queue_dic"]["11"] = global_save_data.ach_queue_dic[11]
+				var seen_list : Array
+				
+				for y in parsed_save["seen_cards"]:
+					if seen_list.has(int(y)) == false:
+						seen_list += [int(y)]
+				if seen_list.size() >= 70:
+					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
+			
+			elif parsed_save["ach_queue_dic"]["11"]["is_queued"] == 0:
+				var seen_list : Array
+				
+				for y in parsed_save["seen_cards"]:
+					if seen_list.has(int(y)) == false:
+						seen_list += [int(y)]
+				if seen_list.size() >= 70:
+					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
+					set_achievement("ACH_ULC_LML")
+					
 			if parsed_save.has("meta999_locked") == false:
 				parsed_save["meta999_locked"] = global_save_data.meta999_locked
-				parsed_save["ach_queue_dic"][999] = global_save_data.ach_queue_dic[999]
+				parsed_save["ach_queue_dic"]["999"] = global_save_data.ach_queue_dic[999]
 			
 			
 				
 			if parsed_save.has("meta1001_locked") == false:
 				parsed_save["meta1001_locked"] = global_save_data.meta1001_locked
-				parsed_save["ach_queue_dic"][1001] = global_save_data.ach_queue_dic[1001]
+				parsed_save["ach_queue_dic"]["1001"] = global_save_data.ach_queue_dic[1001]
 			
 			if parsed_save.has("meta1002_locked") == false:
 				parsed_save["meta1002_locked"] = global_save_data.meta1002_locked
-				parsed_save["ach_queue_dic"][1002] = global_save_data.ach_queue_dic[1002]
+				parsed_save["ach_queue_dic"]["1002"] = global_save_data.ach_queue_dic[1002]
 			
 			if parsed_save.has("meta1003_locked") == false:
-				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"]["1002"] == true:
 					parsed_save["meta1003_locked"] = true
-					parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
-					parsed_save["ach_queue_dic"][1003]["is_queued"] = 2
+					parsed_save["ach_queue_dic"]["1003"] = global_save_data.ach_queue_dic[1003]
+					parsed_save["ach_queue_dic"]["1003"]["is_queued"] = 2
 						
 				else:
 					parsed_save["meta1003_locked"] = global_save_data.meta1003_locked
-					parsed_save["ach_queue_dic"][1003] = global_save_data.ach_queue_dic[1003]
+					parsed_save["ach_queue_dic"]["1003"] = global_save_data.ach_queue_dic[1003]
 			
 			if parsed_save.has("meta1004_locked") == false:
-				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"]["1002"] == true:
 					parsed_save["meta1004_locked"] = true
-					parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
-					parsed_save["ach_queue_dic"][1004]["is_queued"] = 2
+					parsed_save["ach_queue_dic"]["1004"] = global_save_data.ach_queue_dic[1004]
+					parsed_save["ach_queue_dic"]["1004"]["is_queued"] = 2
 						
 				else:
 					parsed_save["meta1004_locked"] = global_save_data.meta1004_locked
-					parsed_save["ach_queue_dic"][1004] = global_save_data.ach_queue_dic[1004]
+					parsed_save["ach_queue_dic"]["1004"] = global_save_data.ach_queue_dic[1004]
 			
 			if parsed_save.has("meta1005_locked") == false:
-				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"][1002] == true:
+				if OS.has_feature("PLAYTEST") and parsed_save["ach_queue_dic"]["1002"] == true:
 					parsed_save["meta1005_locked"] = true
-					parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
-					parsed_save["ach_queue_dic"][1005]["is_queued"] = 2
+					parsed_save["ach_queue_dic"]["1005"] = global_save_data.ach_queue_dic[1005]
+					parsed_save["ach_queue_dic"]["1005"]["is_queued"] = 2
 						
 				else:
 					parsed_save["meta1005_locked"] = global_save_data.meta1005_locked
-					parsed_save["ach_queue_dic"][1005] = global_save_data.ach_queue_dic[1005]
+					parsed_save["ach_queue_dic"]["1005"] = global_save_data.ach_queue_dic[1005]
 					
 			
 			
@@ -899,7 +944,30 @@ func popup_next_alert():
 			char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
 			char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
 			
-	
+		if char_lock_status[8] == false:
+			char_8.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char8_norm.tres"))
+			char_8.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char8_hover.tres"))
+			char_8.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char8_pressed.tres"))
+			char_8.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char8_disable.tres"))	
+		
+		if char_lock_status[9] == false:
+			char_9.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char9_norm.tres"))
+			char_9.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char9_hover.tres"))
+			char_9.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char9_pressed.tres"))
+			char_9.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char9_disable.tres"))	
+			
+		if char_lock_status[10] == false:
+			char_10.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char10_norm.tres"))
+			char_10.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char10_hover.tres"))
+			char_10.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char10_pressed.tres"))
+			char_10.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char10_disable.tres"))	
+			
+		if char_lock_status[11] == false:
+			char_11.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char11_norm.tres"))
+			char_11.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char11_hover.tres"))
+			char_11.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char11_pressed.tres"))
+			char_11.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char11_disable.tres"))	
+		
 		if is_controller == true:
 			achievement_confirm_button.grab_focus()
 
@@ -1570,7 +1638,7 @@ func update_portrait():
 	else:
 		#IF SEL CHAR IS LOCKED
 		print("$$$$$$ LOCKED", portrait_id)
-		select_profile_pic_lock.texture = load("res://Graphics/Portraits/TempPort8.png")
+		select_profile_pic_lock.texture = load("res://Graphics/Portraits/TempPort12.png")
 		confirm_rework_frame.texture = load("res://Graphics/Portraits/locked.gif")
 		
 		confirm_load.disabled = true
@@ -1580,6 +1648,8 @@ func update_portrait():
 		
 		confirm_no_data_lock_desc.text = "[center]" + tr(SaveNum.prof_names[portrait_id]["lock_desc"])
 		confirm_no_data_lock_desc.text = confirm_no_data_lock_desc.text.replace("15","10")
+	
+	
 	
 	if portrait_id != 1:
 		tutorial_toggle_button.disabled = true
@@ -1613,6 +1683,11 @@ func update_portrait():
 		
 	
 	
+	if portrait_id == 11:
+		confirm_no_data_5.text = tr("▶CUSTOMIZE")
+		
+	else:
+		confirm_no_data_5.text = tr("DECK PREVIEW")
 	
 	
 	
@@ -1662,7 +1737,11 @@ func update_portrait():
 @onready var char_5 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char5
 @onready var char_6 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char6
 @onready var char_7 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char7
+
 @onready var char_8 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char8
+@onready var char_9 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char9
+@onready var char_10 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char10
+@onready var char_11 = $ConfirmScreen/ScrollContainerChar/CharContainer/Char11
 
 
 
@@ -1750,7 +1829,30 @@ func update_colors():
 		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
 		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 		
+	if char_lock_status[8] == true:
+		char_8.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_8.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_8.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_8.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
+	if char_lock_status[9] == true:
+		char_9.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_9.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_9.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_9.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
+	if char_lock_status[10] == true:
+		char_10.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_10.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_10.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_10.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
 	
+	if char_lock_status[11] == true:
+		char_11.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/lockbox_norm.tres"))
+		char_11.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/lockbox_hover.tres"))
+		char_11.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/lockbox_press.tres"))
+		char_11.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/lockbox_disable.tres"))
+		
 	if char_lock_status[1] == false:
 		char_1.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char1_norm.tres"))
 		char_1.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char1_hover.tres"))
@@ -1792,7 +1894,48 @@ func update_colors():
 		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
 		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
 		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+
+	if char_lock_status[7] == false:
+		char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char7_norm.tres"))
+		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
+		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
+		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+	
+	if char_lock_status[7] == false:
+		char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char7_norm.tres"))
+		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
+		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
+		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+	
+	if char_lock_status[7] == false:
+		char_7.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char7_norm.tres"))
+		char_7.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char7_hover.tres"))
+		char_7.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char7_pressed.tres"))
+		char_7.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char7_disable.tres"))	
+	
+	if char_lock_status[8] == false:
+		char_8.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char8_norm.tres"))
+		char_8.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char8_hover.tres"))
+		char_8.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char8_pressed.tres"))
+		char_8.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char8_disable.tres"))	
+	
+	if char_lock_status[9] == false:
+		char_9.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char9_norm.tres"))
+		char_9.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char9_hover.tres"))
+		char_9.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char9_pressed.tres"))
+		char_9.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char9_disable.tres"))	
 		
+	if char_lock_status[10] == false:
+		char_10.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char10_norm.tres"))
+		char_10.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char10_hover.tres"))
+		char_10.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char10_pressed.tres"))
+		char_10.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char10_disable.tres"))	
+		
+	if char_lock_status[11] == false:
+		char_11.add_theme_stylebox_override("normal", load("res://Graphics/Portraits/char11_norm.tres"))
+		char_11.add_theme_stylebox_override("hover", load("res://Graphics/Portraits/char11_hover.tres"))
+		char_11.add_theme_stylebox_override("pressed", load("res://Graphics/Portraits/char11_pressed.tres"))
+		char_11.add_theme_stylebox_override("disabled", load("res://Graphics/Portraits/char11_disable.tres"))	
 		
 		
 		
@@ -2670,7 +2813,7 @@ func setup_settings():
 		f_xap.speed_scale = 1
 		timer.wait_time = 0.1 * Engine.time_scale
 		
-	
+		
 	if global_settings_data["fov"] == true:
 		card_popup = true
 	
@@ -3383,8 +3526,9 @@ func _on_close_history_button_pressed():
 
 @onready var char_cards_preview_panel = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel
 @onready var char_perks_preview_panel = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel
-@onready var char_card_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0
-@onready var char_perk_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0
+
+@onready var char_card_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0
+@onready var char_perk_display_0 = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0
 
 
 
@@ -3401,6 +3545,12 @@ func _on_close_history_button_pressed():
 func _on_preview_hover_button_mouse_entered():
 	preview_blocker.visible= true
 	preview_frame_cont.visible = true
+	char_custom_preview.visible = false
+	
+	custom_add_cards_button.visible = false
+	custom_add_perks_button.visible = false
+	
+	char_preview.position = Vector2(336,209)
 	
 	var char_cards : Dictionary = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
 	var char_perks : Dictionary = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
@@ -3436,7 +3586,7 @@ func _on_preview_hover_button_mouse_entered():
 		char_cards_preview.visible = false
 	
 	
-	if char_perks.keys().size() > 0 or diff_perks.keys().size() > 0:
+	if char_perks.keys().size() > 0 or diff_perks.size() > 0:
 		
 		
 		char_perks_preview.visible = true
@@ -3477,20 +3627,20 @@ func _on_preview_hover_button_mouse_entered():
 	
 	char_preview.visible = true
 	
-	
-	char_cards_container.size.y = 0
-	char_cards_preview_panel.size.y = char_cards_container.size.y + 40
-	
-	char_perks_container.size.y = 0
-	char_perks_preview_panel.size.y = char_perks_container.size.y + 40
-	
-	char_preview.size.y = 0
-	
-	
-	preview_frame.size.y = char_cards_preview_panel.size.y + 50 
-	
-	if char_perks_preview.visible == true:
-		preview_frame.size.y += char_perks_preview_panel.size.y
+#
+#	char_cards_container.size.y = 0
+#	char_cards_preview_panel.size.y = char_cards_container.size.y + 40
+#
+#	char_perks_container.size.y = 0
+#	char_perks_preview_panel.size.y = char_perks_container.size.y + 40
+#
+#	char_preview.size.y = 0
+#
+#
+#	preview_frame.size.y = char_cards_preview_panel.size.y + 50 
+#
+#	if char_perks_preview.visible == true:
+#		preview_frame.size.y += char_perks_preview_panel.size.y
 #	else:
 #		preview_frame.size.y -= 30
 	
@@ -3499,9 +3649,290 @@ func _on_preview_hover_button_mouse_entered():
 	
 
 
-@onready var char_cards_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer
-@onready var char_perks_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer
+
+#CUSTOM DECK
+
+@onready var char_custom_preview = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview
+
+@onready var custom_add_cards_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CustomAddCardsButton
+@onready var custom_add_perks_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CustomAddPerksButton
+
+
+var is_customizing = false
+
+var custom_deck : Dictionary
+
+
+
+func update_custom_deck_display():
+
+	for x in char_cards_container.get_child_count() - 1:
+		char_cards_container.get_child(1).free()
+	
+	
+#		for x in custom_deck.keys():
+#			if value.has(x) == false:
+#				if char_preview.visible == true:
+#
+	char_cards_preview.visible = true
+	if custom_deck.keys().size() > 0:
+		
+		var key = custom_deck.keys()
+		
+		for x in custom_deck.keys().size():
+			
+			var new = char_card_display_0.duplicate()
+			char_card_display_0.add_sibling(new)
+			
+			new.visible = true
+			new.custom_selected_mode = true
+			
+			var target : TextureRect = new.get_child(0)
+			#var keys : Array = parsed_save["full_deck"].keys()
+			var dict_key = key[x]
+			
+			var index = custom_deck[dict_key]["index"]
+			new.myindex = index
+			new.custom_deck_key = key[x]
+			
+			target.texture = ItemDic.norm_items[str(index)]["thumbnail"]
+		
+			
+
+func update_custom_perk_display():
+	
+	for x in char_perks_container.get_child_count() - 1:
+		char_perks_container.get_child(1).free()
+	
+	
+	char_perks_preview.visible = true
+
+
+	var list = custom_perks.keys()
+	
+	
+	for x in custom_perks.keys().size():
+		var new = char_perk_display_0.duplicate()
+		char_perk_display_0.add_sibling(new)
+		new.visible = true
+		new.custom_selected_mode = true
+		
+		var target : TextureRect = new.get_child(0)
+		var dict_key = list[x]
+		var index = custom_perks[dict_key]["id"]
+		new.myindex = index
+		new.custom_perk_key = list[x]
+		
+		target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
+	
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
+	for y in diff_perks:
+		
+		var new = char_perk_display_0.duplicate()
+		char_perk_display_0.add_sibling(new)
+		new.visible = true
+		
+		var target : TextureRect = new.get_child(0)
+		
+		new.myindex = y
+		
+		target.texture = PassiveDic.norm_items[str(y)]["thumbnail"]
+			
+		
+		
+
+var custom_perks : Dictionary
+
+func _on_custom_add_cards_button_pressed():
+	collections.visible = true
+	collections_categories.visible = false
+	collection_cards_back.visible = false
+	collections_categories.visible = false
+	collections_cards_menu.visible = true
+	
+	collections.z_index = 10
+	collections.top_level = true
+	
+	collections_cards_menu.position = Vector2(523,502)
+	
+	type_bullbear_button.button_pressed = true
+	_on_type_bullbear_button_pressed()
+	
+	if is_controller == true:
+		if collection_cards_container.get_child(1) is temp_skill:
+			collection_cards_container.get_child(1).grab_focus()
+			
+
+
+func _on_custom_add_perks_button_pressed():
+	collections.visible = true
+	collections_categories.visible = false
+	#collection_cards_back.visible = false
+	collection_perks_back.visible = false
+	collections_categories.visible = false
+	collections_cards_menu.visible = false
+	
+	collections_categories.visible = false
+	collections_perks_menu.visible = true
+	
+	collections.z_index = 10
+	collections.top_level = true
+	
+	
+	collections_perks_menu.position = Vector2(535,520)
+	collection_perk_bg.self_modulate = Color.html("712700")
+	collection_perk_title_frame.self_modulate = Color.html("ffa27d82")
+	collection_perks_preview_panel.self_modulate = Color.html("270800")
+	
+	collection_perk_title_text.add_theme_color_override("default_color", Color.html("2f0b00"))
+	collection_perk_title_text.text = "PERKS"
+	
+	var total_pool : Array[int]
+	
+	for x in PassiveDic.cursed_pool:
+		total_pool += [int(x)]
+		
+	for x in PassiveDic.legendary_pool:
+		total_pool += [int(x)]
+	
+	for x in PassiveDic.rare_pool:
+		total_pool += [int(x)]
+		
+	for x in PassiveDic.norm_pool:
+		total_pool += [int(x)]
+	
+	setup_perk_collection_view(total_pool)
+	
+	if is_controller == true:
+		if collection_perks_container.get_child(1) is temp_perk:
+			collection_perks_container.get_child(1).grab_focus()
+			
+
+
+@onready var cus_deck_settings = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings
+
+func open_customize_deck():
+	cus_deck_settings.setup_buttons()
+	
+	is_customizing = true
+	preview_blocker.visible= true
+	preview_frame_cont.visible = false
+	char_custom_preview.visible = true
+	
+	char_preview.position = Vector2(336,117)
+	
+	
+	custom_deck = SaveNum.custom_deck#.duplicate()
+	custom_perks = SaveNum.custom_passives#.duplicate()
+
+	
+	if SaveNum.tutorial_enabled == true:
+		custom_deck = SaveNum.deck_tuto.duplicate()
+		custom_perks = SaveNum.passives_tuto.duplicate()
+		
+	
+	char_cards_preview.visible = true
+	
+	custom_add_cards_button.visible = true
+	custom_add_perks_button.visible = true
+
+	for x in char_cards_container.get_child_count() - 1:
+		char_cards_container.get_child(1).free()
+			
+	if custom_deck.keys().size() > 0:
+		
+		var key = custom_deck.keys()
+		
+		for x in custom_deck.keys().size():
+			
+			var new = char_card_display_0.duplicate()
+			char_card_display_0.add_sibling(new)
+			
+			new.visible = true
+			new.custom_selected_mode = true
+			
+			
+			var target : TextureRect = new.get_child(0)
+			#var keys : Array = parsed_save["full_deck"].keys()
+			var dict_key = key[x]
+			
+			var index = custom_deck[dict_key]["index"]
+			new.myindex = index
+			new.custom_deck_key = key[x]
+			
+			target.texture = ItemDic.norm_items[str(index)]["thumbnail"]
+		
+	
+	for x in char_perks_container.get_child_count() - 1:
+		char_perks_container.get_child(1).free()
+		
+	if custom_perks.keys().size() > 0:
+		
+		
+		char_perks_preview.visible = true
+		var list = custom_perks.keys()
+		
+		
+		for x in custom_perks.keys().size():
+			var new = char_perk_display_0.duplicate()
+			char_perk_display_0.add_sibling(new)
+			new.visible = true
+			new.custom_selected_mode = true
+			
+			var target : TextureRect = new.get_child(0)
+			var dict_key = list[x]
+			var index = custom_perks[dict_key]["id"]
+			new.myindex = index
+			new.custom_perk_key = list[x]
+			
+			target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
+		
+		
+		
+		
+		
+	else:
+		char_perks_preview.visible = true
+	
+	
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
+	for y in diff_perks:
+		
+		var new = char_perk_display_0.duplicate()
+		char_perk_display_0.add_sibling(new)
+		new.visible = true
+		
+		var target : TextureRect = new.get_child(0)
+		
+		new.myindex = y
+		
+		target.texture = PassiveDic.norm_items[str(y)]["thumbnail"]
+		
+		
+	
+	char_preview.visible = true
+	
+#
+#	char_cards_container.size.y = 0
+#	char_cards_preview_panel.size.y = char_cards_container.size.y + 40
+#
+#	char_perks_container.size.y = 0
+#	char_perks_preview_panel.size.y = char_perks_container.size.y + 40
+#
+#	char_preview.size.y = 0
+#
+#
+#	preview_frame.size.y = char_cards_preview_panel.size.y + 50 
+#
+#	if char_perks_preview.visible == true:
+#		preview_frame.size.y += char_perks_preview_panel.size.y
+
+
 @onready var preview_frame_cont = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewFrameCont
+
+@onready var char_cards_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer
+@onready var char_perks_container = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer
+
 
 func _on_preview_hover_button_mouse_exited():
 	if is_controller == true:
@@ -3529,7 +3960,8 @@ func _on_preview_hover_button_mouse_exited():
 	
 	
 	char_preview.visible = false
-
+	
+	is_customizing = false
 
 
 func _on_char_1_pressed():
@@ -3654,6 +4086,35 @@ func _on_char_8_pressed():
 func _on_char_9_pressed():
 	if confirm_data.visible == false:
 		portrait_id = 9
+		
+		for x in char_container.get_children():
+			
+			var targetchild = portrait_id - 1
+			
+			if x.get_index() != targetchild:
+				x.button_pressed = false
+		
+		update_portrait()
+
+
+func _on_char_10_pressed():
+	if confirm_data.visible == false:
+		portrait_id = 10
+		
+		for x in char_container.get_children():
+			
+			var targetchild = portrait_id - 1
+			
+			if x.get_index() != targetchild:
+				x.button_pressed = false
+		
+		update_portrait()
+
+
+
+func _on_char_11_pressed():
+	if confirm_data.visible == false:
+		portrait_id = 11
 		
 		for x in char_container.get_children():
 			
@@ -4344,8 +4805,10 @@ func format_text(target: String):
 
 func _on_preview_hover_button_toggled(button_pressed):
 	if button_pressed == true:
-		_on_preview_hover_button_mouse_entered()
-		
+		if portrait_id != 11:
+			_on_preview_hover_button_mouse_entered()
+		else:
+			open_customize_deck()
 		
 	else:
 		_on_preview_hover_button_mouse_exited()
@@ -4365,7 +4828,10 @@ func _on_close_preview_button_pressed():
 
 func _on_preview_hover_button_pressed():
 	if confirm_load.disabled == false:
-		_on_preview_hover_button_mouse_entered()
+		if portrait_id != 11:
+			_on_preview_hover_button_mouse_entered()
+		else:
+			open_customize_deck()
 		
 		
 		
@@ -4411,10 +4877,38 @@ func _on_collection_button_pressed():
 		collection_cards_button.grab_focus()
 		
 func _on_collections_coverer_pressed():
-	close_down_collections()
-	show_main_buttons()
-	
+	if is_customizing == false:
+		close_down_collections()
+		show_main_buttons()
+	else:
+		collections.z_index = 0
+		collections.top_level = false
+		collections.visible = false
+		collections_cards_menu.visible = false
+		collections_perks_menu.visible = false
+		collections_pills_menu.visible = false
+		
+		for x in collection_cards_container.get_children():
+			if x != collection_card_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_perks_container.get_children():
+			if x != collection_perk_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_pills_container.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
+		
+		for x in collection_pills_container_2.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
+		
 func close_down_collections():
+	collections.z_index = 0
+	collections.top_level = false
 	collections.visible = false
 	collections_cards_menu.visible = false
 	collections_perks_menu.visible = false
@@ -4441,7 +4935,34 @@ func close_down_collections():
 	show_main_buttons()	
 
 func _on_collection_cards_close_pressed():
-	close_down_collections()
+	if is_customizing == false:
+		close_down_collections()
+		show_main_buttons()
+	else:
+		collections.z_index = 0
+		collections.top_level = false
+		collections.visible = false
+		collections_cards_menu.visible = false
+		collections_perks_menu.visible = false
+		collections_pills_menu.visible = false
+		
+		for x in collection_cards_container.get_children():
+			if x != collection_card_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_perks_container.get_children():
+			if x != collection_perk_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_pills_container.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
+		
+		for x in collection_pills_container_2.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
 
 
 func _on_collection_cards_back_pressed():
@@ -4454,7 +4975,34 @@ func _on_collection_perks_back_pressed():
 	_on_collection_button_pressed()
 
 func _on_collection_perks_close_pressed():
-	close_down_collections()
+	if is_customizing == false:
+		close_down_collections()
+		show_main_buttons()
+	else:
+		collections.z_index = 0
+		collections.top_level = false
+		collections.visible = false
+		collections_cards_menu.visible = false
+		collections_perks_menu.visible = false
+		collections_pills_menu.visible = false
+		
+		for x in collection_cards_container.get_children():
+			if x != collection_card_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_perks_container.get_children():
+			if x != collection_perk_display_0:
+				x.queue_free()
+				
+		
+		for x in collection_pills_container.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
+		
+		for x in collection_pills_container_2.get_children():
+			if x != collection_pill_display_0:
+				x.queue_free()
 
 
 
@@ -4471,9 +5019,11 @@ func _on_collection_perks_close_pressed():
 @onready var collection_cards_container = $Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer
 
 func _on_collection_cards_button_pressed():
+	collection_cards_back.visible = true
 	collections_categories.visible = false
 	collections_cards_menu.visible = true
 	
+	collections_cards_menu.position = Vector2(538,322)
 	type_bullbear_button.button_pressed = true
 	_on_type_bullbear_button_pressed()
 	
@@ -4495,6 +5045,9 @@ func setup_card_collection_view(card_list : Array[int]):
 			collection_card_display_0.add_sibling(new)
 			
 			new.visible = true
+			
+			if is_customizing == true:
+				new.custom_gallery_mode = true
 			
 			var target : TextureRect = new.get_child(0)
 			#var keys : Array = parsed_save["full_deck"].keys()
@@ -4546,10 +5099,11 @@ func setup_card_collection_view(card_list : Array[int]):
 
 
 func _on_collection_perks_button_pressed():
+	collection_perks_back.visible = false
 	collections_categories.visible = false
 	collections_perks_menu.visible = true
 	
-	
+	collections_perks_menu.position = Vector2(556,327)
 	collection_perk_bg.self_modulate = Color.html("712700")
 	collection_perk_title_frame.self_modulate = Color.html("ffa27d82")
 	collection_perks_preview_panel.self_modulate = Color.html("270800")
@@ -4577,6 +5131,7 @@ func _on_collection_perks_button_pressed():
 func _on_collection_events_button_pressed():
 	collections_categories.visible = false
 	collections_perks_menu.visible = true
+	collections_perks_menu.position = Vector2(556,327)
 	
 	collection_perk_bg.self_modulate = Color.html("560202")
 	collection_perk_title_frame.self_modulate = Color.html("fe6454")
@@ -4601,6 +5156,7 @@ func _on_collection_events_button_pressed():
 func _on_collection_cursed_button_pressed():
 	collections_categories.visible = false
 	collections_perks_menu.visible = true
+	collections_perks_menu.position = Vector2(556,327)
 	
 	collection_perk_bg.self_modulate = Color.html("3e03ff")
 	collection_perk_title_frame.self_modulate = Color.html("786bff")
@@ -4635,6 +5191,8 @@ func setup_perk_collection_view(perk_list : Array[int]):
 		
 		var target : TextureRect = new.get_child(0)
 		
+		
+				
 		#CHECK IF IS UNLOCKED
 		
 		var global_save_data = global_save.new()
@@ -4660,7 +5218,9 @@ func setup_perk_collection_view(perk_list : Array[int]):
 			else:
 				new.myindex = 999
 				
-				
+			if is_customizing == true:
+				new.custom_gallery_mode = true
+			
 		target.texture = PassiveDic.norm_items[str(new.myindex)]["thumbnail"]
 
 
@@ -5769,6 +6329,22 @@ func _on_char_8_focus_entered():
 		char_8.button_pressed = true
 
 
+func _on_char_9_focus_entered():
+	if char_9.button_pressed == false:
+		char_9.button_pressed = true
+
+
+func _on_char_10_focus_entered():
+	if char_10.button_pressed == false:
+		char_10.button_pressed = true
+
+
+func _on_char_11_focus_entered():
+	if char_11.button_pressed == false:
+		char_11.button_pressed = true
+	
+	
+
 func hide_main_buttons():
 	main_buttons.visible = false
 	title.visible = false
@@ -5845,3 +6421,17 @@ func _on_type_glitch_button_focus_entered():
 
 func _on_cursor_hide_timer_timeout():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+
+
+
+func set_achievement(ach):
+	#if portrait_id != 11:
+	var status = Steam.getAchievement(ach)
+	if status["achieved"]:
+		print(ach, " ALREADY ACHIEVED")
+	else:
+		Steam.setAchievement(ach)
+		print(ach, " ACHIEVEMENT UNLOCKED")
+		
+		Steam.storeStats()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=634 format=3 uid="uid://bj5jmivo6bg41"]
+[gd_scene load_steps=629 format=3 uid="uid://bj5jmivo6bg41"]
 
 [ext_resource type="Script" path="res://MainScreen.gd" id="1_bdwb2"]
 [ext_resource type="Texture2D" uid="uid://bxg5dm4hfi2b6" path="res://Graphics/UI/assets/Skillicon14_16.png" id="2_18aan"]
@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://b2lrs05w3va6a" path="res://Graphics/UI/FRAMES/tooltip_narrow_left.png" id="14_dfdvh"]
 [ext_resource type="Texture2D" uid="uid://1d5712o5ugk8" path="res://Graphics/UI/Buttons/netx1.png" id="15_1u7dg"]
 [ext_resource type="Texture2D" uid="uid://baq120i7xg81w" path="res://Graphics/UI/popup/popSquare.png" id="15_mjihy"]
-[ext_resource type="Theme" uid="uid://dhs1j5wyceehg" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
+[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="15_n4605"]
 [ext_resource type="Texture2D" uid="uid://bjm80jycwd282" path="res://Graphics/UI/popup/popButton1.png" id="16_0x43l"]
 [ext_resource type="Texture2D" uid="uid://css88lqr4dsym" path="res://Graphics/UI/Buttons/netx2.png" id="16_6mjwv"]
 [ext_resource type="Texture2D" uid="uid://dddcl6n2wfqb" path="res://Graphics/UI/Buttons/netx3.png" id="17_cja4d"]
@@ -191,10 +191,15 @@
 [ext_resource type="PackedScene" uid="uid://dm6b74uiolqoe" path="res://MySkills/perk_0.tscn" id="151_na1xo"]
 [ext_resource type="Material" uid="uid://u67imu6n6obg" path="res://particleSettings/main_particle.tres" id="151_ul72r"]
 [ext_resource type="PackedScene" uid="uid://dg2rw0gxpy1nu" path="res://etcContent/pill_0.tscn" id="152_cspc6"]
+[ext_resource type="StyleBox" uid="uid://d02gjby0ghj4c" path="res://button_templates/rot_normal.tres" id="152_dygx0"]
 [ext_resource type="Script" path="res://Tutorial.gd" id="153_3dlmq"]
+[ext_resource type="StyleBox" uid="uid://gqjurhtsl2p2" path="res://button_templates/rot_hover.tres" id="153_sykkh"]
+[ext_resource type="StyleBox" uid="uid://ccr06uatlanel" path="res://button_templates/rot_pressed.tres" id="154_6vbh2"]
 [ext_resource type="Texture2D" uid="uid://bnk1o7gsxlb6k" path="res://Graphics/UI/popup/message_dir.png" id="154_k8wre"]
+[ext_resource type="StyleBox" uid="uid://bsek0mg1r4g01" path="res://button_templates/rot_disabled.tres" id="155_7m2ma"]
 [ext_resource type="Texture2D" uid="uid://1idvpvik8vm6" path="res://Graphics/UI/tutorial/panelbutton_temp.tres" id="156_0umd1"]
 [ext_resource type="Texture2D" uid="uid://tsjd8ae8geu" path="res://Graphics/UI/popup/panellikebutton2.png" id="156_7vwvi"]
+[ext_resource type="StyleBox" uid="uid://ccxj4f4cdhqa8" path="res://button_templates/rot_focus.tres" id="156_peod2"]
 [ext_resource type="Texture2D" uid="uid://xuinr7comybe" path="res://Graphics/UI/remakeskillicons/supervisor.png" id="157_axc8a"]
 [ext_resource type="Texture2D" uid="uid://c5nwpt3pe1wrf" path="res://Graphics/UI/popup/arrow.png" id="158_gq1xv"]
 [ext_resource type="Script" path="res://TutoPortrait.gd" id="158_xmidl"]
@@ -1281,61 +1286,6 @@ show_mode = 0
 force_controller_icon_style = -1
 force_type = 0
 force_device = 16
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eiear"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bcq7q"]
-texture = SubResource("CompressedTexture2D_eiear")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.333333, 0.654902, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yf4pp"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aqpnm"]
-texture = SubResource("CompressedTexture2D_yf4pp")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.443137, 0.858824, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v8mnf"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uw7d8"]
-texture = SubResource("CompressedTexture2D_v8mnf")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.223529, 0.45098, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p76cp"]
-load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p6p5h"]
-texture = SubResource("CompressedTexture2D_p76cp")
-texture_margin_left = 3.0
-texture_margin_top = 4.0
-texture_margin_right = 3.0
-texture_margin_bottom = 4.0
-modulate_color = Color(0.14902, 0.321569, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tol6a"]
-load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wm38v"]
-texture = SubResource("CompressedTexture2D_tol6a")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 5.0
-modulate_color = Color(0.521569, 1, 0.0117647, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lhfjm"]
 load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
@@ -12264,6 +12214,7 @@ bbcode_enabled = true
 text = "[right]$0.0000001[color=red][font_size=16](+99.9%)"
 
 [node name="PriceWarning" type="Button" parent="TradeScreen/Control/AssetVars/PriceVar/PriceVarFrame"]
+visible = false
 layout_mode = 0
 offset_left = 98.0
 offset_top = 4.0
@@ -13339,11 +13290,11 @@ offset_bottom = 36.0
 focus_mode = 0
 theme = ExtResource("15_n4605")
 theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxTexture_bcq7q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_aqpnm")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_uw7d8")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_p6p5h")
-theme_override_styles/focus = SubResource("StyleBoxTexture_wm38v")
+theme_override_styles/normal = ExtResource("152_dygx0")
+theme_override_styles/hover = ExtResource("153_sykkh")
+theme_override_styles/pressed = ExtResource("154_6vbh2")
+theme_override_styles/disabled = ExtResource("155_7m2ma")
+theme_override_styles/focus = ExtResource("156_peod2")
 text = "UPGRADE"
 
 [node name="MergeModeHighlight" type="ColorRect" parent="TradeScreen/MySkills/CardModes/merge_mode_button"]

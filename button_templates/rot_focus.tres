@@ -1,0 +1,12 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://ccxj4f4cdhqa8"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bcckp"]
+load_path = "res://.godot/imported/panel_hover.png-588b11ce625f15ef459fa637a01194af.ctex"
+
+[resource]
+texture = SubResource("CompressedTexture2D_bcckp")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.675102, 0.000215337, 0.636276, 1)

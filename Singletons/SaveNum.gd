@@ -47,9 +47,34 @@ var char_info : Dictionary = {
 		"ui_img" : load("res://Graphics/Portraits/computer.gif"),
 		"text_color" : Color.html("b326b4"),
 		},	
-		
-		
+	
 	"8" : {
+		"name" : "LORD OF FLIES",
+		"ui_img" : load("res://Graphics/Portraits/lord.gif"),
+		"text_color" : Color.html("c4d2f9"),
+		},	
+	
+	"9" : {
+		"name" : "PLUTOCRAT",
+		"ui_img" : load("res://Graphics/Portraits/absolute.gif"),
+		"text_color" : Color.html("cec0e8"),
+		},	
+	
+	"10" : {
+		"name" : "THE CROWD",
+		"ui_img" : load("res://Graphics/Portraits/crowd.gif"),
+		"text_color" : Color.html("a6e1e7"),
+		},	
+	
+	"11" : {
+		"name" : "LIMITLESS",
+		"ui_img" : load("res://Graphics/Portraits/limitless.gif"),
+		"text_color" : Color.html("ecba60"),
+		},	
+		
+		
+		
+	"12" : {
 		"name" : "LOCKED",
 		"ui_img" : load("res://Graphics/Portraits/locked.gif"),
 		"text_color" : Color.html("2bfd7d"),
@@ -177,6 +202,29 @@ var prof_names : Dictionary ={
 		},
 		
 	8 : {
+			"name": tr("LORD OF FLIES"),
+			"lock_desc": tr("WIN WITH THREE OR MORE DIFFERENT CHARACTERS TO UNLOCK"),
+			"starting_pool": [9]
+		},
+	
+	9 : {
+			"name": tr("PLUTOCRAT"),
+			"lock_desc": tr("WIN THREE OR MORE GAMES TO UNLOCK"),
+			"starting_pool": [0,1,13]
+		},
+	
+	10 : {
+			"name": tr("THE CROWD"),
+			"lock_desc": tr("DISCARD 30 CARDS IN A SINGLE DAY TO UNLOCK"),
+			"starting_pool": [0,1,11]
+		},
+	11 : {
+			"name": tr("LIMITLESS"),
+			"lock_desc": tr("DISCOVER 70 OR MORE DIFFERENT CARDS TO UNLOCK"),
+			"starting_pool": [0,1,2]
+		},
+		
+	12 : {
 			"name": tr("TBA"),
 			"lock_desc": tr("MORE CHARACTERS ARE TO BE ADDED IN FUTURE UPDATES")
 			#"lock_desc": tr("LOCKED IN DEMO")
@@ -1240,3 +1288,480 @@ var passives_7 = {
 	
 	
 }
+
+
+#LORD OF FLIES
+
+
+var deck_8 : Dictionary = {
+
+	"1": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"7": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"8": {
+		"index": 1167,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	
+	"18": {
+		"index": 2165,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+	}
+
+var passives_8 = {	
+	"0": {
+		"id" : 20014,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"1": {
+		"id" : 20015,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+}
+
+
+
+#PLUTOCRAT
+
+
+var deck_9 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1168,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+	}
+
+var passives_9 = {	
+	"0": {
+		"id" : 20016,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"1": {
+		"id" : 20017,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	"2": {
+		"id" : 20020,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+}
+
+
+
+
+#THE CROWD
+
+
+var deck_10 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1169,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+
+	}
+
+var passives_10 = {	
+	"0": {
+		"id" : 20018,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	
+}
+
+
+
+
+#LIMITLESS
+
+
+var deck_11 : Dictionary = {
+
+	"1": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"2": {
+		"index": 101,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"3": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"4": {
+		"index": 102,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+	"5": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},
+	"6": {
+		"index": 103,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	}, 
+
+	"11": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"12": {
+		"index": 201,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"13": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"14": {
+		"index": 202,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"15": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	"16": {
+		"index": 203,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+	"17": {
+		"index": 1157,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+	
+	"18": {
+		"index": 2155,
+		"stack": 0,
+		"tags": {},
+		"level": 0
+	},   
+
+
+
+	}
+
+var passives_11 = {	
+	"0": {
+		"id" : 20019,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	
+}
+
+
+#CUSTOM DECK SETTINGS
+
+var custom_deck : Dictionary
+var custom_passives : Dictionary = {	
+	"0": {
+		"id" : 20019,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
+	
+}
+
+#CUSTOM OPTIONS
+var cus_early_week_debt_mult = 0
+var cus_week_debt_mult = 0
+
+var cus_all_pool = false
+
+var cus_can_skip_card_sel = false
+
+var cus_stacking_balance = false
+var cus_fluid_target_based_on_balance = false
+var cus_deduct_balance = false

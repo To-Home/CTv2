@@ -447,6 +447,23 @@ class_name SaveLoader
 
 @export var type_pool : Array
 
+@export var rot_cost = 0
+
+@export var free_hand_modif = 0
+
+#CUSTOM OPTIONS
+@export var cus_early_week_debt_mult = 0
+@export var cus_week_debt_mult = 0
+
+@export var cus_all_pool = false
+
+@export var cus_can_skip_card_sel = false
+
+@export var cus_stacking_balance = false
+@export var cus_fluid_target_based_on_balance = false
+@export var cus_deduct_balance = false
+
+
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool
 @export var has_won : bool

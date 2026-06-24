@@ -40,16 +40,18 @@ func confirm_enabler():
 		#mainscreen.start_day_button.disabled = true
 		
 	else:
-		if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
-			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-			confirm_shine.visible = false
-			confirm_button.disabled = true
-			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-		else:
+		if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
 			confirm_panel.modulate = Color(1, 1, 1, 1)
 			confirm_shine.visible = true
 			confirm_button.disabled = false
 			confirm_button.modulate = Color(1, 1, 1, 1)
+			
+		else:
+			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+			confirm_shine.visible = false
+			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			
 		#mainscreen.start_day_button.disabled = true
 
 
@@ -618,7 +620,7 @@ func _ready():
 	card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
 	reroll_event_cost.text = tr("[center]") + str(mainscreen.event_reroll_cost) + tr(" TOKENS")
 	
-	if mainscreen.portrait_id == 7:
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 		card_sel_title_text.size.x = 250
 	adjust_font_size(card_sel_title_text, 36,8,13)
 	
@@ -641,16 +643,17 @@ func _ready():
 	reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
 	adjust_font_size(reroll_cost_text, 18, 8, 55)
 	#if mainscreen.difficulty > 0:
-	if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
-		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-		confirm_shine.visible = false
-		confirm_button.disabled = true
-		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-	else:
+	if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
 		confirm_panel.modulate = Color(1, 1, 1, 1)
 		confirm_shine.visible = true
 		confirm_button.disabled = false
 		confirm_button.modulate = Color(1, 1, 1, 1)
+		
+	else:
+		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+		confirm_shine.visible = false
+		confirm_button.disabled = true
+		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 	
 	setup_card_pool_display()
 	
@@ -1038,7 +1041,7 @@ func _ready():
 
 	possible_pool = mainscreen.type_pool.duplicate(true)
 	
-	if mainscreen.portrait_id == 7:
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 		possible_pool = ItemDic.glitch_type_pool.duplicate(true)
 		
 	if pool_index1 == null:
@@ -1481,7 +1484,7 @@ func _ready():
 		pool_desc.text = tr("[center]CHOOSE YOUR NEW CONNECTIONS")
 		
 		load_card_pool_selection()
-		if mainscreen.portrait_id == 7:
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 			glitch_setup_pool()
 		
 	elif (mainscreen.today_rework_day - 1)%5 != 0:# or mainscreen.today_rework_day == 1):
@@ -4202,16 +4205,17 @@ func _on_confirm_button_pressed():
 		reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		#if mainscreen.difficulty > 0:
-		if SaveNum.current_char != 3 and mainscreen.all_passive_indexes.has(10011) == false:
-			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-			confirm_shine.visible = false
-			confirm_button.disabled = true
-			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-		else:
+		if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
 			confirm_panel.modulate = Color(1, 1, 1, 1)
 			confirm_shine.visible = true
 			confirm_button.disabled = false
 			confirm_button.modulate = Color(1, 1, 1, 1)
+			
+		else:
+			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+			confirm_shine.visible = false
+			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		#await get_tree().create_timer(0.2).timeout 
 		
@@ -4283,7 +4287,7 @@ func load_card_pool_selection():
 	pool_1_thumbnail.texture = ItemDic.type_data[pool_index1]["thumbnail"]
 	pool_1_title.text = "[right]" + tr(ItemDic.type_data[pool_index1]["name"])
 	pool_1_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
-	if mainscreen.portrait_id == 7: 
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true): 
 		pool_1_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
 	pool_1_desc.text = pool_1_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index1]["short_name"]))
 	
@@ -4303,7 +4307,7 @@ func load_card_pool_selection():
 	pool_2_thumbnail.texture = ItemDic.type_data[pool_index2]["thumbnail"]
 	
 	pool_2_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
-	if mainscreen.portrait_id == 7: 
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true): 
 		pool_2_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
 		
 	pool_2_desc.text = pool_2_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index2]["short_name"]))
@@ -4827,7 +4831,7 @@ func update_pill_gift_collection():
 			seen_checker += [int(x)]
 		
 		
-		if mainscreen.portrait_id == 7:
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 			if seen_checker.has(int(pool_index1) - 1000) == false:
 				global_parsed_save["seen_pills"] += [int(pool_index1) - 1000]
 			if seen_checker.has(int(pool_index2) - 1000) == false:
@@ -4849,7 +4853,7 @@ func update_pill_gift_collection():
 	
 	
 func _on_confirm_gift_pool_button_pressed():
-	if mainscreen.portrait_id == 7:	
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):	
 		update_pill_gift_collection()
 		
 		if selected_pool != null and mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
@@ -5858,10 +5862,10 @@ func _on_confirm_event_button_pressed():
 	weekly_event.visible = false
 		
 	#if int(mainscreen.today_rework_week)%2 == 0:
-	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7:
+	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 		load_card_pool_selection()
 		
-		if mainscreen.portrait_id == 7:
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 			glitch_setup_pool()
 		
 	else:

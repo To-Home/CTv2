@@ -141,3 +141,36 @@ func _on_focus_entered():
 func _on_focus_exited():
 	_on_mouse_exited()
 	
+
+
+
+var custom_gallery_mode = false
+var custom_selected_mode = false
+var custom_perk_key
+
+
+func _on_pressed():
+	if custom_gallery_mode == true and myindex != 999 and myindex < 10000:
+		for x in start_screen.custom_perks.size() + 1:
+			if start_screen.custom_perks.has(str(x)) == false:
+				start_screen.custom_perks[str(x)] = {"id": myindex,"stack": PassiveDic.norm_items[str(myindex)]["start_stack"], "alt_stack": 0}
+				break
+					
+		start_screen.update_custom_perk_display()
+		
+	elif custom_selected_mode == true and myindex < 10000:
+		
+#		var delete_target = ""
+#
+#		for x in start_screen.char_cards_container.get_children():
+#			if start_screen.custom_deck[x]["index"] == myindex:
+#				delete_target = x
+#
+#
+#
+#
+#		start_screen.custom_deck.erase(delete_target)
+		
+		start_screen.custom_perks.erase(custom_perk_key)
+		
+		self.queue_free()

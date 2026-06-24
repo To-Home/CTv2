@@ -617,6 +617,14 @@ func save_game():
 	
 	#ETC
 	
+	save_data.cus_early_week_debt_mult = main_screen.cus_early_week_debt_mult
+	save_data.cus_week_debt_mult = main_screen.cus_week_debt_mult
+	save_data.cus_all_pool = main_screen.cus_all_pool
+	save_data.cus_can_skip_card_sel = main_screen.cus_can_skip_card_sel
+	save_data.cus_stacking_balance = main_screen.cus_stacking_balance
+	save_data.cus_fluid_target_based_on_balance = main_screen.cus_fluid_target_based_on_balance
+	save_data.cus_deduct_balance = main_screen.cus_deduct_balance
+	
 	save_data.bonus = main_screen.bonus
 	save_data.lev_stack = main_screen.lev_stack
 	save_data.share_stack = main_screen.share_stack
@@ -663,6 +671,8 @@ func save_game():
 	save_data.shorts_spawned_count = main_screen.shorts_spawned_count
 	save_data.add_count = main_screen.add_count
 	
+	save_data.rot_cost = main_screen.rot_cost
+	save_data.free_hand_modif = main_screen.free_hand_modif
 	
 	save_data.seperator_days = main_screen.selected_stock.seperator_days
 	
@@ -1028,6 +1038,15 @@ func actual_save(data : SaveLoader):
 		"color2": data.color2,
 		"color3": data.color3,
 		"stock_choice_dic": data.stock_choice_dic,
+		
+
+		"cus_early_week_debt_mult": data.cus_early_week_debt_mult,
+		"cus_week_debt_mult": data.cus_week_debt_mult,
+		"cus_all_pool": data.cus_all_pool,
+		"cus_can_skip_card_sel": data.cus_can_skip_card_sel,
+		"cus_stacking_balance": data.cus_stacking_balance,
+		"cus_fluid_target_based_on_balance": data.cus_fluid_target_based_on_balance,
+		"cus_deduct_balance": data.cus_deduct_balance,
 
 		"bonus": data.bonus,
 		"lev_stack": data.lev_stack,
@@ -1076,6 +1095,9 @@ func actual_save(data : SaveLoader):
 		"week_start_price": data.week_start_price,
 		"shorts_spawned_count": data.shorts_spawned_count,
 		"add_count": data.add_count,
+		
+		"rot_cost": data.rot_cost,
+		"free_hand_modif": data.free_hand_modif,
 		
 		"seperator_days": data.seperator_days,
 		
@@ -1233,7 +1255,16 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 
 
 		#SETTINGS RELATED
-
+		
+		if parsed_save.has("cus_early_week_debt_mult"):
+			main_screen.cus_early_week_debt_mult = parsed_save["cus_early_week_debt_mult"]
+			main_screen.cus_week_debt_mult = parsed_save["cus_week_debt_mult"]
+			main_screen.cus_all_pool = parsed_save["cus_all_pool"]
+			main_screen.cus_can_skip_card_sel = parsed_save["cus_can_skip_card_sel"]
+			main_screen.cus_stacking_balance = parsed_save["cus_stacking_balance"]
+			main_screen.cus_fluid_target_based_on_balance = parsed_save["cus_fluid_target_based_on_balance"]
+			main_screen.cus_deduct_balance = parsed_save["cus_deduct_balance"]
+			
 		if parsed_save["age"] != null:
 			main_screen.today_age = parsed_save["age"]
 		if parsed_save["day"] != null:
@@ -1842,16 +1873,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				main_screen.end_day_shop.reroll_shop_button.disabled = true
 				main_screen.end_day_shop.reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 				
-				if SaveNum.current_char != 3 and main_screen.all_passive_indexes.has(10011) == false:
-					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-					main_screen.end_day_shop.confirm_shine.visible = false
-					main_screen.end_day_shop.confirm_button.disabled = true
-					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				else:
+				if SaveNum.current_char == 3 or main_screen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and main_screen.cus_can_skip_card_sel == true):
 					main_screen.end_day_shop.confirm_panel.modulate = Color(1, 1, 1, 1)
 					main_screen.end_day_shop.confirm_shine.visible = true
 					main_screen.end_day_shop.confirm_button.disabled = false
 					main_screen.end_day_shop.confirm_button.modulate = Color(1, 1, 1, 1)
+					
+				else:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+					main_screen.end_day_shop.confirm_shine.visible = false
+					main_screen.end_day_shop.confirm_button.disabled = true
+					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 					
 				main_screen.end_day_shop.buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
 				#main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -1863,16 +1895,17 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				#main_screen.start_day_button_shine.visible = true
 				
 			else:
-				if SaveNum.current_char != 3 and main_screen.all_passive_indexes.has(10011) == false:
-					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-					main_screen.end_day_shop.confirm_shine.visible = false
-					main_screen.end_day_shop.confirm_button.disabled = true
-					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-				else:
+				if SaveNum.current_char == 3 or main_screen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and main_screen.cus_can_skip_card_sel == true):
 					main_screen.end_day_shop.confirm_panel.modulate = Color(1, 1, 1, 1)
 					main_screen.end_day_shop.confirm_shine.visible = true
 					main_screen.end_day_shop.confirm_button.disabled = false
 					main_screen.end_day_shop.confirm_button.modulate = Color(1, 1, 1, 1)
+					
+				else:
+					main_screen.end_day_shop.confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+					main_screen.end_day_shop.confirm_shine.visible = false
+					main_screen.end_day_shop.confirm_button.disabled = true
+					main_screen.end_day_shop.confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 					
 			if parsed_save["event_already_selected"] == true:
 				main_screen.end_day_shop.weekly_event.visible = false
@@ -1884,10 +1917,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 				var pool_sel_array = [2,4]
 				
 				if parsed_save["pool_already_sel"] == false:
-					if main_screen.id_pool.size() == 3 or main_screen.portrait_id == 7:
+					if main_screen.id_pool.size() == 3 or main_screen.portrait_id == 7 or (main_screen.cus_all_pool == true):
 						main_screen.end_day_shop.load_card_pool_selection()
 						
-						if main_screen.portrait_id == 7:
+						if main_screen.portrait_id == 7 or (main_screen.cus_all_pool == true):
 							main_screen.end_day_shop.glitch_setup_pool()
 						
 					else:
@@ -1931,6 +1964,10 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.remove_mode_button.disabled = false
 			main_screen.merge_mode_button.disabled = false
 		#ETC
+		
+		
+		
+		
 		main_screen.lev_stack = parsed_save["lev_stack"]
 		main_screen.share_stack = parsed_save["share_stack"]
 		main_screen.asset_modifier = parsed_save["asset_modifier"]
@@ -1990,7 +2027,9 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.shorts_spawned_count = parsed_save["shorts_spawned_count"]
 			main_screen.add_count = parsed_save["add_count"]
 		
-		
+		if parsed_save.has("rot_cost"):
+			main_screen.rot_cost = parsed_save["rot_cost"]
+			main_screen.free_hand_modif = parsed_save["free_hand_modif"]
 		
 		if parsed_save["shop_loaded"] == true and archive_status == false:
 			main_screen.end_day_shop.card_upgrade_cost_text.text = "[center]" + str(parsed_save["card_upgrade_cost"]) + " TOKENS"
@@ -2018,53 +2057,186 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.portrait_id = SaveNum.current_char
 		PassiveDic.event_pool = PassiveDic.all_event_pool.duplicate()
 		
-		if SaveNum.current_char == 2:
+		if SaveNum.current_char == 2 or SaveNum.current_char == 9:
 			PassiveDic.event_pool.erase("10001") 
+		
+		
+					
+			
+		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.current_char) + ".png")
+		
+		if SaveNum.current_char != 11 and SaveNum.current_char != 8:
+			main_screen.id_pool = SaveNum.prof_names[SaveNum.current_char]["starting_pool"]
+		
+		elif SaveNum.current_char == 8:
+			main_screen.id_pool = SaveNum.prof_names[SaveNum.current_char]["starting_pool"]
+			
+			var all_pool = ItemDic.type_pool.duplicate(true)
+			
+			all_pool.erase("8")
+			
+			var target1 = all_pool.pick_random()
+			
+			main_screen.id_pool += [int(target1)]
+			all_pool.erase(target1)
+			
+			var target2 = all_pool.pick_random()
+			
+			main_screen.id_pool += [int(target2)]
+			all_pool.erase(target2)
+			
+			
+		else:
+			if SaveNum.cus_all_pool == false:
+				var all_types : Dictionary
+				var counter_dic : Dictionary
+				var inst_count = -1
+				var first_type : Dictionary = {[0]: -1}
+				var second_type : Dictionary = {[1]: -1}
+				var third_type : Dictionary = {[2]: -1}
+				
+				for x in SaveNum.custom_deck:
+					var id = SaveNum.custom_deck[x]["index"]
+					
+					if all_types.has(ItemDic.norm_items[str(id)]["id"]):
+						all_types[ItemDic.norm_items[str(id)]["id"]] += 1
+					else:
+						all_types[ItemDic.norm_items[str(id)]["id"]] = 1
+					
+				
+				for xx in all_types:
+					if all_types[xx] > first_type[first_type.keys()[0]]:
+						
+						if xx != first_type.keys()[0]:
+							third_type.clear()
+							third_type[second_type.keys()[0]] = second_type[second_type.keys()[0]]
+							
+							second_type.clear()
+							second_type[first_type.keys()[0]] = first_type[first_type.keys()[0]]
+							
+							
+						first_type.clear()
+						first_type[xx] = all_types[xx]
+						
+					elif all_types[xx] > second_type[second_type.keys()[0]]:
+						
+						if xx != second_type.keys()[0]:
+							third_type.clear()
+							third_type[second_type.keys()[0]] = second_type[second_type.keys()[0]]
+						
+						second_type.clear()
+						second_type[xx] = all_types[xx]
+						
+					elif all_types[xx] > third_type[third_type.keys()[0]]:
+						third_type.clear()
+						third_type[xx] = all_types[xx]
+				
+				main_screen.id_pool.clear()
+				
+				main_screen.id_pool += first_type.keys()[0]
+				main_screen.id_pool += second_type.keys()[0]
+				main_screen.id_pool += third_type.keys()[0]
+			
+			else:
+				main_screen.id_pool = SaveNum.prof_names[7]["starting_pool"]
+			
+		
+		#main_screen.rebuild_pool()
 		
 		if SaveNum.tutorial_enabled == true:
 			main_screen.full_deck = SaveNum.deck_tuto.duplicate(true)
-		else:
-			main_screen.full_deck = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate(true)
 			
+			
+		else:
+			if SaveNum.current_char != 11:
+				main_screen.full_deck = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate(true)
+			else:
+				main_screen.full_deck = SaveNum.custom_deck.duplicate(true)
+				
 			for x in main_screen.full_deck.keys():
 				if main_screen.full_deck[x]["index"] == 1157:
-					var rare_pool = [113,1105,1111,1117,1155,2127,1128,1129,1130,1137,1142,1147,1152] 
+					var rare_pool = [113,1105,1111,1117,1155,2127,1128,1129,1130,1137,1142,1147,1152,1158,1159,1160,1161,1162,1163,1164,1165,1166] 
 					var target = rare_pool.pick_random()
 					main_screen.full_deck[x]["index"] = target
 					
 					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
 					
 				elif main_screen.full_deck[x]["index"] == 2155:
-					var rare_pool = [213,1106,2112,2116,2120,2126,2128,2129,2130,2137,2142,2147,2152] 
+					var rare_pool = [213,1106,2112,2116,2120,2126,2128,2129,2130,2137,2142,2147,2152,2156,2157,2158,2159,2160,2161,2162,2163,2164] 
 					var target = rare_pool.pick_random()
 					main_screen.full_deck[x]["index"] = target
 					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
 					
-			
-		main_screen.profile_pic.texture = load("res://Graphics/Portraits/TempPort" + str(SaveNum.current_char) + ".png")
-		main_screen.id_pool = SaveNum.prof_names[SaveNum.current_char]["starting_pool"]
+				
+				elif main_screen.full_deck[x]["index"] == 1167:
+					var target
+					if main_screen.rare_shop_chance < randi_range(1,100):
+						target = int(ItemDic.norm_posi_pool.pick_random())
+					elif randi_range(1,6) != 1:
+						target = int(ItemDic.rare_posi_pool.pick_random())
+					else:
+						target = int(ItemDic.legend_posi_pool.pick_random())
+					
+					main_screen.full_deck[x]["index"] = target
+					
+					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
+				
+				elif main_screen.full_deck[x]["index"] == 2165:
+					var target
+					if main_screen.rare_shop_chance < randi_range(1,100):
+						target = int(ItemDic.norm_nega_pool.pick_random())
+					elif randi_range(1,6) != 1:
+						target = int(ItemDic.rare_nega_pool.pick_random())
+					else:
+						target = int(ItemDic.legend_nega_pool.pick_random())
+					
+					main_screen.full_deck[x]["index"] = target
+					main_screen.full_deck[x]["stack"] = ItemDic.norm_items[str(target)]["start_stack"]
 		
 		var xxx = "0"
 		var current_passive_button : MyPassiveButton
-		var passive_dic = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
-	
-		for x in passive_dic.keys().size():
-			main_screen.add_new_passive_button(passive_dic[xxx]["id"], false)
-			current_passive_button = main_screen.all_passive_buttons[int(xxx)]
-			
-			current_passive_button.stack = passive_dic[xxx]["stack"]
-			current_passive_button.alt_stack = passive_dic[xxx]["alt_stack"]
-			
-
-			xxx = str(int(xxx) + 1)
+		var passive_dic #= SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
 		
+		if SaveNum.current_char != 11:
+			passive_dic = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
+			
+		else:
+			passive_dic = SaveNum.custom_passives.duplicate()
+		
+		var prev_perk_id = 0
+		
+		for x in passive_dic.keys():#.size():
+			main_screen.add_new_passive_button(passive_dic[x]["id"], false)
+			if prev_perk_id != passive_dic[x]["id"]:
+				current_passive_button = main_screen.all_passive_buttons[int(xxx)]
+				
+				current_passive_button.stack = passive_dic[x]["stack"]
+				current_passive_button.alt_stack = passive_dic[x]["alt_stack"]
+				
+
+				xxx = str(int(xxx) + 1)
+			
+			prev_perk_id = passive_dic[x]["id"]
 		
 		
 		main_screen.tutorial_enabled = SaveNum.tutorial_enabled
 		main_screen.difficulty = SaveNum.difficulty
 		
 		if main_screen.difficulty == -1:
+			
 			main_screen.week_due_debt = 1300
+			
+		
+		if SaveNum.current_char == 11:
+			main_screen.cus_early_week_debt_mult = SaveNum.cus_early_week_debt_mult
+			main_screen.cus_week_debt_mult = SaveNum.cus_week_debt_mult
+			main_screen.cus_all_pool = SaveNum.cus_all_pool
+			main_screen.cus_can_skip_card_sel = SaveNum.cus_can_skip_card_sel
+			main_screen.cus_stacking_balance = SaveNum.cus_stacking_balance
+			main_screen.cus_fluid_target_based_on_balance = SaveNum.cus_fluid_target_based_on_balance
+			main_screen.cus_deduct_balance = SaveNum.cus_deduct_balance
+		
+		
 		
 		main_screen.add_new_stock()
 		

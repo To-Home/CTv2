@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://br0foxg8r1tle"
+path="res://.godot/imported/crowd.gif-98126ef386f5a5b7e5b16f5260e8ad2c.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/crowd.gif"
+dest_files=["res://.godot/imported/crowd.gif-98126ef386f5a5b7e5b16f5260e8ad2c.tres"]
+
+[params]
+

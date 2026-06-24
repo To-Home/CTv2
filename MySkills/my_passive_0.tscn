@@ -4,7 +4,7 @@
 [ext_resource type="StyleBox" uid="uid://uix5ku2k0ocs" path="res://Graphics/UI/Buttons/passive_hover.tres" id="4_m64sw"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
 [ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
-[ext_resource type="Theme" uid="uid://dhs1j5wyceehg" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]

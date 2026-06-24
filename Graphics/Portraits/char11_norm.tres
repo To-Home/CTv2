@@ -1,0 +1,8 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://docedu2xq1rs0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_knrlo"]
+load_path = "res://.godot/imported/limitless.png-9b4aecd3144c899510566c525d03107d.ctex"
+
+[resource]
+texture = SubResource("CompressedTexture2D_knrlo")
+modulate_color = Color(0.384314, 0.384314, 0.384314, 1)

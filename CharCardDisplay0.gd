@@ -65,8 +65,10 @@ func setup_tooltip():
 	
 	skill_tooltip.global_position = self.global_position
 	
-	skill_tooltip.position.y -= skill_tooltip.size.y + 10
-
+	if custom_selected_mode == false:
+		skill_tooltip.position.y -= skill_tooltip.size.y + 10
+	else:
+		skill_tooltip.position.x += self.size.x + 10
 
 var my_tooltip = null
 
@@ -84,7 +86,10 @@ func _on_mouse_entered():
 		
 		skill_tooltip.global_position = self.global_position
 	
-		skill_tooltip.position.y -= skill_tooltip.size.y + 10
+		if custom_selected_mode == false:
+			skill_tooltip.position.y -= skill_tooltip.size.y + 10
+		else:
+			skill_tooltip.position.x += self.size.x + 10
 		
 		skill_tooltip.visible = true
 		
@@ -152,6 +157,7 @@ func setup_textsizes():
 	adjust_font_size(type_desc, 16, 8, 17)
 
 
+
 func _on_focus_entered():
 	var x = get_parent().get_parent()
 	
@@ -166,3 +172,34 @@ func _on_focus_entered():
 func _on_focus_exited():
 	_on_mouse_exited()
 	
+
+
+var custom_gallery_mode = false
+var custom_selected_mode = false
+var custom_deck_key
+
+func _on_pressed():
+	if custom_gallery_mode == true and myindex != 999:
+		for x in start_screen.custom_deck.size() + 1:
+			if start_screen.custom_deck.has(str(x)) == false:
+				start_screen.custom_deck[str(x)] = {"index": myindex,"stack": ItemDic.norm_items[str(myindex)]["start_stack"], "tags": {}, "level": 0}
+				break
+					
+		start_screen.update_custom_deck_display()
+		
+	elif custom_selected_mode == true:
+#		var delete_target = ""
+#
+#		for x in start_screen.char_cards_container.get_children():
+#			if start_screen.custom_deck[x]["index"] == myindex:
+#				delete_target = x
+#
+#
+#
+#
+#		start_screen.custom_deck.erase(delete_target)
+		
+		start_screen.custom_deck.erase(custom_deck_key)
+		
+		self.queue_free()
+		

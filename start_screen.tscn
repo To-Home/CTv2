@@ -1,9 +1,9 @@
-[gd_scene load_steps=283 format=3 uid="uid://wur2jyy28q3f"]
+[gd_scene load_steps=326 format=3 uid="uid://wur2jyy28q3f"]
 
 [ext_resource type="Material" uid="uid://csswojjmibqye" path="res://Shaders/BGSwirl.tres" id="1_4p1h5"]
 [ext_resource type="Material" uid="uid://bdp4lmcovejf1" path="res://pixelscale.tres" id="1_mrmq5"]
 [ext_resource type="Script" path="res://start_screen.gd" id="1_s2ihr"]
-[ext_resource type="Theme" uid="uid://dhs1j5wyceehg" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
+[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="2_qlwv4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="4_ax8rj"]
 [ext_resource type="Texture2D" uid="uid://dbeluqaeu3ksk" path="res://Graphics/UI/FRAMES/title_img2.png" id="4_pn7dy"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="5_6p7mm"]
@@ -28,22 +28,18 @@
 [ext_resource type="Texture2D" uid="uid://dbw5x358bl4bu" path="res://Graphics/UI/Buttons/prevpage3.png" id="12_fgdo2"]
 [ext_resource type="StyleBox" uid="uid://cyfaygo74foeh" path="res://Graphics/Portraits/char1_norm.tres" id="12_xgjp6"]
 [ext_resource type="StyleBox" uid="uid://bpm164y04ocwo" path="res://Graphics/Portraits/char1_hover.tres" id="13_214if"]
-[ext_resource type="StyleBox" uid="uid://c52j7goabyifw" path="res://Graphics/Portraits/lockbox_norm.tres" id="14_74ebb"]
 [ext_resource type="Texture2D" uid="uid://gyufsj666l63" path="res://Graphics/UI/Buttons/togglebutton1.png" id="14_fm3kg"]
 [ext_resource type="StyleBox" uid="uid://dugb3a8vf0eih" path="res://Graphics/Portraits/char1_pressed.tres" id="14_u8fhx"]
 [ext_resource type="Texture2D" uid="uid://di3v70ro80aly" path="res://Graphics/UI/Buttons/togglebutton2.png" id="15_2uqie"]
-[ext_resource type="StyleBox" uid="uid://sr80xqcy1vb4" path="res://Graphics/Portraits/lockbox_hover.tres" id="15_cscky"]
 [ext_resource type="AudioStream" uid="uid://cif7u8a4nwfop" path="res://SFX/s2/blip.wav" id="15_dxkhb"]
 [ext_resource type="StyleBox" uid="uid://bela7lhxane8e" path="res://Graphics/Portraits/char1_disabled.tres" id="15_qipwi"]
 [ext_resource type="Texture2D" uid="uid://dvkh55btx86rd" path="res://Graphics/UI/Buttons/togglebutton3.png" id="16_0j0j4"]
-[ext_resource type="StyleBox" uid="uid://cwcakbhbmermd" path="res://Graphics/Portraits/lockbox_press.tres" id="16_8ssmn"]
 [ext_resource type="AudioStream" uid="uid://bycb3b33sorq0" path="res://SFX/hover2.wav" id="16_joe8k"]
 [ext_resource type="StyleBox" uid="uid://du7m6qi6vbi37" path="res://Graphics/Portraits/char2_norm.tres" id="16_malh3"]
 [ext_resource type="StyleBox" uid="uid://colvxfovss67a" path="res://Graphics/Portraits/char2_hover.tres" id="17_5krtt"]
 [ext_resource type="Texture2D" uid="uid://b56vxgfcmydig" path="res://Graphics/Portraits/TempPort4.png" id="17_npp7x"]
 [ext_resource type="AudioStream" uid="uid://ben3pte6acaxv" path="res://SFX/s2/blip4.wav" id="17_rnkm2"]
 [ext_resource type="StyleBox" uid="uid://b3dgrrnhcnnt8" path="res://Graphics/Portraits/char2_pressed.tres" id="18_fphac"]
-[ext_resource type="StyleBox" uid="uid://8hir5f7yro62" path="res://Graphics/Portraits/lockbox_disable.tres" id="19_61auo"]
 [ext_resource type="StyleBox" uid="uid://d33g4p4v5osxv" path="res://Graphics/Portraits/char2_disabled.tres" id="19_hlg6r"]
 [ext_resource type="StyleBox" uid="uid://c5p74vv1h2bt5" path="res://Graphics/Portraits/char3_norm.tres" id="20_osarc"]
 [ext_resource type="StyleBox" uid="uid://bcimagp4d6711" path="res://Graphics/Portraits/char3_hover.tres" id="21_jibxn"]
@@ -82,18 +78,34 @@
 [ext_resource type="Texture2D" uid="uid://bn3e55ja7velu" path="res://Graphics/Portraits/back_button3.png" id="35_s5gqq"]
 [ext_resource type="StyleBox" uid="uid://wnqsm6vvtix7" path="res://Graphics/Portraits/char7_norm.tres" id="36_ilw7l"]
 [ext_resource type="Texture2D" uid="uid://182ixjwoehss" path="res://Graphics/UI/popup/panellikebutton1.png" id="36_u3gai"]
+[ext_resource type="StyleBox" uid="uid://dsw8ryr1tgi03" path="res://Graphics/Portraits/char8_norm.tres" id="37_bqwlk"]
 [ext_resource type="Texture2D" uid="uid://1idvpvik8vm6" path="res://Graphics/UI/tutorial/panelbutton_temp.tres" id="37_c7clw"]
 [ext_resource type="AudioStream" uid="uid://dgl8b1w2jjoj" path="res://SFX/click2.wav" id="37_kos76"]
 [ext_resource type="StyleBox" uid="uid://dsd5ddx82ohpr" path="res://Graphics/Portraits/char7_hover.tres" id="37_yfwsk"]
 [ext_resource type="StyleBox" uid="uid://dxqeeouwaxdn5" path="res://Graphics/Portraits/char7_pressed.tres" id="38_lijww"]
+[ext_resource type="StyleBox" uid="uid://c3w0wfcmc3jng" path="res://Graphics/Portraits/char8_hover.tres" id="38_ljggs"]
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="38_oqrp5"]
 [ext_resource type="StyleBox" uid="uid://br4bp6consutj" path="res://Graphics/Portraits/char7_disabled.tres" id="39_ffta0"]
+[ext_resource type="StyleBox" uid="uid://bksg10mro3uf" path="res://Graphics/Portraits/char8_pressed.tres" id="39_nok1c"]
 [ext_resource type="Script" path="res://CharCardDisplay0.gd" id="39_pmt24"]
 [ext_resource type="Texture2D" uid="uid://dm8hunbn1rc17" path="res://Graphics/UI/remakeskillicons/beartrap.png" id="39_xq1my"]
+[ext_resource type="StyleBox" uid="uid://6i4txxnwfnww" path="res://Graphics/Portraits/char8_disabled.tres" id="40_ktyri"]
 [ext_resource type="Script" path="res://CharPerkDisplay0.gd" id="41_ge1pv"]
+[ext_resource type="StyleBox" uid="uid://cbp2yi51k4n5a" path="res://Graphics/Portraits/char9_norm.tres" id="41_k11d2"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="41_l4584"]
+[ext_resource type="StyleBox" uid="uid://c1xh3aws55mds" path="res://Graphics/Portraits/char9_hover.tres" id="42_0e754"]
+[ext_resource type="StyleBox" uid="uid://bbj4tor8egwyp" path="res://Graphics/Portraits/char9_pressed.tres" id="43_r26er"]
+[ext_resource type="StyleBox" uid="uid://bvqb8swrr5s1t" path="res://Graphics/Portraits/char9_disabled.tres" id="44_rnely"]
+[ext_resource type="StyleBox" uid="uid://cpl0bha1ik1co" path="res://Graphics/Portraits/char10_norm.tres" id="45_nd1x2"]
 [ext_resource type="Texture2D" uid="uid://dx5ajvgwtmk33" path="res://Graphics/Portraits/char_del_button3.png" id="45_sat8k"]
+[ext_resource type="StyleBox" uid="uid://j3v5moo3wnpa" path="res://Graphics/Portraits/char10_hover.tres" id="46_bwsmb"]
+[ext_resource type="StyleBox" uid="uid://cw7514c6c6sex" path="res://Graphics/Portraits/char10_pressed.tres" id="47_p05n7"]
+[ext_resource type="StyleBox" uid="uid://qey88e3m8eab" path="res://Graphics/Portraits/char10_disabled.tres" id="48_sefoj"]
+[ext_resource type="StyleBox" uid="uid://docedu2xq1rs0" path="res://Graphics/Portraits/char11_norm.tres" id="49_fgb6j"]
 [ext_resource type="Texture2D" uid="uid://dx1ftrdkgahix" path="res://Graphics/UI/Buttons/checkmark.gif" id="50_5x1ur"]
+[ext_resource type="StyleBox" uid="uid://c2nr6ps8ywp6u" path="res://Graphics/Portraits/char11_hover.tres" id="50_lg34f"]
+[ext_resource type="StyleBox" uid="uid://cx6us4hk5rihn" path="res://Graphics/Portraits/char11_pressed.tres" id="51_2qk7l"]
+[ext_resource type="StyleBox" uid="uid://c5j6vnrsbku2c" path="res://Graphics/Portraits/char11_disabled.tres" id="52_1nnax"]
 [ext_resource type="Texture2D" uid="uid://d3iluihwudemd" path="res://Graphics/UI/Buttons/nextpage1.gif" id="53_nxpqg"]
 [ext_resource type="Texture2D" uid="uid://jxfqns4w7odu" path="res://Graphics/UI/Buttons/prevpage1.gif" id="54_3kqi3"]
 [ext_resource type="Texture2D" uid="uid://cqpc0b17bluvo" path="res://Graphics/Portraits/close_button_focus.png" id="60_8dyux"]
@@ -106,8 +118,14 @@
 [ext_resource type="FontFile" uid="uid://c3ydk7hrndnp" path="res://fonts/fusion-pixel-12px-monospaced-ko.ttf" id="88_nqh1j"]
 [ext_resource type="Script" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="88_uirqp"]
 [ext_resource type="StyleBox" uid="uid://o8obnurl30d" path="res://buttonpanel_temp.tres" id="93_7vlf7"]
+[ext_resource type="Script" path="res://CharCardsContainer.gd" id="94_5vrqc"]
 [ext_resource type="StyleBox" uid="uid://t6e1c0y5w72l" path="res://Graphics/UI/Buttons/panel_hover.tres" id="98_munj6"]
+[ext_resource type="Script" path="res://CharPerksContainer.gd" id="100_8isdj"]
+[ext_resource type="Script" path="res://CusDeckSettings.gd" id="103_3layb"]
+[ext_resource type="Texture2D" uid="uid://b0yrc3qqgssdp" path="res://Graphics/UI/progressbars/SimpleBar1.png" id="103_5t7q2"]
+[ext_resource type="Texture2D" uid="uid://c25yx1qexmobt" path="res://Graphics/UI/progressbars/SimpleBar2.png" id="104_m7al2"]
 [ext_resource type="StyleBox" uid="uid://bdsafmmo3tr8q" path="res://Graphics/UI/Buttons/skill_hover.tres" id="104_wbtj6"]
+[ext_resource type="Texture2D" uid="uid://bnk1o7gsxlb6k" path="res://Graphics/UI/popup/message_dir.png" id="106_shsrb"]
 [ext_resource type="Texture2D" uid="uid://bpwgl2dnxlk7e" path="res://Graphics/UI/consumable/pill_focus.png" id="107_orvh3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x5ifu"]
@@ -332,6 +350,39 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66fha"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u0ln4"]
+texture = SubResource("CompressedTexture2D_66fha")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.451558, 0.161099, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2xhso"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svsst"]
+texture = SubResource("CompressedTexture2D_2xhso")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1.82897e-06, 0.663706, 0.251603, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uxnj7"]
+load_path = "res://.godot/imported/panellikebutton1.png-0f57cbd31314f85ae0ca9d92dc08af45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sw6nb"]
+texture = SubResource("CompressedTexture2D_uxnj7")
+texture_margin_left = 3.0
+texture_margin_top = 4.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1.56425e-07, 0.325386, 0.107274, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o40ib"]
 texture = ExtResource("41_l4584")
 texture_margin_left = 2.0
@@ -345,6 +396,56 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7rgx3"]
+texture = ExtResource("14_fm3kg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g6lkh"]
+texture = ExtResource("15_2uqie")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m701g"]
+texture = ExtResource("16_0j0j4")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2uqmb"]
+load_path = "res://.godot/imported/toggle_focus.png-80cd0d2932aa9837be2d600655c45646.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4xhhn"]
+texture = SubResource("CompressedTexture2D_2uqmb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m24q5"]
+texture = ExtResource("14_fm3kg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iwxrw"]
+texture = ExtResource("14_fm3kg")
+
+[sub_resource type="ImageTexture" id="ImageTexture_w8mdp"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_f4221"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_hllng"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_m7ejg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xx7u8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wu2h4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6pmel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ph2xs"]
+texture = ExtResource("14_fm3kg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j7ktj"]
+texture = ExtResource("15_2uqie")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gfudj"]
+texture = ExtResource("16_0j0j4")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4dbc3"]
+load_path = "res://.godot/imported/toggle_focus.png-80cd0d2932aa9837be2d600655c45646.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mihsb"]
+texture = SubResource("CompressedTexture2D_4dbc3")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8o3p"]
 texture = ExtResource("4_ax8rj")
@@ -1662,10 +1763,10 @@ autostart = true
 
 [node name="TitleImg" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(704, 356)
-offset_left = 77.0
-offset_top = 122.0
-offset_right = 781.0
-offset_bottom = 478.0
+offset_left = 56.0
+offset_top = 111.0
+offset_right = 760.0
+offset_bottom = 467.0
 mouse_filter = 2
 texture = ExtResource("4_pn7dy")
 
@@ -2051,7 +2152,7 @@ layout_mode = 2
 offset_left = 577.0
 offset_top = 26.0
 offset_right = 661.0
-offset_bottom = 391.0
+offset_bottom = 390.0
 theme = ExtResource("2_qlwv4")
 
 [node name="CharContainer" type="VBoxContainer" parent="ConfirmScreen/ScrollContainerChar"]
@@ -2119,6 +2220,36 @@ theme_override_styles/pressed = ExtResource("34_xembr")
 theme_override_styles/disabled = ExtResource("35_lduwr")
 toggle_mode = true
 
+[node name="Char8" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("37_bqwlk")
+theme_override_styles/hover = ExtResource("38_ljggs")
+theme_override_styles/pressed = ExtResource("39_nok1c")
+theme_override_styles/disabled = ExtResource("40_ktyri")
+toggle_mode = true
+
+[node name="Char9" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("41_k11d2")
+theme_override_styles/hover = ExtResource("42_0e754")
+theme_override_styles/pressed = ExtResource("43_r26er")
+theme_override_styles/disabled = ExtResource("44_rnely")
+toggle_mode = true
+
+[node name="Char10" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = ExtResource("45_nd1x2")
+theme_override_styles/hover = ExtResource("46_bwsmb")
+theme_override_styles/pressed = ExtResource("47_p05n7")
+theme_override_styles/disabled = ExtResource("48_sefoj")
+toggle_mode = true
+
 [node name="Char7" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -2129,14 +2260,14 @@ theme_override_styles/pressed = ExtResource("38_lijww")
 theme_override_styles/disabled = ExtResource("39_ffta0")
 toggle_mode = true
 
-[node name="Char8" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
+[node name="Char11" type="Button" parent="ConfirmScreen/ScrollContainerChar/CharContainer"]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 focus_mode = 0
-theme_override_styles/normal = ExtResource("14_74ebb")
-theme_override_styles/hover = ExtResource("15_cscky")
-theme_override_styles/pressed = ExtResource("16_8ssmn")
-theme_override_styles/disabled = ExtResource("19_61auo")
+theme_override_styles/normal = ExtResource("49_fgb6j")
+theme_override_styles/hover = ExtResource("50_lg34f")
+theme_override_styles/pressed = ExtResource("51_2qk7l")
+theme_override_styles/disabled = ExtResource("52_1nnax")
 toggle_mode = true
 
 [node name="HBoxContainer2" type="VBoxContainer" parent="ConfirmScreen"]
@@ -2937,42 +3068,47 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_5hitu")
 [node name="PreviewFrameCont" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton"]
 visible = false
 anchors_preset = 0
-offset_left = -537.0
-offset_top = -185.0
-offset_right = -497.0
-offset_bottom = -145.0
+offset_left = -540.0
+offset_top = -224.0
+offset_right = -500.0
+offset_bottom = -184.0
 mouse_filter = 2
 
 [node name="PreviewFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewFrameCont" instance=ExtResource("34_jtrrp")]
 layout_mode = 0
 offset_right = 617.0
-offset_bottom = 308.0
+offset_bottom = 310.0
+mouse_filter = 0
 
 [node name="CharPreview" type="VBoxContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton"]
 visible = false
 top_level = true
 z_index = 2
 layout_mode = 0
-offset_left = 339.0
-offset_top = 247.0
-offset_right = 804.0
-offset_bottom = 528.0
+offset_left = 336.0
+offset_top = 117.0
+offset_right = 801.0
+offset_bottom = 576.0
+mouse_filter = 2
 
 [node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview"]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/Control"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/Control/Control" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0.717647, 1, 0.74902, 0.631373)
 layout_mode = 0
 offset_right = 609.0
 offset_bottom = 35.0
+mouse_filter = 0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/Control"]
 layout_mode = 0
@@ -2980,6 +3116,7 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 277.0
 offset_bottom = 46.0
+mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.0196078, 0.105882, 0.0392157, 1)
 bbcode_enabled = true
@@ -3001,6 +3138,7 @@ text = "X"
 self_modulate = Color(0, 0.0627451, 0, 1)
 custom_minimum_size = Vector2(465, 156.97)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="CharCardsPreviewPanel" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview"]
 self_modulate = Color(0, 0.0627451, 0, 1)
@@ -3015,6 +3153,7 @@ offset_left = 4.0
 offset_top = 4.0
 offset_right = 44.0
 offset_bottom = 44.0
+mouse_filter = 2
 
 [node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/Control" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0, 0.196078, 0.0509804, 0.631373)
@@ -3028,20 +3167,27 @@ offset_left = 8.0
 offset_top = 7.0
 offset_right = 279.0
 offset_bottom = 47.0
+mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.392157, 0.960784, 0.533333, 1)
 bbcode_enabled = true
 text = "CARDS"
 
-[node name="CharCardsContainer" type="GridContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 31.0
-offset_right = 8.0
-offset_bottom = 31.0
-columns = 10
+offset_left = 5.0
+offset_top = 33.0
+offset_right = 603.0
+offset_bottom = 151.0
+mouse_filter = 2
 
-[node name="CharCardDisplay0" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer" node_paths=PackedStringArray("start_screen")]
+[node name="CharCardsContainer" type="GridContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer"]
+layout_mode = 2
+mouse_filter = 2
+columns = 10
+script = ExtResource("94_5vrqc")
+
+[node name="CharCardDisplay0" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer" node_paths=PackedStringArray("start_screen")]
 visible = false
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
@@ -3049,9 +3195,9 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_5va8g")
 theme_override_styles/focus = ExtResource("104_wbtj6")
 script = ExtResource("39_pmt24")
-start_screen = NodePath("../../../../../../../..")
+start_screen = NodePath("../../../../../../../../..")
 
-[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0"]
+[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0"]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 5.0
@@ -3060,9 +3206,10 @@ offset_bottom = 51.0
 mouse_filter = 2
 texture = ExtResource("39_xq1my")
 
-[node name="SkillTooltip" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0"]
+[node name="SkillTooltip" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0"]
 visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
+top_level = true
 z_index = 3
 layout_mode = 0
 offset_top = -202.667
@@ -3070,12 +3217,12 @@ offset_right = 330.0
 offset_bottom = -4.66666
 theme_override_styles/panel = SubResource("StyleBoxTexture_ndggr")
 
-[node name="TooltipTitleHolder" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="TooltipTitleHolder" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="NameTooltipFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
+[node name="NameTooltipFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3085,7 +3232,7 @@ offset_right = 322.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
+[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3095,7 +3242,7 @@ offset_right = 316.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="TextureRect3" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
+[node name="TextureRect3" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3105,7 +3252,7 @@ offset_right = 316.0
 offset_bottom = 126.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="DescTooltipFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
+[node name="DescTooltipFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/TooltipTitleHolder"]
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3115,7 +3262,7 @@ offset_right = 322.0
 offset_bottom = 134.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="TooltipNameTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="TooltipNameTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 layout_mode = 0
 offset_left = 277.0
 offset_top = 17.0
@@ -3128,7 +3275,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]NAME"
 
-[node name="TooltipName" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="TooltipName" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
@@ -3141,7 +3288,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]BUY"
 
-[node name="TooltipDescTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="TooltipDescTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 layout_mode = 0
 offset_left = 278.0
 offset_top = 105.0
@@ -3154,7 +3301,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]DESC"
 
-[node name="TooltipDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="TooltipDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 106.0
@@ -3167,13 +3314,13 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "STOCK PRICE +10 "
 
-[node name="Type" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
+[node name="Type" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip"]
 anchors_preset = 0
 offset_top = 44.0
 offset_right = 40.0
 offset_bottom = 84.0
 
-[node name="TypePanelFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
+[node name="TypePanelFrame" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3183,7 +3330,7 @@ offset_right = 322.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
+[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3193,7 +3340,7 @@ offset_right = 316.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_i8225")
 
-[node name="TypeTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
+[node name="TypeTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
 layout_mode = 0
 offset_left = 267.0
 offset_top = 16.0
@@ -3206,7 +3353,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]TYPE"
 
-[node name="TypeDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
+[node name="TypeDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0/SkillTooltip/Type"]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 17.0
@@ -3219,10 +3366,24 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "BULL"
 
+[node name="CustomAddCardsButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview"]
+layout_mode = 0
+offset_left = 543.0
+offset_top = 4.0
+offset_right = 603.0
+offset_bottom = 28.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_u0ln4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svsst")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sw6nb")
+text = "ADD"
+
 [node name="CharPerksPreview" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview"]
 self_modulate = Color(0, 0.0627451, 0, 1)
-custom_minimum_size = Vector2(465, 82)
+custom_minimum_size = Vector2(465, 100)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="CharPerksPreviewPanel" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview"]
 self_modulate = Color(0, 0.0627451, 0, 1)
@@ -3238,6 +3399,7 @@ offset_left = 4.0
 offset_top = 4.0
 offset_right = 44.0
 offset_bottom = 44.0
+mouse_filter = 2
 
 [node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/Control" instance=ExtResource("34_jtrrp")]
 self_modulate = Color(0, 0.196078, 0.0509804, 0.631373)
@@ -3251,29 +3413,36 @@ offset_left = 8.0
 offset_top = 7.0
 offset_right = 279.0
 offset_bottom = 47.0
+mouse_filter = 2
 theme = ExtResource("2_qlwv4")
 theme_override_colors/default_color = Color(0.3936, 0.96, 0.5352, 1)
 bbcode_enabled = true
 text = "PERKS"
 
-[node name="CharPerksContainer" type="GridContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 30.0
-offset_right = 604.0
-offset_bottom = 146.0
-columns = 10
+offset_left = 5.0
+offset_top = 32.0
+offset_right = 602.0
+offset_bottom = 95.0
+mouse_filter = 2
 
-[node name="CharPerkDisplay0" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer" node_paths=PackedStringArray("start_screen")]
+[node name="CharPerksContainer" type="GridContainer" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer"]
+layout_mode = 2
+mouse_filter = 2
+columns = 10
+script = ExtResource("100_8isdj")
+
+[node name="CharPerkDisplay0" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer" node_paths=PackedStringArray("start_screen")]
 visible = false
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/focus = ExtResource("86_wuysq")
 script = ExtResource("41_ge1pv")
-start_screen = NodePath("../../../../../../../..")
+start_screen = NodePath("../../../../../../../../..")
 
-[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0"]
+[node name="TextureRect" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0"]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 5.0
@@ -3281,10 +3450,11 @@ offset_right = 51.0
 offset_bottom = 51.0
 texture = ExtResource("39_xq1my")
 
-[node name="PassiveTooltip1" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0"]
+[node name="PassiveTooltip1" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0"]
 visible = false
 self_modulate = Color(1, 0.768627, 0.396078, 0.2)
-z_index = 1
+top_level = true
+z_index = 5
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
 offset_top = -159.0
@@ -3292,12 +3462,12 @@ offset_right = 300.0
 offset_bottom = -5.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_o40ib")
 
-[node name="TooltipTitleHolder" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="TooltipTitleHolder" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="NameTooltip" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="NameTooltip" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
@@ -3307,7 +3477,7 @@ offset_right = 220.0
 offset_bottom = 42.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="TextureRect5" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect5" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 visible = false
 modulate = Color(0.207843, 0.176471, 0.0588235, 1)
 custom_minimum_size = Vector2(285, 20)
@@ -3318,7 +3488,7 @@ offset_right = 220.0
 offset_bottom = 102.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="PassiveDescTooltipFrame1" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="PassiveDescTooltipFrame1" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.0666667, 0.0823529, 0.0901961, 1)
 custom_minimum_size = Vector2(285, 20)
 layout_mode = 0
@@ -3328,7 +3498,7 @@ offset_right = 292.0
 offset_bottom = 146.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.036, 0.168, 0.18, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3338,7 +3508,7 @@ offset_right = 286.0
 offset_bottom = 37.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="TextureRect2" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect2" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 visible = false
 modulate = Color(0.140995, 0.117569, 0.0303549, 1)
 custom_minimum_size = Vector2(40, 20)
@@ -3349,7 +3519,7 @@ offset_right = 286.0
 offset_bottom = 82.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="TextureRect3" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
+[node name="TextureRect3" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1/TooltipTitleHolder"]
 modulate = Color(0.12549, 0.14902, 0.156863, 1)
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 0
@@ -3359,7 +3529,7 @@ offset_right = 286.0
 offset_bottom = 81.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xa60a")
 
-[node name="TooltipNameTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="TooltipNameTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 244.0
 offset_top = 17.0
@@ -3372,7 +3542,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]NAME"
 
-[node name="TooltipDescTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="TooltipDescTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 244.0
 offset_top = 60.0
@@ -3385,7 +3555,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[center]DESC"
 
-[node name="TooltipCostTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="TooltipCostTag" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 visible = false
 layout_mode = 0
 offset_left = 241.0
@@ -3399,7 +3569,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "TRAIT"
 
-[node name="PassiveTooltipName1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="PassiveTooltipName1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
@@ -3412,7 +3582,7 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[left][color=white][b]RISK TAKER"
 
-[node name="PassiveTooltipCost1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="PassiveTooltipCost1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 visible = false
 layout_mode = 0
 offset_left = 15.0
@@ -3427,7 +3597,7 @@ bbcode_enabled = true
 text = "[color=darkgoldenrod]NONE[/color]
 EARNED IN 3 DAY(S)"
 
-[node name="PassiveTooltipDesc1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
+[node name="PassiveTooltipDesc1" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0/PassiveTooltip1"]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 60.0
@@ -3439,6 +3609,515 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "X2 LEVERAGE ON SELL."
+
+[node name="CustomAddPerksButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview"]
+layout_mode = 0
+offset_left = 543.0
+offset_top = 4.0
+offset_right = 603.0
+offset_bottom = 28.0
+theme = ExtResource("2_qlwv4")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_u0ln4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svsst")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sw6nb")
+text = "ADD"
+
+[node name="CharCustomPreview" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview"]
+self_modulate = Color(0, 0.0627451, 0, 1)
+custom_minimum_size = Vector2(465, 156.97)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CharCustomPreviewPanel" type="Panel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview"]
+self_modulate = Color(0, 0.0627451, 0, 1)
+layout_mode = 2
+offset_right = 609.0
+offset_bottom = 157.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_6gau2")
+
+[node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel"]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="PriceVarFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/Control" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0, 0.196078, 0.0509804, 0.631373)
+layout_mode = 0
+offset_right = 599.0
+offset_bottom = 24.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 279.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.392157, 0.960784, 0.533333, 1)
+bbcode_enabled = true
+text = "CUSTOM SETTINGS"
+
+[node name="CusDeckSettings" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel" node_paths=PackedStringArray("start_screen")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("103_3layb")
+start_screen = NodePath("../../../../../../..")
+
+[node name="CusAllPools" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 92.0
+offset_right = 10.0
+offset_bottom = 124.0
+mouse_filter = 2
+
+[node name="CusAllPoolButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_right = 249.0
+offset_bottom = 16.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7rgx3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g6lkh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m701g")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4xhhn")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "SPAWN ALL TYPES"
+script = ExtResource("23_di2t0")
+
+[node name="CusCanSkipCardSel" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 127.0
+offset_right = 10.0
+offset_bottom = 159.0
+mouse_filter = 2
+
+[node name="CusCanSkipButtonButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_right = 249.0
+offset_bottom = 16.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7rgx3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g6lkh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m701g")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4xhhn")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CAN SKIP CARD SELECTION"
+script = ExtResource("23_di2t0")
+
+[node name="CusStackingBalance" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 344.0
+offset_top = 91.0
+offset_right = 344.0
+offset_bottom = 123.0
+mouse_filter = 2
+
+[node name="CusStackingBalanceButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_right = 249.0
+offset_bottom = 16.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7rgx3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g6lkh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m701g")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4xhhn")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "KEEP BALANCE THROUGH WEEKS"
+script = ExtResource("23_di2t0")
+
+[node name="CusFluidTarget" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 344.0
+offset_top = 112.0
+offset_right = 344.0
+offset_bottom = 144.0
+mouse_filter = 2
+
+[node name="CusFluidTargetButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_right = 249.0
+offset_bottom = 16.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7rgx3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g6lkh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m701g")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_m24q5")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4xhhn")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "BALANCE-BASED TARGET"
+script = ExtResource("23_di2t0")
+
+[node name="CusDeductBalance" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 344.0
+offset_top = 133.0
+offset_right = 344.0
+offset_bottom = 165.0
+mouse_filter = 2
+
+[node name="CusDeductBalanceButton" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+layout_mode = 0
+offset_left = 233.0
+offset_right = 249.0
+offset_bottom = 16.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme = ExtResource("2_qlwv4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7rgx3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g6lkh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m701g")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_iwxrw")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4xhhn")
+toggle_mode = true
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0.356863, 1, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "DEDUCT BALANCE AT WEEK END"
+script = ExtResource("23_di2t0")
+
+[node name="TargetModiEarly" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -61.0
+offset_top = -183.0
+offset_right = -21.0
+offset_bottom = -143.0
+mouse_filter = 2
+
+[node name="TargetModiEarlyButton" type="TextureProgressBar" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly"]
+modulate = Color(0, 0.623529, 0.235294, 1)
+layout_mode = 0
+offset_left = 70.0
+offset_top = 229.0
+offset_right = 280.0
+offset_bottom = 243.0
+scale = Vector2(1.2, 1.185)
+mouse_filter = 2
+min_value = -1.0
+max_value = 10.0
+step = 0.1
+texture_under = ExtResource("103_5t7q2")
+texture_progress = ExtResource("104_m7al2")
+
+[node name="TargetEarlyTitle" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 215.0
+offset_right = 320.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TARGET MULT (EARLY)"
+
+[node name="TargetEarlyText" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 215.0
+offset_right = 321.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[right]+10.0X"
+
+[node name="TargetEarlySlider" type="HSlider" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 230.0
+offset_right = 321.0
+offset_bottom = 245.0
+focus_mode = 0
+theme_override_icons/grabber = SubResource("ImageTexture_w8mdp")
+theme_override_icons/grabber_highlight = SubResource("ImageTexture_f4221")
+theme_override_icons/grabber_disabled = SubResource("ImageTexture_hllng")
+theme_override_icons/tick = SubResource("ImageTexture_m7ejg")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_xx7u8")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_wu2h4")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_6pmel")
+min_value = -1.0
+max_value = 10.0
+step = 0.1
+value = 10.0
+
+[node name="TargetEarlySliderButtonPlus" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 234.0
+offset_top = 16.0
+offset_right = 257.0
+offset_bottom = 39.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ph2xs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j7ktj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gfudj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mihsb")
+text = "+"
+
+[node name="TargetEarlySliderButtonMinus" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = -1.0
+offset_top = 16.0
+offset_right = 22.0
+offset_bottom = 39.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ph2xs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j7ktj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gfudj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mihsb")
+text = "-"
+
+[node name="TargetModiBase" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 273.0
+offset_top = -183.0
+offset_right = 313.0
+offset_bottom = -143.0
+mouse_filter = 2
+
+[node name="TargetModiButton" type="TextureProgressBar" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase"]
+modulate = Color(0, 0.623529, 0.235294, 1)
+layout_mode = 0
+offset_left = 70.0
+offset_top = 229.0
+offset_right = 280.0
+offset_bottom = 243.0
+scale = Vector2(1.2, 1.185)
+mouse_filter = 2
+min_value = -1.0
+max_value = 10.0
+step = 0.1
+texture_under = ExtResource("103_5t7q2")
+texture_progress = ExtResource("104_m7al2")
+
+[node name="TargetModiTitle" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 215.0
+offset_right = 320.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TARGET MULT (BASE)"
+
+[node name="TargetModiCurrent" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 215.0
+offset_right = 321.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(0, 0.623529, 0.235294, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[right]10%"
+
+[node name="TargetModiSlider" type="HSlider" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 230.0
+offset_right = 321.0
+offset_bottom = 245.0
+focus_mode = 0
+theme_override_icons/grabber = SubResource("ImageTexture_w8mdp")
+theme_override_icons/grabber_highlight = SubResource("ImageTexture_f4221")
+theme_override_icons/grabber_disabled = SubResource("ImageTexture_hllng")
+theme_override_icons/tick = SubResource("ImageTexture_m7ejg")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_xx7u8")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_wu2h4")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_6pmel")
+min_value = -1.0
+max_value = 10.0
+step = 0.1
+
+[node name="TargetModiButtonPlus" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 233.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 39.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ph2xs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j7ktj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gfudj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mihsb")
+text = "+"
+
+[node name="TargetModiButtonMinus" type="Button" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider"]
+modulate = Color(0.0117647, 1, 0.396078, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = -2.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 39.0
+scale = Vector2(0.8, 0.8)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ph2xs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j7ktj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gfudj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mihsb")
+text = "-"
+
+[node name="Tooltip" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1302.0
+offset_top = -10.0
+offset_right = 1342.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip"]
+anchors_preset = 0
+offset_left = -171.0
+offset_right = -131.0
+offset_bottom = 40.0
+
+[node name="TutoMessageFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip/Control" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0.807843, 1, 0.74902, 0.403922)
+layout_mode = 0
+offset_right = 358.0
+offset_bottom = 46.0
+
+[node name="Desc" type="Control" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip/Control/TutoMessageFrame"]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="DescFrame" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip/Control/TutoMessageFrame/Desc" instance=ExtResource("34_jtrrp")]
+self_modulate = Color(0, 0.133333, 0.027451, 1)
+layout_mode = 0
+offset_right = 347.0
+offset_bottom = 33.0
+
+[node name="TooltipDesc" type="RichTextLabel" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip/Control/TutoMessageFrame/Desc/DescFrame"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 341.0
+offset_bottom = 221.0
+mouse_filter = 2
+theme = ExtResource("2_qlwv4")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "TOGGLES FULLSCREEN"
+
+[node name="tooltipArrow" type="TextureRect" parent="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/Tooltip/Control/TutoMessageFrame"]
+modulate = Color(1, 1, 1, 0.509804)
+layout_mode = 0
+offset_left = 163.0
+offset_top = 47.0
+offset_right = 203.0
+offset_bottom = 87.0
+scale = Vector2(0.8, 0.8)
+mouse_filter = 2
+texture = ExtResource("106_shsrb")
 
 [node name="ControllerUI" type="Control" parent="ConfirmScreen/ConfirmNoData"]
 anchors_preset = 0
@@ -4682,10 +5361,10 @@ text = "+POSITIVE CANDLES"
 [node name="PosiBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/PositiveBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 272612.0
-offset_top = 136375.0
-offset_right = 136574.0
-offset_bottom = 136667.0
+offset_left = 304244.0
+offset_top = 152191.0
+offset_right = 152390.0
+offset_bottom = 152483.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -4724,10 +5403,10 @@ text = " -NEGATIVE CANDLES"
 [node name="NegaBarColorSelect" type="ColorPicker" parent="TranslateMenu/CustomizeBars/HBoxContainer/NegativeBarColorButton"]
 visible = false
 layout_mode = 0
-offset_left = 272612.0
-offset_top = 136373.0
-offset_right = 136574.0
-offset_bottom = 136665.0
+offset_left = 304244.0
+offset_top = 152189.0
+offset_right = 152390.0
+offset_bottom = 152481.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("2_qlwv4")
 can_add_swatches = false
@@ -5339,6 +6018,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_omvp0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7lhf1")
 
 [node name="CollectionsCategories" type="Control" parent="Collections"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 427.0
@@ -5533,10 +6213,10 @@ text = "<"
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 538.0
-offset_top = 322.0
-offset_right = 578.0
-offset_bottom = 362.0
+offset_left = 523.0
+offset_top = 502.0
+offset_right = 563.0
+offset_bottom = 542.0
 
 [node name="bg" type="Control" parent="Collections/CollectionsCardsMenu"]
 anchors_preset = 0
@@ -6004,10 +6684,10 @@ text = "BULL"
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 556.0
-offset_top = 327.0
-offset_right = 596.0
-offset_bottom = 367.0
+offset_left = 535.0
+offset_top = 520.0
+offset_right = 575.0
+offset_bottom = 560.0
 
 [node name="bg" type="Control" parent="Collections/CollectionsPerksMenu"]
 anchors_preset = 0
@@ -6144,7 +6824,7 @@ texture = ExtResource("71_7kyt8")
 visible = false
 self_modulate = Color(1, 0.768627, 0.396078, 0.2)
 top_level = true
-z_index = 1
+z_index = 10
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
 offset_top = -159.0
@@ -6669,10 +7349,16 @@ wait_time = 3.0
 [connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char5" to="." method="_on_char_5_pressed"]
 [connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char6" to="." method="_on_char_6_focus_entered"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char6" to="." method="_on_char_6_pressed"]
-[connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char7" to="." method="_on_char_7_focus_entered"]
-[connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char7" to="." method="_on_char_7_pressed"]
 [connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char8" to="." method="_on_char_8_focus_entered"]
 [connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char8" to="." method="_on_char_8_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char9" to="." method="_on_char_9_focus_entered"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char9" to="." method="_on_char_9_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char10" to="." method="_on_char_10_focus_entered"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char10" to="." method="_on_char_10_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char7" to="." method="_on_char_7_focus_entered"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char7" to="." method="_on_char_7_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char11" to="." method="_on_char_11_focus_entered"]
+[connection signal="pressed" from="ConfirmScreen/ScrollContainerChar/CharContainer/Char11" to="." method="_on_char_11_pressed"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_entered"]
 [connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData_Locked/ProfilePicFrame" to="." method="_on_profile_pic_frame_mouse_exited"]
 [connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData_Locked/PrevProfileImageLock" to="." method="_on_prev_profile_image_mouse_entered"]
@@ -6700,14 +7386,68 @@ wait_time = 3.0
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton" to="." method="_on_preview_hover_button_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/PreviewBlocker" to="." method="_on_preview_blocker_pressed"]
 [connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/Control/ClosePreviewButton" to="." method="_on_close_preview_button_pressed"]
-[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" method="_on_focus_entered"]
-[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" method="_on_focus_exited"]
-[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/CharCardsContainer/CharCardDisplay0" method="_on_mouse_exited"]
-[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" method="_on_focus_entered"]
-[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" method="_on_focus_exited"]
-[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/CharPerksContainer/CharPerkDisplay0" method="_on_mouse_exited"]
+[connection signal="child_entered_tree" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer" method="_on_child_entered_tree"]
+[connection signal="child_exiting_tree" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer" method="_on_child_exiting_tree"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" method="_on_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" method="_on_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" method="_on_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CharCardsPreviewPanel/ScrollContainer/CharCardsContainer/CharCardDisplay0" method="_on_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCardsPreview/CustomAddCardsButton" to="." method="_on_custom_add_cards_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" method="_on_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" method="_on_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" method="_on_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CharPerksPreviewPanel/ScrollContainer/CharPerksContainer/CharPerkDisplay0" method="_on_pressed"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharPerksPreview/CustomAddPerksButton" to="." method="_on_custom_add_perks_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_all_pool_button_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_all_pool_button_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_all_pool_button_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_all_pool_button_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_all_pool_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_can_skip_button_button_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_can_skip_button_button_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_can_skip_button_button_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_can_skip_button_button_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_can_skip_button_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_stacking_balance_button_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_stacking_balance_button_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_stacking_balance_button_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_stacking_balance_button_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_stacking_balance_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_fluid_target_button_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_fluid_target_button_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_fluid_target_button_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_fluid_target_button_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_fluid_target_button_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_deduct_balance_button_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_deduct_balance_button_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_deduct_balance_button_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_deduct_balance_button_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_cus_deduct_balance_button_pressed"]
+[connection signal="drag_ended" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_drag_ended"]
+[connection signal="value_changed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_value_changed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_plus_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_plus_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_plus_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_plus_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_plus_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_minus_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_minus_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_minus_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_minus_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_early_slider_button_minus_pressed"]
+[connection signal="drag_ended" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_slider_drag_ended"]
+[connection signal="value_changed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_slider_value_changed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_plus_focus_entered"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_plus_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_plus_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonPlus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_plus_pressed"]
+[connection signal="focus_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_minus_focus_entered"]
+[connection signal="focus_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_minus_focus_exited"]
+[connection signal="mouse_entered" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_minus_mouse_entered"]
+[connection signal="mouse_exited" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_minus_mouse_exited"]
+[connection signal="pressed" from="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus" to="ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings" method="_on_target_modi_button_minus_pressed"]
 [connection signal="mouse_entered" from="StatsScreen/StatsButtons/StatsResetButton" to="." method="_on_stats_reset_button_mouse_entered"]
 [connection signal="pressed" from="StatsScreen/StatsButtons/StatsResetButton" to="." method="_on_stats_reset_button_pressed"]
 [connection signal="mouse_entered" from="StatsScreen/StatsButtons/StatsCloseButton" to="." method="_on_stats_close_button_mouse_entered"]
@@ -6721,8 +7461,8 @@ wait_time = 3.0
 [connection signal="pressed" from="TranslateMenu/GridContainer/KoreanButton" to="." method="_on_korean_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ChnSimpButton" to="." method="_on_chn_simp_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/JapaneseButton" to="." method="_on_japanese_button_pressed"]
-[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_chn_tra_button_pressed"]
+[connection signal="pressed" from="TranslateMenu/GridContainer/DeButton" to="." method="_on_de_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/SpaButton" to="." method="_on_spa_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/FraButton" to="." method="_on_fra_button_pressed"]
 [connection signal="pressed" from="TranslateMenu/GridContainer/ItaButton" to="." method="_on_ita_button_pressed"]
@@ -6782,12 +7522,14 @@ wait_time = 3.0
 [connection signal="focus_exited" from="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" to="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" method="_on_focus_exited"]
 [connection signal="mouse_entered" from="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" to="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" to="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" method="_on_mouse_exited"]
+[connection signal="pressed" from="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" to="Collections/CollectionsCardsMenu/CollectionCardsPreview/CollectionCardsPreviewPanel/CollectionCardsContainer/CollectionCardDisplay0" method="_on_pressed"]
 [connection signal="pressed" from="Collections/CollectionsPerksMenu/CollectionCardsTopBar/CollectionPerksClose" to="." method="_on_collection_perks_close_pressed"]
 [connection signal="pressed" from="Collections/CollectionsPerksMenu/CollectionCardsTopBar/CollectionPerksBack" to="." method="_on_collection_perks_back_pressed"]
 [connection signal="focus_entered" from="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" to="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" method="_on_focus_entered"]
 [connection signal="focus_exited" from="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" to="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" method="_on_focus_exited"]
 [connection signal="mouse_entered" from="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" to="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" to="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" method="_on_mouse_exited"]
+[connection signal="pressed" from="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" to="Collections/CollectionsPerksMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollContainer/CollectionPerksContainer/CollectionPerkDisplay0" method="_on_pressed"]
 [connection signal="pressed" from="Collections/CollectionsPillsMenu/CollectionCardsTopBar/CollectionPillsClose" to="." method="_on_collection_perks_close_pressed"]
 [connection signal="pressed" from="Collections/CollectionsPillsMenu/CollectionCardsTopBar/CollectionPillsBack" to="." method="_on_collection_perks_back_pressed"]
 [connection signal="focus_entered" from="Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1/CollectionPillsContainer/CollectionPillDisplay0" to="Collections/CollectionsPillsMenu/CollectionPerksPreview/CollectionPerksPreviewPanel/ScrollPillsContainer1/CollectionPillsContainer/CollectionPillDisplay0" method="_on_focus_entered"]

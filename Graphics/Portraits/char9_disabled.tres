@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://bvqb8swrr5s1t"]
+
+[ext_resource type="Texture2D" uid="uid://dv86wy0iftawm" path="res://Graphics/Portraits/absolute.png" id="1_2pcax"]
+
+[resource]
+texture = ExtResource("1_2pcax")
+modulate_color = Color(0.129412, 0.129412, 0.129412, 1)

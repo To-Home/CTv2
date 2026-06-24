@@ -379,9 +379,11 @@ func aftermath():
 				mainscreen.newday_animation.play("ScreenShake_Green_lessflash")
 				
 				
-			
-			mainscreen.balance = 1000
-			
+			if mainscreen.cus_stacking_balance == false:
+				mainscreen.balance = 1000
+			elif mainscreen.cus_deduct_balance == true:
+				mainscreen.balance -= mainscreen.week_due_debt
+				
 			mainscreen.today_rework_day += 1
 			mainscreen.alt_data += 0.1
 			mainscreen.next_button_control.visible = true
@@ -409,7 +411,13 @@ func aftermath():
 			audio.play()
 			await get_tree().create_timer(0.3).timeout
 			mainscreen.fin_score = mainscreen.balance
-			mainscreen.balance = 1000
+			
+			if mainscreen.cus_stacking_balance == false:
+				mainscreen.balance = 1000
+			elif mainscreen.cus_deduct_balance == true:
+				mainscreen.balance -= mainscreen.week_due_debt
+				
+				
 			mainscreen.victory(tr("PROMOTED"))
 			
 			#REMOVE PASSIVE
@@ -445,20 +453,42 @@ func aftermath():
 		if mainscreen.difficulty != -1:
 			if debt_days.has(str(mainscreen.today_rework_day-1)) == true :
 				if mainscreen.today_rework_week <= 2:
-					mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					if mainscreen.cus_fluid_target_based_on_balance == false and mainscreen.portrait_id != 9:
+						mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					elif mainscreen.portrait_id == 9:
+						mainscreen.week_due_debt = pluto_debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					else:
+						mainscreen.week_due_debt = mainscreen.balance * debt_days_multbased[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
 				else:
-					print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
-					mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+					if mainscreen.cus_fluid_target_based_on_balance == false and mainscreen.portrait_id != 9:
+						print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
+						mainscreen.week_due_debt = debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+					elif mainscreen.portrait_id == 9:
+						mainscreen.week_due_debt = pluto_debt_days[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+					else:
+						mainscreen.week_due_debt = mainscreen.balance * debt_days_multbased[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+						
 			else:
 				mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 				
 		else:
 			if debt_days_easy.has(str(mainscreen.today_rework_day-1)) == true :
 				if mainscreen.today_rework_week <= 2:
-					mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					if mainscreen.cus_fluid_target_based_on_balance == false and mainscreen.portrait_id != 9:
+						mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					elif mainscreen.portrait_id == 9:
+						mainscreen.week_due_debt = pluto_debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
+					else:
+						mainscreen.week_due_debt = mainscreen.balance * debt_days_multbased_easy[str(mainscreen.today_rework_day-1)] * mainscreen.early_week_debt_mult
 				else:
-					print("base target is ", debt_days_easy[str(mainscreen.today_rework_day-1)])
-					mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+					if mainscreen.cus_fluid_target_based_on_balance == false and mainscreen.portrait_id != 9:
+						print("base target is ", debt_days[str(mainscreen.today_rework_day-1)])
+						mainscreen.week_due_debt = debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+					elif mainscreen.portrait_id == 9:
+						mainscreen.week_due_debt = pluto_debt_days_easy[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
+						
+					else:
+						mainscreen.week_due_debt = mainscreen.balance * debt_days_multbased_easy[str(mainscreen.today_rework_day-1)] * mainscreen.week_debt_mult
 			else:
 				mainscreen.week_due_debt *= (mainscreen.today_rework_day/2)
 		
@@ -534,6 +564,49 @@ var debt_days_easy : Dictionary = {
 	"80" : INF,
 }
 
+
+
+var pluto_debt_days_easy : Dictionary = {
+	"0" : 1300,#1.3 - 900; 1000
+	"5" : 2300,#1.9 - 900; 1300
+	"10" : 10000,#2.8 - 1000; 1900
+	"15" : 75000,#4.3 - 1000; 4000
+	"20" : 700000,#8.5; 15000
+	"25" : 14_000_000,#20; 100000
+	"30" : 100_000_000_000,#1_000_000
+	"35" : 1_000_000_000_000,#500; 100 000 000
+	"40" : 100_000_000_000_000_000_000,#5000
+	"46" : float(100_000_000_000_000_000_000_000_000_000),
+	"50" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"55" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : INF,
+	"70" : INF,
+	"75" : INF,
+	"80" : INF,
+}
+
+var pluto_debt_days : Dictionary = {
+	"0" : 1400,#1.3 - 900; 1000
+	"5" : 4500,#1.9 - 900; 1300
+	"10" : 50000,#2.8 - 1000; 1900
+	"15" : 1_000_000,#4.3 - 1000; 4000
+	"20" : 50_000_000,#8.5; 15000
+	"25" : 300_000_000_000,#20; 100000
+	"30" : 1_000_000_000_000_000,#1_000_000
+	"35" : 1_000_000_000_000_000_000_000_000,#500; 100 000 000
+	"40" : float(100_000_000_000_000_000_000_000_000_000_000),#5000
+	"46" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000),
+	"50" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"55" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : INF,
+	"70" : INF,
+	"75" : INF,
+	"80" : INF,
+}
+
+
 var debt_days : Dictionary = {
 	"0" : 1400,
 	"5" : 2100,
@@ -553,6 +626,50 @@ var debt_days : Dictionary = {
 	"75" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
 	"80" : INF,
 }
+
+
+var debt_days_multbased_easy : Dictionary = {
+	"0" : 1.3,
+	"5" : 1.9,
+	"10" : 2.8,
+	"15" : 4.3,
+	"20" : 8.5,
+	"25" : 20,
+	"30" : 100,
+	"35" : 500,
+	"40" : 5_000,
+	"46" : float(100_000),
+	"50" : float(100_000_000.00),
+	"55" : float(1_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"70" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"75" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"80" : INF,
+}
+
+
+
+var debt_days_multbased : Dictionary = {
+	"0" : 1.4,
+	"5" : 2.1,
+	"10" : 3.2,
+	"15" : 6,
+	"20" : 20,
+	"25" : 80,
+	"30" : 250,
+	"35" : 1000,
+	"40" : 10000,
+	"46" : float(1_000_000),
+	"50" : float(1_000_000_000.00),
+	"55" : float(1_000_000_000_000_000.00),
+	"60" : float(1_000_000_000_000_000_000_000_000_000_000_000.00),
+	"65" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"70" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"75" : float(1_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000.00),
+	"80" : INF,
+}
+
 
 
 func _on_tree_exiting():

@@ -1,6 +1,6 @@
 [gd_scene load_steps=43 format=3 uid="uid://crh2bqmjqss4q"]
 
-[ext_resource type="Theme" uid="uid://dhs1j5wyceehg" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
+[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="1_mnliy"]
 [ext_resource type="Script" path="res://settings.gd" id="1_se2t4"]
 [ext_resource type="Texture2D" uid="uid://ck0u413ixxmj1" path="res://Graphics/UI/popup/popupLarge.png" id="2_h882l"]
 [ext_resource type="Texture2D" uid="uid://b1g8767qwotec" path="res://Graphics/UI/popup/popupMedium.png" id="3_y6e1o"]
@@ -22,11 +22,11 @@ texture = ExtResource("8_uo40h")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcnmd"]
 texture = ExtResource("9_nmgf8")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2uqmb"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h1g5o"]
 load_path = "res://.godot/imported/toggle_focus.png-80cd0d2932aa9837be2d600655c45646.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cotq1"]
-texture = SubResource("CompressedTexture2D_2uqmb")
+texture = SubResource("CompressedTexture2D_h1g5o")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dgu2m"]
 texture = ExtResource("7_e5foq")

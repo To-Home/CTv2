@@ -251,7 +251,7 @@ func _ready():
 			
 		adjust_font_size(price_var_text, 25, 12, 9)
 		
-	if SaveNum.current_char == 2:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
 		buy_queued_button.visible = true
 		skip_round_button.visible = false
 		short_queued_button.visible = true
@@ -421,7 +421,11 @@ func _ready():
 		for x in SaveNum.all_difficulties[str(difficulty)]["perks"]:
 			add_new_passive_button(x)
 			
-			
+		
+
+		early_week_debt_mult += cus_early_week_debt_mult
+		week_debt_mult += cus_week_debt_mult
+		
 		if today_rework_week <= 2:
 			week_due_debt *= early_week_debt_mult
 		else:
@@ -956,10 +960,10 @@ func _input(event):
 #				cursed_shop_chance = 0
 #			else:
 #				cursed_shop_chance = 100
-			if rare_shop_chance == 100:
-				rare_shop_chance = 15
-			else:
-				rare_shop_chance = 100
+#			if rare_shop_chance == 100:
+#				rare_shop_chance = 15
+#			else:
+#				rare_shop_chance = 100
 			
 			#chart_title.add_theme_font_size_override("normal_font_size", chart_title.get_theme_font_size())
 		if event.is_action_pressed("ui_down"):
@@ -975,19 +979,23 @@ func _input(event):
 				end_day_shop._on_reroll_event_button_pressed(true)
 
 			else:
-				full_deck[str(randi_range(100000,10000000000))] = {
-					"index": int(2103),
-					"stack": 100000,
-					"tags": {},
-					"level": 10
-				}
-				
-				full_deck[str(randi_range(100000,10000000000))] = {
-					"index": int(2129),
-					"stack": 100000,
-					"tags": {},
-					"level": 10
-				}
+				ach_unlocked(8)
+				ach_unlocked(9)
+				ach_unlocked(10)
+				ach_unlocked(11)
+#				full_deck[str(randi_range(100000,10000000000))] = {
+#					"index": int(2103),
+#					"stack": 100000,
+#					"tags": {},
+#					"level": 10
+#				}
+#
+#				full_deck[str(randi_range(100000,10000000000))] = {
+#					"index": int(2129),
+#					"stack": 100000,
+#					"tags": {},
+#					"level": 10
+#				}
 				
 #
 #
@@ -1432,28 +1440,29 @@ var current_price = 0 :
 		var current_total = total_assets  + balance
 		gain_percent = ((current_total - day_start_grand_total) / day_start_grand_total) * 100
 		
-		if current_price >= 1000:
-			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
-			price_warning_text.text = tr("PRICE IS HIGHER THAN $1,000!
+		if portrait_id != 9:
+			if current_price >= 1000:
+				price_warning.visible = true
+				price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
+				price_warning_text.text = tr("PRICE IS HIGHER THAN $1,000!
 YOU MAY NOT BE ABLE TO BUY ADDITIONAL STOCKS")
 		
-		elif current_price >= 500:
-			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,1,0,0.79))
-			price_warning_text.text = tr("PRICE IS HIGHER THAN $500!
+			elif current_price >= 500:
+				price_warning.visible = true
+				price_var_text.add_theme_color_override("default_color", Color(1,1,0,0.79))
+				price_warning_text.text = tr("PRICE IS HIGHER THAN $500!
 YOU WILL NOT BE ABLE TO BUY STOCKS IF PRICE IS HIGHER THAN YOUR BALANCE")
 			
-		elif current_price <= 0.0000001001:
-			price_warning.visible = true
-			price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
-			price_warning_text.text = tr("PRICE IS TOO LOW!
+			elif current_price <= 0.0000001001:
+				price_warning.visible = true
+				price_var_text.add_theme_color_override("default_color", Color(1,0,0,0.79))
+				price_warning_text.text = tr("PRICE IS TOO LOW!
 YOU WILL NOT BE ABLE TO LOWER THE PRICE ANY FURTHER THAN THIS.")
 				
-		else:
-			price_warning.visible = false
-			price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
-		
+			else:
+				price_warning.visible = false
+				price_var_text.add_theme_color_override("default_color", Color(0.58,0.71,0.98,0.79))
+			
 		
 		
 			
@@ -4632,7 +4641,14 @@ func victory(vic_cond : String):
 			set_achievement("ACH_KNIFE")
 		elif portrait_id == 7:
 			set_achievement("ACH_COMPUTER")
-			
+		elif portrait_id == 8:
+			set_achievement("ACH_FLIES")
+		elif portrait_id == 9:
+			set_achievement("ACH_PLUTO")
+		elif portrait_id == 10:
+			set_achievement("ACH_CROWD")
+
+		
 		
 		if SaveNum.difficulty == 0:
 			ach_unlocked(1001)
@@ -4673,7 +4689,13 @@ func victory(vic_cond : String):
 				set_achievement("ACH_KNIFEX")
 			elif portrait_id == 7:
 				set_achievement("ACH_COMPUTERX")
-			
+			elif portrait_id == 8:
+				set_achievement("ACH_FLIESX")
+			elif portrait_id == 9:
+				set_achievement("ACH_PLUTOX")
+			elif portrait_id == 10:
+				set_achievement("ACH_CROWDX")
+
 #
 #	if full_deck.keys().size() >= 30:
 #
@@ -4723,13 +4745,36 @@ func victory(vic_cond : String):
 			
 			
 			parsed_save["win_count"] += 1
-		
+			
 			var jsonstring = JSON.stringify(parsed_save)
 		
 			var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
 			save_file.store_string(jsonstring)  # Writes your clean JSON
 			save_file.close()
-
+			
+			if OS.has_feature("DEMO") == false:
+				if parsed_save["ach_queue_dic"]["8"]["is_queued"] == 0:
+					var clr_list : Array
+					for x in parsed_save["difficulty_status"].keys():
+						print("*****************2", x)
+						for xx in parsed_save["difficulty_status"][x]["cleared_chars"]:
+							print("*****************3", xx)
+							if clr_list.has(xx) == false:
+								clr_list += [xx]
+								print("*****************4", clr_list)
+					
+					if clr_list.size() >= 3:
+						parsed_save["ach_queue_dic"]["8"]["is_queued"] = 1
+						set_achievement("ACH_ULC_FLY")
+						ach_unlocked(8)
+						
+				if parsed_save["win_count"] >= 3:
+					ach_unlocked(9)
+					set_achievement("ACH_ULC_PLU")
+			
+				
+				
+				
 			
 			
 #			global_save_data = SafeResourceLoader.load("user://savegame0.tres") as global_save
@@ -5159,8 +5204,12 @@ func _on_continue_button_pressed():
 	
 	#today_rework_day += 1
 	#alt_data += 0.1
-	balance = 1000
-	
+	if cus_stacking_balance == true:
+		balance -= week_due_debt
+		
+	else:
+		balance = 1000
+				
 	if difficulty != -1:
 		if daily_report.debt_days.has(str(today_rework_day)) == true :
 			week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
@@ -9719,6 +9768,8 @@ func _on_start_day_button_pressed():
 			
 			new_day_signal.emit()
 			
+			
+				
 			if today_rework_day%5 == 0:
 				friday_started.emit()
 				print("***fri")
@@ -10653,6 +10704,13 @@ func add_new_skill_button(dict_key: String, emit_draw_signal = true):
 		
 		current_hand[target.mydictkey] = {"index": target.myindex,"stack": 0, "tags": new_tagss, "level": 0}
 		
+		if full_deck.has(target.mydictkey) == false:
+			full_deck[str(target.mydictkey)] = {
+				"index": target.myindex,
+				"stack": target.stack,
+				"tags": target.tags,
+				"level": target.level
+			}
 	
 	else:
 		print("NO NEW SKILL BUTTON TARGET")
@@ -12644,7 +12702,7 @@ func _on_buy_queued_button_pressed():
 					click_sfx.play()
 					
 					
-				elif balance >= week_due_debt and short_queued_button.visible == false and highlight_trade_button.visible == false and confirm_action == true:
+				elif balance >= week_due_debt and short_queued_button.visible == false and highlight_trade_button.visible == false and confirm_action == true and portrait_id != 9:
 					var x = load("res://UIScripts/basic_tooltip.tscn")
 					var xx : basic_tooltip = x.instantiate()
 					xx.mainscreen = self
@@ -13648,7 +13706,7 @@ func play_next_skill2():
 #			#...OR ALTERNATIVELY, SELLING
 #			sell_trigger()
 		
-		if short_sell_is > 0 or portrait_id == 2:
+		if short_sell_is > 0 or portrait_id == 2 or portrait_id == 9:
 
 			total_value_title.text = tr("ASSETS / SHORT POSITION")
 				
@@ -14487,7 +14545,12 @@ func reset_all_flags():
 	all_cards_button.disabled = false
 	discard_cards_button.disabled = false
 	remaining_cards_button.disabled = false
-
+	
+	discarded_cards_today = 0
+	
+	if portrait_id == 10:
+		free_hand_modif = 1
+		
 	hide_combos_visualy()
 	
 	for x in queued_skills.get_child_count():
@@ -14683,7 +14746,7 @@ func boost_display_setup():
 		boost_text.text = "[center]" + tr("DEBUFF") + " " + displayed_numb + "X"
 		boost_text.add_theme_color_override("default_color", Color.html("fe5b4ca3"))
 		boost_display_frame.self_modulate = Color.html("a9070771")
-	
+		
 	adjust_font_size(boost_text, 20, 8, 6)
 
 
@@ -14704,6 +14767,15 @@ var upgrade_bonus_10 = 0
 
 @onready var modify_cost_text = $TradeScreen/MySkills/CardModes/ModifyCostText
 var base_hand_modify_cost = 0
+
+var rot_cost = 0:
+	set(value):
+		rot_cost = value
+		merge_mode_button.text = tr("ROT") + " (-" + str(rot_cost) + ")"
+
+
+var free_hand_modif = 0
+
 var hand_modify_cost = 0:
 	set(value):
 		hand_modify_cost = value
@@ -14712,11 +14784,14 @@ var hand_modify_cost = 0:
 		remove_mode_button.text = tr("DISCARD") + " (-" + str(value) + ")"
 		
 		var cost = 0
-		if value > 0:
-			cost = value * 10
-			
-		merge_mode_button.text = tr("UPGRADE") + " (-" + str(cost) + ")"
 		
+		if portrait_id == 6:
+			if value > 0:
+				cost = value * 10
+			merge_mode_button.text = tr("UPGRADE") + " (-" + str(cost) + ")"
+		elif portrait_id == 8:
+			merge_mode_button.text = tr("ROT") + " (-" + str(rot_cost) + ")"
+			
 		var newsize = merge_mode_button.get_theme_font_size("font_size")
 		while merge_mode_button.size.x > 120 and merge_mode_button.get_theme_font_size("font_size") > 12:
 			merge_mode_button.add_theme_font_size_override("font_size", newsize)
@@ -14737,7 +14812,7 @@ var temp_cursor = load("res://Graphics/UI/Cursors/cursor_none.png")
 var remove_cursor = load("res://Graphics/UI/Cursors/cursor_remove.png")
 var move_cursor = load("res://Graphics/UI/Cursors/cursor_move.png")
 var merge_cursor = load("res://Graphics/UI/Cursors/cursor_merge.png")
-
+var rot_cursor = load("res://Graphics/UI/Cursors/cursor_rot.png")
 
 @onready var move_mode_highlight = $TradeScreen/MySkills/CardModes/move_mode_button/MoveModeHighlight
 @onready var discard_mode_highlight = $TradeScreen/MySkills/CardModes/remove_mode_button/DiscardModeHighlight
@@ -14769,12 +14844,15 @@ var hand_mode_norm = false:
 		else:
 			if hand_modify_cost >= 0:
 				if hand_mode_merge == true:
-					var cost = 0
-					if hand_modify_cost > 0:
-						cost = hand_modify_cost * 10
+					if portrait_id == 6:
+						var cost = 0
+						if hand_modify_cost > 0:
+							cost = hand_modify_cost * 10
+							
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					elif portrait_id == 8:
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(rot_cost) + ")"
 						
-					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
-				
 				else:
 					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
 					
@@ -14799,11 +14877,14 @@ var hand_mode_move = false:
 		if hand_mode_norm == false:
 			if hand_modify_cost >= 0:
 				if hand_mode_merge == true:
-					var cost = 0
-					if hand_modify_cost > 0:
-						cost = hand_modify_cost * 10
-						
-					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					if portrait_id == 6:
+						var cost = 0
+						if hand_modify_cost > 0:
+							cost = hand_modify_cost * 10
+							
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					elif portrait_id == 8:
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(rot_cost) + ")"
 				
 				else:
 					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
@@ -14826,11 +14907,14 @@ var hand_mode_remove = false:
 		if hand_mode_norm == false:
 			if hand_modify_cost >= 0:
 				if hand_mode_merge == true:
-					var cost = 0
-					if hand_modify_cost > 0:
-						cost = hand_modify_cost * 10
-						
-					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					if portrait_id == 6:
+						var cost = 0
+						if hand_modify_cost > 0:
+							cost = hand_modify_cost * 10
+							
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					elif portrait_id == 8:
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(rot_cost) + ")"
 				
 				else:
 					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
@@ -14847,7 +14931,11 @@ var hand_mode_merge = false:
 			hand_mode_remove = false
 			hand_mode_move = false
 			
-			Input.set_custom_mouse_cursor(merge_cursor)
+			if portrait_id == 6:
+				Input.set_custom_mouse_cursor(merge_cursor)
+			elif portrait_id == 8:
+				Input.set_custom_mouse_cursor(rot_cursor)
+				
 			merge_mode_highlight.visible = true
 			discard_mode_highlight.visible = false
 			move_mode_highlight.visible = false
@@ -14859,11 +14947,14 @@ var hand_mode_merge = false:
 		if hand_mode_norm == false:
 			if hand_modify_cost >= 0:
 				if hand_mode_merge == true:
-					var cost = 0
-					if hand_modify_cost > 0:
-						cost = hand_modify_cost * 10
-						
-					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					if portrait_id == 6:
+						var cost = 0
+						if hand_modify_cost > 0:
+							cost = hand_modify_cost * 10
+							
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(cost) + ")"
+					elif portrait_id == 8:
+						token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(rot_cost) + ")"
 				
 				else:
 					token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(hand_modify_cost) + ")"
@@ -14933,10 +15024,14 @@ func _on_merge_mode_button_pressed():
 		mode_move_target_1 = null
 		mode_discard_target = null
 		move_mode_anim.speed_scale = 1/Engine.time_scale
-		move_mode_text.text = tr("[center][color=green]SELECTED: UPGRADE[/color]
+		if portrait_id == 6:
+			move_mode_text.text = tr("[center][color=green]SELECTED: UPGRADE[/color]
 [font_size=16](RIGHT CLICK TO CANCEL)")
-		move_mode_anim.play("mode_change")
-			
+			move_mode_anim.play("mode_change")
+		else:
+			move_mode_text.text = tr("[center][color=Darkviolet]SELECTED: ROT[/color]
+[font_size=16](RIGHT CLICK TO CANCEL)")
+			move_mode_anim.play("mode_change")	
 	else:
 		hand_mode_merge = true
 		mode_move_target_1 = null
@@ -15663,6 +15758,14 @@ signal discarded_card
 signal merged_card
 signal locked_card
 
+var discarded_cards_today = 0:
+	set(value):
+		discarded_cards_today = value
+		
+		if discarded_cards_today >= 30:
+			ach_unlocked(10)
+			set_achievement("ACH_ULC_CRW")
+			
 #SPECIFIC CARDS
 
 
@@ -16078,14 +16181,15 @@ func strip_bbcode(text: String) -> String:
 #############
 
 func set_achievement(ach):
-	var status = Steam.getAchievement(ach)
-	if status["achieved"]:
-		print(ach, " ALREADY ACHIEVED")
-	else:
-		Steam.setAchievement(ach)
-		print(ach, " ACHIEVEMENT UNLOCKED")
-		
-		Steam.storeStats()
+	if portrait_id != 11:
+		var status = Steam.getAchievement(ach)
+		if status["achieved"]:
+			print(ach, " ALREADY ACHIEVED")
+		else:
+			Steam.setAchievement(ach)
+			print(ach, " ACHIEVEMENT UNLOCKED")
+			
+			Steam.storeStats()
 
 
 
@@ -16238,7 +16342,7 @@ func _on_trade_bgm_finished():
 var has_new_ach = false
 
 func ach_unlocked(target: int):
-	if OS.has_feature("PLAYTEST") == false:
+	if OS.has_feature("PLAYTEST") == false and portrait_id != 11:
 		meta_backup()
 		
 		
@@ -16284,6 +16388,18 @@ func ach_unlocked(target: int):
 				
 			elif target == 7:
 				vic_text.text += "\n-" + tr(str("COMPUTER"))
+			
+			elif target == 8:
+				vic_text.text += "\n-" + tr(str("LORD OF FLIES"))
+			
+			elif target == 9:
+				vic_text.text += "\n-" + tr(str("PLUTOCRAT"))
+			
+			elif target == 10:
+				vic_text.text += "\n-" + tr(str("THE CROWD"))
+			
+			elif target == 11:
+				vic_text.text += "\n-" + tr(str("LIMITLESS"))
 				
 				
 		var jsonstring = JSON.stringify(parsed_save)
@@ -16767,8 +16883,34 @@ func setup_char_6():
 	move_mode_button.position.x = -23
 	
 	merge_mode_button.visible = true
+	
+	merge_mode_button.add_theme_stylebox_override("normal", load("res://button_templates/merge_normal.tres"))
+	merge_mode_button.add_theme_stylebox_override("hover", load("res://button_templates/merge_hover.tres"))
+	merge_mode_button.add_theme_stylebox_override("pressed", load("res://button_templates/merge_pressed.tres"))
+	merge_mode_button.add_theme_stylebox_override("disabled", load("res://button_templates/merge_disabled.tres"))
+	merge_mode_button.add_theme_stylebox_override("focus", load("res://button_templates/merge_focus.tres"))
+	
 
+#SETUP ROT BUTTON FOR FALLING KNIFE
 
+func setup_char_8():
+	move_mode_button.size.x = 120
+	move_mode_highlight.size.x = 120
+	remove_mode_button.size.x = 120
+	discard_mode_highlight.size.x = 120
+	
+	remove_mode_button.position.x = 103
+	move_mode_button.position.x = -23
+	
+	merge_mode_button.visible = true
+	
+	merge_mode_button.text = tr("ROT") + " (-" + str(rot_cost) + ")"
+	
+	merge_mode_button.add_theme_stylebox_override("normal", load("res://button_templates/rot_normal.tres"))
+	merge_mode_button.add_theme_stylebox_override("hover", load("res://button_templates/rot_hover.tres"))
+	merge_mode_button.add_theme_stylebox_override("pressed", load("res://button_templates/rot_pressed.tres"))
+	merge_mode_button.add_theme_stylebox_override("disabled", load("res://button_templates/rot_disabled.tres"))
+	merge_mode_button.add_theme_stylebox_override("focus", load("res://button_templates/rot_focus.tres"))
 
 
 func _on_steam_link_pressed():
@@ -17285,3 +17427,17 @@ func _on_cursor_hide_timer_timeout():
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+
+
+#CUSTOM OPTIONS
+var cus_early_week_debt_mult = 0
+var cus_week_debt_mult = 0
+
+var cus_all_pool = false
+
+var cus_can_skip_card_sel = false
+
+var cus_stacking_balance = false
+var cus_fluid_target_based_on_balance = false
+var cus_deduct_balance = false

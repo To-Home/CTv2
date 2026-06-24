@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://6i4txxnwfnww"]
+
+[ext_resource type="Texture2D" uid="uid://blrhaqb6ipvj0" path="res://Graphics/Portraits/lord.png" id="1_eggr2"]
+
+[resource]
+texture = ExtResource("1_eggr2")
+modulate_color = Color(0.129412, 0.129412, 0.129412, 1)

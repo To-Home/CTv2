@@ -41,6 +41,18 @@ var myindex:
 
 #full deck entry id
 var mydictkey
+#	set(value):
+#		mydictkey = value
+#
+#		if myindex != null and mainscreen != null and mydictkey != null:
+#			mainscreen.full_deck.erase(str(mydictkey))
+#
+#			mainscreen.full_deck[str(mydictkey)] = {
+#				"index": myindex,
+#				"stack": stack,
+#				"tags": tags,
+#				"level": level
+#			}
 
 #card brand id
 var id : Array
@@ -766,20 +778,37 @@ func _on_mouse_entered():
 			
 			elif mainscreen.hand_mode_merge == true:
 				
-				skillmode_thumb.texture = load("res://Graphics/UI/skills/merge.png")
-				skillmode_thumb.visible = true
-				skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/mergeframe.gif")
-				skillmode_thumb_outline.visible = true
-				
-				#modify_cost_tooltip.visible = true
-				modify_type_text.text = tr("MERGE")
-				
-				if mainscreen.hand_modify_cost <= 1:
-					modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKEN")
-				else:
-					modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKENS")
-				
-				modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
+				if mainscreen.portrait_id == 6:
+					skillmode_thumb.texture = load("res://Graphics/UI/skills/merge.png")
+					skillmode_thumb.visible = true
+					skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/mergeframe.gif")
+					skillmode_thumb_outline.visible = true
+					
+					#modify_cost_tooltip.visible = true
+					modify_type_text.text = tr("MERGE")
+					
+					if mainscreen.hand_modify_cost <= 1:
+						modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKEN")
+					else:
+						modify_cost_text.text = str(mainscreen.hand_modify_cost*10) + tr(" TOKENS")
+					
+					modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
+					
+				elif mainscreen.portrait_id == 8:
+					skillmode_thumb.texture = load("res://Graphics/UI/skills/rot.png")
+					skillmode_thumb.visible = true
+					skillmode_thumb_outline.texture = load("res://Graphics/UI/skills/rotframe.gif")
+					skillmode_thumb_outline.visible = true
+					
+					#modify_cost_tooltip.visible = true
+					modify_type_text.text = tr("ROT")
+					
+					if mainscreen.hand_modify_cost <= 1:
+						modify_cost_text.text = str(mainscreen.rot_cost) + tr(" TOKEN")
+					else:
+						modify_cost_text.text = str(mainscreen.rot_cost) + tr(" TOKENS")
+					
+					modify_cost_tooltip.global_position.x = skill_tooltip.global_position.x
 				#skill_tooltip.position.y -= (modify_tooltip_frame.size.y + (5* skill_tooltip.scale.y)) * skill_tooltip.scale.y
 				
 				
@@ -914,8 +943,10 @@ func _on_pressed():
 					mainscreen.mode_move_target_1 = null
 					
 					
-					
-					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+					if mainscreen.free_hand_modif > 0:
+						mainscreen.free_hand_modif -= 1
+					else:
+						mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 					blip.play()
 					if mainscreen.modify_reset == true:
 						mainscreen.hand_mode_norm = true
@@ -948,6 +979,7 @@ func _on_pressed():
 #
 #			if mainscreen.mode_merge_target == self:
 #				mainscreen.mode_merge_target = null
+			if mainscreen.portrait_id == 6:
 				if mainscreen.tokens >= mainscreen.hand_modify_cost * 10:
 					
 					mainscreen.tokens -= mainscreen.hand_modify_cost * 10
@@ -974,7 +1006,11 @@ func _on_pressed():
 					#mainscreen.remove_skill(self)
 					
 					
-					mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+					
+					if mainscreen.free_hand_modif > 0:
+						mainscreen.free_hand_modif -= 1
+					else:
+						mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 					
 					blip.play()
 					
@@ -997,7 +1033,84 @@ func _on_pressed():
 					mainscreen.hand_mode_norm = true
 					mainscreen.token_text.shake_hori()
 					mainscreen.newday_animation.play("ScreenShake_weak")
+					
+			elif mainscreen.portrait_id == 8:	
+				if mainscreen.tokens >= mainscreen.rot_cost:
+					
+					mainscreen.tokens -= mainscreen.rot_cost
+					
+					#mainscreen.discarded_card.emit()
+					
+					mainscreen.on_pill = true
+					mainscreen.buy_queued_button.disabled = true
+					mainscreen.skip_round_button.disabled = true
+					mainscreen.hand_mode_norm = true
+					mainscreen.remove_mode_button.disabled = true
+					mainscreen.move_mode_button.disabled = true
+					mainscreen.merge_mode_button.disabled = true
+	
+	
+					grey_block.visible = true
+					skillmode_thumb.visible = false
+					skillmode_thumb_outline.visible = false
+					
+					mainscreen.removed_card.emit()
+					#mainscreen.play_stop_audio.play()
+					self.animation_player.play("inactive_bounce")
+					self.remove_queued = true
+					mainscreen.full_deck.erase(str(mydictkey))
 				
+					
+					
+					await get_tree().create_timer(0.1335*4*Engine.time_scale).timeout
+					grey_block.visible = true
+					skillmode_thumb.visible = false
+					mainscreen.remove_skill(self)
+					
+					
+					mainscreen.buy_queued_button.disabled = false
+					mainscreen.skip_round_button.disabled = false
+					mainscreen.remove_mode_button.disabled = false
+					mainscreen.move_mode_button.disabled = false
+					mainscreen.merge_mode_button.disabled = false
+					
+					for x in mainscreen.all_pill_buttons:
+						x.is_disabled = false
+					
+					mainscreen.on_pill = false
+					
+					
+					if mainscreen.modify_reset == true:
+						mainscreen.hand_mode_norm = true
+					else:
+						mainscreen.hand_mode_merge = true
+					
+					#mainscreen.remove_skill(self)
+					
+					
+					mainscreen.rot_cost += 3
+					
+					blip.play()
+					
+					if mainscreen.modify_reset == true:
+						mainscreen.hand_mode_norm = true
+	#				else:
+	#					mainscreen.disable_all_skill()
+	#					mainscreen.queue_reenable = true
+						
+	#				if mainscreen.tutorial_enabled == true and mainscreen.tuto_current_step == 13:
+	#					mainscreen.tutorial.unhighlight_nodes()
+	#					await get_tree().create_timer(1).timeout
+	#					mainscreen.tuto_current_step += 1
+					
+					#mainscreen.event_pickers_setup()
+					
+				else:
+					cant_move_audio.play()
+					#mainscreen.sell_negative.play()
+					mainscreen.hand_mode_norm = true
+					mainscreen.token_text.shake_hori()
+					mainscreen.newday_animation.play("ScreenShake_weak")
 #
 #			else:
 #				mainscreen.mode_merge_target = self
@@ -1039,6 +1152,7 @@ func _on_pressed():
 						
 						mainscreen.tokens -= mainscreen.hand_modify_cost
 						mainscreen.discarded_card.emit()
+						mainscreen.discarded_cards_today += 1
 						
 						grey_block.visible = true
 						skillmode_thumb.visible = false
@@ -1050,9 +1164,10 @@ func _on_pressed():
 						
 						mainscreen.remove_skill(self)
 						
-						
-						
-						mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
+						if mainscreen.free_hand_modif > 0:
+							mainscreen.free_hand_modif -= 1
+						else:
+							mainscreen.hand_modify_cost += mainscreen.modify_cost_scale
 						
 						blip.play()
 						if mainscreen.modify_reset == true:
