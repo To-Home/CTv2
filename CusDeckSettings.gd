@@ -61,6 +61,11 @@ func setup_buttons():
 	else:
 		cus_all_pool_button.button_pressed = false
 	
+	if SaveNum.cus_short_sell == true:
+		cus_short_button.button_pressed = true
+	else:
+		cus_short_button.button_pressed = false
+	
 	if SaveNum.cus_can_skip_card_sel == true:
 		cus_can_skip_button_button.button_pressed = true
 	else:
@@ -129,7 +134,34 @@ func _on_cus_all_pool_button_focus_exited():
 	
 	
 	
-	
+
+@onready var cus_short_button = $CusShortEnabled/CusShortButton
+
+
+func _on_cus_short_button_pressed():
+	if cus_short_button.button_pressed == true:
+		SaveNum.cus_short_sell = true
+	else:
+		SaveNum.cus_short_sell = false
+
+
+func _on_cus_short_button_focus_entered():
+	show_tooltip(tr("WHEN ENABLED, OPTION TO SKIP IS REPLACED WITH THE OPTION TO SHORT SELL."), cus_short_button.global_position)
+
+
+func _on_cus_short_button_focus_exited():
+	tooltip.visible = false
+
+
+func _on_cus_short_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, OPTION TO SKIP IS REPLACED WITH THE OPTION TO SHORT SELL."), cus_short_button.global_position)
+
+
+func _on_cus_short_button_mouse_exited():
+	tooltip.visible = false
+
+
+
 
 
 func _on_cus_can_skip_button_button_pressed():
@@ -358,7 +390,7 @@ func _on_target_modi_button_plus_mouse_exited():
 	tooltip.visible = false
 	
 func _on_target_modi_button_minus_pressed():
-	target_modi_slider.value += 0.1
+	target_modi_slider.value -= 0.1
 
 
 func _on_target_modi_button_minus_focus_entered():
@@ -375,3 +407,4 @@ func _on_target_modi_button_minus_mouse_entered():
 
 func _on_target_modi_button_minus_mouse_exited():
 	tooltip.visible = false
+

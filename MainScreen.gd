@@ -56,7 +56,7 @@ var fin_score: float = 0
 
 @onready var load_text = $TradeScreen/ColorRect/LoadText
 
-var cur_version = tr("VERSION 1.3")
+var cur_version = tr("VERSION 1.4")
 
 func _ready():
 	
@@ -251,7 +251,7 @@ func _ready():
 			
 		adjust_font_size(price_var_text, 25, 12, 9)
 		
-	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9 or cus_short_sell == true:
 		buy_queued_button.visible = true
 		skip_round_button.visible = false
 		short_queued_button.visible = true
@@ -419,8 +419,13 @@ func _ready():
 	
 	if is_new_save == true:
 		for x in SaveNum.all_difficulties[str(difficulty)]["perks"]:
-			add_new_passive_button(x)
-			
+			print("dDIFFICULTY MODIFIER 1", x)
+			if SaveNum.current_char == 9 and x == "30000":
+				pass
+				print("dDIFFICULTY MODIFIER 2 passing")
+			else:
+				add_new_passive_button(x)
+				print("dDIFFICULTY MODIFIER 3 adding", x)
 		
 
 		early_week_debt_mult += cus_early_week_debt_mult
@@ -4460,7 +4465,8 @@ func game_over(reason_of_death:String):
 
 		if is_endless == false:
 			parsed_save["win_rate"] = new_win_rate
-			parsed_save["lose_count"] += 1
+			if portrait_id != 11:
+				parsed_save["lose_count"] += 1
 			
 			var jsonstring = JSON.stringify(parsed_save)
 			
@@ -4743,8 +4749,8 @@ func victory(vic_cond : String):
 		
 		if has_won == false and is_endless == false:
 			
-			
-			parsed_save["win_count"] += 1
+			if portrait_id != 11:
+				parsed_save["win_count"] += 1
 			
 			var jsonstring = JSON.stringify(parsed_save)
 		
@@ -5146,12 +5152,14 @@ func _on_replay_button_pressed():
 	var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 	global_save_data.close()
 	
-	if parsed_save != null:
-		parsed_save["game_count"] += 1
+	if portrait_id != 11:
 		
-		
-		if is_endless == false:
-			parsed_save["lose_count"] += 1
+		if parsed_save != null:
+			parsed_save["game_count"] += 1
+			
+			
+			if is_endless == false:
+				parsed_save["lose_count"] += 1
 		
 	var jsonstring = JSON.stringify(parsed_save)
 	
@@ -5212,12 +5220,22 @@ func _on_continue_button_pressed():
 				
 	if difficulty != -1:
 		if daily_report.debt_days.has(str(today_rework_day)) == true :
-			week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
+			if cus_fluid_target_based_on_balance == false and portrait_id != 9:
+				week_due_debt = daily_report.debt_days[str(today_rework_day)] * week_debt_mult
+			elif portrait_id == 9:
+				week_due_debt = daily_report.pluto_debt_days[str(today_rework_day)] * week_debt_mult
+			else:
+				week_due_debt = balance * daily_report.debt_days_multbased[str(today_rework_day)] * week_debt_mult
 		else:
 			week_due_debt *= (today_rework_day/2)
 	else:
 		if daily_report.debt_days_easy.has(str(today_rework_day)) == true :
-			week_due_debt = daily_report.debt_days_easy[str(today_rework_day)] * week_debt_mult
+			if cus_fluid_target_based_on_balance == false and portrait_id != 9:
+				week_due_debt = daily_report.debt_days_easy[str(today_rework_day)] * week_debt_mult
+			elif portrait_id == 9:
+				week_due_debt = daily_report.pluto_debt_days_easy[str(today_rework_day)] * week_debt_mult
+			else:
+				week_due_debt = balance * daily_report.debt_days_multbased_easy[str(today_rework_day)] * week_debt_mult
 		else:
 			week_due_debt *= (today_rework_day/2)
 			
@@ -13706,7 +13724,7 @@ func play_next_skill2():
 #			#...OR ALTERNATIVELY, SELLING
 #			sell_trigger()
 		
-		if short_sell_is > 0 or portrait_id == 2 or portrait_id == 9:
+		if short_sell_is > 0 or portrait_id == 2 or portrait_id == 9 or cus_short_sell == true:
 
 			total_value_title.text = tr("ASSETS / SHORT POSITION")
 				
@@ -14768,11 +14786,13 @@ var upgrade_bonus_10 = 0
 @onready var modify_cost_text = $TradeScreen/MySkills/CardModes/ModifyCostText
 var base_hand_modify_cost = 0
 
-var rot_cost = 0:
+var rot_cost = 3:
 	set(value):
 		rot_cost = value
 		merge_mode_button.text = tr("ROT") + " (-" + str(rot_cost) + ")"
-
+		
+		if hand_mode_merge == true:
+			token_text.text = tr("[right]TOKENS: ") + str(format_number_big_with_k(tokens)) + " [color=firebrick](-" + str(rot_cost) + ")"
 
 var free_hand_modif = 0
 
@@ -16680,15 +16700,16 @@ func _on_high_gain_ambience_finished():
 var merge_tooltip = null
 
 func _on_merge_mode_button_mouse_entered():
-	var x = load("res://UIScripts/basic_tooltip.tscn")
-	var xx : basic_tooltip = x.instantiate()
-	xx.mainscreen = self
-	merge_mode_button.add_child(xx)
-	merge_tooltip = xx
-	var desc = tr("CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\nTHIS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
-	desc = format_text(desc)
-	var pos = Vector2(merge_mode_button.global_position.x + (merge_mode_button.size.x/2), merge_mode_button.global_position.y)
-	xx.setup_tooltip(desc, pos)
+	if portrait_id == 6:
+		var x = load("res://UIScripts/basic_tooltip.tscn")
+		var xx : basic_tooltip = x.instantiate()
+		xx.mainscreen = self
+		merge_mode_button.add_child(xx)
+		merge_tooltip = xx
+		var desc = tr("CARDS MAY BE UPGRADED TO RECEIVE PERMANENT +1 TRIGGER COUNT.\nTHIS WILL COST 10X THE AMOUNT OF TOKENS NEEDED TO MOVE OR DISCARD CARDS.")
+		desc = format_text(desc)
+		var pos = Vector2(merge_mode_button.global_position.x + (merge_mode_button.size.x/2), merge_mode_button.global_position.y)
+		xx.setup_tooltip(desc, pos)
 
 
 func _on_merge_mode_button_mouse_exited():
@@ -17435,7 +17456,7 @@ var cus_early_week_debt_mult = 0
 var cus_week_debt_mult = 0
 
 var cus_all_pool = false
-
+var cus_short_sell = false
 var cus_can_skip_card_sel = false
 
 var cus_stacking_balance = false

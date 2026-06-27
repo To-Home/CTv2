@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://bbj4tor8egwyp"]
 
-[ext_resource type="Texture2D" uid="uid://dv86wy0iftawm" path="res://Graphics/Portraits/absolute.png" id="1_uv2xo"]
+[ext_resource type="Texture2D" uid="uid://c6o4y5jv0eqyy" path="res://Graphics/Portraits/port9.png" id="1_dgo6u"]
 
 [resource]
-texture = ExtResource("1_uv2xo")
+texture = ExtResource("1_dgo6u")

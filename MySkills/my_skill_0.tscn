@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
 [ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
-[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Theme" uid="uid://cp4s0aud6cbov" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
 [ext_resource type="Texture2D" uid="uid://kmhxhxcmo2pl" path="res://Graphics/UI/skills/trash2frame.gif" id="6_sxwjk"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
 [ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]

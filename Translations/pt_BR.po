@@ -33,14 +33,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Insider Trading\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-05-03 22:55-0400\n"
+"PO-Revision-Date: 2026-06-25 20:51+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.9\n"
 
 #: MainScreen.tscn Tutorial.gd
 msgid "HELLO, INTERN!"
@@ -727,8 +727,8 @@ msgid "[center]BOOTING..."
 msgstr "[center]INICIANDO..."
 
 #: MainScreen.gd
-msgid "VERSION 1.3"
-msgstr "VERSÃO 1.3"
+msgid "VERSION 1.4"
+msgstr "VERSÃO 1.4"
 
 #: MainScreen.gd
 msgid "[right]TOKENS: "
@@ -1005,6 +1005,14 @@ msgid ""
 "[font_size=16](RIGHT CLICK TO CANCEL)"
 msgstr ""
 "[center][color=green]SELEÇÃO: MELHORAR[/color]\n"
+"[font_size=16](CLIQUE DIREITO PARA CANCELAR)"
+
+#: MainScreen.gd
+msgid ""
+"[center][color=Darkviolet]SELECTED: ROT[/color]\n"
+"[font_size=16](RIGHT CLICK TO CANCEL)"
+msgstr ""
+"[center][color=Darkviolet]SELEÇÃO: APODRECER[/color]\n"
 "[font_size=16](CLIQUE DIREITO PARA CANCELAR)"
 
 #: MainScreen.gd
@@ -1396,6 +1404,10 @@ msgstr "[b]JUROS ESPERADOS: "
 msgid "AT THE END OF EVERY DAY, EARN +1 TOKEN FOR EVERY 5 TOKENS HELD."
 msgstr "NO FIM DE CADA DIA, GANHE +1 FICHA POR CADA 5 FICHAS POSSUÍDAS."
 
+#: MainScreen.gd MySkills/my_skill_0.tscn MySkills/my_skill_0.gd
+msgid "ROT"
+msgstr "APODRECER"
+
 #: MainScreen.gd
 msgid "10000"
 msgstr "10000"
@@ -1625,9 +1637,9 @@ msgstr ""
 "\n"
 "+CARTAS RARAS"
 
-#: items/ItemDic.gd
-msgid "THE PEOPLE"
-msgstr "O POVO"
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "THE CROWD"
+msgstr "A MULTIDÃO"
 
 #: items/ItemDic.gd
 msgid ""
@@ -1655,9 +1667,9 @@ msgstr ""
 "\n"
 "+REATIVAÇÕES"
 
-#: items/ItemDic.gd
-msgid "AGITATOR"
-msgstr "AGITADOR"
+#: items/ItemDic.gd Singletons/SaveNum.gd
+msgid "PLUTOCRAT"
+msgstr "PLUTOCRATA"
 
 #: items/ItemDic.gd
 msgid ""
@@ -2336,6 +2348,18 @@ msgstr "FÁBRICA"
 #: items/ItemDic.gd
 msgid "MARTIAL LAW"
 msgstr "LEI MARCIAL"
+
+#: items/ItemDic.gd
+msgid "REHABILIATION"
+msgstr "RECUPERAÇÃO"
+
+#: items/ItemDic.gd
+msgid "BRIBES"
+msgstr "SUBORNOS"
+
+#: items/ItemDic.gd
+msgid "REVOLUTIONISM"
+msgstr "REVOLUCIONISMO"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3813,12 +3837,12 @@ msgstr ""
 msgid ""
 "1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n"
 "\n"
-"(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
+"(STIMULANT GIVES PERMANENT +1 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)"
 msgstr ""
-"1 EM 2 CHANCES DE GANHAR UMA PÍLULA ESTIMULANTE APÓS A ATIVAÇÃO.\n"
+"1 EM 2 CHANCES DE OBTER UMA PÍLULA ESTIMULANTE APÓS A ATIVAÇÃO.\n"
 "\n"
-"(ESTIMULANTE CONCEDE +2 CONTAGENS DE ATIVAÇÃO PERMANENTES À PRIMEIRA CARTA "
-"DA FILA.)"
+"(A PÍLULA ESTIMULANTE CONCEDE +1 CONTAGEM DE ATIVAÇÃO PERMANENTE À PRIMEIRA "
+"CARTA NA FILA.)"
 
 #: items/ItemDic.gd
 msgid ""
@@ -3848,6 +3872,131 @@ msgstr ""
 "SE FOR JOGADA POR MAIS DE 10 DIAS CONSECUTIVOS, ADICIONE UM ACÚMULO A UMA "
 "VANTAGEM ALEATÓRIA NÃO AMALDIÇOADA APÓS A ATIVAÇÃO.\n"
 "(ATUALMENTE: yyy)"
+
+#: items/ItemDic.gd
+msgid ""
+"THIS CARD TRANSFORMS INTO A RANDOM GREEN CARD WITHIN AVAILABLE TYPES WHEN "
+"THE GAME STARTS."
+msgstr ""
+"ESTA CARTA SE TRANSFORMA EM UMA CARTA VERDE ALEATÓRIA DENTRE OS TIPOS "
+"DISPONÍVEIS NO INÍCIO DO JOGO."
+
+#: items/ItemDic.gd
+msgid ""
+"THIS CARD TRANSFORMS INTO A RANDOM RED CARD WITHIN AVAILABLE TYPES WHEN THE "
+"GAME STARTS."
+msgstr ""
+"ESTA CARTA SE TRANSFORMA EM UMA CARTA VERMELHA ALEATÓRIA DENTRE OS TIPOS "
+"DISPONÍVEIS NO INÍCIO DO JOGO."
+
+#: items/ItemDic.gd
+msgid ""
+"[color=goldenrod][b]UNIQUE[/b][/color]\n"
+"\n"
+msgstr ""
+"[color=goldenrod][b]ESPECIAL[/b][/color]\n"
+"\n"
+
+#: items/ItemDic.gd
+msgid ""
+"+$xxx.\n"
+"\n"
+"AMOUNT INCREASED BY +$25 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n"
+"(CURRENTLY: yyy)\n"
+"\n"
+"EFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN."
+msgstr ""
+"+$xxx.\n"
+"\n"
+"O VALOR AUMENTA EM +$25 PARA CADA DIA CONSECUTIVO EM QUE ESTA CARTA FOI "
+"ATIVADA.\n"
+"(ATUALMENTE: yyy)\n"
+"\n"
+"O EFEITO É REDEFINIDO QUANDO A SEQUÊNCIA CONSECUTIVA É QUEBRADA."
+
+#: items/ItemDic.gd
+msgid ""
+"RESET MOVE AND DISCARD COST WHEN THIS CARD IS DISCARDED FROM QUEUE.\n"
+"\n"
+"THIS CARD HAS 1 IN 5 CHANCE TO DELETE ITSELF AFTER BEING DISCARDED."
+msgstr ""
+"REDEFINE OS CUSTOS DE MOVER E DESCARTAR QUANDO ESTA CARTA FOR DESCARTADA DA "
+"FILA.\n"
+"\n"
+"ESTA CARTA TEM 1 EM 5 CHANCES DE EXCLUIR A SI MESMA APÓS SER DESCARTADA."
+
+#: start_screen.tscn
+msgid ""
+"WHEN ENABLED, CARDS OF ALL TYPES WILL APPEAR IN THE SHOP.\n"
+"WHEN DISABLED, STARTING TYPES WILL BE CHOSEN BASED ON THE SELECTED CARDS."
+msgstr ""
+"AO HABILITAR, CARTAS DE TODOS OS TIPOS SURGIRÃO NA LOJA.\n"
+"QUANDO DESABILITADO, OS TIPOS INICIAIS SERÃO ESCOLHIDOS COM BASE NAS CARTAS "
+"SELECIONADAS."
+
+#: start_screen.tscn
+msgid "WHEN ENABLED, OPTION TO SKIP IS REPLACED WITH THE OPTION TO SHORT SELL."
+msgstr ""
+"AO HABILITAR, A OPÇÃO DE PULAR SERÁ SUBSTITUÍDA PELA OPÇÃO DE OPERAÇÃO "
+"VENDIDA."
+
+#: start_screen.tscn
+msgid "WHEN ENABLED, CARD SELECTION CAN BE SKIPPED WITHOUT CHOOSING ANY CARDS."
+msgstr ""
+"AO HABILITAR, A SELEÇÃO DE CARTAS PODERÁ SER PULADA SEM SELECIONAR NENHUMA "
+"CARTA."
+
+#: start_screen.tscn
+msgid ""
+"WHEN ENABLED, BALANCE WILL NOT RESET AT THE END OF EACH WEEK.\n"
+"IT'S RECOMMENDED TO ENABLE AT LEAST ONE OF TWO OPTIONS BELOW WHEN SELECTING "
+"THIS OPTION."
+msgstr ""
+"AO HABILITAR, O SALDO NÃO SERÁ REDEFINIDO NO FINAL DE CADA SEMANA.\n"
+"É RECOMENDADO HABILITAR AO MENOS UMA DAS DUAS OPÇÕES ABAIXO AO SELECIONAR "
+"ESTA OPÇÃO."
+
+#: start_screen.tscn
+msgid ""
+"WHEN ENABLED, TARGET AMOUNT WILL BE ADJUSTED RELATIVE TO BALANCE AT WEEK "
+"START.\n"
+"HAS NO EFFECT IF ABOVE OPTION IS DISABLED."
+msgstr ""
+"AO HABILITAR, O VALOR DA META SERÁ AJUSTADO COM BASE NO SALDO NO INÍCIO DA "
+"SEMANA.\n"
+"NÃO SURTE EFEITO SE A OPÇÃO ACIMA ESTIVER DESABILITADA."
+
+#: start_screen.tscn
+msgid ""
+"WHEN ENABLED, TARGET AMOUNT WILL BE DEDUCTED FROM BALANCE AT THE END OF EACH "
+"WEEK.\n"
+"IT IS RECOMMENDED TO ADJUST TARGET MULT WHEN ENABLING THIS OPTION."
+msgstr ""
+"AO HABILITAR, O VALOR DA META SERÁ DEDUZIDO DO SALDO NO FINAL DE CADA "
+"SEMANA.\n"
+"É RECOMENDADO AJUSTAR O MULTIPLICADOR DE META AO HABILITAR ESTA OPÇÃO."
+
+#: start_screen.tscn
+msgid ""
+"MODIFY WEEKLY TARGET AMOUNT BY A SELECTED RATE FOR WEEKS 1 AND 2.\n"
+"THIS IS APPLIED ADDITIVELY, ON TOP OF DIFFICULTY MODIFIERS AND THE BASE "
+"VALUE OF 1.0X"
+msgstr ""
+"MODIFIQUE O VALOR DA META SEMANAL ATRAVÉS DE UM ÍNDICE SELECIONADO PARA AS "
+"SEMANAS 1 E 2.\n"
+"ISSO SERÁ APLICADO DE MANEIRA ADITIVA AOS MODIFICADORES DE DIFICULDADE E O "
+"VALOR BASE DE 1,0X."
+
+#: start_screen.tscn
+msgid ""
+"MODIFY WEEKLY TARGET AMOUNT BY A SELECTED RATE FOR WEEK 3 AND ONWARDS.\n"
+"THIS IS APPLIED ADDITIVELY, ON TOP OF DIFFICULTY MODIFIERS AND THE BASE "
+"VALUE OF 1.0X"
+msgstr ""
+"MODIFIQUE O VALOR DA META SEMANAL ATRAVÉS DE UM ÍNDICE SELECIONADO PARA AS "
+"SEMANAS 3 EM DIANTE.\n"
+"ISSO SERÁ APLICADO DE MANEIRA ADITIVA AOS MODIFICADORES DE DIFICULDADE E O "
+"VALOR BASE DE 1,0X."
 
 #: start_screen.tscn
 msgid "[DEBUG: UNLOCK ALL CHARACTERS AND DIFFICULTIES]"
@@ -3973,7 +4122,7 @@ msgstr "TUTORIAL"
 msgid "[center]-----------------"
 msgstr "[center]-----------------"
 
-#: start_screen.tscn
+#: start_screen.tscn start_screen.gd
 msgid "DECK PREVIEW"
 msgstr "PRÉVIA DO BARALHO"
 
@@ -4019,6 +4168,10 @@ msgstr "VALOR DE AÇÃO +10 "
 msgid "[center]TYPE"
 msgstr "[center]TIPO"
 
+#: start_screen.tscn
+msgid "ADD"
+msgstr "ADICIONAR"
+
 #: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_passive_0.tscn
 msgid "TRAIT"
 msgstr "TRAÇO"
@@ -4038,6 +4191,63 @@ msgstr ""
 #: start_screen.tscn EndReports/day_end_shop.tscn
 msgid "X2 LEVERAGE ON SELL."
 msgstr "ALAVANCAGEM 2x AO VENDER."
+
+#: start_screen.tscn
+msgid "CUSTOM SETTINGS"
+msgstr "CONFIGURAÇÕES PERSONALIZADAS"
+
+#: start_screen.tscn
+msgid "SPAWN ALL TYPES"
+msgstr "GERAR TODOS OS TIPOS"
+
+#: start_screen.tscn
+msgid "ENABLE SHORT SELLING"
+msgstr "HABILITAR OPERAÇÃO VENDIDA"
+
+#: start_screen.tscn
+msgid "CAN SKIP CARD SELECTION"
+msgstr "PERMITIR PULAR A SELEÇÃO DE CARTAS"
+
+#: start_screen.tscn
+msgid "KEEP BALANCE THROUGH WEEKS"
+msgstr "MANTER SALDO AO LONGO DAS SEMANAS"
+
+#: start_screen.tscn
+msgid "BALANCE-BASED TARGET"
+msgstr "META BASEADA NO SALDO"
+
+#: start_screen.tscn
+msgid "DEDUCT BALANCE AT WEEK END"
+msgstr "DEDUZIR SALDO AO FINAL DA SEMANA"
+
+#: start_screen.tscn
+msgid "TARGET MULT (EARLY)"
+msgstr "MULTIPLICADOR DE META (INÍCIO)"
+
+#: start_screen.tscn
+msgid "[right]+10.0X"
+msgstr "[right]+10,0X"
+
+#: start_screen.tscn EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn
+#: settings.tscn
+msgid "+"
+msgstr "+"
+
+#: start_screen.tscn settings.tscn
+msgid "-"
+msgstr "-"
+
+#: start_screen.tscn
+msgid "TARGET MULT (BASE)"
+msgstr "MULTIPLICADOR DE META (BASE)"
+
+#: start_screen.tscn settings.tscn
+msgid "[right]10%"
+msgstr "[right]10%"
+
+#: start_screen.tscn settings.tscn
+msgid "TOGGLES FULLSCREEN"
+msgstr "ALTERNA A TELA CHEIA"
 
 #: start_screen.tscn
 msgid "[center]CREDITS"
@@ -4089,14 +4299,14 @@ msgstr "ÍCONES POR"
 
 #: start_screen.tscn
 msgid ""
-"[right]Version 1.3\n"
+"[right]Version 1.4\n"
 "\n"
 " GAME BY NAIIVE\n"
 "INSIDER TRADING\n"
 msgstr ""
-"[right]Versão 1.3\n"
+"[right]Versão 1.4\n"
 "\n"
-" JOGO POR NAIIVE\n"
+" UM JOGO DA NAIIVE\n"
 "INSIDER TRADING\n"
 
 #: start_screen.tscn
@@ -4306,6 +4516,10 @@ msgstr "[center]ESPAÇO 3"
 #: start_screen.gd
 msgid "[center]DEMO"
 msgstr "[center]DEMO"
+
+#: start_screen.gd
+msgid "▶CUSTOMIZE"
+msgstr "▶PERSONALIZAR"
 
 #: start_screen.gd
 msgid "LOCKED IN DEMO"
@@ -4547,6 +4761,30 @@ msgstr "COMPUTADOR"
 #: Singletons/SaveNum.gd
 msgid "BEAT THE HIGHEST DIFFICULTY TO UNLOCK"
 msgstr "VENÇA NO MODO MAIS DIFÍCIL PARA DESBLOQUEAR"
+
+#: Singletons/SaveNum.gd
+msgid "LORD OF FLIES"
+msgstr "O SENHOR DAS MOSCAS"
+
+#: Singletons/SaveNum.gd
+msgid "WIN WITH THREE OR MORE DIFFERENT CHARACTERS TO UNLOCK"
+msgstr "VENÇA COM TRÊS OU MAIS PERSONAGENS DIFERENTES PARA DESBLOQUEAR"
+
+#: Singletons/SaveNum.gd
+msgid "WIN THREE OR MORE GAMES TO UNLOCK"
+msgstr "VENÇA TRÊS OU MAIS PARTIDAS PARA DESBLOQUEAR"
+
+#: Singletons/SaveNum.gd
+msgid "DISCARD 30 CARDS IN A SINGLE DAY TO UNLOCK"
+msgstr "DESCARTE 30 CARTAS EM UM ÚNICO DIA PARA DESBLOQUEAR"
+
+#: Singletons/SaveNum.gd
+msgid "LIMITLESS"
+msgstr "SEM LIMITES"
+
+#: Singletons/SaveNum.gd
+msgid "DISCOVER 100 OR MORE DIFFERENT CARDS TO UNLOCK"
+msgstr "DESCUBRA 100 CARTAS DIFERENTES OU MAIS PARA DESBLOQUEAR"
 
 #: Singletons/SaveNum.gd
 msgid "TBA"
@@ -4988,10 +5226,6 @@ msgstr "[center]BOAS-VINDAS À LOJA!"
 msgid "[center]UPGRADE / DELETE A CARD"
 msgstr "[center]MELHORAR / EXCLUIR CARTA"
 
-#: EndReports/day_end_shop.tscn MySkills/my_skill_0.tscn settings.tscn
-msgid "+"
-msgstr "+"
-
 #: EndReports/day_end_shop.tscn
 msgid "+1 TRIGGER COUNT"
 msgstr "+1 CONTAGEM DE ATIVAÇÃO"
@@ -5315,10 +5549,6 @@ msgid "GENERAL"
 msgstr "GERAL"
 
 #: settings.tscn
-msgid "[right]10%"
-msgstr "[right]10%"
-
-#: settings.tscn
 msgid "SFX"
 msgstr "EFEITOS"
 
@@ -5409,14 +5639,6 @@ msgstr "[center]4x"
 #: settings.tscn
 msgid "GAME SPEED"
 msgstr "VELOCIDADE DE JOGO"
-
-#: settings.tscn
-msgid "-"
-msgstr "-"
-
-#: settings.tscn
-msgid "TOGGLES FULLSCREEN"
-msgstr "ALTERNA A TELA CHEIA"
 
 #: deck_display.gd deck_display.tscn
 msgid "FULL DECK"
@@ -5863,6 +6085,38 @@ msgstr "FALHO III"
 #: items/PassiveDic.gd
 msgid "GRINDSTONE II"
 msgstr "AFIADOR II"
+
+#: items/PassiveDic.gd
+msgid "ROT I"
+msgstr "APODRECIMENTO I"
+
+#: items/PassiveDic.gd
+msgid "ROT II"
+msgstr "APODRECIMENTO II"
+
+#: items/PassiveDic.gd
+msgid "SLUSH FUND I"
+msgstr "FUNDO SECRETO I"
+
+#: items/PassiveDic.gd
+msgid "SLUSH FUND II"
+msgstr "FUNDO SECRETO II"
+
+#: items/PassiveDic.gd
+msgid "POPULAR MIND"
+msgstr "MENTE POPULAR"
+
+#: items/PassiveDic.gd
+msgid "BEYOND EARTH"
+msgstr "ALÉM DA TERRA"
+
+#: items/PassiveDic.gd
+msgid "SLUSH FUND III"
+msgstr "FUNDO SECRETO III"
+
+#: items/PassiveDic.gd
+msgid "SLUSH FUND IV"
+msgstr "FUNDO SECRETO IV"
 
 #: items/PassiveDic.gd
 msgid "INSIDER TRADING"
@@ -6502,6 +6756,79 @@ msgstr ""
 "O CUSTO PARA MOVER, DESCARTAR OU MELHORAR CARTAS COMEÇA EM 1 TODOS OS DIAS."
 
 #: items/PassiveDic.gd
+msgid ""
+"CARDS IN QUEUE MAY BE PERMANTLY DELETED AT ANY TIME THROUGH THE 'ROT' "
+"OPTION.\n"
+"\n"
+"COST TO ROT CARDS STARTS AT 3 TOKENS AND PERMANENTLY INCREASES BY +3 UPON "
+"EVERY USE."
+msgstr ""
+"AS CARTAS NA FILA PODEM SER EXCLUÍDAS PERMANENTEMENTE A QUALQUER MOMENTO POR "
+"MEIO DA OPÇÃO 'APODRECER'.\n"
+"\n"
+"O CUSTO PARA APODRECER CARTAS INICIA EM 3 FICHAS E AUMENTA PERMANENTEMENTE "
+"EM +3 A CADA USO."
+
+#: items/PassiveDic.gd
+msgid ""
+"TWO RANDOM TYPES ARE SELECTED AT THE BEGINNING OF EACH RUN, INSTEAD OF BEING "
+"FIXED WITH BULLS AND BEARS.\n"
+"THEN, ALL CARDS IN THE STARTING DECK ARE TRANSFORMED INTO RANDOM CARDS "
+"WITHIN THE AVAILABLE TYPES."
+msgstr ""
+"SÃO SELECIONADOS DOIS TIPOS ALEATÓRIOS NO INÍCIO DE CADA PARTIDA, EM VEZ DE "
+"SEREM FIXADOS EM TOUROS E URSOS.\n"
+"EM SEGUIDA, TODAS AS CARTAS DO BARALHO INICIAL SÃO TRANSFORMADAS EM CARTAS "
+"ALEATÓRIAS DENTRO DOS TIPOS DISPONÍVEIS."
+
+#: items/PassiveDic.gd
+msgid ""
+"BALANCE DOES NOT RESET TO $1,000 AT THE END OF EACH WEEK.\n"
+"\n"
+"INSTEAD, TARGET AMOUNT IS DEDUCTED FROM BALANCE AT THE END OF EACH WEEK."
+msgstr ""
+"O SALDO NÃO SERÁ REDEFINIDO PARA $1.000 NO FINAL DE CADA SEMANA.\n"
+"\n"
+"EM VEZ DISSO, O VALOR DA META É DEDUZIDO DO SALDO NO FINAL DE CADA SEMANA."
+
+#: items/PassiveDic.gd
+msgid ""
+"TARGET AMOUNTS HAVE BEEN ADJUSTED TO SCALE EXPONENTIALLY FAST!\n"
+"STACK UP CASH TO SUCCEED."
+msgstr ""
+"OS VALORES DA META FORAM AJUSTADOS PARA ESCALAR EXPONENCIALMENTE MAIS "
+"RÁPIDO!\n"
+"ACUMULE DINHEIRO PARA VENCER."
+
+#: items/PassiveDic.gd
+msgid ""
+"SKIPPING IS DISALLOWED. YOU CAN ALWAYS CHOOSE TO SHORT SELL INSTEAD, AND "
+"REGULAR TRADING GIVES +3 TOKENS."
+msgstr ""
+"NÃO É POSSÍVEL PULAR DIAS. MAS VOCÊ SEMPRE PODE ESCOLHER A OPERAÇÃO VENDIDA, "
+"E A NEGOCIAÇÃO REGULAR CONCEDE +3 FICHAS."
+
+#: items/PassiveDic.gd
+msgid ""
+"WEEK 4 IS THE FINAL WEEK.\n"
+"\n"
+"(WEEK 5 IS THE FINAL WEEK FOR JUNIOR DIFFICULTY AND BEYOND)"
+msgstr ""
+"A SEMANA 4 É A ÚLTIMA SEMANA.\n"
+"\n"
+"(A SEMANA 5 É A ÚLTIMA SEMANA NO MODO JÚNIOR E ALÉM)"
+
+#: items/PassiveDic.gd
+msgid "ONE EXTRA MOVE/DISCARD EACH DAY CAN BE DONE WITHOUT ANY TOKEN COST."
+msgstr ""
+"É POSSÍVEL REALIZAR UM MOVIMENTO/DESCARTE EXTRA TODOS OS DIAS SEM CUSTO "
+"NENHUM DE FICHAS."
+
+#: items/PassiveDic.gd
+msgid "ACHIEVEMENTS AND CHARACTERS CANNOT BE UNLOCKED IN THIS MODE."
+msgstr "NÃO É POSSÍVEL DESBLOQUEAR CONQUISTAS E PERSONAGENS NESTE MODO."
+
+#: items/PassiveDic.gd
 msgid "WEEK 8 IS THE NEW TARGET."
 msgstr "NOVA META: SEMANA 8."
 
@@ -6698,6 +7025,12 @@ msgstr "VENDER (+"
 #: etcContent/pill_0.tscn
 msgid "USE"
 msgstr "USAR"
+
+#~ msgid "THE PEOPLE"
+#~ msgstr "O POVO"
+
+#~ msgid "AGITATOR"
+#~ msgstr "AGITADOR"
 
 #~ msgid ""
 #~ "-5% PRICE.\n"

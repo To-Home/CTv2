@@ -238,7 +238,7 @@ INSIDER TRADING
 				for y in parsed_save["seen_cards"]:
 					if seen_list.has(int(y)) == false:
 						seen_list += [int(y)]
-				if seen_list.size() >= 70:
+				if seen_list.size() >= 100:
 					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
 			
 			elif parsed_save["ach_queue_dic"]["11"]["is_queued"] == 0:
@@ -247,7 +247,7 @@ INSIDER TRADING
 				for y in parsed_save["seen_cards"]:
 					if seen_list.has(int(y)) == false:
 						seen_list += [int(y)]
-				if seen_list.size() >= 70:
+				if seen_list.size() >= 100:
 					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
 					set_achievement("ACH_ULC_LML")
 					
@@ -732,6 +732,8 @@ INSIDER TRADING
 		select_difficulty_text.text = "[center]DEMO"
 	
 	
+	adjust_font_size(select_difficulty_text, 20, 8, 111)
+	
 	portrait_id = SaveNum.current_char
 	
 	
@@ -1029,6 +1031,9 @@ func _input(event):
 	if event.is_action_pressed("ControllerCancel"):
 		if select_data.visible == true:
 			_on_select_back_pressed()
+		
+		elif collections.visible == true:
+			_on_collections_coverer_pressed()
 			
 		elif confirm_screen.visible == true:
 			if preview_blocker.visible == true:
@@ -1043,8 +1048,7 @@ func _input(event):
 			_on_close_translation_button_pressed()
 		elif history_window.visible == true:
 			_on_close_history_button_pressed()
-		elif collections.visible == true:
-			_on_collections_coverer_pressed()
+		
 		elif setting_coverer.visible == true:
 			_on_setting_coverer_pressed()
 		elif profile_pop_up_window.visible  == true:
@@ -1561,7 +1565,7 @@ func check_can_start():
 					#print("^^^^^^^^ 3")
 					win_checkmark.visible = false
 					select_difficulty_text.text = "[center]" + tr(SaveNum.all_difficulties[str(SaveNum.difficulty)]["name"])
-				
+					adjust_font_size(select_difficulty_text, 20, 8, 111)
 				
 				if OS.has_feature("DEMO"):
 					select_difficulty_text.text = tr("[center]DEMO")
@@ -1572,6 +1576,7 @@ func check_can_start():
 	else:
 		confirm_load.disabled = true
 	
+	adjust_font_size(select_difficulty_text, 20, 8, 111)
 	
 	
 	if confirm_load.disabled == true or portrait_id != 1 or (SaveNum.difficulty != 0 and SaveNum.difficulty != -1):
@@ -1977,7 +1982,9 @@ func _on_next_difficulty_pressed():
 #		select_difficulty_text.text = tr("[center][color=firebrick]TBA")
 #		next_difficulty.disabled = true
 #		win_checkmark.visible = false
-		
+	
+	adjust_font_size(select_difficulty_text, 20, 8, 111)
+	
 	check_can_start()
 	
 	
@@ -2035,6 +2042,7 @@ func _on_prev_difficulty_pressed():
 		select_difficulty_text.text = tr("[center]DEMO")
 		SaveNum.difficulty = 0
 	
+	adjust_font_size(select_difficulty_text, 20, 8, 111)
 	check_can_start()
 	
 	
@@ -2137,8 +2145,9 @@ func load_game():
 		var parsed_save = JSON.parse_string(global_save_data.get_as_text())
 		
 		global_save_data.close()
-
-		parsed_save["game_count"] += 1
+		
+		if portrait_id != 11:
+			parsed_save["game_count"] += 1
 		
 		var jsonstring = JSON.stringify(parsed_save)
 		
@@ -2469,7 +2478,8 @@ func delete_save(delete_link : String):
 			global_save_data.close()
 			
 			if is_won == false:
-				parsed_save["lose_count"] += 1
+				if portrait_id != 11:
+					parsed_save["lose_count"] += 1
 		
 			var jsonstring = JSON.stringify(parsed_save)
 			
@@ -3554,7 +3564,10 @@ func _on_preview_hover_button_mouse_entered():
 	
 	var char_cards : Dictionary = SaveNum.get("deck_" + str(SaveNum.current_char)).duplicate()
 	var char_perks : Dictionary = SaveNum.get("passives_" + str(SaveNum.current_char)).duplicate()
-	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"].duplicate(true)
+	
+	if SaveNum.current_char == 9 and diff_perks.has("30000"):
+		diff_perks.erase("30000")
 	
 	if SaveNum.tutorial_enabled == true:
 		char_cards = SaveNum.deck_tuto.duplicate()
@@ -3725,7 +3738,11 @@ func update_custom_perk_display():
 		
 		target.texture = PassiveDic.norm_items[str(index)]["thumbnail"]
 	
-	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"].duplicate(true)
+	
+	if SaveNum.current_char == 9 and diff_perks.has("30000"):
+		diff_perks.erase("30000")
+		
 	for y in diff_perks:
 		
 		var new = char_perk_display_0.duplicate()
@@ -3761,7 +3778,7 @@ func _on_custom_add_cards_button_pressed():
 	if is_controller == true:
 		if collection_cards_container.get_child(1) is temp_skill:
 			collection_cards_container.get_child(1).grab_focus()
-			
+
 
 
 func _on_custom_add_perks_button_pressed():
@@ -3895,7 +3912,10 @@ func open_customize_deck():
 		char_perks_preview.visible = true
 	
 	
-	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"]
+	var diff_perks = SaveNum.all_difficulties[str(SaveNum.difficulty)]["perks"].duplicate(true)
+	if SaveNum.current_char == 9 and diff_perks.has("30000"):
+		diff_perks.erase("30000")
+		
 	for y in diff_perks:
 		
 		var new = char_perk_display_0.duplicate()
@@ -4089,9 +4109,9 @@ func _on_char_9_pressed():
 		
 		for x in char_container.get_children():
 			
-			var targetchild = portrait_id - 1
+			var targetchild = char_9
 			
-			if x.get_index() != targetchild:
+			if x != targetchild:
 				x.button_pressed = false
 		
 		update_portrait()
@@ -4103,9 +4123,9 @@ func _on_char_10_pressed():
 		
 		for x in char_container.get_children():
 			
-			var targetchild = portrait_id - 1
+			var targetchild = char_10
 			
-			if x.get_index() != targetchild:
+			if x != targetchild:
 				x.button_pressed = false
 		
 		update_portrait()
@@ -4118,9 +4138,9 @@ func _on_char_11_pressed():
 		
 		for x in char_container.get_children():
 			
-			var targetchild = portrait_id - 1
+			var targetchild = char_11
 			
-			if x.get_index() != targetchild:
+			if x != targetchild:
 				x.button_pressed = false
 		
 		update_portrait()
@@ -4826,6 +4846,17 @@ func _on_close_preview_button_pressed():
 	
 @onready var cant_click_audio = $Audio/CantClickAudio
 
+@onready var cus_all_pool_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusAllPools/CusAllPoolButton
+@onready var cus_short_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusShortEnabled/CusShortButton
+@onready var cus_can_skip_button_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusCanSkipCardSel/CusCanSkipButtonButton
+@onready var cus_stacking_balance_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusStackingBalance/CusStackingBalanceButton
+@onready var cus_fluid_target_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusFluidTarget/CusFluidTargetButton
+@onready var cus_deduct_balance_button = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/CusDeductBalance/CusDeductBalanceButton
+@onready var target_early_slider_button_plus = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonPlus
+@onready var target_early_slider_button_minus = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlySlider/TargetEarlySliderButtonMinus
+@onready var target_modi_button_plus = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonPlus
+@onready var target_modi_button_minus = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiSlider/TargetModiButtonMinus
+
 func _on_preview_hover_button_pressed():
 	if confirm_load.disabled == false:
 		if portrait_id != 11:
@@ -4836,9 +4867,24 @@ func _on_preview_hover_button_pressed():
 		
 		
 		if is_controller == true:
-			if char_cards_container.get_child(1) is temp_skill:
-				char_cards_container.get_child(1).grab_focus()
-		
+			if portrait_id != 11:
+				if char_cards_container.get_child(1) is temp_skill:
+					char_cards_container.get_child(1).grab_focus()
+			else:
+				custom_add_cards_button.grab_focus()
+				
+				cus_all_pool_button.focus_mode = 2
+				cus_short_button.focus_mode = 2
+				cus_can_skip_button_button.focus_mode = 2
+				cus_stacking_balance_button.focus_mode = 2
+				cus_fluid_target_button.focus_mode = 2
+				cus_deduct_balance_button.focus_mode = 2
+				target_early_slider_button_plus.focus_mode = 2
+				target_early_slider_button_minus.focus_mode = 2
+				target_modi_button_plus.focus_mode = 2
+				target_modi_button_minus.focus_mode = 2
+
+				
 		
 		tutorial_toggle_button.focus_mode = 0
 		preview_hover_button.focus_mode = 0
@@ -4881,6 +4927,7 @@ func _on_collections_coverer_pressed():
 		close_down_collections()
 		show_main_buttons()
 	else:
+		
 		collections.z_index = 0
 		collections.top_level = false
 		collections.visible = false
@@ -4905,6 +4952,9 @@ func _on_collections_coverer_pressed():
 		for x in collection_pills_container_2.get_children():
 			if x != collection_pill_display_0:
 				x.queue_free()
+		
+		if is_controller == true:
+			custom_add_cards_button.grab_focus()
 		
 func close_down_collections():
 	collections.z_index = 0
@@ -4979,6 +5029,7 @@ func _on_collection_perks_close_pressed():
 		close_down_collections()
 		show_main_buttons()
 	else:
+		
 		collections.z_index = 0
 		collections.top_level = false
 		collections.visible = false
@@ -5003,7 +5054,9 @@ func _on_collection_perks_close_pressed():
 		for x in collection_pills_container_2.get_children():
 			if x != collection_pill_display_0:
 				x.queue_free()
-
+			
+		if is_controller == true:
+			custom_add_cards_button.grab_focus()
 
 
 @onready var collections = $Collections
@@ -6026,6 +6079,8 @@ func adjust_font_size_button(target: Button, original_font_size: int = 0, origin
 @onready var credits_sub_title = $Credits/Panel/CreditsSubTitle
 @onready var delete_history_button = $HistoryWindow/HBoxContainer/DeleteHistoryButton
 @onready var reset_winrate_button = $HistoryWindow/HBoxContainer/ResetWinrateButton
+@onready var target_early_title = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiEarly/TargetEarlyTitle
+@onready var target_modi_title = $ConfirmScreen/ConfirmNoData/PreviewHoverButton/CharPreview/CharCustomPreview/CharCustomPreviewPanel/CusDeckSettings/TargetModiBase/TargetModiTitle
 
 func setup_text_ui():
 	#adjust_font_size_multline(credits_title)
@@ -6039,9 +6094,19 @@ func setup_text_ui():
 	
 	adjust_font_size(confirm_no_data_5, 20, 8, 80)
 	
+	adjust_font_size(target_early_title, 16, 8, 215)
+	adjust_font_size(target_modi_title, 16, 8, 215)
+	
+	adjust_font_size(select_difficulty_text, 20, 8, 111)
+	
 	
 	adjust_font_size_button(delete_history_button, 16, 160, 180)
 	adjust_font_size_button(reset_winrate_button, 16, 160, 180)
+	
+	adjust_font_size_button(custom_add_cards_button, 16, 80, 80)
+	adjust_font_size_button(custom_add_perks_button, 16, 80, 80)
+	
+	
 	
 	adjust_font_size(winrate_label, 24, 8, 6)
 	

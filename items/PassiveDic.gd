@@ -1592,6 +1592,17 @@ var norm_items : Dictionary = {
 		"start_stack" : 0,
 	},
 	
+	"20021" : {
+		"name" : tr("SLUSH FUND IV"),
+		"thumbnail" : load("res://Graphics/Portraits/TempPort9.png"),
+		"desc" : "FIRST CARD IN QUEUE TRIGGERS ONCE MORE",
+		"price" : 7,
+		"sellprice" : 0,
+		"TYPE" : "PASSIVE",
+		"char_skill" : false,
+		"start_stack" : 0,
+	},
+	
 	"20100" : {
 		"name" : tr("INSIDER TRADING"),
 		"thumbnail" : load("res://Graphics/Portraits/TempPort1.png"),
@@ -3217,7 +3228,7 @@ func setup_desc_2013(mainscreen: main = null, mybutton = null) -> String:
 	
 
 func can_be_spawned_2014(mainscreen: main = null) -> bool:
-	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 		return false
 	else:
 		return true
@@ -3527,7 +3538,7 @@ func setup_desc_2019(mainscreen: main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_2020(mainscreen: main = null) -> bool:
-	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 		return false
 	else:
 		return true
@@ -4076,7 +4087,7 @@ func setup_desc_2029(mainscreen: main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_2030(mainscreen: main = null) -> bool:
-	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 		return false
 	else:
 		return true
@@ -5465,11 +5476,11 @@ func can_spawn_event(mainscreen: main = null, myindex:int = 0):
 	var alt_cond = true
 	
 	if myindex == 10001:
-		if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+		if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 			alt_cond = false
 	
 	if myindex == 10021:
-		if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+		if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 			alt_cond = false
 			
 	if myindex == 10011:
@@ -5599,7 +5610,7 @@ func setup_desc_2503(mainscreen: main = null, mybutton = null) -> String:
 
 
 func can_be_spawned_2504(mainscreen: main = null) -> bool:
-	if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+	if SaveNum.current_char == 2 or SaveNum.current_char == 9 or mainscreen.cus_short_sell == true:
 		return false
 	else:
 		return true
@@ -5880,7 +5891,9 @@ func signal_passive_2510(mainscreen: main = null, mybutton = null):
 			mainscreen.add_new_pill(0)
 		
 		mainscreen.max_pill -= 1
-	
+		for x in mainscreen.all_pill_buttons:
+			x.is_disabled = false
+		
 func disconnect_passive_2510(mainscreen: main = null, mybutton = null):
 	mainscreen.max_pill += 1
 
@@ -7878,6 +7891,44 @@ func setup_desc_20020(mainscreen: main = null, mybutton = null) -> String:
 	
 	
 
+func signal_passive_20021(mainscreen: main = null, mybutton = null):
+	if mainscreen.difficulty <= 0:
+		mainscreen.victory_day = 20
+	else:
+		mainscreen.victory_day = 25
+	
+	mainscreen.day_text_4.text = tr("[right]WEEK: ") + str(mainscreen.today_rework_week) + "/" + str(ceil(mainscreen.victory_day/5))
+	mainscreen.day_text_3.text = tr("[right]DAY: ") + str(mainscreen.today_rework_day) + "/" + str(mainscreen.victory_day)
+	
+func disconnect_passive_20021(mainscreen: main = null, mybutton = null):
+	#mainscreen.disconnect("retriggered_5_times" , mybutton.reserve_passive)
+	pass
+
+func reserve_passive_20021(mainscreen: main = null, mybutton = null):
+	if mybutton.temp_disabled == false and mybutton.applied_nodes.has(mainscreen.current_queue_skill) == false:
+		
+		for x in mybutton.perk_count:
+			mainscreen.queued_passive_list += [mybutton]
+			mainscreen.queued_passive_tick += 1
+		
+
+func passive_item_20021(mainscreen: main = null, mybutton = null):
+	
+	#mainscreen.tokens += 2
+	mybutton.applied_nodes += [mainscreen.current_queue_skill]
+	
+	mybutton.queued_trigger = false
+	
+	
+func setup_desc_20021(mainscreen: main = null, mybutton = null) -> String:
+	
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("WEEK 4 IS THE FINAL WEEK.\n\n(WEEK 5 IS THE FINAL WEEK FOR JUNIOR DIFFICULTY AND BEYOND)")
+	
+	return desc
+
+
+
+
 func signal_passive_20018(mainscreen: main = null, mybutton = null):
 	mainscreen.free_hand_modif = 1
 
@@ -8043,6 +8094,9 @@ func setup_desc_30001(mainscreen: main = null, mybutton = null) -> String:
 func signal_passive_30002(mainscreen: main = null, mybutton = null):
 	mainscreen.week_debt_mult = 1.2
 	mainscreen.early_week_debt_mult = 1.2
+	if mainscreen.portrait_id == 9:
+		mainscreen.early_week_debt_mult = 1.2
+		mainscreen.week_debt_mult = 1.5
 func disconnect_passive_30002(mainscreen: main = null, mybutton = null):
 	mainscreen.week_debt_mult = 1.2
 	mainscreen.early_week_debt_mult = 1.2
@@ -8100,7 +8154,10 @@ func setup_desc_30003(mainscreen: main = null, mybutton = null) -> String:
 func signal_passive_30004(mainscreen: main = null, mybutton = null):
 	mainscreen.early_week_debt_mult = 1.3
 	mainscreen.week_debt_mult = 1.4
-	
+	if mainscreen.portrait_id == 9:
+		mainscreen.early_week_debt_mult = 1.5
+		mainscreen.week_debt_mult = 1.8
+			
 func disconnect_passive_30004(mainscreen: main = null, mybutton = null):
 	mainscreen.early_week_debt_mult = 1.3
 	mainscreen.week_debt_mult = 1.4

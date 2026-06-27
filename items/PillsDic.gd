@@ -377,7 +377,7 @@ func active_pill_4(mainscreen:main, mybutton = null):
 	mainscreen.on_pill = false
 	
 func can_use_4(mainscreen:main, mybutton = null) -> bool:
-	if mainscreen.on_pill == false:
+	if mainscreen.on_pill == false and mainscreen.queued_skills.get_child(0) is MySkillButton:
 #		if mainscreen.shop_loaded == true:
 #			if mainscreen.end_day_shop.shop_slots.visible == true or mainscreen.end_day_shop.real_shop.visible == true:
 #				return true

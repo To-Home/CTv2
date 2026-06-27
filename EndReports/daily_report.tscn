@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
 [ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
-[ext_resource type="Theme" uid="uid://dk64urll0t7vm" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
+[ext_resource type="Theme" uid="uid://cp4s0aud6cbov" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
 [ext_resource type="AudioStream" uid="uid://xursr12en5vm" path="res://SFX/button_hover.wav" id="3_fn617"]
 [ext_resource type="AudioStream" uid="uid://b7104gbq7ssa3" path="res://SFX/button_press.wav" id="4_chl6g"]
 [ext_resource type="Texture2D" uid="uid://dhm0hyw7cc2q" path="res://Graphics/UI/Buttons/BuyButton1.png" id="4_ni1iu"]

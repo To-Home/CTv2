@@ -463,6 +463,7 @@ class_name SaveLoader
 @export var cus_fluid_target_based_on_balance = false
 @export var cus_deduct_balance = false
 
+@export var cus_short_sell = false
 
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool

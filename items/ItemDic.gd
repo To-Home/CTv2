@@ -4526,6 +4526,16 @@ func set_skill_color(mainscreen: main, mybutton: MySkillButton):
 			mybutton.mycolor = "GREEN"
 			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/scale_in_pos.png")
 	
+	if mybutton.myindex == 2103:
+		if mybutton.stack > 0:
+			mybutton.mycolor = "GREEN"
+			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/bottom_fisher_green.png")
+	
+	if mybutton.myindex == 1104:
+		if mybutton.stack < 0:
+			mybutton.mycolor = "RED"
+			mybutton.skill_thumbnail.texture = load("res://Graphics/UI/remakeskillicons/surfer_nega.png")
+	
 	
 	#RENEWED COLORS
 	
@@ -9282,7 +9292,8 @@ func on_visible_trigger_1104(mainscreen: main = null, mybutton:MySkillButton = s
 	if mybutton.remove_queued == false and mybutton.deactivate == false and mybutton.long_deactivate == false:
 		
 		if mainscreen.current_price >= 100:
-			mybutton.stack -= 2
+			if mybutton.stack > -30:
+				mybutton.stack -= 2
 #		else:
 #			mybutton.stack -= 1
 		
@@ -10141,6 +10152,7 @@ func setup_desc_1114(mainscreen: main = null, mybutton = null) -> String:
 			desc = desc.replace("aaa", str(mybutton.level))
 		if mybutton.level > 0:
 			desc += "\n\n" + "(" + tr("TRIGGER COUNT +aaa") + ")"
+			desc = desc.replace("aaa", str(mybutton.level))
 		
 	return desc
 	
@@ -15454,14 +15466,15 @@ func on_visible_trigger_1151(mainscreen: main = null, mybutton:MySkillButton = s
 func setup_on_draw_1152(mainscreen: main = null, mybutton = null):
 	
 	print("!!52 draw check-------")
-	if mainscreen.end_day_shop == null:
-		if mybutton.tags.has("last_trigger_day") == false:
-			mybutton.stack = 0
-			print("!!52 draw check false")
-		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
-			mybutton.stack = 0
-			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
-	
+	#if mainscreen.end_day_shop == null:
+	if mybutton.tags.has("last_trigger_day") == false:
+		mybutton.stack = 0
+		print("!!52 draw check false")
+	elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+		mybutton.stack = 0
+		print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+
+		
 func active_item_1152(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
 		
@@ -18447,7 +18460,7 @@ func active_item_2163(mainscreen: main = null, mybutton = null):
 		
 		
 func setup_desc_2163(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n\n(STIMULANT GIVES PERMANENT +2 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)")
+	var desc = tr("[color=goldenrod][b]RARE[/b][/color]\n\n") + tr("1 IN 2 CHANCE TO GAIN A STIMULANT PILL AFTER TRIGGERING.\n\n(STIMULANT GIVES PERMANENT +1 TRIGGER COUNT TO THE FIRST CARD IN QUEUE.)")
 	
 	if mybutton != null:
 		var vol = (-0.0 + (mybutton.price_modifier_add/100)) * mybutton.price_modifier_mult
@@ -18517,14 +18530,14 @@ func on_visible_trigger_2163(mainscreen: main = null, mybutton:MySkillButton = s
 func setup_on_draw_1166(mainscreen: main = null, mybutton = null):
 	
 	print("!!52 draw check-------")
-	if mainscreen.end_day_shop == null:
-		if mybutton.tags.has("last_trigger_day") == false:
-			mybutton.stack = 0
-			print("!!52 draw check false")
-		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
-			mybutton.stack = 0
-			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
-	
+	#if mainscreen.end_day_shop == null:
+	if mybutton.tags.has("last_trigger_day") == false:
+		mybutton.stack = 0
+		print("!!52 draw check false")
+	elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+		mybutton.stack = 0
+		print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+
 func active_item_1166(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
 		
@@ -18603,14 +18616,14 @@ func on_day_end_1166(mainscreen: main = null, mybutton:MySkillButton = skill_dum
 func setup_on_draw_2164(mainscreen: main = null, mybutton = null):
 	
 	print("!!52 draw check-------")
-	if mainscreen.end_day_shop == null:
-		if mybutton.tags.has("last_trigger_day") == false:
-			mybutton.stack = 0
-			print("!!52 draw check false")
-		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
-			mybutton.stack = 0
-			print("!!52 draw check,",mybutton.tags["last_trigger_day"])
-	
+	#if mainscreen.end_day_shop == null:
+	if mybutton.tags.has("last_trigger_day") == false:
+		mybutton.stack = 0
+		print("!!52 draw check false")
+	elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+		mybutton.stack = 0
+		print("!!52 draw check,",mybutton.tags["last_trigger_day"])
+
 func active_item_2164(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
 		
@@ -18795,7 +18808,16 @@ func setup_on_draw_1168(mainscreen: main = null, mybutton = null):
 		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
 			mybutton.stack = 0
 			print("!!68 draw check,",mybutton.tags["last_trigger_day"])
-	
+		else:
+			print("!!68 draw check true,",mybutton.tags["last_trigger_day"])
+	else:
+		#print("!!68 shop check fail,",mybutton.tags["last_trigger_day"])
+		if mybutton.tags.has("last_trigger_day") == false:
+			mybutton.stack = 0
+			print("!!68 draw check false")
+		elif mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day - 1 and mybutton.tags["last_trigger_day"] != mainscreen.today_rework_day:
+			mybutton.stack = 0
+			print("!!68 draw check,",mybutton.tags["last_trigger_day"])
 func active_item_1168(mainscreen: main = null, mybutton = null):
 	if mybutton.remove_queued == false and mybutton.deactivate == false  and mybutton.long_deactivate == false:
 		
@@ -18818,13 +18840,13 @@ func active_item_1168(mainscreen: main = null, mybutton = null):
 		
 func setup_desc_1168(mainscreen: main = null, mybutton = null) -> String:
 	
-	var desc = tr("[color=goldenrod][b]UNIQUE[/b][/color]\n\n") + tr("+$xxx.\n\nAMOUNT INCREASED BY +$25 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n(CURRENTLY: yyy)\n\nEFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("+$xxx.\n\nAMOUNT INCREASED BY +$25 FOR EACH CONSECUTIVE DAY THIS CARD HAS TRIGGERED.\n(CURRENTLY: yyy)\n\nEFFECT RESETS WHEN CONSECUTIVE STREAK IS BROKEN.")
 	if mybutton != null:
 		
 
 		desc = desc.replace("yyy", str(mybutton.stack))
 	
-		var income = 50
+		var income = 100
 		for x in mybutton.stack:
 			income += 25
 			
@@ -18836,7 +18858,7 @@ func setup_desc_1168(mainscreen: main = null, mybutton = null) -> String:
 
 
 	else:
-		desc = desc.replace("xxx", str(50))
+		desc = desc.replace("xxx", str(100))
 		desc = desc.replace("yyy", "0")
 		
 	if mybutton != null:
@@ -18848,7 +18870,7 @@ func setup_desc_1168(mainscreen: main = null, mybutton = null) -> String:
 func on_visible_trigger_1168(mainscreen: main = null, mybutton:MySkillButton = skill_dummy):
 	check_signal(mainscreen,mybutton)
 	
-	var income = 50
+	var income = 100
 	for x in mybutton.stack:
 		income += 25
 	
@@ -18936,7 +18958,7 @@ func active_item_1169(mainscreen: main = null, mybutton = null):
 
 
 func setup_desc_1169(mainscreen: main = null, mybutton = null) -> String:
-	var desc = tr("RESET MOVE AND DISCARD COST WHEN THIS CARD IS DISCARDED FROM QUEUE.\n\nTHIS CARD HAS 1 IN 5 CHANCE TO DELETE ITSELF AFTER BEING DISCARDED.")
+	var desc = tr("[color=aqua][b]UNIQUE[/b][/color]\n\n") + tr("RESET MOVE AND DISCARD COST WHEN THIS CARD IS DISCARDED FROM QUEUE.\n\nTHIS CARD HAS 1 IN 5 CHANCE TO DELETE ITSELF AFTER BEING DISCARDED.")
 	if mybutton != null:
 		var modif_final : float = (10 + mybutton.price_modifier_add) * mybutton.price_modifier_mult
 		modif_final = snappedf(modif_final, 0.01)

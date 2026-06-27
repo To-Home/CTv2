@@ -101,7 +101,7 @@ var all_difficulties = {
 	
 	"0" : {
 		"name": tr("INTERN"),
-		"perks": [30006],
+		"perks": ["30006"],
 		"cleared_chars": [],
 		"lock_status": false
 	},
@@ -220,7 +220,7 @@ var prof_names : Dictionary ={
 		},
 	11 : {
 			"name": tr("LIMITLESS"),
-			"lock_desc": tr("DISCOVER 70 OR MORE DIFFERENT CARDS TO UNLOCK"),
+			"lock_desc": tr("DISCOVER 100 OR MORE DIFFERENT CARDS TO UNLOCK"),
 			"starting_pool": [0,1,2]
 		},
 		
@@ -1524,6 +1524,12 @@ var passives_9 = {
 		"alt_stack": 0,
 	},
 	
+	"3": {
+		"id" : 20021,
+		"stack" : 0,
+		"alt_stack": 0,
+	},
+	
 }
 
 
@@ -1759,7 +1765,7 @@ var cus_early_week_debt_mult = 0
 var cus_week_debt_mult = 0
 
 var cus_all_pool = false
-
+var cus_short_sell = false
 var cus_can_skip_card_sel = false
 
 var cus_stacking_balance = false

@@ -625,6 +625,9 @@ func save_game():
 	save_data.cus_fluid_target_based_on_balance = main_screen.cus_fluid_target_based_on_balance
 	save_data.cus_deduct_balance = main_screen.cus_deduct_balance
 	
+	save_data.cus_short_sell = main_screen.cus_short_sell
+	
+	
 	save_data.bonus = main_screen.bonus
 	save_data.lev_stack = main_screen.lev_stack
 	save_data.share_stack = main_screen.share_stack
@@ -1047,7 +1050,8 @@ func actual_save(data : SaveLoader):
 		"cus_stacking_balance": data.cus_stacking_balance,
 		"cus_fluid_target_based_on_balance": data.cus_fluid_target_based_on_balance,
 		"cus_deduct_balance": data.cus_deduct_balance,
-
+		"cus_short_sell":data.cus_short_sell,
+		
 		"bonus": data.bonus,
 		"lev_stack": data.lev_stack,
 		"share_stack": data.share_stack,
@@ -1264,6 +1268,8 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.cus_stacking_balance = parsed_save["cus_stacking_balance"]
 			main_screen.cus_fluid_target_based_on_balance = parsed_save["cus_fluid_target_based_on_balance"]
 			main_screen.cus_deduct_balance = parsed_save["cus_deduct_balance"]
+		if parsed_save.has("cus_short_sell"):
+			main_screen.cus_short_sell = parsed_save["cus_short_sell"]
 			
 		if parsed_save["age"] != null:
 			main_screen.today_age = parsed_save["age"]
@@ -2057,7 +2063,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 		main_screen.portrait_id = SaveNum.current_char
 		PassiveDic.event_pool = PassiveDic.all_event_pool.duplicate()
 		
-		if SaveNum.current_char == 2 or SaveNum.current_char == 9:
+		if SaveNum.current_char == 2 or SaveNum.current_char == 9 or (SaveNum.current_char == 11 and SaveNum.cus_short_sell == true):
 			PassiveDic.event_pool.erase("10001") 
 		
 		
@@ -2235,6 +2241,7 @@ func load_game(loading_archive_numb : int = SaveNum.archive_id):
 			main_screen.cus_stacking_balance = SaveNum.cus_stacking_balance
 			main_screen.cus_fluid_target_based_on_balance = SaveNum.cus_fluid_target_based_on_balance
 			main_screen.cus_deduct_balance = SaveNum.cus_deduct_balance
+			main_screen.cus_short_sell = SaveNum.cus_short_sell
 		
 		
 		
