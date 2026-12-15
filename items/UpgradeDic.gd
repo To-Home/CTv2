@@ -242,7 +242,7 @@ func upgrade_0(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 func setup_desc_0(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "BLANK UPGRADE"
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 
 
@@ -281,7 +281,7 @@ func upgrade_1(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 func setup_desc_1(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "INCREASE CARD NUMBER BY 1\n(MAX: 9)"
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_7(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -318,7 +318,7 @@ func upgrade_7(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 func setup_desc_7(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "DECREASE CARD NUMBER BY 1\n(MIN: 9)"
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 
 
@@ -364,7 +364,7 @@ func setup_desc_2(mainscreen:main, mybutton = null, level =  0) -> String:
 	else:
 		desc = "CARD RETRIGGER COUNT +" + str(level) + "\n(SCALES WITH LEVEL)"
 		
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_3(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -410,7 +410,7 @@ func setup_desc_3(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "IF THIS CARD IS BEING PLAYED, INCREASE PLAYABLE CARD COUNT BY " + str(level) + "\n(SCALES WITH LEVEL)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_4(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -452,7 +452,7 @@ func upgrade_4(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 func setup_desc_4(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "TARGET CARD GAINS +1 ON ONE OF ITS UPGRADES"
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 
@@ -500,7 +500,7 @@ func setup_desc_5(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "IF THIS CARD PLAYS AFTER A DIFFERENT TYPE CARD, RETRIGGER +" + str(level) + "\n(SCALES WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_6(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -546,7 +546,7 @@ func setup_desc_6(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "IF THIS CARD PLAYS AFTER A DIFFERENT TYPE CARD, RETRIGGER +" + str(level) + "\n(SCALES WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 
 
@@ -596,7 +596,7 @@ func setup_desc_100(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "MODIFY THIS CARD'S EFFECT BY X" + str(modifier) + "\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 
 func upgrade_101(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -643,7 +643,7 @@ func setup_desc_101(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "CARD'S EFFECT IS MODIFIED BY X" + str(modifier) + ", IF PLAYED AFTER A DIFFERENT TYPE CARD\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 		
 	
 func upgrade_102(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -690,7 +690,7 @@ func setup_desc_102(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "MODIFY THIS CARD'S EFFECT BY X" + str(modifier) + ".\nTHIS CARD CANNOT RETRIGGER ANYMORE.\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_103(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -737,7 +737,7 @@ func setup_desc_103(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "CARD EFFECT X" + str(modifier) + ", IF CARD NUMBER IS 3 OR LESS.\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 func upgrade_104(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 	#THIS FUNCTION WILL BE TRIGGERED, WHEN UPGRADE CHOSEN ON DAY END
@@ -783,7 +783,7 @@ func setup_desc_104(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = str(modifier) + "% CHANCE TO ADD A TOKEN ON TRIGGER\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_105(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -830,7 +830,7 @@ func setup_desc_105(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "RETRIGGER +" + str(modifier) + ", IF NO DISCARDS ARE REMAINING\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 
@@ -879,7 +879,7 @@ func setup_desc_106(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "IF THIS CARD TRIGGERED 3 OR MORE TIMES, RETRIGGER +" + str(modifier) + "\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_107(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -926,7 +926,7 @@ func setup_desc_107(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "CARD EFFECT X" + str(modifier) + " PER EVERY SAME NUMBERED CARD IN DECK\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_108(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -973,7 +973,7 @@ func setup_desc_108(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "+" + str(modifier) + "% CHANCE TO COPY THIS CARD IN DECK UPON TRIGGERING\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 func upgrade_109(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 	#THIS FUNCTION WILL BE TRIGGERED, WHEN UPGRADE CHOSEN ON DAY END
@@ -1019,7 +1019,7 @@ func setup_desc_109(mainscreen:main, mybutton = null, level =  0) -> String:
 		desc = "RETRIGGER +" + str(modifier) + ", IF 3 OR LESS CARDS ARE BEING PLAYED\n(SCALED WITH STACK)"
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 func upgrade_110(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
 	#THIS FUNCTION WILL BE TRIGGERED, WHEN UPGRADE CHOSEN ON DAY END
@@ -1066,7 +1066,7 @@ func setup_desc_110(mainscreen:main, mybutton = null, level =  0) -> String:
 		
 		
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func setup_desc_111(mainscreen:main, mybutton = null, level =  0) -> String:
@@ -1075,7 +1075,7 @@ func setup_desc_111(mainscreen:main, mybutton = null, level =  0) -> String:
 	desc = "THIS CARD CANNOT BE DELETED OR TRANSFORMED."
 
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 	
 func upgrade_1001(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -1090,7 +1090,7 @@ func upgrade_1001(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop
 func setup_desc_1001(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "TOKENS +3"
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_1002(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -1105,7 +1105,7 @@ func upgrade_1002(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop
 func setup_desc_1002(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "DAILY CASH +10%"
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func upgrade_1003(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop):
@@ -1120,4 +1120,4 @@ func upgrade_1003(mainscreen:main, cardnumb_in_fulldeck:String, shop:dayend_shop
 func setup_desc_1003(mainscreen:main, mybutton = null, level =  0) -> String:
 	var desc = "DISCARD +1"
 	
-	return mainscreen.format_text(desc)
+	return desc

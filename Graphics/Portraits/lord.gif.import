@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://e5qrdcdy3112"
+path="res://.godot/imported/lord.gif-3378c5f4cb214bfd47a708f136de17ee.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/lord.gif"
+dest_files=["res://.godot/imported/lord.gif-3378c5f4cb214bfd47a708f136de17ee.tres"]
+
+[params]
+

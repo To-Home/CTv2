@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://3eu4g6n7gc2c"
+path="res://.godot/imported/insider_ui.gif-72a07b88f4e430ac738f2de6ef74aa0b.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/insider_ui.gif"
+dest_files=["res://.godot/imported/insider_ui.gif-72a07b88f4e430ac738f2de6ef74aa0b.tres"]
+
+[params]
+

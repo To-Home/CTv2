@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://bcy4iav0m1ij7"
+path="res://.godot/imported/skill_condition_met.gif-182eaccbdae585ab88dafbd48f0bffbd.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/remakeperkicons/skill_condition_met.gif"
+dest_files=["res://.godot/imported/skill_condition_met.gif-182eaccbdae585ab88dafbd48f0bffbd.tres"]
+
+[params]
+

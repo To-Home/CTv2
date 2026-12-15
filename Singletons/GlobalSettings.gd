@@ -25,6 +25,7 @@ class_name global_settings
 @export var mouse_move : bool = true
 
 @export var screenshake : bool = true
+@export var flash : bool = true
 
 @export var noise : bool = true
 @export var big_tooltip : bool = false
@@ -32,6 +33,8 @@ class_name global_settings
 @export var queued_time_mult : float = 1
 
 @export var card_popup : bool = true
+@export var modify_reset : bool = false
+@export var confirm_action : bool = true
 
 @export var advanced_chart_options: bool = false
 @export var day_separator: bool = true

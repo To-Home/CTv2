@@ -3,8 +3,57 @@ extends Control
 class_name settings
 
 
+@onready var setting_title = $Frame/SettingTitle
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+	
+
+@onready var master_slider = $MasterSlider
+@onready var sfx_slider = $SfxSlider
+@onready var music_slider = $MusicSlider
+
+
 
 func _ready():
+	adjust_font_size(setting_title, 40, 8, -17)
 	if FileAccess.file_exists("user://settings_demo.save") == false:
 		
 		var global_settings_data = global_settings.new()
@@ -15,7 +64,54 @@ func _ready():
 #		ResourceSaver.save(global_settings_data, "user://settings.tres")
 #
 	update_settings_load()
+
+#	if mainscreen.is_controller == true:
+#		setup_controller()
+		
+		
+func setup_controller():
+	legacy_bgm_button.focus_mode = 2
 	
+	display_mode_button.focus_mode = 2
+	mouse_button.focus_mode = 2
+	noise_button.focus_mode = 2
+	crt_button.focus_mode = 2
+	glow_button.focus_mode = 2
+	desaturate_button.focus_mode = 2
+	
+	card_speed_button.focus_mode = 2
+	confirm_action_button.focus_mode = 2
+	modifyreset_button.focus_mode = 2
+	card_popup_button.focus_mode = 2
+	fov_button.focus_mode = 2
+	flash_button.focus_mode = 2
+	big_tooltip_button.focus_mode = 2
+	chart_option_button.focus_mode = 2
+	
+	game_speed_button_1.focus_mode = 2
+	game_speed_button_2.focus_mode = 2
+	game_speed_button_4.focus_mode = 2
+	
+	#master_slider.focus_mode = 2
+	#sfx_slider.focus_mode = 2
+	#music_slider.focus_mode = 2
+	
+	
+	master_slider_button_plus.focus_mode = 2
+	master_slider_button_minus.focus_mode = 2
+	sfx_slider_button_plus.focus_mode = 2
+	sfx_slider_button_minus.focus_mode = 2
+	music_slider_button_plus.focus_mode = 2
+	music_slider_button_minus.focus_mode = 2
+
+
+	legacy_bgm_button.grab_focus()
+	
+
+
+
+
+
 
 func save_settings_as_json(data):
 	var save_file = FileAccess.open("user://settings_demo.save", FileAccess.WRITE)	
@@ -31,6 +127,7 @@ func save_settings_as_json(data):
 		"glow" : data.glow,
 		"mouse_move" : data.mouse_move,
 		"screenshake" : data.screenshake,
+		"flash" : data.flash,
 		"game_speed" : data.game_speed,
 		"screen_res_x" : data.screen_res_x,
 		"screen_res_y" : data.screen_res_y,
@@ -39,6 +136,8 @@ func save_settings_as_json(data):
 		"big_tooltip" : data.big_tooltip,
 		"queued_time_mult" : data.queued_time_mult,
 		"card_popup" : data.card_popup,
+		"modify_reset": data.modify_reset,
+		"confirm_action": data.confirm_action,
 		"positive_candle_color_new" : data.positive_candle_color_new,
 		"negative_candle_color_new" : data.negative_candle_color_new,
 		
@@ -114,7 +213,11 @@ func update_settings_load():
 	
 	if global_settings_data["screenshake"] == true:
 		fov_button.button_pressed = true
-		
+	
+	if global_settings_data["flash"] == true:
+		flash_button.button_pressed = true
+	
+	
 	if global_settings_data["glow"] == true:
 		glow_button.button_pressed = true
 	
@@ -157,7 +260,14 @@ func update_settings_load():
 	
 	if global_settings_data["card_popup"] == true:
 		card_popup_button.button_pressed = true
-		
+	
+	if global_settings_data["modify_reset"] == true:
+		modifyreset_button.button_pressed = true
+	
+	if global_settings_data["confirm_action"] == true:
+		confirm_action_button.button_pressed = true
+	
+	
 	if global_settings_data["advanced_chart_options"] == true:
 		chart_option_button.button_pressed = true
 	
@@ -166,11 +276,23 @@ func update_settings_load():
 	sfx_volume_bar.value = global_settings_data["sfx_vol"]
 	music_volume_button.value = global_settings_data["bgm_vol"]
 	
+	master_slider.value = global_settings_data["master_vol"]
+	sfx_slider.value = global_settings_data["sfx_vol"]
+	music_slider.value = global_settings_data["bgm_vol"]
+	
+	
+	
 	master_volume_current.text = "[right]" + str(global_settings_data["master_vol"]) + "%"
 	sfx_current.text = "[right]" + str(global_settings_data["sfx_vol"]) + "%"
 	music_current.text = "[right]" + str(global_settings_data["bgm_vol"]) + "%"
 
-var mainscreen
+var mainscreen:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			setup_controller()
+		
 
 func update_settings_save():
 	#var global_settings_data : global_settings = SafeResourceLoader.load("user://settings.tres")
@@ -225,6 +347,12 @@ func update_settings_save():
 	else:
 		global_settings_data["screenshake"] = false
 	
+	if flash_button.button_pressed  == true:
+		global_settings_data["flash"] = true
+	else:
+		global_settings_data["flash"] = false
+		
+		
 	if glow_button.button_pressed  == true:
 		global_settings_data["glow"] = true
 	else:
@@ -282,6 +410,19 @@ func update_settings_save():
 	else:
 		global_settings_data["card_popup"] = false
 	
+	if modifyreset_button.button_pressed == true:
+		global_settings_data["modify_reset"] = true
+	else:
+		global_settings_data["modify_reset"] = false
+	
+	if confirm_action_button.button_pressed == true:
+		global_settings_data["confirm_action"] = true
+	else:
+		global_settings_data["confirm_action"] = false
+	
+	
+	
+	
 	if chart_option_button.button_pressed == true:
 		global_settings_data["advanced_chart_options"] = true
 	else:
@@ -312,20 +453,24 @@ func update_settings_save():
 func _on_h_slider_value_changed(value):
 	master_volume_bar.value = value
 	master_volume_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 	
 func _on_sfx_slider_value_changed(value):
 	sfx_volume_bar.value = value
 	sfx_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 	
 
 func _on_music_slider_value_changed(value):
 	music_volume_button.value = value
 	music_current.text = "[right]" + str(value) + "%"
-	update_settings_save()
+	if mainscreen != null:
+		update_settings_save()
 	#update_settings_save()
 
 
@@ -378,6 +523,9 @@ func _on_card_speed_button_pressed():
 	update_settings_save()
 
 
+func _on_modifyreset_button_pressed():
+	update_settings_save()
+	
 func _on_glow_button_pressed():
 	update_settings_save()
 
@@ -416,6 +564,11 @@ func _on_chart_option_button_pressed():
 	update_settings_save()
 
 
+
+func _on_confirm_action_button_pressed():
+	update_settings_save()
+	
+	
 func _on_game_speed_button_1_pressed():
 	if game_speed_button_2.button_pressed == false and game_speed_button_4.button_pressed == false:
 		game_speed_button_1.button_pressed = true
@@ -467,20 +620,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -491,11 +650,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -504,12 +664,19 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
@@ -683,3 +850,71 @@ func _on_legacy_bgm_button_mouse_exited():
 
 func _on_legacy_bgm_button_pressed():
 	update_settings_save()
+
+
+@onready var flash_button = $Gameplay/VBoxContainer/FovEffect2/FlashButton
+
+
+func _on_flash_button_pressed():
+	update_settings_save()
+
+
+func _on_flash_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, ALL SCREEN FLASH ANIMATIONS WILL BE ENABLED."), flash_button.global_position)
+
+
+func _on_flash_button_mouse_exited():
+	tooltip.visible = false
+
+
+
+@onready var modifyreset_button = $Gameplay/VBoxContainer/MoveMode/modifyreset_button
+
+func _on_modifyreset_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, CARD MOVE/DISCARD MODE WILL RESET AFTER MAKING EACH MOVE INSTEAD OF STAYING IN THE SAME MODE."), modifyreset_button.global_position)
+
+
+func _on_modifyreset_button_mouse_exited():
+	tooltip.visible = false
+
+
+@onready var confirm_action_button = $Gameplay/VBoxContainer/ConfirmPress/ConfirmActionButton
+
+
+func _on_confirm_action_button_mouse_entered():
+	show_tooltip(tr("WHEN ENABLED, CERTAIN ACTIONS WILL ASK FOR CLICKING ONCE MORE TO PROCEED IN SUBOPTIMAL SITUATIONS."), confirm_action_button.global_position)
+
+@onready var master_slider_button_plus = $MasterSlider/MasterSliderButtonPlus
+@onready var master_slider_button_minus = $MasterSlider/MasterSliderButtonMinus
+@onready var sfx_slider_button_plus = $SfxSlider/SfxSliderButtonPlus
+@onready var sfx_slider_button_minus = $SfxSlider/SfxSliderButtonMinus
+@onready var music_slider_button_plus = $MusicSlider/MusicSliderButtonPlus
+@onready var music_slider_button_minus = $MusicSlider/MusicSliderButtonMinus
+
+func _on_confirm_action_button_mouse_exited():
+	tooltip.visible = false
+
+
+func _on_master_slider_button_plus_pressed():
+	master_slider.value += 5
+
+
+func _on_master_slider_button_minus_pressed():
+	master_slider.value -= 5
+	
+
+
+func _on_sfx_slider_button_plus_pressed():
+	sfx_slider.value += 5
+
+
+func _on_sfx_slider_button_minus_pressed():
+	sfx_slider.value -= 5
+
+
+func _on_music_slider_button_plus_pressed():
+	music_slider.value += 5
+
+
+func _on_music_slider_button_minus_pressed():
+	music_slider.value -= 5

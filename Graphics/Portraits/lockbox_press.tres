@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://cwcakbhbmermd"]
+
+[ext_resource type="Texture2D" uid="uid://bemvhtail0ab2" path="res://Graphics/Portraits/locked_icon.png" id="1_ru8kg"]
+
+[resource]
+texture = ExtResource("1_ru8kg")

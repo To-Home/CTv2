@@ -7,6 +7,10 @@ class_name dayend_shop
 var mainscreen : main :
 	set(value):
 		mainscreen = value
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
+			#slot_1_button.grab_focus()
+			
 		#setup()
 
 @onready var confirm_panel = $Shop/ConfirmNode/ConfirmPanel
@@ -36,10 +40,18 @@ func confirm_enabler():
 		#mainscreen.start_day_button.disabled = true
 		
 	else:
-		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-		confirm_shine.visible = false
-		confirm_button.disabled = true
-		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
+			confirm_panel.modulate = Color(1, 1, 1, 1)
+			confirm_shine.visible = true
+			confirm_button.disabled = false
+			confirm_button.modulate = Color(1, 1, 1, 1)
+			
+		else:
+			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+			confirm_shine.visible = false
+			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+			
 		#mainscreen.start_day_button.disabled = true
 
 
@@ -66,9 +78,13 @@ var upgrade_target: String
 
 
 
-@onready var slot_p_1_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Texture
-@onready var slot_p_2_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Texture
-@onready var slot_p_3_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Texture
+#@onready var slot_p_1_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Texture
+#@onready var slot_p_2_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Texture
+#@onready var slot_p_3_texture = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Texture
+
+@onready var slot_p_1_texture = $Shop/ShopSlots/PassiveSlot1/SlotP1Texture
+@onready var slot_p_2_texture = $Shop/ShopSlots/PassiveSlot2/SlotP2Texture
+@onready var slot_p_3_texture = $Shop/ShopSlots/PassiveSlot3/SlotP3Texture
 
 
 @onready var slot_event_texture = $Shop/WeeklyEvent/NewEventSlot/EventTextureSlot/SlotEventTexture
@@ -89,9 +105,15 @@ var upgrade_target: String
 @onready var slot_6_button = $Shop/ShopSlots/Slot6/Slot6Button
 
 
-@onready var slot_p_1_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button
-@onready var slot_p_2_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button
-@onready var slot_p_3_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button
+#
+#@onready var slot_p_1_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button
+#@onready var slot_p_2_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button
+#@onready var slot_p_3_button = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button
+
+
+@onready var slot_p_1_button = $Shop/ShopSlots/PassiveSlot1/SlotP1Button
+@onready var slot_p_2_button = $Shop/ShopSlots/PassiveSlot2/SlotP2Button
+@onready var slot_p_3_button = $Shop/ShopSlots/PassiveSlot3/SlotP3Button
 
 
 @onready var slot_event_button = $Shop/WeeklyEvent/NewEventSlot/SlotEventButton
@@ -183,6 +205,7 @@ var reroll_cost :
 	set(value):
 		reroll_cost = value
 		reroll_cost_text.text = tr("[center]") + str(reroll_cost) + tr(" TOKENS")
+		adjust_font_size(reroll_cost_text, 18, 8, 55)
 		
 var rare_reroll_cost :
 	set(value):
@@ -216,20 +239,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -240,11 +269,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -253,18 +283,333 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
 	return re.sub(text, "", true)
 	
+
+var perk_cursed = false:
+	set(value):
+		perk_cursed = value
+		
+		if perk_cursed == true:
+			perk_shop_texture.texture = load("res://Graphics/UI/remakeperkicons/cursed_qmark.png")
+			perk_buy_button.self_modulate = Color.html("8685eb")
+			conditional_viewer.texture = load("res://Graphics/UI/remakeperkicons/cursed_skill_condition_met.gif")
+			cursed_perk_buy_particle.emitting = true
+			perk_buy_desc.text = "[center]BUY CURSED UPGRADES"
+			
+		else:
+			perk_shop_texture.texture = load("res://Graphics/UI/remakeperkicons/qmark.png")
+			perk_buy_button.self_modulate = Color.html("ffc165")
+			conditional_viewer.texture = load("res://Graphics/UI/remakeperkicons/skill_condition_met.gif")
+			cursed_perk_buy_particle.emitting = false
+			perk_buy_desc.text = "[center]BUY PERMANENT UPGRADES"
+			
+			
+			
+@onready var perk_shop_texture = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkShopTexture
+@onready var perk_buy_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkBuyButton
+
+@onready var conditional_viewer = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/ConditionalViewer
+@onready var cursed_perk_buy_particle = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/CursedPerkBuyParticle
+@onready var perk_buy_desc = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/PerkBuyDesc
+
+@onready var card_sel_title_text = $Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/CardSelTitleText
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
 	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+
+func adjust_font_size_2_line(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0\n0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("BBBBBBBB get_content_height, ", target.get_content_height())
+	
+	target.text = initial_text
+	
+	
+	if target.get_line_count() > 2:
+		var x = 0
+		while target.get_line_count() > 2 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+
+
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0, initial_size = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset : float = 0
+	
+	if initial_size != 0:
+		initial_size = target.size.y
+	
+	print("xxxxx 1; ", target)
+	
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("xxxxx size ; ", target.size.y)
+	print("xxxxx height ; ", target.get_content_height())
+	print("xxxxx ini offset ; ", initial_offset)
+	
+	target.text = initial_text
+	
+	
+#	var max_line = 1
+#
+#	max_line += target.text.count(" ")
+#
+#
+	
+	if target.get_content_height() > initial_size:
+		
+		
+		var x = 0
+		
+		if target.text.count(" ") == 1:
+			print("xxxxx 2")
+			target.text = target.text.replace(" ", "\n")
+		
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
+			print("xxxxx 3")
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			
+	var new_offset = initial_size - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2
+	
+	print("xxxxx position diff ", (new_offset - initial_offset) / 2)
+	
+	
+	print("xxxxx position ", target.position.y)
+	
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+	
+@onready var pool_gift = $Shop/SelectCardPool/PoolGift
+
+func _input(event):
+	
+
+	if event.is_action_pressed("left_click"):
+
+
+		
+		if mouse_in_perk_buy == false:
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_perk_button.visible = false
+		
+		if mouse_in_pill1 == false:
+			if pill_1_tooltip_holder.get_child_count() > 0:
+				for x in pill_1_tooltip_holder.get_child_count():
+					pill_1_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_1_button.visible = false
+		
+		if mouse_in_pill2 == false:
+			if pill_2_tooltip_holder.get_child_count() > 0:
+				for x in pill_2_tooltip_holder.get_child_count():
+					pill_2_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_2_button.visible = false
+			
+#	if event.is_action_released("left_click"):
+#
+#
+	if event.is_action_pressed("right_click"):
+
+		if mouse_in_perk_buy == false:
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_perk_button.visible = false
+		
+		if mouse_in_pill1 == false:
+			if pill_1_tooltip_holder.get_child_count() > 0:
+				for x in pill_1_tooltip_holder.get_child_count():
+					pill_1_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_1_button.visible = false
+		
+		if mouse_in_pill2 == false:
+			if pill_2_tooltip_holder.get_child_count() > 0:
+				for x in pill_2_tooltip_holder.get_child_count():
+					pill_2_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_pill_2_button.visible = false
+			
+			
+	
+	if event.is_action_pressed("ControllerX"):
+		print("@@@@@@@@@@ 0")
+		if select_delete_pool.visible == true:
+			delete_pool_1_button.grab_focus()
+			print("@@@@@@@@@@ 1")
+		
+		elif select_card_pool.visible == true:
+			if pool_choice_1.visible == true:
+				pool_choice_1_button.grab_focus()
+				print("@@@@@@@@@@ 2")
+			elif pool_gift.visible == true:
+				gift_pill_button_1.grab_focus()
+				print("@@@@@@@@@@ 3")
+		
+		elif weekly_event.visible == true:
+			slot_event_button.grab_focus()
+			print("@@@@@@@@@@ 4")
+		elif real_shop.visible == true:
+			pill_button_1.grab_focus()
+			print("@@@@@@@@@@ 5")
+		elif passive_slot_1.visible == true:
+			slot_p_1_button.grab_focus()
+			print("@@@@@@@@@@ 6")
+		elif slot_1.visible == true:
+			slot_1_button.grab_focus()
+			print("@@@@@@@@@@ 7")
+		
+		print("@@@@@@@@@@@", get_viewport().gui_get_focus_owner())
+	
+
+	if event.is_action_pressed("ControllerRt"):
+		if (mainscreen.start_button_contro.visible == false or mainscreen.start_day_button.disabled == true) and (mainscreen.next_button_control.visible == false or mainscreen.next_button.disabled == true):
+			print("@@@@@@@@@@ 0")
+			if select_delete_pool.visible == true:
+				delete_confirm_pool_button.grab_focus()
+				print("@@@@@@@@@@ 1")
+			
+			elif select_card_pool.visible == true:
+				if confirm_pool_button.visible == true:
+					confirm_pool_button.grab_focus()
+					print("@@@@@@@@@@ 2")
+				elif confirm_gift_pool_button.visible == true:
+					confirm_gift_pool_button.grab_focus()
+					print("@@@@@@@@@@ 3")
+			
+			elif weekly_event.visible == true:
+				confirm_event_button.grab_focus()
+				print("@@@@@@@@@@ 4")
+				
+			elif confirm_button.visible == true:
+				confirm_button.grab_focus()
+				print("@@@@@@@@@@ 6")
+				
+			elif passives_panel.visible == true:
+				confirm_passive_button.grab_focus()
+				print("@@@@@@@@@@ 7")
+			
+			print("@@@@@@@@@@@", get_viewport().gui_get_focus_owner())
+		
+		
+			
+			
+		
 func _ready():
 	
 	set_all_scales(mainscreen.bigger_tooltips)
@@ -274,19 +619,41 @@ func _ready():
 	card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + tr(" TOKENS")
 	card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
 	reroll_event_cost.text = tr("[center]") + str(mainscreen.event_reroll_cost) + tr(" TOKENS")
-	perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + tr(" TOKENS")
 	
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
+		card_sel_title_text.size.x = 250
+	adjust_font_size(card_sel_title_text, 36,8,13)
+	
+	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
+	if perk_cost_real < 0:
+		perk_cost_real = 0
+		
+	if mainscreen.temp_additional_perk_cost == 0:
+		perk_price_text.text = "[center]" + str(perk_cost_real) + tr(" TOKENS")
+	else:
+		perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + "[/color]" + tr(" TOKENS")
+		
+	adjust_font_size(perk_price_text, 18, 8, 3)
+		
 	mainscreen.shop_rerolled.emit()
 	reroll_cost = mainscreen.start_reroll_cost
 	rare_reroll_cost = mainscreen.rare_reroll_cost
 	
 	reroll_cost_text.text = tr("[center]") + str(reroll_cost) + tr(" TOKENS")
 	reroll_rare_shop.text = tr("RARE\nSHOP\n(") + str(rare_reroll_cost) + tr(" TOKEN)")
-	
-	confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-	confirm_shine.visible = false
-	confirm_button.disabled = true
-	confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	adjust_font_size(reroll_cost_text, 18, 8, 55)
+	#if mainscreen.difficulty > 0:
+	if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
+		confirm_panel.modulate = Color(1, 1, 1, 1)
+		confirm_shine.visible = true
+		confirm_button.disabled = false
+		confirm_button.modulate = Color(1, 1, 1, 1)
+		
+	else:
+		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+		confirm_shine.visible = false
+		confirm_button.disabled = true
+		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 	
 	setup_card_pool_display()
 	
@@ -672,8 +1039,11 @@ func _ready():
 			
 			current_indexes += [index6]	
 
-	possible_pool = mainscreen.type_pool.duplicate()
+	possible_pool = mainscreen.type_pool.duplicate(true)
 	
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
+		possible_pool = ItemDic.glitch_type_pool.duplicate(true)
+		
 	if pool_index1 == null:
 		if possible_pool.size() > 0:
 			pool_index1 = possible_pool.pick_random()
@@ -695,11 +1065,17 @@ func _ready():
 	
 	if indexpill1 == null:
 		indexpill1 = PillsDic.norm_item_pool.pick_random()
+		if randi_range(1, 133) == 1:
+			indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
 		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
 		approved = c.call(mainscreen)
 	
 		while loopbreaker <= 999 and (approved == false):
 			indexpill1 = PillsDic.norm_item_pool.pick_random()
+			if randi_range(1, 133) == 1:
+				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
 			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
 			approved = c.call(mainscreen)
 	
@@ -716,10 +1092,20 @@ func _ready():
 		
 	if indexpill2 == null:
 		indexpill2 = PillsDic.norm_item_pool.pick_random()
-		
-		while loopbreaker <= 999 and (current_pill_indexes.has(indexpill2) == true):
-			indexpill2 = PillsDic.norm_item_pool.pick_random()
+		if randi_range(1, 133) == 1:
+			indexpill2 = PillsDic.uncommon_pill_pool.pick_random()
 			
+		c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
+		approved = c.call(mainscreen)
+	
+		while loopbreaker <= 999 and (approved == false):
+			indexpill2 = PillsDic.norm_item_pool.pick_random()
+			if randi_range(1, 133) == 1:
+				indexpill1 = PillsDic.uncommon_pill_pool.pick_random()
+			
+			c = Callable(PillsDic, "can_be_spawned_" + str(indexpill2))
+			approved = c.call(mainscreen)
+	
 			loopbreaker += 1
 		
 		if loopbreaker == 1000:
@@ -729,6 +1115,7 @@ func _ready():
 		loopbreaker = 0
 		
 		current_pill_indexes += [indexpill2]	
+		prev_pill_index = indexpill2
 		
 #OBSOLETE
 #METHOD FOR LOADING ONE OF THE PRE-EXISTING CARDS
@@ -753,202 +1140,152 @@ func _ready():
 #
 
 	
-	if indexp1 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
-			indexp1 = PassiveDic.norm_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp1) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp1)) == true):
-				indexp1 = PassiveDic.norm_pool.pick_random()
-				loopbreaker += 1
-				
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-				approved = c.call(mainscreen)
-			
-				
-
-			if loopbreaker == 1000:
-				indexp1 = PassiveDic.norm_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp1]
-			
-		elif randi_range(1,3) != 1: 
-			indexp1 = PassiveDic.rare_pool.pick_random()
-			
-			
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp1) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp1)) == true):
-				indexp1 = PassiveDic.rare_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-				approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp1 = PassiveDic.rare_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp1]
-			
-		else:
-			indexp1 = PassiveDic.legendary_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp1) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp1)) == true):
-				indexp1 = PassiveDic.legendary_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
-				approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp1 = PassiveDic.legendary_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp1]
+	if perk_cursed == true or mainscreen.cursed_shop_chance > randf_range(1,100):
+		perk_cursed = true
+		perk_shop_texture.texture = load("res://Graphics/UI/remakeperkicons/cursed_qmark.png")
+		perk_buy_button.self_modulate = Color.html("8685eb")
+		conditional_viewer.texture = load("res://Graphics/UI/remakeperkicons/cursed_skill_condition_met.gif")
+		cursed_perk_buy_particle.emitting = true
+		perk_buy_desc.text = "[center]BUY CURSED UPGRADES"
 		
-			
-	if indexp2 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
-			indexp2 = PassiveDic.norm_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and (approved == false or (current_passive_indexes.has(indexp2) == true)):# or mainscreen.all_passive_indexes.has(int(indexp2)) == true):
-				indexp2 = PassiveDic.norm_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-				approved = c.call(mainscreen)
-				
-			if loopbreaker == 1000:
-				indexp2 = PassiveDic.norm_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp2]
-			
-		elif randi_range(1,3) != 1: 
-			indexp2 = PassiveDic.rare_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-			approved = c.call(mainscreen)
-
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp2) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp2)) == true):
-				indexp2 = PassiveDic.rare_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-				approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp2 = PassiveDic.rare_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp2]
-		
-		else:
-			indexp2 = PassiveDic.legendary_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp2) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp2)) == true):
-				indexp2 = PassiveDic.legendary_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
-				approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp2 = PassiveDic.legendary_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp2]
-			
-			
-	if indexp3 == null:
-		if mainscreen.rare_shop_chance*2 < randi_range(1,100):
-			indexp3 = PassiveDic.norm_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp3) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
-				indexp3 = PassiveDic.norm_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-				approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp3 = PassiveDic.norm_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp3]
-		elif randi_range(1,3) != 1: 
-			indexp3 = PassiveDic.rare_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp3) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
-				indexp3 = PassiveDic.rare_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-				approved = c.call(mainscreen)
-				
-			if loopbreaker == 1000:
-				indexp3 = PassiveDic.rare_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp3]
-		else:
-			indexp3 = PassiveDic.legendary_pool.pick_random()
-			c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-			approved = c.call(mainscreen)
-			
-			while loopbreaker <= 999 and ((current_passive_indexes.has(indexp3) == true) or approved == false):# or mainscreen.all_passive_indexes.has(int(indexp3)) == true):
-				indexp3 = PassiveDic.legendary_pool.pick_random()
-				loopbreaker += 1
-				c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
-			approved = c.call(mainscreen)
-
-			if loopbreaker == 1000:
-				indexp3 = PassiveDic.legendary_pool.pick_random()
-			loopbreaker = 0
-
-			current_passive_indexes += [indexp3]
 	
+	
+	
+	var norm_spawn_pool = []
+	var rare_spawn_pool = []
+	var legend_spawn_pool = []
+	
+	for x in PassiveDic.norm_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			norm_spawn_pool += [x]
+	
+	for x in PassiveDic.rare_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			rare_spawn_pool += [x]
+			
+	for x in PassiveDic.legendary_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			legend_spawn_pool += [x]
+			
+	#slot1
+	if indexp1 == null:
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+			if norm_spawn_pool.size() > 0:
+				indexp1 = norm_spawn_pool.pick_random()
+				norm_spawn_pool.erase(indexp1)
+			else:
+				indexp1 = PassiveDic.norm_pool.pick_random()
+			
+		elif randi_range(1,4) != 1: 
+			if rare_spawn_pool.size() > 0:
+				indexp1 = rare_spawn_pool.pick_random()
+				rare_spawn_pool.erase(indexp1)
+			else:
+				indexp1 = PassiveDic.norm_pool.pick_random()
+			
+		else:
+			if legend_spawn_pool.size() > 0:
+				indexp1 = legend_spawn_pool.pick_random()
+				legend_spawn_pool.erase(indexp1)
+			else:
+				indexp1 = PassiveDic.norm_pool.pick_random()
+			
+	#slot2
+	if indexp2 == null:
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+			if norm_spawn_pool.size() > 0:
+				indexp2 = norm_spawn_pool.pick_random()
+				norm_spawn_pool.erase(indexp2)
+			else:
+				indexp2 = PassiveDic.norm_pool.pick_random()
+			
+		elif randi_range(1,4) != 1: 
+			if rare_spawn_pool.size() > 0:
+				indexp2 = rare_spawn_pool.pick_random()
+				rare_spawn_pool.erase(indexp2)
+			else:
+				indexp2 = PassiveDic.norm_pool.pick_random()
+			
+		else:
+			if legend_spawn_pool.size() > 0:
+				indexp2 = legend_spawn_pool.pick_random()
+				legend_spawn_pool.erase(indexp2)
+			else:
+				indexp2 = PassiveDic.norm_pool.pick_random()
+			
+	#slot3
+	if indexp3 == null:
+		if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+			if norm_spawn_pool.size() > 0:
+				indexp3 = norm_spawn_pool.pick_random()
+				norm_spawn_pool.erase(indexp3)
+			else:
+				indexp3 = PassiveDic.norm_pool.pick_random()
+			
+		elif randi_range(1,4) != 1: 
+			if rare_spawn_pool.size() > 0:
+				indexp3 = rare_spawn_pool.pick_random()
+				rare_spawn_pool.erase(indexp3)
+			else:
+				indexp3 = PassiveDic.norm_pool.pick_random()
+			
+		else:
+			if legend_spawn_pool.size() > 0:
+				indexp3 = legend_spawn_pool.pick_random()
+				legend_spawn_pool.erase(indexp3)
+			else:
+				indexp3 = PassiveDic.norm_pool.pick_random()
+	
+	
+
+			
 	
 	if indexevent == null:
 		
-		if mainscreen.prev_event_index.has(10008) == false and mainscreen.tuto_current_step > 0:
-			indexevent = "10008"
 		
-		elif mainscreen.tuto_current_step > 0 and mainscreen.prev_event_index.has(10001) == false:
-			indexevent = "10001"
+		if mainscreen.prev_event_index.has(10003) == false and mainscreen.tuto_current_step > 0:
+			indexevent = "10003"
+		
+#		elif mainscreen.tuto_current_step > 0 and mainscreen.prev_event_index.has(10001) == false:
+#			indexevent = "10001"
 			
 		else:
 			
-			if randi_range(1,100) > mainscreen.shorts_spawn_chance() or SaveNum.current_char == 2:
-				
+#			if randi_range(1,100) > mainscreen.shorts_spawn_chance() or SaveNum.current_char == 2:
+#
+			indexevent = PassiveDic.event_pool.pick_random()
+			
+
+		
+			while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
 				indexevent = PassiveDic.event_pool.pick_random()
-				
-				while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
-						indexevent = PassiveDic.event_pool.pick_random()
-						loopbreaker += 1
+				loopbreaker += 1
 
-				if loopbreaker == 1000:
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
+			
+			while loopbreaker <= 999 and (PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or mainscreen.prev_event_index.has(int(indexevent)) == true):
 					indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker = 0
-				
-				while loopbreaker <= 999 and mainscreen.prev_event_index.has(int(indexevent)) == true:
-						indexevent = PassiveDic.event_pool.pick_random()
-						loopbreaker += 1
+					loopbreaker += 1
 
-				if loopbreaker == 1000:
-					indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker = 0
+			if loopbreaker == 1000:
+				indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker = 0
 				
 				
-			else:
-				#SPAWN SHORT
-				indexevent = "10001"
+#			else:
+#				#SPAWN SHORT
+#				indexevent = "10001"
 		
 		current_passive_indexes += [indexevent]
 			
@@ -1001,7 +1338,9 @@ func _ready():
 	slot_4_texture.texture = ItemDic.norm_items[str(index4)]["thumbnail"]
 	slot_5_texture.texture = ItemDic.norm_items[str(index5)]["thumbnail"]
 	slot_6_texture.texture = ItemDic.norm_items[str(index6)]["thumbnail"]
-
+	
+	birdmark_check()
+	
 #	slot_4_texture.texture = ItemDic.norm_items[str(slot4index)]["thumbnail"]
 #	slot_5_texture.texture = ItemDic.norm_items[str(slot5index)]["thumbnail"]
 #	slot_6_texture.texture = ItemDic.norm_items[str(slot6index)]["thumbnail"]
@@ -1044,7 +1383,7 @@ func _ready():
 	elif PassiveDic.legendary_pool.has(str(indexp1)):
 		perk_1_price += 10
 	
-	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + " TOKENS"
+	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + tr(" TOKENS")
 	
 	
 	perk_2_price = mainscreen.perk_buy_cost
@@ -1055,12 +1394,18 @@ func _ready():
 	elif PassiveDic.legendary_pool.has(str(indexp2)):
 		perk_2_price += 10
 	
-	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + " TOKENS"
-
-
+	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
 
 	
+	#adjust_font_size(pill_price_1, 18, 8, 91)
+	#adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
+
+	update_card_collection()
 	
+	if mainscreen.today_rework_day != 1:
+		update_pill_collection()
 #	var tags: Dictionary  
 #
 #	tags = mainscreen.full_deck[str(index4)]["tags"]
@@ -1106,6 +1451,22 @@ func _ready():
 #
 #			numb+=1
 	
+	if mainscreen.next_perk_stack > 1:
+		#perk_select_title.text = tr("[center]SELECT NEW PERK [shake](x" + str(mainscreen.next_perk_stack) + ")")
+		passive_counter_text_1.visible = true
+		passive_counter_text_2.visible = true
+		passive_counter_text_3.visible = true
+		
+		passive_counter_text_1.text = "[right]x" + str(mainscreen.next_perk_stack)
+		passive_counter_text_2.text = "[right]x" + str(mainscreen.next_perk_stack)
+		passive_counter_text_3.text = "[right]x" + str(mainscreen.next_perk_stack)
+		
+	else:
+		passive_counter_text_1.visible = false
+		passive_counter_text_2.visible = false
+		passive_counter_text_3.visible = false
+		
+		
 	if mainscreen.add_count > 1:
 		var nega = tr("[center]CHOOSE xxx NEGATIVE CARDS")
 		var posi = tr("[center]CHOOSE xxx POSITIVE CARDS")
@@ -1123,12 +1484,16 @@ func _ready():
 		pool_desc.text = tr("[center]CHOOSE YOUR NEW CONNECTIONS")
 		
 		load_card_pool_selection()
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
+			glitch_setup_pool()
 		
 	elif (mainscreen.today_rework_day - 1)%5 != 0:# or mainscreen.today_rework_day == 1):
 		
 		_on_new_cards_button_pressed()
-		
-		if mainscreen.tuto_current_step == 18:
+		if slot_1_button.visible == true:
+			slot_1_button.grab_focus()
+			
+		if mainscreen.tuto_current_step == 18 or mainscreen.tuto_current_step == 18.1 or mainscreen.tuto_current_step == 18.2:
 			#confirm_button.disabled = true
 			reroll_shop_button.disabled = true
 			reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -1136,6 +1501,7 @@ func _ready():
 				
 	
 	elif event_already_sel == false:
+		
 		real_shop.visible = false
 		shop_slots.visible = false
 		shop_choice.visible = false
@@ -1161,17 +1527,20 @@ func _ready():
 		
 		weekly_event.visible = true
 		
+		confirm_event_button.grab_focus()
+		
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
 		
 		#
 		#spin_new_event()
-		
+		update_event_collection()
 		setup_unique_event()
 		
 		
 		
 	
+
 	
 #	elif pool_already_sel == false:
 #		real_shop.visible = false
@@ -1202,14 +1571,146 @@ func _ready():
 #
 #		load_card_pool_selection()
 		
+	if mainscreen.is_controller == true:
+		chart_title.text = "[img=35]res://Graphics/UI/controllerIcon/x_shop.tres[/img] " + tr(chart_title.text)
 	
+	
+	setup_text_ui()
+	setup_tooltip_ui()
 	
 	GodotLogger.info("SHOP LOADED", self)
 	#_on_slot_4_button_pressed()
 	
 	
+	
 #		enter_shop_button.disabled = true
 #		new_cards_button.disabled = true
+
+
+func update_card_collection():
+		
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		var seen_checker : Array[int]# = global_parsed_save["seen_cards"].duplicate()
+		
+		for x in global_parsed_save["seen_cards"]:
+			seen_checker += [int(x)]
+		
+		for x in current_indexes:
+			if seen_checker.has(int(x)) == false:
+				global_parsed_save["seen_cards"] += [int(x)]
+		
+		
+		var jsonstring = JSON.stringify(global_parsed_save)
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+	
+	
+	
+func update_pill_collection():
+		
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		var seen_checker : Array[int]# = global_parsed_save["seen_pills"].duplicate()
+		
+		
+		for x in global_parsed_save["seen_pills"]:
+			seen_checker += [int(x)]
+			
+		for x in current_pill_indexes:
+			if seen_checker.has(int(x)) == false:
+				global_parsed_save["seen_pills"] += [int(x)]
+		
+		
+		var jsonstring = JSON.stringify(global_parsed_save)
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+	
+
+func update_event_collection():
+		
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		var seen_checker : Array[int]# = global_parsed_save["seen_perks"].duplicate()
+		
+		for x in global_parsed_save["seen_perks"]:
+			seen_checker += [int(x)]
+			
+		if seen_checker.has(int(indexevent)) == false:
+			global_parsed_save["seen_perks"] += [int(indexevent)]
+		
+		var jsonstring = JSON.stringify(global_parsed_save)
+
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+		
+
+
+
+func update_perk_collection():
+		
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		var seen_checker : Array[int]# = global_parsed_save["seen_perks"].duplicate()
+		
+		for x in global_parsed_save["seen_perks"]:
+			seen_checker += [int(x)]
+			
+		if seen_checker.has(int(indexp1)) == false:
+			global_parsed_save["seen_perks"] += [int(indexp1)]
+		
+		if seen_checker.has(int(indexp2)) == false:
+			global_parsed_save["seen_perks"] += [int(indexp2)]
+			
+		if seen_checker.has(int(indexp3)) == false:
+			global_parsed_save["seen_perks"] += [int(indexp3)]
+		
+		
+		var jsonstring = JSON.stringify(global_parsed_save)
+
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+		
 
 @onready var pool_h_box_container = $Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer
 @onready var current_pool_tooltip = $Shop/ShopSlots/RemovalPanel/Control/RemovalTitleFrame/PoolHBoxContainer/PoolIcon0/CurrentPoolTooltip
@@ -1226,6 +1727,13 @@ func _ready():
 @onready var chart_title = $Shop/UI/ChartTitle
 @onready var pool_select_title = $Shop/SelectCardPool/EventTitle/RemovalTitleFrame/PoolSelectTitle
 @onready var pool_desc = $Shop/SelectCardPool/Control/RemovalTitleFrame/PoolDesc
+
+@onready var perk_select_title = $Shop/ShopSlots/PassivesPanel/PriceVarFrame/Control/PriceVarFrame/PerkSelectTitle
+
+
+@onready var passive_counter_text_1 = $Shop/ShopSlots/PassiveSlot1/PassiveCounterText1
+@onready var passive_counter_text_2 = $Shop/ShopSlots/PassiveSlot2/PassiveCounterText2
+@onready var passive_counter_text_3 = $Shop/ShopSlots/PassiveSlot3/PassiveCounterText3
 
 
 func setup_card_pool_display():
@@ -1271,16 +1779,25 @@ func setup_card_pool_display():
 
 
 func setup_unique_event():
-	#IF EVENT = SHORT SELL
-	if int(indexevent) == 10001:
-		perk_frame_desc.visible = false
-		perk_unique_desc.visible = true
-		event_frame_title.text = "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
-
-	else:
-		perk_frame_desc.visible = true
-		perk_unique_desc.visible = false
-		event_frame_title.text = "[center]NEW WEEKLY EVENT"
+	
+	update_event_collection()
+	
+	
+#	pass
+#	#IF EVENT = SHORT SELL
+#	if int(indexevent) == 10001:
+#		perk_frame_desc.visible = false
+#		perk_unique_desc.visible = true
+#		event_frame_title.text = "[center][shake]SPECIAL[/shake] WEEKLY EVENT"
+#
+#	else:
+#		perk_frame_desc.visible = true
+#		perk_unique_desc.visible = false
+#		event_frame_title.text = "[center]NEW WEEKLY EVENT"
+#
+	perk_frame_desc.visible = true
+	perk_unique_desc.visible = false
+	event_frame_title.text = "[center]NEW WEEKLY EVENT"
 		
 
 func spin_new_event():
@@ -1408,11 +1925,14 @@ var pool_already_sel = false
 @onready var slot_4 = $Shop/ShopSlots/Slot4
 @onready var slot_5 = $Shop/ShopSlots/Slot5
 @onready var slot_6 = $Shop/ShopSlots/Slot6
+#
+#@onready var passive_slot_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1
+#@onready var passive_slot_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2
+#@onready var passive_slot_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3
 
-@onready var passive_slot_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1
-@onready var passive_slot_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2
-@onready var passive_slot_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3
-
+@onready var passive_slot_1 = $Shop/ShopSlots/PassiveSlot1
+@onready var passive_slot_2 = $Shop/ShopSlots/PassiveSlot2
+@onready var passive_slot_3 = $Shop/ShopSlots/PassiveSlot3
 
 
 #	var x = load("res://EndReports/inventory.tscn")
@@ -1747,17 +2267,24 @@ func _on_slot_6_button_pressed():
 
 
 func _on_slot_p_1_button_pressed():
+	click_sfx.play()
 	
-	if mainscreen.tokens >= perk_1_price:
-		mainscreen.tokens -= perk_1_price
-		buy_sfx.play()
-		
-		mainscreen.add_new_passive_button(indexp1)
-		
-		slot_p_1_button.disabled = true
-		
-	else:
-		nobuy_sfx.play()
+	slot_p_1_texture.modulate = Color(1, 1, 1, 1)
+	slot_p_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	passive_add_target = str(indexp1)
+	
+#	if mainscreen.tokens >= perk_1_price:
+#		mainscreen.tokens -= perk_1_price
+#		buy_sfx.play()
+#
+#		mainscreen.add_new_passive_button(indexp1)
+#
+#		slot_p_1_button.disabled = true
+#
+#	else:
+#		nobuy_sfx.play()
 	
 #	click_sfx.play()
 #
@@ -1768,17 +2295,25 @@ func _on_slot_p_1_button_pressed():
 #	passive_add_target = str(indexp1)
 		
 func _on_slot_p_2_button_pressed():
-	if mainscreen.tokens >= perk_2_price:
-		mainscreen.tokens -= perk_2_price
-		
-		buy_sfx.play()
-		
-		mainscreen.add_new_passive_button(indexp2)
-		
-		slot_p_2_button.disabled = true
-		
-	else:
-		nobuy_sfx.play()
+	click_sfx.play()
+	
+	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_2_texture.modulate = Color(1, 1, 1, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	passive_add_target = str(indexp2)
+	
+#	if mainscreen.tokens >= perk_2_price:
+#		mainscreen.tokens -= perk_2_price
+#
+#		buy_sfx.play()
+#
+#		mainscreen.add_new_passive_button(indexp2)
+#
+#		slot_p_2_button.disabled = true
+#
+#	else:
+#		nobuy_sfx.play()
 #	click_sfx.play()
 #
 #	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
@@ -1817,12 +2352,13 @@ var passive_add_target: String = "":
 			#mainscreen.start_day_button.disabled = true
 
 
-func _on_confirm_passive_button_pressed():
-	buy_sfx.play()
+func _on_skip_passive_button_pressed():
 	
-	mainscreen.add_new_passive_button(passive_add_target)
-		
-
+	mainscreen.tokens += refund_token
+	
+	click_sfx.play()
+	
+	
 	real_shop.visible = true
 	
 	shop_slots.visible = false
@@ -1831,20 +2367,86 @@ func _on_confirm_passive_button_pressed():
 #	passive_slot_3.visible = false
 	passives_panel.visible = false
 	
-	buy_perk_button.disabled = true
-	buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
-	
+#	buy_perk_button.disabled = true
+#	buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+#
 	mainscreen.start_day_button.disabled = false
 	#mainscreen.start_day_button_shine.visible = true
+	if mainscreen.enable_flash == true:
+		mainscreen.ap.play("shop_trigger_off")
+	else:
+		mainscreen.ap.play("shop_trigger_off_noflash")
 	
-	mainscreen.ap.play("shop_trigger_off")
+	
+	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	confirm_passive_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	confirm_passive_shine.visible = false
+	confirm_passive_button.disabled = true
+	reroll_perks()
+	
+	mainscreen.save()
+	
+	
+	
+func _on_confirm_passive_button_pressed():
+	buy_sfx.play()
+	mainscreen.perk_selected.emit()
+	
+	var add_amount = mainscreen.next_perk_stack
+	
+	mainscreen.next_perk_stack = mainscreen.base_perk_stack
+	
+	for x in add_amount:
+		mainscreen.add_new_passive_button(passive_add_target)
+		
+	
+	
+	real_shop.visible = true
+	
+	shop_slots.visible = false
+#	passive_slot_1.visible = false
+#	passive_slot_2.visible = false
+#	passive_slot_3.visible = false
+	passives_panel.visible = false
+	
+#	buy_perk_button.disabled = true
+#	buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+#
+	mainscreen.start_day_button.disabled = false
+	#mainscreen.start_day_button_shine.visible = true
+	if mainscreen.enable_flash == true:
+		mainscreen.ap.play("shop_trigger_off")
+	else:
+		mainscreen.ap.play("shop_trigger_off_noflash")
+	
+	
+	slot_p_1_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_2_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	slot_p_3_texture.modulate = Color(0.5, 0.5, 0.5, 1)
+	
+	passive_add_target = str(indexp1)
+	
+	confirm_passive_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	confirm_passive_shine.visible = false
+	confirm_passive_button.disabled = true
+	
+	
+	
+	reroll_perks()
+	
+	
+	
+	
 	
 	mainscreen.save()
 
-	if mainscreen.tuto_current_step == 23:
-		#mainscreen.start_day_button.visible = true
-		mainscreen.start_button_contro.visible = true
-		mainscreen.tutorial.set_arrow_pos(Vector2(1103,480))
+#	if mainscreen.tuto_current_step == 23:
+#		#mainscreen.start_day_button.visible = true
+#		mainscreen.start_button_contro.visible = true
+#		mainscreen.tutorial.set_arrow_pos(Vector2(1103,480))
 
 
 
@@ -1990,31 +2592,44 @@ func _on_upgrade_button_3_pressed():
 		mainscreen.token_text.shake_hori()
 				
 
+@onready var pill_1_tooltip_holder = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Pill1TooltipHolder
+@onready var highlight_pill_1_button = $Shop/RealShop/RealShopUI/ShopCardUpgrade/HighlightPill1Button
+@onready var pill_2_tooltip_holder = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Pill2TooltipHolder
+@onready var highlight_pill_2_button = $Shop/RealShop/RealShopUI/ShopCardUpgrade/HighlightPill2Button
+
+
 func _on_pill_button_pressed():
 
 	if mainscreen.tokens >= mainscreen.pill_buy_cost:
 		
 		
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-			buy_sfx.play()
-			mainscreen.add_new_pill(int(indexpill1))
-			mainscreen.tokens -= mainscreen.pill_buy_cost
-			pill_button_1.disabled = true	
-#			indexpill1 = PillsDic.norm_items.keys().pick_random()
-#
-#			var loopbreaker = 0
-#			while loopbreaker <= 999 and (current_pills_indexes.has(index4) == true):# or mainscreen.all_passive_indexes.has(int(index4)) == true):
-#				index4 = PillsDic.norm_items.keys().pick_random()
-#				loopbreaker += 1
-#
-#			if loopbreaker == 1000:
-#				index4 = 0
-#			loopbreaker = 0
-#
-#			current_pills_indexes += [index4]
-#			pill_thumbnail.texture = PillsDic.norm_items[str(index4)]["thumbnail"]
-#			pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"] * mainscreen.shop_price_mult)+ " GOLD"
-#
+			if mainscreen.tokens <= mainscreen.pill_buy_cost + 5 and highlight_pill_1_button.visible == false and mainscreen.confirm_action == true:
+				var x = load("res://UIScripts/basic_tooltip.tscn")
+				var xx : basic_tooltip = x.instantiate()
+				xx.mainscreen = mainscreen
+				pill_1_tooltip_holder.add_child(xx)
+				var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+				var pos = Vector2(pill_1_tooltip_holder.global_position.x, pill_1_tooltip_holder.global_position.y)
+				xx.setup_tooltip(desc, pos)
+				highlight_pill_1_button.visible = true
+				
+				click_sfx.play()
+			
+			
+			
+			else:
+			
+				if pill_1_tooltip_holder.get_child_count() > 0:
+					for x in pill_1_tooltip_holder.get_child_count():
+						pill_1_tooltip_holder.get_child(x).queue_free()
+				
+				highlight_pill_1_button.visible = false
+				
+				buy_sfx.play()
+				mainscreen.add_new_pill(int(indexpill1))
+				mainscreen.tokens -= mainscreen.pill_buy_cost
+				pill_button_1.disabled = true	
 			
 				
 		else:
@@ -2031,25 +2646,34 @@ func _on_pill_button_2_pressed():
 		
 		
 		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-			buy_sfx.play()
-			mainscreen.add_new_pill(int(indexpill2))
-			mainscreen.tokens -= mainscreen.pill_buy_cost
-			pill_button_2.disabled = true	
-#			indexpill1 = PillsDic.norm_items.keys().pick_random()
-#
-#			var loopbreaker = 0
-#			while loopbreaker <= 999 and (current_pills_indexes.has(index4) == true):# or mainscreen.all_passive_indexes.has(int(index4)) == true):
-#				index4 = PillsDic.norm_items.keys().pick_random()
-#				loopbreaker += 1
-#
-#			if loopbreaker == 1000:
-#				index4 = 0
-#			loopbreaker = 0
-#
-#			current_pills_indexes += [index4]
-#			pill_thumbnail.texture = PillsDic.norm_items[str(index4)]["thumbnail"]
-#			pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"] * mainscreen.shop_price_mult)+ " GOLD"
-#
+			
+			if mainscreen.tokens <= mainscreen.pill_buy_cost + 5 and highlight_pill_2_button.visible == false and mainscreen.confirm_action == true:
+				var x = load("res://UIScripts/basic_tooltip.tscn")
+				var xx : basic_tooltip = x.instantiate()
+				xx.mainscreen = mainscreen
+				pill_2_tooltip_holder.add_child(xx)
+				var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+				var pos = Vector2(pill_2_tooltip_holder.global_position.x, pill_2_tooltip_holder.global_position.y)
+				xx.setup_tooltip(desc, pos)
+				highlight_pill_2_button.visible = true
+				
+				click_sfx.play()
+			
+			
+			
+			else:
+			
+				if pill_2_tooltip_holder.get_child_count() > 0:
+					for x in pill_2_tooltip_holder.get_child_count():
+						pill_2_tooltip_holder.get_child(x).queue_free()
+				
+				highlight_pill_2_button.visible = false
+					
+					
+				buy_sfx.play()
+				mainscreen.add_new_pill(int(indexpill2))
+				mainscreen.tokens -= mainscreen.pill_buy_cost
+				pill_button_2.disabled = true	
 			
 				
 		else:
@@ -2510,7 +3134,8 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 			slot_5_texture.texture = ItemDic.norm_items[str(index5)]["thumbnail"]
 			slot_6_texture.texture = ItemDic.norm_items[str(index6)]["thumbnail"]
 
-
+			birdmark_check()
+		
 			slot_1_price.text = "[center]" + str(ItemDic.norm_items[str(index1)]["price"]  * mainscreen.shop_price_mult) + " GOLD"
 			slot_2_price.text = "[center]" + str(ItemDic.norm_items[str(index2)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
 			slot_3_price.text = "[center]" + str(ItemDic.norm_items[str(index3)]["price"]  * mainscreen.shop_price_mult)+ " GOLD"
@@ -2527,6 +3152,9 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 			if free == false:
 				skill_reroll_audio.play()
 				animation_player.play("reroll_cards")
+			
+			update_card_collection()
+			setup_tooltip_ui()
 			
 			mainscreen.save()
 		else:
@@ -2576,24 +3204,48 @@ func _on_reroll_shop_pressed(free = false, allrare = false):
 
 
 
+#
+#@onready var passive_tooltip_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1
+#@onready var passive_desc_tooltip_frame_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder/PassiveDescTooltipFrame1
+#@onready var passive_tooltip_name_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipName1
+#@onready var passive_tooltip_cost_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipCost1
+#@onready var passive_tooltip_desc_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipDesc1
+#
 
-@onready var passive_tooltip_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1
-@onready var passive_desc_tooltip_frame_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder/PassiveDescTooltipFrame1
-@onready var passive_tooltip_name_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipName1
-@onready var passive_tooltip_cost_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipCost1
-@onready var passive_tooltip_desc_1 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipDesc1
+@onready var passive_tooltip_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1
+@onready var passive_desc_tooltip_frame_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipTitleHolder/PassiveDescTooltipFrame1
+@onready var passive_tooltip_name_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipName1
+@onready var passive_tooltip_cost_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipCost1
+@onready var passive_tooltip_desc_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/PassiveTooltipDesc1
 
-@onready var passive_tooltip_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2
-@onready var passive_desc_tooltip_frame_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder/PassiveDescTooltipFrame2
-@onready var passive_tooltip_name_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipName2
-@onready var passive_tooltip_cost_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipCost2
-@onready var passive_tooltip_desc_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipDesc2
 
-@onready var passive_tooltip_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3
-@onready var passive_desc_tooltip_frame_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder/PassiveDescTooltipFrame3
-@onready var passive_tooltip_name_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipName3
-@onready var passive_tooltip_cost_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipCost3
-@onready var passive_tooltip_desc_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipDesc3
+
+#@onready var passive_tooltip_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2
+#@onready var passive_desc_tooltip_frame_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder/PassiveDescTooltipFrame2
+#@onready var passive_tooltip_name_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipName2
+#@onready var passive_tooltip_cost_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipCost2
+#@onready var passive_tooltip_desc_2 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipDesc2
+
+@onready var passive_tooltip_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2
+@onready var passive_desc_tooltip_frame_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipTitleHolder/PassiveDescTooltipFrame2
+@onready var passive_tooltip_name_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipName2
+@onready var passive_tooltip_cost_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipCost2
+@onready var passive_tooltip_desc_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/PassiveTooltipDesc2
+
+
+#
+#@onready var passive_tooltip_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3
+#@onready var passive_desc_tooltip_frame_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder/PassiveDescTooltipFrame3
+#@onready var passive_tooltip_name_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipName3
+#@onready var passive_tooltip_cost_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipCost3
+#@onready var passive_tooltip_desc_3 = $Shop/RealShop/RealShopUI/ShopPerks/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipDesc3
+
+
+@onready var passive_tooltip_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3
+@onready var passive_desc_tooltip_frame_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipTitleHolder/PassiveDescTooltipFrame3
+@onready var passive_tooltip_name_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipName3
+@onready var passive_tooltip_cost_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipCost3
+@onready var passive_tooltip_desc_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/PassiveTooltipDesc3
 
 
 
@@ -2620,8 +3272,7 @@ func _on_slot_1_button_mouse_entered():
 	tooltip_desc_1.text = c.call(mainscreen)
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
-	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
-	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
+	
 	
 	var n = 0
 	type_desc_1.text = ""
@@ -2637,6 +3288,11 @@ func _on_slot_1_button_mouse_entered():
 	type_desc_1.text = mainscreen.format_text(type_desc_1.text)
 	
 	tooltip_desc_1.text = await mainscreen.wrap_text(tooltip_desc_1)
+	
+	desc_tooltip_frame_1.size.y = tooltip_desc_1.get_content_height() + 15
+	skill_tooltip_1.size.y = desc_tooltip_frame_1.size.y + 105
+	
+	setup_tooltip_ui()
 	
 func _on_slot_1_button_mouse_exited():
 	skill_tooltip_1.visible = false
@@ -2667,9 +3323,7 @@ func _on_slot_2_button_mouse_entered():
 	tooltip_desc_2.text = c.call(mainscreen)
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
-	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
-	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
-
+	
 	var n = 0
 	type_desc_2.text = ""
 	for x in ItemDic.norm_items[str(index2)]["brand"].size():
@@ -2684,7 +3338,13 @@ func _on_slot_2_button_mouse_entered():
 	type_desc_2.text = mainscreen.format_text(type_desc_2.text)
 	
 	tooltip_desc_2.text = await mainscreen.wrap_text(tooltip_desc_2)
+	
+	desc_tooltip_frame_2.size.y = tooltip_desc_2.get_content_height() + 15
+	skill_tooltip_2.size.y = desc_tooltip_frame_2.size.y + 105
 
+
+	setup_tooltip_ui()
+	
 func _on_slot_2_button_mouse_exited():
 	skill_tooltip_2.visible = false
 
@@ -2730,6 +3390,7 @@ func _on_slot_3_button_mouse_entered():
 	tooltip_desc_3.text = mainscreen.format_text(tooltip_desc_3.text)
 	type_desc_3.text = mainscreen.format_text(type_desc_3.text)
 	
+	setup_tooltip_ui()
 
 func _on_slot_3_button_mouse_exited():
 	skill_tooltip_3.visible = false
@@ -2783,7 +3444,7 @@ func _on_slot_4_button_mouse_entered():
 	tooltip_desc_4.text = mainscreen.format_text(tooltip_desc_4.text)
 	type_desc_4.text = mainscreen.format_text(type_desc_4.text)
 	
-	
+	setup_tooltip_ui()
 	
 	
 #	OBSOLETE, TO BE USED WITH TAGS
@@ -2962,7 +3623,7 @@ func _on_slot_5_button_mouse_entered():
 	tooltip_desc_5.text = mainscreen.format_text(tooltip_desc_5.text)
 	type_desc_5.text = mainscreen.format_text(type_desc_5.text)
 	
-	
+	setup_tooltip_ui()
 func _on_slot_5_button_mouse_exited():
 	skill_tooltip_5.visible = false
 
@@ -3007,7 +3668,7 @@ func _on_slot_6_button_mouse_entered():
 	tooltip_desc_6.text = mainscreen.format_text(tooltip_desc_6.text)
 	type_desc_6.text = mainscreen.format_text(type_desc_6.text)
 	
-
+	setup_tooltip_ui()
 func _on_slot_6_button_mouse_exited():
 	skill_tooltip_6.visible = false
 
@@ -3025,12 +3686,14 @@ func _on_slot_p_1_button_mouse_entered():
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp1))
 	passive_tooltip_desc_1.text = c.call(mainscreen, self)
+	passive_tooltip_desc_1.text = mainscreen.format_text(passive_tooltip_desc_1.text)
+	
 	passive_tooltip_desc_1.text = await mainscreen.wrap_text(passive_tooltip_desc_1)
 	
 	passive_desc_tooltip_frame_1.size.y = passive_tooltip_desc_1.get_content_height() + 20
 	passive_tooltip_1.size.y = passive_desc_tooltip_frame_1.size.y + 60
 
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_p_1_button_mouse_exited():
@@ -3046,13 +3709,14 @@ func _on_slot_p_2_button_mouse_entered():
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp2))
 	passive_tooltip_desc_2.text = c.call(mainscreen, self)
+	passive_tooltip_desc_2.text = mainscreen.format_text(passive_tooltip_desc_2.text)
 	passive_tooltip_desc_2.text = await mainscreen.wrap_text(passive_tooltip_desc_2)
 
 	passive_desc_tooltip_frame_2.size.y = passive_tooltip_desc_2.get_content_height() + 20
 	passive_tooltip_2.size.y = passive_desc_tooltip_frame_2.size.y + 60
 
 
-	
+	setup_tooltip_ui()
 
 func _on_slot_p_2_button_mouse_exited():
 	passive_tooltip_2.visible = false
@@ -3067,12 +3731,15 @@ func _on_slot_p_3_button_mouse_entered():
 
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexp3))
 	passive_tooltip_desc_3.text = c.call(mainscreen, self)
+	
+	passive_tooltip_desc_3.text = mainscreen.format_text(passive_tooltip_desc_3.text)
+	
 	passive_tooltip_desc_3.text = await mainscreen.wrap_text(passive_tooltip_desc_3)
 
 	passive_desc_tooltip_frame_3.size.y = passive_tooltip_desc_3.get_content_height() + 20
 	passive_tooltip_3.size.y = passive_desc_tooltip_frame_3.size.y + 60
 
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_p_3_button_mouse_exited():
@@ -3199,25 +3866,31 @@ func _on_perk_button_mouse_exited():
 	perk_tooltip.visible = false
 
 
+var mouse_in_pill1 = false
+var mouse_in_pill2 = false
+
 func _on_pill_button_mouse_entered():
+	mouse_in_pill1 = true
 	if indexpill1 != null:
 		pill_tooltip_1.visible = true
-		pill_tooltip_name_1.text = "[b]" + str(PillsDic.norm_items[str(indexpill1)]["name"])
+		pill_tooltip_name_1.text = "[b]" + tr(str(PillsDic.norm_items[str(indexpill1)]["name"]))
 		
 
 		
 		
 		var c = Callable(PillsDic, "setup_desc_" + str(indexpill1))
 		pill_tooltip_desc_1.text = c.call(mainscreen, self)
+		pill_tooltip_desc_1.text = mainscreen.format_text(pill_tooltip_desc_1.text)
 		pill_tooltip_desc_1.text = await mainscreen.wrap_text(pill_tooltip_desc_1)
 
 		pill_desc_tooltip_frame_1.size.y = pill_tooltip_desc_1.get_content_height() + 18
 		pill_tooltip_1.size.y = pill_desc_tooltip_frame_1.size.y + 58
 		#pill_tooltip.global_position.y = self.global_position.y - (pill_tooltip.size.y + 10)
 
-
+		setup_tooltip_ui()
 
 func _on_pill_button_mouse_exited():
+	mouse_in_pill1 = false
 	pill_tooltip_1.visible = false
 
 
@@ -3225,24 +3898,27 @@ func _on_pill_button_mouse_exited():
 
 
 func _on_pill_button_2_mouse_entered():
+	mouse_in_pill2 = true
 	if indexpill2 != null:
 		pill_tooltip_2.visible = true
-		pill_tooltip_name_2.text = "[b]" + str(PillsDic.norm_items[str(indexpill2)]["name"])
+		pill_tooltip_name_2.text = "[b]" + tr(str(PillsDic.norm_items[str(indexpill2)]["name"]))
 		
 
 		
 		
 		var c = Callable(PillsDic, "setup_desc_" + str(indexpill2))
 		pill_tooltip_desc_2.text = c.call(mainscreen, self)
+		pill_tooltip_desc_2.text = mainscreen.format_text(pill_tooltip_desc_2.text)
 		pill_tooltip_desc_2.text = await mainscreen.wrap_text(pill_tooltip_desc_2)
 
 		pill_desc_tooltip_frame_2.size.y = pill_tooltip_desc_2.get_content_height() + 18
 		pill_tooltip_2.size.y = pill_desc_tooltip_frame_2.size.y + 58
 		#pill_tooltip.global_position.y = self.global_position.y - (pill_tooltip.size.y + 10)
 
-
+		setup_tooltip_ui()
 
 func _on_pill_button_2_mouse_exited():
+	mouse_in_pill2 = false
 	pill_tooltip_2.visible = false
 
 
@@ -3451,11 +4127,12 @@ func update_my_slots():
 			numb+=1
 
 
+@onready var real_shop_reroll_button = $Shop/RealShop/RealShopUI/ShopReroll/RealShopRerollButton
 
 
 func _on_confirm_button_pressed():
 	
-	if mainscreen.tuto_current_step != 18:
+	if mainscreen.tuto_current_step != 18 and mainscreen.tuto_current_step != 18.1 and mainscreen.tuto_current_step != 18.2:
 		buy_sfx.play()
 		
 		
@@ -3513,6 +4190,10 @@ func _on_confirm_button_pressed():
 			
 			mainscreen.tuto_posi_dictkey = random_new_key
 		
+		
+		mainscreen.cards_selected_prevday = nega_add_target.size() + posi_add_target.size()
+		
+		slot_1.visible = false
 		slot_1_button.disabled = true
 		slot_2_button.disabled = true
 		slot_3_button.disabled = true
@@ -3523,29 +4204,38 @@ func _on_confirm_button_pressed():
 		reroll_shop_button.disabled = true
 		reroll_shop_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
-		confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
-		confirm_shine.visible = false
-		confirm_button.disabled = true
-		confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
-		
+		#if mainscreen.difficulty > 0:
+		if SaveNum.current_char == 3 or mainscreen.all_passive_indexes.has(10011) == true or (SaveNum.current_char == 11 and mainscreen.cus_can_skip_card_sel == true):
+			confirm_panel.modulate = Color(1, 1, 1, 1)
+			confirm_shine.visible = true
+			confirm_button.disabled = false
+			confirm_button.modulate = Color(1, 1, 1, 1)
+			
+		else:
+			confirm_panel.modulate = Color(0.5, 0.5, 0.5, 1)
+			confirm_shine.visible = false
+			confirm_button.disabled = true
+			confirm_button.modulate = Color(0.5, 0.5, 0.5, 1)
 		
 		#await get_tree().create_timer(0.2).timeout 
 		
 		shop_slots.visible = false
 		
+		birdmark_reward()
+		
 		_on_enter_shop_button_pressed()
 		
 		mainscreen.start_day_button.disabled = false
 		#mainscreen.start_day_button_shine.visible = true
-		
+		pill_button_1.grab_focus()
 		mainscreen.save()
-	
+		
 	if mainscreen.tuto_current_step == 19:
 		mainscreen.tuto_current_step += 1
 		
-		buy_perk_button.disabled = true
-		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
-		
+#		buy_perk_button.disabled = true
+#		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+#
 		select_upgrade_card.disabled = true
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
@@ -3588,15 +4278,21 @@ var spawned_card_pool : Array
 
 
 func load_card_pool_selection():
-	mainscreen.ap.play("shop_trigger_off")
+	if mainscreen.enable_flash == true:
+		mainscreen.ap.play("shop_trigger_off")
+	else:
+		mainscreen.ap.play("shop_trigger_off_noflash")
 	mainscreen.skill_sel_audio.play()
 	
 	pool_1_thumbnail.texture = ItemDic.type_data[pool_index1]["thumbnail"]
-	pool_1_title.text = "[right]" + ItemDic.type_data[pool_index1]["name"]
+	pool_1_title.text = "[right]" + tr(ItemDic.type_data[pool_index1]["name"])
 	pool_1_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
-	pool_1_desc.text = pool_1_desc.text.replace("xxx", ItemDic.type_data[pool_index1]["short_name"])
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true): 
+		pool_1_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
+	pool_1_desc.text = pool_1_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index1]["short_name"]))
 	
-	var tempstring = ItemDic.type_data[pool_index1]["specialty"]
+	
+	var tempstring = tr(ItemDic.type_data[pool_index1]["specialty"])
 	
 	
 	pool_tooltip_desc.text = mainscreen.format_text(tempstring)
@@ -3607,14 +4303,18 @@ func load_card_pool_selection():
 	pt_holder_1.position = Vector2(-91,-56)
 	
 	
-	pool_2_title.text = "[right]" + ItemDic.type_data[pool_index2]["name"]
+	pool_2_title.text = "[right]" + tr(ItemDic.type_data[pool_index2]["name"])
 	pool_2_thumbnail.texture = ItemDic.type_data[pool_index2]["thumbnail"]
 	
 	pool_2_desc.text = tr("[right]ADD TO SHOP:\n xxx TYPE CARDS")
-	pool_2_desc.text = pool_2_desc.text.replace("xxx", ItemDic.type_data[pool_index2]["short_name"])
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true): 
+		pool_2_desc.text = tr("[right]YOU ARE OFFERED A GIFT:\nNEW PILL")
+		
+	pool_2_desc.text = pool_2_desc.text.replace("xxx", tr(ItemDic.type_data[pool_index2]["short_name"]))
 	
 	
-	tempstring = ItemDic.type_data[pool_index2]["specialty"]
+	
+	tempstring = tr(ItemDic.type_data[pool_index2]["specialty"])
 	
 	pool_tooltip_desc_2.text = mainscreen.format_text(tempstring)
 
@@ -3623,9 +4323,16 @@ func load_card_pool_selection():
 	
 	pt_holder_2.position = Vector2(328,106)
 	
+	adjust_font_size(pool_1_title, 24, 8, 13)
+	adjust_font_size(pool_2_title, 24, 8, 13)
+	
+	adjust_font_size_2_line(pool_1_desc, 16, 8, 56)
+	adjust_font_size_2_line(pool_2_desc, 16, 8, 56)
 	
 	
 	select_card_pool.visible = true
+	pool_choice_1_button.grab_focus()
+	
 	
 
 
@@ -3675,14 +4382,17 @@ func load_card_pool_selection():
 
 
 func load_delete_pool_screen():
-	mainscreen.ap.play("shop_trigger_off")
+	if mainscreen.enable_flash == true:
+		mainscreen.ap.play("shop_trigger_off")
+	else:
+		mainscreen.ap.play("shop_trigger_off_noflash")
 	mainscreen.skill_sel_audio.play()
 	
 	var target_id = str(mainscreen.id_pool[0])
 	delete_pool_1_thumbnail.texture = ItemDic.type_data[target_id]["thumbnail"]
 	
 	var tempstring = tr("REMOVE xxx TYPE CARDS FROM THE SHOP.")
-	tempstring = tempstring.replace("xxx", ItemDic.type_data[target_id]["short_name"])
+	tempstring = tempstring.replace("xxx", tr(ItemDic.type_data[target_id]["short_name"]))
 	
 	delete_pool_tooltip_desc_1.text = mainscreen.format_text(tempstring)
 
@@ -3695,7 +4405,7 @@ func load_delete_pool_screen():
 	delete_pool_2_thumbnail.texture = ItemDic.type_data[target_id]["thumbnail"]
 	
 	tempstring = tr("REMOVE xxx TYPE CARDS FROM THE SHOP.")
-	tempstring = tempstring.replace("xxx", ItemDic.type_data[target_id]["short_name"])
+	tempstring = tempstring.replace("xxx", tr(ItemDic.type_data[target_id]["short_name"]))
 	
 	delete_pool_tooltip_desc_2.text = mainscreen.format_text(tempstring)
 
@@ -3707,7 +4417,7 @@ func load_delete_pool_screen():
 	delete_pool_3_thumbnail.texture = ItemDic.type_data[target_id]["thumbnail"]
 	
 	tempstring = tr("REMOVE xxx TYPE CARDS FROM THE SHOP.")
-	tempstring = tempstring.replace("xxx", ItemDic.type_data[target_id]["short_name"])
+	tempstring = tempstring.replace("xxx", tr(ItemDic.type_data[target_id]["short_name"]))
 	
 	delete_pool_tooltip_desc_3.text = mainscreen.format_text(tempstring)
 
@@ -3719,7 +4429,7 @@ func load_delete_pool_screen():
 	delete_pool_4_thumbnail.texture = ItemDic.type_data[target_id]["thumbnail"]
 	
 	tempstring = tr("REMOVE xxx TYPE CARDS FROM THE SHOP.")
-	tempstring = tempstring.replace("xxx", ItemDic.type_data[target_id]["short_name"])
+	tempstring = tempstring.replace("xxx", tr(ItemDic.type_data[target_id]["short_name"]))
 	
 	delete_pool_tooltip_desc_4.text = mainscreen.format_text(tempstring)
 
@@ -3734,7 +4444,7 @@ func load_delete_pool_screen():
 		delete_pool_5_thumbnail.texture = ItemDic.type_data[target_id]["thumbnail"]
 		
 		tempstring = tr("REMOVE xxx TYPE CARDS FROM THE SHOP.")
-		tempstring = tempstring.replace("xxx", ItemDic.type_data[target_id]["short_name"])
+		tempstring = tempstring.replace("xxx", tr(ItemDic.type_data[target_id]["short_name"]))
 		
 		delete_pool_tooltip_desc_5.text = mainscreen.format_text(tempstring)
 
@@ -3745,6 +4455,7 @@ func load_delete_pool_screen():
 	
 	
 	select_delete_pool.visible = true
+	delete_pool_1_button.grab_focus()
 	
 	
 @onready var confirm_pool_button = $Shop/SelectCardPool/ConfirmPool/ConfirmPoolButton
@@ -3783,6 +4494,7 @@ func _on_pool_choice_1_button_toggled(button_pressed):
 		
 		pool_choice_2_button.button_pressed = false
 		selected_pool = int(pool_index1)
+		
 		pool_choice_1_button.modulate = Color.html("ffffff")
 	
 	else:
@@ -4054,8 +4766,19 @@ func _on_confirm_pool_button_pressed():
 	if mainscreen.today_rework_day == 1:
 		gift_pill_id = int(PillsDic.norm_item_pool.pick_random())
 		gift_pill_thumbnail_1.texture = PillsDic.norm_items[str(gift_pill_id)]["thumbnail"]
+	
+	else:
+		gift_pill_id = int(PillsDic.rare_pill_pool.pick_random())
+		gift_pill_thumbnail_1.texture = PillsDic.norm_items[str(gift_pill_id)]["thumbnail"]
+	
+	
 	pool_gift_ani.speed_scale = 1 / Engine.time_scale
 	pool_gift_ani.play("PoolGiftTransition")
+	
+	refund_token = 10
+	
+	confirm_label_discard_gift.text = tr("[center]SKIP") + "\n(+" + str(refund_token) + tr(" TOKENS") + ")"
+
 	event_fin_audio.play()
 
 			
@@ -4068,13 +4791,14 @@ func _on_gift_pill_button_1_mouse_entered():
 	if gift_pill_id != null:
 		gift_pill_tooltip_uni.global_position = gift_tooltip_pos.global_position
 		gift_pill_tooltip_uni.visible = true
-		gift_pill_tooltip_name_1.text = "[b]" + str(PillsDic.norm_items[str(gift_pill_id)]["name"])
+		gift_pill_tooltip_name_1.text = "[b]" + tr(str(PillsDic.norm_items[str(gift_pill_id)]["name"]))
 		
 
 		
 		
 		var c = Callable(PillsDic, "setup_desc_" + str(gift_pill_id))
 		gift_pill_tooltip_desc_1.text = c.call(mainscreen, self)
+		gift_pill_tooltip_desc_1.text = mainscreen.format_text(gift_pill_tooltip_desc_1.text)
 		gift_pill_tooltip_desc_1.text = await mainscreen.wrap_text(gift_pill_tooltip_desc_1)
 
 		gift_pill_desc_tooltip_frame_1.size.y = gift_pill_tooltip_desc_1.get_content_height() + 18
@@ -4087,31 +4811,100 @@ func _on_gift_pill_button_1_mouse_exited():
 	gift_pill_tooltip_uni.visible = false
 	
 	
+
+func update_pill_gift_collection():
+		
+	if FileAccess.file_exists("user://savegame0.save") == true:
+		
+		var global_save_data = FileAccess.open("user://savegame0.save", FileAccess.READ_WRITE)
+		#ResourceSaver.save(global_save_data, "user://savegame0.tres")
+		
+		
+		var global_parsed_save = JSON.parse_string(global_save_data.get_as_text())
+		
+		global_save_data.close()
+		
+		var seen_checker : Array[int]# = global_parsed_save["seen_pills"].duplicate()
+		
+		
+		for x in global_parsed_save["seen_pills"]:
+			seen_checker += [int(x)]
+		
+		
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
+			if seen_checker.has(int(pool_index1) - 1000) == false:
+				global_parsed_save["seen_pills"] += [int(pool_index1) - 1000]
+			if seen_checker.has(int(pool_index2) - 1000) == false:
+				global_parsed_save["seen_pills"] += [int(pool_index2) - 1000]
+				
+				
+		else:
+			if seen_checker.has(int(gift_pill_id)) == false:
+				global_parsed_save["seen_pills"] += [int(gift_pill_id)]
+		
+		
+		
+		var jsonstring = JSON.stringify(global_parsed_save)
+
+		var save_file = FileAccess.open("user://savegame0.save", FileAccess.WRITE)  # Clears file
+		save_file.store_string(jsonstring)  # Writes your clean JSON
+		save_file.close()
+	
+	
 	
 func _on_confirm_gift_pool_button_pressed():
-	
-	if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
-		event_fin_audio.play()
-		mainscreen.add_new_pill(int(gift_pill_id))
+	if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):	
+		update_pill_gift_collection()
 		
-		if mainscreen.today_rework_day == 1:
-			mainscreen.id_pool += [selected_pool]
-			mainscreen.start_day_button.disabled = false
-			mainscreen.on_day_start()
+		if selected_pool != null and mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+			event_fin_audio.play()
 			
+			mainscreen.add_new_pill(int(selected_pool) - 1000)
+			
+			if mainscreen.today_rework_day == 1:
+				mainscreen.start_day_button.disabled = false
+				mainscreen.on_day_start()
+			
+			else:
+				pool_already_sel = true
+				select_card_pool.visible = false
+				_on_reroll_shop_pressed(true)
+				_on_new_cards_button_pressed()
+				
+				wipe_pool_preview()
+				setup_card_pool_display()
+		
 		else:
-			pool_already_sel = true
-			select_card_pool.visible = false
-			mainscreen.id_pool += [selected_pool]
-			_on_reroll_shop_pressed(true)
-			_on_new_cards_button_pressed()
+			nobuy_sfx.play()
 			
 			
-			wipe_pool_preview()
+	else:
+		update_pill_gift_collection()
+		
+		if mainscreen.all_pill_indexes.size() < mainscreen.max_pill:
+			event_fin_audio.play()
+			mainscreen.add_new_pill(int(gift_pill_id))
 			
-			#await wipe_done
-			
-			setup_card_pool_display()
+			if mainscreen.today_rework_day == 1:
+				if selected_pool < 999:
+					mainscreen.id_pool += [selected_pool]
+				mainscreen.start_day_button.disabled = false
+				mainscreen.on_day_start()
+				
+			else:
+				pool_already_sel = true
+				select_card_pool.visible = false
+				if selected_pool < 999:
+					mainscreen.id_pool += [selected_pool]
+				_on_reroll_shop_pressed(true)
+				_on_new_cards_button_pressed()
+				
+				
+				wipe_pool_preview()
+				
+				#await wipe_done
+				
+				setup_card_pool_display()
 #			indexpill1 = PillsDic.norm_items.keys().pick_random()
 #
 #			var loopbreaker = 0
@@ -4128,10 +4921,10 @@ func _on_confirm_gift_pool_button_pressed():
 #			pill_price.text = "[center]" + str(PillsDic.norm_items[str(index4)]["cost"] * mainscreen.shop_price_mult)+ " GOLD"
 #
 		
+				
+		else:
+			nobuy_sfx.play()
 			
-	else:
-		nobuy_sfx.play()
-		
 			
 	
 	
@@ -4139,19 +4932,23 @@ func _on_confirm_gift_pool_button_pressed():
 
 func _on_discard_gift_pool_button_pressed():
 	
-	
+	update_pill_gift_collection()
 	
 	event_fin_audio.play()
 	pool_already_sel = true
 	
+	mainscreen.tokens += refund_token
+	
 	if mainscreen.today_rework_day == 1:
-		mainscreen.id_pool += [selected_pool]
+		if selected_pool != null and selected_pool < 999:
+			mainscreen.id_pool += [selected_pool]
 		mainscreen.start_day_button.disabled = false
 		mainscreen.on_day_start()
 
 	else:
 		select_card_pool.visible = false
-		mainscreen.id_pool += [selected_pool]
+		if selected_pool != null and selected_pool < 999:
+			mainscreen.id_pool += [selected_pool]
 		_on_reroll_shop_pressed(true)
 		_on_new_cards_button_pressed()
 		
@@ -4188,7 +4985,10 @@ func _on_delete_confirm_pool_button_pressed():
 func _on_new_cards_button_pressed():
 
 		
-		mainscreen.ap.play("shop_trigger_off")
+		if mainscreen.enable_flash == true:
+			mainscreen.ap.play("shop_trigger_off")
+		else:
+			mainscreen.ap.play("shop_trigger_off_noflash")
 		mainscreen.skill_sel_audio.play()
 		#mainscreen.tokens += 5
 		
@@ -4251,12 +5051,13 @@ var perk_2_price : float:
 var realshop_reroll_cost = 10:
 	set(value):
 		realshop_reroll_cost = value
-		real_shop_reroll_text.text = "[center]" + str(realshop_reroll_cost) + " TOKENS"
+		real_shop_reroll_text.text = "[center]" + str(realshop_reroll_cost) + tr(" TOKENS")
 
-func reroll_real_shop():
-	
+func reroll_perks():
+
 	slot_p_1_button.disabled = false
 	slot_p_2_button.disabled = false
+	#buy_perk_button.disabled = false
 	
 	var c
 	var approved
@@ -4264,7 +5065,210 @@ func reroll_real_shop():
 	
 	current_passive_indexes.clear()
 	
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	var norm_spawn_pool = []
+	var rare_spawn_pool = []
+	var legend_spawn_pool = []
+	
+	for x in PassiveDic.norm_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			norm_spawn_pool += [x]
+	
+	for x in PassiveDic.rare_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			rare_spawn_pool += [x]
+			
+	for x in PassiveDic.legendary_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			legend_spawn_pool += [x]
+			
+	#slot1
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+		if norm_spawn_pool.size() > 0:
+			indexp1 = norm_spawn_pool.pick_random()
+			norm_spawn_pool.erase(indexp1)
+		else:
+			indexp1 = PassiveDic.norm_pool.pick_random()
+		
+	elif randi_range(1,4) != 1: 
+		if rare_spawn_pool.size() > 0:
+			indexp1 = rare_spawn_pool.pick_random()
+			rare_spawn_pool.erase(indexp1)
+		else:
+			indexp1 = PassiveDic.norm_pool.pick_random()
+		
+	else:
+		if legend_spawn_pool.size() > 0:
+			indexp1 = legend_spawn_pool.pick_random()
+			legend_spawn_pool.erase(indexp1)
+		else:
+			indexp1 = PassiveDic.norm_pool.pick_random()
+			
+	#slot2
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+		if norm_spawn_pool.size() > 0:
+			indexp2 = norm_spawn_pool.pick_random()
+			norm_spawn_pool.erase(indexp2)
+		else:
+			indexp2 = PassiveDic.norm_pool.pick_random()
+		
+	elif randi_range(1,4) != 1: 
+		if rare_spawn_pool.size() > 0:
+			indexp2 = rare_spawn_pool.pick_random()
+			rare_spawn_pool.erase(indexp2)
+		else:
+			indexp2 = PassiveDic.norm_pool.pick_random()
+		
+	else:
+		if legend_spawn_pool.size() > 0:
+			indexp2 = legend_spawn_pool.pick_random()
+			legend_spawn_pool.erase(indexp2)
+		else:
+			indexp2 = PassiveDic.norm_pool.pick_random()
+			
+	#slot3
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
+		if norm_spawn_pool.size() > 0:
+			indexp3 = norm_spawn_pool.pick_random()
+			norm_spawn_pool.erase(indexp3)
+		else:
+			indexp3 = PassiveDic.norm_pool.pick_random()
+		
+	elif randi_range(1,4) != 1: 
+		if rare_spawn_pool.size() > 0:
+			indexp3 = rare_spawn_pool.pick_random()
+			rare_spawn_pool.erase(indexp3)
+		else:
+			indexp3 = PassiveDic.norm_pool.pick_random()
+		
+	else:
+		if legend_spawn_pool.size() > 0:
+			indexp3 = legend_spawn_pool.pick_random()
+			legend_spawn_pool.erase(indexp3)
+		else:
+			indexp3 = PassiveDic.norm_pool.pick_random()
+			
+			
+	
+	slot_p_1_texture.texture = PassiveDic.norm_items[str(indexp1)]["thumbnail"]
+	slot_p_2_texture.texture = PassiveDic.norm_items[str(indexp2)]["thumbnail"]
+	slot_p_3_texture.texture = PassiveDic.norm_items[str(indexp3)]["thumbnail"]	
+	
+	perk_1_price = mainscreen.perk_buy_cost
+	
+	if PassiveDic.rare_pool.has(str(indexp1)):
+		perk_1_price += 5
+	
+	elif PassiveDic.legendary_pool.has(str(indexp1)):
+		perk_1_price += 10
+	
+	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + tr(" TOKENS")
+	
+	
+	perk_2_price = mainscreen.perk_buy_cost
+	
+	if PassiveDic.rare_pool.has(str(indexp2)):
+		perk_2_price += 5
+	
+	elif PassiveDic.legendary_pool.has(str(indexp2)):
+		perk_2_price += 10
+	
+	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
+	
+	setup_tooltip_ui()
+
+func reroll_cursed_perks():
+	slot_p_1_button.disabled = false
+	slot_p_2_button.disabled = false
+	#buy_perk_button.disabled = false
+	
+	var c
+	var approved
+	var loopbreaker = 0
+	
+	current_passive_indexes.clear()
+	
+	var spawn_pool = []
+	
+	for x in PassiveDic.cursed_pool:
+		c = Callable(PassiveDic, "can_be_spawned_" + str(x))
+		approved = c.call(mainscreen)
+		
+		if approved == true:
+			spawn_pool += [x]
+
+	
+	if spawn_pool.size() > 0:
+		indexp1 = spawn_pool.pick_random()
+		spawn_pool.erase(indexp1)
+	else:
+		indexp1 = PassiveDic.cursed_pool.pick_random()
+	
+	
+	if spawn_pool.size() > 0:
+		indexp2 = spawn_pool.pick_random()
+		spawn_pool.erase(indexp2)
+	else:
+		indexp2 = PassiveDic.cursed_pool.pick_random()
+	
+	
+	if spawn_pool.size() > 0:
+		indexp3 = spawn_pool.pick_random()
+		spawn_pool.erase(indexp3)
+	else:
+		indexp3 = PassiveDic.cursed_pool.pick_random()
+
+	
+	slot_p_1_texture.texture = PassiveDic.norm_items[str(indexp1)]["thumbnail"]
+	slot_p_2_texture.texture = PassiveDic.norm_items[str(indexp2)]["thumbnail"]
+	slot_p_3_texture.texture = PassiveDic.norm_items[str(indexp3)]["thumbnail"]	
+	
+	perk_1_price = mainscreen.perk_buy_cost
+	
+	if PassiveDic.rare_pool.has(str(indexp1)):
+		perk_1_price += 5
+	
+	elif PassiveDic.legendary_pool.has(str(indexp1)):
+		perk_1_price += 10
+	
+	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + tr(" TOKENS")
+	
+	
+	perk_2_price = mainscreen.perk_buy_cost
+	
+	if PassiveDic.rare_pool.has(str(indexp2)):
+		perk_2_price += 5
+	
+	elif PassiveDic.legendary_pool.has(str(indexp2)):
+		perk_2_price += 10
+	
+	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
+	
+	setup_tooltip_ui()
+	
+
+
+func reroll_real_shop():
+	
+	slot_p_1_button.disabled = false
+	slot_p_2_button.disabled = false
+	buy_perk_button.disabled = false
+	
+	var c
+	var approved
+	var loopbreaker = 0
+	
+	current_passive_indexes.clear()
+	
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp1 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp1))
 		approved = c.call(mainscreen)
@@ -4284,7 +5288,7 @@ func reroll_real_shop():
 
 		current_passive_indexes += [indexp1]
 		
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp1 = PassiveDic.rare_pool.pick_random()
 		
 		
@@ -4321,7 +5325,7 @@ func reroll_real_shop():
 		current_passive_indexes += [indexp1]
 	
 
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp2 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
 		approved = c.call(mainscreen)
@@ -4338,7 +5342,7 @@ func reroll_real_shop():
 
 		current_passive_indexes += [indexp2]
 		
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp2 = PassiveDic.rare_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp2))
 		approved = c.call(mainscreen)
@@ -4373,7 +5377,7 @@ func reroll_real_shop():
 		current_passive_indexes += [indexp2]
 		
 			
-	if mainscreen.rare_shop_chance*2 < randi_range(1,100):
+	if mainscreen.rare_shop_chance*1.6 < randi_range(1,100):
 		indexp3 = PassiveDic.norm_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
 		approved = c.call(mainscreen)
@@ -4389,7 +5393,7 @@ func reroll_real_shop():
 		loopbreaker = 0
 
 		current_passive_indexes += [indexp3]
-	elif randi_range(1,3) != 1: 
+	elif randi_range(1,4) != 1: 
 		indexp3 = PassiveDic.rare_pool.pick_random()
 		c = Callable(PassiveDic, "can_be_spawned_" + str(indexp3))
 		approved = c.call(mainscreen)
@@ -4435,7 +5439,7 @@ func reroll_real_shop():
 	elif PassiveDic.legendary_pool.has(str(indexp1)):
 		perk_1_price += 10
 	
-	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + " TOKENS"
+	perk_price_text_1.text = tr("[center]") + str(perk_1_price) + tr(" TOKENS")
 	
 	
 	perk_2_price = mainscreen.perk_buy_cost
@@ -4446,7 +5450,7 @@ func reroll_real_shop():
 	elif PassiveDic.legendary_pool.has(str(indexp2)):
 		perk_2_price += 10
 	
-	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + " TOKENS"
+	perk_price_text_2.text = tr("[center]") + str(perk_2_price) + tr(" TOKENS")
 
 	
 	
@@ -4458,7 +5462,8 @@ func reroll_real_shop():
 	
 	loopbreaker = 0
 	current_pills_indexes.clear()
-
+	current_pill_indexes.clear()
+	
 	indexpill1 = PillsDic.norm_item_pool.pick_random()
 	
 	c = Callable(PillsDic, "can_be_spawned_" + str(indexpill1))
@@ -4501,10 +5506,14 @@ func reroll_real_shop():
 	pill_price_1.text = tr("[center]xxx TOKENS")
 	pill_price_1.text = pill_price_1.text.replace("xxx", str(mainscreen.pill_buy_cost))
 
-
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
 
 func _on_enter_shop_button_pressed():
-		mainscreen.ap.play("shop_trigger_off")
+		if mainscreen.enable_flash == true:
+			mainscreen.ap.play("shop_trigger_off")
+		else:
+			mainscreen.ap.play("shop_trigger_off_noflash")
 		#mainscreen.skill_sel_audio.play()
 		
 		mainscreen.start_day_button.disabled = false	
@@ -4550,8 +5559,8 @@ func _on_remove_selected_card_button_pressed():
 			mainscreen.card_removal_cost *= 2
 			buy_sfx.play()
 			
-			card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + " TOKENS"
-			card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + " TOKENS"
+			card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + tr(" TOKENS")
+			card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
 
 			card_remove_cost_panel.bounce()
 		else:
@@ -4619,8 +5628,8 @@ func _on_upgrade_selected_card_button_pressed():
 			mainscreen.card_upgrade_cost *= 2
 			buy_sfx.play()
 			
-			card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + " TOKENS"
-			card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + " TOKENS"
+			card_upgrade_cost_text.text = "[center]" + str(mainscreen.card_upgrade_cost) + tr(" TOKENS")
+			card_remove_cost_text.text =  "[center]" + str(mainscreen.card_removal_cost) + tr(" TOKENS")
 
 			card_upgrade_cost_panel.bounce()
 		else:
@@ -4633,31 +5642,136 @@ func _on_upgrade_selected_card_button_pressed():
 @onready var buy_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton
 @onready var perk_price_text = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control2/PerkPriceText
 
+@onready var perk_curse_particle_1 = $Shop/ShopSlots/PassiveSlot1/PerkCurseParticle1
+@onready var perk_curse_particle_2 = $Shop/ShopSlots/PassiveSlot2/PerkCurseParticle2
+@onready var perk_curse_particle_3 = $Shop/ShopSlots/PassiveSlot3/PerkCurseParticle3
 
+
+
+var mouse_in_perk_buy = false
+func _on_perk_buy_button_mouse_entered():
+	mouse_in_perk_buy = true
+
+
+func _on_perk_buy_button_mouse_exited():
+	mouse_in_perk_buy = false
+
+
+@onready var highlight_perk_button = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/HighlightPerkButton
+@onready var perk_tooltip_holder = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/BuyPerkButton/Control/PerkTooltipHolder
+
+var refund_token = 10
 
 func _on_buy_perk_button_pressed():
-	if mainscreen.perk_buy_cost <= mainscreen.tokens:
-		rareshop_sfx.play()
-		mainscreen.tokens -= mainscreen.perk_buy_cost
+	var perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
+	if perk_cost_real < 0:
+		perk_cost_real = 0
+		
+	if perk_cost_real <= mainscreen.tokens:
+		mainscreen.buy_perk_button_pressed.emit()
+		
+		#update_perk_collection()
+		
+		if (mainscreen.tokens <= perk_cost_real + 5 or (mainscreen.today_rework_day == 2 and mainscreen.tokens < perk_cost_real + 10)) and highlight_perk_button.visible == false and mainscreen.confirm_action == true:
+			var x = load("res://UIScripts/basic_tooltip.tscn")
+			var xx : basic_tooltip = x.instantiate()
+			xx.mainscreen = mainscreen
+			perk_tooltip_holder.add_child(xx)
+			var desc = tr("[center][color=firebrick]DO YOU REALLY WISH TO BUY?[/color]\n\n(THIS WILL LEAVE YOU WITH LOW AMOUNT OF TOKENS!)")
+			var pos = Vector2(perk_tooltip_holder.global_position.x, perk_tooltip_holder.global_position.y)
+			xx.setup_tooltip(desc, pos)
+			highlight_perk_button.visible = true
+			
+			click_sfx.play()
 		
 		
 		
-		perk_price_text.text = "[center]" + str(mainscreen.perk_buy_cost) + tr(" TOKENS")
-		#shop_perk_panel.bounce()
-		#buy_perk_button.disabled = true
-		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+		else:
 		
-		shop_perk_buy_panel.modulate = Color.DARK_GRAY
-		
-		mainscreen.ap.play("shop_trigger_off")
+			if perk_tooltip_holder.get_child_count() > 0:
+				for x in perk_tooltip_holder.get_child_count():
+					perk_tooltip_holder.get_child(x).queue_free()
+			
+			highlight_perk_button.visible = false
+			
+			
+			if mainscreen.next_perk_stack > 1:
+				#perk_select_title.text = tr("[center]SELECT NEW PERK [shake](x" + str(mainscreen.next_perk_stack) + ")")
+				passive_counter_text_1.visible = true
+				passive_counter_text_2.visible = true
+				passive_counter_text_3.visible = true
+				
+				passive_counter_text_1.text = "[right]x" + str(mainscreen.next_perk_stack)
+				passive_counter_text_2.text = "[right]x" + str(mainscreen.next_perk_stack)
+				passive_counter_text_3.text = "[right]x" + str(mainscreen.next_perk_stack)
+				
+			else:
+				passive_counter_text_1.visible = false
+				passive_counter_text_2.visible = false
+				passive_counter_text_3.visible = false
+			
+			rareshop_sfx.play()
+			mainscreen.tokens -= perk_cost_real
+			
+			var ttt = roundi(float(perk_cost_real) * 0.5)
+			refund_token = ttt
+			
+			
+			skip_perk_label.text = tr("[center]SKIP") + "\n(+" + str(refund_token) + tr(" TOKENS") + ")"
+			
+			mainscreen.temp_additional_perk_cost += 5
+			
+			if perk_cursed == true:
+				reroll_cursed_perks()
+				perk_curse_particle_1.emitting = true
+				perk_curse_particle_2.emitting = true
+				perk_curse_particle_3.emitting = true
+				
+				slot_p_1_button.self_modulate = Color.html("8685eb")
+				slot_p_2_button.self_modulate = Color.html("8685eb")
+				slot_p_3_button.self_modulate = Color.html("8685eb")
+				
+			else:
+				perk_curse_particle_1.emitting = false
+				perk_curse_particle_2.emitting = false
+				perk_curse_particle_3.emitting = false
+				slot_p_1_button.self_modulate = Color.html("ffc165")
+				slot_p_2_button.self_modulate = Color.html("ffc165")
+				slot_p_3_button.self_modulate = Color.html("ffc165")
+			
+			if mainscreen.cursed_shop_chance > randf_range(1,100):
+				perk_cursed = true
+			else:
+				perk_cursed = false
+			
+			perk_cost_real = mainscreen.perk_buy_cost + mainscreen.temp_additional_perk_cost
+			if perk_cost_real < 0:
+				perk_cost_real = 0
+			
+			perk_price_text.text = "[center][color=red]" + str(perk_cost_real) + tr("[/color] TOKENS")
+			
+			adjust_font_size(perk_price_text, 18, 8, 3)
+			
+			#shop_perk_panel.bounce()
+			#buy_perk_button.disabled = true
+	#		buy_perk_button.modulate = Color(0.5, 0.5, 0.5, 1)
+	#
+			#shop_perk_buy_panel.modulate = Color.DARK_GRAY
+			
+			if mainscreen.enable_flash == true:
+				mainscreen.ap.play("shop_trigger_off")
+			else:
+				mainscreen.ap.play("shop_trigger_off_noflash")
 
-		#await get_tree().create_timer(0.1).timeout 
-		
-		show_passive_selection_screen()
-		
-		
-		if mainscreen.tuto_current_step == 22:
-			mainscreen.tuto_current_step += 1
+			#await get_tree().create_timer(0.1).timeout 
+			
+			show_passive_selection_screen()
+			update_perk_collection()
+			
+			if mainscreen.tuto_current_step == 22:
+				mainscreen.tuto_current_step += 1
+			
+			
 		
 	else:
 		nobuy_sfx.play()
@@ -4684,6 +5798,9 @@ func show_passive_selection_screen():
 		passive_slot_3.visible = true
 		passives_panel.visible = true
 		
+		slot_p_1_button.grab_focus()
+		
+		
 		mainscreen.start_day_button.disabled = true
 		mainscreen.start_day_button_shine.visible = false
 
@@ -4704,12 +5821,13 @@ func _on_slot_event_button_mouse_entered():
 	
 	var c = Callable(PassiveDic, "setup_desc_" + str(indexevent))
 	event_tooltip_desc.text = c.call(mainscreen)
+	event_tooltip_desc.text = mainscreen.format_text(event_tooltip_desc.text)
 	event_tooltip_desc.text = await mainscreen.wrap_text(event_tooltip_desc)
 	
 	event_desc_tooltip_frame.size.y = event_tooltip_desc.get_content_height() + 20
 	event_tooltip.size.y = event_desc_tooltip_frame.size.y + 60
 	
-	
+	setup_tooltip_ui()
 
 
 func _on_slot_event_button_mouse_exited():
@@ -4723,9 +5841,13 @@ func _on_confirm_event_button_pressed():
 	mainscreen.add_new_passive_button(indexevent)
 	
 	mainscreen.prev_event_index += [int(indexevent)]
-	
-	if str(indexevent) == "10001":
-		mainscreen.shorts_spawned_count += 1
+	PassiveDic.event_pool.erase(str(indexevent))
+	if PassiveDic.event_pool.size() == 0:
+		PassiveDic.event_pool = PassiveDic.all_event_pool.duplicate()
+		
+		
+#	if str(indexevent) == "10001":
+#		mainscreen.shorts_spawned_count += 1
 		
 	confirm_event_button.disabled = true
 	reroll_event_button.disabled = true
@@ -4739,10 +5861,19 @@ func _on_confirm_event_button_pressed():
 	
 	weekly_event.visible = false
 		
-	if int(mainscreen.today_rework_week)%2 == 0:
+	#if int(mainscreen.today_rework_week)%2 == 0:
+	if mainscreen.id_pool.size() == 3 or mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
 		load_card_pool_selection()
+		
+		if mainscreen.portrait_id == 7 or (mainscreen.cus_all_pool == true):
+			glitch_setup_pool()
+		
 	else:
 		load_delete_pool_screen()
+		
+#	else:
+#		if mainscreen.tuto_current_step 
+#		load_card_pool_selection()
 		#_on_new_cards_button_pressed()
 	
 	
@@ -4766,36 +5897,38 @@ func _on_reroll_event_button_pressed(free = false):
 		if free == false:
 			mainscreen.tokens -= mainscreen.event_reroll_cost
 		
-		if randi_range(1,100) > mainscreen.shorts_spawn_chance() or current_passive_indexes.has("10001") == true or SaveNum.current_char == 2:
-			
-			
+#		if randi_range(1,100) > mainscreen.shorts_spawn_chance() or current_passive_indexes.has("10001") == true or SaveNum.current_char == 2:
+#
+#
+		indexevent = PassiveDic.event_pool.pick_random()
+		
+		var loopbreaker = 0
+		
+		#LOOP REROLL EVENT WHILE CURRENT EVENT IS NOT 'RIGHT'
+		while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
+		#while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true):
 			indexevent = PassiveDic.event_pool.pick_random()
-			
-			var loopbreaker = 0
-			
-			#LOOP REROLL EVENT WHILE CURRENT EVENT IS NOT 'RIGHT'
-			while loopbreaker <= 999 and (PassiveDic.norm_items[str(indexevent)]["spawn_week"].has(mainscreen.today_rework_week) == false or current_passive_indexes.has(indexevent) == true or mainscreen.prev_event_index.has(int(indexevent)) == true):
-				indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker += 1
+			loopbreaker += 1
 
-			if loopbreaker == 1000:
-				indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker = 0
+		if loopbreaker == 1000:
+			indexevent = PassiveDic.event_pool.pick_random()
+		
+		loopbreaker = 0
+		
+		while loopbreaker <= 999 and (PassiveDic.can_spawn_event(mainscreen, int(indexevent)) == false or current_passive_indexes.has(indexevent) == true):
+			indexevent = PassiveDic.event_pool.pick_random()
+			loopbreaker += 1
 			
-			while loopbreaker <= 999 and current_passive_indexes.has(indexevent) == true:
-				indexevent = PassiveDic.event_pool.pick_random()
-				loopbreaker += 1
-				
-			if loopbreaker == 1000:
-				indexevent = PassiveDic.event_pool.pick_random()
-			loopbreaker = 0
+		if loopbreaker == 1000:
+			indexevent = PassiveDic.event_pool.pick_random()
+		loopbreaker = 0
+		
+		
+		if current_passive_indexes.size() == PassiveDic.event_pool.size():
+			current_passive_indexes.clear()
 			
-			
-			if current_passive_indexes.size() == PassiveDic.event_pool.size():
-				current_passive_indexes.clear()
-			
-		else:
-			indexevent = "10001"
+#		else:
+#			indexevent = "10001"
 		
 		current_passive_indexes += [indexevent]
 		
@@ -4805,8 +5938,11 @@ func _on_reroll_event_button_pressed(free = false):
 		skill_reroll_audio.play()	
 		animation_player.play("reroll_event")
 		
+		update_event_collection()
+		
 		setup_unique_event()
-	
+		setup_tooltip_ui()
+		
 	reroll_event_cost.text = tr("[center]") + str(mainscreen.event_reroll_cost) + tr(" TOKENS")
 		
 
@@ -4888,14 +6024,478 @@ func _on_tree_exiting():
 
 
 func _on_real_shop_reroll_button_pressed():
-	if mainscreen.tokens >= realshop_reroll_cost:
-		animation_player.play("reroll_shop")
-		skill_reroll_audio.play()
-		mainscreen.tokens -= realshop_reroll_cost
-		reroll_real_shop()
-		
-		realshop_reroll_cost += 5
-		
+	if mainscreen.tutorial_enabled != true:
+		if mainscreen.tokens >= realshop_reroll_cost:
+			animation_player.play("reroll_shop")
+			skill_reroll_audio.play()
+			mainscreen.tokens -= realshop_reroll_cost
+			reroll_real_shop()
+			
+			realshop_reroll_cost += 5
+			
+		else:
+			nobuy_sfx.play()
+	
 	else:
 		nobuy_sfx.play()
 
+
+func _on_real_shop_reroll_button_mouse_entered():
+	if mainscreen.tutorial_enabled == true:
+		var x = load("res://UIScripts/basic_tooltip.tscn")
+		var xx : basic_tooltip = x.instantiate()
+		xx.mainscreen = mainscreen
+		real_shop_reroll_button.add_child(xx)
+		
+		var desc = tr("REROLLING IS DISABLED IN TUTORIAL.")
+		var pos = Vector2(real_shop_reroll_button.global_position.x + (real_shop_reroll_button.size.x/2), real_shop_reroll_button.global_position.y)
+		xx.setup_tooltip(desc, pos)
+
+
+func _on_real_shop_reroll_button_mouse_exited():
+	if real_shop_reroll_button.get_child_count() > 0:
+		for x in real_shop_reroll_button.get_child_count():
+			real_shop_reroll_button.get_child(x).queue_free()
+
+
+
+func _on_confirm_passive_button_2_pressed():
+	pass # Replace with function body.
+
+
+
+@onready var slot_1_birdmark = $Shop/ShopSlots/Slot1/Slot1Birdmark
+@onready var slot_2_birdmark = $Shop/ShopSlots/Slot2/Slot2Birdmark
+@onready var slot_3_birdmark = $Shop/ShopSlots/Slot3/Slot3Birdmark
+@onready var slot_4_birdmark = $Shop/ShopSlots/Slot4/Slot4Birdmark
+@onready var slot_5_birdmark = $Shop/ShopSlots/Slot5/Slot5Birdmark
+@onready var slot_6_birdmark = $Shop/ShopSlots/Slot6/Slot6Birdmark
+
+
+var posi_birdcard = 0
+var nega_birdcard = 0
+
+
+func birdmark_check():
+	if mainscreen.portrait_id == 4:
+		
+		if mainscreen.on_load == false:
+			posi_birdcard = randi_range(0,3)
+			nega_birdcard = randi_range(0,3)
+		
+		slot_1_birdmark.visible= false
+		slot_2_birdmark.visible= false
+		slot_3_birdmark.visible= false
+		slot_4_birdmark.visible= false
+		slot_5_birdmark.visible= false
+		slot_6_birdmark.visible= false
+		
+		if posi_birdcard == 1:
+			slot_4_birdmark.visible = true
+		if posi_birdcard == 2:
+			slot_5_birdmark.visible = true
+		if posi_birdcard == 3:
+			slot_6_birdmark.visible = true
+		
+		if nega_birdcard == 1:
+			slot_1_birdmark.visible = true
+		if nega_birdcard == 2:
+			slot_2_birdmark.visible = true
+		if nega_birdcard == 3:
+			slot_3_birdmark.visible = true
+		
+		
+		
+		
+
+func birdmark_reward():
+	if slot_1_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 1:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_2_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 2:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_3_texture.modulate == Color(1, 1, 1, 1):
+		if nega_birdcard == 3:
+			mainscreen.marked_card_sel.emit()
+			
+	
+	if slot_4_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 1:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_5_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 2:
+			mainscreen.marked_card_sel.emit()
+	
+	if slot_6_texture.modulate == Color(1, 1, 1, 1):
+		if posi_birdcard == 3:
+			mainscreen.marked_card_sel.emit()
+
+
+@onready var confirm_gift_pool_button = $Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton
+@onready var discard_gift_pool_button = $Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton
+
+func glitch_setup_pool():
+	pool_select_title.text = tr("[center]NEW GIFT")
+	pool_desc.text = tr("[center]YOUR CONNECTIONS OFFER YOU OPTIONS")
+	confirm_pool_button.visible = false
+	confirm_gift_pool_button.disabled = false
+	discard_gift_pool_button.disabled = false
+	
+	confirm_gift_pool_button.visible = true
+	discard_gift_pool_button.visible = true
+	
+	confirm_gift_pool_button.focus_neighbor_left = pool_choice_2_button.get_path()
+	discard_gift_pool_button.focus_neighbor_left = pool_choice_2_button.get_path()
+	
+	mainscreen.start_day_button.disabled = true
+	
+@onready var pill_title = $Shop/RealShop/RealShopUI/ShopCardUpgrade/Control/Control/PriceVarFrame/PillTitle
+@onready var perk_title = $Shop/RealShop/RealShopUI/ShopPerkBuyPanel/Control/Control/PriceVarFrame/PerkTitle
+
+@onready var confirm_label_gift = $Shop/SelectCardPool/ConfirmPool/ConfirmGiftPoolButton/ConfirmLabelGift
+@onready var confirm_label_discard_gift = $Shop/SelectCardPool/ConfirmPool/DiscardGiftPoolButton/ConfirmLabelDiscardGift
+
+@onready var confirm_label_main = $Shop/ConfirmButton/ConfirmLabelMain
+
+@onready var confirm_label_event = $Shop/WeeklyEvent/ConfirmEvent/ConfirmEventButton/ConfirmLabelEvent
+
+@onready var confirm_label_lost = $Shop/SelectDeletePool/ConfirmPool/DeleteConfirmPoolButton/ConfirmLabelLost
+
+@onready var confirm_perk_label = $Shop/ShopSlots/PassivesPanel/ConfirmPassiveButton/ConfirmPerkLabel
+@onready var skip_perk_label = $Shop/ShopSlots/PassivesPanel/SkipPassiveButton/SkipPerkLabel
+
+
+func setup_text_ui():
+	adjust_font_size(pill_title, 48, 8, 19)
+	adjust_font_size(perk_title, 48, 8, 19)
+	
+	#adjust_font_size(pill_price_1, 18, 8, 91)
+	#adjust_font_size(pill_price_2, 18, 8, 91)
+	adjust_font_size(pill_price_1, 16, 8, 91)
+	adjust_font_size(pill_price_2, 16, 8, 91)
+	adjust_font_size(perk_price_text, 18, 8, 3)
+	
+	adjust_font_size(reroll_cost_text, 18, 8, 55)
+	
+	adjust_font_size(nega_card_choose_tooltip, 20, 8, 107)
+	adjust_font_size(posi_card_choose_tooltip, 20, 8, 107)
+	
+	adjust_font_size(chart_title, 35, 8, 231)
+
+	adjust_font_size(confirm_label_gift, 20, 8, 22)	
+	adjust_font_size_2_line(confirm_label_discard_gift, 20, 8, 12)
+	adjust_font_size(confirm_label_main, 20, 8, 15)
+	adjust_font_size(confirm_label_event, 20, 8, 61)
+	adjust_font_size(confirm_label_lost, 20, 8, 61)
+	
+	adjust_font_size(pool_1_title, 24, 8, 13)
+	adjust_font_size(pool_2_title, 24, 8, 13)
+	
+	adjust_font_size_2_line(pool_1_desc, 16, 8, 56)
+	adjust_font_size_2_line(pool_2_desc, 16, 8, 56)
+	
+	
+	adjust_font_size(confirm_perk_label, 24, 8, 23)
+	adjust_font_size_2_line(skip_perk_label, 24, 8, 12)
+	
+@onready var tooltip_name_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipNameTagPill1
+@onready var tooltip_desc_tag_pill_1 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot1/PillTooltip1/TooltipDescTagPill1
+@onready var tooltip_name_tag_pill_2 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillTooltip2/TooltipNameTagPill2
+@onready var tooltip_desc_tag_pill_2 = $Shop/RealShop/RealShopUI/ShopCardUpgrade/PillSlot2/PillTooltip2/TooltipDescTagPill2
+
+@onready var tooltip_name_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipNameTag1
+@onready var tooltip_desc_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/TooltipDescTag1
+@onready var type_tag_1 = $Shop/ShopSlots/Slot1/Slot1Button/SkillTooltip1/Type/TypeTag1
+
+@onready var tooltip_name_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipNameTag2
+@onready var tooltip_desc_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/TooltipDescTag2
+@onready var type_tag_2 = $Shop/ShopSlots/Slot2/Slot2Button/SkillTooltip2/Type/TypeTag2
+
+@onready var tooltip_name_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipNameTag3
+@onready var tooltip_desc_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/TooltipDescTag3
+@onready var type_tag_3 = $Shop/ShopSlots/Slot3/Slot3Button/SkillTooltip3/Type/TypeTag3
+
+@onready var tooltip_name_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipNameTag4
+@onready var tooltip_desc_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/TooltipDescTag4
+@onready var type_tag_4 = $Shop/ShopSlots/Slot4/Slot4Button/SkillTooltip4/Type/TypeTag4
+
+@onready var tooltip_name_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipNameTag5
+@onready var tooltip_desc_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/TooltipDescTag5
+@onready var type_tag_5 = $Shop/ShopSlots/Slot5/Slot5Button/SkillTooltip5/Type/TypeTag5
+
+@onready var tooltip_name_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipNameTag6
+@onready var tooltip_desc_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TooltipDescTag6
+@onready var type_tag_6 = $Shop/ShopSlots/Slot6/Slot6Button/SkillTooltip6/TypeTag6
+
+@onready var tooltip_name_tag_p_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipNameTagP1
+@onready var tooltip_desc_tag_p_1 = $Shop/ShopSlots/PassiveSlot1/SlotP1Button/PassiveTooltip1/TooltipDescTagP1
+@onready var tooltip_name_tag_p_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipNameTagP2
+@onready var tooltip_desc_tag_p_2 = $Shop/ShopSlots/PassiveSlot2/SlotP2Button/PassiveTooltip2/TooltipDescTagP2
+@onready var tooltip_name_tag_p_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipNameTagP3
+@onready var tooltip_desc_tag_p_3 = $Shop/ShopSlots/PassiveSlot3/SlotP3Button/PassiveTooltip3/TooltipDescTagP3
+
+@onready var tooltip_name_tag_event = $Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip/TooltipNameTagEvent
+@onready var tooltip_desc_tag_event = $Shop/WeeklyEvent/NewEventSlot/SlotEventButton/EventTooltip/TooltipDescTagEvent
+
+@onready var tooltip_name_tag_g_ift = $Shop/SelectCardPool/PoolGift/GiftPillTooltipUni/TooltipNameTagGIft
+@onready var tooltip_desc_tag_gift = $Shop/SelectCardPool/PoolGift/GiftPillTooltipUni/TooltipDescTagGift
+
+
+func setup_tooltip_ui():
+	adjust_font_size(tooltip_name_tag_pill_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_pill_1, 16, 8, 59)
+	adjust_font_size(pill_tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_pill_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_pill_2, 16, 8, 59)
+	adjust_font_size(pill_tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_1, 16, 8, 104)
+	adjust_font_size(type_tag_1, 16, 8, 16)
+	adjust_font_size(tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_2, 16, 8, 104)
+	adjust_font_size(type_tag_2, 16, 8, 16)
+	adjust_font_size(tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_3, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_3, 16, 8, 104)
+	adjust_font_size(type_tag_3, 16, 8, 16)
+	adjust_font_size(tooltip_name_3, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_4, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_4, 16, 8, 104)
+	adjust_font_size(type_tag_4, 16, 8, 16)
+	adjust_font_size(tooltip_name_4, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_5, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_5, 16, 8, 104)
+	adjust_font_size(type_tag_5, 16, 8, 16)
+	adjust_font_size(tooltip_name_5, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_6, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_6, 16, 8, 104)
+	adjust_font_size(type_tag_6, 16, 8, 60)
+	adjust_font_size(tooltip_name_6, 20, 8, 14)
+	
+	
+	adjust_font_size(tooltip_name_tag_p_1, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_1, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_1, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_p_2, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_2, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_2, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_p_3, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_p_3, 16, 8, 60)
+	adjust_font_size(passive_tooltip_name_3, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_event, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_event, 16, 8, 60)
+	adjust_font_size(event_tooltip_name, 20, 8, 14)
+	
+	adjust_font_size(tooltip_name_tag_g_ift, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag_gift, 16, 8, 60)
+	adjust_font_size(gift_pill_tooltip_name_1, 16, 8, 14)
+	
+
+
+
+func _on_slot_1_button_focus_entered():
+	_on_slot_1_button_mouse_entered()
+
+
+func _on_slot_1_button_focus_exited():
+	_on_slot_1_button_mouse_exited()
+
+
+func _on_slot_2_button_focus_entered():
+	_on_slot_2_button_mouse_entered()
+
+
+func _on_slot_2_button_focus_exited():
+	_on_slot_2_button_mouse_exited()
+	
+
+func _on_slot_3_button_focus_entered():
+	_on_slot_3_button_mouse_entered()
+
+
+func _on_slot_3_button_focus_exited():
+	_on_slot_3_button_mouse_exited()
+
+
+func _on_slot_4_button_focus_entered():
+	_on_slot_4_button_mouse_entered()
+
+
+func _on_slot_4_button_focus_exited():
+	_on_slot_4_button_mouse_exited()
+	
+
+func _on_slot_5_button_focus_entered():
+	_on_slot_5_button_mouse_entered()
+
+
+func _on_slot_5_button_focus_exited():
+	_on_slot_5_button_mouse_exited()
+
+
+func _on_slot_6_button_focus_entered():
+	_on_slot_6_button_mouse_entered()
+
+
+func _on_slot_6_button_focus_exited():
+	_on_slot_6_button_mouse_exited()
+
+
+
+func _on_slot_event_button_focus_entered():
+	_on_slot_event_button_mouse_entered()
+
+
+func _on_slot_event_button_focus_exited():
+	_on_slot_event_button_mouse_exited()
+
+
+
+
+func _on_slot_p_1_button_focus_entered():
+	_on_slot_p_1_button_mouse_entered()
+
+
+func _on_slot_p_1_button_focus_exited():
+	_on_slot_p_1_button_mouse_exited()
+
+
+
+func _on_slot_p_2_button_focus_entered():
+	_on_slot_p_2_button_mouse_entered()
+
+
+func _on_slot_p_2_button_focus_exited():
+	_on_slot_p_2_button_mouse_exited()
+
+
+func _on_slot_p_3_button_focus_entered():
+	_on_slot_p_3_button_mouse_entered()
+
+
+func _on_slot_p_3_button_focus_exited():
+	_on_slot_p_3_button_mouse_exited()
+
+
+func _on_pill_button_1_focus_entered():
+	_on_pill_button_mouse_entered()
+
+func _on_pill_button_1_focus_exited():
+	_on_pill_button_mouse_exited()
+	
+	if mouse_in_pill1 == false:
+		if pill_1_tooltip_holder.get_child_count() > 0:
+			for x in pill_1_tooltip_holder.get_child_count():
+				pill_1_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_pill_1_button.visible = false
+	
+	
+
+func _on_pill_button_2_focus_entered():
+	_on_pill_button_2_mouse_entered()
+
+
+func _on_pill_button_2_focus_exited():
+	_on_pill_button_2_mouse_exited()
+	
+	if mouse_in_pill2 == false:
+		if pill_2_tooltip_holder.get_child_count() > 0:
+			for x in pill_2_tooltip_holder.get_child_count():
+				pill_2_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_pill_2_button.visible = false
+		
+
+func _on_pool_choice_1_button_focus_entered():
+	_on_pool_choice_1_button_mouse_entered()
+
+
+func _on_pool_choice_1_button_focus_exited():
+	_on_pool_choice_1_button_mouse_exited()
+
+
+func _on_pool_choice_2_button_focus_entered():
+	_on_pool_choice_2_button_mouse_entered()
+
+
+func _on_pool_choice_2_button_focus_exited():
+	_on_pool_choice_2_button_mouse_exited()
+	
+	
+
+
+func _on_gift_pill_button_1_focus_entered():
+	_on_gift_pill_button_1_mouse_entered()
+
+
+func _on_gift_pill_button_1_focus_exited():
+	_on_gift_pill_button_1_mouse_exited()
+
+
+
+func _on_delete_pool_1_button_focus_entered():
+	_on_delete_pool_1_button_mouse_entered()
+
+
+func _on_delete_pool_1_button_focus_exited():
+	_on_delete_pool_1_button_mouse_exited()
+
+
+func _on_delete_pool_2_button_focus_entered():
+	_on_delete_pool_2_button_mouse_entered()
+
+
+func _on_delete_pool_2_button_focus_exited():
+	_on_delete_pool_2_button_mouse_exited()
+
+
+func _on_delete_pool_3_button_focus_entered():
+	_on_delete_pool_3_button_mouse_entered()
+
+
+func _on_delete_pool_3_button_focus_exited():
+	_on_delete_pool_3_button_mouse_exited()
+
+
+func _on_delete_pool_4_button_focus_entered():
+	_on_delete_pool_4_button_mouse_entered()
+
+
+func _on_delete_pool_4_button_focus_exited():
+	_on_delete_pool_4_button_mouse_exited()
+	
+@onready var gift_pill_button_1 = $Shop/SelectCardPool/PoolGift/Control/PoolGiftFrame/GiftPillSlot1/GiftPillButton1
+
+func grabfocus_to_giftpill():
+	gift_pill_button_1.grab_focus()
+
+
+
+
+func _on_perk_buy_button_focus_entered():
+	if mainscreen != null:
+		perk_buy_button.focus_neighbor_right = mainscreen.start_day_button.get_path()
+
+func _on_perk_buy_button_focus_exited():
+	if mouse_in_perk_buy == false:
+		if perk_tooltip_holder.get_child_count() > 0:
+			for x in perk_tooltip_holder.get_child_count():
+				perk_tooltip_holder.get_child(x).queue_free()
+		
+		highlight_perk_button.visible = false

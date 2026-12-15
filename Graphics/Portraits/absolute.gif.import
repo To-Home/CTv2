@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://y2wvtj8nl75b"
+path="res://.godot/imported/absolute.gif-6260d877369acf91a41053001bfc0ad0.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/absolute.gif"
+dest_files=["res://.godot/imported/absolute.gif-6260d877369acf91a41053001bfc0ad0.tres"]
+
+[params]
+

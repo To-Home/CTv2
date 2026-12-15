@@ -332,6 +332,9 @@ func add_bar(reapeat_number, delay = false):
 		var display = snappedf(my_data[str(day)]["Close"], 0.01)
 		main_screen.price_var_text.text = "[right]$" + str(display)
 		
+		if display > pow(10, 305):
+			main_screen.price_var_text.text = "[right]$" + str(INF)
+		
 		main_screen.enable_all_skill()
 		main_screen.buy_queued_button.disabled = false
 		main_screen.discard_queued_button.disabled = false
@@ -345,6 +348,7 @@ func add_bar(reapeat_number, delay = false):
 		main_screen.hand_mode_norm = true
 		main_screen.move_mode_button.disabled = false
 		main_screen.remove_mode_button.disabled = false
+		main_screen.merge_mode_button.disabled = false
 		
 		main_screen.current_price = 100
 		
@@ -621,7 +625,7 @@ var symbol: String = ""
 
 var rand_id : int = 0
 
-var next_close = 0
+var next_close : float = 0
 var next_volume = 0
 var next_open = 0
 var next_high = 0
@@ -967,10 +971,32 @@ func gen_next_price_data_specific():
 		
 		var change_amount = 1 + base_volatility
 		
-		if main_screen.current_price < 0.0000001 and change_amount < 1:
+		if main_screen.current_price <= 0.0000001 and change_amount < 1:
 			change_amount = 1
 		elif main_screen.current_price * change_amount < 0.0000001 and change_amount < 1:
 			change_amount = 0.0000001/main_screen.current_price
+			#this is the one that sets to 0.0001
+			next_close = float(0.0000001)
+			change_amount = 1
+			print("^^^^^^^^ set to minimum")
+			
+		elif change_amount < 0:
+			change_amount = 0.0000001
+			next_close = float(0.0000001)
+			change_amount = 1
+			
+			print("^^^^^^^^ below 0")
+		
+		elif main_screen.current_price > pow(10, 305) and change_amount > 1:
+			change_amount = 1
+			
+		elif (main_screen.current_price * change_amount > pow(10, 307) or main_screen.current_price * change_amount == INF) and change_amount > 1:
+			change_amount = 1
+			#while main_screen.current_price * change_amount > pow(10, 307) and change_amount > 1:
+			#	change_amount -= 0.01
+			
+			#change_amount = pow(10, 307) / main_screen.current_price
+			
 			
 		if base_volatility < 0.1:
 			next_volume = randi_range(5000,200000)
@@ -981,6 +1007,9 @@ func gen_next_price_data_specific():
 			
 		next_open = next_close
 		next_close *= change_amount
+		
+		if next_close < 0.0000001:
+			next_close = 0.0000001
 		
 		if randi()%20 == 0:
 			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
@@ -993,7 +1022,55 @@ func gen_next_price_data_specific():
 			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
 		
 		#print("gen down ", change_amount, " next close ", next_close)
+
+func gen_next_price_data_to_price():
+	#print("specific", base_volatility)
+	if main_screen.real_main == true:
 		
+		var change_amount = base_volatility
+#
+#		if main_screen.current_price <= 0.0000001 and change_amount < 1:
+#			change_amount = 1
+#		elif main_screen.current_price * change_amount < 0.0000001 and change_amount < 1:
+#			change_amount = 0.0000001/main_screen.current_price
+#
+#		elif change_amount < 0:
+#			change_amount = 0.0000001
+#
+#		elif main_screen.current_price > pow(10, 305) and change_amount > 1:
+#			change_amount = 1
+#
+#		elif (main_screen.current_price * change_amount > pow(10, 307) or main_screen.current_price * change_amount == INF) and change_amount > 1:
+#			change_amount = 1
+			#while main_screen.current_price * change_amount > pow(10, 307) and change_amount > 1:
+			#	change_amount -= 0.01
+			
+			#change_amount = pow(10, 307) / main_screen.current_price
+			
+			
+		if base_volatility < 0.1:
+			next_volume = randi_range(5000,200000)
+		elif base_volatility < 0.3:
+			next_volume = randi_range(5000,400000)
+		else:
+			next_volume = randi_range(5000,600000)
+			
+		next_open = next_close
+		next_close = change_amount
+		
+		if randi()%20 == 0:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.03)
+		else:
+			next_high = high(next_close,next_open) * randf_range(1.0,1.01)
+			
+		if randi()%20 == 0:
+			next_low = low(next_close,next_open) * randf_range(0.97,1.0)
+		else:
+			next_low = low(next_close,next_open) * randf_range(0.99,1.0)
+		
+		#print("gen down ", change_amount, " next close ", next_close)
+				
+				
 		
 func check_data(checkdate : int, gen_mode = 0):
 	#var new_stock_save : SaveStockData = load("user://save" + str(SaveNum.save_number) + "/" + str(rand_id) + ".tres")
@@ -1041,7 +1118,19 @@ func add_stock_data(howmuch : int, gen_mode = 0):
 			gen_next_price_data_up()
 		elif gen_mode == 9:
 			gen_next_price_data_specific()
+		elif gen_mode == 10:
+			gen_next_price_data_to_price()
 		
+		if next_close == NAN:
+			next_close = INF
+		if next_volume == NAN:
+			next_volume = INF
+		if next_open == NAN:
+			next_open = INF
+		if next_high == NAN:
+			next_high = INF
+		if next_low == NAN:
+			next_low = INF
 		
 		new_stock_save.stock_data_dic[str(stock_data_dic_index)] = {
 			 "Close": next_close,
@@ -1111,7 +1200,7 @@ func save_stock_file():
 		
 		var jsonstring = JSON.stringify(stocksavedata)
 		
-		print("CHARTBOX ///Saving stock data with keys: ", stocksavedata["stock_data_dic"].keys())
+		#print("CHARTBOX ///Saving stock data with keys: ", stocksavedata["stock_data_dic"].keys())
 
 		save_file.store_line(jsonstring)
 		

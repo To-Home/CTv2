@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://qsgcwveyuloy"
+path="res://.godot/imported/rotframe.gif-ef0ad98381c0d1912a091f0ea37314b3.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/rotframe.gif"
+dest_files=["res://.godot/imported/rotframe.gif-ef0ad98381c0d1912a091f0ea37314b3.tres"]
+
+[params]
+

@@ -15,7 +15,13 @@ class_name deckdis
 @onready var card_thumb_button_0 = $DeckDisplayFrame/CardThumbButton0
 @onready var my_skill_0 = $DeckDisplayFrame/MySkill0
 
-var main_screen : main
+var main_screen : main:
+	set(value):
+		main_screen = value
+		
+		if main_screen.is_controller == true:
+			main_screen.recursive_update_button_focus(self, 2)
+			
 var target_select_mode = false
 
 func sort_grid():
@@ -78,6 +84,7 @@ func setup_remain():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
+	main_screen.merge_mode_button.disabled = true
 	var index = 0
 
 	
@@ -141,6 +148,11 @@ func setup_remain():
 		deck_info.visible = false
 		h_box_cards.visible = true
 		
+		if main_screen.is_controller == true:
+			if h_box_cards.get_child(0) != null:
+				if h_box_cards.get_child(0) is MySkillButton:
+					h_box_cards.get_child(0).grab_focus()
+					
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -152,7 +164,8 @@ func setup_discard():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
-
+	main_screen.merge_mode_button.disabled = true
+	
 	var index = 0
 	deck_name.text = tr("DISCARDED")
 	
@@ -213,6 +226,12 @@ func setup_discard():
 		remaining_button.disabled = false
 		deck_info.visible = false
 		h_box_cards.visible = true
+		
+		if main_screen.is_controller == true:
+			if h_box_cards.get_child(0) != null:
+				if h_box_cards.get_child(0) is MySkillButton:
+					h_box_cards.get_child(0).grab_focus()
+					
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -224,6 +243,7 @@ func setup_deck():
 	main_screen.hand_mode_norm = true
 	main_screen.move_mode_button.disabled = true
 	main_screen.remove_mode_button.disabled = true
+	main_screen.merge_mode_button.disabled = true
 	
 	var index = 0
 	deck_name.text = tr("FULL DECK")
@@ -288,6 +308,13 @@ func setup_deck():
 			
 			target.visible = true
 			
+			if main_screen.current_remaining_deck.keys().size() != 0:
+				if main_screen.current_remaining_deck.has(dict_key) == false:
+					target.modulate = Color(0.6, 0.6, 0.6, 1)
+			else:
+				if main_screen.current_trash_deck.has(dict_key) == false:
+					target.modulate = Color(0.6, 0.6, 0.6, 1)
+					
 			n += 1
 			
 		sort_grid()
@@ -298,6 +325,14 @@ func setup_deck():
 		remaining_button.disabled = false
 		deck_info.visible = false
 		h_box_cards.visible = true
+		
+		
+		if main_screen.is_controller == true:
+			if h_box_cards.get_child(0) != null:
+				if h_box_cards.get_child(0) is MySkillButton:
+					h_box_cards.get_child(0).grab_focus()
+					
+		
 	else:
 		h_box_cards.visible = false
 		deck_info.visible = true
@@ -310,7 +345,8 @@ func _on_tree_exited():
 	if main_screen.is_archived == false:
 		main_screen.move_mode_button.disabled = false
 		main_screen.remove_mode_button.disabled = false
-
+		main_screen.merge_mode_button.disabled = false
+		
 @onready var color_rect = $ColorRect
 @onready var deck_display_frame = $DeckDisplayFrame
 @onready var expand_button = $ExpandButton
@@ -420,6 +456,7 @@ func _on_discarded_button_pressed():
 func _on_remaining_button_pressed():
 	main_screen.switch_remaining()
 
+@onready var close_button = $CloseButton
 
 
 func _on_close_button_pressed():

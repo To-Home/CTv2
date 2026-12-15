@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://bmlb880oerngn"
+path="res://.godot/imported/frame_outline.gif-fc12ce633ff5e256245d1ad77ac26c5f.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/popup/frame_outline.gif"
+dest_files=["res://.godot/imported/frame_outline.gif-fc12ce633ff5e256245d1ad77ac26c5f.tres"]
+
+[params]
+

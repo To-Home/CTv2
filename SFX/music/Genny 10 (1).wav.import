@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gd35vk7m1tmm"
+path="res://.godot/imported/Genny 10 (1).wav-6be9401b547c097ec259eba205543a5f.sample"
+
+[deps]
+
+source_file="res://SFX/music/Genny 10 (1).wav"
+dest_files=["res://.godot/imported/Genny 10 (1).wav-6be9401b547c097ec259eba205543a5f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

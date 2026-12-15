@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://648xyh1fefbf"
+path="res://.godot/imported/limitless.gif-6285bcef1c72ad8b6f84ceebd4a2bf85.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/limitless.gif"
+dest_files=["res://.godot/imported/limitless.gif-6285bcef1c72ad8b6f84ceebd4a2bf85.tres"]
+
+[params]
+

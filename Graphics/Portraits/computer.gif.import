@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://buhyd30drxxx5"
+path="res://.godot/imported/computer.gif-6b102234dacc7dee17ee57ba2410fbb5.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/computer.gif"
+dest_files=["res://.godot/imported/computer.gif-6b102234dacc7dee17ee57ba2410fbb5.tres"]
+
+[params]
+

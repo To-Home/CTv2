@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://cqf5pmhm3iyka"
+path="res://.godot/imported/skill_condition_met.gif-9e8fd0dcba38092c9b0a00588bd960cb.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/skill_condition_met.gif"
+dest_files=["res://.godot/imported/skill_condition_met.gif-9e8fd0dcba38092c9b0a00588bd960cb.tres"]
+
+[params]
+

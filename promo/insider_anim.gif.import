@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://bndl8c1dtdjel"
+path="res://.godot/imported/insider_anim.gif-fe3d843b699aad0d311a08899168145a.tres"
+
+[deps]
+
+source_file="res://promo/insider_anim.gif"
+dest_files=["res://.godot/imported/insider_anim.gif-fe3d843b699aad0d311a08899168145a.tres"]
+
+[params]
+

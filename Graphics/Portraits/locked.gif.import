@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://dnric5eshtv8r"
+path="res://.godot/imported/locked.gif-e62d112dc9075c4a2d12638e6861e88a.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/locked.gif"
+dest_files=["res://.godot/imported/locked.gif-e62d112dc9075c4a2d12638e6861e88a.tres"]
+
+[params]
+

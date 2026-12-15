@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cp7qift7dtej7" path="res://Graphics/UI/FRAMES/dailyreport_frame.png" id="1_eoqfj"]
 [ext_resource type="Script" path="res://EndReports/daily_report.gd" id="1_epd1w"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
+[ext_resource type="Theme" uid="uid://cpk484s0yvovr" path="res://UIScripts/BasicUiTheme.tres" id="2_igiru"]
 [ext_resource type="AudioStream" uid="uid://xursr12en5vm" path="res://SFX/button_hover.wav" id="3_fn617"]
 [ext_resource type="AudioStream" uid="uid://b7104gbq7ssa3" path="res://SFX/button_press.wav" id="4_chl6g"]
 [ext_resource type="Texture2D" uid="uid://dhm0hyw7cc2q" path="res://Graphics/UI/Buttons/BuyButton1.png" id="4_ni1iu"]
@@ -1502,9 +1502,9 @@ script = ExtResource("1_epd1w")
 layout_mode = 3
 anchors_preset = 0
 offset_left = -131.0
-offset_top = -313.0
+offset_top = -297.0
 offset_right = -91.0
-offset_bottom = -273.0
+offset_bottom = -257.0
 mouse_filter = 2
 
 [node name="ColorRect2" type="ColorRect" parent="Report"]
@@ -1803,6 +1803,7 @@ offset_left = 54.0
 offset_top = 173.0
 offset_right = 139.0
 offset_bottom = 262.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
@@ -1815,6 +1816,7 @@ offset_left = 232.0
 offset_top = 173.0
 offset_right = 317.0
 offset_bottom = 262.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
@@ -1827,6 +1829,7 @@ offset_left = 407.0
 offset_top = 173.0
 offset_right = 492.0
 offset_bottom = 262.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
@@ -1839,6 +1842,7 @@ offset_left = 578.0
 offset_top = 173.0
 offset_right = 663.0
 offset_bottom = 262.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.878431, 0.360784, 0.368627, 1)
 theme_override_font_sizes/normal_font_size = 20
@@ -1851,6 +1855,7 @@ offset_left = 740.0
 offset_top = 173.0
 offset_right = 825.0
 offset_bottom = 262.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.945098, 0.54902, 0.541176, 1)
 theme_override_font_sizes/normal_font_size = 20
@@ -1958,6 +1963,7 @@ offset_left = 88.0
 offset_top = 162.0
 offset_right = 850.0
 offset_bottom = 251.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0.0117647, 1, 0.396078, 1)
 theme_override_font_sizes/normal_font_size = 24
@@ -1970,6 +1976,7 @@ layout_mode = 0
 offset_left = 402.0
 offset_right = 719.0
 offset_bottom = 89.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -1982,6 +1989,7 @@ offset_left = 88.0
 offset_top = 240.0
 offset_right = 850.0
 offset_bottom = 329.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
 theme_override_font_sizes/normal_font_size = 24
@@ -1994,6 +2002,7 @@ layout_mode = 0
 offset_left = 402.0
 offset_right = 719.0
 offset_bottom = 89.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -2006,11 +2015,12 @@ offset_left = 88.0
 offset_top = 204.0
 offset_right = 850.0
 offset_bottom = 293.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_colors/default_color = Color(0, 0.705882, 0.270588, 1)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "INTEREST(MAX 10):"
+text = "+1 INTEREST PER 5 TOKENS (MAX 10):"
 
 [node name="InterestTag" type="RichTextLabel" parent="Report/DayProgressUI/InterestBonus"]
 visible = false
@@ -2018,6 +2028,7 @@ layout_mode = 0
 offset_left = 402.0
 offset_right = 719.0
 offset_bottom = 89.0
+auto_translate = false
 theme = ExtResource("2_igiru")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -2086,19 +2097,20 @@ default_color = Color(0.0117647, 1, 0.396078, 1)
 
 [node name="InflationReport" type="Control" parent="."]
 anchors_preset = 0
+offset_top = 16.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 56.0
 
 [node name="InflationTitle" type="RichTextLabel" parent="InflationReport"]
 visible = false
 layout_mode = 0
 offset_left = 75.0
 offset_top = 159.0
-offset_right = 836.0
+offset_right = 850.0
 offset_bottom = 352.0
 mouse_filter = 2
 theme = ExtResource("2_igiru")
-theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/normal_font_size = 45
 bbcode_enabled = true
 text = "INFLATION HITS THE MARKET..."
 
@@ -2149,6 +2161,17 @@ bbcode_enabled = true
 text = "WEEKLY TARGET HAS INCREASED!"
 visible_characters = 0
 visible_ratio = 0.0
+
+[node name="ChartTitle" type="RichTextLabel" parent="InflationReport"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 93.0
+offset_right = 377.0
+offset_bottom = 136.0
+theme = ExtResource("2_igiru")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "REPORT"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "ready5"

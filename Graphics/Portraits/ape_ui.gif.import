@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://eypi5dkfsmao"
+path="res://.godot/imported/ape_ui.gif-44cae3fbf189a2e4928e781aad38f533.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/ape_ui.gif"
+dest_files=["res://.godot/imported/ape_ui.gif-44cae3fbf189a2e4928e781aad38f533.tres"]
+
+[params]
+

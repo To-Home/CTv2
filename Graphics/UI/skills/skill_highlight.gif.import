@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://h3lfskxgttkk"
+path="res://.godot/imported/skill_highlight.gif-ba9d39c910cae4e5b59fb03628033615.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/skill_highlight.gif"
+dest_files=["res://.godot/imported/skill_highlight.gif-ba9d39c910cae4e5b59fb03628033615.tres"]
+
+[params]
+

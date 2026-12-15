@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://wdsrxgm6dnv"
+path="res://.godot/imported/bigpharma_ui.gif-cb59f55b43fa6a48301ac7791dc6ec96.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/bigpharma_ui.gif"
+dest_files=["res://.godot/imported/bigpharma_ui.gif-cb59f55b43fa6a48301ac7791dc6ec96.tres"]
+
+[params]
+

@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://8tt6p2scxp5x"]
+
+[ext_resource type="Texture2D" uid="uid://bv053c0da87ep" path="res://Graphics/UI/Buttons/toggle_focus.png" id="1_ca5ng"]
+
+[resource]
+texture = ExtResource("1_ca5ng")

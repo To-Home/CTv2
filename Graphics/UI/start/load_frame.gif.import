@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://g2epiafthofc"
+path="res://.godot/imported/load_frame.gif-5b9b51ad5ab38bcc7407c631ca6f90be.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/start/load_frame.gif"
+dest_files=["res://.godot/imported/load_frame.gif-5b9b51ad5ab38bcc7407c631ca6f90be.tres"]
+
+[params]
+

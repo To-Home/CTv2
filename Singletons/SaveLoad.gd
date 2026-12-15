@@ -17,7 +17,7 @@ class_name SaveLoader
 
 @export var total_value : int
 @export var prev_total_value : int
-@export var phase_start_value : int
+@export var phase_start_value : float
 
 
 @export var today_value_change : float
@@ -290,8 +290,10 @@ class_name SaveLoader
 @export var max_card_count : int
 @export var card_modif_mult : float
 @export var card_modif_add : float
+@export var card_modif_temp : float
 
 #DAY END SHOP
+@export var start_pool : bool
 @export var shop_loaded: bool
 @export var already_upgraded : bool
 @export var shopindex1 : int
@@ -300,6 +302,7 @@ class_name SaveLoader
 @export var shopindex4 : int
 @export var shopindex5 : int
 @export var shopindex6 : int
+@export var shop_perk_cursed : bool
 @export var shoppillindex1 : int
 @export var shoppillindex2 : int
 @export var shopindexp1 : int
@@ -309,6 +312,8 @@ class_name SaveLoader
 @export var shopindup1 : int
 @export var shopindup2 : int
 @export var shopindup3 : int
+@export var posi_birdcard : int
+@export var nega_birdcard : int
 @export var pool_index1 : String
 @export var pool_index2 : String
 
@@ -334,7 +339,8 @@ class_name SaveLoader
 
 
 #TARGET
-@export var week_due_debt: int
+@export var week_due_debt: float
+@export var early_week_debt_mult: float = 1.0
 @export var week_debt_mult: float = 1.0
 #DECK
 @export var full_deck : Dictionary
@@ -351,12 +357,15 @@ class_name SaveLoader
 @export var skill_slot : int
 @export var active_skills_data : Dictionary
 
+@export var prev_played_cards : Array
+
+
 #PASSIVE SKILLS
 @export var all_passive_buttons : Array[MyPassiveButton]
 @export var all_passive_indexes : Array
 @export var passive_slot : int
 @export var passive_data : Dictionary
-@export var prev_event_index : Array
+@export var prev_event_index : Array[int]
 
 #PERK AND PILL
 
@@ -383,13 +392,16 @@ class_name SaveLoader
 
 
 #ETC
+@export var marked_slot_2058 : int
+@export var cards_selected_prevday : int
 @export var bonus: int
 @export var lev_stack : float
 @export var share_stack : int
 @export var asset_modifier : int
 
-@export var tokens: int
+@export var tokens: float
 @export var base_token_reward : int
+@export var max_token_interest: int
 @export var base_lev_stack : float
 @export var base_share_stack : int
 @export var day_start_grand_total : float
@@ -398,6 +410,7 @@ class_name SaveLoader
 @export var rare_reroll_cost : int
 
 @export var rare_shop_chance : int
+@export var cursed_shop_chance : float
 @export var base_hand_modify_cost : int
 @export var hand_modify_cost : int
 
@@ -409,7 +422,10 @@ class_name SaveLoader
 @export var card_upgrade_cost : int
 @export var perk_buy_cost : int
 @export var pill_buy_cost : int
+@export var temp_additional_perk_cost : int
 @export var min_cards_for_combo : int
+@export var next_perk_stack : int
+@export var base_perk_stack : int
 
 @export var skip_reward : int
 @export var trade_reward : int
@@ -431,9 +447,28 @@ class_name SaveLoader
 
 @export var type_pool : Array
 
+@export var rot_cost = 0
+
+@export var free_hand_modif = 0
+
+#CUSTOM OPTIONS
+@export var cus_early_week_debt_mult = 0
+@export var cus_week_debt_mult = 0
+
+@export var cus_all_pool = false
+
+@export var cus_can_skip_card_sel = false
+
+@export var cus_stacking_balance = false
+@export var cus_fluid_target_based_on_balance = false
+@export var cus_deduct_balance = false
+
+@export var cus_short_sell = false
+
 ### ARCHIVE RELATED
 @export var game_over_triggered : bool
 @export var has_won : bool
+@export var is_endless : bool
 @export var is_archived : bool
 @export var archive_id : int
 @export var cur_version : String

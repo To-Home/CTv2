@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://dsd5ddx82ohpr"]
+
+[ext_resource type="Texture2D" uid="uid://x1dkllrbf3ey" path="res://Graphics/Portraits/port7.png" id="1_auj27"]
+
+[resource]
+texture = ExtResource("1_auj27")
+modulate_color = Color(0.733333, 0.733333, 0.733333, 1)

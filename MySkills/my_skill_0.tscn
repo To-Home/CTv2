@@ -1,22 +1,33 @@
-[gd_scene load_steps=36 format=3 uid="uid://ba7ochpm4eltk"]
+[gd_scene load_steps=53 format=3 uid="uid://ba7ochpm4eltk"]
 
 [ext_resource type="Texture2D" uid="uid://6v30ysknmpy5" path="res://Graphics/UI/skills/empty_skill1.png" id="1_57aun"]
+[ext_resource type="StyleBox" uid="uid://bdsafmmo3tr8q" path="res://Graphics/UI/Buttons/skill_hover.tres" id="2_6lb8g"]
 [ext_resource type="Script" path="res://MySkills/my_skill_0.gd" id="2_ks1l8"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="3_58g8a"]
 [ext_resource type="Texture2D" uid="uid://cr7in716w7wml" path="res://Graphics/UI/remakeskillicons/deleted.png" id="3_bs7tx"]
 [ext_resource type="Texture2D" uid="uid://do4rg6n6wf344" path="res://Graphics/UI/tags/tag1.png" id="3_ct62i"]
 [ext_resource type="Texture2D" uid="uid://bpqoxpjpkycpm" path="res://Graphics/UI/skills/trash.png" id="4_3v77a"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Texture2D" uid="uid://rr3u2k5vnyht" path="res://Graphics/UI/remakeskillicons/lock.png" id="4_5cy6w"]
+[ext_resource type="Theme" uid="uid://cpk484s0yvovr" path="res://UIScripts/BasicUiTheme.tres" id="4_x0ydq"]
+[ext_resource type="Texture2D" uid="uid://kmhxhxcmo2pl" path="res://Graphics/UI/skills/trash2frame.gif" id="6_sxwjk"]
 [ext_resource type="Texture2D" uid="uid://yhgsn13u1681" path="res://Graphics/UI/modules/module_popup_frame.png" id="7_1gl4a"]
+[ext_resource type="Texture2D" uid="uid://h3lfskxgttkk" path="res://Graphics/UI/skills/skill_highlight.gif" id="7_l7qaw"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_rw3dl"]
 [ext_resource type="AudioStream" uid="uid://cs5jmdvibj7k4" path="res://SFX/s2/button/hat2.wav" id="8_yvvqa"]
 [ext_resource type="Texture2D" uid="uid://p5xyi8hsc4si" path="res://Graphics/UI/modules/module_button2.png" id="9_ck00j"]
-[ext_resource type="AudioStream" uid="uid://d4nxwh5vb2k12" path="res://SFX/glass-shatter-3-100155.mp3" id="9_kphvh"]
 [ext_resource type="Texture2D" uid="uid://ba3wreac6akug" path="res://Graphics/UI/modules/module_button3.png" id="10_bhmly"]
+[ext_resource type="AudioStream" uid="uid://dx20c32yna5is" path="res://SFX/glass (1).wav" id="10_tylj4"]
 [ext_resource type="Texture2D" uid="uid://dew3skcc7ba2k" path="res://Graphics/UI/modules/module_button4.png" id="11_dpnkk"]
 [ext_resource type="Texture2D" uid="uid://cvc537byldkd8" path="res://Graphics/UI/popup/tag.png" id="13_wr82m"]
 [ext_resource type="FontFile" uid="uid://b32w2cn8ntth6" path="res://fonts/Kubasta.ttf" id="14_fklut"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="15_ek6lf"]
+[ext_resource type="Texture2D" uid="uid://cqf5pmhm3iyka" path="res://Graphics/UI/skills/skill_condition_met.gif" id="18_a4c3t"]
+[ext_resource type="Texture2D" uid="uid://vtylpc1jflw0" path="res://Graphics/UI/skills/combo_effect.png" id="19_2uuxf"]
+[ext_resource type="Texture2D" uid="uid://ckamax253xaw7" path="res://Graphics/UI/remakeskillicons/mark_arrow.png" id="19_pgvy1"]
+[ext_resource type="Material" uid="uid://qx3ie2hest5l" path="res://particleSettings/my_skill_0.tres" id="20_vbvpq"]
+[ext_resource type="Texture2D" uid="uid://b3rxhwmf35wej" path="res://Graphics/UI/skills/big_gain.png" id="21_1xiud"]
+[ext_resource type="Texture2D" uid="uid://uegi2aajcoto" path="res://Graphics/UI/remakeperkicons/rapidfire.png" id="21_e2xni"]
+[ext_resource type="AudioStream" uid="uid://des63y12p7b66" path="res://SFX/Trig_Huge (1).wav" id="22_nvspb"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gm88c"]
 texture = ExtResource("1_57aun")
@@ -64,7 +75,7 @@ void fragment() {
 		remapped_position = Position_Min + output_range * Position;
 	}
 	
-	float remapped_time = fma(TIME, Speed, remapped_position);
+	float remapped_time = (TIME * Speed) + remapped_position;
 	remapped_time = fract(remapped_time);
 	{
 		float output_range = 2.0 - (-2.0);
@@ -96,7 +107,7 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dv4yn"]
 shader = SubResource("Shader_2cq3b")
 shader_parameter/Line_Smoothness = 0.045
-shader_parameter/Line_Width = 0.15
+shader_parameter/Line_Width = 0.09
 shader_parameter/Brightness = 3.0
 shader_parameter/Rotation_deg = 30.0
 shader_parameter/Distortion = 1.8
@@ -161,6 +172,193 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ComboEffect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ComboEffect:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BigBounceEffect:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BigBounceEffect:frame")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ComboEffect:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p2g15"]
+resource_name = "big_bounce"
+length = 0.3
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.523599, -0.261799, 0.174533, -0.0872665, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_effect"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectUI:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.523599, -0.261799, 0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectUI/EffectText:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EffectUI/GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BigBounceEffect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BigBounceEffect:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.025, 0.06, 0.1, 0.14, 0.18, 0.22, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ComboEffect:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_xcj66"]
@@ -229,6 +427,94 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ComboEffect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s4r6x"]
+resource_name = "comboBounce"
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ComboEffect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ComboEffect:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ComboEffect:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_hnxwa"]
 resource_name = "inactive_bounce"
@@ -258,11 +544,220 @@ tracks/1/keys = {
 "values": []
 }
 
+[sub_resource type="Animation" id="Animation_padsu"]
+resource_name = "megaBounce"
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ComboEffect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ComboEffect:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_effect"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EffectUI/EffectText:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("EffectUI/GPUParticles2D:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ComboEffect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.454902), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_j861l"]
+resource_name = "mid_bounce"
+length = 0.2
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_effect"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectUI:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.523599, -0.261799, 0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectUI/EffectText:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EffectUI/GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BigBounceEffect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BigBounceEffect:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ComboEffect:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_frreb"]
 _data = {
 "RESET": SubResource("Animation_mh30s"),
+"big_bounce": SubResource("Animation_p2g15"),
 "bounce": SubResource("Animation_xcj66"),
-"inactive_bounce": SubResource("Animation_hnxwa")
+"comboBounce": SubResource("Animation_s4r6x"),
+"inactive_bounce": SubResource("Animation_hnxwa"),
+"megaBounce": SubResource("Animation_padsu"),
+"mid_bounce": SubResource("Animation_j861l")
 }
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uuloi"]
@@ -291,26 +786,100 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 
-[sub_resource type="Gradient" id="Gradient_tnjnl"]
-offsets = PackedFloat32Array(0.524444, 1)
-colors = PackedColorArray(1.38376e-07, 0.107433, 1.8049e-08, 1, 0.223103, 0.223103, 0.223103, 0)
+[sub_resource type="Animation" id="Animation_bckyf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.00001, -23)]
+}
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ci0v8"]
-gradient = SubResource("Gradient_tnjnl")
+[sub_resource type="Animation" id="Animation_injab"]
+resource_name = "arrow_passive"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2.00001, -13), Vector2(2.00001, -3)]
+}
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qjw4t"]
-particle_flag_disable_z = true
-spread = 180.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 60.0
-angular_velocity_max = 100.0
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-angle_min = -30.0
-angle_max = 30.0
-scale_min = 40.0
-scale_max = 40.0
-color_ramp = SubResource("GradientTexture1D_ci0v8")
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_35iey"]
+_data = {
+"RESET": SubResource("Animation_bckyf"),
+"arrow_passive": SubResource("Animation_injab")
+}
+
+[sub_resource type="Animation" id="Animation_54206"]
+resource_name = "ComboAnim"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ComboEffect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ComboEffect:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.785398, -0.523599, 0.261799, -0.0872665, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cx6cp"]
+_data = {
+"ComboAnim": SubResource("Animation_54206")
+}
 
 [node name="MySkill0" type="Button"]
 custom_minimum_size = Vector2(80, 80)
@@ -319,6 +888,7 @@ offset_bottom = 80.0
 pivot_offset = Vector2(40, 40)
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_gm88c")
+theme_override_styles/focus = ExtResource("2_6lb8g")
 script = ExtResource("2_ks1l8")
 metadata/_edit_horizontal_guides_ = []
 
@@ -340,6 +910,16 @@ offset_bottom = 74.0
 mouse_filter = 2
 texture = ExtResource("3_bs7tx")
 
+[node name="LockThumb" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 74.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("4_5cy6w")
+
 [node name="skillmodeThumb" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
@@ -349,6 +929,16 @@ offset_right = 74.0
 offset_bottom = 74.0
 mouse_filter = 2
 texture = ExtResource("4_3v77a")
+
+[node name="skillmodeThumbOutline" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 82.0
+offset_bottom = 82.0
+mouse_filter = 2
+texture = ExtResource("6_sxwjk")
 
 [node name="TagIcon0" type="TextureRect" parent="."]
 visible = false
@@ -370,7 +960,7 @@ offset_bottom = 29.0
 mouse_filter = 2
 theme_override_constants/separation = -12
 
-[node name="SkillShine" type="ColorRect" parent="."]
+[node name="SkillShine2" type="ColorRect" parent="."]
 process_thread_group = 2
 process_thread_group_order = 0
 process_thread_messages = 0
@@ -384,7 +974,7 @@ offset_bottom = 78.0
 mouse_filter = 2
 color = Color(0.741176, 1, 0.611765, 1)
 
-[node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine"]
+[node name="TriggerTimeDisplay" type="RichTextLabel" parent="SkillShine2"]
 visible = false
 layout_mode = 0
 offset_left = 19.0
@@ -406,7 +996,7 @@ stream = ExtResource("8_yvvqa")
 bus = &"sfx"
 
 [node name="DeletedAudio" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("9_kphvh")
+stream = ExtResource("10_tylj4")
 bus = &"sfx"
 
 [node name="CantMoveAudio" type="AudioStreamPlayer" parent="."]
@@ -491,9 +1081,9 @@ text = "INFO"
 [node name="StackDisplay" type="RichTextLabel" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 32.0
+offset_left = 8.0
 offset_top = 59.0
-offset_right = 72.0
+offset_right = 48.0
 offset_bottom = 99.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
@@ -503,7 +1093,7 @@ theme_override_constants/outline_size = 4
 theme_override_constants/text_highlight_h_padding = 0
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[right]0"
+text = "[left]0"
 
 [node name="LevelDisplay" type="RichTextLabel" parent="."]
 visible = false
@@ -525,17 +1115,19 @@ text = "+"
 [node name="SkillTooltip" type="Panel" parent="."]
 visible = false
 self_modulate = Color(0.0117647, 1, 0.396078, 0.2)
-z_index = 1
+z_index = 3
 layout_mode = 0
 offset_top = -205.0
 offset_right = 330.0
 offset_bottom = -7.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_r06dk")
 
 [node name="TooltipTitleHolder" type="Control" parent="SkillTooltip"]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="NameTooltip" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
@@ -545,6 +1137,7 @@ offset_left = 7.0
 offset_top = 6.0
 offset_right = 322.0
 offset_bottom = 42.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TextureRect5" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -556,6 +1149,7 @@ offset_left = 7.0
 offset_top = 49.0
 offset_right = 292.0
 offset_bottom = 88.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="UpgradeTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -567,6 +1161,7 @@ offset_left = 7.0
 offset_top = 92.0
 offset_right = 292.0
 offset_bottom = 131.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TextureRect" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -577,6 +1172,7 @@ offset_left = 274.0
 offset_top = 11.0
 offset_right = 316.0
 offset_bottom = 37.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TextureRect2" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -588,6 +1184,7 @@ offset_left = 223.0
 offset_top = 55.0
 offset_right = 285.0
 offset_bottom = 81.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="UpTagFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -599,6 +1196,7 @@ offset_left = 202.0
 offset_top = 99.0
 offset_right = 285.0
 offset_bottom = 125.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TextureRect3" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -609,6 +1207,7 @@ offset_left = 274.0
 offset_top = 100.0
 offset_right = 316.0
 offset_bottom = 126.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="DescTooltipFrame" type="Panel" parent="SkillTooltip/TooltipTitleHolder"]
@@ -619,21 +1218,21 @@ offset_left = 7.0
 offset_top = 95.0
 offset_right = 322.0
 offset_bottom = 134.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="SkillTooltip"]
 layout_mode = 0
-offset_left = 277.0
+offset_left = 270.0
 offset_top = 17.0
-offset_right = 316.0
+offset_right = 319.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]NAME
-"
+text = "[center]NAME"
 
 [node name="TooltipUpTag" type="RichTextLabel" parent="SkillTooltip"]
 visible = false
@@ -693,7 +1292,7 @@ text = "3 TICKS x [color=green](+5%)"
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="SkillTooltip"]
 layout_mode = 0
-offset_left = 278.0
+offset_left = 274.0
 offset_top = 105.0
 offset_right = 316.0
 offset_bottom = 201.0
@@ -740,6 +1339,7 @@ offset_left = 308.0
 offset_top = 84.0
 offset_right = 568.0
 offset_bottom = 198.425
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="Tag0Title" type="RichTextLabel" parent="SkillTooltip/Tag0"]
@@ -777,6 +1377,7 @@ offset_top = -802.0
 offset_right = 568.0
 offset_bottom = 198.0
 pivot_offset = Vector2(0, 1000)
+mouse_filter = 2
 alignment = 2
 
 [node name="Type" type="Control" parent="SkillTooltip"]
@@ -784,6 +1385,7 @@ anchors_preset = 0
 offset_top = 44.0
 offset_right = 40.0
 offset_bottom = 84.0
+mouse_filter = 2
 
 [node name="TypePanel" type="Panel" parent="SkillTooltip/Type"]
 modulate = Color(0, 0.0901961, 0.0784314, 1)
@@ -793,6 +1395,7 @@ offset_left = 7.0
 offset_top = 6.0
 offset_right = 322.0
 offset_bottom = 42.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TextureRect" type="Panel" parent="SkillTooltip/Type"]
@@ -803,21 +1406,21 @@ offset_left = 274.0
 offset_top = 11.0
 offset_right = 316.0
 offset_bottom = 37.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_pdph4")
 
 [node name="TypeTag" type="RichTextLabel" parent="SkillTooltip/Type"]
 layout_mode = 0
-offset_left = 267.0
+offset_left = 270.0
 offset_top = 16.0
-offset_right = 323.0
-offset_bottom = 112.0
+offset_right = 319.0
+offset_bottom = 46.0
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[center]TYPE
-"
+text = "[center]TYPE"
 
 [node name="TypeDesc1" type="RichTextLabel" parent="SkillTooltip/Type"]
 layout_mode = 0
@@ -979,17 +1582,17 @@ offset_bottom = 30.0
 position = Vector2(0, -57)
 emitting = false
 amount = 2
-process_material = SubResource("ParticleProcessMaterial_qjw4t")
+process_material = ExtResource("20_vbvpq")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
 
 [node name="EffectText" type="RichTextLabel" parent="EffectUI"]
 layout_mode = 0
-offset_left = -75.0
-offset_top = -74.0
-offset_right = 75.0
-offset_bottom = -14.0
+offset_left = -74.0
+offset_top = -72.0
+offset_right = 76.0
+offset_bottom = -12.0
 pivot_offset = Vector2(75, 30)
 mouse_filter = 2
 theme = ExtResource("4_x0ydq")
@@ -1000,6 +1603,101 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[center][color=green]+5%"
 
+[node name="ConditionalArrow" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 2.00001
+offset_top = -23.0
+offset_right = 58.0
+offset_bottom = -5.0
+scale = Vector2(1.4, 1.4)
+mouse_filter = 2
+texture = ExtResource("19_pgvy1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ConditionalArrow"]
+autoplay = "arrow_passive"
+libraries = {
+"": SubResource("AnimationLibrary_35iey")
+}
+
+[node name="AppliedPassives" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_top = 85.0
+offset_right = 40.0
+offset_bottom = 125.0
+
+[node name="AppliedPassiveFrame" parent="AppliedPassives" instance=ExtResource("15_ek6lf")]
+visible = false
+self_modulate = Color(0, 0, 0, 0.435294)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 0
+offset_right = 162.0
+offset_bottom = 36.0
+
+[node name="AppliedPassive0" type="TextureRect" parent="AppliedPassives"]
+visible = false
+layout_mode = 2
+offset_left = 59.0
+offset_right = 91.0
+offset_bottom = 32.0
+texture = ExtResource("21_e2xni")
+
+[node name="AppliedPassiveHBoxContainer" type="GridContainer" parent="AppliedPassives"]
+layout_mode = 0
+offset_right = 81.0
+offset_bottom = 32.0
+columns = 5
+
+[node name="ConditionalViewer" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+texture = ExtResource("18_a4c3t")
+
+[node name="SkillShine" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.698039)
+layout_mode = 0
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 89.0
+offset_bottom = 89.0
+texture = ExtResource("7_l7qaw")
+
+[node name="ComboEffect" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(41, 41)
+scale = Vector2(1.92857, 1.92857)
+texture = ExtResource("19_2uuxf")
+hframes = 9
+
+[node name="BigBounceEffect" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(40, 40)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("21_1xiud")
+hframes = 7
+
+[node name="ComboPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cx6cp")
+}
+
+[node name="EpicSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_nvspb")
+
+[node name="SkillTooltipHolder" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = -3.0
+offset_right = 80.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

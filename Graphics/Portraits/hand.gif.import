@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://b3br33se8spas"
+path="res://.godot/imported/hand.gif-1b0efe0405a127c0df538f6cb2178c57.tres"
+
+[deps]
+
+source_file="res://Graphics/Portraits/hand.gif"
+dest_files=["res://.godot/imported/hand.gif-1b0efe0405a127c0df538f6cb2178c57.tres"]
+
+[params]
+

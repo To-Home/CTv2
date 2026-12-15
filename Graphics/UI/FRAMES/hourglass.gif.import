@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://cj0ahvm5vqmsv"
+path="res://.godot/imported/hourglass.gif-23f2204da4cef0e86e9cca4440e9822d.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/FRAMES/hourglass.gif"
+dest_files=["res://.godot/imported/hourglass.gif-23f2204da4cef0e86e9cca4440e9822d.tres"]
+
+[params]
+

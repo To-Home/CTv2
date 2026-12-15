@@ -1,12 +1,10 @@
-[gd_scene load_steps=36 format=3 uid="uid://bt82hyx2pqgek"]
+[gd_scene load_steps=34 format=3 uid="uid://bt82hyx2pqgek"]
 
-[ext_resource type="Texture2D" uid="uid://bg6d5kppl81a5" path="res://Graphics/UI/remakeperkicons/perkbutton1.png" id="1_aa580"]
 [ext_resource type="Script" path="res://MySkills/my_passive_0.gd" id="2_fw42l"]
-[ext_resource type="Texture2D" uid="uid://deop73wqqwiql" path="res://Graphics/UI/remakeperkicons/perkbutton2.png" id="2_x0m02"]
-[ext_resource type="Texture2D" uid="uid://6h8cx5bn73f2" path="res://Graphics/UI/remakeperkicons/perkbutton3.png" id="3_uis4f"]
+[ext_resource type="StyleBox" uid="uid://uix5ku2k0ocs" path="res://Graphics/UI/Buttons/passive_hover.tres" id="4_m64sw"]
 [ext_resource type="Material" uid="uid://dclokirki2r81" path="res://shineshader.tres" id="4_mfy72"]
 [ext_resource type="Texture2D" uid="uid://durrvv42fs3lk" path="res://Graphics/UI/remakeperkicons/emptyperk.png" id="5_7rcdv"]
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
+[ext_resource type="Theme" uid="uid://cpk484s0yvovr" path="res://UIScripts/BasicUiTheme.tres" id="5_ktc4x"]
 [ext_resource type="AudioStream" uid="uid://2k03cukwike1" path="res://SFX/shop_cant_buy.wav" id="6_yh522"]
 [ext_resource type="Texture2D" uid="uid://g08mqra3pown" path="res://Graphics/UI/modules/module_popup_small.png" id="7_fm42t"]
 [ext_resource type="Texture2D" uid="uid://ttxsf4d70bet" path="res://Graphics/UI/modules/module_button1.png" id="8_nnuva"]
@@ -17,14 +15,11 @@
 [ext_resource type="AudioStream" uid="uid://ddvgu4fgpnlkj" path="res://SFX/skill/press.wav" id="13_fyhut"]
 [ext_resource type="PackedScene" uid="uid://bnkavp21jt46b" path="res://gen_panel.tscn" id="16_4swq6"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwk0w"]
-texture = ExtResource("1_aa580")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xwqxi"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hx72w"]
-texture = ExtResource("2_x0m02")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5v4s2"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yau83"]
-texture = ExtResource("3_uis4f")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_301jd"]
 
 [sub_resource type="Curve" id="Curve_m552o"]
 _data = [Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
@@ -176,15 +171,15 @@ scale_max = 40.0
 color_ramp = SubResource("GradientTexture1D_lc0fh")
 
 [node name="MyPassive0" type="Button"]
-self_modulate = Color(0.517647, 0.0901961, 0, 0)
 custom_minimum_size = Vector2(30, 30)
 offset_right = 30.0
 offset_bottom = 30.0
 pivot_offset = Vector2(15, 15)
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxTexture_kwk0w")
-theme_override_styles/hover = SubResource("StyleBoxTexture_hx72w")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_yau83")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xwqxi")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5v4s2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_301jd")
+theme_override_styles/focus = ExtResource("4_m64sw")
 script = ExtResource("2_fw42l")
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
@@ -400,31 +395,29 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_g4sbg")
 
 [node name="TooltipNameTag" type="RichTextLabel" parent="PassiveTooltip"]
 layout_mode = 0
-offset_left = 246.0
+offset_left = 241.0
 offset_top = 17.0
-offset_right = 283.0
+offset_right = 287.0
 offset_bottom = 113.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "NAME
-"
+text = "[center]NAME"
 
 [node name="TooltipDescTag" type="RichTextLabel" parent="PassiveTooltip"]
 layout_mode = 0
-offset_left = 246.0
+offset_left = 241.0
 offset_top = 59.0
-offset_right = 283.0
+offset_right = 287.0
 offset_bottom = 155.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "DESC
-"
+text = "[center]DESC"
 
 [node name="TooltipCostTag" type="RichTextLabel" parent="PassiveTooltip"]
 visible = false
@@ -445,7 +438,7 @@ text = "TRAIT"
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 221.0
+offset_right = 225.0
 offset_bottom = 153.0
 mouse_filter = 2
 theme = ExtResource("5_ktc4x")
@@ -573,7 +566,14 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "[right]60"
 
+[node name="VisualTrigger" type="Timer" parent="."]
+wait_time = 0.267
+autostart = true
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="CoolTimer" to="." method="_on_cool_timer_timeout"]
 [connection signal="pressed" from="InteractButton/SellButton" to="." method="_on_sell_button_pressed"]
+[connection signal="timeout" from="VisualTrigger" to="." method="_on_visual_trigger_timeout"]

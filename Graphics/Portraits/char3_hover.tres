@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://bcimagp4d6711"]
+
+[ext_resource type="Texture2D" uid="uid://tr64e8x8tvsr" path="res://Graphics/Portraits/ape.png" id="1_15106"]
+
+[resource]
+texture = ExtResource("1_15106")
+modulate_color = Color(0.733333, 0.733333, 0.733333, 1)

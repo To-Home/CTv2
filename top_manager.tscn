@@ -1,12 +1,53 @@
-[gd_scene load_steps=3 format=3 uid="uid://b87its6nli624"]
+[gd_scene load_steps=5 format=3 uid="uid://b87its6nli624"]
 
-[ext_resource type="Theme" uid="uid://q4tt63qv8kgh" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
+[ext_resource type="Theme" uid="uid://cpk484s0yvovr" path="res://UIScripts/BasicUiTheme.tres" id="1_wxyuh"]
 [ext_resource type="Script" path="res://top_manager.gd" id="2_s63ka"]
+[ext_resource type="Texture2D" uid="uid://cj0ahvm5vqmsv" path="res://Graphics/UI/FRAMES/hourglass.gif" id="3_dcewp"]
+[ext_resource type="Texture2D" uid="uid://cr5i7njytnrwg" path="res://Graphics/UI/FRAMES/loadingbar.gif" id="4_nubpd"]
 
 [node name="TopManager" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 theme = ExtResource("1_wxyuh")
 script = ExtResource("2_s63ka")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 10
+layout_mode = 0
+offset_left = -139.0
+offset_top = -96.0
+offset_right = 1412.0
+offset_bottom = 826.0
+color = Color(0, 0, 0, 1)
+
+[node name="temtxt2" type="RichTextLabel" parent="ColorRect"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 430.0
+offset_right = 1291.0
+offset_bottom = 701.0
+theme = ExtResource("1_wxyuh")
+theme_override_colors/default_color = Color(0, 0.623529, 0.239216, 1)
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[center]BOOTING..."
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect"]
+self_modulate = Color(0, 0.623529, 0.235294, 1)
+layout_mode = 0
+offset_left = 960.0
+offset_top = 411.0
+offset_right = 1050.0
+offset_bottom = 499.0
+texture = ExtResource("3_dcewp")
+
+[node name="TextureRect2" type="TextureRect" parent="ColorRect"]
+layout_mode = 0
+offset_left = 1047.0
+offset_top = 507.0
+offset_right = 1093.0
+offset_bottom = 1064.0
+rotation = 1.5708
+texture = ExtResource("4_nubpd")
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

@@ -55,7 +55,7 @@ func setup_desc_0(mainscreen:main, mybutton = null) -> String:
 	
 	var desc = "+2 [color=gold]TICKS⧗[/color]\n\n-10% PRICE AT THE START OF EVERY DAY."
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 
@@ -75,7 +75,7 @@ func setup_desc_1(mainscreen:main, mybutton = null) -> String:
 	
 	var desc = "+2 [color=gold]TICKS⧗[/color]\n\nIF NO CONSUMABLES ARE OWNED AT DAY START, -90% LEVERAGE RATIO"
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 
@@ -94,7 +94,7 @@ func setup_desc_2(mainscreen:main, mybutton = null) -> String:
 	
 	var desc = "+2 [color=gold]TICKS⧗[/color]\n\nEVERYTHING IN SHOP COSTS [color=firebrick]+100%[/color] MORE"
 	
-	return mainscreen.format_text(desc)
+	return desc
 	
 	
 
@@ -113,7 +113,7 @@ func setup_desc_3(mainscreen:main, mybutton = null) -> String:
 	
 	var desc = "+2 [color=gold]TICKS⧗[/color]\n\n-10% LEVERAGE RATIO, EVERY TIME A COMMAND IS PLAYED."
 	
-	return mainscreen.format_text(desc)
+	return desc
 
 
 func on_perk_4(mainscreen:main, mybutton = null):
@@ -133,5 +133,5 @@ func setup_desc_4(mainscreen:main, mybutton = null) -> String:
 	
 	var desc = "+2 [color=gold]TICKS⧗[/color]\n\nIF CURRENT PRICE IS OVER $50, SHARES CANNOT AMOUNT HIGHER THAN 1."
 	
-	return mainscreen.format_text(desc)
+	return desc
 

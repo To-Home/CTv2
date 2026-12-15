@@ -6,7 +6,13 @@ class_name MyPassiveButton
 @onready var skill_thumbnail = $SkillThumbnail
 
 
-var mainscreen : main
+var mainscreen : main:
+	set(value):
+		mainscreen = value
+		
+		if mainscreen.is_controller == true:
+			mainscreen.recursive_update_button_focus(self, 2)
+			
 
 var stack : float = 1
 
@@ -44,16 +50,27 @@ var myindex :
 			myindex = int(value)
 		else:
 			myindex = value	
+			
+		
+		if myindex == null:
+			self.focus_mode = 0
+			
+		elif mainscreen != null:
+			if mainscreen.is_controller == true:
+				self.focus_mode = 2
 
 #COUNTER FOR HOW MANY SAME PERKS WE HAVE
 @onready var counter_text = $CounterText
 
-var perk_count : int = 0:
+var perk_count : float = 0:
 	set(value):
 		
+		if value > perk_count:
+			connect_signal()
+			
 		perk_count = value
 		
-		counter_text.text = "[right]+" + str(perk_count)
+		counter_text.text = "[right]x" + str(perk_count)
 		
 		if perk_count >= 100:
 			counter_text.add_theme_font_size_override("normal_font_size", 12)
@@ -67,6 +84,7 @@ var perk_count : int = 0:
 		
 		
 		
+
 
 func connect_signal():
 	print("///ADDING PASSIVE: " +  str(myindex) + "myindex")
@@ -91,7 +109,27 @@ func reserve_passive():
 func trigger_passive():
 	var c = Callable(PassiveDic, "passive_item_" + str(myindex))
 	c.call(mainscreen, self)
-			
+
+
+func alt_trigger_passive():
+
+	var c = Callable(PassiveDic, "alt_trigger_" + str(myindex))
+	c.call(mainscreen, self)
+
+var queued_visual_trigger = 0
+
+
+func _on_visual_trigger_timeout():
+	if queued_visual_trigger > 0:
+		queued_visual_trigger -= 1
+		animation_player.stop()
+		animation_player.play("bounce")
+		mainscreen.click_audio.play()
+
+
+
+@onready var visual_trigger = $VisualTrigger
+
 @onready var no_skill_sfx = $NoSkillSFX
 @onready var skill_shine = $SkillShine
 @onready var animation_player = $AnimationPlayer
@@ -132,20 +170,26 @@ func get_visual_width(text: String, target: RichTextLabel) -> int:
 	var width = label.get_minimum_size().x
 	label.queue_free()
 	return width
-
-
 func wrap_text(target: RichTextLabel) -> String:
+	#new_wrap_text(target)
+	
+	
 	if TranslationServer.get_locale() == "ko":
 		var original := target.text
 		var font := target.get_theme_font("normal_font", "RichTextLabel")
 		var stylebox := target.get_theme_stylebox("normal", "RichTextLabel")
-		var max_width := target.size.x - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
-
-		var words := original.split(" ", false)
+		var max_width := target.size.x# - stylebox.get_margin(SIDE_LEFT) - stylebox.get_margin(SIDE_RIGHT)
+		
+		original = original.replace("\n\n", " #")
+		
+		var words := original.replace("\n", " *").split(" ", false)
 		var result := ""
 		var current_line := ""
 		var current_width := 0
-
+		
+		for i in range(words.size()):
+			words[i] = words[i].replace("#", "\n")
+		
 		for word in words:
 			var visible_word := strip_bbcode(word)
 			var word_width = await get_visual_width(visible_word, target)
@@ -156,11 +200,12 @@ func wrap_text(target: RichTextLabel) -> String:
 			if current_line != "":
 				projected_width += space_width
 
-			if projected_width > max_width:
+			if projected_width > max_width or word.begins_with("\n") or word.begins_with("*"):
 				# wrap before this word
 				result += current_line + "\n"
 				current_line = word
 				current_width = word_width
+
 			else:
 				if needs_space:
 					current_line += " "
@@ -169,12 +214,19 @@ func wrap_text(target: RichTextLabel) -> String:
 				current_width += word_width
 
 		result += current_line
+		
+		
+		result = result.replace("*","")
+		
+		
+		
+		
 		return result
 
 
 	else:
 		return target.text
-	
+
 func strip_bbcode(text: String) -> String:
 	var re := RegEx.new()
 	re.compile("\\[/?[a-zA-Z0-9=#]+\\]")
@@ -203,12 +255,13 @@ func _on_mouse_entered():
 			tooltip_name.text = "[b]" + tr(str(PassiveDic.norm_items[str(myindex)]["name"]))
 			
 			if perk_count > 1:
-				tooltip_name.text += " (" + str(perk_count) + ")"
+				tooltip_name.text += " (x" + str(perk_count) + ")"
 
 			
 			
 			var c = Callable(PassiveDic, "setup_desc_" + str(myindex))
 			tooltip_desc.text = c.call(mainscreen, self)
+			tooltip_desc.text = mainscreen.format_text(tooltip_desc.text)
 			tooltip_desc.text = await mainscreen.wrap_text(tooltip_desc)
 			
 			if myindex > 10000 and myindex < 20000:
@@ -223,7 +276,9 @@ func _on_mouse_entered():
 				passive_tooltip.size.y = desc_tooltip_frame.size.y + 60
 				passive_tooltip.global_position.y = self.global_position.y 
 				passive_tooltip.global_position.x = self.global_position.x - (passive_tooltip.size.x * passive_tooltip.scale.x)
-		
+			
+			setup_text_ui()
+			
 		
 
 func _on_mouse_exited():
@@ -389,3 +444,159 @@ func show_effect(text_color: Color, displayed_text: String):
 
 		effect_text_vbox.global_position.y = self.global_position.y - (move_dist)
 		
+
+
+
+
+
+func adjust_font_size(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+		original_size = target.get_theme_font_size("bold_font_size")
+	
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+		target.add_theme_font_size_override("bold_font_size", original_size)
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	#print("BBBBBBBB get_content_height, ", target.get_content_height())
+	#
+	target.text = initial_text
+	
+	#print("BBBBBBBB linecount, ", target.get_line_count())
+	
+	
+	if target.get_line_count() > 1:
+		var x = 0
+		#print("BBBBBBBB2")
+		while target.get_line_count() > 1 and target.get_theme_font_size("normal_font_size") > minimum_size:
+			#print("BBBBBBBB3")
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			target.add_theme_font_size_override("bold_font_size", original_size - x)
+			x += 1
+			#print("BBBBBBBB font size ", target.get_theme_font_size("normal_font_size"))
+			
+	var new_offset = target.size.y - target.get_content_height()
+	
+	
+		
+	target.position.y += (new_offset - initial_offset) / 2	
+
+func adjust_font_size_multline(target: RichTextLabel, original_size : int = 0, minimum_size : int = 8, y_pos: int = 0, initial_size = 0):
+	if original_size == 0:
+		original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("normal_font_size", original_size)
+	
+	if y_pos != 0:
+		target.position.y = y_pos
+		
+	var initial_text : String = target.text
+	var initial_offset : float = 0
+	
+	if initial_size != 0:
+		initial_size = target.size.y
+	
+	print("xxxxx 1; ", target)
+	
+	
+	target.text = "0"
+	initial_offset = target.size.y - target.get_content_height()
+	
+	print("xxxxx size ; ", target.size.y)
+	print("xxxxx height ; ", target.get_content_height())
+	print("xxxxx ini offset ; ", initial_offset)
+	
+	target.text = initial_text
+	
+	
+#	var max_line = 1
+#
+#	max_line += target.text.count(" ")
+#
+#
+	
+	if target.get_content_height() > initial_size:
+		
+		
+		var x = 0
+		
+		if target.text.count(" ") == 1:
+			print("xxxxx 2")
+			target.text = target.text.replace(" ", "\n")
+		
+		while target.get_content_height() > initial_size and target.get_theme_font_size("normal_font_size") > minimum_size:
+			print("xxxxx 3")
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			target.add_theme_font_size_override("normal_font_size", original_size - x)
+			x += 1
+			print("xxxxx height ", target.get_content_height())
+			print("xxxxx size", initial_size)
+			
+	var new_offset = initial_size - target.get_content_height()
+	
+	target.position.y += (new_offset - initial_offset) / 2
+	
+	print("xxxxx position diff ", (new_offset - initial_offset) / 2)
+	
+	
+	print("xxxxx position ", target.position.y)
+	
+func adjust_font_size_button(target: Button, original_font_size: int = 0, original_size : int = 0, max_size : int = 999):
+	if original_font_size == 0:
+		target.get_theme_font_size("font_size")
+		#original_size = target.get_theme_font_size("normal_font_size")
+	else:
+		target.add_theme_font_size_override("font_size", original_font_size)
+	
+	var initial_size = original_size
+	var initial_text : String = target.text
+	var initial_offset = 0
+	
+
+	if target.size.x > max_size:
+		var x = 0
+		while target.size.x > max_size and target.get_theme_font_size("font_size") > 8:
+			target.add_theme_font_size_override("font_size", original_font_size - x)
+			x += 1
+			target.size.x = 0
+	else:
+		target.size.x = original_size
+	
+	
+@onready var tooltip_name_tag = $PassiveTooltip/TooltipNameTag
+@onready var tooltip_desc_tag = $PassiveTooltip/TooltipDescTag
+	
+func setup_text_ui():
+	adjust_font_size(tooltip_name_tag, 16, 8, 17)
+	adjust_font_size(tooltip_desc_tag, 16, 8, 59)
+	adjust_font_size(tooltip_name, 20, 8, 14)
+
+
+func _on_focus_entered():
+	_on_mouse_entered()
+	
+	var par = get_parent()
+	var ind = get_index()
+	
+	if par.get_child(ind + 1) != null:
+		focus_neighbor_right = par.get_child(ind + 1).get_path()
+	else:
+		focus_neighbor_right = NodePath("")
+		
+	if ind != 0:
+		focus_neighbor_left = par.get_child(ind - 1).get_path()
+	else:
+		focus_neighbor_left = NodePath("")
+		
+
+func _on_focus_exited():
+	_on_mouse_exited()

@@ -1,0 +1,14 @@
+[remap]
+
+importer="import_gif_to_animated_texture"
+type="AnimatedTexture"
+uid="uid://kmhxhxcmo2pl"
+path="res://.godot/imported/trash2frame.gif-348796ab7b199aecc4b02bf89b8c8418.tres"
+
+[deps]
+
+source_file="res://Graphics/UI/skills/trash2frame.gif"
+dest_files=["res://.godot/imported/trash2frame.gif-348796ab7b199aecc4b02bf89b8c8418.tres"]
+
+[params]
+
