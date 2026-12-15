@@ -18426,7 +18426,7 @@ func on_visible_trigger_1165(mainscreen: main = null, mybutton:MySkillButton = s
 		
 		for target in mainscreen.queued_skills.get_children():
 			if target is MySkillButton:
-				if target.get_index() > mybutton.get_index() and target != mybutton and target.id.has(6) == false:
+				if target.get_index() > mybutton.get_index() and target != mybutton and target.id.has(12) == false:
 					target.remaining_repeat_count += 1
 					target.animation_player.play("inactive_bounce")
 					

@@ -240,7 +240,8 @@ INSIDER TRADING
 						seen_list += [int(y)]
 				if seen_list.size() >= 100:
 					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
-			
+					set_achievement("ACH_ULC_LML")
+					
 			elif parsed_save["ach_queue_dic"]["11"]["is_queued"] == 0:
 				var seen_list : Array
 				
@@ -250,7 +251,17 @@ INSIDER TRADING
 				if seen_list.size() >= 100:
 					parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
 					set_achievement("ACH_ULC_LML")
-					
+			else:
+				var seen_list : Array
+				
+				for y in parsed_save["seen_cards"]:
+					if seen_list.has(int(y)) == false:
+						seen_list += [int(y)]
+				if seen_list.size() >= 100:
+					#parsed_save["ach_queue_dic"]["11"]["is_queued"] = 1
+					set_achievement("ACH_ULC_LML")
+			
+			
 			if parsed_save.has("meta999_locked") == false:
 				parsed_save["meta999_locked"] = global_save_data.meta999_locked
 				parsed_save["ach_queue_dic"]["999"] = global_save_data.ach_queue_dic[999]
@@ -996,6 +1007,8 @@ var mouse_move = true
 
 
 func _input(event):
+	
+
 	
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.2):
 		if is_controller == false:
